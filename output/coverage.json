@@ -278,7 +278,7 @@
       "oracleId": "loyal-squire-test-001",
       "reasons": [],
       "status": "compiled",
-      "via": "override: Pin interveningIf.permanent to canonical subtype id 'bear' (engine fixture uses 'grizzly'; both pass semantic checks)."
+      "via": "patterns"
     },
     {
       "name": "Mire Imp",
