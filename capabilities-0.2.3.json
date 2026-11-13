@@ -1,0 +1,122 @@
+{
+  "engine": "0.2.3",
+  "dsl": "0.2",
+  "effectNodes": [
+    "addCounters",
+    "addMana",
+    "counter",
+    "createToken",
+    "damage",
+    "destroy",
+    "destroyAll",
+    "draw",
+    "gainLife",
+    "loseLife",
+    "moveZone"
+  ],
+  "effectNodesDefinedNotImplemented": [
+    "changeColors",
+    "changeTypes",
+    "copyPermanent",
+    "copySpell",
+    "definePT",
+    "grantKeyword",
+    "modifyPT",
+    "preventDamage",
+    "removeAllAbilities",
+    "removeKeyword",
+    "setController",
+    "setPT",
+    "skip"
+  ],
+  "triggerEvents": [
+    "attacks",
+    "dealsDamage",
+    "dies",
+    "draw",
+    "endStep",
+    "entersBattlefield",
+    "leavesBattlefield",
+    "upkeep"
+  ],
+  "keywords": [
+    "cant_attack",
+    "cant_block",
+    "deathtouch",
+    "defender",
+    "double_strike",
+    "first_strike",
+    "flash",
+    "flying",
+    "haste",
+    "hexproof",
+    "indestructible",
+    "lifelink",
+    "menace",
+    "reach",
+    "trample",
+    "vigilance",
+    "ward"
+  ],
+  "costs": [
+    "mana",
+    "tap"
+  ],
+  "conditions": [
+    "controls",
+    "controlsCommander"
+  ],
+  "steps": [
+    "endStep"
+  ],
+  "stepsDefinedNotImplemented": [
+    "upkeep"
+  ],
+  "durations": [
+    "indefinite"
+  ],
+  "durationsDefinedNotImplemented": [
+    "untilEndOfTurn"
+  ],
+  "staticEffects": [
+    "pump"
+  ],
+  "staticEffectsDefinedNotImplemented": [
+    "changeColors",
+    "changeTypes",
+    "definePT",
+    "grantKeyword",
+    "modifyPT",
+    "removeAllAbilities",
+    "removeKeyword",
+    "setController",
+    "setPT"
+  ],
+  "staticTargets": [
+    "otherCreaturesYouControl"
+  ],
+  "triggerScopes": [
+    "each",
+    "self",
+    "you"
+  ],
+  "effectTargets": [
+    "targetCreature",
+    "targetPermanent",
+    "targetSpell",
+    "you",
+    "eachOpponent",
+    "eachPlayer",
+    "targetAny",
+    "targetPlayer",
+    "targetOpponent"
+  ],
+  "spellTargets": [
+    "none",
+    "targetCreature",
+    "targetSpell",
+    "targetAny",
+    "targetPlayer",
+    "targetOpponent"
+  ]
+}

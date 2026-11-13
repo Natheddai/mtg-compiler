@@ -1,0 +1,21 @@
+{
+  "colorIdentity": [
+    "R"
+  ],
+  "id": "ashen_giant",
+  "manaCost": "{3}{R}",
+  "name": "Ashen Giant",
+  "oracleId": "ashen-giant-test-001",
+  "power": 4,
+  "schemaVersion": "0.1",
+  "subtypes": [
+    "Giant"
+  ],
+  "supertypes": [
+    "Legendary"
+  ],
+  "toughness": 4,
+  "types": [
+    "Creature"
+  ]
+}

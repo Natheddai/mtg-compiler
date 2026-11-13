@@ -1,0 +1,467 @@
+"""Pipeline: normalise -> overrides -> keywords/patterns -> LLM -> validate ->
+round-trip -> engine check. First stage that fully succeeds wins; anything
+failing any stage is blocked from play. Deterministic, byte-stable output."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+from .version import SCHEMA_VERSION, schema_version_for
+
+
+def slug_id(name: str) -> str:
+    import re
+    s = name.strip().lower()
+    s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")
+    return s or "card"
+
+
+def deterministic_dump(obj: dict | list) -> str:
+    return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def load_overrides(overrides_dir: str | Path | None) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    if not overrides_dir:
+        return out
+    p = Path(overrides_dir)
+    if not p.is_dir():
+        return out
+    for f in sorted(p.glob("*.json")):
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        # Keyed by oracle ID: file stem or embedded oracleId.
+        oid = data.get("oracleId") or f.stem
+        out[oid] = data
+    return out
+
+
+def build_card_dsl(
+    norm: dict,
+    abilities: list[dict],
+    spell: dict | None,
+    modes: dict | None,
+    keywords: list[str],
+    layout: str = "normal",
+    faces: list[dict] | None = None,
+) -> dict:
+    face0 = norm["faces"][0] if norm["faces"] else {}
+    card: dict = {
+        "id": slug_id(norm["name"]),
+        "oracleId": norm["oracle_id"],
+        "name": norm["name"],
+    }
+    if face0.get("mana_cost"):
+        card["manaCost"] = face0["mana_cost"]
+    if face0.get("supertypes"):
+        card["supertypes"] = face0["supertypes"]
+    card["types"] = face0.get("types", ["Creature"])
+    if face0.get("subtypes"):
+        card["subtypes"] = face0["subtypes"]
+    if norm.get("color_identity"):
+        card["colorIdentity"] = norm["color_identity"]
+    for stat in ("power", "toughness", "loyalty"):
+        v = norm.get(stat)
+        if v is not None and str(v).lstrip("-").isdigit():
+            card[stat] = int(v)
+    if face0.get("oracle_text"):
+        card["text"] = face0["oracle_text_raw"] or face0["oracle_text"]
+    if keywords:
+        card["keywords"] = keywords
+    if abilities:
+        card["abilities"] = abilities
+    if spell is not None:
+        card["spell"] = spell
+    if modes is not None:
+        card["modes"] = modes
+    if layout != "normal" or (faces is not None and len(faces) > 1):
+        card["layout"] = layout if layout != "normal" else "mdfc"
+        if faces:
+            card["faces"] = faces
+    return card
+
+
+LAYOUT_MAP = {
+    "split": "split",
+    "flip": "split",
+    "transform": "dfc",
+    "modal_dfc": "mdfc",
+    "adventure": "adventure",
+    "leveler": "normal",
+    "saga": "normal",
+    "class": "normal",
+    "normal": "normal",
+}
+
+
+def compile_one(
+    scry: dict,
+    schema: dict,
+    caps: dict | None,
+    overrides: dict[str, dict] | None = None,
+    cache_dir=None,
+    llm_api_fn=None,
+) -> dict:
+    """Compile one Scryfall object. Returns a result record (never raises)."""
+    from .normalize import normalize_card, is_playable
+    from .keywords import extract_keywords
+    from .patterns import parse_text
+    from .llm import translate_with_llm
+    from .validate import validate_against_schema, semantic_checks
+    from .render import roundtrip_diff
+    from .engine_check import check_card
+
+    oid = scry.get("oracle_id", "")
+    name = scry.get("name", "")
+    # The loaded schema selects the target contract: 0.1 reproduces the
+    # frozen legacy shapes; 0.2 emits the MINOR-bump vocabulary.
+    dsl = schema_version_for(schema)
+
+    # Human overrides outrank ALL pipeline stages (data, not code).
+    if overrides and oid in overrides:
+        ov = overrides[oid]
+        reason = ov.get("_overrideReason", "")
+        card = {k: v for k, v in ov.items() if not k.startswith("_")}
+        file_wrap = {"schemaVersion": dsl, "cards": [card]}
+        schema_errs = validate_against_schema(file_wrap, schema)
+        if schema_errs:
+            return {"oracleId": oid, "name": name, "status": "failed-validation",
+                    "reasons": [f"override invalid: {e}" for e in schema_errs],
+                    "missing": [], "card": None}
+        sem = semantic_checks(card)
+        if sem:
+            return {"oracleId": oid, "name": name, "status": "failed-validation",
+                    "reasons": sem, "missing": [], "card": card}
+        if caps is not None:
+            st, rs = check_card(card, caps)
+            if st == "unsupported":
+                return {"oracleId": oid, "name": name,
+                        "status": "compiled-but-engine-unsupported",
+                        "reasons": rs, "missing": [], "card": card,
+                        "via": f"override: {reason}"}
+        return {"oracleId": oid, "name": name, "status": "compiled",
+                "reasons": [], "missing": [], "card": card,
+                "via": f"override: {reason}"}
+
+    norm = normalize_card(scry)
+    playable, reason = is_playable(scry)
+    if not playable:
+        return {"oracleId": oid, "name": name, "status": "excluded",
+                "reasons": [reason], "missing": [], "card": None}
+
+    # Multi-face cards: schema HAS layout/faces but Phase 1-2 engines mark
+    # them unsupported. Still compile the face data deterministically.
+    raw_layout = str(scry.get("layout", "normal")).lower()
+    layout = LAYOUT_MAP.get(raw_layout, "normal")
+    if len(norm["faces"]) > 1 or layout in ("split", "dfc", "adventure", "mdfc"):
+        faces_dsl = []
+        for f in norm["faces"]:
+            faces_dsl.append({
+                "name": f["name"],
+                **({"manaCost": f["mana_cost"]} if f.get("mana_cost") else {}),
+                "types": f.get("types", ["Creature"]),
+                **({"subtypes": f["subtypes"]} if f.get("subtypes") else {}),
+            })
+        card = build_card_dsl(norm, [], None, None, [], layout=layout, faces=faces_dsl)
+        card["text"] = " // ".join(f.get("oracle_text_raw", "") for f in norm["faces"])
+        status: str = "compiled-but-engine-unsupported"
+        reasons = [f"layout '{layout}' not implemented"]
+        if caps is not None:
+            st, rs = check_card(card, caps)
+            reasons = rs or reasons
+            status = "compiled-but-engine-unsupported"
+        return {"oracleId": oid, "name": name, "status": status,
+                "reasons": reasons, "missing": [], "card": card, "via": "faces"}
+
+    oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
+    abilities, spell, modes, residue, missing = parse_text(oracle_text, dsl)
+    keywords, ward_abs, _, kw_missing = extract_keywords(
+        norm["faces"][0]["sentences"] if norm["faces"] else [])
+    # parse_text already includes keywords + ward abilities; reuse its split:
+    from .normalize import split_sentences
+    from .keywords import extract_keywords as _ek
+    sents = split_sentences(oracle_text)
+    keywords, ward_abs, _, _ = _ek(sents)
+    _abilities, _spell, _modes, _residue, _missing = parse_text(oracle_text, dsl)
+    abilities, spell, modes, residue, missing = _abilities, _spell, _modes, _residue, _missing
+
+    if not residue and not missing:
+        card = build_card_dsl(norm, abilities, spell, modes, keywords)
+        return _finalise(card, oid, name, norm, schema, caps, via="patterns", dsl=dsl)
+
+    # LLM residue stage (offline: needs injected api_fn or warm cache).
+    if residue or missing:
+        llm_result, source = translate_with_llm(
+            oracle_text, schema, card_name=name or "~",
+            cache_dir=cache_dir, api_fn=llm_api_fn)
+        if llm_result is not None and source in ("cache-hit", "api-success"):
+            # LLM output must still pass schema + semantic + round-trip;
+            # it is treated as a full-card proposal, not merged silently.
+            try:
+                card = _card_from_llm(norm, keywords, llm_result)
+            except ValueError as exc:
+                return {"oracleId": oid, "name": name, "status": "failed-validation",
+                        "reasons": [f"llm shape rejected: {exc}"], "missing": missing,
+                        "card": None, "via": f"llm-{source}"}
+            return _finalise(card, oid, name, norm, schema, caps, via=f"llm-{source}", dsl=dsl)
+
+    # No stage fully covered the text: unparseable, record missing constructs.
+    if not missing:
+        missing = [{
+            "construct": "unmatched_text",
+            "oraclePhrase": "; ".join(residue)[:300] or oracle_text[:300],
+            "proposedNodeShape": {"note": "no pattern or LLM covered this sentence"},
+        }]
+    return {"oracleId": oid, "name": name, "status": "unparseable",
+            "reasons": [f"no pattern covered: {r[:120]}" for r in residue] or ["unmatched text"],
+            "missing": missing, "card": None, "residue": residue}
+
+
+def _card_from_llm(norm: dict, keywords: list[str], llm_result: dict) -> dict:
+    """Interpret a cached/successful LLM result as card fragments."""
+    abilities: list[dict] = []
+    spell = None
+    modes = None
+    if "ability" in llm_result and isinstance(llm_result["ability"], dict):
+        abilities = [llm_result["ability"]]
+    elif "abilities" in llm_result and isinstance(llm_result["abilities"], list):
+        abilities = llm_result["abilities"]
+    elif "spell" in llm_result and isinstance(llm_result["spell"], dict):
+        spell = llm_result["spell"]
+    elif "effects" in llm_result and isinstance(llm_result["effects"], list):
+        # Bare effect list -> wrap as spell body (validation decides).
+        spell = {"targets": llm_result.get("targets", "none"),
+                 "effects": llm_result["effects"]}
+    elif llm_result.get("kind") in ("triggered", "activated", "static", "ward"):
+        abilities = [llm_result]
+    elif llm_result.get("node"):
+        spell = {"targets": "none", "effects": [llm_result]}
+    else:
+        raise ValueError(f"unrecognised LLM shape keys {sorted(llm_result)}")
+    return build_card_dsl(norm, abilities, spell, modes, keywords)
+
+
+def _finalise(card: dict, oid: str, name: str, norm: dict,
+              schema: dict, caps: dict | None, via: str, dsl: str = "0.1") -> dict:
+    from .validate import validate_against_schema, semantic_checks
+    from .render import roundtrip_diff
+    from .engine_check import check_card
+
+    file_wrap = {"schemaVersion": dsl, "cards": [card]}
+    schema_errs = validate_against_schema(file_wrap, schema)
+    if schema_errs:
+        return {"oracleId": oid, "name": name, "status": "failed-validation",
+                "reasons": schema_errs, "missing": [], "card": None, "via": via}
+    sem = semantic_checks(card)
+    if sem:
+        return {"oracleId": oid, "name": name, "status": "failed-validation",
+                "reasons": sem, "missing": [], "card": None, "via": via}
+    oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
+    rt = roundtrip_diff(oracle_text, card)
+    review_note = []
+    if rt["divergence"]:
+        review_note = [f"round-trip review: {rt['detail']}"]
+    if caps is not None:
+        st, rs = check_card(card, caps)
+        if st == "unsupported":
+            return {"oracleId": oid, "name": name,
+                    "status": "compiled-but-engine-unsupported",
+                    "reasons": rs + review_note, "missing": [], "card": card, "via": via}
+    return {"oracleId": oid, "name": name, "status": "compiled",
+            "reasons": review_note, "missing": [], "card": card, "via": via}
+
+
+def run_compiler(
+    bulk_cards: list[dict],
+    schema: dict,
+    caps: dict | None,
+    overrides: dict[str, dict] | None = None,
+    cache_dir=None,
+    llm_api_fn=None,
+    decklist_ids: set[str] | None = None,
+    oracle_version: str = "unknown",
+    engine_version: str | None = None,
+) -> dict:
+    """Compile a whole bulk list. Returns {results, coverage, missing_ranking}."""
+    from .normalize import dedupe_by_oracle_id
+
+    if engine_version is None:
+        engine_version = (caps or {}).get("engine", "0.2.0")
+
+    deduped, dupe_count, warnings = dedupe_by_oracle_id(bulk_cards)
+    results: list[dict] = []
+    for scry in sorted(deduped, key=lambda c: (c.get("name", ""), c.get("oracle_id", ""))):
+        results.append(compile_one(scry, schema, caps, overrides, cache_dir, llm_api_fn))
+
+    # Coverage totals (overall; decklist subset computed by oracle id or name).
+    def tally(rows: list[dict]) -> dict:
+        c = Counter(r["status"] for r in rows)
+        return {
+            "total": len(rows),
+            "compiled": c.get("compiled", 0),
+            "compiled-but-engine-unsupported": c.get("compiled-but-engine-unsupported", 0),
+            "failed-validation": c.get("failed-validation", 0),
+            "unparseable": c.get("unparseable", 0),
+            "excluded": c.get("excluded", 0),
+        }
+
+    coverage = {
+        "schemaVersion": schema_version_for(schema),
+        "oracleVersion": oracle_version,
+        "engineVersion": engine_version,
+        "duplicates": dupe_count,
+        "warnings": warnings,
+        "overall": tally(results),
+        "perCard": [
+            {"oracleId": r["oracleId"], "name": r.get("name", ""),
+             "status": r["status"], "reasons": r.get("reasons", []),
+             "via": r.get("via", "")}
+            for r in results
+        ],
+    }
+    if decklist_ids is not None:
+        in_deck = [r for r in results
+                   if r["oracleId"] in decklist_ids or r.get("name") in decklist_ids]
+        coverage["decklist"] = {**tally(in_deck),
+                                "requested": len(decklist_ids),
+                                "matched": len(in_deck)}
+
+    # Missing-nodes ranking: count cards affected per construct.
+    aff: dict[str, dict] = {}
+    for r in results:
+        if r["status"] != "unparseable":
+            continue
+        seen_this_card: set[str] = set()
+        for m in r.get("missing", []):
+            key = m.get("construct", "unknown")
+            if key in seen_this_card:
+                continue
+            seen_this_card.add(key)
+            e = aff.setdefault(key, {"construct": key, "cardsAffected": 0,
+                                     "cards": [], "phrases": [],
+                                     "proposedNodeShape": m.get("proposedNodeShape", {})})
+            e["cardsAffected"] += 1
+            if len(e["cards"]) < 10:
+                e["cards"].append(r.get("name", r["oracleId"]))
+            if len(e["phrases"]) < 5 and m.get("oraclePhrase") not in e["phrases"]:
+                e["phrases"].append(m.get("oraclePhrase", "")[:160])
+    ranking = sorted(aff.values(), key=lambda e: -e["cardsAffected"])
+    return {"results": results, "coverage": coverage, "missing_ranking": ranking}
+
+
+def write_outputs(
+    run: dict,
+    out_dir: str | Path,
+    schema_version: str | None = None,
+) -> dict:
+    """Write per-card DSL files + index + coverage + missing-nodes report.
+
+    Byte-stable: sorted keys, indent 2, trailing newline, cards sorted by id.
+    Only compiled and compiled-but-engine-unsupported cards get DSL files;
+    everything else is blocked from play (recorded in index/coverage only).
+    The stamp defaults to the run's own coverage schemaVersion so card
+    files, index and coverage always agree.
+    """
+    if schema_version is None:
+        schema_version = run["coverage"].get("schemaVersion", SCHEMA_VERSION)
+    out = Path(out_dir)
+    cards_dir = out / "cards"
+    cards_dir.mkdir(parents=True, exist_ok=True)
+    index: list[dict] = []
+    for r in sorted(run["results"], key=lambda x: (x.get("name", ""), x["oracleId"])):
+        entry: dict = {"oracleId": r["oracleId"], "name": r.get("name", ""),
+                       "status": r["status"], "reasons": r.get("reasons", [])}
+        if r["status"] in ("compiled", "compiled-but-engine-unsupported") and r.get("card"):
+            cid = r["card"]["id"]
+            entry["id"] = cid
+            entry["file"] = f"cards/{cid}.json"
+            payload = {"schemaVersion": schema_version, **r["card"]}
+            # schemaVersion first for readability; still byte-stable via manual order:
+            ordered = {"schemaVersion": schema_version}
+            for k in sorted(r["card"]):
+                ordered[k] = r["card"][k]
+            (cards_dir / f"{cid}.json").write_text(
+                deterministic_dump(ordered), encoding="utf-8")
+        index.append(entry)
+    (out / "index.json").write_text(
+        deterministic_dump({"schemaVersion": schema_version, "cards": index}),
+        encoding="utf-8")
+    (out / "coverage.json").write_text(
+        deterministic_dump(run["coverage"]), encoding="utf-8")
+    (out / "missing-nodes.json").write_text(
+        deterministic_dump({"schemaVersion": schema_version,
+                            "ranking": run["missing_ranking"]}),
+        encoding="utf-8")
+    (out / "report.md").write_text(
+        render_report(run["coverage"], run["missing_ranking"]), encoding="utf-8")
+    (out / "missing-nodes.md").write_text(
+        render_missing_report(run["missing_ranking"]), encoding="utf-8")
+    return {"cards": len([e for e in index if "file" in e]), "dir": str(out)}
+
+
+def render_report(coverage: dict, ranking: list[dict]) -> str:
+    lines = [
+        "# Coverage report",
+        "",
+        f"Schema: {coverage.get('schemaVersion')}  "
+        f"Oracle: {coverage.get('oracleVersion')}  "
+        f"Engine: {coverage.get('engineVersion', '0.2.0')}",
+        f"Duplicates dropped: {coverage.get('duplicates', 0)}",
+        "",
+        "## Overall",
+        "",
+        f"- total: {coverage['overall']['total']}",
+        f"- compiled: {coverage['overall']['compiled']}",
+        f"- compiled-but-engine-unsupported: {coverage['overall']['compiled-but-engine-unsupported']}",
+        f"- failed-validation: {coverage['overall']['failed-validation']}",
+        f"- unparseable: {coverage['overall']['unparseable']}",
+        f"- excluded (non-playable): {coverage['overall']['excluded']}",
+        "",
+    ]
+    if "decklist" in coverage:
+        d = coverage["decklist"]
+        lines += ["## Decklist subset", "",
+                  f"- requested: {d['requested']}, matched: {d['matched']}",
+                  f"- compiled: {d['compiled']}",
+                  f"- compiled-but-engine-unsupported: {d['compiled-but-engine-unsupported']}",
+                  f"- failed-validation: {d['failed-validation']}",
+                  f"- unparseable: {d['unparseable']}",
+                  f"- excluded: {d['excluded']}", ""]
+    lines += ["## Per card", ""]
+    for c in coverage["perCard"]:
+        rs = (" — " + "; ".join(c["reasons"][:2])) if c["reasons"] else ""
+        lines.append(f"- [{c['status']}] {c['name'] or c['oracleId']}{rs}")
+    lines += ["", "## Missing constructs (top 10)", ""]
+    for e in ranking[:10]:
+        lines.append(f"- {e['construct']}: {e['cardsAffected']} cards "
+                     f"(e.g. {', '.join(e['cards'][:3])})")
+    if not ranking:
+        lines.append("- none: every unparseable card already itemised above")
+    lines.append("")
+    for w in coverage.get("warnings", [])[:10]:
+        lines.append(f"> {w}")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def render_missing_report(ranking: list[dict]) -> str:
+    lines = ["# Missing-nodes report (ranked by cards affected)", ""]
+    if not ranking:
+        lines.append("No missing constructs: all residue mapped or engine-unsupported.")
+        return "\n".join(lines) + "\n"
+    for i, e in enumerate(ranking, 1):
+        lines.append(f"## {i}. {e['construct']} — {e['cardsAffected']} cards")
+        lines.append(f"Cards: {', '.join(e['cards'])}")
+        for p in e["phrases"]:
+            lines.append(f"Phrase: `{p}`")
+        lines.append("Proposed shape:")
+        lines.append("```json")
+        lines.append(json.dumps(e["proposedNodeShape"], indent=2, sort_keys=True))
+        lines.append("```")
+        lines.append("")
+    return "\n".join(lines)

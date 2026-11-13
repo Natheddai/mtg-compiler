@@ -1,0 +1,229 @@
+"""Normalisation: dedupe, tilde substitution, reminder stripping, face splitting,
+playability filtering. Deterministic; no network."""
+
+from __future__ import annotations
+
+import re
+
+REMINDER_RE = re.compile(r"\([^()]*\)")
+
+EXCLUDED_LAYOUTS = {
+    "token",
+    "double_faced_token",
+    "emblem",
+    "art_series",
+    "planar",
+    "scheme",
+    "vanguard",
+    "augment",
+    "host",
+    "token_creature",
+}
+
+EXCLUDED_SET_TYPES = {"funny", "memorabilia"}
+
+SUPERTYPES = {"Basic", "Legendary", "Snow", "World"}
+KNOWN_TYPES = {
+    "Creature", "Land", "Instant", "Sorcery", "Artifact",
+    "Enchantment", "Planeswalker", "Battle", "Kindred",
+}
+
+
+def substitute_tilde(text: str, name: str) -> str:
+    """Replace occurrences of the card name with ~ for canonical matching."""
+    if not text or not name:
+        return text
+    # Longest-first: full name, then first word for legendary short refs is NOT
+    # substituted (too ambiguous). Only full-name substitution.
+    pattern = re.compile(re.escape(name), re.IGNORECASE)
+    return pattern.sub("~", text)
+
+
+def strip_reminder_text(text: str) -> str:
+    """Remove parenthesised reminder text, retaining keyword identity.
+
+    Example: 'Flying (This creature can't be blocked...)' -> 'Flying.'
+    Collapses leftover double spaces and fixes ' .' -> '.'.
+    """
+    if not text:
+        return text
+    out = REMINDER_RE.sub("", text)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    out = re.sub(r"\s+\.", ".", out)
+    out = re.sub(r"\s+,", ",", out)
+    return out.strip()
+
+
+def split_sentences(text: str) -> list[str]:
+    """Split oracle text into sentences on period boundaries.
+
+    Keeps Mana-ability colons intact. Handles '—' modal separators by
+    keeping them inside sentences; bullet '•' items are split separately.
+    """
+    if not text:
+        return []
+    # Normalise whitespace/newlines (Scryfall uses \n between paragraphs).
+    t = text.replace("\r\n", "\n").replace("\r", "\n")
+    # Bulleted modal options: split on • first.
+    if "•" in t:
+        parts: list[str] = []
+        for chunk in t.split("•"):
+            chunk = chunk.strip(" \n")
+            if chunk:
+                parts.extend(split_sentences(chunk))
+        return [p for p in parts if p]
+    # Split on '. ' and '.\n', keep the period.
+    raw = re.split(r"\.\s+", t.strip())
+    out: list[str] = []
+    for i, r in enumerate(raw):
+        r = r.strip()
+        if not r:
+            continue
+        if not r.endswith("."):
+            r += "."
+        out.append(r)
+    return out
+
+
+def parse_type_line(type_line: str) -> tuple[list[str], list[str], list[str]]:
+    """Parse 'Legendary Creature — Bear' into (supertypes, types, subtypes)."""
+    if not type_line:
+        return [], [], []
+    # Split on em-dash / en-dash / '--' / ' - '.
+    main, _, sub = type_line.partition("—")
+    if not sub:
+        main, _, sub = type_line.partition("--")
+    left = main.strip().split()
+    supertypes = [w for w in left if w in SUPERTYPES]
+    types = [w for w in left if w in KNOWN_TYPES]
+    # Unknown leftovers that are capitalised are treated as types (future-proof,
+    # validation will flag truly unknown ones via engine check, not here).
+    for w in left:
+        if w not in supertypes and w not in types and w not in ("—", "-", "//"):
+            # e.g. 'Tribal', 'Host' — keep as type so downstream can mark unsupported.
+            types.append(w)
+    subtypes: list[str] = []
+    if sub:
+        # '//' separates faces; caller handles faces, but be tolerant.
+        sub = sub.split("//")[0]
+        subtypes = [w for w in sub.strip().split() if w]
+    return supertypes, types, subtypes
+
+
+def is_playable(scry: dict) -> tuple[bool, str]:
+    """Decide whether a Scryfall object is a playable card.
+
+    Returns (playable, reason). Non-playable objects are excluded from the
+    run and counted in the report (un-sets, tokens, art cards, etc.).
+    """
+    layout = str(scry.get("layout", "normal")).lower()
+    if layout in EXCLUDED_LAYOUTS:
+        return False, f"excluded layout '{layout}'"
+    if "Token" in str(scry.get("type_line", "")):
+        return False, "excluded Token type_line"
+    set_type = str(scry.get("set_type", "")).lower()
+    if set_type in EXCLUDED_SET_TYPES:
+        return False, f"excluded set_type '{set_type}'"
+    if str(scry.get("set", "")).lower() in {"ugl", "unh", "ust", "und", "unf"}:
+        return False, f"excluded un-set '{scry.get('set')}'"
+    if scry.get("object") == "token":
+        return False, "excluded token object"
+    if scry.get("card_faces") and layout in EXCLUDED_LAYOUTS:
+        return False, f"excluded face layout '{layout}'"
+    games = scry.get("games")
+    if games is not None and not games:
+        return False, "excluded non-playable (no games)"
+    return True, ""
+
+
+def dedupe_by_oracle_id(cards: list[dict]) -> tuple[list[dict], int, list[str]]:
+    """Dedupe Scryfall objects by oracle_id, keeping the first occurrence.
+
+    Returns (deduped, duplicate_count, warnings). Reprints with changed
+    oracle text are keyed by oracle_id; a text mismatch across duplicates is
+    recorded as a warning (oracle version drift).
+    """
+    seen: dict[str, dict] = {}
+    warnings: list[str] = []
+    dupes = 0
+    for c in cards:
+        oid = c.get("oracle_id") or c.get("oracleId") or c.get("id") or ""
+        if not oid:
+            continue
+        if oid in seen:
+            dupes += 1
+            prev = (seen[oid].get("oracle_text") or "")[:120]
+            cur = (c.get("oracle_text") or "")[:120]
+            if prev != cur:
+                warnings.append(
+                    f"oracle text drift for oracle_id {oid}: "
+                    f"keeping first, ignoring reprint variant"
+                )
+            continue
+        seen[oid] = c
+    return list(seen.values()), dupes, warnings
+
+
+def normalize_faces(scry: dict) -> list[dict]:
+    """Return one face-dict per face: {name, mana_cost, type_line, oracle_text}."""
+    faces = scry.get("card_faces")
+    if isinstance(faces, list) and faces:
+        out = []
+        for f in faces:
+            out.append(
+                {
+                    "name": f.get("name", scry.get("name", "")),
+                    "mana_cost": f.get("mana_cost", ""),
+                    "type_line": f.get("type_line", ""),
+                    "oracle_text": f.get("oracle_text", ""),
+                }
+            )
+        return out
+    return [
+        {
+            "name": scry.get("name", ""),
+            "mana_cost": scry.get("mana_cost", ""),
+            "type_line": scry.get("type_line", ""),
+            "oracle_text": scry.get("oracle_text", ""),
+        }
+    ]
+
+
+def normalize_card(scry: dict) -> dict:
+    """Normalise one Scryfall object into compiler-internal form."""
+    faces_raw = normalize_faces(scry)
+    faces = []
+    for f in faces_raw:
+        raw_text = f.get("oracle_text", "") or ""
+        tilde = substitute_tilde(raw_text, f.get("name", ""))
+        tilde = substitute_tilde(tilde, scry.get("name", ""))
+        stripped = strip_reminder_text(tilde)
+        sup, typ, sub = parse_type_line(f.get("type_line", ""))
+        faces.append(
+            {
+                "name": f.get("name", ""),
+                "mana_cost": f.get("mana_cost", ""),
+                "supertypes": sup,
+                "types": typ,
+                "subtypes": sub,
+                "oracle_text_raw": raw_text,
+                "oracle_text": stripped,
+                "sentences": split_sentences(stripped),
+            }
+        )
+    playable, reason = is_playable(scry)
+    return {
+        "oracle_id": scry.get("oracle_id", ""),
+        "name": scry.get("name", ""),
+        "mana_cost": scry.get("mana_cost", ""),
+        "color_identity": scry.get("color_identity", []),
+        "power": scry.get("power"),
+        "toughness": scry.get("toughness"),
+        "loyalty": scry.get("loyalty"),
+        "layout": scry.get("layout", "normal"),
+        "set": scry.get("set", ""),
+        "set_type": scry.get("set_type", ""),
+        "playable": playable,
+        "exclude_reason": reason,
+        "faces": faces,
+    }

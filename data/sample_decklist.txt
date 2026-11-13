@@ -1,0 +1,15 @@
+# Sample decklist: one line per card (oracle ID or exact name).
+# Lines starting with # are comments. Restricts the coverage decklist subset.
+
+plains-test-001
+divination-test-001
+murder-test-001
+cancel-test-001
+rune-mare-test-001
+sage-owl-test-001
+Loyal Squire
+Dusk Rogue
+Lightning Bolt
+Glorious Anthem
+Healing Salve
+Colossal Dreadmaw

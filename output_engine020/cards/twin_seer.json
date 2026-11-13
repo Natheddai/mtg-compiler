@@ -1,0 +1,49 @@
+{
+  "abilities": [
+    {
+      "effects": [
+        {
+          "count": 1,
+          "node": "draw",
+          "target": "you"
+        }
+      ],
+      "kind": "triggered",
+      "trigger": {
+        "on": "entersBattlefield",
+        "scope": "self"
+      }
+    },
+    {
+      "effects": [
+        {
+          "count": 1,
+          "node": "draw",
+          "target": "you"
+        }
+      ],
+      "kind": "triggered",
+      "trigger": {
+        "on": "entersBattlefield",
+        "scope": "self"
+      }
+    }
+  ],
+  "colorIdentity": [
+    "U"
+  ],
+  "id": "twin_seer",
+  "manaCost": "{2}{U}",
+  "name": "Twin Seer",
+  "oracleId": "twin-seer-test-001",
+  "power": 2,
+  "schemaVersion": "0.1",
+  "subtypes": [
+    "Wizard"
+  ],
+  "text": "When Twin Seer enters the battlefield, draw a card. When Twin Seer enters the battlefield, draw a card.",
+  "toughness": 2,
+  "types": [
+    "Creature"
+  ]
+}

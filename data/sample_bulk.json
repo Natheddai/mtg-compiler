@@ -1,0 +1,1142 @@
+{
+  "object": "list",
+  "updated_at": "2026-11-11",
+  "data": [
+    {
+      "oracle_id": "plains-test-001",
+      "name": "Plains",
+      "mana_cost": "",
+      "type_line": "Basic Land — Plains",
+      "oracle_text": "{T}: Add {W}.",
+      "color_identity": [
+        "W"
+      ],
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "island-test-001",
+      "name": "Island",
+      "mana_cost": "",
+      "type_line": "Basic Land — Island",
+      "oracle_text": "{T}: Add {U}.",
+      "color_identity": [
+        "U"
+      ],
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "swamp-test-001",
+      "name": "Swamp",
+      "mana_cost": "",
+      "type_line": "Basic Land — Swamp",
+      "oracle_text": "{T}: Add {B}.",
+      "color_identity": [
+        "B"
+      ],
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "mountain-test-001",
+      "name": "Mountain",
+      "mana_cost": "",
+      "type_line": "Basic Land — Mountain",
+      "oracle_text": "{T}: Add {R}.",
+      "color_identity": [
+        "R"
+      ],
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "forest-test-001",
+      "name": "Forest",
+      "mana_cost": "",
+      "type_line": "Basic Land — Forest",
+      "oracle_text": "{T}: Add {G}.",
+      "color_identity": [
+        "G"
+      ],
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "wastes-test-001",
+      "name": "Wastes",
+      "mana_cost": "",
+      "type_line": "Basic Land",
+      "oracle_text": "{T}: Add {C}.",
+      "color_identity": [],
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "grizzly-test-001",
+      "name": "Grizzly Bears",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Bear",
+      "oracle_text": "",
+      "color_identity": [
+        "G"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "rune-mare-test-001",
+      "name": "Rune Mare",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Horse",
+      "oracle_text": "When Rune Mare enters the battlefield, draw a card.",
+      "color_identity": [
+        "W"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "sage-owl-test-001",
+      "name": "Sage Owl",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Bird",
+      "oracle_text": "Flying. When Sage Owl enters the battlefield, draw a card.",
+      "color_identity": [
+        "U"
+      ],
+      "power": "1",
+      "toughness": "1",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "divination-test-001",
+      "name": "Divination",
+      "mana_cost": "{2}{U}",
+      "type_line": "Sorcery",
+      "oracle_text": "Draw two cards.",
+      "color_identity": [
+        "U"
+      ],
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "murder-test-001",
+      "name": "Murder",
+      "mana_cost": "{1}{B}{B}",
+      "type_line": "Instant",
+      "oracle_text": "Destroy target creature.",
+      "color_identity": [
+        "B"
+      ],
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "cancel-test-001",
+      "name": "Cancel",
+      "mana_cost": "{1}{U}{U}",
+      "type_line": "Instant",
+      "oracle_text": "Counter target spell.",
+      "color_identity": [
+        "U"
+      ],
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "ashen-giant-test-001",
+      "name": "Ashen Giant",
+      "mana_cost": "{3}{R}",
+      "type_line": "Legendary Creature — Giant",
+      "oracle_text": "",
+      "color_identity": [
+        "R"
+      ],
+      "power": "4",
+      "toughness": "4",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "twin-seer-test-001",
+      "name": "Twin Seer",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Wizard",
+      "oracle_text": "When Twin Seer enters the battlefield, draw a card. When Twin Seer enters the battlefield, draw a card.",
+      "color_identity": [
+        "U"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "frail-mite-test-001",
+      "name": "Frail Mite",
+      "mana_cost": "{G}",
+      "type_line": "Creature — Insect",
+      "oracle_text": "",
+      "color_identity": [
+        "G"
+      ],
+      "power": "1",
+      "toughness": "0",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "memoricide-dummy-test-001",
+      "name": "Colossal Dreadmaw",
+      "mana_cost": "{4}{G}{G}",
+      "type_line": "Creature — Dinosaur",
+      "oracle_text": "",
+      "color_identity": [
+        "G"
+      ],
+      "power": "6",
+      "toughness": "6",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "mire-imp-test-001",
+      "name": "Mire Imp",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Imp",
+      "oracle_text": "When Mire Imp dies, draw a card.",
+      "color_identity": [
+        "B"
+      ],
+      "power": "1",
+      "toughness": "1",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "sky-drake-test-001",
+      "name": "Sky Drake",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Drake",
+      "oracle_text": "Flying.",
+      "color_identity": [
+        "U"
+      ],
+      "power": "2",
+      "toughness": "1",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "giant-spider-test-001",
+      "name": "Giant Spider",
+      "mana_cost": "{3}{G}",
+      "type_line": "Creature — Spider",
+      "oracle_text": "Reach.",
+      "color_identity": [
+        "G"
+      ],
+      "power": "2",
+      "toughness": "4",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "first-blade-test-001",
+      "name": "First Blade",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Soldier",
+      "oracle_text": "First strike.",
+      "color_identity": [
+        "W"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "twin-axe-test-001",
+      "name": "Twin Axe",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Warrior",
+      "oracle_text": "Double strike.",
+      "color_identity": [
+        "R"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "venom-snake-test-001",
+      "name": "Venom Snake",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Snake",
+      "oracle_text": "Deathtouch.",
+      "color_identity": [
+        "B"
+      ],
+      "power": "1",
+      "toughness": "1",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "trample-beast-test-001",
+      "name": "Trample Beast",
+      "mana_cost": "{4}{G}",
+      "type_line": "Creature — Beast",
+      "oracle_text": "Trample.",
+      "color_identity": [
+        "G"
+      ],
+      "power": "4",
+      "toughness": "4",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "soul-warden-test-001",
+      "name": "Soul Warden",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Cleric",
+      "oracle_text": "Lifelink.",
+      "color_identity": [
+        "W"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "vigilant-guard-test-001",
+      "name": "Vigilant Guard",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Soldier",
+      "oracle_text": "Vigilance.",
+      "color_identity": [
+        "W"
+      ],
+      "power": "2",
+      "toughness": "3",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "swift-goblin-test-001",
+      "name": "Swift Goblin",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Goblin",
+      "oracle_text": "Haste.",
+      "color_identity": [
+        "R"
+      ],
+      "power": "3",
+      "toughness": "1",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "sneak-thief-test-001",
+      "name": "Sneak Thief",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Rogue",
+      "oracle_text": "Menace.",
+      "color_identity": [
+        "B"
+      ],
+      "power": "3",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "pacifist-wall-test-001",
+      "name": "Pacifist Wall",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Wall",
+      "oracle_text": "Defender.",
+      "color_identity": [
+        "U"
+      ],
+      "power": "0",
+      "toughness": "4",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "adamant-golem-test-001",
+      "name": "Adamant Golem",
+      "mana_cost": "{3}{W}",
+      "type_line": "Creature — Golem",
+      "oracle_text": "Indestructible.",
+      "color_identity": [
+        "W"
+      ],
+      "power": "3",
+      "toughness": "3",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "shroud-elf-test-001",
+      "name": "Shroud Elf",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Elf",
+      "oracle_text": "Hexproof.",
+      "color_identity": [
+        "G"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "ward-mage-test-001",
+      "name": "Ward Mage",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Wizard",
+      "oracle_text": "Ward {2}.",
+      "color_identity": [
+        "U"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "flash-spirit-test-001",
+      "name": "Flash Spirit",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Spirit",
+      "oracle_text": "Flash.",
+      "color_identity": [
+        "U"
+      ],
+      "power": "2",
+      "toughness": "1",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "fleeing-scout-test-001",
+      "name": "Fleeing Scout",
+      "mana_cost": "{2}",
+      "type_line": "Creature — Scout",
+      "oracle_text": "When Fleeing Scout leaves the battlefield, draw a card.",
+      "color_identity": [],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "war-herald-test-001",
+      "name": "War Herald",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Human",
+      "oracle_text": "Whenever War Herald attacks, draw a card.",
+      "color_identity": [
+        "R"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "dawn-priest-test-001",
+      "name": "Dawn Priest",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Cleric",
+      "oracle_text": "At the beginning of each upkeep, you gain 1 life.",
+      "color_identity": [
+        "W"
+      ],
+      "power": "1",
+      "toughness": "3",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "dusk-rogue-test-001",
+      "name": "Dusk Rogue",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Rogue",
+      "oracle_text": "Whenever Dusk Rogue attacks, draw a card at end of turn.",
+      "color_identity": [
+        "B"
+      ],
+      "power": "2",
+      "toughness": "1",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "loyal-squire-test-001",
+      "name": "Loyal Squire",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Human",
+      "oracle_text": "When Loyal Squire enters the battlefield, if you control a Bear, draw a card.",
+      "color_identity": [
+        "W"
+      ],
+      "power": "2",
+      "toughness": "1",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "blood-scribe-test-001",
+      "name": "Blood Scribe",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Vampire",
+      "oracle_text": "Whenever Blood Scribe deals damage, draw a card.",
+      "color_identity": [
+        "B"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "anthem-bearer-test-001",
+      "name": "Anthem Bearer",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Soldier",
+      "oracle_text": "Other creatures you control get +1/+1.",
+      "color_identity": [
+        "W"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "omen-heron-test-001",
+      "name": "Omen Heron",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Bird",
+      "oracle_text": "At the beginning of each end step, draw a card. Whenever you draw a card, you gain 1 life.",
+      "color_identity": [
+        "U"
+      ],
+      "power": "1",
+      "toughness": "3",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "bolt-001",
+      "name": "Lightning Bolt",
+      "mana_cost": "{R}",
+      "type_line": "Instant",
+      "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+      "color_identity": [
+        "R"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "salve-001",
+      "name": "Healing Salve",
+      "mana_cost": "{W}",
+      "type_line": "Instant",
+      "oracle_text": "Choose one — • You gain 3 life. • Destroy target creature.",
+      "color_identity": [
+        "W"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "fireball-001",
+      "name": "Fireball",
+      "mana_cost": "{X}{R}",
+      "type_line": "Sorcery",
+      "oracle_text": "Fireball deals X damage to any target.",
+      "color_identity": [
+        "R"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "kicker-001",
+      "name": "Kicker Elf",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Elf",
+      "oracle_text": "Kicker {2}{G}.",
+      "color_identity": [
+        "G"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "wknight-001",
+      "name": "White Knight",
+      "mana_cost": "{W}{W}",
+      "type_line": "Creature — Human Knight",
+      "oracle_text": "First strike. Protection from black.",
+      "color_identity": [
+        "W"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "cruel-001",
+      "name": "Cruel Edict Shape",
+      "mana_cost": "{1}{B}",
+      "type_line": "Sorcery",
+      "oracle_text": "Each opponent loses 2 life.",
+      "color_identity": [
+        "B"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "growth-001",
+      "name": "Giant Growth",
+      "mana_cost": "{G}",
+      "type_line": "Instant",
+      "oracle_text": "Target creature gets +3/+3 until end of turn.",
+      "color_identity": [
+        "G"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "unsummon-001",
+      "name": "Unsummon",
+      "mana_cost": "{U}",
+      "type_line": "Instant",
+      "oracle_text": "Return target creature to its owner's hand.",
+      "color_identity": [
+        "U"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "alarm-001",
+      "name": "Raise the Alarm",
+      "mana_cost": "{1}{W}",
+      "type_line": "Instant",
+      "oracle_text": "Create two 1/1 Soldier creature tokens.",
+      "color_identity": [
+        "W"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "anthem-001",
+      "name": "Glorious Anthem",
+      "mana_cost": "{1}{W}{W}",
+      "type_line": "Enchantment",
+      "oracle_text": "Creatures you control get +1/+1.",
+      "color_identity": [
+        "W"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "guardian-001",
+      "name": "Fierce Guardianship",
+      "mana_cost": "{2}{U}",
+      "type_line": "Instant",
+      "oracle_text": "If you control a commander, counter target spell.",
+      "color_identity": [
+        "U"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "regen-001",
+      "name": "Regenerate Shape",
+      "mana_cost": "{1}{G}",
+      "type_line": "Instant",
+      "oracle_text": "If ~ would die, exile it instead.",
+      "color_identity": [
+        "G"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "howl-001",
+      "name": "Howlpack Hunger",
+      "mana_cost": "{1}{G}",
+      "type_line": "Instant",
+      "oracle_text": "Put a +1/+1 counter on target creature.",
+      "color_identity": [
+        "G"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "prey-001",
+      "name": "Prey Upon",
+      "mana_cost": "{G}",
+      "type_line": "Sorcery",
+      "oracle_text": "Target creature you control fights target creature you don't control.",
+      "color_identity": [
+        "G"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "tutor-001",
+      "name": "Demonic Tutor",
+      "mana_cost": "{1}{B}",
+      "type_line": "Sorcery",
+      "oracle_text": "Search your library for a card, put that card into your hand, then shuffle.",
+      "color_identity": [
+        "B"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "frost-001",
+      "name": "Frost Breath",
+      "mana_cost": "{2}{U}",
+      "type_line": "Instant",
+      "oracle_text": "Tap up to two target creatures.",
+      "color_identity": [
+        "U"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "wrath-001",
+      "name": "Wrath of God",
+      "mana_cost": "{2}{W}{W}",
+      "type_line": "Sorcery",
+      "oracle_text": "Destroy all creatures.",
+      "color_identity": [
+        "W"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "stroke-001",
+      "name": "Stroke of Genius",
+      "mana_cost": "{X}{2}{U}",
+      "type_line": "Instant",
+      "oracle_text": "Target player draws X cards.",
+      "color_identity": [
+        "U"
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "delver-001",
+      "name": "Delver of Secrets",
+      "mana_cost": "{U}",
+      "type_line": "Creature — Human Wizard",
+      "oracle_text": "At the beginning of your upkeep, look at the top card of your library.",
+      "color_identity": [
+        "U"
+      ],
+      "power": "1",
+      "toughness": "1",
+      "layout": "transform",
+      "card_faces": [
+        {
+          "name": "Delver of Secrets",
+          "mana_cost": "{U}",
+          "type_line": "Creature — Human Wizard",
+          "oracle_text": "At the beginning of your upkeep, look at the top card of your library."
+        },
+        {
+          "name": "Insectile Aberration",
+          "mana_cost": "",
+          "type_line": "Creature — Human Insect",
+          "oracle_text": "Flying."
+        }
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "borrower-001",
+      "name": "Brazen Borrower",
+      "mana_cost": "{1}{U}{U}",
+      "type_line": "Creature — Faerie Rogue",
+      "oracle_text": "Flash. Flying.",
+      "color_identity": [
+        "U"
+      ],
+      "power": "3",
+      "toughness": "1",
+      "layout": "adventure",
+      "card_faces": [
+        {
+          "name": "Brazen Borrower",
+          "mana_cost": "{1}{U}{U}",
+          "type_line": "Creature — Faerie Rogue",
+          "oracle_text": "Flash. Flying."
+        },
+        {
+          "name": "Petty Theft",
+          "mana_cost": "{1}{U}",
+          "type_line": "Instant — Adventure",
+          "oracle_text": "Return target creature to its owner's hand."
+        }
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "fireice-001",
+      "name": "Fire // Ice",
+      "mana_cost": "{1}{R} // {1}{U}",
+      "type_line": "Instant // Instant",
+      "oracle_text": "Fire deals 2 damage to any target. // Tap target permanent.",
+      "layout": "split",
+      "card_faces": [
+        {
+          "name": "Fire",
+          "mana_cost": "{1}{R}",
+          "type_line": "Instant",
+          "oracle_text": "Fire deals 2 damage to any target."
+        },
+        {
+          "name": "Ice",
+          "mana_cost": "{1}{U}",
+          "type_line": "Instant",
+          "oracle_text": "Tap target permanent."
+        }
+      ],
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "token-001",
+      "name": "Goblin Token",
+      "mana_cost": "",
+      "type_line": "Token Creature — Goblin",
+      "oracle_text": "Haste.",
+      "layout": "token",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "unset-001",
+      "name": "Silly Squirrel",
+      "mana_cost": "{G}",
+      "type_line": "Creature — Squirrel",
+      "oracle_text": "Haste.",
+      "set": "ust",
+      "set_type": "funny",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "art-001",
+      "name": "Plains Art Card",
+      "mana_cost": "",
+      "type_line": "Card",
+      "oracle_text": "",
+      "layout": "art_series",
+      "set": "neo",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "sac-001",
+      "name": "Sac Outlet",
+      "mana_cost": "{B}",
+      "type_line": "Creature — Imp",
+      "oracle_text": "Sacrifice a creature: You gain 1 life.",
+      "color_identity": [
+        "B"
+      ],
+      "power": "1",
+      "toughness": "1",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    },
+    {
+      "oracle_id": "goyf-001",
+      "name": "Morphic Goyf",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Lhurgoyf",
+      "oracle_text": "When Morphic Goyf enters the battlefield, draw a card.",
+      "color_identity": [
+        "G"
+      ],
+      "power": "*",
+      "toughness": "*",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    }
+  ]
+}

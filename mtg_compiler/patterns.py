@@ -1,0 +1,861 @@
+"""Pattern parser: sentence-level data-driven patterns producing DSL nodes.
+
+Each pattern is DATA (dict) with its own test and sample cards (see
+tests/test_patterns.py and tests/golden/golden_100.json). The parser never
+guesses: a sentence matching no pattern is residue. Residue goes to the
+LLM stage (offline, cached) or becomes unparseable with a missing-node
+record. Partial abilities are never emitted.
+"""
+
+from __future__ import annotations
+
+import re
+
+NUMBER_WORDS: dict[str, int] = {
+    "a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4,
+    "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+}
+
+
+def parse_count(token: str) -> int | None:
+    token = token.strip().lower()
+    if token in NUMBER_WORDS:
+        return NUMBER_WORDS[token]
+    if token == "a card":
+        return 1
+    m = re.match(r"^(\d+)$", token)
+    if m:
+        return int(m.group(1))
+    m = re.match(r"^(\d+)\s+cards?$", token)
+    if m:
+        return int(m.group(1))
+    if token in ("a card", "two cards", "three cards"):
+        return {"a card": 1, "two cards": 2, "three cards": 3}[token]
+    return None
+
+
+def subtype_to_perm_id(subtype_phrase: str) -> str:
+    """Map 'a Bear' / 'an Elf' to a canonical permanent id ('bear')."""
+    s = subtype_phrase.strip().lower()
+    s = re.sub(r"^(a|an)\s+", "", s)
+    s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")
+    return s or "unknown"
+
+
+PATTERNS: list[dict] = [
+    {
+        "id": "P001_land_mana",
+        "description": "{T}: Add {color}. -> activated tap->addMana",
+        "regex": r"^\{T\}: Add \{([WUBRGC])\}\.$",
+        "kind": "activated",
+        "samples": ["Plains", "Island"],
+    },
+    {
+        "id": "P002_draw_spell",
+        "description": "Draw N cards. -> spell draw you N",
+        "regex": r"^Draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "kind": "spell",
+        "samples": ["Divination"],
+    },
+    {
+        "id": "P003_destroy",
+        "description": "Destroy target creature. -> spell destroy",
+        "regex": r"^Destroy target creature\.$",
+        "kind": "spell",
+        "samples": ["Murder"],
+    },
+    {
+        "id": "P004_counter",
+        "description": "Counter target spell. -> spell counter",
+        "regex": r"^Counter target spell\.$",
+        "kind": "spell",
+        "samples": ["Cancel"],
+    },
+    {
+        "id": "P005_gainlife_spell",
+        "description": "You gain N life. -> spell gainLife you N",
+        "regex": r"^You gain (\d+|one|two|three) life\.$",
+        "kind": "spell",
+        "samples": ["Healing Salve (gain part)"],
+    },
+    {
+        "id": "P006_etb_draw",
+        "description": "When ~ enters the battlefield, draw N. -> triggered ETB",
+        "regex": r"^(When|Whenever) ~ enters the battlefield, draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "kind": "triggered",
+        "samples": ["Rune Mare", "Sage Owl"],
+    },
+    {
+        "id": "P007_dies_draw",
+        "description": "When ~ dies, draw N.",
+        "regex": r"^(When|Whenever) ~ dies, draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "kind": "triggered",
+        "samples": ["Mire Imp"],
+    },
+    {
+        "id": "P008_leaves_draw",
+        "description": "When ~ leaves the battlefield, draw N.",
+        "regex": r"^(When|Whenever) ~ leaves the battlefield, draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "kind": "triggered",
+        "samples": ["Fleeing Scout"],
+    },
+    {
+        "id": "P009_attacks_draw",
+        "description": "Whenever ~ attacks, draw N.",
+        "regex": r"^Whenever ~ attacks, draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "kind": "triggered",
+        "samples": ["War Herald"],
+    },
+    {
+        "id": "P010_dealsdamage_draw",
+        "description": "Whenever ~ deals damage, draw N.",
+        "regex": r"^Whenever ~ deals damage, draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "kind": "triggered",
+        "samples": ["Blood Scribe"],
+    },
+    {
+        "id": "P011_upkeep_gain",
+        "description": "At the beginning of each upkeep, you gain N life.",
+        "regex": r"^At the beginning of (each|your) upkeep, you gain (\d+|one|two|three) life\.$",
+        "kind": "triggered",
+        "samples": ["Dawn Priest"],
+    },
+    {
+        "id": "P012_endstep_draw",
+        "description": "At the beginning of each end step, draw N.",
+        "regex": r"^At the beginning of (each|your) end step, draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "kind": "triggered",
+        "samples": ["Omen Heron (part 1)"],
+    },
+    {
+        "id": "P013_draw_gain",
+        "description": "Whenever you draw a card, you gain N life.",
+        "regex": r"^Whenever you draw a card, you gain (\d+|one|two|three) life\.$",
+        "kind": "triggered",
+        "samples": ["Omen Heron (part 2)"],
+    },
+    {
+        "id": "P014_anthem",
+        "description": "Other creatures you control get +P/+T.",
+        "regex": r"^Other creatures you control get \+(\d+)/\+(\d+)\.$",
+        "kind": "static",
+        "samples": ["Anthem Bearer", "Glorious Anthem"],
+    },
+    {
+        "id": "P015_intervening_controls",
+        "description": "When ~ ETB, if you control a X, draw N. -> interveningIf controls",
+        "regex": r"^(When|Whenever) ~ enters the battlefield, if you control (a|an) ([A-Za-z][A-Za-z ]*?), draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "regex02": r"^(When|Whenever) ~ enters the battlefield, if you control (a|an) ((?!commander\b)[A-Za-z][A-Za-z ]*?), draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "kind": "triggered_if",
+        "samples": ["Loyal Squire"],
+    },
+    {
+        "id": "P016_delayed_endstep",
+        "description": "Whenever ~ attacks, draw N at end of turn. -> delayUntil endStep",
+        "regex": r"^Whenever ~ attacks, draw (a card|one card|two cards|three cards|\d+ cards?) at (end of turn|the beginning of the next end step)\.$",
+        "kind": "triggered_delayed",
+        "samples": ["Dusk Rogue"],
+    },
+    {
+        "id": "P017_lose_life_opponents",
+        "description": "Each opponent loses N life. -> loseLife eachOpponent (engine-unsupported)",
+        "regex": r"^Each opponent loses (\d+|one|two|three) life\.$",
+        "kind": "spell_loselife",
+        "samples": ["Blood Artist trigger part"],
+    },
+    {
+        "id": "P018_damage_spell",
+        "description": "~ deals N damage to ... -> damage (engine-unsupported)",
+        "regex": r"^~ deals (\d+) damage to (any target|target creature|target player|target opponent)\.$",
+        "kind": "spell_damage",
+        "samples": ["Lightning Bolt shape"],
+    },
+    {
+        "id": "P019_token",
+        "description": "Create N token(s) -> createToken (engine-unsupported)",
+        "regex": r"^Create (a|an|one|two|three|\d+) (\d+/\d+) ([A-Za-z]+) creature tokens?(?: with ([a-z ]+))?\.$",
+        "kind": "spell_token",
+        "samples": ["Raise the Alarm shape"],
+    },
+    {
+        "id": "P020_counters",
+        "description": "Put N +1/+1 counters ... -> addCounters (engine-unsupported)",
+        "regex": r"^Put (a|an|one|two|three|\d+) \+1/\+1 counters? on (target creature|~)\.$",
+        "kind": "spell_counters",
+        "samples": [" Hunger of the Howlpack shape"],
+    },
+    {
+        "id": "P021_movezone",
+        "description": "Return/Exile ... -> moveZone (engine-unsupported)",
+        "regex": r"^(Return|Exile) target creature (to its owner's hand|with mana value \d+ or less)\.$",
+        "kind": "spell_movezone",
+        "samples": ["Unsummon shape"],
+    },
+    {
+        "id": "P022_modal",
+        "description": "Choose one — ... -> modes (engine-unsupported)",
+        "regex": r"^Choose one —",
+        "kind": "modal",
+        "samples": ["Charm cycle"],
+    },
+    {
+        "id": "P023_until_eot_team",
+        "description": "Creatures you control get +P/+T until end of turn. (engine-unsupported per Phase-2)",
+        "regex": r"^Creatures you control get \+(\d+)/\+(\d+) until end of turn\.$",
+        "kind": "static_eot",
+        "samples": ["Glorious Anthem variant"],
+    },
+    {
+        "id": "P024_anthem_yours",
+        "description": "Creatures you control get +P/+T. (enchantment anthem)",
+        "regex": r"^Creatures you control get \+(\d+)/\+(\d+)\.$",
+        "kind": "static_eot",
+        "samples": ["Glorious Anthem (true text)"],
+    },
+    {
+        "id": "P025_destroy_all",
+        "description": "Destroy all creatures. -> spell destroyAll (0.2+)",
+        "regex": r"^Destroy all creatures\.$",
+        "kind": "spell_destroyall",
+        "samples": ["Wrath of God"],
+        "since": "0.2",
+    },
+    {
+        "id": "P026_commander_trigger",
+        "description": "ETB, if you control a commander, draw N. -> triggered interveningIf controlsCommander (0.2+)",
+        "regex": r"^(When|Whenever) ~ enters the battlefield, if you control (a|an|your) commander, draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "kind": "triggered_commander",
+        "samples": ["Fierce Cub"],
+        "since": "0.2",
+    },
+    {
+        "id": "P027_replacement_dies_exile",
+        "description": "If ~ would die, exile it instead. -> replacement dies/self/moveZone-exile (0.2+)",
+        "regex": r"^If ~ would die, exile it instead\.$",
+        "kind": "replacement",
+        "samples": ["Regenerate Shape"],
+        "since": "0.2",
+    },
+]
+
+# Missing-construct detectors: schema has NO node for these -> unparseable.
+MISSING_PATTERNS: list[dict] = [
+    {
+        "id": "M01_x_cost",
+        "regex": r"\bX\b",
+        "construct": "variable_x",
+        "proposedNodeShape": {
+            "param": "xAmount",
+            "params": {"x": "integer-or-variable"},
+            "note": "needs variable/X cost + amount binding on costs and effects",
+        },
+    },
+    {
+        "id": "M02_kicker",
+        "regex": r"\bKicker\b",
+        "construct": "additional_cost_kicker",
+        "proposedNodeShape": {
+            "cost": "additionalCost",
+            "params": {"kind": "kicker", "amount": "{...}"},
+        },
+    },
+    {
+        "id": "M03_replacement",
+        "regex": r"\binstead\b",
+        "regex02": r"\A(?!If ~ would die, exile it instead\.\Z).*\binstead\b",
+        "construct": "replacement_effect",
+        "proposedNodeShape": {
+            "node": "replaceEvent",
+            "params": {"original": "<event>", "replacement": "<effect>"},
+        },
+    },
+    {
+        "id": "M04_would_replacement",
+        "regex": r"\bwould\b.{0,40}\b(enters|enter|die|be destroyed|gain life)\b",
+        "regex02": r"\A(?!If ~ would die, exile it instead\.\Z).*?\bwould\b.{0,40}\b(enters|enter|die|be destroyed|gain life)\b",
+        "construct": "replacement_effect_would",
+        "proposedNodeShape": {
+            "node": "replaceEvent",
+            "params": {"trigger": "<would-event>", "replacement": "<effect>"},
+        },
+    },
+    {
+        "id": "M05_commander",
+        "regex": r"if you control (your |a )?commander",
+        "regex02": r"(?<!enters the battlefield, )if you control (your |a )?commander",
+        "construct": "condition_commander",
+        "proposedNodeShape": {
+            "condition": "controlsCommander",
+            "params": {},
+            "note": "schema 'controls' needs only permanent id; commander is a property",
+        },
+    },
+    {
+        "id": "M06_protection",
+        "regex": r"[Pp]rotection from",
+        "construct": "keyword_protection",
+        "proposedNodeShape": {
+            "keyword": "protection",
+            "params": {"from": "<quality>"},
+        },
+    },
+    {
+        "id": "M07_sacrifice_cost",
+        "regex": r"[Ss]acrifice (a|an|~|target)",
+        "construct": "cost_sacrifice",
+        "proposedNodeShape": {"cost": "sacrifice", "params": {"what": "<object>"}},
+    },
+    {
+        "id": "M08_discard_cost",
+        "regex": r"[Dd]iscard (a|~|your)",
+        "construct": "cost_discard",
+        "proposedNodeShape": {"cost": "discard", "params": {"what": "<card>"}},
+    },
+    {
+        "id": "M09_paylife_cost",
+        "regex": r"[Pp]ay (\d+|X) life",
+        "construct": "cost_payLife",
+        "proposedNodeShape": {"cost": "payLife", "params": {"amount": 0}},
+    },
+    {
+        "id": "M10_single_pump_eot",
+        "regex": r"[Tt]arget creature gets \+\d+/\+\d+ until end of turn",
+        "construct": "effect_single_pump",
+        "proposedNodeShape": {
+            "node": "pump",
+            "params": {"target": "targetCreature", "power": 0, "toughness": 0,
+                        "duration": "untilEndOfTurn"},
+        },
+    },
+    {
+        "id": "M11_fight",
+        "regex": r"\bfights?\b (target|another)",
+        "construct": "effect_fight",
+        "proposedNodeShape": {
+            "node": "fight",
+            "params": {"first": "self", "second": "targetCreature"},
+        },
+    },
+    {
+        "id": "M12_search_library",
+        "regex": r"[Ss]earch your library",
+        "construct": "effect_tutor",
+        "proposedNodeShape": {
+            "node": "searchLibrary",
+            "params": {"destination": "hand|battlefield|...", "shuffle": True},
+        },
+    },
+    {
+        "id": "M13_tap_effect",
+        "regex": "[Tt]ap (up to .*? )?target",
+        "construct": "effect_tap",
+        "proposedNodeShape": {"node": "tap", "params": {"target": "targetPermanent"}},
+    },
+    {
+        "id": "M14_destroy_all",
+        "regex": r"[Dd]estroy all",
+        "regex02": r"[Dd]estroy all (?!creatures\.)",
+        "construct": "effect_destroy_all",
+        "proposedNodeShape": {
+            "node": "destroyAll",
+            "params": {"target": "eachCreature"},
+        },
+    },
+    {
+        "id": "M15_exile_all",
+        "regex": r"[Ee]xile all",
+        "construct": "effect_exile_all",
+        "proposedNodeShape": {"node": "exileAll", "params": {"target": "eachCreature"}},
+    },
+]
+
+
+def word_number(token: str) -> int:
+    token = token.strip().lower()
+    if token in NUMBER_WORDS:
+        return NUMBER_WORDS[token]
+    m = re.match(r"^(\d+)$", token)
+    if m:
+        return int(m.group(1))
+    raise ValueError(f"unknown number token: {token!r}")
+
+
+def draw_count(token: str) -> int:
+    token = token.strip().lower()
+    if token in ("a card", "one card"):
+        return 1
+    if token in NUMBER_WORDS:
+        return NUMBER_WORDS[token]
+    m = re.match(r"^(\d+)\s+cards?$", token)
+    if m:
+        return int(m.group(1))
+    if token in ("two cards", "three cards"):
+        return {"two cards": 2, "three cards": 3}[token]
+    c = parse_count(token)
+    if c is not None:
+        return c
+    raise ValueError(f"unknown draw count: {token!r}")
+
+
+def match_missing(sentence: str, dsl: str = "0.1") -> dict | None:
+    for pat in MISSING_PATTERNS:
+        rx = pat["regex02"] if dsl == "0.2" and "regex02" in pat else pat["regex"]
+        if re.search(rx, sentence, re.IGNORECASE):
+            return {
+                "construct": pat["construct"],
+                "oraclePhrase": sentence.strip(),
+                "proposedNodeShape": pat["proposedNodeShape"],
+            }
+    return None
+
+
+def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> dict:
+    """Build a DSL fragment from a pattern match. Returns fragment dict.
+
+    `dsl` selects the target contract: "0.1" reproduces the frozen legacy
+    shapes byte-for-byte; "0.2" emits the MINOR-bump vocabulary (targetAny,
+    destroyAll, controlsCommander) where the schema and engine support it.
+    """
+    if pid == "P001_land_mana":
+        color = m.group(1)
+        return {
+            "ability": {
+                "kind": "activated",
+                "costs": [{"cost": "tap"}],
+                "effects": [
+                    {"node": "addMana", "color": color, "amount": 1, "target": "you"}
+                ],
+            }
+        }
+    if pid == "P002_draw_spell":
+        return {
+            "spell": {
+                "targets": "none",
+                "effects": [{"node": "draw", "target": "you", "count": draw_count(m.group(1))}],
+            }
+        }
+    if pid == "P003_destroy":
+        return {
+            "spell": {
+                "targets": "targetCreature",
+                "effects": [{"node": "destroy", "target": "targetCreature"}],
+            }
+        }
+    if pid == "P004_counter":
+        return {
+            "spell": {
+                "targets": "targetSpell",
+                "effects": [{"node": "counter", "target": "targetSpell"}],
+            }
+        }
+    if pid == "P005_gainlife_spell":
+        return {
+            "spell": {
+                "targets": "none",
+                "effects": [
+                    {"node": "gainLife", "target": "you", "amount": word_number(m.group(1))}
+                ],
+            }
+        }
+    if pid == "P006_etb_draw":
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "entersBattlefield", "scope": "self"},
+                "effects": [{"node": "draw", "target": "you", "count": draw_count(m.group(2))}],
+            }
+        }
+    if pid == "P007_dies_draw":
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "dies", "scope": "self"},
+                "effects": [{"node": "draw", "target": "you", "count": draw_count(m.group(2))}],
+            }
+        }
+    if pid == "P008_leaves_draw":
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "leavesBattlefield", "scope": "self"},
+                "effects": [{"node": "draw", "target": "you", "count": draw_count(m.group(2))}],
+            }
+        }
+    if pid == "P009_attacks_draw":
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "attacks", "scope": "self"},
+                "effects": [{"node": "draw", "target": "you", "count": draw_count(m.group(1))}],
+            }
+        }
+    if pid == "P010_dealsdamage_draw":
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "dealsDamage", "scope": "self"},
+                "effects": [{"node": "draw", "target": "you", "count": draw_count(m.group(1))}],
+            }
+        }
+    if pid == "P011_upkeep_gain":
+        scope = "each" if m.group(1).lower() == "each" else "you"
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "upkeep", "scope": scope},
+                "effects": [
+                    {"node": "gainLife", "target": "you", "amount": word_number(m.group(2))}
+                ],
+            }
+        }
+    if pid == "P012_endstep_draw":
+        scope = "each" if m.group(1).lower() == "each" else "you"
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "endStep", "scope": scope},
+                "effects": [{"node": "draw", "target": "you", "count": draw_count(m.group(2))}],
+            }
+        }
+    if pid == "P013_draw_gain":
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "draw", "scope": "you"},
+                "effects": [
+                    {"node": "gainLife", "target": "you", "amount": word_number(m.group(1))}
+                ],
+            }
+        }
+    if pid == "P014_anthem":
+        return {
+            "ability": {
+                "kind": "static",
+                "static": "pump",
+                "target": "otherCreaturesYouControl",
+                "power": int(m.group(1)),
+                "toughness": int(m.group(2)),
+                "duration": "indefinite",
+            }
+        }
+    if pid == "P015_intervening_controls":
+        perm = subtype_to_perm_id(m.group(3))
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "entersBattlefield", "scope": "self"},
+                "effects": [{"node": "draw", "target": "you", "count": draw_count(m.group(4))}],
+                "interveningIf": {"condition": "controls", "permanent": perm},
+            }
+        }
+    if pid == "P016_delayed_endstep":
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "attacks", "scope": "self"},
+                "effects": [{"node": "draw", "target": "you", "count": draw_count(m.group(1))}],
+                "delayUntil": "endStep",
+            }
+        }
+    if pid == "P017_lose_life_opponents":
+        return {
+            "spell": {
+                "targets": "none",
+                "effects": [
+                    {
+                        "node": "loseLife",
+                        "target": "eachOpponent",
+                        "amount": word_number(m.group(1)),
+                    }
+                ],
+            }
+        }
+    if pid == "P018_damage_spell":
+        raw = m.group(2).strip().lower()
+        if dsl == "0.2":
+            # Never-alias rule (v0.2 review): "any target" is its own
+            # targeting class (creatures + players), and the spell envelope
+            # must equal the effect's target or the engine never prompts.
+            tgt = {
+                "any target": "targetAny",
+                "target creature": "targetCreature",
+                "target player": "targetPlayer",
+                "target opponent": "targetOpponent",
+            }[raw]
+            targets = tgt
+        else:
+            tgt_map = {
+                "any target": "targetCreature",
+                "target creature": "targetCreature",
+                "target player": "targetPlayer",
+                "target opponent": "targetOpponent",
+            }
+            tgt = tgt_map.get(raw, "targetCreature")
+            targets = "targetCreature" if tgt == "targetCreature" else "none"
+        return {
+            "spell": {
+                "targets": targets,
+                "effects": [{"node": "damage", "target": tgt, "amount": int(m.group(1))}],
+            }
+        }
+    if pid == "P019_token":
+        nword = m.group(1).lower()
+        count = 1 if nword in ("a", "an", "one") else (2 if nword == "two" else (3 if nword == "three" else int(nword) if nword.isdigit() else 1))
+        pt = m.group(2)
+        p, t = pt.split("/")
+        subtype = m.group(3)
+        kws = []
+        if m.group(4):
+            extra = m.group(4).strip().lower()
+            if "flying" in extra:
+                kws.append("flying")
+        return {
+            "spell": {
+                "targets": "none",
+                "effects": [
+                    {
+                        "node": "createToken",
+                        "name": f"{subtype} Token",
+                        "power": int(p),
+                        "toughness": int(t),
+                        "types": ["Creature"],
+                        "subtypes": [subtype],
+                        "keywords": kws,
+                        "count": count,
+                        "target": "you",
+                    }
+                ],
+            }
+        }
+    if pid == "P020_counters":
+        nword = m.group(1).lower()
+        count = 1 if nword in ("a", "an", "one") else (2 if nword == "two" else (3 if nword == "three" else int(nword) if nword.isdigit() else 1))
+        tgt = "targetCreature" if "target creature" in m.group(2).lower() else "self"
+        return {
+            "spell": {
+                "targets": "targetCreature" if tgt == "targetCreature" else "none",
+                "effects": [{"node": "addCounters", "kind": "p1p1", "count": count, "target": tgt}],
+            }
+        }
+    if pid == "P021_movezone":
+        verb = m.group(1).lower()
+        dest = "hand" if verb == "return" else "exile"
+        return {
+            "spell": {
+                "targets": "targetCreature",
+                "effects": [{"node": "moveZone", "target": "targetCreature", "destination": dest}],
+            }
+        }
+    if pid == "P022_modal":
+        # Modal text needs multi-sentence option splitting; the sentence-level
+        # match only detects it. Full modes assembly happens in parse_text().
+        return {"modal_detected": True, "sentence": sentence}
+    if pid == "P025_destroy_all":
+        return {
+            "spell": {
+                "targets": "none",
+                "effects": [{"node": "destroyAll", "target": "eachCreature"}],
+            }
+        }
+    if pid == "P026_commander_trigger":
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "entersBattlefield", "scope": "self"},
+                "interveningIf": {"condition": "controlsCommander"},
+                "effects": [{"node": "draw", "target": "you",
+                             "count": draw_count(m.group(3))}],
+            }
+        }
+    if pid == "P027_replacement_dies_exile":
+        return {
+            "ability": {
+                "kind": "replacement",
+                "replaces": {"event": "dies", "scope": "self"},
+                "instead": {"node": "moveZone", "destination": "exile"},
+                "duration": "indefinite",
+            }
+        }
+    if pid in ("P023_until_eot_team", "P024_anthem_yours"):
+        duration = "untilEndOfTurn" if pid == "P023_until_eot_team" else "indefinite"
+        return {
+            "ability": {
+                "kind": "static",
+                "static": "pump",
+                "target": "creaturesYouControl",
+                "power": int(m.group(1)),
+                "toughness": int(m.group(2)),
+                "duration": duration,
+            }
+        }
+    raise ValueError(f"unknown pattern {pid}")
+
+
+def _since_ok(pat: dict, dsl: str) -> bool:
+    """A pattern only matches contracts at or past its `since` version."""
+    return pat.get("since", "0.1") <= dsl
+
+
+def match_pattern(sentence: str, dsl: str = "0.1") -> tuple[dict | None, dict | None]:
+    """Try every pattern against one sentence.
+
+    Returns (pattern_dict_or_None, match_or_None).
+    """
+    s = sentence.strip()
+    for pat in PATTERNS:
+        if not _since_ok(pat, dsl):
+            continue
+        rx = pat["regex02"] if dsl == "0.2" and "regex02" in pat else pat["regex"]
+        m = re.match(rx, s, re.IGNORECASE)
+        if m:
+            return pat, m
+    return None, None
+
+
+def parse_sentences(
+    sentences: list[str],
+    dsl: str = "0.1",
+) -> tuple[list[dict], dict | None, list[str], list[dict]]:
+    """Parse normalised sentences into DSL fragments.
+
+    Returns (abilities, spell_or_None, residue, missing).
+    `abilities` are ability dicts, `spell_or_None` is a spellBody (for
+    instants/sorceries), `residue` sentences no pattern covered, `missing`
+    missing-node records. Modal detection returns modes via spell=None and
+    a modal marker in residue handling (see parse_text). `dsl` selects the
+    target contract (see build_from_match).
+    """
+    abilities: list[dict] = []
+    spell: dict | None = None
+    residue: list[str] = []
+    missing: list[dict] = []
+    modal_hit = False
+
+    for s in sentences:
+        miss = match_missing(s, dsl)
+        if miss:
+            missing.append(miss)
+            residue.append(s)
+            continue
+        pat, m = match_pattern(s, dsl)
+        if pat is None:
+            residue.append(s)
+            continue
+        assert m is not None
+        frag = build_from_match(pat["id"], m, s, dsl)
+        if pat["id"] == "P022_modal":
+            modal_hit = True
+            residue.append(s)
+            continue
+        if "ability" in frag:
+            abilities.append(frag["ability"])
+        elif "spell" in frag:
+            if spell is not None:
+                # Two spell bodies: only valid for multi-ability permanents
+                # if both are abilities; two spells = ambiguous -> residue.
+                residue.append(s)
+                continue
+            spell = frag["spell"]
+        else:
+            residue.append(s)
+
+    modal_modes: dict | None = None
+    if modal_hit:
+        modal_modes = build_modal(sentences, dsl)
+        if modal_modes is None:
+            missing.append(
+                {
+                    "construct": "modal_modes",
+                    "oraclePhrase": "Choose one — ...",
+                    "proposedNodeShape": {
+                        "modes": {"choose": 1, "options": [{"label": "...", "effects": []}]},
+                        "note": "schema HAS modes but option-effect mapping needs per-option patterns",
+                    },
+                }
+            )
+    return abilities, spell, residue, missing
+
+
+def build_modal(sentences: list[str], dsl: str = "0.1") -> dict | None:
+    """Assemble a modes block from modal oracle text.
+
+    Handles 'Choose one — \\n• opt1 \\n• opt2' where each option is itself
+    pattern-parseable (currently draw/destroy/counter/gainLife options).
+    Returns None if any option is unparseable (caller records missing).
+    """
+    full = " ".join(sentences)
+    m = re.match(r"^Choose (one|two) —\.?\s*(.*)$", full, re.IGNORECASE | re.DOTALL)
+    if not m:
+        return None
+    choose = 1 if m.group(1).lower() == "one" else 2
+    rest = m.group(2)
+    # Options split on • (already split into sentences may have lost bullets;
+    # re-split on '•' fallback: split on period-boundaries starting with •).
+    opts = [o.strip() for o in re.split(r"•", rest) if o.strip()]
+    if len(opts) < 2:
+        # Try splitting sentences that start after the header.
+        opts = [s for s in sentences[1:] if s.strip()]
+        if len(opts) < 2:
+            return None
+    options = []
+    for o in opts:
+        o = o.strip()
+        if not o.endswith("."):
+            o += "."
+        pat, mm = match_pattern(o, dsl)
+        if pat is None or mm is None:
+            return None
+        frag = build_from_match(pat["id"], mm, o, dsl)
+        if "spell" not in frag:
+            return None
+        sp = frag["spell"]
+        options.append(
+            {
+                "label": o,
+                "targets": sp.get("targets", "none"),
+                "effects": sp["effects"],
+            }
+        )
+    return {"choose": choose, "options": options}
+
+
+def parse_text(
+    oracle_text: str,
+    dsl: str = "0.1",
+) -> tuple[list[dict], dict | None, dict | None, list[str], list[dict]]:
+    """Full text parse: keywords + patterns.
+
+    Returns (abilities, spell, modes, residue, missing). Caller decides
+    compiled vs unparseable: any residue or missing -> not fully parsed.
+    `dsl` selects the target contract (see build_from_match).
+    """
+    from .keywords import extract_keywords
+    from .normalize import split_sentences
+
+    sentences = split_sentences(oracle_text)
+    keywords, ward_abilities, remaining, kw_missing = extract_keywords(sentences)
+    abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl)
+    abilities = list(ward_abilities) + abilities
+    missing = list(kw_missing) + list(pat_missing)
+    # Re-check residue for missing constructs missed earlier.
+    for r in residue:
+        mm = match_missing(r, dsl)
+        if mm and all(x["oraclePhrase"] != mm["oraclePhrase"] for x in missing):
+            missing.append(mm)
+    modes: dict | None = None
+    if any("Choose one" in s or "Choose two" in s for s in sentences):
+        modes = build_modal(sentences, dsl)
+    if modes is not None:
+        # Modal options are consumed into modes; standalone spell/ability
+        # fragments from option sentences must not leak into residue.
+        return list(ward_abilities), None, modes, [], list(kw_missing)
+    # Dedupe missing records (keyword extraction and sentence parsing can
+    # flag the same sentence twice).
+    seen: set[tuple[str, str]] = set()
+    uniq: list[dict] = []
+    for mrec in missing:
+        key = (mrec.get("construct", ""), mrec.get("oraclePhrase", ""))
+        if key not in seen:
+            seen.add(key)
+            uniq.append(mrec)
+    return abilities, spell, modes, residue, uniq

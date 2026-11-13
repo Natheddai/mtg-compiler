@@ -1,0 +1,175 @@
+{
+  "ranking": [
+    {
+      "cards": [
+        "Fireball",
+        "Stroke of Genius"
+      ],
+      "cardsAffected": 2,
+      "construct": "variable_x",
+      "phrases": [
+        "~ deals X damage to any target.",
+        "Target player draws X cards."
+      ],
+      "proposedNodeShape": {
+        "note": "needs variable/X cost + amount binding on costs and effects",
+        "param": "xAmount",
+        "params": {
+          "x": "integer-or-variable"
+        }
+      }
+    },
+    {
+      "cards": [
+        "Demonic Tutor"
+      ],
+      "cardsAffected": 1,
+      "construct": "effect_tutor",
+      "phrases": [
+        "Search your library for a card, put that card into your hand, then shuffle."
+      ],
+      "proposedNodeShape": {
+        "node": "searchLibrary",
+        "params": {
+          "destination": "hand|battlefield|...",
+          "shuffle": true
+        }
+      }
+    },
+    {
+      "cards": [
+        "Fierce Guardianship"
+      ],
+      "cardsAffected": 1,
+      "construct": "condition_commander",
+      "phrases": [
+        "If you control a commander, counter target spell."
+      ],
+      "proposedNodeShape": {
+        "condition": "controlsCommander",
+        "note": "schema 'controls' needs only permanent id; commander is a property",
+        "params": {}
+      }
+    },
+    {
+      "cards": [
+        "Frost Breath"
+      ],
+      "cardsAffected": 1,
+      "construct": "effect_tap",
+      "phrases": [
+        "Tap up to two target creatures."
+      ],
+      "proposedNodeShape": {
+        "node": "tap",
+        "params": {
+          "target": "targetPermanent"
+        }
+      }
+    },
+    {
+      "cards": [
+        "Giant Growth"
+      ],
+      "cardsAffected": 1,
+      "construct": "effect_single_pump",
+      "phrases": [
+        "Target creature gets +3/+3 until end of turn."
+      ],
+      "proposedNodeShape": {
+        "node": "pump",
+        "params": {
+          "duration": "untilEndOfTurn",
+          "power": 0,
+          "target": "targetCreature",
+          "toughness": 0
+        }
+      }
+    },
+    {
+      "cards": [
+        "Kicker Elf"
+      ],
+      "cardsAffected": 1,
+      "construct": "additional_cost_kicker",
+      "phrases": [
+        "Kicker {2}{G}."
+      ],
+      "proposedNodeShape": {
+        "cost": "additionalCost",
+        "params": {
+          "amount": "{...}",
+          "kind": "kicker"
+        }
+      }
+    },
+    {
+      "cards": [
+        "Prey Upon"
+      ],
+      "cardsAffected": 1,
+      "construct": "effect_fight",
+      "phrases": [
+        "Target creature you control fights target creature you don't control."
+      ],
+      "proposedNodeShape": {
+        "node": "fight",
+        "params": {
+          "first": "self",
+          "second": "targetCreature"
+        }
+      }
+    },
+    {
+      "cards": [
+        "Regenerate Shape"
+      ],
+      "cardsAffected": 1,
+      "construct": "replacement_effect",
+      "phrases": [
+        "If ~ would die, exile it instead."
+      ],
+      "proposedNodeShape": {
+        "node": "replaceEvent",
+        "params": {
+          "original": "<event>",
+          "replacement": "<effect>"
+        }
+      }
+    },
+    {
+      "cards": [
+        "Sac Outlet"
+      ],
+      "cardsAffected": 1,
+      "construct": "cost_sacrifice",
+      "phrases": [
+        "Sacrifice a creature: You gain 1 life."
+      ],
+      "proposedNodeShape": {
+        "cost": "sacrifice",
+        "params": {
+          "what": "<object>"
+        }
+      }
+    },
+    {
+      "cards": [
+        "White Knight"
+      ],
+      "cardsAffected": 1,
+      "construct": "keyword_protection",
+      "phrases": [
+        "Protection from black."
+      ],
+      "proposedNodeShape": {
+        "keyword": "protection",
+        "note": "needs new keyword-protection node with 'from' set",
+        "params": {
+          "from": "<quality>"
+        }
+      }
+    }
+  ],
+  "schemaVersion": "0.2"
+}

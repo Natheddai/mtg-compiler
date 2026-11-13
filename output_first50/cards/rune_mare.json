@@ -1,0 +1,35 @@
+{
+  "abilities": [
+    {
+      "effects": [
+        {
+          "count": 1,
+          "node": "draw",
+          "target": "you"
+        }
+      ],
+      "kind": "triggered",
+      "trigger": {
+        "on": "entersBattlefield",
+        "scope": "self"
+      }
+    }
+  ],
+  "colorIdentity": [
+    "W"
+  ],
+  "id": "rune_mare",
+  "manaCost": "{2}{W}",
+  "name": "Rune Mare",
+  "oracleId": "rune-mare-test-001",
+  "power": 2,
+  "schemaVersion": "0.1",
+  "subtypes": [
+    "Horse"
+  ],
+  "text": "When Rune Mare enters the battlefield, draw a card.",
+  "toughness": 2,
+  "types": [
+    "Creature"
+  ]
+}

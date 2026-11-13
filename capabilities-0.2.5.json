@@ -1,0 +1,114 @@
+{
+  "engine": "0.2.5",
+  "dsl": "0.2",
+  "effectNodes": [
+    "addCounters",
+    "addMana",
+    "counter",
+    "createToken",
+    "damage",
+    "destroy",
+    "destroyAll",
+    "draw",
+    "gainLife",
+    "loseLife",
+    "moveZone"
+  ],
+  "effectNodesDefinedNotImplemented": [
+    "copyPermanent",
+    "copySpell",
+    "preventDamage",
+    "skip"
+  ],
+  "triggerEvents": [
+    "attacks",
+    "dealsDamage",
+    "dies",
+    "draw",
+    "endStep",
+    "entersBattlefield",
+    "leavesBattlefield",
+    "upkeep"
+  ],
+  "keywords": [
+    "cant_attack",
+    "cant_block",
+    "deathtouch",
+    "defender",
+    "double_strike",
+    "first_strike",
+    "flash",
+    "flying",
+    "haste",
+    "hexproof",
+    "indestructible",
+    "lifelink",
+    "menace",
+    "reach",
+    "trample",
+    "vigilance",
+    "ward"
+  ],
+  "costs": [
+    "mana",
+    "tap"
+  ],
+  "conditions": [
+    "controls",
+    "controlsCommander"
+  ],
+  "steps": [
+    "endStep",
+    "upkeep"
+  ],
+  "stepsDefinedNotImplemented": [],
+  "durations": [
+    "indefinite",
+    "untilEndOfTurn",
+    "whileSourceRemains",
+    "asLongAs"
+  ],
+  "durationsDefinedNotImplemented": [],
+  "staticEffects": [
+    "pump",
+    "setController",
+    "changeTypes",
+    "changeColors",
+    "grantKeyword",
+    "removeKeyword",
+    "removeAllAbilities",
+    "definePT",
+    "setPT",
+    "modifyPT"
+  ],
+  "staticEffectsDefinedNotImplemented": [],
+  "staticTargets": [
+    "otherCreaturesYouControl",
+    "creaturesYouControl",
+    "eachCreature"
+  ],
+  "triggerScopes": [
+    "each",
+    "self",
+    "you"
+  ],
+  "effectTargets": [
+    "targetCreature",
+    "targetPermanent",
+    "targetSpell",
+    "you",
+    "eachOpponent",
+    "eachPlayer",
+    "targetAny",
+    "targetPlayer",
+    "targetOpponent"
+  ],
+  "spellTargets": [
+    "none",
+    "targetCreature",
+    "targetSpell",
+    "targetAny",
+    "targetPlayer",
+    "targetOpponent"
+  ]
+}

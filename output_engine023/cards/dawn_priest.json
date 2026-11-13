@@ -1,0 +1,35 @@
+{
+  "abilities": [
+    {
+      "effects": [
+        {
+          "amount": 1,
+          "node": "gainLife",
+          "target": "you"
+        }
+      ],
+      "kind": "triggered",
+      "trigger": {
+        "on": "upkeep",
+        "scope": "each"
+      }
+    }
+  ],
+  "colorIdentity": [
+    "W"
+  ],
+  "id": "dawn_priest",
+  "manaCost": "{1}{W}",
+  "name": "Dawn Priest",
+  "oracleId": "dawn-priest-test-001",
+  "power": 1,
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Cleric"
+  ],
+  "text": "At the beginning of each upkeep, you gain 1 life.",
+  "toughness": 3,
+  "types": [
+    "Creature"
+  ]
+}

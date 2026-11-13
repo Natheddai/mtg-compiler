@@ -1,0 +1,32 @@
+{
+  "abilities": [
+    {
+      "effects": [
+        {
+          "count": 1,
+          "node": "draw",
+          "target": "you"
+        }
+      ],
+      "kind": "triggered",
+      "trigger": {
+        "on": "leavesBattlefield",
+        "scope": "self"
+      }
+    }
+  ],
+  "id": "fleeing_scout",
+  "manaCost": "{2}",
+  "name": "Fleeing Scout",
+  "oracleId": "fleeing-scout-test-001",
+  "power": 2,
+  "schemaVersion": "0.1",
+  "subtypes": [
+    "Scout"
+  ],
+  "text": "When Fleeing Scout leaves the battlefield, draw a card.",
+  "toughness": 2,
+  "types": [
+    "Creature"
+  ]
+}

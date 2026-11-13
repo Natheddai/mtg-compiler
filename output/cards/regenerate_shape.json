@@ -1,0 +1,28 @@
+{
+  "abilities": [
+    {
+      "duration": "indefinite",
+      "instead": {
+        "destination": "exile",
+        "node": "moveZone"
+      },
+      "kind": "replacement",
+      "replaces": {
+        "event": "dies",
+        "scope": "self"
+      }
+    }
+  ],
+  "colorIdentity": [
+    "G"
+  ],
+  "id": "regenerate_shape",
+  "manaCost": "{1}{G}",
+  "name": "Regenerate Shape",
+  "oracleId": "regen-001",
+  "schemaVersion": "0.2",
+  "text": "If ~ would die, exile it instead.",
+  "types": [
+    "Instant"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "abilities": [
+    {
+      "effects": [
+        {
+          "count": 1,
+          "node": "draw",
+          "target": "you"
+        }
+      ],
+      "interveningIf": {
+        "condition": "controls",
+        "permanent": "bear"
+      },
+      "kind": "triggered",
+      "trigger": {
+        "on": "entersBattlefield",
+        "scope": "self"
+      }
+    }
+  ],
+  "colorIdentity": [
+    "W"
+  ],
+  "id": "loyal_squire",
+  "manaCost": "{1}{W}",
+  "name": "Loyal Squire",
+  "oracleId": "loyal-squire-test-001",
+  "power": 2,
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Human"
+  ],
+  "text": "When Loyal Squire enters the battlefield, if you control a Bear, draw a card.",
+  "toughness": 1,
+  "types": [
+    "Creature"
+  ]
+}

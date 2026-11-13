@@ -1,0 +1,37 @@
+{
+  "abilities": [
+    {
+      "costs": [
+        {
+          "cost": "tap"
+        }
+      ],
+      "effects": [
+        {
+          "amount": 1,
+          "color": "R",
+          "node": "addMana",
+          "target": "you"
+        }
+      ],
+      "kind": "activated"
+    }
+  ],
+  "colorIdentity": [
+    "R"
+  ],
+  "id": "mountain",
+  "name": "Mountain",
+  "oracleId": "mountain-test-001",
+  "schemaVersion": "0.1",
+  "subtypes": [
+    "Mountain"
+  ],
+  "supertypes": [
+    "Basic"
+  ],
+  "text": "{T}: Add {R}.",
+  "types": [
+    "Land"
+  ]
+}

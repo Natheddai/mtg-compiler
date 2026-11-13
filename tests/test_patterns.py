@@ -1,0 +1,159 @@
+"""Per-pattern tests: every pattern ID has at least one test + sample cards."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from mtg_compiler.normalize import strip_reminder_text, substitute_tilde, split_sentences
+from mtg_compiler.patterns import match_pattern, build_from_match, parse_text
+
+
+def test_tilde_substitution():
+    assert substitute_tilde("When Rune Mare enters the battlefield, draw a card.",
+                            "Rune Mare") == "When ~ enters the battlefield, draw a card."
+
+
+def test_reminder_strip_keeps_keyword():
+    # Reminder text is removed; split_sentences() re-adds the terminator.
+    assert strip_reminder_text("Flying (This creature can't be blocked except by creatures with flying or reach.)") == "Flying"
+    assert split_sentences(strip_reminder_text("Flying (reminder.)")) == ["Flying."]
+
+
+def test_sentence_split():
+    s = split_sentences("Draw a card. Draw a card.")
+    assert s == ["Draw a card.", "Draw a card."]
+
+
+def check(sentence, pid, fragment_key):
+    pat, m = match_pattern(sentence)
+    assert pat is not None, f"no pattern for {sentence!r}"
+    assert pat["id"] == pid, f"{sentence!r} matched {pat['id']}, want {pid}"
+    frag = build_from_match(pid, m, sentence)
+    assert fragment_key in frag
+
+
+def test_P001(): check("{T}: Add {W}.", "P001_land_mana", "ability")
+def test_P002a(): check("Draw two cards.", "P002_draw_spell", "spell")
+def test_P002b(): check("Draw a card.", "P002_draw_spell", "spell")
+def test_P003(): check("Destroy target creature.", "P003_destroy", "spell")
+def test_P004(): check("Counter target spell.", "P004_counter", "spell")
+def test_P005(): check("You gain 3 life.", "P005_gainlife_spell", "spell")
+def test_P006(): check("When ~ enters the battlefield, draw a card.", "P006_etb_draw", "ability")
+def test_P007(): check("When ~ dies, draw a card.", "P007_dies_draw", "ability")
+def test_P008(): check("When ~ leaves the battlefield, draw a card.", "P008_leaves_draw", "ability")
+def test_P009(): check("Whenever ~ attacks, draw a card.", "P009_attacks_draw", "ability")
+def test_P010(): check("Whenever ~ deals damage, draw a card.", "P010_dealsdamage_draw", "ability")
+def test_P011(): check("At the beginning of each upkeep, you gain 1 life.", "P011_upkeep_gain", "ability")
+def test_P012(): check("At the beginning of each end step, draw a card.", "P012_endstep_draw", "ability")
+def test_P013(): check("Whenever you draw a card, you gain 1 life.", "P013_draw_gain", "ability")
+def test_P014(): check("Other creatures you control get +1/+1.", "P014_anthem", "ability")
+def test_P015():
+    check("When ~ enters the battlefield, if you control a Bear, draw a card.",
+          "P015_intervening_controls", "ability")
+def test_P016():
+    check("Whenever ~ attacks, draw a card at end of turn.", "P016_delayed_endstep", "ability")
+def test_P017(): check("Each opponent loses 2 life.", "P017_lose_life_opponents", "spell")
+def test_P018(): check("~ deals 3 damage to any target.", "P018_damage_spell", "spell")
+def test_P019(): check("Create a 1/1 Goblin creature token.", "P019_token", "spell")
+def test_P020(): check("Put a +1/+1 counter on target creature.", "P020_counters", "spell")
+def test_P021(): check("Return target creature to its owner's hand.", "P021_movezone", "spell")
+def test_P023(): check("Creatures you control get +1/+1 until end of turn.", "P023_until_eot_team", "ability")
+def test_P024(): check("Creatures you control get +1/+1.", "P024_anthem_yours", "ability")
+
+
+def test_modal_detected():
+    pat, _ = match_pattern("Choose one —")
+    assert pat and pat["id"] == "P022_modal"
+
+
+def test_multi_sentence_parse():
+    abs_, spell, modes, residue, missing = parse_text(
+        "At the beginning of each end step, draw a card. Whenever you draw a card, you gain 1 life.")
+    assert not residue and len(abs_) == 2
+
+
+def test_P018_02_never_aliases_any_target():
+    # v0.2 review rule: "any target" is its own targeting class and the
+    # spell envelope must equal the effect's target.
+    cases = [
+        ("~ deals 3 damage to any target.", "targetAny"),
+        ("~ deals 3 damage to target creature.", "targetCreature"),
+        ("~ deals 3 damage to target player.", "targetPlayer"),
+        ("~ deals 3 damage to target opponent.", "targetOpponent"),
+    ]
+    for text, want in cases:
+        pat, m = match_pattern(text, dsl="0.2")
+        assert pat and pat["id"] == "P018_damage_spell", text
+        frag = build_from_match("P018_damage_spell", m, text, dsl="0.2")
+        assert frag == {"spell": {"targets": want, "effects": [
+            {"node": "damage", "target": want, "amount": 3}]}}, text
+
+
+def test_P018_01_keeps_legacy_alias():
+    # Frozen legacy contract: "any target" aliases to targetCreature and
+    # targeted-player damage ships with targets "none".
+    pat, m = match_pattern("~ deals 3 damage to any target.")
+    assert pat and pat["id"] == "P018_damage_spell"
+    frag = build_from_match("P018_damage_spell", m, "~ deals 3 damage to any target.")
+    assert frag == {"spell": {"targets": "targetCreature", "effects": [
+        {"node": "damage", "target": "targetCreature", "amount": 3}]}}
+
+
+def test_P025_destroy_all():
+    pat, m = match_pattern("Destroy all creatures.", dsl="0.2")
+    assert pat and pat["id"] == "P025_destroy_all"
+    frag = build_from_match("P025_destroy_all", m, "Destroy all creatures.", dsl="0.2")
+    assert frag == {"spell": {"targets": "none", "effects": [
+        {"node": "destroyAll", "target": "eachCreature"}]}}
+    # Not reachable on the frozen 0.1 contract: still a missing construct.
+    assert match_pattern("Destroy all creatures.")[0] is None
+    from mtg_compiler.patterns import match_missing as _mm
+    assert _mm("Destroy all creatures.")["construct"] == "effect_destroy_all"
+    assert _mm("Destroy all creatures.", dsl="0.2") is None
+
+
+def test_P026_commander_trigger():
+    s = "When ~ enters the battlefield, if you control a commander, draw a card."
+    pat, m = match_pattern(s, dsl="0.2")
+    assert pat and pat["id"] == "P026_commander_trigger", pat
+    frag = build_from_match("P026_commander_trigger", m, s, dsl="0.2")
+    assert frag == {"ability": {
+        "kind": "triggered",
+        "trigger": {"on": "entersBattlefield", "scope": "self"},
+        "interveningIf": {"condition": "controlsCommander"},
+        "effects": [{"node": "draw", "target": "you", "count": 1}]}}
+    # The 0.1 contract keeps commander gating missing (M05 preempts P015's
+    # over-broad permanent match inside the pipeline).
+    from mtg_compiler.patterns import match_missing as _mm
+    assert _mm(s)["construct"] == "condition_commander"
+    assert _mm(s, dsl="0.2") is None
+    # Commander-gated SPELLS have no v0.2 shape: claimed by no pattern.
+    assert match_pattern(
+        "If you control a commander, counter target spell.", dsl="0.2")[0] is None
+
+
+def test_missing_x_flagged():
+    from mtg_compiler.patterns import match_missing
+    assert match_missing("Fireball deals X damage to any target.")["construct"] == "variable_x"
+    assert match_missing("Kicker {1}{R}.")["construct"] == "additional_cost_kicker"
+    assert match_missing("If ~ would die, exile it instead.")["construct"] == "replacement_effect"
+    assert match_missing("Protection from red.")["construct"] == "keyword_protection"
+
+
+def test_P027_replacement_dies_exile():
+    s = "If ~ would die, exile it instead."
+    pat, m = match_pattern(s, dsl="0.2")
+    assert pat and pat["id"] == "P027_replacement_dies_exile", pat
+    frag = build_from_match("P027_replacement_dies_exile", m, s, dsl="0.2")
+    assert frag == {"ability": {
+        "kind": "replacement",
+        "replaces": {"event": "dies", "scope": "self"},
+        "instead": {"node": "moveZone", "destination": "exile"},
+        "duration": "indefinite"}}
+    # The 0.1 contract keeps the sentence missing (M04 preempts it there).
+    from mtg_compiler.patterns import match_missing as _mm
+    assert _mm(s)["construct"] == "replacement_effect"
+    assert _mm(s, dsl="0.2") is None
+    # Not reachable on the frozen 0.1 contract.
+    assert match_pattern(s)[0] is None

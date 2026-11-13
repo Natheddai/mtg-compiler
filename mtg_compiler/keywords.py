@@ -1,0 +1,152 @@
+"""Keyword extraction: map keyword phrases to DSL keyword entries.
+
+Parameterised abilities (ward) produce both a keyword entry and an ability
+node. Constructs the schema cannot represent (protection, etc.) are
+returned as missing-node records, never guessed.
+"""
+
+from __future__ import annotations
+
+import re
+
+# Canonical engine keywords (capabilities.json) keyed by oracle phrase.
+KEYWORD_PHRASES: dict[str, str] = {
+    "flying": "flying",
+    "first strike": "first_strike",
+    "double strike": "double_strike",
+    "deathtouch": "deathtouch",
+    "defender": "defender",
+    "flash": "flash",
+    "haste": "haste",
+    "hexproof": "hexproof",
+    "indestructible": "indestructible",
+    "lifelink": "lifelink",
+    "menace": "menace",
+    "reach": "reach",
+    "trample": "trample",
+    "vigilance": "vigilance",
+    "can't attack": "cant_attack",
+    "cant attack": "cant_attack",
+    "can't block": "cant_block",
+    "cant block": "cant_block",
+}
+
+WARD_RE = re.compile(r"^ward\s+(\{[^}]*\})\s*\.?$", re.IGNORECASE)
+
+# Constructs that look like keywords but have no schema representation.
+MISSING_KEYWORD_PATTERNS: list[tuple[str, str, dict]] = [
+    (
+        "protection",
+        r"protection\s+from\s+",
+        {
+            "construct": "keyword_protection",
+            "proposedNodeShape": {
+                "keyword": "protection",
+                "params": {"from": "<quality>"},
+                "note": "needs new keyword-protection node with 'from' set",
+            },
+        },
+    ),
+    (
+        "kicker",
+        r"^kicker\b",
+        {
+            "construct": "additional_cost_kicker",
+            "proposedNodeShape": {
+                "cost": "additionalCost",
+                "params": {"kind": "kicker", "amount": "{...}"},
+            },
+        },
+    ),
+    (
+        "toxic",
+        r"^toxic\s+\d+",
+        {
+            "construct": "keyword_toxic",
+            "proposedNodeShape": {"keyword": "toxic", "params": {"amount": 1}},
+        },
+    ),
+    (
+        "enchant",
+        r"^enchant\b",
+        {
+            "construct": "keyword_enchant",
+            "proposedNodeShape": {"keyword": "enchant", "params": {"what": "<quality>"}},
+        },
+    ),
+    (
+        "equip",
+        r"^equip\b",
+        {
+            "construct": "keyword_equip",
+            "proposedNodeShape": {
+                "ability": "activated",
+                "costs": [{"cost": "mana", "amount": "{...}"}],
+                "effects": [{"node": "attach"}],
+            },
+        },
+    ),
+]
+
+
+def extract_keywords(
+    sentences: list[str],
+) -> tuple[list[str], list[dict], list[str], list[dict]]:
+    """Extract keywords from normalised sentences.
+
+    Returns (keywords, ward_abilities, remaining_sentences, missing).
+    `missing` entries are {construct, oraclePhrase, proposedNodeShape}.
+    Matching is case-insensitive on already-tilde-substituted text.
+    """
+    keywords: list[str] = []
+    ward_abilities: list[dict] = []
+    remaining: list[str] = []
+    missing: list[dict] = []
+
+    for s in sentences:
+        low = s.strip().lower().rstrip(".")
+        # Ward with cost: 'Ward {2}.'
+        m = WARD_RE.match(s.strip())
+        if m:
+            keywords.append("ward")
+            ward_abilities.append(
+                {
+                    "kind": "ward",
+                    "costs": [{"cost": "mana", "amount": m.group(1)}],
+                }
+            )
+            continue
+        # Comma-separated keyword line: 'Flying, haste' or single keyword.
+        parts = [p.strip().lower() for p in low.split(",")]
+        if parts and all(p in KEYWORD_PHRASES for p in parts):
+            keywords.extend(KEYWORD_PHRASES[p] for p in parts)
+            continue
+        if low in KEYWORD_PHRASES:
+            keywords.append(KEYWORD_PHRASES[low])
+            continue
+        # Missing-keyword detectors.
+        hit_missing = False
+        for _name, pat, shape in MISSING_KEYWORD_PATTERNS:
+            if re.search(pat, s.strip(), re.IGNORECASE):
+                missing.append(
+                    {
+                        "construct": shape["construct"],
+                        "oraclePhrase": s.strip(),
+                        "proposedNodeShape": shape["proposedNodeShape"],
+                    }
+                )
+                hit_missing = True
+                break
+        if hit_missing:
+            remaining.append(s)
+            continue
+        remaining.append(s)
+
+    # Dedupe keywords preserving order.
+    seen: set[str] = set()
+    deduped: list[str] = []
+    for k in keywords:
+        if k not in seen:
+            seen.add(k)
+            deduped.append(k)
+    return deduped, ward_abilities, remaining, missing

@@ -1,0 +1,37 @@
+{
+  "abilities": [
+    {
+      "costs": [
+        {
+          "cost": "tap"
+        }
+      ],
+      "effects": [
+        {
+          "amount": 1,
+          "color": "G",
+          "node": "addMana",
+          "target": "you"
+        }
+      ],
+      "kind": "activated"
+    }
+  ],
+  "colorIdentity": [
+    "G"
+  ],
+  "id": "forest",
+  "name": "Forest",
+  "oracleId": "forest-test-001",
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Forest"
+  ],
+  "supertypes": [
+    "Basic"
+  ],
+  "text": "{T}: Add {G}.",
+  "types": [
+    "Land"
+  ]
+}

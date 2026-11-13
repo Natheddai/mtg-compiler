@@ -1,0 +1,31 @@
+{
+  "abilities": [
+    {
+      "costs": [
+        {
+          "cost": "tap"
+        }
+      ],
+      "effects": [
+        {
+          "amount": 1,
+          "color": "C",
+          "node": "addMana",
+          "target": "you"
+        }
+      ],
+      "kind": "activated"
+    }
+  ],
+  "id": "wastes",
+  "name": "Wastes",
+  "oracleId": "wastes-test-001",
+  "schemaVersion": "0.1",
+  "supertypes": [
+    "Basic"
+  ],
+  "text": "{T}: Add {C}.",
+  "types": [
+    "Land"
+  ]
+}

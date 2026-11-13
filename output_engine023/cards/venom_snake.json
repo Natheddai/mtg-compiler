@@ -1,0 +1,22 @@
+{
+  "colorIdentity": [
+    "B"
+  ],
+  "id": "venom_snake",
+  "keywords": [
+    "deathtouch"
+  ],
+  "manaCost": "{1}{B}",
+  "name": "Venom Snake",
+  "oracleId": "venom-snake-test-001",
+  "power": 1,
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Snake"
+  ],
+  "text": "Deathtouch.",
+  "toughness": 1,
+  "types": [
+    "Creature"
+  ]
+}

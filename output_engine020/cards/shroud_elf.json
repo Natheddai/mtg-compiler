@@ -1,0 +1,22 @@
+{
+  "colorIdentity": [
+    "G"
+  ],
+  "id": "shroud_elf",
+  "keywords": [
+    "hexproof"
+  ],
+  "manaCost": "{1}{G}",
+  "name": "Shroud Elf",
+  "oracleId": "shroud-elf-test-001",
+  "power": 2,
+  "schemaVersion": "0.1",
+  "subtypes": [
+    "Elf"
+  ],
+  "text": "Hexproof.",
+  "toughness": 2,
+  "types": [
+    "Creature"
+  ]
+}

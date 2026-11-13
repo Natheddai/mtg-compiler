@@ -1,0 +1,38 @@
+{
+  "abilities": [
+    {
+      "effects": [
+        {
+          "count": 1,
+          "node": "draw",
+          "target": "you"
+        }
+      ],
+      "kind": "triggered",
+      "trigger": {
+        "on": "entersBattlefield",
+        "scope": "self"
+      }
+    }
+  ],
+  "colorIdentity": [
+    "U"
+  ],
+  "id": "sage_owl",
+  "keywords": [
+    "flying"
+  ],
+  "manaCost": "{1}{U}",
+  "name": "Sage Owl",
+  "oracleId": "sage-owl-test-001",
+  "power": 1,
+  "schemaVersion": "0.1",
+  "subtypes": [
+    "Bird"
+  ],
+  "text": "Flying. When Sage Owl enters the battlefield, draw a card.",
+  "toughness": 1,
+  "types": [
+    "Creature"
+  ]
+}
