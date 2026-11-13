@@ -1,0 +1,1 @@
+{"schemaVersion":"0.2","id":"rest_peace","oracleId":"rip-test","name":"Restful Exile","manaCost":"{3}","types":["Creature"],"subtypes":["Test"],"power":2,"toughness":2,"abilities":[{"kind":"replacement","replaces":{"event":"dies","scope":"each"},"instead":{"node":"moveZone","destination":"exile"},"duration":"indefinite"}]}

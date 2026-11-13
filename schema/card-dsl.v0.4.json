@@ -1,0 +1,1127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://perchance.org/mtg-engine/schema/card-dsl.v0.4.json",
+  "title": "MTG Engine Card DSL v0.4",
+  "description": "Closed-vocabulary data contract for Magic: The Gathering cards consumed by the MTG engine (minor revision of v0.3: only additions). New in v0.4: replaces damageScope (all|combat; absent means all; combat = combat damage only, on damage events only). Earlier (v0.3): instead gainLife mode=double (op-mode; absent means flat). Earlier (v0.2): continuous-effect nodes (layer-mapped, durations), replacement abilities, copy effects, destroyAll, controlsCommander condition, targetAny/targetPlayer/targetOpponent. Every behavior is a named node with typed parameters; anything outside this vocabulary makes a card unsupported, never silently dropped. Semantic versioning: engine accepts files whose MAJOR equals its supported MAJOR and whose MINOR is less than or equal to its supported MINOR, and rejects everything else.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "cards"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^0\\.4(\\.\\d+)?$",
+      "description": "DSL version of this file. MAJOR.MINOR with optional PATCH (clarifications only; engines ignore PATCH). v0.4 accepts exactly 0.4.x; a 0.4 engine still loads 0.1.x/0.2.x/0.3.x files unchanged."
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    }
+  },
+  "$defs": {
+    "card": {
+      "type": "object",
+      "required": [
+        "id",
+        "oracleId",
+        "name",
+        "types"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Engine-local key: referenced by decks, logs and tests. Unique within the file."
+        },
+        "oracleId": {
+          "type": "string",
+          "description": "Stable oracle identity of the card, independent of any engine or printing."
+        },
+        "name": {
+          "type": "string"
+        },
+        "manaCost": {
+          "type": "string",
+          "pattern": "^(\\{[^}]*\\})*$",
+          "description": "Mana cost in braces notation, e.g. {1}{B}. Absent or empty means no cost (lands)."
+        },
+        "supertypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "E.g. Legendary, Basic."
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Card types, e.g. Creature, Instant. Phase 1-2 engines implement Creature, Land, Instant, Sorcery."
+        },
+        "subtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "E.g. Bear, Aura. Empty for cards without subtypes."
+        },
+        "colorIdentity": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G",
+              "C"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "power": {
+          "type": "integer"
+        },
+        "toughness": {
+          "type": "integer"
+        },
+        "loyalty": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string",
+          "description": "Reminder/rules text. Informational only; the engine executes abilities, never this string."
+        },
+        "entersTapped": {
+          "type": "boolean",
+          "description": "Whether the permanent enters the battlefield tapped. Defaults to false."
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Keyword names, lowercase with underscores (flying, first_strike, ward, ...). Unknown names make the card unsupported."
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          }
+        },
+        "spell": {
+          "$ref": "#/$defs/spellBody",
+          "description": "The spell effect of an instant/sorcery (and of modal options). Absent on permanents without cast effects."
+        },
+        "layout": {
+          "enum": [
+            "normal",
+            "split",
+            "dfc",
+            "adventure",
+            "mdfc"
+          ],
+          "default": "normal",
+          "description": "Multi-face layout. Anything but normal requires faces and is unsupported before Phase 3."
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/face"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "The faces of a multi-face card, in order. Unsupported before Phase 3."
+        },
+        "modes": {
+          "$ref": "#/$defs/modalModes",
+          "description": "Modal spell (choose N). Unsupported before Phase 3."
+        }
+      }
+    },
+    "face": {
+      "type": "object",
+      "required": [
+        "name",
+        "types"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "manaCost": {
+          "type": "string",
+          "pattern": "^(\\{[^}]*\\})*$"
+        },
+        "supertypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "subtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "colorIdentity": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G",
+              "C"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "power": {
+          "type": "integer"
+        },
+        "toughness": {
+          "type": "integer"
+        },
+        "loyalty": {
+          "type": "integer"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          }
+        },
+        "spell": {
+          "$ref": "#/$defs/spellBody"
+        }
+      }
+    },
+    "modalModes": {
+      "type": "object",
+      "required": [
+        "choose",
+        "options"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "choose": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many modes the caster chooses (e.g. 1 for 'choose one')."
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "effects"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "targets": {
+                "$ref": "#/$defs/spellTarget"
+              },
+              "effects": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/effect"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ability": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/staticAbility"
+        },
+        {
+          "$ref": "#/$defs/activatedAbility"
+        },
+        {
+          "$ref": "#/$defs/triggeredAbility"
+        },
+        {
+          "$ref": "#/$defs/wardAbility"
+        },
+        {
+          "$ref": "#/$defs/replacementAbility"
+        }
+      ]
+    },
+    "staticAbility": {
+      "type": "object",
+      "required": [
+        "kind",
+        "static",
+        "target",
+        "duration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "static"
+        },
+        "static": {
+          "enum": [
+            "pump",
+            "setController",
+            "changeTypes",
+            "changeColors",
+            "grantKeyword",
+            "removeKeyword",
+            "removeAllAbilities",
+            "definePT",
+            "setPT",
+            "modifyPT"
+          ],
+          "description": "Closed static-effect vocabulary. v0.2 maps each node to exactly one CR 613.1 layer (setController:2, changeTypes:4, changeColors:5, grant/remove:6, definePT:7a, setPT:7b, modifyPT:7c); files never carry a layer."
+        },
+        "target": {
+          "$ref": "#/$defs/teamTarget"
+        },
+        "power": {
+          "type": "integer"
+        },
+        "toughness": {
+          "type": "integer"
+        },
+        "duration": {
+          "$ref": "#/$defs/duration"
+        },
+        "player": {
+          "enum": [
+            "you",
+            "opponent"
+          ],
+          "description": "setController target player."
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "changeColors color list."
+        },
+        "keyword": {
+          "type": "string",
+          "description": "grantKeyword/removeKeyword keyword."
+        },
+        "addTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "removeTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "addSubtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "removeSubtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "while": {
+          "$ref": "#/$defs/condition",
+          "description": "asLongAs condition (same shape as intervening-if)."
+        }
+      }
+    },
+    "activatedAbility": {
+      "type": "object",
+      "required": [
+        "kind",
+        "costs",
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "activated"
+        },
+        "costs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/cost"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      }
+    },
+    "triggeredAbility": {
+      "type": "object",
+      "required": [
+        "kind",
+        "trigger",
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "triggered"
+        },
+        "trigger": {
+          "$ref": "#/$defs/triggerCondition"
+        },
+        "interveningIf": {
+          "$ref": "#/$defs/condition",
+          "description": "Intervening-if clause: checked at trigger, placement and resolution."
+        },
+        "delayUntil": {
+          "$ref": "#/$defs/step",
+          "description": "If present, resolving queues a delayed trigger for this step instead of applying effects."
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      }
+    },
+    "wardAbility": {
+      "type": "object",
+      "required": [
+        "kind",
+        "costs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "ward"
+        },
+        "costs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/cost"
+          }
+        }
+      }
+    },
+    "cost": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "cost"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cost": {
+              "const": "tap"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "cost",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cost": {
+              "const": "mana"
+            },
+            "amount": {
+              "type": "string",
+              "pattern": "^(\\{[^}]*\\})+$"
+            }
+          }
+        }
+      ],
+      "description": "Closed cost vocabulary. v0.1 defines tap and mana (reserved: sacrifice, discard, payLife, exile)."
+    },
+    "triggerCondition": {
+      "type": "object",
+      "required": [
+        "on"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "on": {
+          "enum": [
+            "entersBattlefield",
+            "dies",
+            "leavesBattlefield",
+            "attacks",
+            "dealsDamage",
+            "upkeep",
+            "endStep",
+            "draw"
+          ],
+          "description": "Closed trigger-event vocabulary for v0.1."
+        },
+        "scope": {
+          "enum": [
+            "self",
+            "you",
+            "each"
+          ],
+          "default": "self",
+          "description": "Which objects' events trigger this ability. Defaults to self."
+        }
+      }
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "condition",
+            "permanent"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "condition": {
+              "const": "controls"
+            },
+            "permanent": {
+              "type": "string",
+              "description": "Engine-local id of a permanent the ability's controller must control."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "condition"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "condition": {
+              "const": "controlsCommander",
+              "description": "Boolean predicate: ability controller controls their designated commander. Takes no 'permanent'."
+            }
+          }
+        }
+      ],
+      "description": "Closed condition vocabulary. v0.2 defines controls and controlsCommander."
+    },
+    "spellBody": {
+      "type": "object",
+      "required": [
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "targets": {
+          "$ref": "#/$defs/spellTarget"
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      }
+    },
+    "spellTarget": {
+      "type": "string",
+      "enum": [
+        "none",
+        "targetCreature",
+        "targetSpell",
+        "targetAny",
+        "targetPlayer",
+        "targetOpponent"
+      ],
+      "description": "Closed spell-target vocabulary for v0.2 (cast-time targeting; must agree with the effect target)."
+    },
+    "playerTarget": {
+      "type": "string",
+      "enum": [
+        "you",
+        "targetPlayer",
+        "targetOpponent",
+        "eachOpponent",
+        "eachPlayer"
+      ]
+    },
+    "objectTarget": {
+      "type": "string",
+      "enum": [
+        "self",
+        "targetCreature",
+        "targetPermanent",
+        "eachCreature"
+      ]
+    },
+    "spellTargetRef": {
+      "type": "string",
+      "enum": [
+        "targetSpell"
+      ]
+    },
+    "anyTarget": {
+      "type": "string",
+      "enum": [
+        "you",
+        "targetPlayer",
+        "targetOpponent",
+        "eachOpponent",
+        "eachPlayer",
+        "self",
+        "targetCreature",
+        "targetPermanent",
+        "eachCreature",
+        "targetAny"
+      ]
+    },
+    "teamTarget": {
+      "type": "string",
+      "enum": [
+        "otherCreaturesYouControl",
+        "creaturesYouControl",
+        "you",
+        "eachCreature",
+        "enchantedCreature"
+      ],
+      "description": "Closed team-target vocabulary for continuous effects in v0.2."
+    },
+    "step": {
+      "type": "string",
+      "enum": [
+        "upkeep",
+        "endStep"
+      ],
+      "description": "Closed step vocabulary for delayUntil in v0.1."
+    },
+    "duration": {
+      "type": "string",
+      "enum": [
+        "indefinite",
+        "untilEndOfTurn",
+        "whileSourceRemains",
+        "asLongAs"
+      ]
+    },
+    "effect": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target",
+            "count"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "draw"
+            },
+            "target": {
+              "$ref": "#/$defs/playerTarget"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "destroy"
+            },
+            "target": {
+              "$ref": "#/$defs/objectTarget"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "damage"
+            },
+            "target": {
+              "$ref": "#/$defs/anyTarget"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "gainLife"
+            },
+            "target": {
+              "$ref": "#/$defs/playerTarget"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "loseLife"
+            },
+            "target": {
+              "$ref": "#/$defs/playerTarget"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "counter"
+            },
+            "target": {
+              "$ref": "#/$defs/spellTargetRef"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "color",
+            "amount",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "addMana"
+            },
+            "color": {
+              "enum": [
+                "W",
+                "U",
+                "B",
+                "R",
+                "G",
+                "C"
+              ]
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "target": {
+              "$ref": "#/$defs/playerTarget"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "name",
+            "power",
+            "toughness"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "createToken"
+            },
+            "name": {
+              "type": "string"
+            },
+            "power": {
+              "type": "integer"
+            },
+            "toughness": {
+              "type": "integer"
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "subtypes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "target": {
+              "$ref": "#/$defs/playerTarget"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "count",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "addCounters"
+            },
+            "kind": {
+              "enum": [
+                "p1p1",
+                "poison"
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "target": {
+              "$ref": "#/$defs/anyTarget"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target",
+            "destination"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "moveZone"
+            },
+            "target": {
+              "$ref": "#/$defs/objectTarget"
+            },
+            "destination": {
+              "enum": [
+                "hand",
+                "graveyard",
+                "exile",
+                "libraryTop",
+                "libraryBottom",
+                "battlefield"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "destroyAll"
+            },
+            "target": {
+              "const": "eachCreature"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "copyPermanent"
+            },
+            "target": {
+              "const": "targetCreature"
+            },
+            "except": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "keywords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "plusCounters": {
+              "type": "object",
+              "required": [
+                "kind",
+                "count"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "copySpell"
+            },
+            "target": {
+              "const": "targetSpell"
+            },
+            "newTargets": {
+              "enum": [
+                "choose",
+                "same"
+              ],
+              "default": "same"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "amount",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "preventDamage"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "target": {
+              "$ref": "#/$defs/anyTarget"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "skip"
+            }
+          }
+        }
+      ],
+      "description": "Closed effect-node vocabulary. v0.2 adds destroyAll, copyPermanent, copySpell, preventDamage, skip (plus continuous-effect nodes used in static abilities: setController, changeTypes, changeColors, grantKeyword, removeKeyword, removeAllAbilities, definePT, setPT, modifyPT)."
+    },
+    "replacementAbility": {
+      "type": "object",
+      "required": [
+        "kind",
+        "replaces",
+        "instead",
+        "duration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "replacement"
+        },
+        "replaces": {
+          "type": "object",
+          "required": [
+            "event",
+            "scope"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "enum": [
+                "draw",
+                "damage",
+                "dies",
+                "zoneChange",
+                "lifeGain",
+                "lifeLoss"
+              ]
+            },
+            "scope": {
+              "enum": [
+                "you",
+                "each",
+                "self"
+              ]
+            },
+            "damageScope": {
+              "enum": [
+                "all",
+                "combat"
+              ],
+              "default": "all",
+              "description": "Which damage a damage replacement covers (0.4): 'all' (default when absent; every damage event) or 'combat' (combat damage only — the Tangle / Moment's-Peace shape). Allowed on damage replacements only; the loader rejects it on other events."
+            },
+            "fromZone": {
+              "type": "string"
+            },
+            "toZone": {
+              "type": "string"
+            }
+          }
+        },
+        "instead": {
+          "type": "object",
+          "required": [
+            "node"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "enum": [
+                "skip",
+                "moveZone",
+                "preventDamage",
+                "draw",
+                "gainLife"
+              ]
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Flat substituted count/shield size. Mutually exclusive with mode 'double' (doubling computes from the replaced event)."
+            },
+            "mode": {
+              "enum": ["double"],
+              "description": "Op-mode for gainLife substitution (0.3): 'double' doubles the replaced gain (no 'amount' alongside); absent means flat substitution of 'amount'. Doubling for other nodes is deferred."
+            },
+            "target": {
+              "$ref": "#/$defs/anyTarget"
+            },
+            "destination": {
+              "type": "string"
+            }
+          }
+        },
+        "duration": {
+          "$ref": "#/$defs/duration"
+        },
+        "while": {
+          "$ref": "#/$defs/condition"
+        }
+      }
+    }
+  }
+}

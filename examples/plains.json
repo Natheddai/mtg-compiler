@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.1",
+  "id": "plains",
+  "oracleId": "plains-test-001",
+  "name": "Plains",
+  "supertypes": [
+    "Basic"
+  ],
+  "types": [
+    "Land"
+  ],
+  "subtypes": [
+    "Plains"
+  ],
+  "colorIdentity": [
+    "W"
+  ],
+  "text": "{T}: Add {W}.",
+  "abilities": [
+    {
+      "kind": "activated",
+      "costs": [
+        {
+          "cost": "tap"
+        }
+      ],
+      "effects": [
+        {
+          "node": "addMana",
+          "color": "W",
+          "amount": 1,
+          "target": "you"
+        }
+      ]
+    }
+  ]
+}

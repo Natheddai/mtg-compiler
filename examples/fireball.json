@@ -1,0 +1,1 @@
+{"schemaVersion":"0.2","cards":[{"id":"fireball","oracleId":"fb","name":"Fireball","manaCost":"{1}{R}","types":["Sorcery"],"text":"Deal 3 damage to any target.","spell":{"targets":"targetAny","effects":[{"node":"damage","target":"targetAny","amount":3}]}}]}

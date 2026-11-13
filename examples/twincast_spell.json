@@ -1,0 +1,1 @@
+{"abilities":[],"id":"twincast_spell","manaCost":"{1}{U}{U}","name":"Twincast Spell","oracleId":"twincast-test","schemaVersion":"0.2","spell":{"effects":[{"newTargets":"same","node":"copySpell","target":"targetSpell"}],"targets":"targetSpell"},"types":["Instant"]}

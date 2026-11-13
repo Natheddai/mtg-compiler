@@ -1,0 +1,1 @@
+{"schemaVersion":"0.1","cards":[{"id":"cruel_edict_shape","oracleId":"cruel-edict-shape","name":"Cruel Edict Shape","manaCost":"{1}{B}","types":["Sorcery"],"text":"Each opponent loses 2 life.","spell":{"targets":"none","effects":[{"node":"loseLife","target":"eachOpponent","amount":2}]}}]}

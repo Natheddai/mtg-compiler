@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "0.1",
+  "id": "murder",
+  "oracleId": "murder-test-001",
+  "name": "Murder",
+  "manaCost": "{1}{B}{B}",
+  "types": [
+    "Instant"
+  ],
+  "colorIdentity": [
+    "B"
+  ],
+  "text": "Destroy target creature.",
+  "spell": {
+    "targets": "targetCreature",
+    "effects": [
+      {
+        "node": "destroy",
+        "target": "targetCreature"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"schemaVersion":"0.1","cards":[{"id":"cinder_fires","oracleId":"cinder-fires","name":"Cinder Fires","manaCost":"{1}{R}","types":["Sorcery"],"text":"Cinder Fires deals 2 damage to each opponent.","spell":{"targets":"none","effects":[{"node":"damage","target":"eachOpponent","amount":2}]}}]}
