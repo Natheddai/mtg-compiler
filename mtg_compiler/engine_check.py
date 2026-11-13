@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .version import dsl_at_least
+
 EXIT_PASS = 0
 EXIT_FAIL = 1
 EXIT_UNSUPPORTED = 2
@@ -29,8 +31,14 @@ def load_capabilities(path: str | Path) -> dict:
 SCHEMA_CONST_TARGETS = {("destroyAll", "eachCreature")}
 
 
-def check_card(card: dict, caps: dict) -> tuple[str, list[str]]:
-    """Return (status, reasons): status in {'pass','unsupported'}."""
+def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
+    """Return (status, reasons): status in {'pass','unsupported'}.
+
+    `dsl` is the DSL version the card is written in (its file stamp, or the
+    loaded schema's version in the pipeline). Rules that depend on the
+    card's vocabulary key on this, never on the manifest's `dsl` field.
+    Required: there is no safe default.
+    """
     reasons: list[str] = []
 
     impl_nodes = set(caps.get("effectNodes", []))
@@ -179,12 +187,15 @@ def check_card(card: dict, caps: dict) -> tuple[str, list[str]]:
         for e in spell.get("effects", []):
             need_node(e.get("node", "?"), "spell effect")
             need_effect_target(e.get("target"), "spell effect", e.get("node"))
-        # DSL 0.2 loader rule (handoff rule 3): spell `targets` MUST agree
+        # DSL 0.2+ loader rule (handoff rule 3): spell `targets` MUST agree
         # with the effect's target — the loader never scans the effects
         # list to infer targeting, so a mismatch loads as
         # unsupported-with-reason. A target on the spell-target list must be
         # named identically; fixed sets, self and eachCreature take `none`.
-        if caps.get("dsl") == "0.2":
+        # Keyed on the CARD's DSL version (the vocabulary it is written in),
+        # not caps["dsl"]: a manifest that names a later DSL (0.2.16: "0.5")
+        # must not switch the rule off for 0.2-stamped cards.
+        if dsl_at_least(dsl, "0.2"):
             for e in spell.get("effects", []):
                 want = e.get("target") if e.get("target") in spell_targets_ok else "none"
                 if spell.get("targets") != want:
@@ -210,7 +221,8 @@ def check_card_file(card_file: dict, caps: dict) -> tuple[int, list[str]]:
     cards = card_file.get("cards", [card_file] if "id" in card_file else [])
     if not cards:
         return EXIT_FAIL, ["no cards in file"]
-    status, reasons = check_card(cards[0], caps)
+    status, reasons = check_card(
+        cards[0], caps, dsl=card_file.get("schemaVersion", "0.1"))
     if status == "pass":
         return EXIT_PASS, []
     return EXIT_UNSUPPORTED, reasons

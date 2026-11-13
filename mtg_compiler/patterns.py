@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import re
 
+from .version import dsl_at_least
+
 NUMBER_WORDS: dict[str, int] = {
     "a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4,
     "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
@@ -399,7 +401,7 @@ def draw_count(token: str) -> int:
 
 def match_missing(sentence: str, dsl: str = "0.1") -> dict | None:
     for pat in MISSING_PATTERNS:
-        rx = pat["regex02"] if dsl == "0.2" and "regex02" in pat else pat["regex"]
+        rx = pat["regex02"] if "regex02" in pat and dsl_at_least(dsl, "0.2") else pat["regex"]
         if re.search(rx, sentence, re.IGNORECASE):
             return {
                 "construct": pat["construct"],
@@ -413,8 +415,9 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
     """Build a DSL fragment from a pattern match. Returns fragment dict.
 
     `dsl` selects the target contract: "0.1" reproduces the frozen legacy
-    shapes byte-for-byte; "0.2" emits the MINOR-bump vocabulary (targetAny,
-    destroyAll, controlsCommander) where the schema and engine support it.
+    shapes byte-for-byte; "0.2" and every later MINOR emit the 0.2
+    vocabulary (targetAny, destroyAll, controlsCommander) where the schema
+    and engine support it. Gates use dsl_at_least, never `== "0.2"`.
     """
     if pid == "P001_land_mana":
         color = m.group(1)
@@ -572,7 +575,7 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         }
     if pid == "P018_damage_spell":
         raw = m.group(2).strip().lower()
-        if dsl == "0.2":
+        if dsl_at_least(dsl, "0.2"):
             # Never-alias rule (v0.2 review): "any target" is its own
             # targeting class (creatures + players), and the spell envelope
             # must equal the effect's target or the engine never prompts.
@@ -692,8 +695,12 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
 
 
 def _since_ok(pat: dict, dsl: str) -> bool:
-    """A pattern only matches contracts at or past its `since` version."""
-    return pat.get("since", "0.1") <= dsl
+    """A pattern only matches contracts at or past its `since` version.
+
+    Numeric (major, minor) comparison via dsl_at_least: a string `<=`
+    would order "0.10" before "0.2".
+    """
+    return dsl_at_least(dsl, pat.get("since", "0.1"))
 
 
 def match_pattern(sentence: str, dsl: str = "0.1") -> tuple[dict | None, dict | None]:
@@ -705,7 +712,7 @@ def match_pattern(sentence: str, dsl: str = "0.1") -> tuple[dict | None, dict | 
     for pat in PATTERNS:
         if not _since_ok(pat, dsl):
             continue
-        rx = pat["regex02"] if dsl == "0.2" and "regex02" in pat else pat["regex"]
+        rx = pat["regex02"] if "regex02" in pat and dsl_at_least(dsl, "0.2") else pat["regex"]
         m = re.match(rx, s, re.IGNORECASE)
         if m:
             return pat, m

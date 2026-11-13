@@ -95,7 +95,7 @@ def cmd_check_card(args: argparse.Namespace) -> int:
         return EXIT_FAIL
     if args.capabilities:
         caps = load_capabilities(args.capabilities)
-        status, reasons = check_card(card, caps)
+        status, reasons = check_card(card, caps, dsl=wrap["schemaVersion"])
         if status == "unsupported":
             print("unsupported:")
             for r in reasons:

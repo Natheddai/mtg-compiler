@@ -11,6 +11,8 @@ import json
 import re
 from pathlib import Path
 
+from .version import dsl_at_least
+
 MANA_AMOUNT_RE = re.compile(r"^(\{[^}]*\})+$")
 
 VALID_PLAYER_TARGETS = {"you", "targetPlayer", "targetOpponent", "eachOpponent", "eachPlayer"}
@@ -51,8 +53,16 @@ def validate_against_schema(card_file: dict, schema: dict) -> list[str]:
 def _fallback_validate(card_file: dict) -> list[str]:
     errs: list[str] = []
     dsl = card_file.get("schemaVersion", "0.1")
-    if dsl not in ("0.1", "0.2"):
-        errs.append(f"schemaVersion: expected '0.1' or '0.2', got {card_file.get('schemaVersion')!r}")
+    # Any 0.N stamp with N >= 1 is accepted; 0.2+ files are checked against
+    # the 0.2 vocabulary below. MINOR bumps only add vocabulary, so a later
+    # file is never checked more loosely than 0.2, and shapes added after
+    # 0.2 are rejected here (fail-safe) until this fallback learns them.
+    try:
+        dsl_ok = dsl_at_least(dsl, "0.1")
+    except ValueError:
+        dsl_ok = False
+    if not dsl_ok:
+        errs.append(f"schemaVersion: expected a 0.N version (N >= 1), got {card_file.get('schemaVersion')!r}")
         dsl = "0.1"
     cards = card_file.get("cards")
     if not isinstance(cards, list):
@@ -104,7 +114,7 @@ def _validate_ability(ab: dict, where: str, dsl: str = "0.1") -> list[str]:
         if k not in extra_allowed:
             errs.append(f"{where}: additional ability property {k!r}")
     if kind == "static":
-        if dsl == "0.2":
+        if dsl_at_least(dsl, "0.2"):
             if ab.get("static") not in ("pump", "setController", "changeTypes",
                                         "changeColors", "grantKeyword", "removeKeyword",
                                         "removeAllAbilities", "definePT", "setPT",
@@ -144,11 +154,11 @@ def _validate_ability(ab: dict, where: str, dsl: str = "0.1") -> list[str]:
         if "interveningIf" in ab:
             ci = ab["interveningIf"]
             ok_controls = ci.get("condition") == "controls" and ci.get("permanent")
-            ok_commander = dsl == "0.2" and ci.get("condition") == "controlsCommander" \
+            ok_commander = dsl_at_least(dsl, "0.2") and ci.get("condition") == "controlsCommander" \
                 and "permanent" not in ci
             if not (ok_controls or ok_commander):
                 errs.append(f"{where}.interveningIf: only controls+permanent in v0.1"
-                            + ("; controlsCommander bare in v0.2" if dsl == "0.2" else ""))
+                            + ("; controlsCommander bare in v0.2" if dsl_at_least(dsl, "0.2") else ""))
         if "delayUntil" in ab and ab["delayUntil"] not in ("upkeep", "endStep"):
             errs.append(f"{where}.delayUntil: bad step")
     if kind == "ward":
@@ -162,9 +172,9 @@ def _validate_ability(ab: dict, where: str, dsl: str = "0.1") -> list[str]:
 
 
 def _validate_replacement(ab: dict, where: str, dsl: str = "0.1") -> list[str]:
-    """Fallback check for kind: replacement (schema v0.2 only)."""
-    if dsl != "0.2":
-        return [f"{where}: replacement abilities need schema 0.2"]
+    """Fallback check for kind: replacement (schema v0.2 and later)."""
+    if not dsl_at_least(dsl, "0.2"):
+        return [f"{where}: replacement abilities need schema 0.2+"]
     errs: list[str] = []
     rep = ab.get("replaces", {})
     if rep.get("event") not in ("draw", "damage", "dies", "zoneChange",
@@ -196,8 +206,8 @@ def _validate_cost(c: dict, where: str) -> list[str]:
 
 def _validate_effect(e: dict, where: str, dsl: str = "0.1") -> list[str]:
     node = e.get("node")
-    players = VALID_PLAYER_TARGETS_02 if dsl == "0.2" else VALID_PLAYER_TARGETS
-    objects = VALID_OBJECT_TARGETS_02 if dsl == "0.2" else VALID_OBJECT_TARGETS
+    players = VALID_PLAYER_TARGETS_02 if dsl_at_least(dsl, "0.2") else VALID_PLAYER_TARGETS
+    objects = VALID_OBJECT_TARGETS_02 if dsl_at_least(dsl, "0.2") else VALID_OBJECT_TARGETS
     if node == "draw":
         if e.get("target") not in players or not isinstance(e.get("count"), int) or e["count"] < 1:
             return [f"{where}: bad draw {e!r}"]
@@ -205,7 +215,7 @@ def _validate_effect(e: dict, where: str, dsl: str = "0.1") -> list[str]:
         if e.get("target") not in objects:
             return [f"{where}: bad destroy target {e!r}"]
     elif node == "destroyAll":
-        if dsl != "0.2" or e.get("target") != "eachCreature":
+        if not dsl_at_least(dsl, "0.2") or e.get("target") != "eachCreature":
             return [f"{where}: bad destroyAll {e!r}"]
     elif node == "damage":
         if not isinstance(e.get("amount"), int) or e["amount"] < 1:
@@ -233,13 +243,13 @@ def _validate_effect(e: dict, where: str, dsl: str = "0.1") -> list[str]:
                 "hand", "graveyard", "exile", "libraryTop", "libraryBottom", "battlefield"):
             return [f"{where}: bad moveZone {e!r}"]
     elif node == "copyPermanent":
-        if dsl != "0.2" or e.get("target") != "targetCreature":
+        if not dsl_at_least(dsl, "0.2") or e.get("target") != "targetCreature":
             return [f"{where}: bad copyPermanent {e!r}"]
         pc = e.get("plusCounters", {})
         if pc and (not isinstance(pc.get("count"), int) or pc["count"] < 1):
             return [f"{where}: bad copyPermanent plusCounters {e!r}"]
     elif node == "copySpell":
-        if dsl != "0.2" or e.get("target") != "targetSpell":
+        if not dsl_at_least(dsl, "0.2") or e.get("target") != "targetSpell":
             return [f"{where}: bad copySpell {e!r}"]
         if "newTargets" in e and e.get("newTargets") not in ("choose", "same"):
             return [f"{where}: bad copySpell newTargets {e!r}"]
@@ -250,7 +260,7 @@ def _validate_effect(e: dict, where: str, dsl: str = "0.1") -> list[str]:
 
 def _validate_spell(sp: dict, where: str, dsl: str = "0.1") -> list[str]:
     errs: list[str] = []
-    allowed = VALID_SPELL_TARGETS_02 if dsl == "0.2" else VALID_SPELL_TARGETS
+    allowed = VALID_SPELL_TARGETS_02 if dsl_at_least(dsl, "0.2") else VALID_SPELL_TARGETS
     if sp.get("targets") not in allowed:
         errs.append(f"{where}.targets: bad spellTarget {sp.get('targets')!r}")
     for e in sp.get("effects", []):
