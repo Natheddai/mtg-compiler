@@ -1,8 +1,9 @@
-# MTG card compiler — offline oracle text to Card DSL v0.2
+# MTG card compiler — offline oracle text to Card DSL v0.5
 
 Offline compiler turning Magic: The Gathering oracle text into the
-`card-dsl.v0.2` JSON contract (v0.1 still reproducible: the pipeline
-targets whichever schema file it is given, and `schema/` keeps both).
+`card-dsl.v0.5` JSON contract (v0.1 and v0.2 still reproducible: the
+pipeline targets whichever schema file it is given, and `schema/` keeps
+every version).
 The schema is never extended by this tool: when a card needs a construct
 the schema lacks, the card is marked `unparseable` with the oracle phrase
 and a proposed node shape, and the construct feeds the ranked
@@ -47,8 +48,9 @@ mtg-compiler/        (repo root; all commands below run from here)
                       consumed); the five above stay parked (no schema
                       shape, no engine support)
   schema/            frozen normative schema + spec (copies; do not edit):
-                      card-dsl.v0.1.json (frozen) + card-dsl.v0.2.json (live)
-                      + card-dsl.v0.3/v0.4/v0.5.json and schema-diff-v0N-v0M.json
+                      card-dsl.v0.1.json (frozen) + card-dsl.v0.2.json
+                      + card-dsl.v0.3/v0.4/v0.5.json (v0.5 live) and
+                      schema-diff-v0N-v0M.json
                       (vendored from the engine 0.2.16 pack; every bump
                       minor, 0 breaking)
   capabilities-0.2.0.json  engine 0.2.0 manifest copy (first full run;
@@ -94,13 +96,13 @@ mtg-compiler/        (repo root; all commands below run from here)
 python -m pytest            # all tests; never touches the network
 python -m mtg_compiler.cli compile \
   --bulk data/sample_bulk.json \
-  --schema schema/card-dsl.v0.2.json \
+  --schema schema/card-dsl.v0.5.json \
   --capabilities capabilities-0.2.16.json \
   --out output \
   --decklist data/sample_decklist.txt \
   --overrides overrides
 python -m mtg_compiler.cli check-card output/cards/divination.json \
-  --schema schema/card-dsl.v0.2.json \
+  --schema schema/card-dsl.v0.5.json \
   --capabilities capabilities-0.2.16.json  # exit 0 pass / 2 unsupported / 1 fail
 ```
 

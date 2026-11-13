@@ -32,7 +32,7 @@
   },
   "name": "Healing Salve",
   "oracleId": "salve-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "text": "Choose one — • You gain 3 life. • Destroy target creature.",
   "types": [
     "Instant"

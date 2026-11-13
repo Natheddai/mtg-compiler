@@ -10,7 +10,7 @@
   "name": "Sneak Thief",
   "oracleId": "sneak-thief-test-001",
   "power": 3,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Rogue"
   ],

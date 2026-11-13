@@ -7,7 +7,7 @@
   "name": "Ashen Giant",
   "oracleId": "ashen-giant-test-001",
   "power": 4,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Giant"
   ],

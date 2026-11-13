@@ -6,7 +6,7 @@
   "manaCost": "{1}{B}",
   "name": "Cruel Edict Shape",
   "oracleId": "cruel-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "spell": {
     "effects": [
       {

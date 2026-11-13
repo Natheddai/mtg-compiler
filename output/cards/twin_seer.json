@@ -37,7 +37,7 @@
   "name": "Twin Seer",
   "oracleId": "twin-seer-test-001",
   "power": 2,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Wizard"
   ],

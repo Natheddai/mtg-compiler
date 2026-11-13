@@ -23,7 +23,7 @@
   "id": "swamp",
   "name": "Swamp",
   "oracleId": "swamp-test-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Swamp"
   ],

@@ -37,7 +37,7 @@
   "name": "Omen Heron",
   "oracleId": "omen-heron-test-001",
   "power": 1,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Bird"
   ],

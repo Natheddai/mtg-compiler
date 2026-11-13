@@ -6,7 +6,7 @@
   "manaCost": "{1}{W}",
   "name": "Raise the Alarm",
   "oracleId": "alarm-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "spell": {
     "effects": [
       {

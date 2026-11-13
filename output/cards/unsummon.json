@@ -6,7 +6,7 @@
   "manaCost": "{U}",
   "name": "Unsummon",
   "oracleId": "unsummon-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "spell": {
     "effects": [
       {

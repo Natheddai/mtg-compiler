@@ -47,7 +47,7 @@ Keeping it offline and deterministic matters more than squeezing recall:
 ## Validation stages (`validate.py`, `render.py`, `engine_check.py`)
 
 1. **JSON Schema (shape).** Normative files `schema/card-dsl.v0.1.json`
-   (frozen) and `schema/card-dsl.v0.2.json` (live), draft 2020-12. Uses
+   (frozen) through `schema/card-dsl.v0.5.json` (live), draft 2020-12. Uses
    `jsonschema` when installed, else a hand-written fallback covering
    every constraint this compiler can emit per contract version (closed
    enums, `additionalProperties: false`, `minItems`, numeric ranges,

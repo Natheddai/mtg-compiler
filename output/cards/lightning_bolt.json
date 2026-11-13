@@ -6,7 +6,7 @@
   "manaCost": "{R}",
   "name": "Lightning Bolt",
   "oracleId": "bolt-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "spell": {
     "effects": [
       {

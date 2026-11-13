@@ -27,7 +27,7 @@
   "name": "Loyal Squire",
   "oracleId": "loyal-squire-test-001",
   "power": 2,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Human"
   ],

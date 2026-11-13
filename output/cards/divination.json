@@ -6,7 +6,7 @@
   "manaCost": "{2}{U}",
   "name": "Divination",
   "oracleId": "divination-test-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "spell": {
     "effects": [
       {

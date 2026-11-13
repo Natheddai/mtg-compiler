@@ -10,7 +10,7 @@
   "name": "Shroud Elf",
   "oracleId": "shroud-elf-test-001",
   "power": 2,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Elf"
   ],

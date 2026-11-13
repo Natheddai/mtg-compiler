@@ -6,7 +6,7 @@
   "manaCost": "{2}{W}{W}",
   "name": "Wrath of God",
   "oracleId": "wrath-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "spell": {
     "effects": [
       {

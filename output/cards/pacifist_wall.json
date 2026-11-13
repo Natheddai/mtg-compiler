@@ -10,7 +10,7 @@
   "name": "Pacifist Wall",
   "oracleId": "pacifist-wall-test-001",
   "power": 0,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Wall"
   ],

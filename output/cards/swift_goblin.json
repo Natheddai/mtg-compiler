@@ -10,7 +10,7 @@
   "name": "Swift Goblin",
   "oracleId": "swift-goblin-test-001",
   "power": 3,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Goblin"
   ],

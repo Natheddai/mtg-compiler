@@ -23,7 +23,7 @@
   "name": "War Herald",
   "oracleId": "war-herald-test-001",
   "power": 2,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Human"
   ],
