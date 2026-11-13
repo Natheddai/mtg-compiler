@@ -89,11 +89,16 @@ python -m mtg_compiler.cli compile \
   --schema schema/card-dsl.v0.2.json \
   --capabilities capabilities-0.2.13.json \
   --out output \
-  --decklist data/sample_decklist.txt
+  --decklist data/sample_decklist.txt \
+  --overrides overrides
 python -m mtg_compiler.cli check-card output/cards/divination.json \
   --schema schema/card-dsl.v0.2.json \
   --capabilities capabilities-0.2.13.json  # exit 0 pass / 2 unsupported / 1 fail
 ```
+
+`--overrides overrides` is required for `output/` to reproduce
+byte-identically: the committed output is generated with the overrides
+directory applied.
 
 Outputs under `output/`: `cards/<id>.json` (one per playable card),
 `index.json`, `coverage.json`, `report.md`, `missing-nodes.json`,
