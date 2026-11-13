@@ -17,7 +17,7 @@ from pathlib import Path
 
 
 def cmd_compile(args: argparse.Namespace) -> int:
-    from .pipeline import run_compiler, write_outputs, load_overrides
+    from .pipeline import run_compiler, write_outputs, load_overrides, OverrideError
     from .validate import load_schema
     from .engine_check import load_capabilities
 
@@ -34,7 +34,12 @@ def cmd_compile(args: argparse.Namespace) -> int:
         return 2
     schema = load_schema(args.schema)
     caps = load_capabilities(args.capabilities) if args.capabilities else None
-    overrides = load_overrides(args.overrides) if args.overrides else {}
+    try:
+        overrides = load_overrides(args.overrides) if args.overrides else {}
+    except OverrideError as e:
+        # Fail before writing anything: no partial output/ from a bad override.
+        print(f"error: {e}", file=sys.stderr)
+        return 1
     deck_ids: set[str] | None = None
     if args.decklist:
         deck_ids = set()

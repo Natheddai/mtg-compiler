@@ -23,6 +23,11 @@ def deterministic_dump(obj: dict | list) -> str:
     return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
+class OverrideError(ValueError):
+    """An override file that cannot be loaded. Never skipped silently (C4):
+    a hand correction that quietly vanishes would ship the uncorrected card."""
+
+
 def load_overrides(overrides_dir: str | Path | None) -> dict[str, dict]:
     out: dict[str, dict] = {}
     if not overrides_dir:
@@ -33,8 +38,11 @@ def load_overrides(overrides_dir: str | Path | None) -> dict[str, dict]:
     for f in sorted(p.glob("*.json")):
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            continue
+        except (json.JSONDecodeError, OSError, UnicodeDecodeError) as e:
+            raise OverrideError(f"override {f.name}: cannot load: {e}") from e
+        if not isinstance(data, dict):
+            raise OverrideError(
+                f"override {f.name}: expected a JSON object, got {type(data).__name__}")
         # Keyed by oracle ID: file stem or embedded oracleId.
         oid = data.get("oracleId") or f.stem
         out[oid] = data
