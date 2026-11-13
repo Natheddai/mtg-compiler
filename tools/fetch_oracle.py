@@ -43,11 +43,12 @@ sys.path.insert(0, str(ROOT))  # run as a script: make mtg_compiler importable
 
 from mtg_compiler.decks import DeckError, load_decks  # noqa: E402
 from mtg_compiler.oracle_fields import CARD_FIELDS, trim_card  # noqa: E402
+from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 
 API = "https://api.scryfall.com/cards/collection"
 BATCH = 75          # Scryfall's limit per /cards/collection request
 PAUSE_S = 0.1       # Scryfall asks for 50-100 ms between requests
-USER_AGENT = "mtg-compiler-fetch-oracle/0.2.16"
+USER_AGENT = f"mtg-compiler-fetch-oracle/{ENGINE_VERSION}"
 
 
 def fail(msg: str) -> int:

@@ -126,3 +126,13 @@ def test_manifest_without_engine_field_is_an_error():
     del caps["engine"]
     with pytest.raises(ValueError, match="no 'engine' field"):
         run_compiler(bulk[:3], schema, caps)
+
+
+def test_pyproject_version_matches_engine_pin():
+    # The compiler's version is the engine version it pins (commit messages
+    # use `compiler <ENGINE_VERSION>: ...`). Regex, not tomllib: 3.10 floor.
+    text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    project = text.split("[project]", 1)[1].split("\n[", 1)[0]
+    m = re.search(r'^version\s*=\s*"([^"]+)"\s*$', project, re.M)
+    assert m, "no version in [project]"
+    assert m.group(1) == ENGINE_VERSION

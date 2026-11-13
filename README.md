@@ -53,7 +53,7 @@ mtg-compiler/        (repo root; all commands below run from here)
                       card-dsl.v0.1.json (frozen) + card-dsl.v0.2.json
                       + card-dsl.v0.3/v0.4/v0.5.json (v0.5 live) and
                       schema-diff-v0N-v0M.json
-                      (vendored from the engine 0.2.16 pack; every bump
+                      (vendored from the engine contract; every bump
                       minor, 0 breaking)
   capabilities-0.2.0.json  engine 0.2.0 manifest copy (first full run;
                       formerly the unversioned capabilities.json)
@@ -70,10 +70,14 @@ mtg-compiler/        (repo root; all commands below run from here)
     capabilities-0.2.13.json  engine 0.2.13 manifest copy (replacement
                       hook + copy effects; legacy `pump` name dropped —
                       loader normalizes to modifyPT)
-    capabilities-0.2.16.json  engine 0.2.16 manifest copy (live pin:
-                      instead createToken, damageScopes; declares dsl 0.5)
-  VENDORED-engine-0.2.16.sha256  sha256 of every file vendored from the
-                      engine 0.2.16 pack (checked by tests/test_contract.py)
+    capabilities-0.2.16.json  engine 0.2.16 manifest copy (instead
+                      createToken, damageScopes; declares dsl 0.5)
+    capabilities-0.2.18.json  engine 0.2.18 manifest copy (live pin, engine
+                      commit 2af578a: + layouts, dslAccepted, insteadPairings,
+                      insteadTargets, copyNewTargets)
+  VENDORED-engine-0.2.18.sha256  sha256 of every file vendored from the
+                      engine 0.2.18 contract (checked by tests/test_contract.py;
+                      the 0.2.16 record is kept as history)
   examples/          the pack's 30 single-card example files (vendored)
   data/
     sample_bulk.json Scryfall-shaped demo bulk (66 cards)
@@ -104,13 +108,13 @@ python -m pytest            # all tests; never touches the network
 python -m mtg_compiler.cli compile \
   --bulk data/sample_bulk.json \
   --schema schema/card-dsl.v0.5.json \
-  --capabilities capabilities-0.2.16.json \
+  --capabilities capabilities-0.2.18.json \
   --out output \
   --decklist data/sample_decklist.txt \
   --overrides overrides
 python -m mtg_compiler.cli check-card output/cards/divination.json \
   --schema schema/card-dsl.v0.5.json \
-  --capabilities capabilities-0.2.16.json  # exit 0 pass / 2 unsupported / 1 fail
+  --capabilities capabilities-0.2.18.json  # exit 0 pass / 2 unsupported / 1 fail
 ```
 
 `--overrides overrides` is required for `output/` to reproduce
