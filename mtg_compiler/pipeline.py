@@ -138,7 +138,7 @@ def compile_one(
             return {"oracleId": oid, "name": name, "status": "failed-validation",
                     "reasons": sem, "missing": [], "card": card}
         if caps is not None:
-            st, rs = check_card(card, caps)
+            st, rs = check_card(card, caps, dsl=dsl)
             if st == "unsupported":
                 return {"oracleId": oid, "name": name,
                         "status": "compiled-but-engine-unsupported",
@@ -172,7 +172,7 @@ def compile_one(
         status: str = "compiled-but-engine-unsupported"
         reasons = [f"layout '{layout}' not implemented"]
         if caps is not None:
-            st, rs = check_card(card, caps)
+            st, rs = check_card(card, caps, dsl=dsl)
             reasons = rs or reasons
             status = "compiled-but-engine-unsupported"
         return {"oracleId": oid, "name": name, "status": status,
@@ -267,7 +267,7 @@ def _finalise(card: dict, oid: str, name: str, norm: dict,
     if rt["divergence"]:
         review_note = [f"round-trip review: {rt['detail']}"]
     if caps is not None:
-        st, rs = check_card(card, caps)
+        st, rs = check_card(card, caps, dsl=dsl)
         if st == "unsupported":
             return {"oracleId": oid, "name": name,
                     "status": "compiled-but-engine-unsupported",

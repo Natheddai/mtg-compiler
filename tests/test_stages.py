@@ -95,7 +95,7 @@ def test_engine_marks_damage_unsupported():
         "id": "x", "oracleId": "x", "name": "X", "types": ["Sorcery"],
         "spell": {"targets": "none",
                   "effects": [{"node": "damage", "target": "targetCreature", "amount": 3}]}},
-        {**caps, "effectNodes": ["draw"]})
+        {**caps, "effectNodes": ["draw"]}, dsl="0.2")
     assert status == "unsupported" and any("damage" in r for r in reasons)
 
 
@@ -111,18 +111,18 @@ def test_engine_effect_targets_dimension():
                   "effects": [{"node": "loseLife", "target": "eachOpponent",
                                "amount": 2}]}}
     # Old manifests predate the key: dimension skipped, node rules decide.
-    st_old, _ = check_card(lose_each, {**caps, "effectNodes": ["loseLife"]})
+    st_old, _ = check_card(lose_each, {**caps, "effectNodes": ["loseLife"]}, dsl="0.2")
     assert st_old == "pass"
     # 0.2.2 manifest: eachOpponent outside effectTargets -> unsupported.
     st_new, rs_new = check_card(
-        lose_each, {**caps22, "effectNodes": caps22.get("effectNodes", []) + ["loseLife"]})
+        lose_each, {**caps22, "effectNodes": caps22.get("effectNodes", []) + ["loseLife"]}, dsl="0.2")
     assert st_new == "unsupported" and any("eachOpponent" in r for r in rs_new)
     # Listed targets still pass.
     st_ok, _ = check_card({
         "id": "x", "oracleId": "x", "name": "X", "types": ["Sorcery"],
         "spell": {"targets": "targetCreature",
                   "effects": [{"node": "destroy", "target": "targetCreature"}]}},
-        {**caps22, "effectNodes": ["destroy"]})
+        {**caps22, "effectNodes": ["destroy"]}, dsl="0.2")
     assert st_ok == "pass"
 
 
@@ -208,7 +208,13 @@ def test_fallback_mirrors_02_vocabulary():
     # The same shapes are unknown on the frozen 0.1 contract.
     bad01 = {"schemaVersion": "0.1", "cards": [_wrath_card()]}
     assert _fallback_validate(bad01) != []
-    assert _fallback_validate({"schemaVersion": "0.3", "cards": []}) != []
+    # Any 0.N (N >= 1) stamp is accepted and checked on the 0.2 vocabulary:
+    # MINOR bumps only add, so later stamps get the same shapes...
+    assert _fallback_validate({"schemaVersion": "0.5",
+                               "cards": [_wrath_card(), _commander_trigger_card()]}) == []
+    # ...while malformed, 0.0 and other-major stamps are still rejected.
+    for bad in ("0.0", "1.0", "0.x", "", None):
+        assert _fallback_validate({"schemaVersion": bad, "cards": []}) != [], bad
     bolt02 = {"schemaVersion": "0.2", "cards": [{
         "id": "b", "oracleId": "b", "name": "B", "types": ["Instant"],
         "spell": {"targets": "targetAny",
@@ -228,7 +234,7 @@ def test_semantic_allows_commander_without_permanent():
 def test_engine02_wrath_compiled_commander_supported():
     from mtg_compiler.patterns import match_pattern, build_from_match
     caps = _caps023()
-    st_c, _ = check_card(_commander_trigger_card(), caps)
+    st_c, _ = check_card(_commander_trigger_card(), caps, dsl="0.2")
     assert st_c == "pass"
     # Wrath: the emitted shape matches the handoff's worked example exactly
     # (spell targets none + destroyAll/eachCreature), and the engine check
@@ -241,7 +247,7 @@ def test_engine02_wrath_compiled_commander_supported():
     assert frag["spell"] == {
         "targets": "none",
         "effects": [{"node": "destroyAll", "target": "eachCreature"}]}
-    assert check_card(_wrath_card(), caps)[0] == "pass"
+    assert check_card(_wrath_card(), caps, dsl="0.2")[0] == "pass"
 
 
 def test_engine02_spell_envelope_agreement():
@@ -250,17 +256,24 @@ def test_engine02_spell_envelope_agreement():
              "spell": {"targets": "targetAny",
                        "effects": [{"node": "damage", "target": "targetAny",
                                     "amount": 3}]}}
-    assert check_card(agree, caps)[0] == "pass"
+    assert check_card(agree, caps, dsl="0.2")[0] == "pass"
     mismatch = {"id": "x", "oracleId": "x", "name": "X", "types": ["Instant"],
                 "spell": {"targets": "none",
                           "effects": [{"node": "damage", "target": "targetAny",
                                        "amount": 3}]}}
-    st, rs = check_card(mismatch, caps)
+    st, rs = check_card(mismatch, caps, dsl="0.2")
     assert st == "unsupported" and any("disagree" in r for r in rs)
-    # Old manifests predate the loader rule: no agreement dimension, so the
-    # same shape falls back to node rules only.
-    old_caps = {**_caps(), "effectNodes": _caps()["effectNodes"] + ["damage"]}
-    assert check_card(mismatch, old_caps)[0] == "pass"
+    # The rule is keyed on the CARD's DSL version, not the manifest's `dsl`.
+    # A manifest naming a later DSL (engine 0.2.16 declares "0.5") must not
+    # switch it off for a 0.2 card...
+    later_manifest = {**caps, "dsl": "0.5"}
+    st, rs = check_card(mismatch, later_manifest, dsl="0.2")
+    assert st == "unsupported" and any("disagree" in r for r in rs)
+    # ...and it applies to every later MINOR the card may be written in.
+    st, rs = check_card(mismatch, caps, dsl="0.5")
+    assert st == "unsupported" and any("disagree" in r for r in rs)
+    # A 0.1 card predates the rule: same shape, node/target rules only.
+    assert check_card(mismatch, caps, dsl="0.1")[0] == "pass"
 
 
 def test_engine025_static_duration_slice():
@@ -272,13 +285,13 @@ def test_engine025_static_duration_slice():
             "power": 1, "toughness": 1,
             "duration": "untilEndOfTurn"}]}
     # 0.2.3 manifest lists indefinite only: duration dimension gates it.
-    st_old, _ = check_card(pump_eot, _caps023())
+    st_old, _ = check_card(pump_eot, _caps023(), dsl="0.2")
     assert st_old == "unsupported"
     # 0.2.5 manifest lists the durations slice, so the same shape passes.
-    assert check_card(pump_eot, _caps025())[0] == "pass"
+    assert check_card(pump_eot, _caps025(), dsl="0.2")[0] == "pass"
     # 0.2.0 predates the staticTargets dimension: the target fallback gates
     # it there (duration itself is manifest-listed, so no duration reason).
-    st_020, rs_020 = check_card(pump_eot, _caps())
+    st_020, rs_020 = check_card(pump_eot, _caps(), dsl="0.2")
     assert st_020 == "unsupported"
     assert any("static target" in r for r in rs_020)
 
@@ -341,7 +354,7 @@ def test_engine0213_replacement_hook():
     from mtg_compiler.patterns import match_pattern, build_from_match
     caps = _caps0213()
     # The handoff's worked example shape passes.
-    assert check_card(_regen_card(), caps)[0] == "pass"
+    assert check_card(_regen_card(), caps, dsl="0.2")[0] == "pass"
     # Fog-shield prevention shape passes too.
     fog = {"id": "f", "oracleId": "f", "name": "F", "types": ["Creature"],
            "abilities": [{
@@ -350,7 +363,7 @@ def test_engine0213_replacement_hook():
                "instead": {"node": "preventDamage", "amount": 3,
                            "target": "you"},
                "duration": "indefinite"}]}
-    assert check_card(fog, caps)[0] == "pass"
+    assert check_card(fog, caps, dsl="0.2")[0] == "pass"
     # Unknown instead nodes stay unsupported, with the manifest named.
     bad = {"id": "b", "oracleId": "b", "name": "B", "types": ["Creature"],
            "abilities": [{
@@ -358,11 +371,11 @@ def test_engine0213_replacement_hook():
                "replaces": {"event": "dies", "scope": "each"},
                "instead": {"node": "bounceIt"},
                "duration": "indefinite"}]}
-    st, rs = check_card(bad, caps)
+    st, rs = check_card(bad, caps, dsl="0.2")
     assert st == "unsupported" and any("instead node" in r for r in rs)
     # Engines predating the hook lack both manifest keys: unsupported,
     # never a false pass.
-    st_old, rs_old = check_card(_regen_card(), _caps025())
+    st_old, rs_old = check_card(_regen_card(), _caps025(), dsl="0.2")
     assert st_old == "unsupported"
     assert any("replacement hook" in r for r in rs_old)
     # Pattern end to end: the emitted shape is the worked-example shape.
@@ -381,10 +394,10 @@ def test_engine0213_pump_spelling_alias():
             "target": "otherCreaturesYouControl",
             "power": 1, "toughness": 1, "duration": "indefinite"}]}
     # Manifests listing pump pass it as before.
-    assert check_card(symmetric, _caps025())[0] == "pass"
+    assert check_card(symmetric, _caps025(), dsl="0.2")[0] == "pass"
     # 0.2.13 dropped the pump name (loader normalizes to modifyPT):
     # symmetric pump still passes, asymmetric pump does not.
-    assert check_card(symmetric, _caps0213())[0] == "pass"
+    assert check_card(symmetric, _caps0213(), dsl="0.2")[0] == "pass"
     asymmetric = {"id": "a", "oracleId": "a", "name": "A",
                   "types": ["Enchantment"],
                   "abilities": [{
@@ -392,5 +405,5 @@ def test_engine0213_pump_spelling_alias():
                       "target": "otherCreaturesYouControl",
                       "power": 2, "toughness": 0,
                       "duration": "indefinite"}]}
-    st, rs = check_card(asymmetric, _caps0213())
+    st, rs = check_card(asymmetric, _caps0213(), dsl="0.2")
     assert st == "unsupported" and any("asymmetric" in r for r in rs)
