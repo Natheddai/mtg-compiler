@@ -78,6 +78,10 @@ def cmd_check_card(args: argparse.Namespace) -> int:
 
     schema = load_schema(args.schema)
     data = json.loads(Path(args.card).read_text(encoding="utf-8"))
+    if "schemaVersion" not in data:
+        # C4: a missing stamp is its own error, never an implied version.
+        print("fail: missing schemaVersion")
+        return EXIT_FAIL
     cards = data.get("cards")
     if cards is None:
         if "id" not in data:
@@ -91,7 +95,7 @@ def cmd_check_card(args: argparse.Namespace) -> int:
         print("fail: no cards in file")
         return EXIT_FAIL
     card = cards[0]
-    wrap = {"schemaVersion": data.get("schemaVersion", "0.1"), "cards": [card]}
+    wrap = {"schemaVersion": data["schemaVersion"], "cards": [card]}
     errs = validate_against_schema(wrap, schema) + semantic_checks(card)
     if errs:
         print("fail:")

@@ -9,7 +9,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from .version import SCHEMA_VERSION, schema_version_for
+from .version import schema_version_for
 
 
 def slug_id(name: str) -> str:
@@ -383,10 +383,13 @@ def write_outputs(
     Only compiled and compiled-but-engine-unsupported cards get DSL files;
     everything else is blocked from play (recorded in index/coverage only).
     The stamp defaults to the run's own coverage schemaVersion so card
-    files, index and coverage always agree.
+    files, index and coverage always agree. A run without one is an error,
+    never the live-target constant (C4/C6).
     """
     if schema_version is None:
-        schema_version = run["coverage"].get("schemaVersion", SCHEMA_VERSION)
+        if "schemaVersion" not in run.get("coverage", {}):
+            raise ValueError("write_outputs: run coverage has no schemaVersion")
+        schema_version = run["coverage"]["schemaVersion"]
     out = Path(out_dir)
     cards_dir = out / "cards"
     cards_dir.mkdir(parents=True, exist_ok=True)
