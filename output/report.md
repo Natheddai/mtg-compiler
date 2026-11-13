@@ -27,17 +27,17 @@ Duplicates dropped: 0
 - [compiled] Anthem Bearer
 - [compiled] Ashen Giant
 - [compiled] Blood Scribe
-- [compiled-but-engine-unsupported] Brazen Borrower — layout 'adventure'/modes not implemented
+- [compiled-but-engine-unsupported] Brazen Borrower — layout 'adventure' defined but not implemented
 - [compiled] Cancel
 - [compiled] Colossal Dreadmaw
 - [compiled] Cruel Edict Shape — round-trip review: missing words/phrases: ['each opponent']; missing numbers: []
 - [compiled] Dawn Priest
-- [compiled-but-engine-unsupported] Delver of Secrets — layout 'dfc'/modes not implemented
+- [compiled-but-engine-unsupported] Delver of Secrets — layout 'dfc' defined but not implemented
 - [unparseable] Demonic Tutor — no pattern covered: Search your library for a card, put that card into your hand, then shuffle.
 - [compiled] Divination
 - [compiled] Dusk Rogue
 - [unparseable] Fierce Guardianship — no pattern covered: If you control a commander, counter target spell.
-- [compiled-but-engine-unsupported] Fire // Ice — layout 'split'/modes not implemented
+- [compiled-but-engine-unsupported] Fire // Ice — layout 'split' defined but not implemented
 - [unparseable] Fireball — no pattern covered: ~ deals X damage to any target.
 - [compiled] First Blade
 - [compiled] Flash Spirit
@@ -50,7 +50,7 @@ Duplicates dropped: 0
 - [compiled] Glorious Anthem
 - [excluded] Goblin Token — excluded layout 'token'
 - [compiled] Grizzly Bears
-- [compiled-but-engine-unsupported] Healing Salve — layout 'mdfc'/modes not implemented; round-trip review: missing words/phrases: ['choose one']; missing numbers: []
+- [compiled-but-engine-unsupported] Healing Salve — modes not implemented; round-trip review: missing words/phrases: ['choose one']; missing numbers: []
 - [compiled] Howlpack Hunger — round-trip review: missing words/phrases: ['counter']; missing numbers: []
 - [compiled] Island
 - [unparseable] Kicker Elf — no pattern covered: Kicker {2}{G}.

@@ -38,7 +38,7 @@
       "name": "Brazen Borrower",
       "oracleId": "borrower-001",
       "reasons": [
-        "layout 'adventure'/modes not implemented"
+        "layout 'adventure' defined but not implemented"
       ],
       "status": "compiled-but-engine-unsupported"
     },
@@ -82,7 +82,7 @@
       "name": "Delver of Secrets",
       "oracleId": "delver-001",
       "reasons": [
-        "layout 'dfc'/modes not implemented"
+        "layout 'dfc' defined but not implemented"
       ],
       "status": "compiled-but-engine-unsupported"
     },
@@ -124,7 +124,7 @@
       "name": "Fire // Ice",
       "oracleId": "fireice-001",
       "reasons": [
-        "layout 'split'/modes not implemented"
+        "layout 'split' defined but not implemented"
       ],
       "status": "compiled-but-engine-unsupported"
     },
@@ -230,7 +230,7 @@
       "name": "Healing Salve",
       "oracleId": "salve-001",
       "reasons": [
-        "layout 'mdfc'/modes not implemented",
+        "modes not implemented",
         "round-trip review: missing words/phrases: ['choose one']; missing numbers: []"
       ],
       "status": "compiled-but-engine-unsupported"
