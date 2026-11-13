@@ -1,0 +1,22 @@
+{
+  "colorIdentity": [
+    "B"
+  ],
+  "id": "sneak_thief",
+  "keywords": [
+    "menace"
+  ],
+  "manaCost": "{2}{B}",
+  "name": "Sneak Thief",
+  "oracleId": "sneak-thief-test-001",
+  "power": 3,
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Rogue"
+  ],
+  "text": "Menace.",
+  "toughness": 2,
+  "types": [
+    "Creature"
+  ]
+}

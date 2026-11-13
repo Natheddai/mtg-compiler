@@ -1,0 +1,40 @@
+{
+  "colorIdentity": [
+    "W"
+  ],
+  "id": "healing_salve",
+  "manaCost": "{W}",
+  "modes": {
+    "choose": 1,
+    "options": [
+      {
+        "effects": [
+          {
+            "amount": 3,
+            "node": "gainLife",
+            "target": "you"
+          }
+        ],
+        "label": "You gain 3 life.",
+        "targets": "none"
+      },
+      {
+        "effects": [
+          {
+            "node": "destroy",
+            "target": "targetCreature"
+          }
+        ],
+        "label": "Destroy target creature.",
+        "targets": "targetCreature"
+      }
+    ]
+  },
+  "name": "Healing Salve",
+  "oracleId": "salve-001",
+  "schemaVersion": "0.2",
+  "text": "Choose one — • You gain 3 life. • Destroy target creature.",
+  "types": [
+    "Instant"
+  ]
+}

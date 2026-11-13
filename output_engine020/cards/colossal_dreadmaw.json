@@ -1,0 +1,18 @@
+{
+  "colorIdentity": [
+    "G"
+  ],
+  "id": "colossal_dreadmaw",
+  "manaCost": "{4}{G}{G}",
+  "name": "Colossal Dreadmaw",
+  "oracleId": "memoricide-dummy-test-001",
+  "power": 6,
+  "schemaVersion": "0.1",
+  "subtypes": [
+    "Dinosaur"
+  ],
+  "toughness": 6,
+  "types": [
+    "Creature"
+  ]
+}

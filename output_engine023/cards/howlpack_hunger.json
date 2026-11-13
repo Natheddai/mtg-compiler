@@ -1,0 +1,25 @@
+{
+  "colorIdentity": [
+    "G"
+  ],
+  "id": "howlpack_hunger",
+  "manaCost": "{1}{G}",
+  "name": "Howlpack Hunger",
+  "oracleId": "howl-001",
+  "schemaVersion": "0.2",
+  "spell": {
+    "effects": [
+      {
+        "count": 1,
+        "kind": "p1p1",
+        "node": "addCounters",
+        "target": "targetCreature"
+      }
+    ],
+    "targets": "targetCreature"
+  },
+  "text": "Put a +1/+1 counter on target creature.",
+  "types": [
+    "Instant"
+  ]
+}

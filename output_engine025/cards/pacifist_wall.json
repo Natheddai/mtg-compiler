@@ -1,0 +1,22 @@
+{
+  "colorIdentity": [
+    "U"
+  ],
+  "id": "pacifist_wall",
+  "keywords": [
+    "defender"
+  ],
+  "manaCost": "{1}{U}",
+  "name": "Pacifist Wall",
+  "oracleId": "pacifist-wall-test-001",
+  "power": 0,
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Wall"
+  ],
+  "text": "Defender.",
+  "toughness": 4,
+  "types": [
+    "Creature"
+  ]
+}

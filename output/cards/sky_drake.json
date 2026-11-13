@@ -1,0 +1,22 @@
+{
+  "colorIdentity": [
+    "U"
+  ],
+  "id": "sky_drake",
+  "keywords": [
+    "flying"
+  ],
+  "manaCost": "{2}{U}",
+  "name": "Sky Drake",
+  "oracleId": "sky-drake-test-001",
+  "power": 2,
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Drake"
+  ],
+  "text": "Flying.",
+  "toughness": 1,
+  "types": [
+    "Creature"
+  ]
+}

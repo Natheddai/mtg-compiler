@@ -1,0 +1,24 @@
+{
+  "abilities": [
+    {
+      "duration": "indefinite",
+      "kind": "static",
+      "power": 1,
+      "static": "pump",
+      "target": "creaturesYouControl",
+      "toughness": 1
+    }
+  ],
+  "colorIdentity": [
+    "W"
+  ],
+  "id": "glorious_anthem",
+  "manaCost": "{1}{W}{W}",
+  "name": "Glorious Anthem",
+  "oracleId": "anthem-001",
+  "schemaVersion": "0.1",
+  "text": "Creatures you control get +1/+1.",
+  "types": [
+    "Enchantment"
+  ]
+}

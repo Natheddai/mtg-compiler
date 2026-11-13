@@ -1,0 +1,22 @@
+{
+  "colorIdentity": [
+    "W"
+  ],
+  "id": "soul_warden",
+  "keywords": [
+    "lifelink"
+  ],
+  "manaCost": "{1}{W}",
+  "name": "Soul Warden",
+  "oracleId": "soul-warden-test-001",
+  "power": 2,
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Cleric"
+  ],
+  "text": "Lifelink.",
+  "toughness": 2,
+  "types": [
+    "Creature"
+  ]
+}

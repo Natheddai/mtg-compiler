@@ -1,0 +1,24 @@
+{
+  "colorIdentity": [
+    "U"
+  ],
+  "id": "unsummon",
+  "manaCost": "{U}",
+  "name": "Unsummon",
+  "oracleId": "unsummon-001",
+  "schemaVersion": "0.1",
+  "spell": {
+    "effects": [
+      {
+        "destination": "hand",
+        "node": "moveZone",
+        "target": "targetCreature"
+      }
+    ],
+    "targets": "targetCreature"
+  },
+  "text": "Return target creature to its owner's hand.",
+  "types": [
+    "Instant"
+  ]
+}

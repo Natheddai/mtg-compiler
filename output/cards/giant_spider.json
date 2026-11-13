@@ -1,0 +1,22 @@
+{
+  "colorIdentity": [
+    "G"
+  ],
+  "id": "giant_spider",
+  "keywords": [
+    "reach"
+  ],
+  "manaCost": "{3}{G}",
+  "name": "Giant Spider",
+  "oracleId": "giant-spider-test-001",
+  "power": 2,
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Spider"
+  ],
+  "text": "Reach.",
+  "toughness": 4,
+  "types": [
+    "Creature"
+  ]
+}

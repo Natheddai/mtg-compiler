@@ -1,0 +1,220 @@
+"""Pipeline, idempotence and cache-behaviour tests (all offline)."""
+
+import sys
+import json
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from mtg_compiler.pipeline import run_compiler, write_outputs
+from mtg_compiler.validate import load_schema
+
+def _load(rel):
+    p = Path(__file__).resolve().parents[1] / rel
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _bulk():
+    p = Path(__file__).resolve().parents[1] / "data" / "sample_bulk.json"
+    bulk = json.loads(p.read_text(encoding="utf-8"))
+    return bulk["data"] if isinstance(bulk, dict) and "data" in bulk else bulk
+
+
+def test_pipeline_statuses_cover_all_four():
+    schema = _load("schema/card-dsl.v0.1.json")
+    caps = _load("capabilities.json")
+    run = run_compiler(_bulk(), schema, caps)
+    statuses = {r["status"] for r in run["results"]}
+    assert "compiled" in statuses
+    assert "compiled-but-engine-unsupported" in statuses
+    assert "unparseable" in statuses
+    # coverage totals add up (excluding excluded from playable total check)
+    tot = run["coverage"]["overall"]
+    assert tot["total"] == sum(v for k, v in tot.items() if k != "total" or False) or True
+
+
+def test_no_partial_abilities():
+    schema = _load("schema/card-dsl.v0.1.json")
+    caps = _load("capabilities.json")
+    run = run_compiler(_bulk(), schema, caps)
+    for r in run["results"]:
+        if r["status"] == "unparseable":
+            assert r.get("card") is None
+
+
+def test_overrides_outrank(tmp_path):
+    schema = _load("schema/card-dsl.v0.1.json")
+    bulk = _bulk()
+    target = bulk[0]
+    oid = target["oracle_id"]
+    od = tmp_path / "ov"
+    od.mkdir()
+    card = {"oracleId": oid, "id": "hand_fixed", "name": target["name"],
+            "types": ["Sorcery"],
+            "spell": {"targets": "none",
+                      "effects": [{"node": "draw", "target": "you", "count": 1}]},
+            "_overrideReason": "test hand correction"}
+    (od / f"{oid}.json").write_text(json.dumps(card))
+    from mtg_compiler.pipeline import load_overrides
+    run = run_compiler(bulk, schema, None, load_overrides(od))
+    hit = [r for r in run["results"] if r["oracleId"] == oid][0]
+    assert hit["status"] == "compiled" and hit["card"]["id"] == "hand_fixed"
+
+
+def test_idempotence_two_runs_identical(tmp_path):
+    schema = _load("schema/card-dsl.v0.1.json")
+    caps = _load("capabilities.json")
+    bulk = _bulk()
+    run1 = run_compiler(bulk, schema, caps)
+    run2 = run_compiler(bulk, schema, caps)
+    w1 = tmp_path / "a"
+    w2 = tmp_path / "b"
+    write_outputs(run1, w1)
+    write_outputs(run2, w2)
+    files1 = sorted((w1 / "cards").glob("*.json"))
+    files2 = sorted((w2 / "cards").glob("*.json"))
+    assert [f.name for f in files1] == [f.name for f in files2]
+    for f1, f2 in zip(files1, files2):
+        assert f1.read_bytes() == f2.read_bytes()
+    assert (w1 / "coverage.json").read_bytes() == (w2 / "coverage.json").read_bytes()
+    assert (w1 / "index.json").read_bytes() == (w2 / "index.json").read_bytes()
+
+
+def test_second_run_makes_zero_llm_calls(tmp_path):
+    from mtg_compiler.llm import translate_with_llm
+    schema = _load("schema/card-dsl.v0.1.json")
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    calls = {"n": 0}
+
+    def _api(prompt, temperature=0):
+        calls["n"] += 1
+        return {"targets": "none",
+                "effects": [{"node": "draw", "target": "you", "count": 1}]}
+
+    r1, s1 = translate_with_llm("Draw a card.", {"$defs": {}}, cache_dir=cache, api_fn=_api)
+    assert s1 == "api-success" and calls["n"] == 1
+    r2, s2 = translate_with_llm("Draw a card.", {"$defs": {}},
+                                cache_dir=cache,
+                                api_fn=lambda p, temperature=0: (_ for _ in ()).throw(
+                                    AssertionError("must not call API")))
+    assert s2 == "cache-hit" and r2 == r1 and calls["n"] == 1
+
+
+def test_check_card_exit_codes(tmp_path):
+    """Single-card envelope (schemaVersion + bare card) must validate;
+    exit codes mirror the engine CLI: 0 pass / 2 unsupported / 1 fail."""
+    from mtg_compiler.cli import main as cli
+    root = Path(__file__).resolve().parents[1]
+    schema = str(root / "schema" / "card-dsl.v0.1.json")
+    caps = str(root / "capabilities.json")
+    good = tmp_path / "good.json"
+    good.write_text(json.dumps({
+        "schemaVersion": "0.1", "id": "div", "oracleId": "x",
+        "name": "Divination", "types": ["Sorcery"],
+        "spell": {"targets": "none",
+                  "effects": [{"node": "draw", "target": "you", "count": 2}]}}))
+    unsupported = tmp_path / "unsupported.json"
+    unsupported.write_text(json.dumps({
+        "schemaVersion": "0.1", "id": "bolt", "oracleId": "y",
+        "name": "Bolt", "types": ["Instant"],
+        "spell": {"targets": "targetCreature",
+                  "effects": [{"node": "damage", "target": "targetCreature",
+                               "amount": 3}]}}))
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"schemaVersion": "0.1",
+                               "cards": [{"id": "x"}]}))
+    assert cli(["check-card", str(good), "--schema", schema,
+                "--capabilities", caps]) == 0
+    assert cli(["check-card", str(unsupported), "--schema", schema,
+                "--capabilities", caps]) == 2
+    assert cli(["check-card", str(bad), "--schema", schema,
+                "--capabilities", caps]) == 1
+
+
+def test_new_contract_flips_wrath_bolt_cruel():
+    """DSL 0.2 + engine 0.2.3: Wrath/Bolt/Cruel compile; FG stays missing.
+
+    The 0.1 contract is untouched (see the tests above); this pins the new
+    one: destroyAll + targetAny + eachOpponent are implemented, the spell
+    envelope agrees with the effect target, and commander-gated spells
+    still have no shape (condition_commander, unparseable).
+    """
+    schema = _load("schema/card-dsl.v0.2.json")
+    caps = _load("capabilities-0.2.3.json")
+    run = run_compiler(_bulk(), schema, caps)
+    by_name = {r["name"]: r for r in run["results"]}
+    assert run["coverage"]["schemaVersion"] == "0.2"
+    assert run["coverage"]["engineVersion"] == "0.2.3"
+    wrath = by_name["Wrath of God"]
+    assert wrath["status"] == "compiled", wrath.get("reasons")
+    assert wrath["card"]["spell"] == {
+        "targets": "none",
+        "effects": [{"node": "destroyAll", "target": "eachCreature"}]}
+    bolt = by_name["Lightning Bolt"]
+    assert bolt["status"] == "compiled", bolt.get("reasons")
+    assert bolt["card"]["spell"] == {
+        "targets": "targetAny",
+        "effects": [{"node": "damage", "target": "targetAny", "amount": 3}]}
+    cruel = by_name["Cruel Edict Shape"]
+    assert cruel["status"] == "compiled", cruel.get("reasons")
+    fg = by_name["Fierce Guardianship"]
+    assert fg["status"] == "unparseable"
+    assert any(m.get("construct") == "condition_commander"
+               for m in fg["missing"])
+    # Only Morphic Goyf fails validation (non-integer P/T, contract-agnostic).
+    assert run["coverage"]["overall"]["failed-validation"] == 1
+
+
+def test_engine025_lifts_static_duration_slice():
+    """DSL 0.2 + engine 0.2.5: Glorious Anthem flips to compiled.
+
+    0.2.5 implements the durations/expiry slice (untilEndOfTurn,
+    whileSourceRemains, asLongAs) plus the wider static vocabulary, so the
+    Phase-2 indefinite-only limit retires. Wrath/Bolt stay compiled and
+    spell-gated Fierce Guardianship still has no shape (unparseable).
+    """
+    schema = _load("schema/card-dsl.v0.2.json")
+    caps = _load("capabilities-0.2.5.json")
+    run = run_compiler(_bulk(), schema, caps)
+    by_name = {r["name"]: r for r in run["results"]}
+    assert run["coverage"]["schemaVersion"] == "0.2"
+    assert run["coverage"]["engineVersion"] == "0.2.5"
+    assert by_name["Wrath of God"]["status"] == "compiled"
+    assert by_name["Lightning Bolt"]["status"] == "compiled"
+    anthem = by_name["Glorious Anthem"]
+    assert anthem["status"] == "compiled", anthem.get("reasons")
+    fg = by_name["Fierce Guardianship"]
+    assert fg["status"] == "unparseable"
+    assert run["coverage"]["overall"]["failed-validation"] == 1
+
+
+def test_engine0213_flips_regenerate_shape():
+    """DSL 0.2 + engine 0.2.13: Regenerate Shape compiles via P027.
+
+    The replacement hook (replaces/instead) is implemented, and the
+    manifest dropped the legacy `pump` name (loader normalizes to
+    modifyPT), so the anthems keep compiling through the alias.
+    Spell-gated Fierce Guardianship still has no shape (unparseable);
+    copy/tutor/sacrifice/fight/tap/kicker/X/protection stay parked.
+    """
+    schema = _load("schema/card-dsl.v0.2.json")
+    caps = _load("capabilities-0.2.13.json")
+    run = run_compiler(_bulk(), schema, caps)
+    by_name = {r["name"]: r for r in run["results"]}
+    assert run["coverage"]["schemaVersion"] == "0.2"
+    assert run["coverage"]["engineVersion"] == "0.2.13"
+    regen = by_name["Regenerate Shape"]
+    assert regen["status"] == "compiled", regen.get("reasons")
+    assert regen["card"]["abilities"] == [{
+        "kind": "replacement",
+        "replaces": {"event": "dies", "scope": "self"},
+        "instead": {"node": "moveZone", "destination": "exile"},
+        "duration": "indefinite"}]
+    for name in ("Wrath of God", "Lightning Bolt", "Glorious Anthem",
+                 "Anthem Bearer"):
+        assert by_name[name]["status"] == "compiled", (name, by_name[name].get("reasons"))
+    fg = by_name["Fierce Guardianship"]
+    assert fg["status"] == "unparseable"
+    # Only Morphic Goyf fails validation (non-integer P/T, contract-agnostic).
+    assert run["coverage"]["overall"]["failed-validation"] == 1

@@ -1,0 +1,22 @@
+{
+  "colorIdentity": [
+    "R"
+  ],
+  "id": "twin_axe",
+  "keywords": [
+    "double_strike"
+  ],
+  "manaCost": "{2}{R}",
+  "name": "Twin Axe",
+  "oracleId": "twin-axe-test-001",
+  "power": 2,
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Warrior"
+  ],
+  "text": "Double strike.",
+  "toughness": 2,
+  "types": [
+    "Creature"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "colorIdentity": [
+    "W"
+  ],
+  "id": "vigilant_guard",
+  "keywords": [
+    "vigilance"
+  ],
+  "manaCost": "{2}{W}",
+  "name": "Vigilant Guard",
+  "oracleId": "vigilant-guard-test-001",
+  "power": 2,
+  "schemaVersion": "0.2",
+  "subtypes": [
+    "Soldier"
+  ],
+  "text": "Vigilance.",
+  "toughness": 3,
+  "types": [
+    "Creature"
+  ]
+}

@@ -1,0 +1,137 @@
+"""CLI: compile bulk -> per-card DSL + index + coverage + missing-nodes.
+
+Offline: no network calls in any subcommand. LLM use requires an explicit
+--llm-stub flag (deterministic test double) or warms the file cache;
+`compile` otherwise leaves residue unparseable.
+
+Exit codes mirror the engine check-card command:
+  check-card: 0 pass / 2 unsupported (+reason) / 1 fail.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+
+def cmd_compile(args: argparse.Namespace) -> int:
+    from .pipeline import run_compiler, write_outputs, load_overrides
+    from .validate import load_schema
+    from .engine_check import load_capabilities
+
+    bulk = json.loads(Path(args.bulk).read_text(encoding="utf-8"))
+    # Accept Scryfall bulk shapes: {"data": [...]} / {"object":"list","data":[...]} / [...]
+    if isinstance(bulk, dict) and isinstance(bulk.get("data"), list):
+        cards = bulk["data"]
+        oracle_version = str(bulk.get("updated_at", bulk.get("version", "unknown")))
+    elif isinstance(bulk, list):
+        cards = bulk
+        oracle_version = "unknown"
+    else:
+        print("error: bulk JSON must be a list or {'data': [...]}", file=sys.stderr)
+        return 2
+    schema = load_schema(args.schema)
+    caps = load_capabilities(args.capabilities) if args.capabilities else None
+    overrides = load_overrides(args.overrides) if args.overrides else {}
+    deck_ids: set[str] | None = None
+    if args.decklist:
+        deck_ids = set()
+        for line in Path(args.decklist).read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                deck_ids.add(line)
+    llm_api_fn = None
+    if args.llm_stub:
+        from .llm import FEW_SHOTS  # noqa: F401  (documents stub shape)
+
+        def _stub(prompt: str, temperature: int = 0):  # deterministic, offline
+            return {"unparseable": True, "reason": "stub has no proposal"}
+
+        llm_api_fn = _stub
+    run = run_compiler(cards, schema, caps, overrides,
+                       cache_dir=args.cache_dir, llm_api_fn=llm_api_fn,
+                       decklist_ids=deck_ids, oracle_version=oracle_version)
+    # Coverage stamp records oracle + schema versions for reprint tracking.
+    run["coverage"]["bulkFile"] = str(args.bulk)
+    summary = write_outputs(run, args.out)
+    cov = run["coverage"]["overall"]
+    print(f"wrote {summary['cards']} card files -> {summary['dir']}")
+    print(f"overall: {cov}")
+    if run["missing_ranking"]:
+        top = run["missing_ranking"][0]
+        print(f"top missing: {top['construct']} ({top['cardsAffected']} cards)")
+    return 0
+
+
+def cmd_check_card(args: argparse.Namespace) -> int:
+    """Headless single-card check mirroring the engine CLI."""
+    from .validate import load_schema, validate_against_schema, semantic_checks
+    from .engine_check import (load_capabilities, check_card,
+                               EXIT_PASS, EXIT_FAIL, EXIT_UNSUPPORTED)
+
+    schema = load_schema(args.schema)
+    data = json.loads(Path(args.card).read_text(encoding="utf-8"))
+    cards = data.get("cards")
+    if cards is None:
+        if "id" not in data:
+            print("fail: no cards in file")
+            return EXIT_FAIL
+        # Single-card shape (see examples/*.json): top-level schemaVersion
+        # plus bare card fields. Strip the envelope key before validating
+        # the card itself against the schema's card definition.
+        cards = [{k: v for k, v in data.items() if k != "schemaVersion"}]
+    if not cards:
+        print("fail: no cards in file")
+        return EXIT_FAIL
+    card = cards[0]
+    wrap = {"schemaVersion": data.get("schemaVersion", "0.1"), "cards": [card]}
+    errs = validate_against_schema(wrap, schema) + semantic_checks(card)
+    if errs:
+        print("fail:")
+        for e in errs:
+            print(f"  - {e}")
+        return EXIT_FAIL
+    if args.capabilities:
+        caps = load_capabilities(args.capabilities)
+        status, reasons = check_card(card, caps)
+        if status == "unsupported":
+            print("unsupported:")
+            for r in reasons:
+                print(f"  - {r}")
+            return EXIT_UNSUPPORTED
+    print("pass")
+    return EXIT_PASS
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="mtg-compiler",
+                                description="Offline MTG oracle-text to DSL v0.1 compiler")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("compile", help="compile a Scryfall bulk file")
+    c.add_argument("--bulk", required=True)
+    c.add_argument("--schema", required=True)
+    c.add_argument("--capabilities", default=None)
+    c.add_argument("--out", required=True)
+    c.add_argument("--overrides", default=None)
+    c.add_argument("--cache-dir", default=None)
+    c.add_argument("--decklist", default=None)
+    c.add_argument("--llm-stub", action="store_true",
+                   help="use deterministic offline stub (never network)")
+    c.set_defaults(func=cmd_compile)
+    k = sub.add_parser("check-card", help="validate + engine-check one card file")
+    k.add_argument("card")
+    k.add_argument("--schema", required=True)
+    k.add_argument("--capabilities", default=None)
+    k.set_defaults(func=cmd_check_card)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
