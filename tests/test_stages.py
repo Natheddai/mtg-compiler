@@ -413,3 +413,13 @@ def test_fallback_validator_missing_schema_version_is_an_error():
     # C4: no implied "0.1" vocabulary for an unstamped file.
     from mtg_compiler.validate import _fallback_validate
     assert _fallback_validate({"cards": [_wrath_card()]}) == ["schemaVersion: missing"]
+
+
+def test_fallback_validator_malformed_schema_version_stops():
+    # C4: an unsupported stamp gives exactly one error and no vocabulary
+    # checks. Previously it also ran the 0.1 checks (e.g. "bad destroyAll").
+    from mtg_compiler.validate import _fallback_validate
+    cards = [_wrath_card(), _commander_trigger_card()]
+    for bad in ("1.0", "0.x"):
+        assert _fallback_validate({"schemaVersion": bad, "cards": cards}) == \
+            [f"schemaVersion: '{bad}' is not a supported version"]
