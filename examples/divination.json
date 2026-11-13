@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "0.1",
+  "id": "divination",
+  "oracleId": "divination-test-001",
+  "name": "Divination",
+  "manaCost": "{2}{U}",
+  "types": [
+    "Sorcery"
+  ],
+  "colorIdentity": [
+    "U"
+  ],
+  "text": "Draw two cards.",
+  "spell": {
+    "targets": "none",
+    "effects": [
+      {
+        "node": "draw",
+        "target": "you",
+        "count": 2
+      }
+    ]
+  }
+}

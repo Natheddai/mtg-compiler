@@ -1,0 +1,1 @@
+{"schemaVersion":"0.2","id":"ephemeral_anthem","oracleId":"eph-test","name":"Ephemeral Anthem","manaCost":"{2}{W}","types":["Creature"],"subtypes":["Soldier"],"power":2,"toughness":2,"abilities":[{"kind":"static","static":"pump","target":"otherCreaturesYouControl","power":1,"toughness":1,"duration":"untilEndOfTurn"}]}

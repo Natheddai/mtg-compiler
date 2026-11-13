@@ -1,0 +1,1 @@
+{"schemaVersion":"0.2","cards":[{"id":"wrath","oracleId":"w","name":"Wrath of God","manaCost":"{2}{W}{W}","types":["Sorcery"],"text":"Destroy all creatures.","spell":{"targets":"none","effects":[{"node":"destroyAll","target":"eachCreature"}]}}]}

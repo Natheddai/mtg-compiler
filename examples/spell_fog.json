@@ -1,0 +1,1 @@
+{"schemaVersion":"0.2","id":"spell_fog","oracleId":"spell-fog-test","name":"Fog Shield","manaCost":"{1}{G}","types":["Instant"],"abilities":[{"kind":"replacement","replaces":{"event":"damage","scope":"you"},"instead":{"node":"preventDamage","amount":3,"target":"you"},"duration":"untilEndOfTurn"}]}

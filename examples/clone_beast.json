@@ -1,0 +1,1 @@
+{"abilities":[],"id":"clone_beast","manaCost":"{2}{G}","name":"Clone Beast","oracleId":"clone-beast-test","power":0,"schemaVersion":"0.2","spell":{"effects":[{"node":"copyPermanent","target":"targetCreature"}],"targets":"targetCreature"},"subtypes":["Beast"],"toughness":0,"types":["Creature"]}
