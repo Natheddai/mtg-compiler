@@ -218,3 +218,35 @@ def test_engine0213_flips_regenerate_shape():
     assert fg["status"] == "unparseable"
     # Only Morphic Goyf fails validation (non-integer P/T, contract-agnostic).
     assert run["coverage"]["overall"]["failed-validation"] == 1
+
+
+def test_malformed_override_fails_loudly(tmp_path):
+    # C4: a bad override file must stop the run, never be skipped silently.
+    import pytest
+    from mtg_compiler.pipeline import load_overrides, OverrideError
+    od = tmp_path / "ov"
+    od.mkdir()
+    (od / "good-001.json").write_text(json.dumps(
+        {"oracleId": "good-001", "_overrideReason": "fine"}))
+    (od / "broken-002.json").write_text('{"oracleId": "broken-002",')
+    with pytest.raises(OverrideError, match="broken-002.json"):
+        load_overrides(od)
+    (od / "broken-002.json").write_text('["not", "an", "object"]')
+    with pytest.raises(OverrideError, match="broken-002.json.*JSON object"):
+        load_overrides(od)
+
+
+def test_cli_compile_refuses_malformed_override(tmp_path, capsys):
+    from mtg_compiler.cli import main
+    root = Path(__file__).resolve().parents[1]
+    od = tmp_path / "ov"
+    od.mkdir()
+    (od / "broken-002.json").write_text("{not json")
+    out = tmp_path / "out"
+    rc = main(["compile", "--bulk", str(root / "data" / "sample_bulk.json"),
+               "--schema", str(root / "schema" / "card-dsl.v0.2.json"),
+               "--capabilities", str(root / "capabilities-0.2.13.json"),
+               "--out", str(out), "--overrides", str(od)])
+    assert rc == 1
+    assert "broken-002.json" in capsys.readouterr().err
+    assert not out.exists()  # nothing written
