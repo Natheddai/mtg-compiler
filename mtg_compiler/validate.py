@@ -66,8 +66,9 @@ def _fallback_validate(card_file: dict) -> list[str]:
     except ValueError:
         dsl_ok = False
     if not dsl_ok:
-        errs.append(f"schemaVersion: expected a 0.N version (N >= 1), got {card_file.get('schemaVersion')!r}")
-        dsl = "0.1"
+        # C4: a stamp that is not a supported 0.N names no vocabulary, so
+        # stop here rather than check against a guessed one.
+        return [f"schemaVersion: '{dsl}' is not a supported version"]
     cards = card_file.get("cards")
     if not isinstance(cards, list):
         return errs + ["cards: expected array"]
