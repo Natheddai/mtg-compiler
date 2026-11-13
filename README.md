@@ -24,6 +24,7 @@ mtg-compiler/        (repo root; all commands below run from here)
                       files accept only 0.1.x stamps, v0.2 only 0.2.x)
     normalize.py     dedupe, ~ substitution, reminder strip, face split,
                      playability filter, type-line parse
+    decks.py         Moxfield decklist parser (hard errors, never skips)
     keywords.py      keyword extraction incl. ward {N}; protection/kicker/…
                      route to missing-node records
     patterns.py      sentence-level pattern library (P001–P026) + missing
@@ -77,6 +78,8 @@ mtg-compiler/        (repo root; all commands below run from here)
     sample_bulk.json Scryfall-shaped demo bulk (66 cards)
     engine_cards.json the 40 engine fixture cards (reference)
     sample_decklist.txt decklist restricting the coverage subset
+    decks/             real Commander decklists (Moxfield exports, unchanged):
+                       dain, frodo, vrondiss; parsed by decks.py
   overrides/         hand-corrected DSL keyed by oracleId (each carries
                      `_overrideReason`); outranks all pipeline stages
   tests/
