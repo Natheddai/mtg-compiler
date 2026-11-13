@@ -27,7 +27,7 @@ Always pass `--capabilities` explicitly with a versioned file. There is no unver
 - C4. **Never guess, never emit partial abilities.** Any stage failure blocks the card from play with a reason (`compiled-but-engine-unsupported`, `failed-validation`, `unparseable`, `excluded`).
 - C5. **Deterministic, byte-stable output.** Sorted keys, indent 2, trailing newline, cards sorted by name. Re-running on the same inputs gives an empty `git diff output/`.
 - C6. **Stamp matches the schema validated against.** `schema_version_for()` derives the stamp from the loaded schema.
-- C7. **Draft patterns stay isolated.** Nothing in `draft_patterns.py` reaches the live pipeline until the engine manifest lists its node. Promotion lands with goldens in the same commit, and the isolation test stays green.
+- C7. **Draft patterns stay isolated.** Nothing in `draft_patterns.py` reaches the live pipeline until the engine manifest declares the exact capability the pattern emits, not just the node name. A listed node means the engine handles that node's existing shapes; it says nothing about a new shape such as a variable `{x: X}` amount on `damage`/`draw`. Promotion requires both: the live schema allows the shape, and the manifest declares the engine resolves it. Promotion lands with goldens in the same commit, and the isolation test stays green. (D01a/D01b stay parked on this rule: v0.5 has no X shape, and no manifest declares variable amounts.)
 - C8. **Each pattern is data with tests,** including a negative test that confirms it does not over-match. A target phrase maps to the narrowest correct target kind (`any target` ≠ `target creature`).
 
 ## How work is done here
