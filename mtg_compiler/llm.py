@@ -2,7 +2,9 @@
 
 Contract:
 - Prompt = card text + schema excerpt + few-shot examples, JSON only, temp 0.
-- Cache key = sha256(oracle_text \\0 schema_version \\0 prompt_version \\0 model).
+- Cache key = sha256(oracle_text \\0 schema_version \\0 prompt_version \\0 model),
+  where schema_version is the LOADED schema's version (C6), never the
+  live-target constant: a v0.2 run keys and prompts as 0.2.
 - Cache hit makes NO api call (provable by tests with a counting stub).
 - Validation/test time never touches the network: translate_with_llm()
   defaults to api_fn=None, which means 'no model available -> residue stays
@@ -18,7 +20,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .version import PROMPT_VERSION, LLM_MODEL, SCHEMA_VERSION
+from .version import PROMPT_VERSION, LLM_MODEL, schema_version_for
 
 FEW_SHOTS: list[dict] = [
     {
@@ -45,10 +47,14 @@ FEW_SHOTS: list[dict] = [
 def build_prompt(
     oracle_text: str, schema: dict, card_name: str = "~"
 ) -> str:
-    """Build the deterministic offline prompt for one card."""
+    """Build the deterministic offline prompt for one card.
+
+    The DSL version named in the prompt is the loaded schema's (C6).
+    """
+    version = schema_version_for(schema)
     lines = [
-        "You translate Magic: The Gathering oracle text into Card DSL v0.1.",
-        f"Schema version: {SCHEMA_VERSION}. Prompt version: {PROMPT_VERSION}.",
+        f"You translate Magic: The Gathering oracle text into Card DSL v{version}.",
+        f"Schema version: {version}. Prompt version: {PROMPT_VERSION}.",
         "Rules:",
         "- Output JSON ONLY: a single ability object, spellBody object, or",
         '  {"unparseable": true, "reason": "..."}. No prose, no markdown.',
@@ -83,7 +89,7 @@ def build_prompt(
 
 def cache_key(
     oracle_text: str,
-    schema_version: str = SCHEMA_VERSION,
+    schema_version: str,
     prompt_version: str = PROMPT_VERSION,
     model: str = LLM_MODEL,
 ) -> str:
@@ -104,7 +110,6 @@ def translate_with_llm(
     card_name: str = "~",
     cache_dir: str | Path | None = None,
     api_fn=None,
-    schema_version: str = SCHEMA_VERSION,
     prompt_version: str = PROMPT_VERSION,
     model: str = LLM_MODEL,
 ) -> tuple[dict | None, str]:
@@ -115,7 +120,9 @@ def translate_with_llm(
     With api_fn=None (default: validation/test/production offline), no
     network call is possible and residue is left for the unparseable path.
     Successful api results are cached; failures are logged and NOT cached.
+    The cache key and prompt use the loaded schema's version (C6).
     """
+    schema_version = schema_version_for(schema)
     key = cache_key(oracle_text, schema_version, prompt_version, model)
     if cache_dir is not None:
         p = cache_path(cache_dir, key)
