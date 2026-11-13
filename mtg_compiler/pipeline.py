@@ -29,12 +29,22 @@ class OverrideError(ValueError):
 
 
 def load_overrides(overrides_dir: str | Path | None) -> dict[str, dict]:
+    """Load every `<oracleId>.json` in `overrides_dir`.
+
+    None means "no overrides requested" and yields {}. Any path that was
+    given must be an existing directory: a typo must not silently drop
+    every hand correction (C4).
+    """
     out: dict[str, dict] = {}
-    if not overrides_dir:
+    if overrides_dir is None:
         return out
+    if str(overrides_dir) == "":
+        raise OverrideError("override path is empty")
     p = Path(overrides_dir)
+    if not p.exists():
+        raise OverrideError(f"override path {str(p)!r} does not exist")
     if not p.is_dir():
-        return out
+        raise OverrideError(f"override path {str(p)!r} is not a directory")
     for f in sorted(p.glob("*.json")):
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
