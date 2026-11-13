@@ -6,7 +6,8 @@ exists. Overrides outrank every pipeline stage (patterns, LLM, validation
 input) but still pass through schema validation, semantic checks and the
 engine check — a bad override fails loudly instead of shipping.
 
-Example: `overrides/loyal-squire-test-001.json`
+Example of the file shape (from the former `loyal-squire-test-001.json`,
+retired once the pattern stage produced a byte-identical card):
 ```json
 {
   "oracleId": "loyal-squire-test-001",
