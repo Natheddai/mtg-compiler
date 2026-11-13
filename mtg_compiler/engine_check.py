@@ -214,15 +214,3 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
                 uniq.append(r)
         return "unsupported", uniq
     return "pass", []
-
-
-def check_card_file(card_file: dict, caps: dict) -> tuple[int, list[str]]:
-    """Mimic `check-card` exit codes for a single-card file."""
-    cards = card_file.get("cards", [card_file] if "id" in card_file else [])
-    if not cards:
-        return EXIT_FAIL, ["no cards in file"]
-    status, reasons = check_card(
-        cards[0], caps, dsl=card_file.get("schemaVersion", "0.1"))
-    if status == "pass":
-        return EXIT_PASS, []
-    return EXIT_UNSUPPORTED, reasons
