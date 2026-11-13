@@ -15,7 +15,7 @@ abilities silently.
 ## Layout
 
 ```
-src/compiler/
+mtg-compiler/        (repo root; all commands below run from here)
   mtg_compiler/      pipeline code (namespace package; no __init__.py —
                      src/ forbids leading-underscore segments)
     version.py       live SCHEMA/ENGINE versions + schema_version_for()
@@ -48,7 +48,8 @@ src/compiler/
                       shape, no engine support)
   schema/            frozen normative schema + spec (copies; do not edit):
                       card-dsl.v0.1.json (frozen) + card-dsl.v0.2.json (live)
-  capabilities.json  engine 0.2.0 manifest copy (first full run)
+  capabilities-0.2.0.json  engine 0.2.0 manifest copy (first full run;
+                      formerly the unversioned capabilities.json)
   capabilities-0.2.2.json  engine 0.2.2 manifest copy (all ten effect
                       nodes implemented; adds effectTargets / triggerScopes
                       / staticTargets and retires upkeep + untilEndOfTurn)
@@ -82,7 +83,6 @@ src/compiler/
 ## Quickstart (offline, no network)
 
 ```bash
-cd src/compiler
 python -m pytest            # all tests; never touches the network
 python -m mtg_compiler.cli compile \
   --bulk data/sample_bulk.json \
