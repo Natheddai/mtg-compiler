@@ -280,3 +280,36 @@ def test_llm_prompt_and_cache_key_use_loaded_schema_version(tmp_path):
     assert entry["schema_version"] == "0.2"
     expected = cache_key(entry["oracle_text"], "0.2", PROMPT_VERSION, LLM_MODEL)
     assert entry["key"] == expected and entries[0].stem == expected
+
+
+def test_missing_override_path_fails_loudly(tmp_path):
+    # C4: an explicit override path that is not a directory is an error;
+    # only "no path at all" means no overrides.
+    import pytest
+    from mtg_compiler.pipeline import load_overrides, OverrideError
+    assert load_overrides(None) == {}
+    with pytest.raises(OverrideError, match="does not exist"):
+        load_overrides(tmp_path / "overides")  # typo
+    a_file = tmp_path / "x.json"
+    a_file.write_text("{}")
+    with pytest.raises(OverrideError, match="not a directory"):
+        load_overrides(a_file)
+    with pytest.raises(OverrideError, match="empty"):
+        load_overrides("")
+
+
+def test_cli_compile_refuses_missing_override_path(tmp_path, capsys):
+    from mtg_compiler.cli import main
+    root = Path(__file__).resolve().parents[1]
+    base = ["compile", "--bulk", str(root / "data" / "sample_bulk.json"),
+            "--schema", str(root / "schema" / "card-dsl.v0.5.json"),
+            "--capabilities", str(root / "capabilities-0.2.16.json")]
+    out = tmp_path / "out"
+    rc = main(base + ["--out", str(out), "--overrides", str(tmp_path / "overides")])
+    assert rc == 1
+    assert "overides" in capsys.readouterr().err
+    assert not out.exists()  # nothing written
+    # No flag at all: no overrides, run proceeds as before.
+    out2 = tmp_path / "out2"
+    assert main(base + ["--out", str(out2)]) == 0
+    assert (out2 / "coverage.json").exists()

@@ -35,7 +35,7 @@ def cmd_compile(args: argparse.Namespace) -> int:
     schema = load_schema(args.schema)
     caps = load_capabilities(args.capabilities) if args.capabilities else None
     try:
-        overrides = load_overrides(args.overrides) if args.overrides else {}
+        overrides = load_overrides(args.overrides)  # None (no flag) -> {}
     except OverrideError as e:
         # Fail before writing anything: no partial output/ from a bad override.
         print(f"error: {e}", file=sys.stderr)
