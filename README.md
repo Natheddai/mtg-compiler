@@ -25,6 +25,7 @@ mtg-compiler/        (repo root; all commands below run from here)
     normalize.py     dedupe, ~ substitution, reminder strip, face split,
                      playability filter, type-line parse
     decks.py         Moxfield decklist parser (hard errors, never skips)
+    oracle_fields.py Scryfall fields kept in data/oracle/ (trim; offline)
     keywords.py      keyword extraction incl. ward {N}; protection/kicker/…
                      route to missing-node records
     patterns.py      sentence-level pattern library (P001–P026) + missing
@@ -80,6 +81,9 @@ mtg-compiler/        (repo root; all commands below run from here)
     sample_decklist.txt decklist restricting the coverage subset
     decks/             real Commander decklists (Moxfield exports, unchanged):
                        dain, frodo, vrondiss; parsed by decks.py
+  tools/
+    fetch_oracle.py  the ONLY network code: the user runs it once to fetch
+                     oracle data for data/decks/ (stdlib, Python 3.10+)
   overrides/         hand-corrected DSL keyed by oracleId (each carries
                      `_overrideReason`); outranks all pipeline stages
   tests/

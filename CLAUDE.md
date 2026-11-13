@@ -23,7 +23,7 @@ CI runs pytest + the byte-stability check on every push; a red run blocks review
 Always pass `--capabilities` explicitly with a versioned file. There is no unversioned `capabilities.json`; the old engine-0.2.0 copy is `capabilities-0.2.0.json`, kept only for the frozen v0.1 tests.
 
 ## Compiler invariants (starter set — promote to `docs/INVARIANTS.md` with tests)
-- C1. **No network by default.** Tests never touch the network. The LLM stage is an offline stub with a hash cache, and failures are never cached.
+- C1. **No network by default.** Tests never touch the network. The only network code is `tools/fetch_oracle.py`, run by the user, never imported by `mtg_compiler/` or `tests/` (`tests/test_offline_guard.py`). The LLM stage is an offline stub with a hash cache, and failures are never cached.
 - C2. **The compiler never extends the schema.** A construct the schema lacks → `unparseable`, with the oracle phrase and a proposed node shape in the missing-nodes report.
 - C3. **Engine support is read only from the vendored manifest.** No hard-coded engine-version floors. (A `_engine_at_least("0.2.5")` guard was removed for exactly this reason. Don't reintroduce one.)
 - C4. **Never guess, never emit partial abilities.** Any stage failure blocks the card from play with a reason (`compiled-but-engine-unsupported`, `failed-validation`, `unparseable`, `excluded`, or `compiler-error` when the compiler itself raises; that one also makes `compile` exit non-zero).
