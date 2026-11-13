@@ -1,0 +1,194 @@
+{
+  "engine": "0.2.18",
+  "dsl": "0.5",
+  "dslAccepted": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+  ],
+  "comprehensiveRules": "2025-11-07",
+  "effectNodes": [
+    "addCounters",
+    "addMana",
+    "copyPermanent",
+    "copySpell",
+    "counter",
+    "createToken",
+    "damage",
+    "destroy",
+    "destroyAll",
+    "draw",
+    "gainLife",
+    "loseLife",
+    "moveZone"
+  ],
+  "effectNodesDefinedNotImplemented": [
+    "preventDamage",
+    "skip"
+  ],
+  "triggerEvents": [
+    "attacks",
+    "dealsDamage",
+    "dies",
+    "draw",
+    "endStep",
+    "entersBattlefield",
+    "leavesBattlefield",
+    "upkeep"
+  ],
+  "keywords": [
+    "cant_attack",
+    "cant_block",
+    "deathtouch",
+    "defender",
+    "double_strike",
+    "first_strike",
+    "flash",
+    "flying",
+    "haste",
+    "hexproof",
+    "indestructible",
+    "lifelink",
+    "menace",
+    "reach",
+    "trample",
+    "vigilance",
+    "ward"
+  ],
+  "costs": [
+    "mana",
+    "tap"
+  ],
+  "conditions": [
+    "controls",
+    "controlsCommander"
+  ],
+  "steps": [
+    "endStep",
+    "upkeep"
+  ],
+  "stepsDefinedNotImplemented": [],
+  "durations": [
+    "indefinite",
+    "untilEndOfTurn",
+    "whileSourceRemains",
+    "asLongAs"
+  ],
+  "durationsDefinedNotImplemented": [],
+  "staticEffects": [
+    "setController",
+    "changeTypes",
+    "changeColors",
+    "grantKeyword",
+    "removeKeyword",
+    "removeAllAbilities",
+    "definePT",
+    "setPT",
+    "modifyPT"
+  ],
+  "staticEffectsDefinedNotImplemented": [],
+  "staticTargets": [
+    "otherCreaturesYouControl",
+    "creaturesYouControl",
+    "eachCreature"
+  ],
+  "insteadNodes": [
+    "skip",
+    "moveZone",
+    "preventDamage",
+    "draw",
+    "gainLife",
+    "createToken"
+  ],
+  "insteadNodesDefinedNotImplemented": [],
+  "replacesEvents": [
+    "draw",
+    "damage",
+    "dies",
+    "zoneChange",
+    "lifeGain",
+    "lifeLoss"
+  ],
+  "damageScopes": [
+    "all",
+    "combat"
+  ],
+  "insteadPairings": {
+    "skip": {
+      "draw": [],
+      "damage": [],
+      "dies": [],
+      "zoneChange": [],
+      "lifeGain": [],
+      "lifeLoss": []
+    },
+    "moveZone": {
+      "dies": [],
+      "zoneChange": []
+    },
+    "preventDamage": {
+      "damage": []
+    },
+    "draw": {
+      "draw": [],
+      "damage": []
+    },
+    "gainLife": {
+      "damage": [],
+      "lifeGain": [
+        "double"
+      ]
+    },
+    "createToken": {
+      "draw": [],
+      "damage": []
+    }
+  },
+  "insteadTargets": [
+    "you",
+    "self",
+    "eachCreature",
+    "eachOpponent",
+    "eachPlayer"
+  ],
+  "copyNewTargets": [
+    "same",
+    "choose"
+  ],
+  "replacementOrdering": "interactive-616.1",
+  "triggerScopes": [
+    "each",
+    "self",
+    "you"
+  ],
+  "effectTargets": [
+    "targetCreature",
+    "targetPermanent",
+    "targetSpell",
+    "you",
+    "eachOpponent",
+    "eachPlayer",
+    "targetAny",
+    "targetPlayer",
+    "targetOpponent"
+  ],
+  "spellTargets": [
+    "none",
+    "targetCreature",
+    "targetSpell",
+    "targetAny",
+    "targetPlayer",
+    "targetOpponent"
+  ],
+  "layouts": [
+    "normal"
+  ],
+  "layoutsDefinedNotImplemented": [
+    "adventure",
+    "dfc",
+    "mdfc",
+    "split"
+  ]
+}

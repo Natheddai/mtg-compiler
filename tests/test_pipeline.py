@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from mtg_compiler.pipeline import run_compiler, write_outputs
 from mtg_compiler.validate import load_schema
+from mtg_compiler.version import ENGINE_VERSION
 
 def _load(rel):
     p = Path(__file__).resolve().parents[1] / rel
@@ -303,7 +304,7 @@ def test_cli_compile_refuses_missing_override_path(tmp_path, capsys):
     root = Path(__file__).resolve().parents[1]
     base = ["compile", "--bulk", str(root / "data" / "sample_bulk.json"),
             "--schema", str(root / "schema" / "card-dsl.v0.5.json"),
-            "--capabilities", str(root / "capabilities-0.2.16.json")]
+            "--capabilities", str(root / f"capabilities-{ENGINE_VERSION}.json")]
     out = tmp_path / "out"
     rc = main(base + ["--out", str(out), "--overrides", str(tmp_path / "overides")])
     assert rc == 1
@@ -328,7 +329,7 @@ def test_check_card_missing_schema_version_is_an_error(tmp_path, capsys):
         for v in ("0.5", "0.2", "0.1"):
             rc = main(["check-card", str(f),
                        "--schema", str(root / "schema" / f"card-dsl.v{v}.json"),
-                       "--capabilities", str(root / "capabilities-0.2.16.json")])
+                       "--capabilities", str(root / f"capabilities-{ENGINE_VERSION}.json")])
             out = capsys.readouterr().out
             assert rc == 1, (shape, v)
             assert "fail: missing schemaVersion" in out, (shape, v, out)
@@ -340,7 +341,7 @@ def test_write_outputs_requires_run_schema_version(tmp_path):
     # stamp the outputs with the live-target constant instead.
     import pytest
     run = run_compiler(_bulk()[:3], _load("schema/card-dsl.v0.2.json"),
-                       _load("capabilities-0.2.16.json"))
+                       _load(f"capabilities-{ENGINE_VERSION}.json"))
     del run["coverage"]["schemaVersion"]
     with pytest.raises(ValueError, match="no schemaVersion"):
         write_outputs(run, tmp_path / "out")
@@ -364,7 +365,7 @@ def test_compiler_error_is_per_card_and_fails_the_run(tmp_path, monkeypatch, cap
     out = tmp_path / "out"
     rc = main(["compile", "--bulk", str(root / "data" / "sample_bulk.json"),
                "--schema", str(root / "schema" / "card-dsl.v0.5.json"),
-               "--capabilities", str(root / "capabilities-0.2.16.json"),
+               "--capabilities", str(root / f"capabilities-{ENGINE_VERSION}.json"),
                "--out", str(out), "--overrides", str(root / "overrides")])
     assert rc != 0
     assert "Divination: compiler error: RuntimeError: injected" in capsys.readouterr().err

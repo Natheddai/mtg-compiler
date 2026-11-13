@@ -25,6 +25,6 @@ jobs:
         shell: bash
         run: |
           python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
-            --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.2.16.json \
+            --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.2.18.json \
             --out output --decklist data/sample_decklist.txt --overrides overrides
           git diff --exit-code output/

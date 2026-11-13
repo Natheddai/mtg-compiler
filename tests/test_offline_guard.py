@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pytest
 
+from mtg_compiler.version import ENGINE_VERSION
+
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = ("urllib", "http", "socket", "ssl", "requests", "httpx",
              "aiohttp", "urllib3", "tools", "fetch_oracle")
@@ -115,7 +117,7 @@ def test_trimmed_cards_compile_identically():
     golden = json.loads((ROOT / "tests" / "golden" / "golden_100.json").read_text(encoding="utf-8"))
     cards = [_as_full_scryfall(c) for c in bulk + [g["scry"] for g in golden]]
     schema = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
-    caps = json.loads((ROOT / "capabilities-0.2.16.json").read_text(encoding="utf-8"))
+    caps = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
     full = run_compiler(cards, schema, caps)
     trimmed = run_compiler([trim_card(c) for c in cards], schema, caps)
     assert trimmed["results"] == full["results"]
