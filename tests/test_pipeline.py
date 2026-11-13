@@ -313,3 +313,35 @@ def test_cli_compile_refuses_missing_override_path(tmp_path, capsys):
     out2 = tmp_path / "out2"
     assert main(base + ["--out", str(out2)]) == 0
     assert (out2 / "coverage.json").exists()
+
+
+def test_check_card_missing_schema_version_is_an_error(tmp_path, capsys):
+    # C4: an unstamped card is rejected as unstamped, never read as "0.1".
+    from mtg_compiler.cli import main
+    root = Path(__file__).resolve().parents[1]
+    card = json.loads((root / "output" / "cards" / "divination.json").read_text(encoding="utf-8"))
+    card.pop("schemaVersion")
+    shapes = {"single": card, "wrapped": {"cards": [card]}}
+    for shape, data in shapes.items():
+        f = tmp_path / f"{shape}.json"
+        f.write_text(json.dumps(data))
+        for v in ("0.5", "0.2", "0.1"):
+            rc = main(["check-card", str(f),
+                       "--schema", str(root / "schema" / f"card-dsl.v{v}.json"),
+                       "--capabilities", str(root / "capabilities-0.2.16.json")])
+            out = capsys.readouterr().out
+            assert rc == 1, (shape, v)
+            assert "fail: missing schemaVersion" in out, (shape, v, out)
+            assert "0.1" not in out, (shape, v, out)
+
+
+def test_write_outputs_requires_run_schema_version(tmp_path):
+    # A real run with only its stamp removed: the old code would silently
+    # stamp the outputs with the live-target constant instead.
+    import pytest
+    run = run_compiler(_bulk()[:3], _load("schema/card-dsl.v0.2.json"),
+                       _load("capabilities-0.2.16.json"))
+    del run["coverage"]["schemaVersion"]
+    with pytest.raises(ValueError, match="no schemaVersion"):
+        write_outputs(run, tmp_path / "out")
+    assert not (tmp_path / "out" / "index.json").exists()

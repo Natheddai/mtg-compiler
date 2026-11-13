@@ -52,7 +52,11 @@ def validate_against_schema(card_file: dict, schema: dict) -> list[str]:
 
 def _fallback_validate(card_file: dict) -> list[str]:
     errs: list[str] = []
-    dsl = card_file.get("schemaVersion", "0.1")
+    if "schemaVersion" not in card_file:
+        # C4: no implied version. Without a stamp there is no vocabulary to
+        # check against, so stop here rather than guess one.
+        return ["schemaVersion: missing"]
+    dsl = card_file["schemaVersion"]
     # Any 0.N stamp with N >= 1 is accepted; 0.2+ files are checked against
     # the 0.2 vocabulary below. MINOR bumps only add vocabulary, so a later
     # file is never checked more loosely than 0.2, and shapes added after

@@ -407,3 +407,9 @@ def test_engine0213_pump_spelling_alias():
                       "duration": "indefinite"}]}
     st, rs = check_card(asymmetric, _caps0213(), dsl="0.2")
     assert st == "unsupported" and any("asymmetric" in r for r in rs)
+
+
+def test_fallback_validator_missing_schema_version_is_an_error():
+    # C4: no implied "0.1" vocabulary for an unstamped file.
+    from mtg_compiler.validate import _fallback_validate
+    assert _fallback_validate({"cards": [_wrath_card()]}) == ["schemaVersion: missing"]
