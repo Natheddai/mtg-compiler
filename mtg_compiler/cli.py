@@ -67,6 +67,12 @@ def cmd_compile(args: argparse.Namespace) -> int:
     if run["missing_ranking"]:
         top = run["missing_ranking"][0]
         print(f"top missing: {top['construct']} ({top['cardsAffected']} cards)")
+    errored = [r for r in run["results"] if r["status"] == "compiler-error"]
+    if errored:
+        # Outputs are written (the report shows them); the run still fails.
+        for r in errored:
+            print(f"error: {r['name'] or r['oracleId']}: {r['reasons'][0]}", file=sys.stderr)
+        return 1
     return 0
 
 

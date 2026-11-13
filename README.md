@@ -159,6 +159,8 @@ carries `_overrideReason`) but still pass validation + engine check.
 - `compiled-but-engine-unsupported` — schema-valid; uses nodes/keywords/
   triggers/layouts the engine manifest or Phase-2 limits exclude.
 - `failed-validation` — shape or semantic failure (blocked from play).
+- `compiler-error` — the compiler itself raised on this card (a compiler bug,
+  counted apart from invalid cards; blocked from play; `compile` exits 1).
 - `unparseable` — no stage covered the text (missing construct recorded).
 - `excluded` — non-playable object (un-set, token, art card, …).
 

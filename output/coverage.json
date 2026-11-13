@@ -3,6 +3,7 @@
   "decklist": {
     "compiled": 11,
     "compiled-but-engine-unsupported": 1,
+    "compiler-error": 0,
     "excluded": 0,
     "failed-validation": 0,
     "matched": 12,
@@ -16,6 +17,7 @@
   "overall": {
     "compiled": 48,
     "compiled-but-engine-unsupported": 4,
+    "compiler-error": 0,
     "excluded": 3,
     "failed-validation": 1,
     "total": 66,
