@@ -250,3 +250,33 @@ def test_cli_compile_refuses_malformed_override(tmp_path, capsys):
     assert rc == 1
     assert "broken-002.json" in capsys.readouterr().err
     assert not out.exists()  # nothing written
+
+
+def test_llm_prompt_and_cache_key_use_loaded_schema_version(tmp_path):
+    # C6: with the live target at 0.5, a run against the v0.2 schema must
+    # prompt and cache as 0.2 — never as the live-target constant.
+    from mtg_compiler.llm import cache_key
+    from mtg_compiler.version import SCHEMA_VERSION, PROMPT_VERSION, LLM_MODEL
+    assert SCHEMA_VERSION == "0.5"
+    schema = _load("schema/card-dsl.v0.2.json")
+    tutor = [c for c in _bulk() if c["name"] == "Demonic Tutor"]
+    assert tutor, "sample must hold a card that reaches the LLM stage"
+    prompts = []
+
+    def _api(prompt, temperature=0):
+        prompts.append(prompt)
+        return {"targets": "none",
+                "effects": [{"node": "draw", "target": "you", "count": 1}]}
+
+    cache = tmp_path / "cache"
+    run_compiler(tutor, schema, None, cache_dir=cache, llm_api_fn=_api)
+    assert len(prompts) == 1
+    assert "Card DSL v0.2." in prompts[0]
+    assert "Schema version: 0.2." in prompts[0]
+    assert "0.5" not in prompts[0]
+    entries = list(cache.glob("*.json"))
+    assert len(entries) == 1
+    entry = json.loads(entries[0].read_text(encoding="utf-8"))
+    assert entry["schema_version"] == "0.2"
+    expected = cache_key(entry["oracle_text"], "0.2", PROMPT_VERSION, LLM_MODEL)
+    assert entry["key"] == expected and entries[0].stem == expected
