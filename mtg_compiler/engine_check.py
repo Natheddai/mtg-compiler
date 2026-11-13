@@ -4,6 +4,21 @@ Anything the engine does not implement marks the card
 compiled-but-engine-unsupported with a visible reason — never a silent
 no-op, never a crash. Mirrors the headless `check-card` smoke command:
 exit 0 pass / 2 unsupported (+reason) / 1 fail.
+
+Engine support is read only from the manifest (C3). Keys added in engine
+0.2.18 (layouts, dslAccepted, insteadPairings, insteadTargets,
+copyNewTargets) and damageScopes are read here. Older manifests lack some
+of them; a missing key never produces a false pass:
+- a key that only narrows existing vocabulary (dslAccepted, the
+  insteadPairings pair check, insteadTargets) is skipped when absent, like
+  effectTargets;
+- when a key that governs a feature is absent, any non-default use of that
+  feature is unsupported ("not declared"): a layout other than the DSL
+  default (absent = normal), any instead `mode`, `newTargets` other than
+  the default `same`, `damageScope` other than the default `all`.
+`faces` and `modes` have no manifest key; the contract (COMPILER_README
+rule 3) says they load unsupported, so they are checked as a structural
+rule like the Phase-2 limits below.
 """
 
 from __future__ import annotations
@@ -11,7 +26,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .version import dsl_at_least
+from .version import dsl_at_least, dsl_tuple
 
 EXIT_PASS = 0
 EXIT_FAIL = 1
@@ -69,10 +84,51 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
                 return
             reasons.append(f"effect target '{target}' not implemented ({where})")
 
-    # Layout / faces / modes: schema-specified but engine-unsupported.
-    if card.get("layout", "normal") != "normal" or card.get("faces") or card.get("modes"):
-        reasons.append(
-            f"layout '{card.get('layout', 'mdfc')}'/modes not implemented")
+    copy_new_targets_ok = caps.get("copyNewTargets")
+
+    def need_new_targets(e: dict, where: str) -> None:
+        # copySpell `newTargets` (absent = "same").
+        if "newTargets" not in e:
+            return
+        value = e["newTargets"]
+        if copy_new_targets_ok is None:
+            if value != "same":
+                reasons.append(f"newTargets '{value}' not declared "
+                               f"(manifest has no copyNewTargets) ({where})")
+        elif value not in copy_new_targets_ok:
+            reasons.append(f"newTargets '{value}' not implemented ({where})")
+
+    # DSL version: the card's MAJOR.MINOR must be one the loader accepts.
+    accepted = caps.get("dslAccepted")
+    if accepted is not None:
+        try:
+            major_minor = "%d.%d" % dsl_tuple(dsl)
+        except ValueError:
+            major_minor = None
+        if major_minor not in accepted:
+            reasons.append(f"DSL version '{dsl}' not accepted by engine "
+                           f"(dslAccepted: {', '.join(accepted)})")
+
+    # Layout: from the manifest's layouts table (absent layout = normal).
+    layout = card.get("layout", "normal")
+    layouts_ok = caps.get("layouts")
+    if layouts_ok is None:
+        if layout != "normal":
+            reasons.append(f"layout '{layout}' not declared (manifest has no layouts key)")
+    elif layout not in layouts_ok:
+        if layout in caps.get("layoutsDefinedNotImplemented", []):
+            reasons.append(f"layout '{layout}' defined but not implemented")
+        else:
+            reasons.append(f"layout '{layout}' unknown to engine")
+    # Faces / modes: no manifest key; contract rule 3 says unsupported.
+    # The schema ties faces to the multi-face layouts ("anything but normal
+    # requires faces"), which the layouts table above decides. So faces are
+    # their own reason only on the default single-face layout; a multi-face
+    # layout the manifest accepts is never overridden here.
+    if card.get("faces") and layout == "normal":
+        reasons.append("faces not implemented (layout 'normal')")
+    if card.get("modes"):
+        reasons.append("modes not implemented")
 
     for k in card.get("keywords", []):
         if k not in keywords_ok:
@@ -104,6 +160,7 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
                 reasons.append(f"trigger scope '{scope}' not implemented")
             for e in effs:
                 need_effect_target(e.get("target"), "trigger effect", e.get("node"))
+                need_new_targets(e, "trigger effect")
             if ab.get("interveningIf", {}).get("condition") not in (None, *conds_ok):
                 reasons.append(
                     f"condition '{ab.get('interveningIf', {}).get('condition')}' not implemented")
@@ -121,6 +178,7 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             for e in effs:
                 need_node(e.get("node", "?"), "activated effect")
                 need_effect_target(e.get("target"), "activated effect", e.get("node"))
+                need_new_targets(e, "activated effect")
             for c in costs:
                 if c.get("cost") not in costs_ok:
                     reasons.append(f"cost '{c.get('cost')}' not implemented")
@@ -166,6 +224,37 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
                 reasons.append("replacement hook not implemented (no insteadNodes in manifest)")
             elif instead.get("node") not in instead_ok:
                 reasons.append(f"instead node '{instead.get('node')}' not implemented")
+            node, event, mode = instead.get("node"), rep.get("event"), instead.get("mode")
+            # (node, event) pairing and per-pair modes, from insteadPairings.
+            # Only checked once node and event are each implemented, so a
+            # card is not reported twice for the same gap.
+            pairings = caps.get("insteadPairings")
+            if pairings is None:
+                if mode is not None:
+                    reasons.append(f"instead mode '{mode}' not declared "
+                                   f"(manifest has no insteadPairings)")
+            elif (instead_ok is not None and node in instead_ok
+                  and replaces_ok is not None and event in replaces_ok):
+                if event not in pairings.get(node, {}):
+                    reasons.append(f"instead '{node}' on '{event}' not implemented "
+                                   f"(no insteadPairings entry)")
+                elif mode is not None and mode not in pairings[node][event]:
+                    reasons.append(f"instead mode '{mode}' for '{node}' on '{event}' "
+                                   f"not implemented")
+            # Fixed instead targets, from insteadTargets.
+            targets_ok = caps.get("insteadTargets")
+            if targets_ok is not None and "target" in instead \
+                    and instead["target"] not in targets_ok:
+                reasons.append(f"instead target '{instead['target']}' not implemented")
+            # damageScope (absent = "all"), from damageScopes.
+            if "damageScope" in rep:
+                scopes_ok = caps.get("damageScopes")
+                if scopes_ok is None:
+                    if rep["damageScope"] != "all":
+                        reasons.append(f"damageScope '{rep['damageScope']}' not declared "
+                                       f"(manifest has no damageScopes)")
+                elif rep["damageScope"] not in scopes_ok:
+                    reasons.append(f"damageScope '{rep['damageScope']}' not implemented")
             if ab.get("duration") not in durations_ok:
                 reasons.append(f"duration '{ab.get('duration')}' not implemented")
             if "while" in ab and ab["while"].get("condition") not in conds_ok:
@@ -187,6 +276,7 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
         for e in spell.get("effects", []):
             need_node(e.get("node", "?"), "spell effect")
             need_effect_target(e.get("target"), "spell effect", e.get("node"))
+            need_new_targets(e, "spell effect")
         # DSL 0.2+ loader rule (handoff rule 3): spell `targets` MUST agree
         # with the effect's target — the loader never scans the effects
         # list to infer targeting, so a mismatch loads as
