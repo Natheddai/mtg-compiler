@@ -23,7 +23,7 @@
   "name": "Mire Imp",
   "oracleId": "mire-imp-test-001",
   "power": 1,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Imp"
   ],

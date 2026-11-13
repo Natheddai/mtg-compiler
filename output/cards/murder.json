@@ -6,7 +6,7 @@
   "manaCost": "{1}{B}{B}",
   "name": "Murder",
   "oracleId": "murder-test-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "spell": {
     "effects": [
       {

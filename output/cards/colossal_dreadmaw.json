@@ -7,7 +7,7 @@
   "name": "Colossal Dreadmaw",
   "oracleId": "memoricide-dummy-test-001",
   "power": 6,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Dinosaur"
   ],

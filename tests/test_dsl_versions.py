@@ -165,3 +165,33 @@ def test_missing_detectors_identical_at_later_minors(later):
     sents = sorted({s for t in SAMPLE_TEXTS for s in split_sentences(t)})
     assert [match_missing(s, later) for s in sents] == \
         [match_missing(s, "0.2") for s in sents]
+
+
+# --- live target ------------------------------------------------------------
+
+def test_live_target_constants_match_vendored_schema():
+    from mtg_compiler.version import SCHEMA_ID, SCHEMA_VERSION
+    schema = json.loads((ROOT / "schema" / f"card-dsl.v{SCHEMA_VERSION}.json")
+                        .read_text(encoding="utf-8"))
+    assert schema["$id"] == SCHEMA_ID
+    assert schema_version_for(schema) == SCHEMA_VERSION
+
+
+def test_live_v05_compiles_sample_same_as_v02():
+    # Moving the live target must not change any card's status or content:
+    # only the stamp differs (every bump v0.2 -> v0.5 is minor, 0 breaking).
+    from mtg_compiler.pipeline import load_overrides, run_compiler
+    from mtg_compiler.version import ENGINE_VERSION
+    bulk = json.loads((ROOT / "data" / "sample_bulk.json").read_text(encoding="utf-8"))["data"]
+    caps = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
+    ov = load_overrides(ROOT / "overrides")
+
+    def run(v):
+        schema = json.loads((ROOT / "schema" / f"card-dsl.v{v}.json").read_text(encoding="utf-8"))
+        res = run_compiler(bulk, schema, caps, ov)
+        return {r["oracleId"]: (r["status"], r.get("card"), r["reasons"])
+                for r in res["results"]}
+
+    v02, v05 = run("0.2"), run("0.5")
+    assert v02.keys() == v05.keys()
+    assert [k for k in v02 if v02[k] != v05[k]] == []

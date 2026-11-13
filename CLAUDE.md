@@ -1,6 +1,6 @@
 # MTG card compiler — Claude Code project memory
 
-Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for the MTG rules engine. Current: compiler pinned to engine 0.2.16 (manifest `capabilities-0.2.16.json`), live schema target v0.2. Moving the live target to v0.5 is the next step.
+Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for the MTG rules engine. Current: compiler pinned to engine 0.2.16 (manifest `capabilities-0.2.16.json`), live schema target v0.5.
 
 ## Read first, every session
 1. `README.md`: pipeline stages and layout.
@@ -12,11 +12,11 @@ Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for the MT
 ```bash
 python -m pytest                       # all tests, offline (82 at handoff)
 python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
-  --schema schema/card-dsl.v0.2.json --capabilities capabilities-0.2.16.json \
+  --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.2.16.json \
   --out output --decklist data/sample_decklist.txt --overrides overrides
 # --overrides is required for the committed output/ to reproduce byte-identically
 python -m mtg_compiler.cli check-card output/cards/<id>.json \
-  --schema schema/card-dsl.v0.2.json --capabilities capabilities-0.2.16.json
+  --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.2.16.json
 ```
 Always pass `--capabilities` explicitly with a versioned file. There is no unversioned `capabilities.json`; the old engine-0.2.0 copy is `capabilities-0.2.0.json`, kept only for the frozen v0.1 tests.
 

@@ -10,7 +10,7 @@
   "name": "Trample Beast",
   "oracleId": "trample-beast-test-001",
   "power": 4,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Beast"
   ],

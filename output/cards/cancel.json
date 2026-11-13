@@ -6,7 +6,7 @@
   "manaCost": "{1}{U}{U}",
   "name": "Cancel",
   "oracleId": "cancel-test-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "spell": {
     "effects": [
       {

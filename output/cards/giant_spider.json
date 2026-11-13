@@ -10,7 +10,7 @@
   "name": "Giant Spider",
   "oracleId": "giant-spider-test-001",
   "power": 2,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Spider"
   ],

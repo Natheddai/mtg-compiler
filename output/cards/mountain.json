@@ -23,7 +23,7 @@
   "id": "mountain",
   "name": "Mountain",
   "oracleId": "mountain-test-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Mountain"
   ],

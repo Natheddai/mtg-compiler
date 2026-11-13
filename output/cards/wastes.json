@@ -20,7 +20,7 @@
   "id": "wastes",
   "name": "Wastes",
   "oracleId": "wastes-test-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "supertypes": [
     "Basic"
   ],

@@ -23,7 +23,7 @@
   "id": "plains",
   "name": "Plains",
   "oracleId": "plains-test-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Plains"
   ],

@@ -20,7 +20,7 @@
   "manaCost": "{1}{G}",
   "name": "Regenerate Shape",
   "oracleId": "regen-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "text": "If ~ would die, exile it instead.",
   "types": [
     "Instant"

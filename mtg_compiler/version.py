@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import re
 
-SCHEMA_VERSION = "0.2"
+SCHEMA_VERSION = "0.5"
 PROMPT_VERSION = "v1"
 LLM_MODEL = "offline-stub-v0"
 ENGINE_VERSION = "0.2.16"
-SCHEMA_ID = "https://perchance.org/mtg-engine/schema/card-dsl.v0.2.json"
+SCHEMA_ID = "https://perchance.org/mtg-engine/schema/card-dsl.v0.5.json"
 
 
 _DSL_RE = re.compile(r"^(\d+)\.(\d+)(?:\.\d+)?$")

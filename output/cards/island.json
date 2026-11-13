@@ -23,7 +23,7 @@
   "id": "island",
   "name": "Island",
   "oracleId": "island-test-001",
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Island"
   ],

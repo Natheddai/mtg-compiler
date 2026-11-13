@@ -10,7 +10,7 @@
   "name": "Twin Axe",
   "oracleId": "twin-axe-test-001",
   "power": 2,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Warrior"
   ],

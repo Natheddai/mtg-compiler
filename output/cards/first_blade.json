@@ -10,7 +10,7 @@
   "name": "First Blade",
   "oracleId": "first-blade-test-001",
   "power": 2,
-  "schemaVersion": "0.2",
+  "schemaVersion": "0.5",
   "subtypes": [
     "Soldier"
   ],
