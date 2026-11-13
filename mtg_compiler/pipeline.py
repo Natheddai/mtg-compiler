@@ -312,8 +312,12 @@ def run_compiler(
     """Compile a whole bulk list. Returns {results, coverage, missing_ranking}."""
     from .normalize import dedupe_by_oracle_id
 
-    if engine_version is None:
-        engine_version = (caps or {}).get("engine", "0.2.0")
+    if engine_version is None and caps is not None:
+        # C3: the engine version comes only from the manifest. No manifest
+        # -> None ("engine support not checked"); never a default version.
+        if "engine" not in caps:
+            raise ValueError("capabilities manifest has no 'engine' field")
+        engine_version = caps["engine"]
 
     deduped, dupe_count, warnings = dedupe_by_oracle_id(bulk_cards)
     results: list[dict] = []
@@ -441,12 +445,14 @@ def write_outputs(
 
 
 def render_report(coverage: dict, ranking: list[dict]) -> str:
+    engine = coverage.get("engineVersion") or \
+        "none (no capabilities manifest; engine support not checked)"
     lines = [
         "# Coverage report",
         "",
         f"Schema: {coverage.get('schemaVersion')}  "
         f"Oracle: {coverage.get('oracleVersion')}  "
-        f"Engine: {coverage.get('engineVersion', '0.2.0')}",
+        f"Engine: {engine}",
         f"Duplicates dropped: {coverage.get('duplicates', 0)}",
         "",
         "## Overall",
