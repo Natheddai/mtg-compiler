@@ -1,0 +1,38 @@
+# MTG card compiler — Claude Code project memory
+
+Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for the MTG rules engine. Current: compiler pinned to engine 0.2.13, live schema target v0.2. Engine is at 0.2.16 / v0.5, and re-pinning is the next task (see `HANDOFF.md` §3).
+
+## Read first, every session
+1. `README.md`: pipeline stages and layout.
+2. `DESIGN_NOTE.md`
+3. `HANDOFF.md`: open items and reviewer workflow.
+4. The vendored engine contract: `capabilities-<engine>.json`, `schema/card-dsl.v0.*.json`, `schema-diff-*.json`.
+
+## Commands
+```bash
+python -m pytest                       # all tests, offline (82 at handoff)
+python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
+  --schema schema/card-dsl.v0.2.json --capabilities capabilities-0.2.13.json \
+  --out output --decklist data/sample_decklist.txt --overrides overrides
+# --overrides is required for the committed output/ to reproduce byte-identically
+python -m mtg_compiler.cli check-card output/cards/<id>.json \
+  --schema schema/card-dsl.v0.2.json --capabilities capabilities-0.2.13.json
+```
+Always pass `--capabilities` explicitly with a versioned file. The unversioned `capabilities.json` is a stale engine-0.2.0 copy until it is cleaned up.
+
+## Compiler invariants (starter set — promote to `docs/INVARIANTS.md` with tests)
+- C1. **No network by default.** Tests never touch the network. The LLM stage is an offline stub with a hash cache, and failures are never cached.
+- C2. **The compiler never extends the schema.** A construct the schema lacks → `unparseable`, with the oracle phrase and a proposed node shape in the missing-nodes report.
+- C3. **Engine support is read only from the vendored manifest.** No hard-coded engine-version floors. (A `_engine_at_least("0.2.5")` guard was removed for exactly this reason. Don't reintroduce one.)
+- C4. **Never guess, never emit partial abilities.** Any stage failure blocks the card from play with a reason (`compiled-but-engine-unsupported`, `failed-validation`, `unparseable`, `excluded`).
+- C5. **Deterministic, byte-stable output.** Sorted keys, indent 2, trailing newline, cards sorted by name. Re-running on the same inputs gives an empty `git diff output/`.
+- C6. **Stamp matches the schema validated against.** `schema_version_for()` derives the stamp from the loaded schema.
+- C7. **Draft patterns stay isolated.** Nothing in `draft_patterns.py` reaches the live pipeline until the engine manifest lists its node. Promotion lands with goldens in the same commit, and the isolation test stays green.
+- C8. **Each pattern is data with tests,** including a negative test that confirms it does not over-match. A target phrase maps to the narrowest correct target kind (`any target` ≠ `target creature`).
+
+## How work is done here
+- One change per commit set, then stop for external review. The reviewer is a separate chat and sees the report + `git diff` + pytest output.
+- When re-pinning to a new engine version: vendor the contract files unchanged, bump `ENGINE_VERSION`, regenerate `output/`, and report the coverage delta (before → after per status) plus any card that changed status and why.
+- Run the code before claiming a fix works. Silent Python bugs (e.g. missing commas in adjacent string literals) have slipped past prose review before.
+- Never read or edit the engine repo. If the engine contract is wrong or missing something, write it up in `missing-nodes.md` / the report for the user to relay.
+- Commit messages: `compiler <version>: <change>`.
