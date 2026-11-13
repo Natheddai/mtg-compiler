@@ -18,6 +18,8 @@ python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
 python -m mtg_compiler.cli check-card output/cards/<id>.json \
   --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.2.16.json
 ```
+CI runs pytest + the byte-stability check on every push; a red run blocks review. When you re-pin, update the `--capabilities` file named in `.github/workflows/ci.yml` in the same commit.
+
 Always pass `--capabilities` explicitly with a versioned file. There is no unversioned `capabilities.json`; the old engine-0.2.0 copy is `capabilities-0.2.0.json`, kept only for the frozen v0.1 tests.
 
 ## Compiler invariants (starter set — promote to `docs/INVARIANTS.md` with tests)
