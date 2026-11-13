@@ -125,7 +125,11 @@ def compile_one(
     cache_dir=None,
     llm_api_fn=None,
 ) -> dict:
-    """Compile one Scryfall object. Returns a result record (never raises)."""
+    """Compile one Scryfall object. Returns a result record.
+
+    Not guaranteed to never raise: run_compiler() turns any exception into a
+    per-card `compiler-error` result so one bad card cannot abort the run.
+    """
     from .normalize import normalize_card, is_playable
     from .keywords import extract_keywords
     from .patterns import parse_text
@@ -314,7 +318,17 @@ def run_compiler(
     deduped, dupe_count, warnings = dedupe_by_oracle_id(bulk_cards)
     results: list[dict] = []
     for scry in sorted(deduped, key=lambda c: (c.get("name", ""), c.get("oracle_id", ""))):
-        results.append(compile_one(scry, schema, caps, overrides, cache_dir, llm_api_fn))
+        try:
+            results.append(compile_one(scry, schema, caps, overrides, cache_dir, llm_api_fn))
+        except Exception as exc:  # noqa: BLE001 - any crash is a compiler bug
+            # C4: a compiler bug is its own fact, counted apart from invalid
+            # cards (failed-validation). The card is blocked, the run goes on,
+            # and the CLI exits non-zero so CI stays red until it is fixed.
+            results.append({
+                "oracleId": scry.get("oracle_id", ""), "name": scry.get("name", ""),
+                "status": "compiler-error",
+                "reasons": [f"compiler error: {type(exc).__name__}: {exc}"],
+                "missing": [], "card": None, "via": "compiler-error"})
 
     # Coverage totals (overall; decklist subset computed by oracle id or name).
     def tally(rows: list[dict]) -> dict:
@@ -323,6 +337,7 @@ def run_compiler(
             "total": len(rows),
             "compiled": c.get("compiled", 0),
             "compiled-but-engine-unsupported": c.get("compiled-but-engine-unsupported", 0),
+            "compiler-error": c.get("compiler-error", 0),
             "failed-validation": c.get("failed-validation", 0),
             "unparseable": c.get("unparseable", 0),
             "excluded": c.get("excluded", 0),
@@ -442,8 +457,12 @@ def render_report(coverage: dict, ranking: list[dict]) -> str:
         f"- failed-validation: {coverage['overall']['failed-validation']}",
         f"- unparseable: {coverage['overall']['unparseable']}",
         f"- excluded (non-playable): {coverage['overall']['excluded']}",
-        "",
     ]
+    # Listed only when non-zero: a compiler error fails the run anyway, and
+    # keeping the line out otherwise leaves report.md unchanged.
+    if coverage["overall"].get("compiler-error"):
+        lines.append(f"- compiler-error: {coverage['overall']['compiler-error']}")
+    lines.append("")
     if "decklist" in coverage:
         d = coverage["decklist"]
         lines += ["## Decklist subset", "",

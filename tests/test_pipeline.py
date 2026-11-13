@@ -345,3 +345,37 @@ def test_write_outputs_requires_run_schema_version(tmp_path):
     with pytest.raises(ValueError, match="no schemaVersion"):
         write_outputs(run, tmp_path / "out")
     assert not (tmp_path / "out" / "index.json").exists()
+
+
+def test_compiler_error_is_per_card_and_fails_the_run(tmp_path, monkeypatch, capsys):
+    # An exception while compiling one card blocks only that card, with its
+    # own status, and the compile command exits non-zero.
+    import mtg_compiler.pipeline as pl
+    from mtg_compiler.cli import main
+    real = pl.compile_one
+
+    def boom(scry, *a, **kw):
+        if scry.get("name") == "Divination":
+            raise RuntimeError("injected")
+        return real(scry, *a, **kw)
+
+    monkeypatch.setattr(pl, "compile_one", boom)
+    root = Path(__file__).resolve().parents[1]
+    out = tmp_path / "out"
+    rc = main(["compile", "--bulk", str(root / "data" / "sample_bulk.json"),
+               "--schema", str(root / "schema" / "card-dsl.v0.5.json"),
+               "--capabilities", str(root / "capabilities-0.2.16.json"),
+               "--out", str(out), "--overrides", str(root / "overrides")])
+    assert rc != 0
+    assert "Divination: compiler error: RuntimeError: injected" in capsys.readouterr().err
+    cov = json.loads((out / "coverage.json").read_text(encoding="utf-8"))
+    rows = {c["name"]: c for c in cov["perCard"]}
+    assert rows["Divination"]["status"] == "compiler-error"
+    assert rows["Divination"]["reasons"] == ["compiler error: RuntimeError: injected"]
+    # Every other card still compiled exactly as in the committed output.
+    committed = json.loads((root / "output" / "coverage.json").read_text(encoding="utf-8"))
+    others = {c["name"]: c["status"] for c in committed["perCard"] if c["name"] != "Divination"}
+    assert {n: rows[n]["status"] for n in others} == others
+    assert cov["overall"]["compiler-error"] == 1
+    assert cov["overall"]["compiled"] == committed["overall"]["compiled"] - 1
+    assert "- compiler-error: 1" in (out / "report.md").read_text(encoding="utf-8")
