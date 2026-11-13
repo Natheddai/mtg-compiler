@@ -14,7 +14,7 @@ from mtg_compiler.engine_check import load_capabilities
 def _load():
     root = Path(__file__).resolve().parents[1]
     schema = json.loads((root / "schema" / "card-dsl.v0.1.json").read_text(encoding="utf-8"))
-    caps = json.loads((root / "capabilities.json").read_text(encoding="utf-8"))
+    caps = json.loads((root / "capabilities-0.2.0.json").read_text(encoding="utf-8"))
     golden = json.loads((root / "tests" / "golden" / "golden_100.json").read_text(encoding="utf-8"))
     return schema, caps, golden
 

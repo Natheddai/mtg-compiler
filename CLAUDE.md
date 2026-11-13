@@ -18,7 +18,7 @@ python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
 python -m mtg_compiler.cli check-card output/cards/<id>.json \
   --schema schema/card-dsl.v0.2.json --capabilities capabilities-0.2.13.json
 ```
-Always pass `--capabilities` explicitly with a versioned file. The unversioned `capabilities.json` is a stale engine-0.2.0 copy until it is cleaned up.
+Always pass `--capabilities` explicitly with a versioned file. There is no unversioned `capabilities.json`; the old engine-0.2.0 copy is `capabilities-0.2.0.json`, kept only for the frozen v0.1 tests.
 
 ## Compiler invariants (starter set — promote to `docs/INVARIANTS.md` with tests)
 - C1. **No network by default.** Tests never touch the network. The LLM stage is an offline stub with a hash cache, and failures are never cached.

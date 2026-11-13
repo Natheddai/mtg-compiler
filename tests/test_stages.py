@@ -23,7 +23,7 @@ def _schema():
 
 
 def _caps():
-    p = Path(__file__).resolve().parents[1] / "capabilities.json"
+    p = Path(__file__).resolve().parents[1] / "capabilities-0.2.0.json"
     if p.exists():
         return json.loads(p.read_text(encoding="utf-8"))
     return {"effectNodes": ["draw", "destroy", "counter", "gainLife", "addMana"],

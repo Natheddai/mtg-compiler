@@ -22,7 +22,7 @@ def _bulk():
 
 def test_pipeline_statuses_cover_all_four():
     schema = _load("schema/card-dsl.v0.1.json")
-    caps = _load("capabilities.json")
+    caps = _load("capabilities-0.2.0.json")
     run = run_compiler(_bulk(), schema, caps)
     statuses = {r["status"] for r in run["results"]}
     assert "compiled" in statuses
@@ -35,7 +35,7 @@ def test_pipeline_statuses_cover_all_four():
 
 def test_no_partial_abilities():
     schema = _load("schema/card-dsl.v0.1.json")
-    caps = _load("capabilities.json")
+    caps = _load("capabilities-0.2.0.json")
     run = run_compiler(_bulk(), schema, caps)
     for r in run["results"]:
         if r["status"] == "unparseable":
@@ -63,7 +63,7 @@ def test_overrides_outrank(tmp_path):
 
 def test_idempotence_two_runs_identical(tmp_path):
     schema = _load("schema/card-dsl.v0.1.json")
-    caps = _load("capabilities.json")
+    caps = _load("capabilities-0.2.0.json")
     bulk = _bulk()
     run1 = run_compiler(bulk, schema, caps)
     run2 = run_compiler(bulk, schema, caps)
@@ -107,7 +107,7 @@ def test_check_card_exit_codes(tmp_path):
     from mtg_compiler.cli import main as cli
     root = Path(__file__).resolve().parents[1]
     schema = str(root / "schema" / "card-dsl.v0.1.json")
-    caps = str(root / "capabilities.json")
+    caps = str(root / "capabilities-0.2.0.json")
     good = tmp_path / "good.json"
     good.write_text(json.dumps({
         "schemaVersion": "0.1", "id": "div", "oracleId": "x",
