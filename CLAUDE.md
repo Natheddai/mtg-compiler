@@ -10,7 +10,7 @@ Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for the MT
 
 ## Commands
 ```bash
-python -m pytest                       # all tests, offline (82 at handoff)
+python -m pytest                       # all tests, offline (145 at 0365770)
 python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
   --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.2.16.json \
   --out output --decklist data/sample_decklist.txt --overrides overrides
