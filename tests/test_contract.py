@@ -66,3 +66,63 @@ def test_example_valid_against_its_own_schema(path):
     assert validate_against_schema({"schemaVersion": stamp, "cards": cards}, schema) == []
     for card in cards:
         assert semantic_checks(card) == []
+
+
+# --- C3: no engine version literal in the package -----------------------------
+
+import ast  # noqa: E402
+import re  # noqa: E402
+
+_ENGINE_LITERAL = re.compile(r"^\d+\.\d+\.\d+$")
+
+
+def _engine_literals(source: str, filename: str) -> list[str]:
+    """Every string constant that is a whole engine version ("0.2.0"),
+    except the pin itself: `ENGINE_VERSION = "..."` (checked against the
+    vendored manifest by test_pinned_manifest_matches_engine_version)."""
+    tree = ast.parse(source, filename)
+    pin = {id(n.value) for n in ast.walk(tree)
+           if isinstance(n, ast.Assign) and len(n.targets) == 1
+           and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "ENGINE_VERSION"}
+    return [f"{filename}:{n.lineno}: {n.value!r}" for n in ast.walk(tree)
+            if isinstance(n, ast.Constant) and isinstance(n.value, str)
+            and _ENGINE_LITERAL.match(n.value) and id(n) not in pin]
+
+
+def test_engine_literal_guard_detects():
+    for snippet in ('v = caps.get("engine", "0.2.0")', 'x = f"{c.get(\'e\', \'0.2.0\')}"',
+                    'if engine == "0.2.13": pass', 'FLOOR = "0.2.5"'):
+        assert _engine_literals(snippet, "<s>"), snippet
+    for snippet in ('ENGINE_VERSION = "0.2.16"', 'x = "0.5"', '"""docs: 0.2.1"""'):
+        assert not _engine_literals(snippet, "<s>"), snippet
+
+
+def test_no_engine_version_literal_in_package():
+    hits = []
+    for path in sorted((ROOT / "mtg_compiler").glob("*.py")):
+        hits += _engine_literals(path.read_text(encoding="utf-8"), str(path.relative_to(ROOT)))
+    assert hits == [], "C3: engine version comes only from the manifest:\n" + "\n".join(hits)
+
+
+def test_no_manifest_means_no_engine_version(tmp_path):
+    from mtg_compiler.pipeline import run_compiler, write_outputs
+    bulk = json.loads((ROOT / "data" / "sample_bulk.json").read_text(encoding="utf-8"))["data"]
+    schema = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
+    run = run_compiler(bulk[:3], schema, None)
+    assert run["coverage"]["engineVersion"] is None
+    write_outputs(run, tmp_path)
+    cov = json.loads((tmp_path / "coverage.json").read_text(encoding="utf-8"))
+    assert "engineVersion" in cov and cov["engineVersion"] is None
+    report = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert "Engine: none (no capabilities manifest; engine support not checked)" in report
+    assert "0.2.0" not in report
+
+
+def test_manifest_without_engine_field_is_an_error():
+    from mtg_compiler.pipeline import run_compiler
+    bulk = json.loads((ROOT / "data" / "sample_bulk.json").read_text(encoding="utf-8"))["data"]
+    schema = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
+    caps = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
+    del caps["engine"]
+    with pytest.raises(ValueError, match="no 'engine' field"):
+        run_compiler(bulk[:3], schema, caps)
