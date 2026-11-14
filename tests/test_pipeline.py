@@ -93,9 +93,9 @@ def test_second_run_makes_zero_llm_calls(tmp_path):
         return {"targets": "none",
                 "effects": [{"node": "draw", "target": "you", "count": 1}]}
 
-    r1, s1 = translate_with_llm("Draw a card.", {"$defs": {}}, cache_dir=cache, api_fn=_api)
+    r1, s1 = translate_with_llm("Draw a card.", {"$id": "https://x/card-dsl.v0.1.json", "$defs": {}}, cache_dir=cache, api_fn=_api)
     assert s1 == "api-success" and calls["n"] == 1
-    r2, s2 = translate_with_llm("Draw a card.", {"$defs": {}},
+    r2, s2 = translate_with_llm("Draw a card.", {"$id": "https://x/card-dsl.v0.1.json", "$defs": {}},
                                 cache_dir=cache,
                                 api_fn=lambda p, temperature=0: (_ for _ in ()).throw(
                                     AssertionError("must not call API")))

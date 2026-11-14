@@ -74,3 +74,53 @@ def test_ci_fails_on_untracked_or_modified_output():
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     assert "git diff --exit-code output/" in ci
     assert "git status --porcelain output/" in ci
+
+
+# --- small code guards ----------------------------------------------------
+
+def test_schema_version_for_raises_without_a_version():
+    from mtg_compiler.version import schema_version_for
+    for schema in ({}, {"$defs": {}}, {"title": "no version here"}):
+        with pytest.raises(ValueError):
+            schema_version_for(schema)
+    assert schema_version_for({"$id": "https://x/card-dsl.v0.5.json"}) == "0.5"
+
+
+def test_finalise_has_no_default_dsl():
+    sig = inspect.signature(pipeline._finalise)
+    assert sig.parameters["dsl"].default is inspect.Parameter.empty
+
+
+def test_validator_fails_loudly_without_jsonschema(monkeypatch):
+    from mtg_compiler.validate import validate_against_schema
+    monkeypatch.setitem(sys.modules, "jsonschema", None)  # import raises ImportError
+    file = {"schemaVersion": "0.5", "cards": []}
+    with pytest.raises(RuntimeError, match="jsonschema"):
+        validate_against_schema(file, {})
+    assert validate_against_schema(file, {}, allow_fallback=True) == []
+
+
+def test_one_parse_per_card(monkeypatch):
+    import json as _json
+    import mtg_compiler.patterns as patterns
+    calls = []
+    real = patterns.parse_text
+
+    def counting(text, dsl, *a, **k):
+        calls.append(text)
+        return real(text, dsl, *a, **k)
+    monkeypatch.setattr(patterns, "parse_text", counting)
+    schema = _json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
+    card = {"oracle_id": "d-1", "name": "Divination", "mana_cost": "{2}{U}",
+            "type_line": "Sorcery", "oracle_text": "Draw two cards.",
+            "color_identity": ["U"], "layout": "normal", "set": "tst",
+            "set_type": "expansion", "games": ["paper"]}
+    pipeline.compile_one(card, schema, None)
+    assert len(calls) == 1
+
+
+def test_requirements_pin_jsonschema_exactly():
+    import re
+    req = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+    assert re.search(r"^jsonschema==\d+\.\d+\.\d+$", req, re.M)
+    assert not (ROOT / "VENDORED-engine-0.2.16.sha256").exists()

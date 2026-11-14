@@ -28,14 +28,15 @@ def load_schema(schema_path: str | Path) -> dict:
     return json.loads(Path(schema_path).read_text(encoding="utf-8"))
 
 
-def validate_against_schema(card_file: dict, schema: dict) -> list[str]:
+def validate_against_schema(card_file: dict, schema: dict, *,
+                            allow_fallback: bool = False) -> list[str]:
     """Validate a full file ({schemaVersion, cards:[...]}) against the schema.
 
-    Prefers the `jsonschema` package when importable (draft 2020-12);
-    otherwise runs an equivalent hand-written check covering every
-    constraint this compiler can emit (closed enums, required fields,
-    additionalProperties:false, numeric ranges, regexes). Either way the
-    returned list holds human-readable errors (empty = valid).
+    Uses the `jsonschema` package (draft 2020-12). Without it this raises
+    RuntimeError, so a missing dependency can never pass cards quietly. The
+    hand-written check (closed enums, required fields, additionalProperties:
+    false, numeric ranges, regexes) runs only with allow_fallback=True.
+    The returned list holds human-readable errors (empty = valid).
     """
     try:
         import jsonschema  # type: ignore
@@ -46,7 +47,10 @@ def validate_against_schema(card_file: dict, schema: dict) -> list[str]:
             key=lambda e: list(e.path),
         )
         return [f"{'/'.join(str(p) for p in e.path)}: {e.message}" for e in errors]
-    except ImportError:
+    except ImportError as e:
+        if not allow_fallback:
+            raise RuntimeError("jsonschema is not installed; install it "
+                               "(pip install -r requirements.txt)") from e
         return _fallback_validate(card_file)
 
 
