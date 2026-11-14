@@ -1,7 +1,7 @@
 # Compiler handoff
 
-Heads: engine 0.2.18 (commit 2af578a), DSL schema v0.5, compiler pinned to
-`capabilities-0.2.18.json`. Latest state: `git log -5` and `reports/`.
+Heads: engine 0.2.19 (commit 5a56de2), DSL schema v0.5, compiler pinned to
+`capabilities-0.2.19.json`. Latest state: `git log -5` and `reports/`.
 Reviewer reads GitHub (repo, CI, `reports/`). Chat message after a slice:
 `pushed <SHA>, CI green, report in reports/`.
 
@@ -13,7 +13,7 @@ Reviewer reads GitHub (repo, CI, `reports/`). Chat message after a slice:
    counts by status; cross-deck missing features ranked by distinct cards
    unlocked. Commit only the per-deck summary and the ranking under
    `output/corpus/`; `output/corpus/cards/` is gitignored. Add the summary to
-   the CI byte-stability step. Measure against 0.2.18.
+   the CI byte-stability step. Measure against 0.2.19.
 3. **Parked drafts D01a–D05** (X, kicker, protection, fight, tap): stay
    isolated under C7 until the manifest declares the exact capability.
 4. **Untested:** `fetch_oracle.py` on Windows/macOS (stdlib only, Python 3.10+).

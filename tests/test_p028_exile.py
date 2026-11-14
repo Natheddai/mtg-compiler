@@ -7,7 +7,7 @@ from mtg_compiler.pipeline import compile_one
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
-CAPS = json.loads((ROOT / "capabilities-0.2.18.json").read_text(encoding="utf-8"))
+CAPS = json.loads((ROOT / "capabilities-0.2.19.json").read_text(encoding="utf-8"))
 GOLDEN = ROOT / "tests" / "golden" / "golden_p028.json"
 
 

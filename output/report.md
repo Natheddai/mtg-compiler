@@ -1,6 +1,6 @@
 # Coverage report
 
-Schema: 0.5  Oracle: 2026-11-11  Engine: 0.2.18
+Schema: 0.5  Oracle: 2026-11-11  Engine: 0.2.19
 Duplicates dropped: 0
 
 ## Overall
