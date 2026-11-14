@@ -100,3 +100,52 @@ residue, and no invalid or unsupported card ever ships silently. Overrides
 sit above all of it because a human correction must beat any automation —
 but still below validation, so a stale override fails loudly instead of
 shipping a bad card.
+
+## Pipeline stages (first stage that fully succeeds wins)
+
+1. **Normalisation** — dedupe by oracle ID, substitute `~` for the card name,
+   strip reminder text (keyword identity retained), split faces. Exclude
+   un-sets, tokens, art cards and other non-playable objects (counted as
+   `excluded` with reasons in the report).
+2. **Keyword extraction** — map keywords incl. parameterised `ward {2}` to
+   DSL keyword entries + ward abilities. Parameterised gaps (protection,
+   kicker, toxic, …) become missing-node records.
+3. **Pattern parser** — sentence-level data-driven patterns (P001–P027)
+   covering every engine-implemented construct plus schema-defined-but-
+   unimplemented nodes (damage, loseLife, tokens, counters, zone moves,
+   modal, anthem variants). P025/P026/P027 and the 0.2 P015/P018 shapes only
+   match the 0.2 contract; the 0.1 shapes reproduce byte-identically.
+   Unmatched sentences are residue.
+4. **LLM translation (offline only)** — residue only, prompt = card text +
+   schema + few-shots, JSON only, temperature 0. Cache key =
+   `sha256(oracle text ␀ schema version ␀ prompt version ␀ model)`.
+   Cache hits make no API call; validation/test never touch the network
+   (`api_fn=None` default). Malformed/hallucinated/prose output is
+   rejected, logged, never cached.
+5. **Validation** — JSON Schema (draft 2020-12), then semantic checks
+   (targets exist, costs payable, params in range), then a round-trip:
+   render DSL back to English and diff against oracle text, flagging
+   divergence for review.
+6. **Engine check** — compare against the capabilities manifest plus the
+   loader rules (single-effect spells/triggers, draw/gainLife to you only,
+   self-scoped events, tap→addMana only, static durations per the manifest,
+   replacement hook per replacesEvents/insteadNodes, legacy `pump`
+   normalized to modifyPT (symmetric-only), spell targets agreeing with
+   the effect target — schema-const pairs like destroyAll/eachCreature
+   bypass selection).
+   Marks `compiled-but-engine-unsupported` with reasons; unparseable cards
+   keep their missing-node records.
+
+Human `overrides/<oracleId>.json` outrank all stages (data, not code; each
+carries `_overrideReason`) but still pass validation + engine check.
+
+### Module notes (moved from README)
+
+- `patterns.py`: P001–P027 and missing detectors M01–M15; each pattern is
+  data with tests. P025/P026/P027 match the 0.2+ contract only; P015/P018/
+  M05/M14 carry version-conditional shapes so the 0.1 contract reproduces
+  byte-identically.
+- `version.py`: the stamp is derived from the loaded schema's `$id`
+  (`schema_version_for`); v0.1 files accept only 0.1.x stamps.
+- `draft_patterns.py`: D01a/D01b (X), D02 (kicker), D03 (protection),
+  D04a/D04b (fight), D05 (tap) stay parked under C7.
