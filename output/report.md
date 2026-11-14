@@ -6,8 +6,8 @@ Duplicates dropped: 0
 ## Overall
 
 - total: 66
-- compiled: 48
-- compiled-but-engine-unsupported: 4
+- compiled: 47
+- compiled-but-engine-unsupported: 5
 - failed-validation: 1
 - unparseable: 10
 - excluded (non-playable): 3
@@ -15,8 +15,8 @@ Duplicates dropped: 0
 ## Decklist subset
 
 - requested: 12, matched: 12
-- compiled: 11
-- compiled-but-engine-unsupported: 1
+- compiled: 10
+- compiled-but-engine-unsupported: 2
 - failed-validation: 0
 - unparseable: 0
 - excluded: 0
@@ -47,10 +47,10 @@ Duplicates dropped: 0
 - [unparseable] Frost Breath — no pattern covered: Tap up to two target creatures.
 - [unparseable] Giant Growth — no pattern covered: Target creature gets +3/+3 until end of turn.
 - [compiled] Giant Spider
-- [compiled] Glorious Anthem
+- [compiled-but-engine-unsupported] Glorious Anthem — card type set ['Enchantment'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only)
 - [excluded] Goblin Token — excluded layout 'token'
 - [compiled] Grizzly Bears
-- [compiled-but-engine-unsupported] Healing Salve — modes not implemented; round-trip review: missing words/phrases: ['choose one']; missing numbers: []
+- [compiled-but-engine-unsupported] Healing Salve — modes not implemented (unsupportedCardKeys); round-trip review: missing words/phrases: ['choose one']; missing numbers: []
 - [compiled] Howlpack Hunger — round-trip review: missing words/phrases: ['counter']; missing numbers: []
 - [compiled] Island
 - [unparseable] Kicker Elf — no pattern covered: Kicker {2}{G}.

@@ -16,9 +16,19 @@ of them; a missing key never produces a false pass:
   feature is unsupported ("not declared"): a layout other than the DSL
   default (absent = normal), any instead `mode`, `newTargets` other than
   the default `same`, `damageScope` other than the default `all`.
-`faces` and `modes` have no manifest key; the contract (COMPILER_README
-rule 3) says they load unsupported, so they are checked as a structural
-rule like the Phase-2 limits below.
+
+Engine 0.2.19 added the limit keys that replace the hand-copied Phase-2
+rules: cardTypes/supertypes, spellTriples, effectsPerAbility,
+activatedShapes, ward, unsupportedCardKeys, selfScopedTriggerEvents. They
+are read here and nothing else decides those limits. A manifest without a
+key skips that dimension (no data, so no verdict; never a literal copied
+from a README). effectTargets is deprecated: it is read only by a manifest
+that has no spellTriples (frozen old-manifest tests).
+
+Still hand-coded, each from COMPILER_README (rule 3, "Triggers"), with no
+manifest key to read: trigger effect nodes' targets (draw/gainLife to
+`you`, damage/loseLife to a fixed set) and the symmetric-pump spelling
+bridge. They are listed as gaps in the 0.2.19 report.
 """
 
 from __future__ import annotations
@@ -71,6 +81,23 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
     # (never fail open into a false unsupported, never fail closed into a
     # false pass).
     effect_targets_ok = caps.get("effectTargets")
+    # 0.2.19 limit keys (None = manifest predates the key: skip).
+    spell_triples = caps.get("spellTriples")
+    triples_ok = (None if spell_triples is None else
+                  {(t["node"], t["target"], t["targets"]) for t in spell_triples})
+    card_types_ok = caps.get("cardTypes")
+    supertypes_ok = caps.get("supertypes")
+    per_ability = caps.get("effectsPerAbility")
+    act_shapes = caps.get("activatedShapes")
+    ward_caps = caps.get("ward")
+    bad_card_keys = caps.get("unsupportedCardKeys")
+    self_scoped = caps.get("selfScopedTriggerEvents")
+
+    def too_many_effects(kind: str, n: int, where: str) -> None:
+        limit = (per_ability or {}).get(kind)
+        if limit is not None and n > limit:
+            reasons.append(f"{where} with {n} effects not implemented "
+                           f"(effectsPerAbility.{kind} = {limit})")
     trigger_scopes_ok = caps.get("triggerScopes")
     static_targets_ok = caps.get("staticTargets")
 
@@ -79,7 +106,9 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             reasons.append(f"effect node '{node}' not implemented ({where})")
 
     def need_effect_target(target: str | None, where: str, node: str | None = None) -> None:
-        if effect_targets_ok is not None and target not in effect_targets_ok:
+        # Deprecated key (0.2.19): read only when spellTriples is absent.
+        if spell_triples is None and effect_targets_ok is not None \
+                and target not in effect_targets_ok:
             if (node, target) in SCHEMA_CONST_TARGETS:
                 return
             reasons.append(f"effect target '{target}' not implemented ({where})")
@@ -120,15 +149,24 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             reasons.append(f"layout '{layout}' defined but not implemented")
         else:
             reasons.append(f"layout '{layout}' unknown to engine")
-    # Faces / modes: no manifest key; contract rule 3 says unsupported.
-    # The schema ties faces to the multi-face layouts ("anything but normal
-    # requires faces"), which the layouts table above decides. So faces are
-    # their own reason only on the default single-face layout; a multi-face
-    # layout the manifest accepts is never overridden here.
-    if card.get("faces") and layout == "normal":
-        reasons.append("faces not implemented (layout 'normal')")
-    if card.get("modes"):
-        reasons.append("modes not implemented")
+    # Card types / supertypes: cardTypes lists the single types that load;
+    # any multi-type set is unsupported. supertypes must be a subset.
+    types = card.get("types", [])
+    if card_types_ok is not None:
+        if len(types) != 1 or types[0] not in card_types_ok:
+            reasons.append(f"card type set {sorted(types)} not implemented "
+                           f"(cardTypes: {', '.join(card_types_ok)}; single type only)")
+    if supertypes_ok is not None:
+        for st in card.get("supertypes", []):
+            if st not in supertypes_ok:
+                reasons.append(f"supertype '{st}' not implemented")
+    # Top-level keys that make a card unsupported (unsupportedCardKeys).
+    # The schema ties `faces` to the multi-face layouts ("anything but
+    # normal requires faces"), which the layouts table above decides, so
+    # `faces` is its own reason only on the default single-face layout.
+    for key in bad_card_keys or []:
+        if card.get(key) and not (key == "faces" and layout != "normal"):
+            reasons.append(f"{key} not implemented (unsupportedCardKeys)")
 
     for k in card.get("keywords", []):
         if k not in keywords_ok:
@@ -142,20 +180,26 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
                 reasons.append(f"trigger '{on}' not implemented")
             # Phase-2 structural rules (visible in capabilities + examples).
             effs = ab.get("effects", [])
-            if len(effs) > 1:
-                reasons.append("trigger with >1 effects not implemented (Phase 2: single-effect only)")
+            too_many_effects("trigger", len(effs), "trigger")
             for e in effs:
                 need_node(e.get("node", "?"), "trigger effect")
-                if e.get("node") in ("draw", "gainLife") and e.get("target") != "you":
+                # Hand-coded (COMPILER_README "Triggers"; no manifest key):
+                # draw/gainLife to `you` only; damage/loseLife to a fixed set.
+                node_, tgt_ = e.get("node"), e.get("target")
+                if node_ in ("draw", "gainLife") and tgt_ != "you":
                     reasons.append(
-                        f"trigger effect '{e['node']}' to '{e.get('target')}' "
-                        f"not implemented (Phase 2: draw/gainLife to you only)")
+                        f"trigger effect '{node_}' to '{tgt_}' not implemented "
+                        f"(README Triggers: draw/gainLife to you only)")
+                elif node_ in ("damage", "loseLife") \
+                        and tgt_ not in ("you", "eachOpponent", "eachPlayer"):
+                    reasons.append(
+                        f"trigger effect '{node_}' to '{tgt_}' not implemented "
+                        f"(README Triggers: fixed sets only)")
             scope = ab.get("trigger", {}).get("scope", "self")
-            if on in ("entersBattlefield", "dies", "leavesBattlefield",
-                      "attacks", "dealsDamage") and scope != "self":
+            if self_scoped is not None and on in self_scoped and scope != "self":
                 reasons.append(
                     f"trigger '{on}' with scope '{scope}' not implemented "
-                    f"(Phase 2: self-scoped events require scope self)")
+                    f"(selfScopedTriggerEvents require scope self)")
             if trigger_scopes_ok is not None and scope not in trigger_scopes_ok:
                 reasons.append(f"trigger scope '{scope}' not implemented")
             for e in effs:
@@ -169,12 +213,18 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
         elif kind == "activated":
             effs = ab.get("effects", [])
             costs = ab.get("costs", [])
-            is_land_mana = (
-                len(costs) == 1 and costs[0].get("cost") == "tap"
-                and len(effs) == 1 and effs[0].get("node") == "addMana"
-            )
-            if not is_land_mana:
-                reasons.append("activated ability beyond tap->addMana not implemented (Phase 2)")
+            too_many_effects("activated", len(effs), "activated ability")
+            if act_shapes is not None:
+                # A shape is one cost + one effect (node, target); the
+                # ability's cost kinds must be exactly that one cost.
+                have = {(tuple(c.get("cost") for c in costs), e.get("node"), e.get("target"))
+                        for e in effs}
+                ok = {((s["cost"],), s["node"], s["target"]) for s in act_shapes}
+                if not effs or not have <= ok:
+                    reasons.append(
+                        "activated ability shape not implemented (activatedShapes: "
+                        + ", ".join(f"{s['cost']}->{s['node']}->{s['target']}" for s in act_shapes)
+                        + ")")
             for e in effs:
                 need_node(e.get("node", "?"), "activated effect")
                 need_effect_target(e.get("target"), "activated effect", e.get("node"))
@@ -264,35 +314,48 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             for c in ab.get("costs", []):
                 if c.get("cost") not in costs_ok:
                     reasons.append(f"cost '{c.get('cost')}' not implemented")
-            if len(ab.get("costs", [])) != 1:
-                reasons.append("ward with !=1 costs not implemented (Phase 2: single mana amount)")
+                if ward_caps is not None and c.get("cost") not in ward_caps.get("costKinds", []):
+                    reasons.append(f"ward cost '{c.get('cost')}' not implemented "
+                                   f"(ward.costKinds: {', '.join(ward_caps.get('costKinds', []))})")
+    if ward_caps is not None and "maxPerCard" in ward_caps:
+        n_ward = sum(1 for ab in card.get("abilities", []) if ab.get("kind") == "ward")
+        if n_ward > ward_caps["maxPerCard"]:
+            reasons.append(f"{n_ward} ward abilities not implemented "
+                           f"(ward.maxPerCard = {ward_caps['maxPerCard']})")
 
     spell = card.get("spell")
     if spell:
-        if spell.get("targets") not in spell_targets_ok:
-            reasons.append(f"spell target '{spell.get('targets')}' not implemented")
-        if len(spell.get("effects", [])) > 1:
-            reasons.append("spell with >1 effects not implemented (Phase 2: single-effect only)")
-        for e in spell.get("effects", []):
+        effs = spell.get("effects", [])
+        too_many_effects("spell", len(effs), "spell")
+        for e in effs:
             need_node(e.get("node", "?"), "spell effect")
             need_effect_target(e.get("target"), "spell effect", e.get("node"))
             need_new_targets(e, "spell effect")
-        # DSL 0.2+ loader rule (handoff rule 3): spell `targets` MUST agree
-        # with the effect's target — the loader never scans the effects
-        # list to infer targeting, so a mismatch loads as
-        # unsupported-with-reason. A target on the spell-target list must be
-        # named identically; fixed sets, self and eachCreature take `none`.
-        # Keyed on the CARD's DSL version (the vocabulary it is written in),
-        # not caps["dsl"]: a manifest that names a later DSL (0.2.16: "0.5")
-        # must not switch the rule off for 0.2-stamped cards.
-        if dsl_at_least(dsl, "0.2"):
-            for e in spell.get("effects", []):
-                want = e.get("target") if e.get("target") in spell_targets_ok else "none"
-                if spell.get("targets") != want:
+        if triples_ok is not None:
+            # spellTriples is authoritative: a (node, target, targets)
+            # shape outside the list is unsupported even if each word is
+            # individually known. An unimplemented node is reported by
+            # need_node above, not twice.
+            for e in effs:
+                triple = (e.get("node"), e.get("target"), spell.get("targets", "none"))
+                if e.get("node") in impl_nodes and triple not in triples_ok:
                     reasons.append(
-                        f"spell targets '{spell.get('targets')}' disagree with "
-                        f"effect target '{e.get('target')}' (0.2 loader rule: "
-                        f"must agree)")
+                        f"spell shape (node={triple[0]}, target={triple[1]}, "
+                        f"targets={triple[2]}) not in spellTriples")
+        else:
+            # Manifest predates spellTriples: independent node/target lists.
+            if spell.get("targets") not in spell_targets_ok:
+                reasons.append(f"spell target '{spell.get('targets')}' not implemented")
+            # DSL 0.2+ loader rule (handoff rule 3): spell `targets` must
+            # agree with the effect's target.
+            if dsl_at_least(dsl, "0.2"):
+                for e in effs:
+                    want = e.get("target") if e.get("target") in spell_targets_ok else "none"
+                    if spell.get("targets") != want:
+                        reasons.append(
+                            f"spell targets '{spell.get('targets')}' disagree with "
+                            f"effect target '{e.get('target')}' (0.2 loader rule: "
+                            f"must agree)")
 
     if reasons:
         # Dedupe preserving order.
