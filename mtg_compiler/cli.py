@@ -17,7 +17,8 @@ from pathlib import Path
 
 
 def cmd_compile(args: argparse.Namespace) -> int:
-    from .pipeline import run_compiler, write_outputs, load_overrides, OverrideError
+    from .pipeline import (run_compiler, write_outputs, load_overrides, OverrideError,
+                           IdCollisionError)
     from .validate import load_schema
     from .engine_check import load_capabilities
 
@@ -60,7 +61,11 @@ def cmd_compile(args: argparse.Namespace) -> int:
                        decklist_ids=deck_ids, oracle_version=oracle_version)
     # Coverage stamp records oracle + schema versions for reprint tracking.
     run["coverage"]["bulkFile"] = str(args.bulk)
-    summary = write_outputs(run, args.out)
+    try:
+        summary = write_outputs(run, args.out)
+    except IdCollisionError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
     cov = run["coverage"]["overall"]
     print(f"wrote {summary['cards']} card files -> {summary['dir']}")
     print(f"overall: {cov}")
