@@ -30,7 +30,7 @@ Duplicates dropped: 0
 - [compiled-but-engine-unsupported] Brazen Borrower — layout 'adventure' defined but not implemented
 - [compiled] Cancel
 - [compiled] Colossal Dreadmaw
-- [compiled] Cruel Edict Shape — round-trip review: missing words/phrases: ['each opponent']; missing numbers: []
+- [compiled] Cruel Edict Shape
 - [compiled] Dawn Priest
 - [compiled-but-engine-unsupported] Delver of Secrets — layout 'dfc' defined but not implemented
 - [unparseable] Demonic Tutor — no pattern covered: Search your library for a card, put that card into your hand, then shuffle.

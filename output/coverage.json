@@ -78,9 +78,7 @@
     {
       "name": "Cruel Edict Shape",
       "oracleId": "cruel-001",
-      "reasons": [
-        "round-trip review: missing words/phrases: ['each opponent']; missing numbers: []"
-      ],
+      "reasons": [],
       "status": "compiled",
       "via": "patterns"
     },
