@@ -3,14 +3,13 @@
 Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for the MTG rules engine. Current: compiler pinned to engine 0.2.18 (manifest `capabilities-0.2.18.json`), live schema target v0.5.
 
 ## Read first, every session
-1. `README.md`: pipeline stages and layout.
-2. `DESIGN_NOTE.md`
-3. `HANDOFF.md`: open items and reviewer workflow.
-4. The vendored engine contract: `capabilities-<engine>.json`, `schema/card-dsl.v0.*.json`, `schema-diff-*.json`.
+1. `CLAUDE.md` and `HANDOFF.md`, always.
+2. `README.md` and `DESIGN_NOTE.md` only when the slice touches the pipeline.
+3. Never read `reports/`, `output/cards/` or `schema/` unless the slice needs a specific file.
 
 ## Commands
 ```bash
-python -m pytest                       # all tests, offline (145 at 0365770)
+python -m pytest -q | tail -n 5        # all tests, offline (250 at d93641a)
 python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
   --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.2.18.json \
   --out output --decklist data/sample_decklist.txt --overrides overrides
@@ -33,8 +32,8 @@ Always pass `--capabilities` explicitly with a versioned file. There is no unver
 - C8. **Each pattern is data with tests,** including a negative test that confirms it does not over-match. A target phrase maps to the narrowest correct target kind (`any target` ≠ `target creature`).
 
 ## How work is done here
-- One change per commit set, then stop for external review. The reviewer is a separate chat and sees the report + `git diff` + pytest output.
-- When re-pinning to a new engine version: vendor the contract files unchanged, bump `ENGINE_VERSION`, regenerate `output/`, and report the coverage delta (before → after per status) plus any card that changed status and why.
+- One change per commit set, then stop for external review. The reviewer is a separate chat and reads GitHub: the repo, CI and `reports/`. Never print full logs; use `| tail -n 5`.
+- When re-pinning to a new engine version: vendor only what code or tests read (manifest, schemas, `COMPILER_README.md`, examples, hash list), each file unchanged, bump `ENGINE_VERSION`, regenerate `output/`, and report the coverage delta (before → after per status) plus any card that changed status and why.
 - Run the code before claiming a fix works. Silent Python bugs (e.g. missing commas in adjacent string literals) have slipped past prose review before.
 - Never read or edit the engine repo. If the engine contract is wrong or missing something, write it up in `missing-nodes.md` / the report for the user to relay.
 - Commit messages: `compiler <version>: <change>`.
