@@ -175,7 +175,7 @@ PATTERNS: list[dict] = [
     {
         "id": "P019_token",
         "description": "Create N token(s) -> createToken (engine-unsupported)",
-        "regex": r"^Create (a|an|one|two|three|\d+) (\d+/\d+) ([A-Za-z]+) creature tokens?(?: with ([a-z ]+))?\.$",
+        "regex": r"^Create (a|an|one|two|three|\d+) (\d+/\d+) ([A-Za-z]+) creature tokens?(?: with (flying))?\.$",
         "kind": "spell_token",
         "samples": ["Raise the Alarm shape"],
     },
@@ -188,8 +188,8 @@ PATTERNS: list[dict] = [
     },
     {
         "id": "P021_movezone",
-        "description": "Return/Exile ... -> moveZone (engine-unsupported)",
-        "regex": r"^(Return|Exile) target creature (to its owner's hand|with mana value \d+ or less)\.$",
+        "description": "Return target creature to its owner's hand -> moveZone (engine-unsupported). Exile is P028; a mana-value clause has no DSL slot (C4).",
+        "regex": r"^(Return) target creature to its owner's hand\.$",
         "kind": "spell_movezone",
         "samples": ["Unsummon shape"],
     },
