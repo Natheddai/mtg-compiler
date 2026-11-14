@@ -27,3 +27,59 @@ need more than one family). Counts cover the top-40 templates only.
 ## Not collected
 - `?` rows (e.g. `storied`, `you may choose new targets for the copy`, `{T}: add {M}{M}`) are unverified, not schema gaps.
 - `choose one —` is parser-class (schema has `modalModes`); neither affected card (Return to Nature, You Look Upon the Tarrasque) has every option covered, so it stays unparseable (C4).
+
+## v0.6 combined-unlock measurement
+
+Greedy simulation, measurement only (no schema or pattern change). Reproduce:
+`python tools/v06_measure.py --write missing-nodes.md` (inputs: `data/v06_families.json`, the corpus oracle, 0.2.18 manifest).
+
+**"Assume family N parses" means exactly this:** every sentence whose template (see `output/corpus/templates.md`
+for the normalisation) is listed in family N counts as covered. Nothing else changes. A card is *fully parseable*
+when it is unparseable today and **all** its sentence templates are covered by families 1..N. It does **not** mean
+the card compiles: validation, the round-trip check and the engine manifest are not simulated (the manifest has
+no `attach` today). Cards with any sentence in no family, including every `?` row (`storied`, `{T}: add {M}{M}`,
+`you may choose new targets for the copy`), stay unparseable: they are excluded, not assumed.
+
+Reading it: the wish list as written is a floor (17 cards). The ceiling-ish *wide* variant (same-shape long-tail
+sentences for families 1-3 by regex) gives 34. Equip is the big lever only when the long tail of equip variants
+is in scope (5 -> 20 cards from family 1).
+
+<!-- v06-measure:begin -->
+
+209 cards are unparseable today. Greedy order = family numbers above. Cumulative = cards whose every sentence template is covered by families 1..N. Per-deck columns can sum to more than the total (a card can be in several decks).
+
+**Strict**: only the templates listed in `data/v06_families.json` count as covered (a floor).
+
+| + family | cumulative cards | dain | frodo | vrondiss | new |
+|---|---|---|---|---|---|
+| 1. attach (equip / aura) | 5 | 0 | 5 | 0 | +5 |
+| 2. enters tapped (+ conditions) | 7 | 1 | 5 | 1 | +2 |
+| 3. addMana variants | 11 | 3 | 5 | 4 | +4 |
+| 4. cost nodes (discard / sacrifice) | 15 | 3 | 5 | 8 | +4 |
+| 5. ability restrictions | 15 | 3 | 5 | 8 | +0 |
+| 6. spellTarget targetPermanent | 15 | 3 | 5 | 8 | +0 |
+| 7. cost reduction static | 17 | 3 | 5 | 10 | +2 |
+| 8. subtype filter on team targets | 17 | 3 | 5 | 10 | +0 |
+| 9. scry | 17 | 3 | 5 | 10 | +0 |
+| 10. grant keyword as effect | 17 | 3 | 5 | 10 | +0 |
+| 11. activated pump | 17 | 3 | 5 | 10 | +0 |
+
+**Wide**: families 1-3 also cover same-shape long-tail sentences by regex (`wide` field in the same file: other equip/equipped-creature lines without quoted abilities, other enters-tapped-unless lines, other `{T}: add` lines); the rest stay strict.
+
+| + family | cumulative cards | dain | frodo | vrondiss | new |
+|---|---|---|---|---|---|
+| 1. attach (equip / aura) | 20 | 9 | 18 | 2 | +20 |
+| 2. enters tapped (+ conditions) | 22 | 10 | 18 | 3 | +2 |
+| 3. addMana variants | 28 | 13 | 18 | 7 | +6 |
+| 4. cost nodes (discard / sacrifice) | 32 | 13 | 18 | 11 | +4 |
+| 5. ability restrictions | 32 | 13 | 18 | 11 | +0 |
+| 6. spellTarget targetPermanent | 32 | 13 | 18 | 11 | +0 |
+| 7. cost reduction static | 34 | 13 | 18 | 13 | +2 |
+| 8. subtype filter on team targets | 34 | 13 | 18 | 13 | +0 |
+| 9. scry | 34 | 13 | 18 | 13 | +0 |
+| 10. grant keyword as effect | 34 | 13 | 18 | 13 | +0 |
+| 11. activated pump | 34 | 13 | 18 | 13 | +0 |
+
+Strict: 192 of 209 cards keep at least one sentence outside every listed template (long tail, `?` rows, layouts) and cannot become parseable from this list.
+
+<!-- v06-measure:end -->

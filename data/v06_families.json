@@ -1,0 +1,87 @@
+[
+  {
+    "family": "attach (equip / aura)",
+    "templates": [
+      "equip {M}",
+      "equipped creature gets +N/+N",
+      "equip legendary creature {M}",
+      "when this equipment enters, attach it to target creature you control",
+      "equipped creature gets +N/+N and has trample and lifelink",
+      "equipped creature gets +N/+N and has vigilance",
+      "equipped creature has double strike",
+      "equipped creature has indestructible",
+      "enchant creature"
+    ],
+    "wide": "^(equip\\b[^\"]*|equipped creature (gets|has|can\\'t be blocked)[^\"]*|enchant [a-z ]+|enchanted creature gets \\+N/\\+N|(when|whenever) CARDNAME enters, attach it to target (legendary )?creature you control)$"
+  },
+  {
+    "family": "enters tapped (+ conditions)",
+    "templates": [
+      "this land enters tapped",
+      "if you don't, this land enters tapped",
+      "this land enters tapped unless you control two or more basic lands",
+      "this land enters tapped unless you have two or more opponents"
+    ],
+    "wide": "^this land enters tapped( unless you (control|have) [^,]+)?$|^if you don\\'t, this land enters tapped$"
+  },
+  {
+    "family": "addMana variants",
+    "templates": [
+      "{T}: add {M} or {M}",
+      "{T}: add one mana of any color",
+      "{T}: add one mana of any color in your commander's color identity",
+      "until end of turn, you don't lose this mana as steps and phases end"
+    ],
+    "wide": "^\\{T\\}: add (\\{M\\}( or \\{M\\})?|one mana of any color[^\"]*)$|^until end of turn, you don\\'t lose this mana"
+  },
+  {
+    "family": "cost nodes (discard / sacrifice)",
+    "templates": [
+      "as an additional cost to cast this spell, discard a card",
+      "{M}{M}, {T}, sacrifice this land: draw a card"
+    ]
+  },
+  {
+    "family": "ability restrictions",
+    "templates": [
+      "activate only as a sorcery",
+      "this ability triggers only once each turn"
+    ]
+  },
+  {
+    "family": "spellTarget targetPermanent",
+    "templates": [
+      "destroy target permanent"
+    ]
+  },
+  {
+    "family": "cost reduction static",
+    "templates": [
+      "dragon spells you cast cost {M} less to cast"
+    ]
+  },
+  {
+    "family": "subtype filter on team targets",
+    "templates": [
+      "other dwarves you control get +N/+N"
+    ]
+  },
+  {
+    "family": "scry",
+    "templates": [
+      "scry N"
+    ]
+  },
+  {
+    "family": "grant keyword as effect",
+    "templates": [
+      "that token gains haste"
+    ]
+  },
+  {
+    "family": "activated pump",
+    "templates": [
+      "{M}: this creature gets +N/+N until end of turn"
+    ]
+  }
+]
