@@ -125,20 +125,23 @@ def cmd_check_card(args: argparse.Namespace) -> int:
     return EXIT_PASS
 
 
-def cmd_corpus(args: argparse.Namespace) -> int:
+def _compile_corpus(args, name: str):
+    """Compile one named corpus. Returns (run, decks, oracle, sha, oracle_path) or an error int."""
     import hashlib
-    from .corpus import build_summary, write_summary, build_templates, write_templates, load_classes
+    from .corpus import CORPORA
     from .decks import load_decks, DeckError
-    from .pipeline import run_compiler, write_outputs, load_overrides, OverrideError, IdCollisionError
+    from .pipeline import run_compiler, load_overrides, OverrideError
     from .validate import load_schema
     from .engine_check import load_capabilities
 
-    oracle_path = Path(args.oracle)
+    root = Path(__file__).resolve().parents[1]
+    oracle_path = Path(getattr(args, "oracle", None) or root / CORPORA[name]["oracle"])
+    decks_dir = getattr(args, "decks", None) or root / CORPORA[name]["decks"]
     raw = oracle_path.read_bytes()
     oracle = json.loads(raw.decode("utf-8"))
     sha = hashlib.sha256(raw).hexdigest()
     try:
-        decks = load_decks(args.decks)
+        decks = load_decks(decks_dir)
         overrides = load_overrides(args.overrides)
     except (DeckError, OverrideError) as e:
         print(f"error: {e}", file=sys.stderr)
@@ -153,8 +156,19 @@ def cmd_corpus(args: argparse.Namespace) -> int:
     if missing:
         print(f"error: deck cards missing from the oracle file: {missing}", file=sys.stderr)
         return 1
+    return run, decks, oracle, sha, oracle_path
+
+
+def cmd_corpus(args: argparse.Namespace) -> int:
+    from .corpus import build_summary, write_summary, build_templates, write_templates, load_classes
+    from .pipeline import write_outputs, IdCollisionError
+
+    res = _compile_corpus(args, args.name)
+    if isinstance(res, int):
+        return res
+    run, decks, oracle, sha, oracle_path = res
     try:
-        write_outputs(run, args.out)  # per-card files: output/corpus/cards/ is gitignored
+        write_outputs(run, args.out)  # per-card files: output/corpus/<name>/cards/ is gitignored
     except IdCollisionError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
@@ -166,6 +180,22 @@ def cmd_corpus(args: argparse.Namespace) -> int:
     if errored:
         print(f"error: {len(errored)} compiler-error card(s)", file=sys.stderr)
         return 1
+    return 0
+
+
+def cmd_corpus_combined(args: argparse.Namespace) -> int:
+    """One template ranking across all named corpora (own / precon / total distinct cards)."""
+    from .corpus import CORPORA, build_combined_templates, load_classes, write_combined_templates
+
+    parts = {}
+    for name in CORPORA:
+        res = _compile_corpus(args, name)
+        if isinstance(res, int):
+            return res
+        parts[name] = (res[0], res[1])
+    t = build_combined_templates(parts, load_classes(args.classes))
+    write_combined_templates(t, args.out)
+    print(f"combined: {t['distinctCards']} unparseable cards, {t['distinctTemplates']} templates")
     return 0
 
 
@@ -184,16 +214,25 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--llm-stub", action="store_true",
                    help="use deterministic offline stub (never network)")
     c.set_defaults(func=cmd_compile)
-    o = sub.add_parser("corpus", help="compile the deck corpus and write a summary")
-    o.add_argument("--oracle", required=True)
-    o.add_argument("--decks", required=True)
+    o = sub.add_parser("corpus", help="compile a named deck corpus and write its summary")
+    o.add_argument("--name", required=True, choices=("own", "precon"),
+                   help="own = data/decks + corpus-oracle; precon = data/decks-precon + precon-oracle")
+    o.add_argument("--oracle", default=None, help="override the oracle file of --name")
+    o.add_argument("--decks", default=None, help="override the deck folder of --name")
     o.add_argument("--schema", required=True)
     o.add_argument("--capabilities", required=True)
-    o.add_argument("--out", required=True)
+    o.add_argument("--out", required=True, help="output folder, e.g. output/corpus/own")
     o.add_argument("--overrides", default=None)
     o.add_argument("--classes", default="data/blocker_classes.json",
                    help="hand classification of templates (default class is ?)")
     o.set_defaults(func=cmd_corpus)
+    m = sub.add_parser("corpus-combined", help="one template ranking across all corpora")
+    m.add_argument("--schema", required=True)
+    m.add_argument("--capabilities", required=True)
+    m.add_argument("--out", required=True, help="e.g. output/corpus")
+    m.add_argument("--overrides", default=None)
+    m.add_argument("--classes", default="data/blocker_classes.json")
+    m.set_defaults(func=cmd_corpus_combined, oracle=None, decks=None)
     k = sub.add_parser("check-card", help="validate + engine-check one card file")
     k.add_argument("card")
     k.add_argument("--schema", required=True)

@@ -9,8 +9,7 @@ from mtg_compiler.cli import main
 from mtg_compiler.corpus import blockers_of, is_basic, type_set, build_summary
 
 ROOT = Path(__file__).resolve().parents[1]
-ARGS = ["corpus", "--oracle", str(ROOT / "data/oracle/corpus-oracle.json"),
-        "--decks", str(ROOT / "data/decks"),
+ARGS = ["corpus", "--name", "own",
         "--schema", str(ROOT / "schema/card-dsl.v0.5.json"),
         "--capabilities", str(ROOT / "capabilities-0.2.18.json"),
         "--overrides", str(ROOT / "overrides")]
@@ -77,11 +76,14 @@ def _ignored(path):
 
 
 def test_only_summary_is_committable_under_output_corpus():
-    assert _ignored("output/corpus/cards/x.json") and _ignored("output/corpus/index.json")
-    assert not _ignored("output/corpus/summary.json") and not _ignored("output/corpus/summary.md")
+    for name in ("own", "precon"):
+        base = f"output/corpus/{name}/"
+        assert _ignored(base + "cards/x.json") and _ignored(base + "index.json") and _ignored(base + "report.md")
+        assert not any(_ignored(base + f) for f in ("summary.json", "summary.md", "templates.md"))
+    assert not _ignored("output/corpus/templates-combined.md") and _ignored("output/corpus/index.json")
 
 
 def test_committed_summary_matches_a_fresh_run(tmp_path):
     _run(tmp_path)
     for f in ("summary.json", "summary.md"):
-        assert (tmp_path / f).read_bytes() == (ROOT / "output/corpus" / f).read_bytes()
+        assert (tmp_path / f).read_bytes() == (ROOT / "output/corpus/own" / f).read_bytes()

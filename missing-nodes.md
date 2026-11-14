@@ -24,6 +24,11 @@ need more than one family). Counts cover the top-40 templates only.
 | 10 | **grant keyword as effect** — `that token gains haste` (2) | 2 | 0 | effect `{node: grantKeyword, keyword, target: <ref to created token>, duration}` |
 | 11 | **activated pump** — `{M}: this creature gets +N/+N until end of turn` (2) | 2 | 0 | effect `{node: pump, power, toughness, target: self, duration: untilEndOfTurn}` (`pump` exists only under `staticAbility.static`) |
 
+| 12 | **cycling** (`?`) — `cycling {M}` (11 precon cards, 0 own) | 11 | ? | not classified: an activated ability usable from hand with a `discard self` cost and a draw effect; needs the discard cost (family 4) plus a "from hand" zone on `activatedAbility` |
+| 13 | **enters tapped, any subject** (`?`) — `this artifact enters tapped` (7 precon) | 7 | ? | family 2 names only "this land"; the same replacement node with a subject field would cover artifacts. Not classified until the engine's shape for family 2 is known |
+
+Added by the precon measurement (unclassified rows above are `?`, not guesses). Also seen: `{T}: add {M}{M}` (15 precon cards: 6 same-colour such as `{C}{C}`, which `addMana` can express, and 9 mixed such as `{R}{G}`, which needs family 3), `{M}, {T}: add {M}{M}` (6, family 3 with an extra mana cost), bounce lands "return a land you control to its owner's hand" (4, `?`), and `it can't be regenerated` (4, `?`).
+
 ## Not collected
 - `?` rows (e.g. `storied`, `you may choose new targets for the copy`, `{T}: add {M}{M}`) are unverified, not schema gaps.
 - `choose one —` is parser-class (schema has `modalModes`); neither affected card (Return to Nature, You Look Upon the Tarrasque) has every option covered, so it stays unparseable (C4).
@@ -31,7 +36,7 @@ need more than one family). Counts cover the top-40 templates only.
 ## v0.6 combined-unlock measurement
 
 Greedy simulation, measurement only (no schema or pattern change). Reproduce:
-`python tools/v06_measure.py --write missing-nodes.md` (inputs: `data/v06_families.json`, the corpus oracle, 0.2.18 manifest).
+`python tools/v06_measure.py --corpus own --write missing-nodes.md` (inputs: `data/v06_families.json`, the corpus oracle, 0.2.18 manifest).
 
 **"Assume family N parses" means exactly this:** every sentence whose template (see `output/corpus/templates.md`
 for the normalisation) is listed in family N counts as covered. Nothing else changes. A card is *fully parseable*
@@ -44,9 +49,9 @@ Reading it: the wish list as written is a floor (17 cards). The ceiling-ish *wid
 sentences for families 1-3 by regex) gives 34. Equip is the big lever only when the long tail of equip variants
 is in scope (5 -> 20 cards from family 1).
 
-<!-- v06-measure:begin -->
+<!-- v06-measure:own:begin -->
 
-209 cards are unparseable today. Greedy order = family numbers above. Cumulative = cards whose every sentence template is covered by families 1..N. Per-deck columns can sum to more than the total (a card can be in several decks).
+Corpus `own`: 209 cards are unparseable today. Greedy order = family numbers above. Cumulative = cards whose every sentence template is covered by families 1..N. Per-deck columns can sum to more than the total (a card can be in several decks).
 
 **Strict**: only the templates listed in `data/v06_families.json` count as covered (a floor).
 
@@ -82,4 +87,48 @@ is in scope (5 -> 20 cards from family 1).
 
 Strict: 192 of 209 cards keep at least one sentence outside every listed template (long tail, `?` rows, layouts) and cannot become parseable from this list.
 
-<!-- v06-measure:end -->
+<!-- v06-measure:own:end -->
+
+### Precon corpus (11 decks, breadth check)
+
+Same method and families, run on `data/decks-precon` (`python tools/v06_measure.py --corpus precon --write missing-nodes.md`).
+
+<!-- v06-measure:precon:begin -->
+
+Corpus `precon`: 637 cards are unparseable today. Greedy order = family numbers above. Cumulative = cards whose every sentence template is covered by families 1..N. Per-deck columns can sum to more than the total (a card can be in several decks).
+
+**Strict**: only the templates listed in `data/v06_families.json` count as covered (a floor).
+
+| + family | cumulative cards | animated-army | built-from-scratch | chishiro | draconic-rage | elven-council | forged-in-stone | mirror-mastery | peer-through-time | planar-portal | reap-the-tides | sworn-to-darkness | new |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1. attach (equip / aura) | 2 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | +2 |
+| 2. enters tapped (+ conditions) | 5 | 2 | 0 | 2 | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | +3 |
+| 3. addMana variants | 10 | 4 | 0 | 4 | 3 | 4 | 1 | 1 | 0 | 3 | 3 | 0 | +5 |
+| 4. cost nodes (discard / sacrifice) | 10 | 4 | 0 | 4 | 3 | 4 | 1 | 1 | 0 | 3 | 3 | 0 | +0 |
+| 5. ability restrictions | 10 | 4 | 0 | 4 | 3 | 4 | 1 | 1 | 0 | 3 | 3 | 0 | +0 |
+| 6. spellTarget targetPermanent | 10 | 4 | 0 | 4 | 3 | 4 | 1 | 1 | 0 | 3 | 3 | 0 | +0 |
+| 7. cost reduction static | 12 | 4 | 0 | 4 | 5 | 4 | 1 | 1 | 0 | 3 | 3 | 0 | +2 |
+| 8. subtype filter on team targets | 12 | 4 | 0 | 4 | 5 | 4 | 1 | 1 | 0 | 3 | 3 | 0 | +0 |
+| 9. scry | 13 | 4 | 0 | 4 | 5 | 5 | 1 | 1 | 0 | 3 | 3 | 0 | +1 |
+| 10. grant keyword as effect | 13 | 4 | 0 | 4 | 5 | 5 | 1 | 1 | 0 | 3 | 3 | 0 | +0 |
+| 11. activated pump | 14 | 4 | 0 | 4 | 5 | 5 | 1 | 1 | 0 | 3 | 3 | 1 | +1 |
+
+**Wide**: families 1-3 also cover same-shape long-tail sentences by regex (`wide` field in the same file: other equip/equipped-creature lines without quoted abilities, other enters-tapped-unless lines, other `{T}: add` lines); the rest stay strict.
+
+| + family | cumulative cards | animated-army | built-from-scratch | chishiro | draconic-rage | elven-council | forged-in-stone | mirror-mastery | peer-through-time | planar-portal | reap-the-tides | sworn-to-darkness | new |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1. attach (equip / aura) | 7 | 0 | 1 | 4 | 0 | 2 | 3 | 1 | 1 | 0 | 1 | 1 | +7 |
+| 2. enters tapped (+ conditions) | 10 | 2 | 1 | 5 | 1 | 2 | 3 | 1 | 1 | 1 | 1 | 1 | +3 |
+| 3. addMana variants | 20 | 8 | 1 | 8 | 4 | 8 | 3 | 2 | 1 | 5 | 4 | 1 | +10 |
+| 4. cost nodes (discard / sacrifice) | 20 | 8 | 1 | 8 | 4 | 8 | 3 | 2 | 1 | 5 | 4 | 1 | +0 |
+| 5. ability restrictions | 20 | 8 | 1 | 8 | 4 | 8 | 3 | 2 | 1 | 5 | 4 | 1 | +0 |
+| 6. spellTarget targetPermanent | 20 | 8 | 1 | 8 | 4 | 8 | 3 | 2 | 1 | 5 | 4 | 1 | +0 |
+| 7. cost reduction static | 22 | 8 | 1 | 8 | 6 | 8 | 3 | 2 | 1 | 5 | 4 | 1 | +2 |
+| 8. subtype filter on team targets | 22 | 8 | 1 | 8 | 6 | 8 | 3 | 2 | 1 | 5 | 4 | 1 | +0 |
+| 9. scry | 23 | 8 | 1 | 8 | 6 | 9 | 3 | 2 | 1 | 5 | 4 | 1 | +1 |
+| 10. grant keyword as effect | 23 | 8 | 1 | 8 | 6 | 9 | 3 | 2 | 1 | 5 | 4 | 1 | +0 |
+| 11. activated pump | 24 | 8 | 1 | 8 | 6 | 9 | 3 | 2 | 1 | 5 | 4 | 2 | +1 |
+
+Strict: 623 of 637 cards keep at least one sentence outside every listed template (long tail, `?` rows, layouts) and cannot become parseable from this list.
+
+<!-- v06-measure:precon:end -->

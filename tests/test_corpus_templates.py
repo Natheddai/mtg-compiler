@@ -39,5 +39,5 @@ def test_counts_distinct_cards_and_only_blocker():
 def test_committed_classes_are_valid():
     data = json.loads((Path(__file__).parent.parent / "data" / "blocker_classes.json").read_text(encoding="utf-8"))
     assert data and all(v["class"] in CLASSES and v["note"] for v in data.values())
-    md = (Path(__file__).parent.parent / "output" / "corpus" / "templates.md").read_text(encoding="utf-8")
+    md = (Path(__file__).parent.parent / "output" / "corpus" / "own" / "templates.md").read_text(encoding="utf-8")
     assert all(f"`{k}`" in md for k in data)  # every classified key is a row of the committed table
