@@ -12,11 +12,17 @@ from pathlib import Path
 from .version import schema_version_for
 
 
+# Letters NFKD does not decompose; folded before NFKD ("Ætherize" -> "aetherize").
+_LIGATURE_FOLD = {"Æ": "ae", "æ": "ae", "Œ": "oe", "œ": "oe"}
+
+
 def slug_id(name: str) -> str:
     """ASCII id from a card name: NFKD, drop combining marks, lowercase, runs
-    of non [a-z0-9] become "_". "Glóin" -> "gloin"."""
+    of non [a-z0-9] become "_". "Glóin" -> "gloin"; Æ/Œ ligatures fold to ae/oe."""
     import re
     import unicodedata
+    for src, dst in _LIGATURE_FOLD.items():
+        name = name.replace(src, dst)
     s = unicodedata.normalize("NFKD", name.strip())
     s = "".join(ch for ch in s if not unicodedata.combining(ch)).lower()
     s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")

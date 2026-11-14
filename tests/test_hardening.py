@@ -31,7 +31,10 @@ def test_slug_id_folds_accents_but_stays_lossy_elsewhere():
     assert slug_id("Glóin") == "gloin"
     assert slug_id("Lim-Dûl's Vault") == "lim_dul_s_vault"
     assert slug_id("Fi\ufb01") == "fifi"  # NFKD expands compatibility ligatures
-    assert slug_id("Æther Vial") == "ther_vial"  # NFKD leaves Æ alone, so it still drops
+    # NFKD leaves Æ/Œ alone, so an explicit fold table handles them.
+    assert slug_id("Æther Vial") == "aether_vial"
+    assert slug_id("Lim-Dûl's Æther") == "lim_dul_s_aether"
+    assert slug_id("Cœur") == "coeur" and slug_id("Œ") == "oe" and slug_id("æ") == "ae"
     assert slug_id("Gl in") == slug_id("Gl-in") == "gl_in"  # still lossy: collisions must be caught
 
 
