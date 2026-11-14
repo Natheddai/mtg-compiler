@@ -114,7 +114,7 @@ def test_P025_destroy_all():
 
 
 def test_P026_commander_trigger():
-    s = "When ~ enters the battlefield, if you control a commander, draw a card."
+    s = "When ~ enters the battlefield, if you control your commander, draw a card."
     pat, m = match_pattern(s, dsl="0.2")
     assert pat and pat["id"] == "P026_commander_trigger", pat
     frag = build_from_match("P026_commander_trigger", m, s, dsl="0.2")
@@ -128,6 +128,14 @@ def test_P026_commander_trigger():
     from mtg_compiler.patterns import match_missing as _mm
     assert _mm(s)["construct"] == "condition_commander"
     assert _mm(s, dsl="0.2") is None
+    # "a commander" means any commander you control, which controlsCommander
+    # ("their designated commander") cannot say: no pattern claims it (C8).
+    for loose in ("a commander", "an commander"):
+        text = f"When ~ enters the battlefield, if you control {loose}, draw a card."
+        for v in ("0.2", "0.5"):
+            assert match_pattern(text, dsl=v)[0] is None, (loose, v)
+        pa, _, _, residue, _ = parse_text(text, "0.5")
+        assert pa == [] and residue == [text]
     # Commander-gated SPELLS have no v0.2 shape: claimed by no pattern.
     assert match_pattern(
         "If you control a commander, counter target spell.", dsl="0.2")[0] is None
