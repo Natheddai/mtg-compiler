@@ -1,3 +1,6 @@
 __pycache__/
 .pytest_cache/
 output/corpus/cards/
+output/corpus/*
+!output/corpus/summary.json
+!output/corpus/summary.md
