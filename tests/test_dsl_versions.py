@@ -133,7 +133,7 @@ def test_since_02_patterns_match_at_later_minors(later):
     assert since02, "expected 0.2-gated patterns in the library"
     for sentence, pid in [
             ("Destroy all creatures.", "P025_destroy_all"),
-            ("When ~ enters the battlefield, if you control a commander, draw a card.",
+            ("When ~ enters the battlefield, if you control your commander, draw a card.",
              "P026_commander_trigger"),
             ("If ~ would die, exile it instead.", "P027_replacement_dies_exile")]:
         pat, m = match_pattern(sentence, dsl=later)

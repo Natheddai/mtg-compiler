@@ -225,7 +225,7 @@ PATTERNS: list[dict] = [
     {
         "id": "P026_commander_trigger",
         "description": "ETB, if you control a commander, draw N. -> triggered interveningIf controlsCommander (0.2+)",
-        "regex": r"^(When|Whenever) ~ enters the battlefield, if you control (a|an|your) commander, draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
+        "regex": r"^(When|Whenever) ~ enters the battlefield, if you control (your) commander, draw (a card|one card|two cards|three cards|\d+ cards?)\.$",
         "kind": "triggered_commander",
         "samples": ["Fierce Cub"],
         "since": "0.2",
