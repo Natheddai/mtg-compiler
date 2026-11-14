@@ -13,8 +13,12 @@ from .version import schema_version_for
 
 
 def slug_id(name: str) -> str:
+    """ASCII id from a card name: NFKD, drop combining marks, lowercase, runs
+    of non [a-z0-9] become "_". "Glóin" -> "gloin"."""
     import re
-    s = name.strip().lower()
+    import unicodedata
+    s = unicodedata.normalize("NFKD", name.strip())
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).lower()
     s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")
     return s or "card"
 
@@ -408,8 +412,8 @@ def write_outputs(
         schema_version = run["coverage"]["schemaVersion"]
     out = Path(out_dir)
     cards_dir = out / "cards"
-    # Ids must be unique before anything is written: slug_id is lossy
-    # ("Glóin" and "Gl in" both give "gl_in"), and a silent overwrite would
+    # Ids must be unique before anything is written: slug_id is still lossy
+    # ("Gl in" and "Gl-in" both give "gl_in"), and a silent overwrite would
     # ship one card under the other's file.
     owners: dict[str, set[str]] = {}
     for r in run["results"]:
