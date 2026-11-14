@@ -125,6 +125,49 @@ def cmd_check_card(args: argparse.Namespace) -> int:
     return EXIT_PASS
 
 
+def cmd_corpus(args: argparse.Namespace) -> int:
+    import hashlib
+    from .corpus import build_summary, write_summary
+    from .decks import load_decks, DeckError
+    from .pipeline import run_compiler, write_outputs, load_overrides, OverrideError, IdCollisionError
+    from .validate import load_schema
+    from .engine_check import load_capabilities
+
+    oracle_path = Path(args.oracle)
+    raw = oracle_path.read_bytes()
+    oracle = json.loads(raw.decode("utf-8"))
+    sha = hashlib.sha256(raw).hexdigest()
+    try:
+        decks = load_decks(args.decks)
+        overrides = load_overrides(args.overrides)
+    except (DeckError, OverrideError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    schema = load_schema(args.schema)
+    caps = load_capabilities(args.capabilities)
+    run = run_compiler(oracle["data"], schema, caps, overrides,
+                       oracle_version=oracle["fetchedAt"])
+    run["coverage"]["oracle"] = {"file": oracle_path.name, "sha256": sha,
+                                 "source": oracle["source"], "fetchedAt": oracle["fetchedAt"]}
+    missing = sorted({n for d in decks for n in d.names} - {c["name"] for c in oracle["data"]})
+    if missing:
+        print(f"error: deck cards missing from the oracle file: {missing}", file=sys.stderr)
+        return 1
+    try:
+        write_outputs(run, args.out)  # per-card files: output/corpus/cards/ is gitignored
+    except IdCollisionError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    summary = build_summary(run, decks, oracle, sha, oracle_path.name)
+    write_summary(summary, args.out)
+    print(f"overall: {summary['overall']}")
+    errored = [r for r in run["results"] if r["status"] == "compiler-error"]
+    if errored:
+        print(f"error: {len(errored)} compiler-error card(s)", file=sys.stderr)
+        return 1
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="mtg-compiler",
                                 description="Offline MTG oracle-text to DSL v0.1 compiler")
@@ -140,6 +183,14 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--llm-stub", action="store_true",
                    help="use deterministic offline stub (never network)")
     c.set_defaults(func=cmd_compile)
+    o = sub.add_parser("corpus", help="compile the deck corpus and write a summary")
+    o.add_argument("--oracle", required=True)
+    o.add_argument("--decks", required=True)
+    o.add_argument("--schema", required=True)
+    o.add_argument("--capabilities", required=True)
+    o.add_argument("--out", required=True)
+    o.add_argument("--overrides", default=None)
+    o.set_defaults(func=cmd_corpus)
     k = sub.add_parser("check-card", help="validate + engine-check one card file")
     k.add_argument("card")
     k.add_argument("--schema", required=True)
