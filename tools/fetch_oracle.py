@@ -17,9 +17,13 @@ with each card trimmed to the fields the compiler reads, cards sorted by
 name, UTF-8, LF line endings, sorted keys. The "data" list makes the file
 usable directly as `compile --bulk`.
 
-It fails, writing nothing, if Scryfall can't be reached, answers with an
-error, reports any name as not found, or returns a card whose name isn't
-exactly (NFC) one of the names asked for.
+It fails, writing nothing, if Scryfall can't be reached or answers with an
+error. If any name is missed (reported not found, no card returned, or a card
+returned whose name isn't exactly (NFC) one of the names asked for), it
+prints every miss, exits 1, and writes data/oracle/corpus-oracle.partial.json
+(the cards that were found, plus a "missing" list) and data/oracle/not-found.txt
+(one missed name per line). It never writes corpus-oracle.json unless every
+name was found; a complete run also removes stale partial/not-found files.
 
 This is the only code in the repository that touches the network. Nothing
 in mtg_compiler/ or tests/ imports it (tests/test_offline_guard.py).
@@ -68,7 +72,8 @@ def post_batch(names: list[str]) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, post=None) -> int:
+    post = post or post_batch  # `post` lets a test inject a stub transport
     for stream in (sys.stdout, sys.stderr):  # never crash printing a name
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="backslashreplace")
@@ -102,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
         if i:
             time.sleep(PAUSE_S)
         try:
-            resp = post_batch(wanted[i:i + BATCH])
+            resp = post(wanted[i:i + BATCH])
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300]
             return fail(f"Scryfall answered HTTP {e.code}: {detail}")
@@ -117,34 +122,53 @@ def main(argv: list[str] | None = None) -> int:
         found.extend(resp.get("data", []))
         not_found.extend(json.dumps(x, ensure_ascii=False) for x in resp.get("not_found", []))
 
-    if not_found:
-        return fail("Scryfall did not find:\n  " + "\n  ".join(not_found))
     wanted_set = set(wanted)
     by_name: dict[str, dict] = {}
+    misses: list[str] = [f"not found by Scryfall: {nf}" for nf in not_found]
     for card in found:
         name = unicodedata.normalize("NFC", card.get("name", ""))
         if name not in wanted_set:
-            return fail(f"Scryfall returned {name!r}, which is not a name in the decks")
+            misses.append(f"returned a card not asked for: {name!r}")
+            continue
         by_name[name] = card
     missing = sorted(wanted_set - set(by_name))
-    if missing:
-        return fail("no card returned for:\n  " + "\n  ".join(missing))
+    for name in missing:
+        misses.append(f"no card for: {name}")
 
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    partial = out.with_name(out.stem + ".partial.json")
+    notfound = out.parent / "not-found.txt"
     payload = {
         "source": API,
         "fetchedAt": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
         "fields": list(CARD_FIELDS),
-        "data": [trim_card(by_name[n]) for n in wanted],
+        "data": [trim_card(by_name[n]) for n in wanted if n in by_name],
     }
-    text = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_name(out.name + ".tmp")
-    tmp.write_bytes(text.encode("utf-8"))  # bytes: LF on every OS
-    tmp.replace(out)
+    if misses:
+        payload["missing"] = missing
+        _write(partial, payload)
+        notfound.write_bytes(("\n".join(missing) + "\n").encode("utf-8"))
+        print(f"error: {len(missing)} of {len(wanted)} names missed:", file=sys.stderr)
+        for m in misses:
+            print(f"  {m}", file=sys.stderr)
+        print(f"wrote {len(payload['data'])} cards -> {partial} and the misses -> {notfound}; "
+              f"{out.name} was NOT written.", file=sys.stderr)
+        return 1
+    _write(out, payload)
+    for stale in (partial, notfound):
+        if stale.exists():
+            stale.unlink()
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     print(f"wrote {len(wanted)} cards -> {out} sha256 {digest}")
     return 0
+
+
+def _write(path: Path, payload: dict) -> None:
+    text = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(text.encode("utf-8"))  # bytes: LF on every OS
+    tmp.replace(path)
 
 
 if __name__ == "__main__":
