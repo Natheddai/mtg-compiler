@@ -205,16 +205,9 @@ def compile_one(
                 "reasons": reasons, "missing": [], "card": card, "via": "faces"}
 
     oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
-    abilities, spell, modes, residue, missing = parse_text(oracle_text, dsl)
-    keywords, ward_abs, _, kw_missing = extract_keywords(
-        norm["faces"][0]["sentences"] if norm["faces"] else [])
-    # parse_text already includes keywords + ward abilities; reuse its split:
     from .normalize import split_sentences
-    from .keywords import extract_keywords as _ek
-    sents = split_sentences(oracle_text)
-    keywords, ward_abs, _, _ = _ek(sents)
-    _abilities, _spell, _modes, _residue, _missing = parse_text(oracle_text, dsl)
-    abilities, spell, modes, residue, missing = _abilities, _spell, _modes, _residue, _missing
+    abilities, spell, modes, residue, missing = parse_text(oracle_text, dsl)
+    keywords, _ward_abs, _, _ = extract_keywords(split_sentences(oracle_text))
 
     if not residue and not missing:
         card = build_card_dsl(norm, abilities, spell, modes, keywords)
@@ -273,7 +266,7 @@ def _card_from_llm(norm: dict, keywords: list[str], llm_result: dict) -> dict:
 
 
 def _finalise(card: dict, oid: str, name: str, norm: dict,
-              schema: dict, caps: dict | None, via: str, dsl: str = "0.1") -> dict:
+              schema: dict, caps: dict | None, via: str, dsl: str) -> dict:
     from .validate import validate_against_schema, semantic_checks
     from .render import roundtrip_diff
     from .engine_check import check_card

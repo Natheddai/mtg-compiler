@@ -7,7 +7,7 @@ name = "mtg-compiler"
 version = "0.2.18"
 description = "Offline MTG oracle text to Card DSL compiler"
 requires-python = ">=3.10"
-dependencies = ["jsonschema>=4"]
+dependencies = ["jsonschema==4.26.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

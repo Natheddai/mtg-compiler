@@ -48,7 +48,8 @@ def schema_version_for(schema: dict) -> str:
     The schema files constrain their own `schemaVersion` property
     (v0.1 accepts only 0.1.x, v0.2 only 0.2.x, and so on), so emitted files
     must be stamped per the schema they were validated against — not per a
-    global. Unknown shapes fall back to the live contract version.
+    global. A schema that names no version raises: there is no fallback to
+    the live version (C4/C6).
     """
     sid = str((schema or {}).get("$id", ""))
     m = re.search(r"card-dsl\.v(0\.\d+)\.json", sid)
@@ -58,4 +59,5 @@ def schema_version_for(schema: dict) -> str:
     m = re.search(r"\bv(0\.\d+)\b", title)
     if m:
         return m.group(1)
-    return SCHEMA_VERSION
+    raise ValueError("schema names no DSL version: no $id card-dsl.v0.N.json "
+                     "and no 'vN.N' in its title")

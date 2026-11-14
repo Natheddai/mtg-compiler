@@ -129,7 +129,7 @@ def test_engine_effect_targets_dimension():
 def test_llm_cache_no_api_call_on_hit(tmp_path):
     from mtg_compiler.llm import translate_with_llm, cache_key
     from mtg_compiler.version import SCHEMA_VERSION, PROMPT_VERSION, LLM_MODEL
-    schema: dict = {"$defs": {}}
+    schema: dict = {"$id": "https://x/card-dsl.v0.5.json", "$defs": {}}
     oracle = "Draw two cards."
     key = cache_key(oracle, SCHEMA_VERSION, PROMPT_VERSION, LLM_MODEL)
     (tmp_path).mkdir(parents=True, exist_ok=True)
@@ -146,7 +146,7 @@ def test_llm_cache_no_api_call_on_hit(tmp_path):
 
 def test_llm_failures_not_cached(tmp_path):
     from mtg_compiler.llm import translate_with_llm
-    res, src = translate_with_llm("Draw two cards.", {"$defs": {}},
+    res, src = translate_with_llm("Draw two cards.", {"$id": "https://x/card-dsl.v0.1.json", "$defs": {}},
                                   cache_dir=tmp_path,
                                   api_fn=lambda p, temperature=0: "not json {{{")
     assert res is None and src == "api-malformed"
