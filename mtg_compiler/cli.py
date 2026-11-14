@@ -127,7 +127,7 @@ def cmd_check_card(args: argparse.Namespace) -> int:
 
 def cmd_corpus(args: argparse.Namespace) -> int:
     import hashlib
-    from .corpus import build_summary, write_summary
+    from .corpus import build_summary, write_summary, build_templates, write_templates, load_classes
     from .decks import load_decks, DeckError
     from .pipeline import run_compiler, write_outputs, load_overrides, OverrideError, IdCollisionError
     from .validate import load_schema
@@ -160,6 +160,7 @@ def cmd_corpus(args: argparse.Namespace) -> int:
         return 1
     summary = build_summary(run, decks, oracle, sha, oracle_path.name)
     write_summary(summary, args.out)
+    write_templates(build_templates(run, decks, load_classes(args.classes)), args.out)
     print(f"overall: {summary['overall']}")
     errored = [r for r in run["results"] if r["status"] == "compiler-error"]
     if errored:
@@ -190,6 +191,8 @@ def build_parser() -> argparse.ArgumentParser:
     o.add_argument("--capabilities", required=True)
     o.add_argument("--out", required=True)
     o.add_argument("--overrides", default=None)
+    o.add_argument("--classes", default="data/blocker_classes.json",
+                   help="hand classification of templates (default class is ?)")
     o.set_defaults(func=cmd_corpus)
     k = sub.add_parser("check-card", help="validate + engine-check one card file")
     k.add_argument("card")
