@@ -1,4 +1,4 @@
-# Card-compiler contract — MTG engine 0.2.18 / Card DSL 0.5
+# Card-compiler contract — MTG engine 0.2.19 / Card DSL 0.5
 
 This folder is the whole interface between the engine and the card compiler.
 The compiler vendors a copy, pinned by engine version, and never edits it. The
@@ -22,14 +22,14 @@ tables, `DslVocabulary`; never hand-edited — invariant I12).
   files keep loading (see rule 1).
 - `schema-diff-v01-v02.json`, `-v02-v03`, `-v03-v04`, `-v04-v05` — the engine's
   machine `schema-diff` output for each step (all `versionOk: true`, all MINOR,
-  0 breaking). Unchanged since 0.2.16 (no schema change in 0.2.17 or 0.2.18).
+  0 breaking). Unchanged since 0.2.16 (no schema change in 0.2.17, 0.2.18 or 0.2.19).
 - `card-dsl-v0.1-spec.md` — versioning + loader contract (schema wins on shape,
   spec wins on process). `card-dsl-v0.2-diff.md` — the v0.1→v0.2 design note.
 - `cards.json` — the engine's 40-card test set (DSL 0.1, all Supported). Copy
   their shapes. `anthem_bearer` still spells the legacy `pump`; it loads as
   `modifyPT`.
 - `examples/` — 30 single-card or small-set files, each with its own
-  `schemaVersion`. **All 30 pass `check-card` on engine 0.2.18.** Grouped:
+  `schemaVersion`. **All 30 pass `check-card` on engine 0.2.19.** Grouped:
   - basics (0.1): `plains` (land mana ability), `murder` (kill), `divination`
     (draw), `rune_mare` (ETB trigger), `burn` (eachOpponent damage), `edict`
     (eachOpponent life loss)
@@ -185,6 +185,35 @@ only when the loader's behaviour does.
   ```json
   "copyNewTargets": ["same", "choose"]
   ```
+
+## Manifest keys added in 0.2.19
+
+Same rule as 0.2.18: each key is its loader table. **`spellTriples` is
+authoritative** for what a spell effect may be; `effectTargets` is deprecated
+(kept as the derived union of `spellTriples` and `activatedShapes` targets;
+`targetPermanent` is no longer listed, `eachCreature` is). Read the new keys
+instead of hard-coding limits.
+
+- **`spellTriples`** — `[{node, target, targets}]`: the only spell-effect
+  shapes that load. `targets` is the spell's top-level `targets`. A shape
+  outside the list is unsupported even if each word is individually known;
+  count/amount/kind guards still apply on top.
+  ```json
+  {"node": "damage", "target": "targetAny", "targets": "targetAny"}
+  ```
+- **`cardTypes`** — single card types that load (`["Creature","Instant","Land","Sorcery"]`);
+  any multi-type set is unsupported. **`supertypes`** — `["Basic","Legendary"]`.
+- **`effectsPerAbility`** — `{"activated":1,"spell":1,"trigger":1}`: effects allowed per ability.
+- **`activatedShapes`** — `[{"cost":"tap","node":"addMana","target":"you"}]`: activated-ability shapes.
+- **`ward`** — `{"costKinds":["mana"],"maxPerCard":1}`.
+- **`unsupportedCardKeys`** — `["faces","modes"]`: top-level keys that make a card unsupported.
+- **`selfScopedTriggerEvents`** — trigger events that require `scope: "self"`.
+
+Engine 0.2.19 / DSL 0.5 / Comprehensive Rules 2025-11-07. Manifest delta from
+0.2.18: the `engine` string plus the eight keys above; `effectTargets` is
+derived (lost `targetPermanent`, gained `eachCreature`). Loader behaviour
+unchanged; one reason text changed (a listed shape with bad parameters now
+says "invalid parameters"). Reason strings remain unexported.
 
 Engine 0.2.18 / DSL 0.5 / Comprehensive Rules 2025-11-07. Manifest delta from
 0.2.17: the `engine` string plus the six keys above; nothing removed or

@@ -3,7 +3,7 @@
 > UPPER BOUND: until the engine publishes its real acceptance rules, `compiled` counts overstate what can be played. The engine rejects every card whose type set is not exactly Creature, Land, Instant or Sorcery, and the compiler does not check that. `typeLineCheck` below counts from `type_line` (front face) to show the size of the overcount; it does not change any status.
 
 Oracle: `corpus-oracle.json` sha256 `940c9f65e3ca2494e68e8f58a37c8b0b86bf6b2fe2899bb4522638fd5b586c0d`  
-Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.18
+Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.19
 
 ## Overall (217 distinct non-basic cards)
 

@@ -478,7 +478,7 @@
     }
   ],
   "distinctNonBasicCards": 647,
-  "engineVersion": "0.2.18",
+  "engineVersion": "0.2.19",
   "oracle": {
     "fetchedAt": "2026-11-13",
     "file": "precon-oracle.json",
