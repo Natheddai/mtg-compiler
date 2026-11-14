@@ -55,7 +55,7 @@ def strip_reminder_text(text: str) -> str:
 
 
 def split_sentences(text: str) -> list[str]:
-    """Split oracle text into sentences on period boundaries.
+    """Split oracle text into sentences on newlines and period boundaries.
 
     Keeps Mana-ability colons intact. Handles '—' modal separators by
     keeping them inside sentences; bullet '•' items are split separately.
@@ -72,16 +72,18 @@ def split_sentences(text: str) -> list[str]:
             if chunk:
                 parts.extend(split_sentences(chunk))
         return [p for p in parts if p]
-    # Split on '. ' and '.\n', keep the period.
-    raw = re.split(r"\.\s+", t.strip())
+    # Every newline is a paragraph boundary (Scryfall never wraps within one),
+    # so split on lines first: "Flying\nWhenever ..." is two sentences. Then
+    # split each line on '. ', keeping the period.
     out: list[str] = []
-    for i, r in enumerate(raw):
-        r = r.strip()
-        if not r:
-            continue
-        if not r.endswith("."):
-            r += "."
-        out.append(r)
+    for line in t.strip().split("\n"):
+        for r in re.split(r"\.\s+", line.strip()):
+            r = r.strip()
+            if not r:
+                continue
+            if not r.endswith("."):
+                r += "."
+            out.append(r)
     return out
 
 

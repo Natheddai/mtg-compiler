@@ -2,7 +2,7 @@
   "blockers": [
     {
       "blocker": "missing: unmatched_text",
-      "cardsAffected": 117,
+      "cardsAffected": 115,
       "decks": 3,
       "examples": [
         "Abandoned Air Temple",
@@ -14,11 +14,11 @@
         "Authority of the Consuls",
         "Banishing Light"
       ],
-      "onlyBlockerFor": 117
+      "onlyBlockerFor": 115
     },
     {
       "blocker": "missing: keyword_equip",
-      "cardsAffected": 44,
+      "cardsAffected": 46,
       "decks": 3,
       "examples": [
         "Argentum Armor",
@@ -30,7 +30,7 @@
         "Buster Sword",
         "Celestial Armor"
       ],
-      "onlyBlockerFor": 39
+      "onlyBlockerFor": 41
     },
     {
       "blocker": "missing: variable_x",

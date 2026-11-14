@@ -15,10 +15,6 @@
     "class": "parser",
     "note": "destroy node with objectTarget targetPermanent exists; no pattern for this sentence"
   },
-  "double strike": {
-    "class": "parser",
-    "note": "keyword is in the 0.2.18 manifest; the line is only blocked because split_sentences does not split on newlines, so 'Flying\\n<next paragraph>' is one unrecognised sentence (all 28 keyword-line hits in the corpus are glued this way)"
-  },
   "dragon spells you cast cost {M} less to cast": {
     "class": "schema",
     "note": "no cost-modification static (staticAbility.static enum has none) and no spell-type filter on targets"
@@ -59,33 +55,9 @@
     "class": "parser",
     "note": "moveZone with destination exile and objectTarget targetCreature exists; no pattern for this sentence"
   },
-  "flash": {
-    "class": "parser",
-    "note": "keyword is in the 0.2.18 manifest; the line is only blocked because split_sentences does not split on newlines, so 'Flying\\n<next paragraph>' is one unrecognised sentence (all 28 keyword-line hits in the corpus are glued this way)"
-  },
-  "flying": {
-    "class": "parser",
-    "note": "keyword is in the 0.2.18 manifest; the line is only blocked because split_sentences does not split on newlines, so 'Flying\\n<next paragraph>' is one unrecognised sentence (all 28 keyword-line hits in the corpus are glued this way)"
-  },
-  "flying, haste": {
-    "class": "parser",
-    "note": "keyword is in the 0.2.18 manifest; the line is only blocked because split_sentences does not split on newlines, so 'Flying\\n<next paragraph>' is one unrecognised sentence (all 28 keyword-line hits in the corpus are glued this way)"
-  },
-  "flying, trample": {
-    "class": "parser",
-    "note": "keyword is in the 0.2.18 manifest; the line is only blocked because split_sentences does not split on newlines, so 'Flying\\n<next paragraph>' is one unrecognised sentence (all 28 keyword-line hits in the corpus are glued this way)"
-  },
-  "haste": {
-    "class": "parser",
-    "note": "keyword is in the 0.2.18 manifest; the line is only blocked because split_sentences does not split on newlines, so 'Flying\\n<next paragraph>' is one unrecognised sentence (all 28 keyword-line hits in the corpus are glued this way)"
-  },
   "if you don't, this land enters tapped": {
     "class": "schema",
     "note": "second half of a pay-life-or-enter-tapped land: needs payLife cost (reserved) and an enter-tapped node"
-  },
-  "indestructible": {
-    "class": "parser",
-    "note": "keyword is in the 0.2.18 manifest; the line is only blocked because split_sentences does not split on newlines, so 'Flying\\n<next paragraph>' is one unrecognised sentence (all 28 keyword-line hits in the corpus are glued this way)"
   },
   "other dwarves you control get +N/+N": {
     "class": "schema",
@@ -118,10 +90,6 @@
   "this land enters tapped unless you have two or more opponents": {
     "class": "schema",
     "note": "no player-count condition; plus no enter-tapped node"
-  },
-  "trample": {
-    "class": "parser",
-    "note": "keyword is in the 0.2.18 manifest; the line is only blocked because split_sentences does not split on newlines, so 'Flying\\n<next paragraph>' is one unrecognised sentence (all 28 keyword-line hits in the corpus are glued this way)"
   },
   "until end of turn, you don't lose this mana as steps and phases end": {
     "class": "schema",
