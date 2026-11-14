@@ -36,8 +36,8 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.18
 
 | blocker | cards | only blocker for | decks |
 |---|---|---|---|
-| missing: unmatched_text | 117 | 117 | 3 |
-| missing: keyword_equip | 44 | 39 | 3 |
+| missing: unmatched_text | 115 | 115 | 3 |
+| missing: keyword_equip | 46 | 41 | 3 |
 | missing: variable_x | 17 | 13 | 3 |
 | missing: effect_tutor | 9 | 8 | 3 |
 | missing: cost_discard | 7 | 5 | 3 |
