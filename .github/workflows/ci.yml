@@ -28,6 +28,7 @@ jobs:
             --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.2.18.json \
             --out output --decklist data/sample_decklist.txt --overrides overrides
           git diff --exit-code output/
+          test -z "$(git status --porcelain output/)" || { git status --porcelain output/; exit 1; }
       - name: Coverage summary
         if: always()
         shell: bash

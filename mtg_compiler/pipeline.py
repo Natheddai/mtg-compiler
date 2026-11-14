@@ -19,6 +19,10 @@ def slug_id(name: str) -> str:
     return s or "card"
 
 
+class IdCollisionError(ValueError):
+    """Two different cards would be written to the same cards/<id>.json."""
+
+
 def deterministic_dump(obj: dict | list) -> str:
     return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
@@ -411,7 +415,22 @@ def write_outputs(
         schema_version = run["coverage"]["schemaVersion"]
     out = Path(out_dir)
     cards_dir = out / "cards"
+    # Ids must be unique before anything is written: slug_id is lossy
+    # ("Glóin" and "Gl in" both give "gl_in"), and a silent overwrite would
+    # ship one card under the other's file.
+    owners: dict[str, set[str]] = {}
+    for r in run["results"]:
+        if r["status"] in ("compiled", "compiled-but-engine-unsupported") and r.get("card"):
+            owners.setdefault(r["card"]["id"], set()).add(r["oracleId"])
+    clashes = {cid: sorted(o) for cid, o in owners.items() if len(o) > 1}
+    if clashes:
+        raise IdCollisionError("card id collision (nothing written): " + "; ".join(
+            f"{cid} <- {', '.join(o)}" for cid, o in sorted(clashes.items())))
     cards_dir.mkdir(parents=True, exist_ok=True)
+    # Cards no longer in this run's index must not linger from an earlier run.
+    for stale in cards_dir.glob("*.json"):
+        if stale.stem not in owners:
+            stale.unlink()
     index: list[dict] = []
     for r in sorted(run["results"], key=lambda x: (x.get("name", ""), x["oracleId"])):
         entry: dict = {"oracleId": r["oracleId"], "name": r.get("name", ""),
