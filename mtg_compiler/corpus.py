@@ -7,8 +7,11 @@ written next to it but stays gitignored.
 
 from __future__ import annotations
 
+import json
+import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
+from pathlib import Path
 
 from .pipeline import deterministic_dump
 
@@ -160,3 +163,126 @@ def write_summary(s: dict, out_dir) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(deterministic_dump(s), encoding="utf-8")
     (out / "summary.md").write_text(render_summary_md(s), encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# Blocker templates: group every sentence the patterns did not cover.
+# ---------------------------------------------------------------------------
+
+CLASSES = ("parser", "schema", "engine", "?")
+_REMINDER = re.compile(r"\([^)]*\)")
+_BRACE = re.compile(r"\{[^}]*\}")
+# Kept literal: {T}/{Q} (a tap cost is its own blocker) and {X} (variable_x).
+_KEEP_SYMBOLS = {"{T}", "{Q}", "{X}"}
+
+
+def self_names(name: str) -> list[str]:
+    """Ways a card refers to itself: full name, a comma-short name, and "~"."""
+    names = {nfc(name)}
+    for face in nfc(name).split(" // "):
+        names.add(face)
+        if ", " in face:
+            names.add(face.split(", ")[0])
+    return sorted(names, key=lambda n: (-len(n), n))
+
+
+def template_of(sentence: str, name: str) -> str:
+    """Card name -> CARDNAME, digits -> N, mana/cost symbols -> {M}, lower-cased,
+    reminder text dropped, whitespace collapsed."""
+    t = _REMINDER.sub("", nfc(sentence))
+    for n in self_names(name):
+        t = t.replace(n, "\x00")
+    t = t.replace("~", "\x00").lower().replace("\x00", "CARDNAME")
+    t = _BRACE.sub(lambda m: m.group(0).upper() if m.group(0).upper() in _KEEP_SYMBOLS else "{M}", t)
+    t = re.sub(r"\d+", "N", t)
+    t = re.sub(r"\s+", " ", t).strip(" .")
+    return t
+
+
+def sentences_of(r: dict) -> list[str]:
+    """The sentences that blocked an unparseable card. Residue entries can hold
+    several lines (e.g. a keyword line glued to the next paragraph): split on
+    newlines. Cards with no residue (layout reasons) fall back to the missing
+    phrases, tagged so they are not mistaken for oracle sentences."""
+    out = [ln.strip() for x in r.get("residue") or [] for ln in x.split("\n") if ln.strip()]
+    if out:
+        return out
+    return [f"[{m.get('construct', 'unknown')}] {m.get('oraclePhrase', '')}"
+            for m in r.get("missing", [])] or ["[no residue]"]
+
+
+def load_classes(path) -> dict:
+    p = Path(path)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def build_templates(run: dict, decks: list, classes: dict | None = None) -> dict:
+    classes = classes or {}
+    by_name = {nfc(r["name"]): r for r in run["results"]}
+    all_names = sorted({nfc(n) for d in decks for n in d.names if not is_basic(nfc(n))})
+    deck_of: dict[str, set[str]] = defaultdict(set)
+    for d in decks:
+        for n in d.names:
+            deck_of[nfc(n)].add(d.slug)
+    cards_of: dict[str, set[str]] = defaultdict(set)
+    example: dict[str, tuple[str, str]] = {}
+    constructs: dict[str, Counter] = defaultdict(Counter)
+    per_card: dict[str, set[str]] = {}
+    for n in all_names:
+        r = by_name[n]
+        if r["status"] != "unparseable":
+            continue
+        ts = set()
+        for sent in sentences_of(r):
+            t = template_of(sent, n)
+            ts.add(t)
+            example.setdefault(t, (n, sent))
+            cards_of[t].add(n)
+        per_card[n] = ts
+        for t in ts:
+            for m in r.get("missing", []):
+                constructs[t][m.get("construct", "unknown")] += 1
+    only = Counter(next(iter(ts)) for ts in per_card.values() if len(ts) == 1)
+    rows = []
+    for t, cs in cards_of.items():
+        c = classes.get(t, {})
+        rows.append({
+            "template": t, "cards": len(cs), "onlyBlockerFor": only.get(t, 0),
+            "decks": len({s for c_ in cs for s in deck_of[c_]}),
+            "construct": min(constructs[t], key=lambda k: (-constructs[t][k], k), default="unmatched_text"),
+            "class": c.get("class", "?"), "note": c.get("note", ""),
+            "exampleCard": example[t][0], "exampleSentence": example[t][1],
+        })
+    rows.sort(key=lambda e: (-e["cards"], e["template"]))
+    return {"unparseableCards": len(per_card), "distinctTemplates": len(rows), "rows": rows}
+
+
+def render_templates_md(t: dict, top: int = 40) -> str:
+    def cell(x: str, n: int = 110) -> str:
+        x = x.replace("|", "\\|").replace("\n", " ")
+        return x if len(x) <= n else x[: n - 1] + "…"
+    L = ["# Corpus blocker templates", "",
+         f"{t['unparseableCards']} unparseable cards, {t['distinctTemplates']} distinct sentence templates; "
+         f"top {top} by distinct cards. A card counts once per template. "
+         "`only` = cards for which this is the only remaining template (a lower bound on "
+         "what fixing it unlocks; a card may also hit an engine or validation check afterwards).", "",
+         "Template: card name -> CARDNAME, digits -> N, mana symbols -> {M} ({T}, {Q}, {X} kept), "
+         "lower-cased, reminder text dropped. Class: parser = schema has the node, only a pattern "
+         "is missing; schema = no DSL node (C2); engine = node exists, engine rejects; ? = not verified.", "",
+         "| # | template | cards | only | decks | construct | class | example |",
+         "|---|---|---|---|---|---|---|---|"]
+    for i, e in enumerate(t["rows"][:top], 1):
+        L.append(f"| {i} | `{cell(e['template'])}` | {e['cards']} | {e['onlyBlockerFor']} | {e['decks']} | "
+                 f"{e['construct']} | {e['class']} | {e['exampleCard']}: {cell(e['exampleSentence'], 80)} |")
+    notes = [(i, e) for i, e in enumerate(t["rows"][:top], 1) if e["note"]]
+    if notes:
+        L += ["", "## Classification notes", ""]
+        L += [f"- {i}. **{e['class']}**: {e['note']}" for i, e in notes]
+    L.append("")
+    return "\n".join(L)
+
+
+def write_templates(t: dict, out_dir) -> None:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "templates.md").write_text(render_templates_md(t), encoding="utf-8")
