@@ -1,0 +1,27 @@
+{
+  "card": {
+    "colorIdentity": [
+      "W"
+    ],
+    "id": "exile_probe",
+    "manaCost": "{2}{W}",
+    "name": "Exile Probe",
+    "oracleId": "p028-exile-probe",
+    "spell": {
+      "effects": [
+        {
+          "destination": "exile",
+          "node": "moveZone",
+          "target": "targetCreature"
+        }
+      ],
+      "targets": "targetCreature"
+    },
+    "text": "Exile target creature.",
+    "types": [
+      "Instant"
+    ]
+  },
+  "reasons": [],
+  "status": "compiled"
+}
