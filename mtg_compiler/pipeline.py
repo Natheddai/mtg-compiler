@@ -187,7 +187,20 @@ def compile_one(
     # Multi-face cards: schema HAS layout/faces but Phase 1-2 engines mark
     # them unsupported. Still compile the face data deterministically.
     raw_layout = str(scry.get("layout", "normal")).lower()
-    layout = LAYOUT_MAP.get(raw_layout, "normal")
+    if raw_layout not in LAYOUT_MAP:
+        # C2/C4: a layout the compiler has never seen is named, never mapped
+        # to "normal" and never guessed. The schema's layout enum has no such
+        # value, so this is a missing construct.
+        return {"oracleId": oid, "name": name, "status": "unparseable",
+                "reasons": [f"unknown layout '{raw_layout}': not in the compiler's layout map"],
+                "missing": [{
+                    "construct": f"layout_{raw_layout}",
+                    "oraclePhrase": f"layout '{raw_layout}' ({name})",
+                    "proposedNodeShape": {
+                        "note": f"schema layout enum has no '{raw_layout}'; needs a layout "
+                                "value and a faces/abilities shape for it"}}],
+                "card": None, "residue": []}
+    layout = LAYOUT_MAP[raw_layout]
     if len(norm["faces"]) > 1 or layout in ("split", "dfc", "adventure", "mdfc"):
         faces_dsl = []
         for f in norm["faces"]:

@@ -128,3 +128,21 @@ def test_requirements_pin_jsonschema_exactly():
     req = (ROOT / "requirements.txt").read_text(encoding="utf-8")
     assert re.search(r"^jsonschema==\d+\.\d+\.\d+$", req, re.M)
     assert not (ROOT / "VENDORED-engine-0.2.16.sha256").exists()
+
+
+def test_unknown_layout_is_named_not_guessed():
+    import json as _json
+    schema = _json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
+    caps = _json.loads((ROOT / "capabilities-0.2.18.json").read_text(encoding="utf-8"))
+    faces = [{"name": "A", "mana_cost": "{R}", "type_line": "Creature — Dwarf",
+              "oracle_text": "Haste", "power": "1", "toughness": "1"},
+             {"name": "B", "mana_cost": "{W}", "type_line": "Sorcery", "oracle_text": "Draw a card."}]
+    card = {"oracle_id": "p-1", "name": "A // B", "layout": "prepare", "card_faces": faces,
+            "type_line": "Creature — Dwarf", "mana_cost": "{R} // {W}", "oracle_text": "",
+            "color_identity": ["R"], "set": "tst", "set_type": "expansion", "games": ["paper"]}
+    r = pipeline.compile_one(card, schema, caps)
+    assert r["status"] == "unparseable" and r["card"] is None
+    assert "unknown layout 'prepare'" in r["reasons"][0]
+    assert r["missing"][0]["construct"] == "layout_prepare"
+    # a known layout is unaffected
+    assert pipeline.compile_one({**card, "layout": "adventure"}, schema, caps)["status"] != "unparseable"
