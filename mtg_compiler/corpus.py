@@ -15,6 +15,10 @@ from pathlib import Path
 
 from .pipeline import deterministic_dump
 
+CORPORA = {
+    "own": {"decks": "data/decks", "oracle": "data/oracle/corpus-oracle.json"},
+    "precon": {"decks": "data/decks-precon", "oracle": "data/oracle/precon-oracle.json"},
+}
 BASIC_NAMES = {"Plains", "Island", "Swamp", "Mountain", "Forest", "Wastes"}
 SUPERTYPES = {"Legendary", "Basic", "Snow", "World", "Ongoing", "Elite", "Host"}
 ENGINE_TYPE_SETS = ({"Creature"}, {"Land"}, {"Instant"}, {"Sorcery"})
@@ -216,15 +220,15 @@ def load_classes(path) -> dict:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-def build_templates(run: dict, decks: list, classes: dict | None = None) -> dict:
-    classes = classes or {}
+def _scan(run: dict, decks: list):
+    """Per unparseable non-basic card: its set of sentence templates, plus the
+    bookkeeping both the per-corpus and the combined ranking need."""
     by_name = {nfc(r["name"]): r for r in run["results"]}
     all_names = sorted({nfc(n) for d in decks for n in d.names if not is_basic(nfc(n))})
     deck_of: dict[str, set[str]] = defaultdict(set)
     for d in decks:
         for n in d.names:
             deck_of[nfc(n)].add(d.slug)
-    cards_of: dict[str, set[str]] = defaultdict(set)
     example: dict[str, tuple[str, str]] = {}
     constructs: dict[str, Counter] = defaultdict(Counter)
     per_card: dict[str, set[str]] = {}
@@ -237,11 +241,20 @@ def build_templates(run: dict, decks: list, classes: dict | None = None) -> dict
             t = template_of(sent, n)
             ts.add(t)
             example.setdefault(t, (n, sent))
-            cards_of[t].add(n)
         per_card[n] = ts
         for t in ts:
             for m in r.get("missing", []):
                 constructs[t][m.get("construct", "unknown")] += 1
+    return per_card, deck_of, example, constructs
+
+
+def build_templates(run: dict, decks: list, classes: dict | None = None) -> dict:
+    classes = classes or {}
+    per_card, deck_of, example, constructs = _scan(run, decks)
+    cards_of: dict[str, set[str]] = defaultdict(set)
+    for n, ts in per_card.items():
+        for t in ts:
+            cards_of[t].add(n)
     only = Counter(next(iter(ts)) for ts in per_card.values() if len(ts) == 1)
     rows = []
     for t, cs in cards_of.items():
@@ -255,6 +268,64 @@ def build_templates(run: dict, decks: list, classes: dict | None = None) -> dict
         })
     rows.sort(key=lambda e: (-e["cards"], e["template"]))
     return {"unparseableCards": len(per_card), "distinctTemplates": len(rows), "rows": rows}
+
+
+def build_combined_templates(parts: dict, classes: dict | None = None) -> dict:
+    """parts: corpus name -> (run, decks). Columns are distinct cards per corpus;
+    `total` counts a card once even if it is in several corpora."""
+    classes = classes or {}
+    cards_in: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    example: dict[str, tuple[str, str]] = {}
+    constructs: dict[str, Counter] = defaultdict(Counter)
+    all_cards: set[str] = set()
+    for name, (run, decks) in parts.items():
+        per_card, _, ex, cons = _scan(run, decks)
+        all_cards |= set(per_card)
+        for n, ts in per_card.items():
+            for t in ts:
+                cards_in[t][name].add(n)
+        for t, e in ex.items():
+            example.setdefault(t, e)
+        for t, cnt in cons.items():
+            constructs[t].update(cnt)
+    names = list(parts)
+    rows = []
+    for t, by in cards_in.items():
+        c = classes.get(t, {})
+        rows.append({
+            "template": t, **{n: len(by.get(n, ())) for n in names},
+            "total": len(set().union(*by.values())),
+            "construct": min(constructs[t], key=lambda k: (-constructs[t][k], k), default="unmatched_text"),
+            "class": c.get("class", "?"), "note": c.get("note", ""),
+            "exampleCard": example[t][0], "exampleSentence": example[t][1],
+        })
+    rows.sort(key=lambda e: (-e["total"], e["template"]))
+    return {"corpora": names, "distinctCards": len(all_cards), "distinctTemplates": len(rows), "rows": rows}
+
+
+def render_combined_md(t: dict, top: int = 40) -> str:
+    def cell(x: str, n: int = 90) -> str:
+        x = x.replace("|", "\\|").replace("\n", " ")
+        return x if len(x) <= n else x[: n - 1] + "…"
+    cols = t["corpora"]
+    L = ["# Combined blocker templates", "",
+         f"{t['distinctCards']} distinct unparseable cards across {', '.join(cols)}; "
+         f"{t['distinctTemplates']} distinct templates; top {top} by `total`. Columns are distinct cards; "
+         "a card in two corpora counts once in `total`. Template normalisation and classes as in "
+         "`output/corpus/<name>/templates.md`; `?` = not classified (no guessed classes).", "",
+         "| # | template | " + " | ".join(cols) + " | total | construct | class | example |",
+         "|---|---|" + "---|" * len(cols) + "---|---|---|---|"]
+    for i, e in enumerate(t["rows"][:top], 1):
+        L.append(f"| {i} | `{cell(e['template'])}` | " + " | ".join(str(e[c]) for c in cols) +
+                 f" | {e['total']} | {e['construct']} | {e['class']} | {e['exampleCard']}: {cell(e['exampleSentence'], 60)} |")
+    L.append("")
+    return "\n".join(L)
+
+
+def write_combined_templates(t: dict, out_dir) -> None:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "templates-combined.md").write_text(render_combined_md(t), encoding="utf-8")
 
 
 def render_templates_md(t: dict, top: int = 40) -> str:

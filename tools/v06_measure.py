@@ -6,7 +6,7 @@ engine) are not run. A card is "fully parseable" when it is unparseable today an
 its sentence templates is covered by families 1..N. Cards with any sentence outside all
 families (including class `?`) never become parseable.
 
-Usage: python tools/v06_measure.py [--write missing-nodes.md]
+Usage: python tools/v06_measure.py [--corpus own|precon] [--write missing-nodes.md]
 """
 import json
 import re
@@ -16,13 +16,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from mtg_compiler.corpus import is_basic, nfc, sentences_of, template_of  # noqa: E402
+from mtg_compiler.corpus import CORPORA, is_basic, nfc, sentences_of, template_of  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.engine_check import load_capabilities  # noqa: E402
 from mtg_compiler.pipeline import load_overrides, run_compiler  # noqa: E402
 from mtg_compiler.validate import load_schema  # noqa: E402
 
-BEGIN, END = "<!-- v06-measure:begin -->", "<!-- v06-measure:end -->"
+
 
 
 def _table(per, fams, decks, deck_of, wide: bool) -> list[str]:
@@ -44,12 +44,17 @@ def _table(per, fams, decks, deck_of, wide: bool) -> list[str]:
     return L
 
 
-def measure() -> str:
-    o = json.loads((ROOT / "data/oracle/corpus-oracle.json").read_text(encoding="utf-8"))
+def markers(name: str) -> tuple[str, str]:
+    return f"<!-- v06-measure:{name}:begin -->", f"<!-- v06-measure:{name}:end -->"
+
+
+def measure(name: str = "own") -> str:
+    BEGIN, END = markers(name)
+    o = json.loads((ROOT / CORPORA[name]["oracle"]).read_text(encoding="utf-8"))
     run = run_compiler(o["data"], load_schema(ROOT / "schema/card-dsl.v0.5.json"),
                        load_capabilities(ROOT / "capabilities-0.2.18.json"),
                        load_overrides(ROOT / "overrides"), oracle_version=o["fetchedAt"])
-    decks = sorted(load_decks(ROOT / "data/decks"), key=lambda d: d.slug)
+    decks = sorted(load_decks(ROOT / CORPORA[name]["decks"]), key=lambda d: d.slug)
     by = {nfc(r["name"]): r for r in run["results"]}
     deck_of = defaultdict(set)
     for d in decks:
@@ -61,7 +66,7 @@ def measure() -> str:
             per[n] = {template_of(s, n) for s in sentences_of(by[n])}
     fams = json.loads((ROOT / "data/v06_families.json").read_text(encoding="utf-8"))
     L = [BEGIN, "",
-         f"{len(per)} cards are unparseable today. Greedy order = family numbers above. "
+         f"Corpus `{name}`: {len(per)} cards are unparseable today. Greedy order = family numbers above. "
          "Cumulative = cards whose every sentence template is covered by families 1..N. "
          "Per-deck columns can sum to more than the total (a card can be in several decks).", "",
          "**Strict**: only the templates listed in `data/v06_families.json` count as covered (a floor).", ""]
@@ -78,8 +83,10 @@ def measure() -> str:
 
 
 if __name__ == "__main__":
-    out = measure()
+    name = sys.argv[sys.argv.index("--corpus") + 1] if "--corpus" in sys.argv else "own"
+    out = measure(name)
     if "--write" in sys.argv:
+        BEGIN, END = markers(name)
         p = Path(sys.argv[sys.argv.index("--write") + 1])
         s = p.read_text(encoding="utf-8")
         a, b = s.index(BEGIN), s.index(END) + len(END)
