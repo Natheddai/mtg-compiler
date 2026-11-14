@@ -183,18 +183,18 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             too_many_effects("trigger", len(effs), "trigger")
             for e in effs:
                 need_node(e.get("node", "?"), "trigger effect")
-                # Hand-coded (COMPILER_README "Triggers"; no manifest key):
+                # Hand-coded (COMPILER_README L88-90 "Triggers"; no manifest key):
                 # draw/gainLife to `you` only; damage/loseLife to a fixed set.
                 node_, tgt_ = e.get("node"), e.get("target")
                 if node_ in ("draw", "gainLife") and tgt_ != "you":
                     reasons.append(
                         f"trigger effect '{node_}' to '{tgt_}' not implemented "
-                        f"(README Triggers: draw/gainLife to you only)")
+                        f"(README L88-90: draw/gainLife to you only)")
                 elif node_ in ("damage", "loseLife") \
                         and tgt_ not in ("you", "eachOpponent", "eachPlayer"):
                     reasons.append(
                         f"trigger effect '{node_}' to '{tgt_}' not implemented "
-                        f"(README Triggers: fixed sets only)")
+                        f"(README L88-90: fixed sets only)")
             scope = ab.get("trigger", {}).get("scope", "self")
             if self_scoped is not None and on in self_scoped and scope != "self":
                 reasons.append(
