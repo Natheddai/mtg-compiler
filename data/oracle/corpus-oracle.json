@@ -1,0 +1,4801 @@
+{
+  "data": [
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "9c0433f9-8f1e-4a19-a83f-a41925f1b1a9",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Abandoned Air Temple",
+      "object": "card",
+      "oracle_id": "9575d7ce-f26d-4b90-87a3-6329e9799572",
+      "oracle_text": "This land enters tapped unless you control a basic land.\n{T}: Add {W}.\n{3}{W}, {T}: Put a +1/+1 counter on each creature you control.",
+      "set": "tla",
+      "set_type": "expansion",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "8833065e-5022-4f48-b2fd-6fe5647c0a07",
+      "keywords": [
+        "Flying",
+        "Lifelink",
+        "Vigilance"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{W}{W}",
+      "name": "Aerial Responder",
+      "object": "card",
+      "oracle_id": "69b1b0ec-9db0-48d1-a7b5-71281aca16fe",
+      "oracle_text": "Flying, vigilance, lifelink",
+      "power": "2",
+      "set": "c20",
+      "set_type": "commander",
+      "toughness": "3",
+      "type_line": "Creature — Dwarf Soldier"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "d9a7b0f6-97f9-4937-865c-e25c142c3ed7",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Ancient Den",
+      "object": "card",
+      "oracle_id": "02f16726-f2f6-4943-b71a-93f8e26251d3",
+      "oracle_text": "{T}: Add {W}.",
+      "set": "eoc",
+      "set_type": "commander",
+      "type_line": "Artifact Land"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "e886a604-e3ce-4c6a-b63e-2c7f910a177a",
+      "keywords": [
+        "Haste"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}",
+      "name": "Anger",
+      "object": "card",
+      "oracle_id": "eaabd151-2160-4bff-82c0-3fa88659be98",
+      "oracle_text": "Haste\nAs long as this card is in your graveyard and you control a Mountain, creatures you control have haste.",
+      "power": "2",
+      "set": "soc",
+      "set_type": "commander",
+      "toughness": "2",
+      "type_line": "Creature — Incarnation"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "fdfbc07e-d726-4d42-9394-6aa0f5fc3a3a",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{W/P}",
+      "name": "Apostle's Blessing",
+      "object": "card",
+      "oracle_id": "ea393815-0202-4edc-aa1e-6885fe9b20ab",
+      "oracle_text": "({W/P} can be paid with either {W} or 2 life.)\nTarget artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.",
+      "set": "mm2",
+      "set_type": "masters",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper"
+      ],
+      "id": "00ff4cb8-a0e0-4527-a77d-03394065ffe0",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Arcane Encyclopedia",
+      "object": "card",
+      "oracle_id": "d91ea728-2d69-42cb-bb5d-e2b058f0d7b1",
+      "oracle_text": "{3}, {T}: Draw a card.",
+      "set": "clb",
+      "set_type": "draft_innovation",
+      "type_line": "Artifact — Book"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "795df2ee-fbfc-4961-852c-e3ec50cc52da",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Arcane Signet",
+      "object": "card",
+      "oracle_id": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+      "oracle_text": "{T}: Add one mana of any color in your commander's color identity.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "dd148edc-9e43-41aa-bb50-f912115d3e72",
+      "keywords": [
+        "Exert"
+      ],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Arena of Glory",
+      "object": "card",
+      "oracle_id": "63dfe794-5f56-41ec-9883-5523b41cc3e0",
+      "oracle_text": "This land enters tapped unless you control a Mountain.\n{T}: Add {R}.\n{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (An exerted permanent won't untap during your next untap step.)",
+      "set": "mh3",
+      "set_type": "draft_innovation",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "fb1b7468-85f9-472e-9f7c-b268f84aea1c",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{6}",
+      "name": "Argentum Armor",
+      "object": "card",
+      "oracle_id": "d0a1f39b-cda4-4925-83f8-2161f575edfb",
+      "oracle_text": "Equipped creature gets +6/+6.\nWhenever equipped creature attacks, destroy target permanent.\nEquip {6}",
+      "set": "afc",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "25ac5405-df7b-4097-914a-022cb18e20d4",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Arid Mesa",
+      "object": "card",
+      "oracle_id": "c5acf2a5-40f4-433d-a74d-1cb56c521464",
+      "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
+      "set": "mh2",
+      "set_type": "draft_innovation",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "c569fab1-6901-40ab-b958-001698819585",
+      "keywords": [
+        "Flying",
+        "Trample"
+      ],
+      "layout": "normal",
+      "mana_cost": "{5}{R}{G}",
+      "name": "Atarka, World Render",
+      "object": "card",
+      "oracle_id": "c0b3bbce-977c-42a9-afcb-dabdfc717c97",
+      "oracle_text": "Flying, trample\nWhenever a Dragon you control attacks, it gains double strike until end of turn.",
+      "power": "6",
+      "set": "tdc",
+      "set_type": "commander",
+      "toughness": "4",
+      "type_line": "Legendary Creature — Dragon"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "42ce2d7f-5924-47c0-b5ed-dacf9f9617a0",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Authority of the Consuls",
+      "object": "card",
+      "oracle_id": "55f3c721-e13a-406e-bc8e-d6cdc91ac477",
+      "oracle_text": "Creatures your opponents control enter tapped.\nWhenever a creature an opponent controls enters, you gain 1 life.",
+      "set": "fdn",
+      "set_type": "core",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "42d7ca7b-c983-40fd-ad57-59f6972bb375",
+      "keywords": [
+        "Storied"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}{R}",
+      "name": "Balin, Loremaster",
+      "object": "card",
+      "oracle_id": "0d420e41-43e9-41d6-832c-5a9f410c994e",
+      "oracle_text": "Storied (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\nWhenever Balin or another Dwarf you control enters, you may discard your hand. Draw X cards, where X is the number of cards discarded this way. If you have an enduring story, Balin deals X damage to each opponent.",
+      "power": "4",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "4",
+      "type_line": "Legendary Creature — Dwarf Bard"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "d53c7e49-745d-48ba-bc50-240472a4f039",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{W}",
+      "name": "Banishing Light",
+      "object": "card",
+      "oracle_id": "f28b21a6-f7ce-437a-8c5b-0423cb55cefb",
+      "oracle_text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+      "set": "hoc",
+      "set_type": "eternal",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "647c2269-bdc7-4455-9158-73abbff6e50e",
+      "keywords": [],
+      "layout": "class",
+      "mana_cost": "{R}",
+      "name": "Barbarian Class",
+      "object": "card",
+      "oracle_id": "59faa1b9-17aa-4f2c-a8f8-17ab50392b36",
+      "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nIf you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.\n{1}{R}: Level 2\nWhenever you roll one or more dice, target creature you control gets +2/+0 and gains menace until end of turn.\n{2}{R}: Level 3\nCreatures you control have haste.",
+      "set": "afr",
+      "set_type": "expansion",
+      "type_line": "Enchantment — Class"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "7b36fba7-71f7-4b7f-bde5-b3a9752ad21c",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}",
+      "name": "Basilisk Collar",
+      "object": "card",
+      "oracle_id": "f5f4dd28-f4ae-4d39-b9b8-6ebfd63c93fe",
+      "oracle_text": "Equipped creature has deathtouch and lifelink. (Any amount of damage it deals to a creature is enough to destroy it. Damage dealt by this creature also causes you to gain that much life.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "fdn",
+      "set_type": "core",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "1929cf4b-0d18-4f7d-a631-621a378ff015",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{G}",
+      "name": "Beast Within",
+      "object": "card",
+      "oracle_id": "7735eeba-693b-47e2-bd51-414379cf1016",
+      "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Beast creature token.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "ee88cc80-8fbf-451c-b2b8-09158426c26a",
+      "keywords": [
+        "Storied"
+      ],
+      "layout": "normal",
+      "mana_cost": "{4}{R/W}{R/W}",
+      "name": "Bifur, Melodic Rider",
+      "object": "card",
+      "oracle_id": "b8d563e4-e2bc-4e8b-8841-6655beff9138",
+      "oracle_text": "Storied (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\nWhenever Bifur enters or attacks, put a +1/+1 counter on target creature.\nAs long as you have an enduring story, if a triggered ability of a Dwarf you control triggers, that ability triggers an additional time.",
+      "power": "4",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "5",
+      "type_line": "Legendary Creature — Dwarf Bard"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "3383a939-4ab3-4546-9995-6c65cd3f4441",
+      "keywords": [
+        "Treasure"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}",
+      "name": "Big Score",
+      "object": "card",
+      "oracle_id": "a5cbd257-c836-493e-bb1a-76242619dea2",
+      "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards and create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "set": "msc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "91dbeac4-1c39-4a4f-84e7-1b71f7468c8f",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Bilbo's Ring",
+      "object": "card",
+      "oracle_id": "a7cc0f6b-6b17-4e76-b2a6-6a6ee2519b61",
+      "oracle_text": "During your turn, equipped creature has hexproof and can't be blocked.\nWhenever equipped creature attacks alone, you draw a card and you lose 1 life.\nEquip Halfling {1} ({1}: Attach to target Halfling you control. Equip only as a sorcery.)\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "ltr",
+      "set_type": "draft_innovation",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "240448cd-c308-49ae-9e4b-0c35adc59fba",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Blackblade Reforged",
+      "object": "card",
+      "oracle_id": "dca51281-fb21-45b6-beb4-1f13397caee2",
+      "oracle_text": "Equipped creature gets +1/+1 for each land you control.\nEquip legendary creature {3}\nEquip {7}",
+      "set": "dmc",
+      "set_type": "commander",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "31506792-d0ab-4c13-9ab8-6fa433220dbf",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Blacksmith's Skill",
+      "object": "card",
+      "oracle_id": "5c5b308c-07d5-422a-8b45-b8b19cb967ca",
+      "oracle_text": "Target permanent gains hexproof and indestructible until end of turn. If it's an artifact creature, it gets +2/+2 until end of turn.",
+      "set": "mh2",
+      "set_type": "draft_innovation",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "d0ca6a34-724f-47bb-b12d-c4998ffc3bf7",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Blade of Selves",
+      "object": "card",
+      "oracle_id": "9c329f3d-4d0a-4012-8aa6-92afdd120a52",
+      "oracle_text": "Equipped creature has myriad. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\nEquip {4}",
+      "set": "tdc",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "card_faces": [
+        {
+          "mana_cost": "{W}",
+          "name": "Bofur, Reliable Guardian",
+          "oracle_text": "Lifelink",
+          "power": "1",
+          "toughness": "1",
+          "type_line": "Legendary Creature — Dwarf Scout"
+        },
+        {
+          "mana_cost": "{1}{W}",
+          "name": "Concerted Care",
+          "oracle_text": "Target artifact or creature you control gains hexproof and indestructible until end of turn. (Then exile this card. You may cast the creature later from exile.)",
+          "type_line": "Instant — Adventure"
+        }
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "6b8e6435-7de4-41d5-bc7d-8e24c11897d0",
+      "keywords": [
+        "Lifelink"
+      ],
+      "layout": "adventure",
+      "mana_cost": "{W} // {1}{W}",
+      "name": "Bofur, Reliable Guardian // Concerted Care",
+      "object": "card",
+      "oracle_id": "8a0e35ac-6c03-4922-b3b4-e419419fe3d7",
+      "power": "1",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "1",
+      "type_line": "Legendary Creature — Dwarf Scout // Instant — Adventure"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "6e86ad39-2a90-466d-b188-056216429f4e",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}",
+      "name": "Brainstone",
+      "object": "card",
+      "oracle_id": "ffac1923-99d0-48e6-b1e7-168e5c324a80",
+      "oracle_text": "{2}, {T}, Sacrifice this artifact: Draw three cards, then put two cards from your hand on top of your library in any order.",
+      "set": "dsc",
+      "set_type": "commander",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "4c8ff6cd-e3ac-4024-aacb-86f7e1f43ba0",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Brave the Elements",
+      "object": "card",
+      "oracle_id": "9d73a51a-1c8e-40cd-8124-aeff406a0884",
+      "oracle_text": "Choose a color. White creatures you control gain protection from the chosen color until end of turn.",
+      "set": "c14",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "8a6439a6-288d-427e-b14b-a99e8ef8c5cd",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Brotherhood Regalia",
+      "object": "card",
+      "oracle_id": "d169738e-af0b-4488-a399-3aa1d1933aa1",
+      "oracle_text": "Equipped creature has ward {2}, is an Assassin in addition to its other types, and can't be blocked.\nEquip legendary creature {1}\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "acr",
+      "set_type": "draft_innovation",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "53e1eb00-412e-4c25-bc7b-6d074330fd97",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{R}{W}",
+      "name": "Bruenor Battlehammer",
+      "object": "card",
+      "oracle_id": "ea7de96f-db69-421d-a951-ffaeac140379",
+      "oracle_text": "Each creature you control gets +2/+0 for each Equipment attached to it.\nYou may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.",
+      "power": "5",
+      "set": "afr",
+      "set_type": "expansion",
+      "toughness": "3",
+      "type_line": "Legendary Creature — Dwarf Warrior"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "7ab1a074-9d92-4125-9200-84cd035f8f53",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Buried Ruin",
+      "object": "card",
+      "oracle_id": "3644f316-f9a3-46c9-9b1e-747f86cf4ead",
+      "oracle_text": "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.",
+      "set": "eoc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "374d7383-a1a7-4eea-91f7-290180e14cc9",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Buster Sword",
+      "object": "card",
+      "oracle_id": "5e060d58-4d6e-425c-b7d4-727669fcce5b",
+      "oracle_text": "Equipped creature gets +3/+2.\nWhenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.\nEquip {2}",
+      "set": "fin",
+      "set_type": "expansion",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "f82f8cab-5039-4e3a-a2ba-cbf829db80ed",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{R}{W}",
+      "name": "Cadric, Soul Kindler",
+      "object": "card",
+      "oracle_id": "739bbf44-9169-4749-abea-21c20823915f",
+      "oracle_text": "The \"legend rule\" doesn't apply to tokens you control.\nWhenever another nontoken legendary permanent you control enters, you may pay {1}. If you do, create a token that's a copy of it. That token gains haste. Sacrifice it at the beginning of the next end step.",
+      "power": "4",
+      "set": "dmc",
+      "set_type": "commander",
+      "toughness": "3",
+      "type_line": "Legendary Creature — Dwarf Wizard"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "6db2741d-2722-4eb7-b09d-0d81649c7ca2",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Carnelian Orb of Dragonkind",
+      "object": "card",
+      "oracle_id": "651c967c-8f71-4eb5-b22f-545e55ea050e",
+      "oracle_text": "{T}: Add {R}. If that mana is spent on a Dragon creature spell, it gains haste until end of turn.",
+      "set": "fdn",
+      "set_type": "core",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper"
+      ],
+      "id": "e65356e6-0ead-49fd-b069-be1ea9b1c105",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Cathedral of Serra",
+      "object": "card",
+      "oracle_id": "4b9922b9-c5b5-467e-8a5b-1e45e862194d",
+      "oracle_text": "White legendary creatures you control have \"bands with other legendary creatures.\" (Any legendary creatures can attack in a band as long as at least one has \"bands with other legendary creatures.\" Bands are blocked as a group. If at least two legendary creatures you control, one of which has \"bands with other legendary creatures,\" are blocking or being blocked by the same creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+      "set": "leg",
+      "set_type": "expansion",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "809ee8ad-1573-49e5-9e84-b7cdd29efcae",
+      "keywords": [
+        "Equip",
+        "Flash"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{W}",
+      "name": "Celestial Armor",
+      "object": "card",
+      "oracle_id": "4f1b68d7-7d16-4bb1-af5f-f1708b23ca73",
+      "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this Equipment enters, attach it to target creature you control. That creature gains hexproof and indestructible until end of turn.\nEquipped creature gets +2/+0 and has flying.\nEquip {3}{W} ({3}{W}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "fdn",
+      "set_type": "core",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "b829eace-9765-4e9a-939b-25b97baa8b76",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{R}{R}",
+      "name": "Chain Reaction",
+      "object": "card",
+      "oracle_id": "086b2564-9114-4ba2-94fd-b490f98f38a7",
+      "oracle_text": "Chain Reaction deals X damage to each creature, where X is the number of creatures on the battlefield.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "c6548a30-577a-47e7-aa6e-8f6db1f7b78e",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Champion's Helm",
+      "object": "card",
+      "oracle_id": "c01aafb8-3da5-4eb1-8731-2a223e747d63",
+      "oracle_text": "Equipped creature gets +2/+2.\nAs long as equipped creature is legendary, it has hexproof. (It can't be the target of spells or abilities your opponents control.)\nEquip {1}",
+      "set": "cmm",
+      "set_type": "masters",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "08219fbc-c155-4d1d-a08c-d2546c44bccc",
+      "keywords": [
+        "Flying",
+        "Haste"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{R}{R}",
+      "name": "Chaos Dragon",
+      "object": "card",
+      "oracle_id": "a04f46b4-b0b0-4aef-907f-1df1a2e261de",
+      "oracle_text": "Flying, haste\nThis creature attacks each combat if able.\nAt the beginning of combat on your turn, each player rolls a d20. If one or more opponents had the highest result, this creature can't attack those players or planeswalkers they control this combat.",
+      "power": "4",
+      "set": "clb",
+      "set_type": "draft_innovation",
+      "toughness": "4",
+      "type_line": "Creature — Dragon"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "ec93087a-5728-40e8-8625-a1d175d5252c",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Cinder Glade",
+      "object": "card",
+      "oracle_id": "dfac0258-e148-4d7d-8ded-fc2466d9caa6",
+      "oracle_text": "({T}: Add {R} or {G}.)\nThis land enters tapped unless you control two or more basic lands.",
+      "set": "msc",
+      "set_type": "commander",
+      "type_line": "Land — Mountain Forest"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "f70e40ea-2cec-4896-bc22-3281aadcffe3",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Clifftop Retreat",
+      "object": "card",
+      "oracle_id": "d7faa3c8-46cf-46b2-bfa4-89000307cf18",
+      "oracle_text": "This land enters tapped unless you control a Mountain or a Plains.\n{T}: Add {R} or {W}.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "6dc0c976-26d2-40c9-a571-c370e9139d1d",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Cloudshift",
+      "object": "card",
+      "oracle_id": "6879f5ce-7a1b-4606-bad1-885779b0d456",
+      "oracle_text": "Exile target creature you control, then return that card to the battlefield under your control.",
+      "set": "tle",
+      "set_type": "eternal",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "db1cadc7-f79e-4cc9-855b-68cb1ef25d5f",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{G}",
+      "name": "Colossal Majesty",
+      "object": "card",
+      "oracle_id": "cac95494-0db0-4bec-8665-998431a6f76b",
+      "oracle_text": "At the beginning of your upkeep, if you control a creature with power 4 or greater, draw a card.",
+      "set": "clu",
+      "set_type": "draft_innovation",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "a73297d2-580c-4174-a427-265f6916d09f",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Command Tower",
+      "object": "card",
+      "oracle_id": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+      "oracle_text": "{T}: Add one mana of any color in your commander's color identity.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "19992dbd-7a6a-43d3-b1db-01716b2eed27",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}",
+      "name": "Commander's Plate",
+      "object": "card",
+      "oracle_id": "cae166de-e681-40a0-83a8-3c17cf40e2fc",
+      "oracle_text": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.\nEquip commander {3}\nEquip {5}",
+      "set": "cmr",
+      "set_type": "draft_innovation",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "a145fe99-1cca-45c6-aa7e-ec5d8a7bcd13",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Commander's Sphere",
+      "object": "card",
+      "oracle_id": "0b67c4e2-f88b-4e01-85a1-9d5f5b8db13b",
+      "oracle_text": "{T}: Add one mana of any color in your commander's color identity.\nSacrifice this artifact: Draw a card.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "8aa4eacb-48d8-49a1-90dd-042f3f1f75bb",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Component Pouch",
+      "object": "card",
+      "oracle_id": "4bb1863e-50f3-4e08-884e-1f58ee55817f",
+      "oracle_text": "{T}, Remove a component counter from this artifact: Add two mana of different colors.\n{T}: Roll a d20.\n1—9 | Put a component counter on this artifact.\n10—20 | Put two component counters on this artifact.",
+      "set": "afc",
+      "set_type": "commander",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "9312821a-2059-4f44-9b20-c9522b827e38",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Cori Mountain Monastery",
+      "object": "card",
+      "oracle_id": "35c60b66-8c85-432e-90fe-99c19d21ed15",
+      "oracle_text": "This land enters tapped unless you control a Plains or an Island.\n{T}: Add {R}.\n{3}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card.",
+      "set": "tdm",
+      "set_type": "expansion",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper"
+      ],
+      "id": "257a5ae9-f754-4c45-a47d-5196f1b625b7",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Crucible of the Spirit Dragon",
+      "object": "card",
+      "oracle_id": "ecfbebc9-7fc7-474e-8c59-8ede800e082e",
+      "oracle_text": "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{T}, Remove X storage counters from this land: Add X mana in any combination of colors. Spend this mana only to cast Dragon spells or activate abilities of Dragons.",
+      "set": "afc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "a78f5d3f-74d6-4ec1-89c4-e24639d3f4ba",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{G}",
+      "name": "Cultivate",
+      "object": "card",
+      "oracle_id": "8b755881-a72d-4e21-a369-d2924eb4585a",
+      "oracle_text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "e3fb0104-3a31-41fd-be98-af4656b43f8c",
+      "keywords": [
+        "Indestructible",
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Darksteel Plate",
+      "object": "card",
+      "oracle_id": "b5b4cf54-ed5e-42d0-9d98-5fec76b0b0b8",
+      "oracle_text": "Indestructible\nEquipped creature has indestructible.\nEquip {2}",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "f939dac5-ad71-4163-adde-4f435412477c",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Defense Grid",
+      "object": "card",
+      "oracle_id": "22ba474e-f6e6-450d-a4cf-0739f0b51079",
+      "oracle_text": "Each spell costs {3} more to cast except during its controller's turn.",
+      "set": "9ed",
+      "set_type": "core",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "592f3a92-787e-4180-9d0b-06c973ce8975",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{R}{W}",
+      "name": "Depala, Pilot Exemplar",
+      "object": "card",
+      "oracle_id": "cc913f28-18ef-485e-8d2b-ae0115523020",
+      "oracle_text": "Other Dwarves you control get +1/+1.\nEach Vehicle you control gets +1/+1 as long as it's a creature.\nWhenever Depala becomes tapped, you may pay {X}. If you do, reveal the top X cards of your library, put all Dwarf and Vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order.",
+      "power": "3",
+      "set": "kld",
+      "set_type": "expansion",
+      "toughness": "3",
+      "type_line": "Legendary Creature — Dwarf Pilot"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper"
+      ],
+      "id": "c74e13eb-6f82-4db1-9d0d-8310f48d9f6d",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Desert",
+      "object": "card",
+      "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+      "oracle_text": "{T}: Add {C}.\n{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+      "set": "afc",
+      "set_type": "commander",
+      "type_line": "Land — Desert"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "39ac7ad0-e570-4209-988c-7c0f9b9d2004",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{R}",
+      "name": "Dragon Tempest",
+      "object": "card",
+      "oracle_id": "b9bacb46-fd1d-459b-81c2-d7d08fe73848",
+      "oracle_text": "Whenever a creature you control with flying enters, it gains haste until end of turn.\nWhenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.",
+      "set": "tdc",
+      "set_type": "commander",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "3ee80876-6e87-46c4-a6fd-ff6752db3032",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Dragon's Hoard",
+      "object": "card",
+      "oracle_id": "8cf77dc4-763b-41b7-a5da-0ef2734f08e6",
+      "oracle_text": "Whenever a Dragon you control enters, put a gold counter on this artifact.\n{T}, Remove a gold counter from this artifact: Draw a card.\n{T}: Add one mana of any color.",
+      "set": "tdc",
+      "set_type": "commander",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "9f6e43a7-84b9-4e89-bfe1-442d08df34d8",
+      "keywords": [
+        "Trample"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}{G}",
+      "name": "Dragonborn Champion",
+      "object": "card",
+      "oracle_id": "9e51ccf9-d55d-4231-8ff5-ef3ca1485c8d",
+      "oracle_text": "Trample\nWhenever a source you control deals 5 or more damage to a player, draw a card.",
+      "power": "5",
+      "set": "afc",
+      "set_type": "commander",
+      "toughness": "3",
+      "type_line": "Creature — Dragon Warrior"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "8659789c-6a2c-439f-a348-b9b1b06c55b8",
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}{R}",
+      "name": "Dragonhawk, Fate's Tempest",
+      "object": "card",
+      "oracle_id": "f7f435bc-1716-4412-9505-a1f2f2d83d08",
+      "oracle_text": "Flying\nWhenever Dragonhawk enters or attacks, exile the top X cards of your library, where X is the number of creatures you control with power 4 or greater. You may play those cards until your next end step. At the beginning of your next end step, Dragonhawk deals 2 damage to each opponent for each of those cards that are still exiled.",
+      "power": "5",
+      "set": "blb",
+      "set_type": "expansion",
+      "toughness": "5",
+      "type_line": "Legendary Creature — Bird Dragon"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "be6fa0dc-74e7-4fad-9bdd-8e986612577a",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{R}",
+      "name": "Dragonlord's Servant",
+      "object": "card",
+      "oracle_id": "faf81ae0-0b35-45ef-a50d-6cecf0c0eeeb",
+      "oracle_text": "Dragon spells you cast cost {1} less to cast.",
+      "power": "1",
+      "set": "tdc",
+      "set_type": "commander",
+      "toughness": "3",
+      "type_line": "Creature — Goblin Shaman"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "a485edea-07cd-48dd-97e7-daeba85553d6",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{R}",
+      "name": "Dragonmaster Outcast",
+      "object": "card",
+      "oracle_id": "b6fb79c3-cd32-4045-8177-e52841eea65b",
+      "oracle_text": "At the beginning of your upkeep, if you control six or more lands, create a 5/5 red Dragon creature token with flying.",
+      "power": "1",
+      "set": "tdc",
+      "set_type": "commander",
+      "toughness": "1",
+      "type_line": "Creature — Human Shaman"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "7b0a2799-197e-4d61-ab23-67d974458a05",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{R}{R}",
+      "name": "Dragonspeaker Shaman",
+      "object": "card",
+      "oracle_id": "6a29f36b-7911-4d84-a3ae-546b131d5159",
+      "oracle_text": "Dragon spells you cast cost {2} less to cast.",
+      "power": "2",
+      "set": "afc",
+      "set_type": "commander",
+      "toughness": "2",
+      "type_line": "Creature — Human Barbarian Shaman"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "096c2b28-3e29-4c27-998d-51bff0ba96c5",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{3}{G}",
+      "name": "Druid of Purification",
+      "object": "card",
+      "oracle_id": "5bb32efd-9e58-4021-bbda-4ffccfa1d601",
+      "oracle_text": "When this creature enters, starting with you, each player may choose an artifact or enchantment you don't control. Destroy each permanent chosen this way.",
+      "power": "2",
+      "set": "afc",
+      "set_type": "commander",
+      "toughness": "3",
+      "type_line": "Creature — Human Druid"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "a55e7048-4532-443b-9480-a139069ecf0a",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{R/W}",
+      "name": "Duergar Hedge-Mage",
+      "object": "card",
+      "oracle_id": "ecb2fd58-b880-4d9e-93cb-c4d2b28233c9",
+      "oracle_text": "When this creature enters, if you control two or more Mountains, you may destroy target artifact.\nWhen this creature enters, if you control two or more Plains, you may destroy target enchantment.",
+      "power": "2",
+      "set": "moc",
+      "set_type": "commander",
+      "toughness": "2",
+      "type_line": "Creature — Dwarf Shaman"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "e97983b9-6c93-41ce-8deb-ac08811a0834",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{R/W}",
+      "name": "Duergar Mine-Captain",
+      "object": "card",
+      "oracle_id": "3ac276ca-91d5-4c7d-a355-e56c67ac3ba9",
+      "oracle_text": "{1}{R/W}, {Q}: Attacking creatures get +1/+0 until end of turn. ({Q} is the untap symbol.)",
+      "power": "2",
+      "set": "eve",
+      "set_type": "expansion",
+      "toughness": "1",
+      "type_line": "Creature — Dwarf Soldier"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "196d9287-a37d-4b27-a83b-a5489a54f081",
+      "keywords": [
+        "First strike"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{R/W}",
+      "name": "Dwalin, Weaponmaster",
+      "object": "card",
+      "oracle_id": "cee583b7-7cc3-40ea-a227-b760839ec291",
+      "oracle_text": "First strike\nWhenever Dwalin enters or attacks, put a hone counter on each Equipment you control. (Each hone counter on an Equipment grants +1/+0 to equipped creature.)",
+      "power": "2",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "1",
+      "type_line": "Legendary Creature — Dwarf Warrior"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "bd0f0415-43af-4f5d-8999-853c5d42780d",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{R}",
+      "name": "Dwarven Mauler",
+      "object": "card",
+      "oracle_id": "70538676-2ffb-4cad-827e-b55e81088678",
+      "oracle_text": "Equip abilities you activate that target this creature cost {2} less to activate.",
+      "power": "2",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "1",
+      "type_line": "Creature — Dwarf Warrior"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "5c83074d-0c9b-4b58-94ca-d75240485579",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Dwarven Mine",
+      "object": "card",
+      "oracle_id": "74ed0bd3-ac31-41a4-8220-d8e7c8c1c437",
+      "oracle_text": "({T}: Add {R}.)\nThis land enters tapped unless you control three or more other Mountains.\nWhen this land enters untapped, create a 1/1 red Dwarf creature token.",
+      "set": "eld",
+      "set_type": "expansion",
+      "type_line": "Land — Mountain"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "1f9a61a1-454e-4d5b-a6dd-1a79fe9dedf3",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Dwarven Provisioner",
+      "object": "card",
+      "oracle_id": "8fcab221-8737-4357-b8ee-bad9421739a3",
+      "oracle_text": "{3}{W}: Creatures you control get +1/+1 until end of turn.",
+      "power": "2",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Creature — Dwarf Citizen"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "6a15d274-85b4-4f3c-b502-f6dfe7db4d37",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Dwarven Recruiter",
+      "object": "card",
+      "oracle_id": "d047a819-5196-4a16-8d67-a4edaf6fdef0",
+      "oracle_text": "When this creature enters, search your library for any number of Dwarf cards, reveal them, then shuffle and put those cards on top in any order.",
+      "power": "2",
+      "set": "ody",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Creature — Dwarf"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "077d33bb-41bf-440d-939b-67ab5aacb092",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Dwarven Vigilantes",
+      "object": "card",
+      "oracle_id": "b49baf80-237c-41ee-8a22-2b6a68a313e7",
+      "oracle_text": "Whenever this creature attacks and isn't blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn.",
+      "power": "2",
+      "set": "vis",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Creature — Dwarf"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "7112e460-9160-4535-ad94-93f1f4ac04cf",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Dáin Ironfoot",
+      "object": "card",
+      "oracle_id": "9924c189-3c82-431a-b570-7805b2a406f0",
+      "oracle_text": "When Dáin enters, create a colorless Equipment artifact token named Axe with \"Equipped creature gets +1/+0\" and equip {2}. When you do, attach it to target creature you control.\nWhenever Dáin attacks, each equipped attacking creature gains double strike until end of turn.",
+      "power": "1",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "4",
+      "type_line": "Legendary Creature — Dwarf Warrior"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "f0c5ea58-c6b0-4cf0-bc5e-45c9aa780b91",
+      "keywords": [
+        "Vigilance",
+        "Haste"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}{W}",
+      "name": "Dáin of the Ancient Halls",
+      "object": "card",
+      "oracle_id": "84702796-389a-4d7b-804b-de6ebd80a883",
+      "oracle_text": "Vigilance, haste\nWhenever Dáin attacks, he deals damage equal to the number of Dwarves you control to each opponent.",
+      "power": "4",
+      "set": "hoc",
+      "set_type": "eternal",
+      "toughness": "5",
+      "type_line": "Legendary Creature — Dwarf Noble"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "36db4405-8589-481f-b627-f26087488337",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{R}{W}",
+      "name": "Dáin's Company",
+      "object": "card",
+      "oracle_id": "ae03782f-8f05-4ce2-a049-005b1b688faf",
+      "oracle_text": "This creature has lifelink as long as you control another Dwarf.\nWhen this creature enters, look at the top four cards of your library. You may reveal a Dwarf or Equipment card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "power": "2",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Creature — Dwarf Warrior"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "99d27749-d16c-45e9-accc-6a01351c17f9",
+      "keywords": [
+        "Vigilance",
+        "Storied"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Dáin, Lord of the Iron Hills",
+      "object": "card",
+      "oracle_id": "5b79b68a-db71-4638-824e-ab89b1716c86",
+      "oracle_text": "Vigilance\nStoried (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\nAs long as you have an enduring story, creatures can't attack you unless their controller pays {1} for each of those creatures.",
+      "power": "2",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Legendary Creature — Dwarf Noble"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "c168a37c-1e51-42c8-b04c-3f0ecae01666",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Dúnedain Blade",
+      "object": "card",
+      "oracle_id": "4b418846-6426-448a-b4cb-ce631e0a99a2",
+      "oracle_text": "Equipped creature gets +2/+1.\nEquip Human {1}\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "hoc",
+      "set_type": "eternal",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "bfedfd30-8075-429e-a0fa-4919920c8632",
+      "keywords": [
+        "Flying",
+        "Trample"
+      ],
+      "layout": "normal",
+      "mana_cost": "{14}{G}",
+      "name": "Earthquake Dragon",
+      "object": "card",
+      "oracle_id": "1903200d-0350-48a9-ac7c-b851f7df647f",
+      "oracle_text": "This spell costs {X} less to cast, where X is the total mana value of Dragons you control.\nFlying, trample\n{2}{G}, Sacrifice a land: Return this card from your graveyard to your hand.",
+      "power": "10",
+      "set": "clb",
+      "set_type": "draft_innovation",
+      "toughness": "10",
+      "type_line": "Creature — Elemental Dragon"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "4ba9f15f-00d2-4797-9228-91b320e85705",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{W}",
+      "name": "Eerie Interlude",
+      "object": "card",
+      "oracle_id": "0634091a-a74c-4cea-b6d1-7324a725554a",
+      "oracle_text": "Exile any number of target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.",
+      "set": "khc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "5ed2d72f-f1cf-45a7-adf7-969f531721ce",
+      "keywords": [
+        "Trample"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{R}",
+      "name": "Electrostatic Infantry",
+      "object": "card",
+      "oracle_id": "ba8883fc-db24-4c3d-ae36-05085089c9cc",
+      "oracle_text": "Trample\nWhenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature.",
+      "power": "1",
+      "set": "dmu",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Creature — Dwarf Wizard"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "aaae15dd-11b6-4421-99e9-365c7fe4a5d6",
+      "keywords": [
+        "Equip",
+        "Flash"
+      ],
+      "layout": "normal",
+      "mana_cost": "{4}{R}{R}",
+      "name": "Embercleave",
+      "object": "card",
+      "oracle_id": "4d6120d6-fcce-40bc-9fc6-e1f5beb6c728",
+      "oracle_text": "Flash\nThis spell costs {1} less to cast for each attacking creature you control.\nWhen Embercleave enters, attach it to target creature you control.\nEquipped creature gets +1/+1 and has double strike and trample.\nEquip {3}",
+      "set": "eld",
+      "set_type": "expansion",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "552730c5-e3a6-468f-91b2-82c272dda400",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{R}",
+      "name": "Erebor Flamesmith",
+      "object": "card",
+      "oracle_id": "6eb93545-a1a6-4447-82c5-421d8e9f023d",
+      "oracle_text": "Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent.",
+      "power": "2",
+      "set": "ltr",
+      "set_type": "draft_innovation",
+      "toughness": "1",
+      "type_line": "Creature — Dwarf Artificer"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "fd0e8a82-0201-483e-a976-5f29764b35a4",
+      "keywords": [
+        "Enchant"
+      ],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Ethereal Armor",
+      "object": "card",
+      "oracle_id": "dbba75f5-2404-4bd5-982b-f6c4effa5316",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each enchantment you control and has first strike.",
+      "set": "dsk",
+      "set_type": "expansion",
+      "type_line": "Enchantment — Aura"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "26dbf574-3193-413e-a982-4b9d27dafaf5",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{12}",
+      "name": "Excalibur, Sword of Eden",
+      "object": "card",
+      "oracle_id": "9fb6bd72-031b-40a1-83c5-8a1c82f84e12",
+      "oracle_text": "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control. (Artifacts, legendaries, and Sagas are historic.)\nEquipped creature gets +10/+0 and has vigilance.\nEquip legendary creature {2}",
+      "set": "acr",
+      "set_type": "draft_innovation",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "0a4a51a3-fb8b-4611-8f94-fbcab547423c",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Exotic Orchard",
+      "object": "card",
+      "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+      "oracle_text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "ab9dbf0b-2c1d-463c-b675-ff711c282e56",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{G}",
+      "name": "Explore",
+      "object": "card",
+      "oracle_id": "b8f566ea-8283-4afa-9ac8-737e26419283",
+      "oracle_text": "You may play an additional land this turn.\nDraw a card.",
+      "set": "tle",
+      "set_type": "eternal",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "73148b3b-73d3-4f57-8b67-1e91fbe112b9",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Feat of Resistance",
+      "object": "card",
+      "oracle_id": "2038f505-7b03-4c63-bc44-c5139729dd05",
+      "oracle_text": "Put a +1/+1 counter on target creature you control. It gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)",
+      "set": "m21",
+      "set_type": "core",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "484fbce6-71bd-40eb-a71b-86958a094708",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Fireshrieker",
+      "object": "card",
+      "oracle_id": "a02e1ca7-23c5-41e3-a744-72fc9e9dd8ba",
+      "oracle_text": "Equipped creature has double strike. (It deals both first-strike and regular combat damage.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "fdn",
+      "set_type": "core",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "2570fb88-358f-4f36-87e3-d8375824d126",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Forebear's Blade",
+      "object": "card",
+      "oracle_id": "f9af02f3-6ab1-469c-9d37-e8f6fa9608c4",
+      "oracle_text": "Equipped creature gets +3/+0 and has vigilance and trample.\nWhenever equipped creature dies, attach this Equipment to target creature you control.\nEquip {3}",
+      "set": "cmm",
+      "set_type": "masters",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "2e781bfd-f8cb-4d20-b977-4359f3a21311",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Forest",
+      "object": "card",
+      "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "oracle_text": "({T}: Add {G}.)",
+      "set": "mdd",
+      "set_type": "expansion",
+      "type_line": "Basic Land — Forest"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "56274b88-6e3f-4538-bb0c-eb5e52a58ef3",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{W}",
+      "name": "Forge Anew",
+      "object": "card",
+      "oracle_id": "4df579df-fdbb-418a-af2d-709e140ee569",
+      "oracle_text": "When this enchantment enters, return target Equipment card from your graveyard to the battlefield.\nDuring your turn, you may activate equip abilities any time you could cast an instant.\nYou may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns.",
+      "set": "ltr",
+      "set_type": "draft_innovation",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "83d1b37c-a8c6-4690-8701-3395397711e7",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Frodo, Determined Hero",
+      "object": "card",
+      "oracle_id": "ae50be07-c8bc-45db-b47d-701c5d9ee633",
+      "oracle_text": "Whenever Frodo enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to Frodo.\nDuring your turn, prevent all damage that would be dealt to Frodo.",
+      "power": "2",
+      "set": "ltr",
+      "set_type": "draft_innovation",
+      "toughness": "2",
+      "type_line": "Legendary Creature — Halfling Warrior"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "be47f44a-ff02-40a3-afe4-b57071eb75d6",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Furycalm Snarl",
+      "object": "card",
+      "oracle_id": "651dea9c-2375-4e44-8e65-ba8e40f0c0ef",
+      "oracle_text": "As this land enters, you may reveal a Mountain or Plains card from your hand. If you don't, this land enters tapped.\n{T}: Add {R} or {W}.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "e1d12200-ae0b-4155-9853-3ffaf490c84c",
+      "keywords": [
+        "Haste"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Fíli and Kíli, Joyous",
+      "object": "card",
+      "oracle_id": "392f6cd3-3895-42b3-8bb9-6b0c6a689a29",
+      "oracle_text": "Haste\n{T}: Add {R}{R}. Spend this mana only to cast Dwarf, Equipment, and Saga spells.",
+      "power": "3",
+      "set": "hoc",
+      "set_type": "eternal",
+      "toughness": "3",
+      "type_line": "Legendary Creature — Dwarf Bard"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "b02142f3-5e55-40dc-a02c-9113fb7d763c",
+      "keywords": [
+        "Storied"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{W}",
+      "name": "Fíli the Pathfinder",
+      "object": "card",
+      "oracle_id": "c91c7d6b-a502-4b66-9509-3c1eda00e763",
+      "oracle_text": "Storied (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\nAs long as you have an enduring story, creatures you control get +1/+1.\nWhenever Fíli or another nontoken Dwarf you control enters, create a 2/2 red Dwarf creature token.",
+      "power": "2",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Legendary Creature — Dwarf Scout"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "2a84a604-7b05-4716-bcd8-40d2acdb76e8",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Game Trail",
+      "object": "card",
+      "oracle_id": "00de57d2-7cb6-4337-9bc6-f6711e4dfabf",
+      "oracle_text": "As this land enters, you may reveal a Mountain or Forest card from your hand. If you don't, this land enters tapped.\n{T}: Add {R} or {G}.",
+      "set": "mkc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "b58c4033-f764-42f6-966f-b7202a2babbf",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{G}",
+      "name": "Garruk's Uprising",
+      "object": "card",
+      "oracle_id": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+      "oracle_text": "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.\nCreatures you control have trample. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever a creature you control with power 4 or greater enters, draw a card.",
+      "set": "ecc",
+      "set_type": "commander",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "c3f9b454-97e9-4c77-b37a-e974221ae385",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{W}",
+      "name": "Generous Gift",
+      "object": "card",
+      "oracle_id": "fae37e28-e137-4177-b973-fa8b4dd8f409",
+      "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Elephant creature token.",
+      "set": "msc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "f724dde1-84b0-4e3b-a9b8-44cd22bb9f79",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{5}",
+      "name": "Genji Glove",
+      "object": "card",
+      "oracle_id": "8242cd78-6675-43b5-8924-0a88c3aa6f76",
+      "oracle_text": "Equipped creature has double strike.\nWhenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.\nEquip {3}",
+      "set": "fin",
+      "set_type": "expansion",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "e1f723a8-0be9-4270-b451-a52d6b2fda4e",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{W}",
+      "name": "Ghostly Prison",
+      "object": "card",
+      "oracle_id": "e828b189-0e8f-43b8-b909-4c23e742e028",
+      "oracle_text": "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+      "set": "soc",
+      "set_type": "commander",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "5afc0319-9e17-4e81-a0b6-e76645bacb04",
+      "keywords": [
+        "Treasure",
+        "Double strike"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Gimli of the Glittering Caves",
+      "object": "card",
+      "oracle_id": "f6747295-d21d-40d7-bc70-baa4a37ae668",
+      "oracle_text": "Double strike\nWhenever another legendary creature you control enters, put a +1/+1 counter on Gimli.\nWhenever Gimli deals combat damage to a player, create a Treasure token.",
+      "power": "1",
+      "set": "ltc",
+      "set_type": "commander",
+      "toughness": "1",
+      "type_line": "Legendary Creature — Dwarf Warrior"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "mtgo",
+        "paper",
+        "arena"
+      ],
+      "id": "28b41c48-0715-49d9-98e5-e82b706da816",
+      "keywords": [
+        "Trample"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}",
+      "name": "Gimli, Counter of Kills",
+      "object": "card",
+      "oracle_id": "96ebcd8b-ae3c-47b0-b895-bfc9848713e5",
+      "oracle_text": "Trample\nWhenever a creature an opponent controls dies, Gimli deals 1 damage to that creature's controller.",
+      "power": "4",
+      "set": "ltr",
+      "set_type": "draft_innovation",
+      "toughness": "3",
+      "type_line": "Legendary Creature — Dwarf Warrior"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "6a7784de-a10d-4ce6-98a5-aaf3e85773b6",
+      "keywords": [
+        "Double strike"
+      ],
+      "layout": "normal",
+      "mana_cost": "{R}{W}",
+      "name": "Giott, King of the Dwarves",
+      "object": "card",
+      "oracle_id": "c629fa91-e13c-494b-a95f-a91b7c52035a",
+      "oracle_text": "Double strike\nWhenever Giott or another Dwarf you control enters and whenever an Equipment you control enters, you may discard a card. If you do, draw a card.",
+      "power": "1",
+      "set": "fin",
+      "set_type": "expansion",
+      "toughness": "1",
+      "type_line": "Legendary Creature — Dwarf Noble"
+    },
+    {
+      "card_faces": [
+        {
+          "mana_cost": "{3}{R}",
+          "name": "Glóin the Mighty",
+          "oracle_text": "At the beginning of your first main phase, add {R}{R}.",
+          "power": "4",
+          "toughness": "3",
+          "type_line": "Legendary Creature — Dwarf Warrior"
+        },
+        {
+          "mana_cost": "{2}{R}",
+          "name": "Easy Pickings",
+          "oracle_text": "Easy Pickings deals 1 damage to each creature your opponents control. (Then exile this card. You may cast the creature later from exile.)",
+          "type_line": "Sorcery — Adventure"
+        }
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "5793b8eb-2fc5-454d-8fa2-20346fef167a",
+      "keywords": [],
+      "layout": "adventure",
+      "mana_cost": "{3}{R} // {2}{R}",
+      "name": "Glóin the Mighty // Easy Pickings",
+      "object": "card",
+      "oracle_id": "6505a53b-00db-44c4-8eaa-09a1a01451a4",
+      "power": "4",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "3",
+      "type_line": "Legendary Creature — Dwarf Warrior // Sorcery — Adventure"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "mtgo",
+        "paper",
+        "arena"
+      ],
+      "id": "868a2aa7-bcaf-409b-8802-d00ee1f2ae77",
+      "keywords": [
+        "Goad",
+        "Treasure"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Glóin, Dwarf Emissary",
+      "object": "card",
+      "oracle_id": "29375a7a-af4e-46aa-8d1c-e8d22d3c0ea7",
+      "oracle_text": "Whenever you cast a historic spell, create a Treasure token. This ability triggers only once each turn. (Artifacts, legendaries, and Sagas are historic.)\n{T}, Sacrifice a Treasure: Goad target creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+      "power": "3",
+      "set": "ltr",
+      "set_type": "draft_innovation",
+      "toughness": "3",
+      "type_line": "Legendary Creature — Dwarf Advisor"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "633a3423-501d-4b22-95a6-743233be521e",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{R}{G}",
+      "name": "Goblin Anarchomancer",
+      "object": "card",
+      "oracle_id": "e9319f13-1f2b-429c-9d61-e58a3cbec86a",
+      "oracle_text": "Each spell you cast that's red or green costs {1} less to cast.",
+      "power": "2",
+      "set": "mh2",
+      "set_type": "draft_innovation",
+      "toughness": "2",
+      "type_line": "Creature — Goblin Shaman"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "138f0e49-71d5-4582-92be-797e753f0f42",
+      "keywords": [
+        "Scry"
+      ],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Gods Willing",
+      "object": "card",
+      "oracle_id": "48e603a2-b965-4fbc-ad57-4388bce5ac8b",
+      "oracle_text": "Target creature you control gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)\nScry 1.",
+      "set": "clu",
+      "set_type": "draft_innovation",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "dc098aae-3d9b-453b-a37e-e102f81a8311",
+      "keywords": [
+        "Treasure",
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Gold Pan",
+      "object": "card",
+      "oracle_id": "91415d12-b13d-4b5c-bb60-6ec6f4fdde6e",
+      "oracle_text": "When this Equipment enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nEquipped creature gets +1/+1.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "otj",
+      "set_type": "expansion",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "848c1951-90fa-4f01-9aed-76f1afcd9995",
+      "keywords": [
+        "Flying",
+        "Treasure",
+        "Haste"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}{R}",
+      "name": "Goldspan Dragon",
+      "object": "card",
+      "oracle_id": "716b3ea2-45b7-4a8f-af72-de7f4e510eff",
+      "oracle_text": "Flying, haste\nWhenever this creature attacks or becomes the target of a spell, create a Treasure token.\nTreasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\"",
+      "power": "4",
+      "set": "soc",
+      "set_type": "commander",
+      "toughness": "4",
+      "type_line": "Creature — Dragon"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "a241317d-2277-467e-a8f9-aa71c944e244",
+      "keywords": [
+        "Treasure",
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Goldvein Pick",
+      "object": "card",
+      "oracle_id": "c1624d10-8838-4af8-aea1-a96c0fe6fd6b",
+      "oracle_text": "Equipped creature gets +1/+1.\nWhenever equipped creature deals combat damage to a player, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "fdn",
+      "set_type": "core",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "184c985d-cb70-41a7-9f66-3506708b7e26",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{X}{G}",
+      "name": "Green Sun's Twilight",
+      "object": "card",
+      "oracle_id": "0221330a-3e7a-40aa-9c78-85c88a4c1a53",
+      "oracle_text": "Reveal the top X plus one cards of your library. Choose a creature card and/or a land card from among them. Put those cards into your hand and the rest on the bottom of your library in a random order. If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.",
+      "set": "one",
+      "set_type": "expansion",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "f19d2b68-1415-4a0c-bb68-cfacb611c4d2",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Gruul Turf",
+      "object": "card",
+      "oracle_id": "657243dd-e479-4f4b-99d2-09b55d833a35",
+      "oracle_text": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {R}{G}.",
+      "set": "ecc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "e77a8ac1-f40d-423e-a0b3-0a8e236a6c1e",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{4}",
+      "name": "Hammer of Nazahn",
+      "object": "card",
+      "oracle_id": "e3955573-3db5-490e-903e-65e0172a9202",
+      "oracle_text": "Whenever Hammer of Nazahn or another Equipment you control enters, you may attach that Equipment to target creature you control.\nEquipped creature gets +2/+0 and has indestructible.\nEquip {4}",
+      "set": "cmm",
+      "set_type": "masters",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "e7429a5b-5579-4c4e-89ff-ee7f43db37e4",
+      "keywords": [
+        "Myriad"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{W}",
+      "name": "Hammers of Moradin",
+      "object": "card",
+      "oracle_id": "97e260c9-3e78-402b-8d97-af4b515b278b",
+      "oracle_text": "Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\nWhenever this creature attacks, for each opponent, tap up to one target creature that player controls.",
+      "power": "3",
+      "set": "clb",
+      "set_type": "draft_innovation",
+      "toughness": "3",
+      "type_line": "Creature — Dwarf Cleric"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "d0c552da-874e-49eb-b221-47220b8b7786",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Haven of the Spirit Dragon",
+      "object": "card",
+      "oracle_id": "acc9c16a-5e72-43bd-87e1-56a16aa892f5",
+      "oracle_text": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a Dragon creature spell.\n{2}, {T}, Sacrifice this land: Return target Dragon creature card or Ugin planeswalker card from your graveyard to your hand.",
+      "set": "tdc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "713ceecc-a3b0-4734-87a8-c235923a8d92",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{4}",
+      "name": "Hedron Archive",
+      "object": "card",
+      "oracle_id": "32263baa-d3f0-463f-92b3-4e9938476add",
+      "oracle_text": "{T}: Add {C}{C}.\n{2}, {T}, Sacrifice this artifact: Draw two cards.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "70ffc71f-328d-421d-926b-6f2e45ffb812",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{4}",
+      "name": "Helm of the Host",
+      "object": "card",
+      "oracle_id": "83b43aba-bf9c-4da2-967d-9daa632e97d2",
+      "oracle_text": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste.\nEquip {5}",
+      "set": "msc",
+      "set_type": "commander",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "6f2fa911-5735-4ee2-828f-59dea6927b20",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Hero's Blade",
+      "object": "card",
+      "oracle_id": "e6bcd25d-39b6-4619-8a27-9f3d87f4a17b",
+      "oracle_text": "Equipped creature gets +3/+2.\nWhenever a legendary creature you control enters, you may attach this Equipment to it.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "msc",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "5b7c0d2d-7107-4599-8d49-c7c57d21e467",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Hero's Heirloom",
+      "object": "card",
+      "oracle_id": "f707dfb5-dfa9-471b-ac29-5435c30069cc",
+      "oracle_text": "Equipped creature gets +2/+1.\nAs long as equipped creature is legendary, it has trample and haste.\nEquip {2}",
+      "set": "dmu",
+      "set_type": "expansion",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "2ed6abbe-3ec0-48a9-94ad-e62660a63de0",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{G}",
+      "name": "Heroic Intervention",
+      "object": "card",
+      "oracle_id": "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27",
+      "oracle_text": "Permanents you control gain hexproof and indestructible until end of turn.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "2f4c5867-73c4-4e10-bbf5-6a69df879547",
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "mana_cost": "{4}{R}{R}",
+      "name": "Hoard-Smelter Dragon",
+      "object": "card",
+      "oracle_id": "cf9db2be-3c95-45a2-ab85-694e3bd3bf1d",
+      "oracle_text": "Flying\n{3}{R}: Destroy target artifact. This creature gets +X/+0 until end of turn, where X is that artifact's mana value.",
+      "power": "5",
+      "set": "afc",
+      "set_type": "commander",
+      "toughness": "5",
+      "type_line": "Creature — Dragon"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "275471e3-ded1-40ac-91ef-369dce5764d9",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Inventors' Fair",
+      "object": "card",
+      "oracle_id": "91d4a5fe-fd6d-4b14-a63f-61b4d0ecd9c4",
+      "oracle_text": "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.\n{T}: Add {C}.\n{4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.",
+      "set": "kld",
+      "set_type": "expansion",
+      "type_line": "Legendary Land"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "370e09c2-36c5-4662-8350-1db798afad3e",
+      "keywords": [
+        "Double strike"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Iron Hills Blacksmith",
+      "object": "card",
+      "oracle_id": "9febdfa8-8af2-4aba-b2e6-cb2baad7e02b",
+      "oracle_text": "Double strike\nWhen this creature enters, create a colorless Equipment artifact token named Axe with \"Equipped creature gets +1/+0\" and equip {2}.",
+      "power": "1",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "1",
+      "type_line": "Creature — Dwarf Artificer"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "761e1f77-5231-4008-829f-99650b429fb3",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{X}{R}{R}{G}",
+      "name": "Klauth's Will",
+      "object": "card",
+      "oracle_id": "639926c1-c4b4-4a49-b125-0e1b584c5bb8",
+      "oracle_text": "Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Breathe Flame — Klauth's Will deals X damage to each creature without flying.\n• Smash Relics — Destroy up to X target artifacts and/or enchantments.",
+      "set": "afc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "7f5cf828-17b2-4105-9a9a-ee0ab720c2ee",
+      "keywords": [
+        "Flying",
+        "Haste"
+      ],
+      "layout": "normal",
+      "mana_cost": "{5}{R}{G}",
+      "name": "Klauth, Unrivaled Ancient",
+      "object": "card",
+      "oracle_id": "8cefa5d6-5151-4e75-8b72-f210a4c751ea",
+      "oracle_text": "Flying, haste\nWhenever Klauth attacks, add X mana in any combination of colors, where X is the total power of attacking creatures. Spend this mana only to cast spells. Until end of turn, you don't lose this mana as steps and phases end.",
+      "power": "4",
+      "set": "afc",
+      "set_type": "commander",
+      "toughness": "4",
+      "type_line": "Legendary Creature — Dragon"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "arena"
+      ],
+      "id": "4e786d0e-d6bf-4c6b-b989-28ca1ed53e2e",
+      "keywords": [
+        "Enchant"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Knight's Pledge",
+      "object": "card",
+      "oracle_id": "63604320-68de-415e-b1f9-dd0f85c5d8a3",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2.",
+      "set": "oana",
+      "set_type": "starter",
+      "type_line": "Enchantment — Aura"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "22f68b53-0cf7-434d-9da5-1d18c0828a46",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{R}{W}",
+      "name": "Koll, the Forgemaster",
+      "object": "card",
+      "oracle_id": "344dc8b0-302a-4721-99b6-5a6626a349c1",
+      "oracle_text": "Whenever another nontoken creature you control dies, if it was enchanted or equipped, return it to its owner's hand.\nCreature tokens you control that are enchanted or equipped get +1/+1.",
+      "power": "2",
+      "set": "khm",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Legendary Creature — Dwarf Warrior"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "a4705327-ada6-4575-82fc-351e183d060e",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Kor Halberd",
+      "object": "card",
+      "oracle_id": "450e84c7-afbe-4b30-a3e9-1dff968a5200",
+      "oracle_text": "Equipped creature gets +1/+1 and has vigilance.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "mom",
+      "set_type": "expansion",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "1805532f-6d99-47d0-9529-5f5831a7fdc8",
+      "keywords": [
+        "Storied"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Kíli the Resourceful",
+      "object": "card",
+      "oracle_id": "840de40b-590e-4bf0-8d16-22b0eff61202",
+      "oracle_text": "Storied (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\nAs long as you have an enduring story, you may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.\nWhenever another Dwarf or Equipment you control enters, draw a card. This ability triggers only once each turn.",
+      "power": "1",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Legendary Creature — Dwarf Scout"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "659ef698-96ea-4fa9-b63c-0da93a2d1e78",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Lightning Greaves",
+      "object": "card",
+      "oracle_id": "ca204b66-8d0c-431a-8d34-282f7c2d17da",
+      "oracle_text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\nEquip {0}",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "3765610d-a0c1-4de9-a81b-ffa3eb06454b",
+      "keywords": [
+        "Scry"
+      ],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Loran's Escape",
+      "object": "card",
+      "oracle_id": "1a9048d6-f3fa-4f3b-9baa-35318177bc6e",
+      "oracle_text": "Target artifact or creature gains hexproof and indestructible until end of turn. Scry 1.",
+      "set": "bro",
+      "set_type": "expansion",
+      "type_line": "Instant"
+    },
+    {
+      "card_faces": [
+        {
+          "mana_cost": "{1}{R}{W}",
+          "name": "Lorehold Archivist",
+          "oracle_text": "First strike\nAt the beginning of your upkeep, if there are three or more artifact and/or creature cards in your graveyard, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+          "power": "3",
+          "toughness": "2",
+          "type_line": "Creature — Dwarf Artificer"
+        },
+        {
+          "mana_cost": "{2}{R}{W}",
+          "name": "Restore Relic",
+          "oracle_text": "Exile target artifact or creature card from your graveyard. Create a token that's a copy of it.",
+          "type_line": "Sorcery"
+        }
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "cb535433-f062-4c35-977e-2f896251b1d8",
+      "keywords": [
+        "First strike",
+        "Prepared"
+      ],
+      "layout": "prepare",
+      "mana_cost": "{1}{R}{W} // {2}{R}{W}",
+      "name": "Lorehold Archivist // Restore Relic",
+      "object": "card",
+      "oracle_id": "a371d035-488e-4b3d-81de-ee7859452c0e",
+      "power": "3",
+      "set": "soc",
+      "set_type": "commander",
+      "toughness": "2",
+      "type_line": "Creature — Dwarf Artificer // Sorcery"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "13eeff85-9e4a-46c9-841f-f3b1c556ef18",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Loxodon Warhammer",
+      "object": "card",
+      "oracle_id": "dba35ac5-7ad3-488a-a006-6b9a1d54eea5",
+      "oracle_text": "Equipped creature gets +3/+0 and has trample and lifelink.\nEquip {3}",
+      "set": "c21",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "079e6263-e54c-4899-a336-5315909b9322",
+      "keywords": [
+        "Treasure"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{R}",
+      "name": "Magda, Brazen Outlaw",
+      "object": "card",
+      "oracle_id": "3d268e48-3004-4384-bf52-e63243fb5e02",
+      "oracle_text": "Other Dwarves you control get +1/+0.\nWhenever a Dwarf you control becomes tapped, create a Treasure token.\nSacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle.",
+      "power": "2",
+      "set": "khm",
+      "set_type": "expansion",
+      "toughness": "1",
+      "type_line": "Legendary Creature — Dwarf Berserker"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "8a8945b4-d2e1-4779-9c33-a8b062637fa6",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{X}{R}{R}",
+      "name": "Magmaquake",
+      "object": "card",
+      "oracle_id": "a52037df-0be1-4c99-b9eb-b033157af203",
+      "oracle_text": "Magmaquake deals X damage to each creature without flying and each planeswalker.",
+      "set": "afc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "ba275c02-8581-46a0-9c7c-8baa0fdb4982",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Mask of Memory",
+      "object": "card",
+      "oracle_id": "d6b2c998-a226-426c-a40d-6e6007041bfe",
+      "oracle_text": "Whenever equipped creature deals combat damage to a player, you may draw two cards. If you do, discard a card.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "cmr",
+      "set_type": "draft_innovation",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "80b38b13-fc19-4ffc-8100-249f9eb8cca6",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}",
+      "name": "Masterwork of Ingenuity",
+      "object": "card",
+      "oracle_id": "35d458fb-dfdb-41e4-92e3-f0fd392e1c69",
+      "oracle_text": "You may have this Equipment enter as a copy of any Equipment on the battlefield.",
+      "set": "afc",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "e7624e84-93ce-4983-8624-ebc934cab67f",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Mirror Shield",
+      "object": "card",
+      "oracle_id": "57f2858e-5793-41fc-9bbb-1fdd3b99fe79",
+      "oracle_text": "Equipped creature gets +0/+2 and has hexproof and \"Whenever a creature with deathtouch blocks or becomes blocked by this creature, destroy that creature.\"\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "thb",
+      "set_type": "expansion",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "0fd1fc09-a09d-45e6-8a07-3a8a83b4e6ec",
+      "keywords": [
+        "Indestructible",
+        "Equip",
+        "Flash"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Mithril Coat",
+      "object": "card",
+      "oracle_id": "3dc364f3-3094-4660-80ca-9418588c7fde",
+      "oracle_text": "Flash\nIndestructible\nWhen Mithril Coat enters, attach it to target legendary creature you control.\nEquipped creature has indestructible.\nEquip {3}",
+      "set": "ltr",
+      "set_type": "draft_innovation",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "29208018-8079-44bc-b33b-21cda4709bf2",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Mossfire Valley",
+      "object": "card",
+      "oracle_id": "23bbd091-f6ff-4514-97aa-42c08164b4eb",
+      "oracle_text": "{1}, {T}: Add {R}{G}.",
+      "set": "tdc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "fbf2148a-e8d8-453f-9901-2941bf0d15d4",
+      "keywords": [
+        "Hideaway"
+      ],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Mosswort Bridge",
+      "object": "card",
+      "oracle_id": "7cb9e29f-835f-4155-a2a5-4b778866c773",
+      "oracle_text": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis land enters tapped.\n{T}: Add {G}.\n{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "85177bd7-6c50-48da-b692-ae5fe7bd357c",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Mountain",
+      "object": "card",
+      "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+      "oracle_text": "({T}: Add {R}.)",
+      "set": "mdd",
+      "set_type": "expansion",
+      "type_line": "Basic Land — Mountain"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper"
+      ],
+      "id": "314fd1d7-4bd8-4d95-b7c2-1aa6660ab88a",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Mountain Stronghold",
+      "object": "card",
+      "oracle_id": "af147bb6-aa46-4fc9-af96-de3740c19fd5",
+      "oracle_text": "Red legendary creatures you control have \"bands with other legendary creatures.\" (Any legendary creatures can attack in a band as long as at least one has \"bands with other legendary creatures.\" Bands are blocked as a group. If at least two legendary creatures you control, one of which has \"bands with other legendary creatures,\" are blocking or being blocked by the same creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)",
+      "set": "leg",
+      "set_type": "expansion",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "bc0de77a-c503-4000-9eb5-aa28a5e91082",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{4}",
+      "name": "Mystic Forge",
+      "object": "card",
+      "oracle_id": "994bc16d-fdc6-475c-96df-beeb4d5aa03e",
+      "oracle_text": "You may look at the top card of your library any time.\nYou may cast artifact spells and colorless spells from the top of your library.\n{T}, Pay 1 life: Exile the top card of your library.",
+      "set": "cmm",
+      "set_type": "masters",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "d25bbe18-709c-4ed3-a047-5578ecfaaba7",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{3}{W/P}{W/P}",
+      "name": "Norn's Annex",
+      "object": "card",
+      "oracle_id": "9a1fbe72-4a17-42be-8e23-d7d30a5e59c1",
+      "oracle_text": "({W/P} can be paid with either {W} or 2 life.)\nCreatures can't attack you or planeswalkers you control unless their controller pays {W/P} for each of those creatures.",
+      "set": "cmm",
+      "set_type": "masters",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "6db45698-9da9-4cea-b9bf-0f84ab276b51",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Open the Armory",
+      "object": "card",
+      "oracle_id": "2ecf7771-8061-4710-ad2e-80b092ae0b4b",
+      "oracle_text": "Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.",
+      "set": "cmr",
+      "set_type": "draft_innovation",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "f54f1c1d-6a22-43e9-a842-0a1ae25b323c",
+      "keywords": [
+        "Treasure",
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Orcrist, Goblin-cleaver",
+      "object": "card",
+      "oracle_id": "cc65821a-1893-4087-b461-35cf9fd26c71",
+      "oracle_text": "Equipped creature gets +2/+2 and has trample.\nWhenever equipped creature deals combat damage to a player, choose a creature type. Create a Treasure token for each creature you control of that type.\nEquip {3}",
+      "set": "hob",
+      "set_type": "expansion",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "911bd55d-00c7-4362-ba2d-eef0a9dadb6c",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{5}{W}{W}",
+      "name": "Ori, Plate Stacker",
+      "object": "card",
+      "oracle_id": "7fc9f7e3-5347-4ea1-9bec-9e04ed78d16a",
+      "oracle_text": "When Ori enters, destroy all artifacts and enchantments your opponents control. You gain 1 life for each permanent destroyed this way.",
+      "power": "3",
+      "set": "hoc",
+      "set_type": "eternal",
+      "toughness": "3",
+      "type_line": "Legendary Creature — Dwarf Bard"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "0da03224-c1af-438f-96c2-b0e41e1070b7",
+      "keywords": [
+        "Enchant"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Ossification",
+      "object": "card",
+      "oracle_id": "e29bfd62-286f-4982-813f-7086573c333b",
+      "oracle_text": "Enchant basic land you control\nWhen this Aura enters, exile target creature or planeswalker an opponent controls until this Aura leaves the battlefield.",
+      "set": "one",
+      "set_type": "expansion",
+      "type_line": "Enchantment — Aura"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "a9f75fce-f0a1-4dec-982d-a86925c6e9d4",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{3}{R}",
+      "name": "Outpost Siege",
+      "object": "card",
+      "oracle_id": "ebb24fc7-dc71-4712-8c2a-b5920f78e55d",
+      "oracle_text": "As this enchantment enters, choose Khans or Dragons.\n• Khans — At the beginning of your upkeep, exile the top card of your library. Until end of turn, you may play that card.\n• Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target.",
+      "set": "clb",
+      "set_type": "draft_innovation",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "537ea7e7-e8e8-4736-bdd9-1085f1a7c259",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Patchwork Banner",
+      "object": "card",
+      "oracle_id": "4fb00dbe-1f82-4ba6-b18c-97e816d10d3a",
+      "oracle_text": "As this artifact enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1.\n{T}: Add one mana of any color.",
+      "set": "msc",
+      "set_type": "commander",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "4ac05a29-0722-4d8b-80e9-a46c38491c14",
+      "keywords": [
+        "Scry"
+      ],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Path of Ancestry",
+      "object": "card",
+      "oracle_id": "b473e293-59e3-4e04-acf2-622604aeb25f",
+      "oracle_text": "This land enters tapped.\n{T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "card_faces": [
+        {
+          "mana_cost": "{R}{W}",
+          "name": "Path of Mettle",
+          "oracle_text": "When Path of Mettle enters, it deals 1 damage to each creature that doesn't have first strike, double strike, vigilance, or haste.\nWhenever you attack with at least two creatures that have first strike, double strike, vigilance, and/or haste, transform Path of Mettle.",
+          "type_line": "Legendary Enchantment"
+        },
+        {
+          "mana_cost": "",
+          "name": "Metzali, Tower of Triumph",
+          "oracle_text": "(Transforms from Path of Mettle.)\n{T}: Add one mana of any color.\n{1}{R}, {T}: Metzali deals 2 damage to each opponent.\n{2}{W}, {T}: Choose a creature at random that attacked this turn. Destroy that creature.",
+          "type_line": "Legendary Land"
+        }
+      ],
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "66d9d524-3611-48d9-86c9-48e509e8ae70",
+      "keywords": [
+        "Transform"
+      ],
+      "layout": "transform",
+      "name": "Path of Mettle // Metzali, Tower of Triumph",
+      "object": "card",
+      "oracle_id": "db9ea3f9-c723-422f-98cc-a3ef7ca2c290",
+      "set": "rix",
+      "set_type": "expansion",
+      "type_line": "Legendary Enchantment // Legendary Land"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "cba7cf86-a9e7-4022-bb46-d9b0f136f3ca",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Path to Exile",
+      "object": "card",
+      "oracle_id": "d683d985-9888-4d21-8b5f-69e69ce4a03b",
+      "oracle_text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "1225264f-b298-4b56-b208-c5da87bd6867",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Pearl Medallion",
+      "object": "card",
+      "oracle_id": "19015380-1332-4960-8cc6-0732009525a2",
+      "oracle_text": "White spells you cast cost {1} less to cast.",
+      "set": "mh3",
+      "set_type": "draft_innovation",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "09ac862f-0a51-44dd-b86f-9412b8218b13",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Plains",
+      "object": "card",
+      "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+      "oracle_text": "({T}: Add {W}.)",
+      "set": "mdd",
+      "set_type": "expansion",
+      "type_line": "Basic Land — Plains"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "mtgo"
+      ],
+      "id": "bb979a96-a57d-4fb5-8ebe-0bd398272abe",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Plateau",
+      "object": "card",
+      "oracle_id": "c7a15ca4-085f-4d92-8387-c3711c04c8fa",
+      "oracle_text": "({T}: Add {R} or {W}.)",
+      "set": "vma",
+      "set_type": "masters",
+      "type_line": "Land — Mountain Plains"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "efd85985-abc1-430a-9210-63109c90a82d",
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{W}",
+      "name": "Prismatic Strands",
+      "object": "card",
+      "oracle_id": "8e414ad6-ba19-44a1-a291-2e420734a6dd",
+      "oracle_text": "Prevent all damage that sources of the color of your choice would deal this turn.\nFlashback—Tap an untapped white creature you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "set": "c19",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "69beec98-c89c-4673-953c-8b3ef3d81560",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Quick-Draw Katana",
+      "object": "card",
+      "oracle_id": "604ef241-df8f-48f8-8680-f9ed77ff30ae",
+      "oracle_text": "During your turn, equipped creature gets +2/+0 and has first strike. (It deals combat damage before creatures without first strike.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "fdn",
+      "set_type": "core",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "25df36fa-faf2-462f-ac65-1d597ae0d124",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Radiant Summit",
+      "object": "card",
+      "oracle_id": "5dd0cc44-4647-4857-ad3b-22494099d08a",
+      "oracle_text": "({T}: Add {R} or {W}.)\nThis land enters tapped unless you control two or more basic lands.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Land — Mountain Plains"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "099c081d-06ae-4ca5-ab3b-f70d01509258",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{G}",
+      "name": "Rampant Growth",
+      "object": "card",
+      "oracle_id": "8539f295-5d58-4436-a73a-b9277c4c7795",
+      "oracle_text": "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "13caa07e-3b72-4ee2-92c6-f119d02341f9",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Reliquary Tower",
+      "object": "card",
+      "oracle_id": "c23e5b80-08d2-4e24-9908-fe2aa4f30f6f",
+      "oracle_text": "You have no maximum hand size.\n{T}: Add {C}.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "7e99f99a-68a1-4f35-853c-794630d313fc",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{G}",
+      "name": "Return to Nature",
+      "object": "card",
+      "oracle_id": "777b8ec4-a783-4297-96b7-4f200d0eb734",
+      "oracle_text": "Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Exile target card from a graveyard.",
+      "set": "moc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "90307dd6-196d-4d51-9b3f-6ff339882d31",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{R}{W}",
+      "name": "Reyav, Master Smith",
+      "object": "card",
+      "oracle_id": "d1fc2549-40d5-41c8-b3ab-07ea13e9381d",
+      "oracle_text": "Whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn.",
+      "power": "2",
+      "set": "cmr",
+      "set_type": "draft_innovation",
+      "toughness": "2",
+      "type_line": "Legendary Creature — Dwarf Artificer"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "c2a6453e-a373-44ec-807a-15c0c8b1af57",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{R}{G}",
+      "name": "Rhythm of the Wild",
+      "object": "card",
+      "oracle_id": "acfa77fd-3610-4f12-9c3c-bd860ce91700",
+      "oracle_text": "Creature spells you control can't be countered.\nNontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)",
+      "set": "rvr",
+      "set_type": "masters",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "89f51602-0ab8-4acd-9734-16ef05953970",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{R}",
+      "name": "Rile",
+      "object": "card",
+      "oracle_id": "0c4e0e46-77f1-4ff6-afbc-1a67feceedfb",
+      "oracle_text": "Rile deals 1 damage to target creature you control. That creature gains trample until end of turn.\nDraw a card.",
+      "set": "afc",
+      "set_type": "commander",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "efa9d2dc-b3b8-4475-bbfc-2db457ee4ffd",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{4}{G}{G}",
+      "name": "Rishkar's Expertise",
+      "object": "card",
+      "oracle_id": "97407cd0-2bd2-4074-94d3-4ec3d243fa78",
+      "oracle_text": "Draw cards equal to the greatest power among creatures you control.\nYou may cast a spell with mana value 5 or less from your hand without paying its mana cost.",
+      "set": "lcc",
+      "set_type": "commander",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "6bd21c9e-de16-4ee9-ae16-6e82b490109d",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Rugged Prairie",
+      "object": "card",
+      "oracle_id": "8e7641e1-e814-4d5a-9cb3-71ad2f4ceee8",
+      "oracle_text": "{T}: Add {C}.\n{R/W}, {T}: Add {R}{R}, {R}{W}, or {W}{W}.",
+      "set": "soc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "50027d69-8bb0-444c-8e9b-4c9afd91cbda",
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "mana_cost": "{4}{R}{G}",
+      "name": "Savage Ventmaw",
+      "object": "card",
+      "oracle_id": "f743d85f-754e-4e70-9907-af54acb9e8d4",
+      "oracle_text": "Flying\nWhenever this creature attacks, add {R}{R}{R}{G}{G}{G}. Until end of turn, you don't lose this mana as steps and phases end.",
+      "power": "4",
+      "set": "fdn",
+      "set_type": "core",
+      "toughness": "4",
+      "type_line": "Creature — Dragon"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "e6bd7225-b39f-4b3b-8c36-dbc2c09f6e50",
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}{R}{R}",
+      "name": "Scourge of Valkas",
+      "object": "card",
+      "oracle_id": "0a147009-a57c-4ac1-ab81-d8bd8b737631",
+      "oracle_text": "Flying\nWhenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.\n{R}: This creature gets +1/+0 until end of turn.",
+      "power": "4",
+      "set": "afc",
+      "set_type": "commander",
+      "toughness": "4",
+      "type_line": "Creature — Dragon"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "4ddf4e34-a1f9-4636-942d-0a08e9f94320",
+      "keywords": [
+        "Treasure"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Seize the Spoils",
+      "object": "card",
+      "oracle_id": "58f83528-9110-4895-b5ea-51b90af30a8d",
+      "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards and create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "set": "sos",
+      "set_type": "expansion",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "939c6e19-4b27-4023-bb9c-ae440f91e21c",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}",
+      "name": "Shadowspear",
+      "object": "card",
+      "oracle_id": "8b27326f-e7b8-4a4d-b589-df459246d19a",
+      "oracle_text": "Equipped creature gets +1/+1 and has trample and lifelink.\n{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.\nEquip {2}",
+      "set": "thb",
+      "set_type": "expansion",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "531da950-dc96-4050-94a8-e01b73ddd965",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Sigarda's Aid",
+      "object": "card",
+      "oracle_id": "4f5f2792-0cc4-4caa-b798-2ee9597f2524",
+      "oracle_text": "You may cast Aura and Equipment spells as though they had flash.\nWhenever an Equipment you control enters, you may attach it to target creature you control.",
+      "set": "cmr",
+      "set_type": "draft_innovation",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "1c2b13b1-31f0-4676-88a7-53f3a190e9a2",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Silence",
+      "object": "card",
+      "oracle_id": "8aed54cb-d1bb-45ad-adbe-38e55d84ff31",
+      "oracle_text": "Your opponents can't cast spells this turn.",
+      "set": "m14",
+      "set_type": "core",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper"
+      ],
+      "id": "49c85e36-de89-4fc0-8058-1eb5bf319c2d",
+      "keywords": [
+        "Equip",
+        "Flash"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Silver Shroud Costume",
+      "object": "card",
+      "oracle_id": "b40138c3-48bc-4825-ae48-5fea95304088",
+      "oracle_text": "Flash\nWhen this Equipment enters, attach it to target creature you control. That creature gains shroud until end of turn. (It can't be the target of spells or abilities.)\nEquipped creature can't be blocked.\nEquip {3}",
+      "set": "sld",
+      "set_type": "box",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "6ea1dbf2-f3fb-40c4-86df-cd2511d27088",
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}{R}",
+      "name": "Skyship Stalker",
+      "object": "card",
+      "oracle_id": "bece52d6-fc25-486a-9811-cfc3aeca285b",
+      "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.\n{R}: This creature gains first strike until end of turn.\n{R}: This creature gains haste until end of turn.",
+      "power": "3",
+      "set": "afc",
+      "set_type": "commander",
+      "toughness": "3",
+      "type_line": "Creature — Cat Dragon"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "fc817e07-c1f3-469f-9cf7-0945dea7400f",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}",
+      "name": "Sol Ring",
+      "object": "card",
+      "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+      "oracle_text": "{T}: Add {C}{C}.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "4c62dcfc-4bc8-4551-b3c7-9eec26be3362",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Spectator Seating",
+      "object": "card",
+      "oracle_id": "cf6d10ed-85c3-48f2-8ba0-2960e03b408b",
+      "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {R} or {W}.",
+      "set": "msc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "5c4e3031-ffc2-4d4d-a9f9-e85820059315",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{4}{W}",
+      "name": "Sphere of Safety",
+      "object": "card",
+      "oracle_id": "92f6c063-a740-4c3c-a60a-569fd298854d",
+      "oracle_text": "Creatures can't attack you or planeswalkers you control unless their controller pays {X} for each of those creatures, where X is the number of enchantments you control.",
+      "set": "dsc",
+      "set_type": "commander",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "48444c3e-2068-4961-a9cd-9398052e5bd6",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Spire Garden",
+      "object": "card",
+      "oracle_id": "45fe016e-1a09-410c-bbe3-4663ba06c5b7",
+      "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {R} or {G}.",
+      "set": "tmc",
+      "set_type": "eternal",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "8fbd18ce-0ac3-4b52-9cd0-0af7e0244207",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{W}",
+      "name": "Sram, Senior Edificer",
+      "object": "card",
+      "oracle_id": "7e00b0cd-d212-4604-ba07-da21f4fe00b0",
+      "oracle_text": "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card.",
+      "power": "2",
+      "set": "soc",
+      "set_type": "commander",
+      "toughness": "2",
+      "type_line": "Legendary Creature — Dwarf Advisor"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "55d61383-b739-4422-a76c-d8cbca13c5b2",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Steelshaper's Gift",
+      "object": "card",
+      "oracle_id": "d9abda7e-6ca2-42ea-ab24-c542e57014f1",
+      "oracle_text": "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.",
+      "set": "cmm",
+      "set_type": "masters",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "da7ae8e0-cb6b-4386-8a30-9527d1af9be5",
+      "keywords": [
+        "Treasure",
+        "Magecraft"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}",
+      "name": "Storm-Kiln Artist",
+      "object": "card",
+      "oracle_id": "a145ff8c-5812-4bcb-bd16-9839dc25121d",
+      "oracle_text": "This creature gets +1/+0 for each artifact you control.\nMagecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "power": "2",
+      "set": "soc",
+      "set_type": "commander",
+      "toughness": "2",
+      "type_line": "Creature — Dwarf Shaman"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper"
+      ],
+      "id": "b654514f-b1a0-4d96-8d05-55e2cf386518",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}",
+      "name": "Strength-Testing Hammer",
+      "object": "card",
+      "oracle_id": "4548d471-e78a-473e-84d4-cd2af64c9d28",
+      "oracle_text": "Whenever equipped creature attacks, roll a six-sided die. That creature gets +X/+0 until end of turn, where X is the result. Then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card.\nEquip {3}",
+      "set": "unf",
+      "set_type": "funny",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "b9edb215-f967-4968-905e-d1dc3b5d3424",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Strionic Resonator",
+      "object": "card",
+      "oracle_id": "cf751552-156f-4f81-ac94-9814dce099f9",
+      "oracle_text": "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy. (A triggered ability uses the words \"when,\" \"whenever,\" or \"at.\")",
+      "set": "moc",
+      "set_type": "commander",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "94ed132f-b818-4dbf-9b4a-e5acb067e0a4",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Sunbillow Verge",
+      "object": "card",
+      "oracle_id": "a202276b-1f1b-4277-95ee-26877a204f5e",
+      "oracle_text": "{T}: Add {W}.\n{T}: Add {R}. Activate only if you control a Mountain or a Plains.",
+      "set": "dft",
+      "set_type": "expansion",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "3b69b12e-ef29-455c-8939-eacf44c6c3f6",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Swiftfoot Boots",
+      "object": "card",
+      "oracle_id": "c8b143ad-43ec-4e0d-a440-e348daa31391",
+      "oracle_text": "Equipped creature has hexproof and haste. (It can't be the target of spells or abilities your opponents control. It can attack and {T} no matter when it came under your control.)\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "eaedf482-9f2c-497a-bf1c-bebb4168c52f",
+      "keywords": [
+        "Equip",
+        "Double"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Sword of Hours",
+      "object": "card",
+      "oracle_id": "abaddcce-9039-4b4e-baf8-fdab304b5c52",
+      "oracle_text": "Whenever equipped creature attacks, put a +1/+1 counter on it.\nWhenever equipped creature deals combat damage, roll a d12. If the result is greater than the damage dealt or the result is 12, double the number of +1/+1 counters on that creature.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "afc",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "f21b5fc1-7611-44ac-ad8d-1f0c6d4fc9a3",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Sword of Vengeance",
+      "object": "card",
+      "oracle_id": "e366afb3-c447-4bde-b358-41c8568142d5",
+      "oracle_text": "Equipped creature gets +2/+0 and has first strike, vigilance, trample, and haste.\nEquip {3}",
+      "set": "blb",
+      "set_type": "expansion",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "64401acc-d080-4763-b67a-95164c11c69e",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Sword of the Animist",
+      "object": "card",
+      "oracle_id": "d79cbc61-6c15-48ea-bbba-3cffb819ccba",
+      "oracle_text": "Equipped creature gets +1/+1.\nWhenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nEquip {2}",
+      "set": "cmm",
+      "set_type": "masters",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "4645eebf-c9fc-4ee7-b646-61dc1205b4b0",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Swords to Plowshares",
+      "object": "card",
+      "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+      "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "mtgo"
+      ],
+      "id": "9dcad208-cbea-458f-af8d-6f5e9ec32df7",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{G}",
+      "name": "Sylvan Tutor",
+      "object": "card",
+      "oracle_id": "935e0cac-51ee-4cb7-a209-f085e0f099ed",
+      "oracle_text": "Search your library for a creature card, reveal it, then shuffle and put that card on top.",
+      "set": "me4",
+      "set_type": "masters",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "99413817-1218-4947-b12f-9a952b095a89",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{1}",
+      "name": "Tarrian's Soulcleaver",
+      "object": "card",
+      "oracle_id": "2ffb38ec-5852-4e91-85a5-cfccd1f23556",
+      "oracle_text": "Equipped creature has vigilance.\nWhenever another artifact or creature is put into a graveyard from the battlefield, put a +1/+1 counter on equipped creature.\nEquip {2}",
+      "set": "lci",
+      "set_type": "expansion",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "39938a5a-385b-47ba-a07b-8917cba14fd3",
+      "keywords": [
+        "Changeling"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Taurean Mauler",
+      "object": "card",
+      "oracle_id": "fd5ee26c-cc54-4dc0-b611-5cda14354a5e",
+      "oracle_text": "Changeling (This card is every creature type.)\nWhenever an opponent casts a spell, you may put a +1/+1 counter on this creature.",
+      "power": "2",
+      "set": "tdc",
+      "set_type": "commander",
+      "toughness": "2",
+      "type_line": "Creature — Shapeshifter"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "c16f96f5-a2a6-4ac4-bdae-326cee92bf2e",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "The Autonomous Furnace",
+      "object": "card",
+      "oracle_id": "e2dd05d5-312e-47f1-873e-c0741ee6ef4a",
+      "oracle_text": "This land enters tapped.\n{T}: Add {R}.\n{1}{R}, {T}, Sacrifice this land: Draw a card.",
+      "set": "one",
+      "set_type": "expansion",
+      "type_line": "Land — Sphere"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "6389c242-2139-4f12-af30-2b080a1c5e83",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "The Hunter Maze",
+      "object": "card",
+      "oracle_id": "b0ea4975-a944-4585-8711-60f203cffa4a",
+      "oracle_text": "This land enters tapped.\n{T}: Add {G}.\n{1}{G}, {T}, Sacrifice this land: Draw a card.",
+      "set": "one",
+      "set_type": "expansion",
+      "type_line": "Land — Sphere"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "b39ebc4d-a01a-4401-ab3a-bf6142c93b47",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "The Lonely Mountain",
+      "object": "card",
+      "oracle_id": "3678c06f-8a33-4a6d-bf20-5b92d5c05a95",
+      "oracle_text": "({T}: Add {R}.)\nThis land enters tapped unless you control an Equipment.\n{4}{R}, {T}: Create a 2/2 red Dwarf creature token. This ability costs {1} less to activate for each Equipment you control. Activate only as a sorcery.",
+      "set": "hob",
+      "set_type": "expansion",
+      "type_line": "Land — Mountain"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "5bcd1591-b5b9-49fc-9f2a-45f31ed1871e",
+      "keywords": [
+        "Treasure",
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "The Reaver Cleaver",
+      "object": "card",
+      "oracle_id": "37a2a31d-51e6-4c07-b4c2-b206ad40eb42",
+      "oracle_text": "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\"\nEquip {3}",
+      "set": "dmc",
+      "set_type": "commander",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "c7e18609-d1ed-4829-be11-f2ce2cfcbc49",
+      "keywords": [
+        "Trample",
+        "Storied"
+      ],
+      "layout": "normal",
+      "mana_cost": "{R}{W}",
+      "name": "Thorin Oakenshield",
+      "object": "card",
+      "oracle_id": "bdd41af0-bbd1-4ecd-a699-99f006f5e5ce",
+      "oracle_text": "Trample\nStoried (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\nAs long as you have an enduring story, artifacts and creatures you control have ward {1}.",
+      "power": "3",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Legendary Creature — Dwarf Noble"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "5b402a0c-4861-4b58-83b6-c754624cb6ea",
+      "keywords": [
+        "Treasure"
+      ],
+      "layout": "normal",
+      "mana_cost": "{4}{R}",
+      "name": "Thorin, Company's Leader",
+      "object": "card",
+      "oracle_id": "7926b4c1-9a93-4193-ae6f-e75bbcd762ec",
+      "oracle_text": "Whenever a Dwarf you control deals combat damage to a player or battle, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\n{10}: Creatures you control gain double strike until end of turn.",
+      "power": "4",
+      "set": "hoc",
+      "set_type": "eternal",
+      "toughness": "5",
+      "type_line": "Legendary Creature — Dwarf Warrior"
+    },
+    {
+      "color_identity": [
+        "R",
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "773813a8-723f-4c26-9e0a-a01b2faada98",
+      "keywords": [
+        "Treasure"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}{W}",
+      "name": "Thorin, King of Durin's Folk",
+      "object": "card",
+      "oracle_id": "6aabead3-3c81-40b8-8a8d-8f817094d84d",
+      "oracle_text": "Whenever Thorin or another Dwarf you control enters, create a Treasure token.\nOther Dwarves you control get +1/+0 for each artifact token you control.",
+      "power": "4",
+      "set": "hoc",
+      "set_type": "eternal",
+      "toughness": "4",
+      "type_line": "Legendary Creature — Dwarf Noble"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "117347af-0dd7-4350-901d-8c8a81387e22",
+      "keywords": [
+        "Trample"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}",
+      "name": "Thorin, Mountain-king",
+      "object": "card",
+      "oracle_id": "94917b80-ac32-45ab-b4ee-157ade024bcd",
+      "oracle_text": "Trample\nWhen Thorin enters, attach any number of target Equipment you control to target creature you control. When one or more Equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature.",
+      "power": "3",
+      "set": "hob",
+      "set_type": "expansion",
+      "toughness": "4",
+      "type_line": "Legendary Creature — Dwarf Noble"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "arena",
+        "mtgo"
+      ],
+      "id": "17bfb8c5-9105-41e4-a58f-9c9eee32b18a",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Thran Power Suit",
+      "object": "card",
+      "oracle_id": "3952c288-5633-4e40-abe6-18940d079644",
+      "oracle_text": "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "bro",
+      "set_type": "expansion",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "ddb01913-ad41-4a20-bef0-cf8412cce39c",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{R}",
+      "name": "Thrill of Possibility",
+      "object": "card",
+      "oracle_id": "1cb0610b-a731-42c2-b93f-0a29f63cebf4",
+      "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards.",
+      "set": "trc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "06624919-bb3e-458c-9301-0bb22d8b556c",
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}{R}",
+      "name": "Thunderbreak Regent",
+      "object": "card",
+      "oracle_id": "bb04f927-0348-4a14-9e74-381f18083f6a",
+      "oracle_text": "Flying\nWhenever a Dragon you control becomes the target of a spell or ability an opponent controls, this creature deals 3 damage to that player.",
+      "power": "4",
+      "set": "tdc",
+      "set_type": "commander",
+      "toughness": "4",
+      "type_line": "Creature — Dragon"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "79f591cd-d277-4ba5-b1bf-1c09cac9cb8a",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{R}{R}{R}",
+      "name": "Torbran, Thane of Red Fell",
+      "object": "card",
+      "oracle_id": "8c3495bf-02e7-4ad9-949d-92eb3d2b662a",
+      "oracle_text": "If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.",
+      "power": "2",
+      "set": "eld",
+      "set_type": "expansion",
+      "toughness": "4",
+      "type_line": "Legendary Creature — Dwarf Noble"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "6da46103-a14c-4aa2-92fc-fd758335caf4",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{1}{R}",
+      "name": "Tormenting Voice",
+      "object": "card",
+      "oracle_id": "f307b5b4-e949-4f69-8dc7-856e33a45a16",
+      "oracle_text": "As an additional cost to cast this spell, discard a card.\nDraw two cards.",
+      "set": "znr",
+      "set_type": "expansion",
+      "type_line": "Sorcery"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "aa05985b-e2cb-412f-a2ad-b8d723d9f451",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Trailblazer's Boots",
+      "object": "card",
+      "oracle_id": "634d5009-cbf3-44cb-8c15-7057f501a210",
+      "oracle_text": "Equipped creature has nonbasic landwalk. (It can't be blocked as long as defending player controls a nonbasic land.)\nEquip {2}",
+      "set": "otc",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "87193af5-4b6b-48d0-9b75-8171bb1d6e53",
+      "keywords": [
+        "Double strike"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Twinscroll Shaman",
+      "object": "card",
+      "oracle_id": "a2f867cd-410d-4524-8660-38ad142f6b1f",
+      "oracle_text": "Double strike",
+      "power": "1",
+      "set": "stx",
+      "set_type": "expansion",
+      "toughness": "2",
+      "type_line": "Creature — Dwarf Shaman"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "b6ab0855-782a-498c-a885-b3ab3d1bb362",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{X}{G}",
+      "name": "Tyvar's Stand",
+      "object": "card",
+      "oracle_id": "4247b667-a0a8-4995-97c7-622d20132f7d",
+      "oracle_text": "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn. (It can't be the target of spells or abilities your opponents control. Damage and effects that say \"destroy\" don't destroy it.)",
+      "set": "soc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "3b6e5956-f795-451b-bb24-56462d1ced27",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Umezawa's Jitte",
+      "object": "card",
+      "oracle_id": "1da10d5c-36a8-473f-a5d4-782ad61d8057",
+      "oracle_text": "Whenever equipped creature deals combat damage, put two charge counters on Umezawa's Jitte.\nRemove a charge counter from Umezawa's Jitte: Choose one —\n• Equipped creature gets +2/+2 until end of turn.\n• Target creature gets -1/-1 until end of turn.\n• You gain 2 life.\nEquip {2}",
+      "set": "bok",
+      "set_type": "expansion",
+      "type_line": "Legendary Artifact — Equipment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "da7b5c5b-fba1-4993-9779-bef96bcb0064",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "",
+      "name": "Underdark Rift",
+      "object": "card",
+      "oracle_id": "199c7604-6b4b-4cec-b6c2-b6b2918b11c8",
+      "oracle_text": "{T}: Add {C}.\n{5}, {T}, Exile this land: Roll a d10. Put target artifact, creature, or planeswalker into its owner's library just beneath the top X cards of that library, where X is the result. Activate only as a sorcery.",
+      "set": "afc",
+      "set_type": "commander",
+      "type_line": "Land"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper"
+      ],
+      "id": "c477fb1a-5aac-4722-80d8-7570a8b09e44",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Vexing Puzzlebox",
+      "object": "card",
+      "oracle_id": "7267ab16-2157-4b86-93ea-ca2c0fee064a",
+      "oracle_text": "Whenever you roll one or more dice, put a number of charge counters on this artifact equal to the result.\n{T}: Add one mana of any color. Roll a d20.\n{T}, Remove 100 charge counters from this artifact: Search your library for an artifact card, put that card onto the battlefield, then shuffle.",
+      "set": "clb",
+      "set_type": "draft_innovation",
+      "type_line": "Artifact"
+    },
+    {
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "683ca7f0-e9df-459b-a8e3-cf80b39c732d",
+      "keywords": [
+        "Enrage"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}{G}",
+      "name": "Vrondiss, Rage of Ancients",
+      "object": "card",
+      "oracle_id": "2160c837-342b-409f-a1db-0ec5ac023ccf",
+      "oracle_text": "Enrage — Whenever Vrondiss is dealt damage, you may create a 5/4 red and green Dragon Spirit creature token with \"When this token deals damage, sacrifice it.\"\nWhenever you roll one or more dice, you may have Vrondiss deal 1 damage to itself.",
+      "power": "5",
+      "set": "afc",
+      "set_type": "commander",
+      "toughness": "4",
+      "type_line": "Legendary Creature — Dragon Barbarian"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "033aa2cd-531c-4594-a7eb-b3cbeb2c5a3c",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{2}",
+      "name": "Vulshok Morningstar",
+      "object": "card",
+      "oracle_id": "12a8adc4-927f-4314-b2ef-9c647ace68d5",
+      "oracle_text": "Equipped creature gets +2/+2.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "set": "ddi",
+      "set_type": "duel_deck",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "f79c5e95-f6c6-4e2f-9c6c-d99addb757ac",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{W}",
+      "name": "Warchanter Skald",
+      "object": "card",
+      "oracle_id": "dc7e259a-d965-4e25-8145-81ab3087f718",
+      "oracle_text": "Whenever this creature becomes tapped, if it's enchanted or equipped, create a 2/1 red Dwarf Berserker creature token.",
+      "power": "2",
+      "set": "khm",
+      "set_type": "expansion",
+      "toughness": "3",
+      "type_line": "Creature — Dwarf Cleric"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "dbe1bfe0-0be7-496d-94db-e8028d4d9493",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{5}{R}",
+      "name": "Warstorm Surge",
+      "object": "card",
+      "oracle_id": "42fb1a1c-ab3d-4cdc-a6ff-a591f7481583",
+      "oracle_text": "Whenever a creature you control enters, it deals damage equal to its power to any target.",
+      "set": "clb",
+      "set_type": "draft_innovation",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "a3f31ac4-09ca-4712-a311-50d28824bfad",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}",
+      "name": "Whispersilk Cloak",
+      "object": "card",
+      "oracle_id": "9ad4f730-a18e-4a7c-a468-a926c718c741",
+      "oracle_text": "Equipped creature can't be blocked and has shroud. (It can't be the target of spells or abilities.)\nEquip {2}",
+      "set": "msc",
+      "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "b059cca0-2373-428b-a3a6-c8be5523c96f",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{G}",
+      "name": "Withstand Death",
+      "object": "card",
+      "oracle_id": "c462adf3-4ade-4b90-bdec-7247b080471f",
+      "oracle_text": "Target creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it. If its toughness is 0 or less, it still dies.)",
+      "set": "som",
+      "set_type": "expansion",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "4ad20044-8ed8-49ae-9a07-d4cb18527cc7",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{3}{W}",
+      "name": "Worship",
+      "object": "card",
+      "oracle_id": "99f9a4c8-b59f-4a41-8577-6c1e4684b240",
+      "oracle_text": "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead.",
+      "set": "9ed",
+      "set_type": "core",
+      "type_line": "Enchantment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "acd207de-eec3-4d82-b8b9-b1e60a7bad12",
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "mana_cost": "{3}{R}{R}",
+      "name": "Wrathful Red Dragon",
+      "object": "card",
+      "oracle_id": "17c2a962-994a-49f1-8c4e-ebcc43c3c92a",
+      "oracle_text": "Flying\nWhenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon.",
+      "power": "5",
+      "set": "clb",
+      "set_type": "draft_innovation",
+      "toughness": "5",
+      "type_line": "Creature — Dragon"
+    },
+    {
+      "color_identity": [
+        "W"
+      ],
+      "games": [
+        "paper",
+        "mtgo",
+        "arena"
+      ],
+      "id": "c36cc39b-8f3b-4297-b118-86fa624308b4",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "mana_cost": "{W}",
+      "name": "Wrench",
+      "object": "card",
+      "oracle_id": "fdbac0a7-18c0-48a5-a174-0d4d1473fd9c",
+      "oracle_text": "Equipped creature gets +1/+1 and has vigilance and \"{3}, {T}: Tap target creature.\"\n{2}, Sacrifice this Equipment: Draw a card.\nEquip {2}",
+      "set": "mkm",
+      "set_type": "expansion",
+      "type_line": "Artifact — Clue Equipment"
+    },
+    {
+      "color_identity": [
+        "R"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "3d8df219-1da0-4311-b9bb-c74b5fa55293",
+      "keywords": [],
+      "layout": "normal",
+      "mana_cost": "{2}{R}",
+      "name": "Wyll's Reversal",
+      "object": "card",
+      "oracle_id": "8d35cef8-a52d-45fb-8f5f-cccea26826d0",
+      "oracle_text": "Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control.\n1—14 | You may choose new targets for that spell or ability.\n15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy.",
+      "set": "clb",
+      "set_type": "draft_innovation",
+      "type_line": "Instant"
+    },
+    {
+      "color_identity": [
+        "G"
+      ],
+      "games": [
+        "paper"
+      ],
+      "id": "5f00a908-1898-48e9-8b04-88c2450b2dd3",
+      "keywords": [
+        "Gather Your Courage",
+        "Run and Hide"
+      ],
+      "layout": "normal",
+      "mana_cost": "{4}{G}",
+      "name": "You Look Upon the Tarrasque",
+      "object": "card",
+      "oracle_id": "231a6f8a-624a-4bff-8648-0b4ef910a6aa",
+      "oracle_text": "Choose one —\n• Run and Hide — Prevent all combat damage that would be dealt to you and creatures you control this turn.\n• Gather Your Courage — Target creature gets +5/+5 and gains indestructible until end of turn. All creatures your opponents control able to block that creature this turn do so.",
+      "set": "clb",
+      "set_type": "draft_innovation",
+      "type_line": "Instant"
+    }
+  ],
+  "fetchedAt": "2026-11-13",
+  "fields": [
+    "card_faces",
+    "color_identity",
+    "games",
+    "id",
+    "keywords",
+    "layout",
+    "loyalty",
+    "mana_cost",
+    "name",
+    "object",
+    "oracle_id",
+    "oracle_text",
+    "power",
+    "set",
+    "set_type",
+    "toughness",
+    "type_line"
+  ],
+  "source": "https://api.scryfall.com/bulk-data (type oracle_cards, file oracle-cards-20261113220158.jsonl.gz; built offline by the reviewer from the user-downloaded bulk file with tools/fetch_oracle.py's own matching and trim_card)"
+}
