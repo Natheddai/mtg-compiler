@@ -305,6 +305,9 @@ def _finalise(card: dict, oid: str, name: str, norm: dict,
                 "reasons": sem, "missing": [], "card": None, "via": via}
     oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
     rt = roundtrip_diff(oracle_text, card)
+    if rt["hard"]:
+        return {"oracleId": oid, "name": name, "status": "failed-validation",
+                "reasons": [f"round-trip: {rt['detail']}"], "missing": [], "card": None, "via": via}
     review_note = []
     if rt["divergence"]:
         review_note = [f"round-trip review: {rt['detail']}"]
