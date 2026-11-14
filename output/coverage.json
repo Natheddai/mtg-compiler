@@ -1,8 +1,8 @@
 {
   "bulkFile": "data/sample_bulk.json",
   "decklist": {
-    "compiled": 11,
-    "compiled-but-engine-unsupported": 1,
+    "compiled": 10,
+    "compiled-but-engine-unsupported": 2,
     "compiler-error": 0,
     "excluded": 0,
     "failed-validation": 0,
@@ -15,8 +15,8 @@
   "engineVersion": "0.2.19",
   "oracleVersion": "2026-11-11",
   "overall": {
-    "compiled": 48,
-    "compiled-but-engine-unsupported": 4,
+    "compiled": 47,
+    "compiled-but-engine-unsupported": 5,
     "compiler-error": 0,
     "excluded": 3,
     "failed-validation": 1,
@@ -211,8 +211,10 @@
     {
       "name": "Glorious Anthem",
       "oracleId": "anthem-001",
-      "reasons": [],
-      "status": "compiled",
+      "reasons": [
+        "card type set ['Enchantment'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only)"
+      ],
+      "status": "compiled-but-engine-unsupported",
       "via": "patterns"
     },
     {
@@ -235,7 +237,7 @@
       "name": "Healing Salve",
       "oracleId": "salve-001",
       "reasons": [
-        "modes not implemented",
+        "modes not implemented (unsupportedCardKeys)",
         "round-trip review: missing words/phrases: ['choose one']; missing numbers: []"
       ],
       "status": "compiled-but-engine-unsupported",

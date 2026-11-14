@@ -167,13 +167,31 @@
       "onlyBlockerFor": 2
     },
     {
+      "blocker": "engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only)",
+      "cardsAffected": 1,
+      "decks": 2,
+      "examples": [
+        "Ancient Den"
+      ],
+      "onlyBlockerFor": 1
+    },
+    {
+      "blocker": "engine: card type set ['Enchantment'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only)",
+      "cardsAffected": 1,
+      "decks": 1,
+      "examples": [
+        "Path of Mettle // Metzali, Tower of Triumph"
+      ],
+      "onlyBlockerFor": 0
+    },
+    {
       "blocker": "engine: layout 'dfc' defined but not implemented",
       "cardsAffected": 1,
       "decks": 1,
       "examples": [
         "Path of Mettle // Metzali, Tower of Triumph"
       ],
-      "onlyBlockerFor": 1
+      "onlyBlockerFor": 0
     },
     {
       "blocker": "missing: effect_destroy_all",
@@ -202,8 +220,8 @@
         "distinct": 2
       },
       "byStatus": {
-        "compiled": 4,
-        "compiled-but-engine-unsupported": 3,
+        "compiled": 3,
+        "compiled-but-engine-unsupported": 4,
         "compiler-error": 0,
         "excluded": 0,
         "failed-validation": 0,
@@ -213,7 +231,7 @@
       "copies": 100,
       "deck": "dain",
       "nonBasicDistinct": 79,
-      "playable": 4
+      "playable": 3
     },
     {
       "basics": {
@@ -221,8 +239,8 @@
         "distinct": 1
       },
       "byStatus": {
-        "compiled": 1,
-        "compiled-but-engine-unsupported": 0,
+        "compiled": 0,
+        "compiled-but-engine-unsupported": 1,
         "compiler-error": 0,
         "excluded": 0,
         "failed-validation": 0,
@@ -232,7 +250,7 @@
       "copies": 100,
       "deck": "frodo",
       "nonBasicDistinct": 76,
-      "playable": 1
+      "playable": 0
     },
     {
       "basics": {
@@ -263,8 +281,8 @@
     "source": "https://api.scryfall.com/bulk-data (type oracle_cards, file oracle-cards-20261113220158.jsonl.gz; built offline by the reviewer from the user-downloaded bulk file with tools/fetch_oracle.py's own matching and trim_card)"
   },
   "overall": {
-    "compiled": 4,
-    "compiled-but-engine-unsupported": 3,
+    "compiled": 3,
+    "compiled-but-engine-unsupported": 4,
     "compiler-error": 0,
     "excluded": 1,
     "failed-validation": 0,
@@ -280,7 +298,7 @@
       "other": 0
     },
     "compiledCards": {
-      "Artifact": 1,
+      "Artifact": 0,
       "Enchantment": 0,
       "Planeswalker": 0,
       "accepted-set": 3,

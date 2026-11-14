@@ -7,8 +7,8 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.19
 
 ## Overall (647 distinct non-basic cards)
 
-- compiled: 8
-- compiled-but-engine-unsupported: 2
+- compiled: 5
+- compiled-but-engine-unsupported: 5
 - failed-validation: 0
 - unparseable: 637
 - excluded: 0
@@ -19,7 +19,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.19
 | type set | all cards | of which compiled |
 |---|---|---|
 | accepted-set | 488 | 5 |
-| Artifact | 101 | 3 |
+| Artifact | 101 | 0 |
 | Enchantment | 52 | 0 |
 | Planeswalker | 6 | 0 |
 | other | 0 | 0 |
@@ -29,7 +29,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.19
 | deck | commander | non-basic | playable | unsupported | invalid | unparseable | excluded | basics (copies) |
 |---|---|---|---|---|---|---|---|---|
 | animated-army | Bello, Bard of the Brambles | 82 | 1 | 1 | 0 | 80 | 0 | 18 |
-| built-from-scratch | Daretti, Scrap Savant | 71 | 3 | 0 | 0 | 68 | 0 | 29 |
+| built-from-scratch | Daretti, Scrap Savant | 71 | 0 | 3 | 0 | 68 | 0 | 29 |
 | chishiro | Chishiro, the Shattered Blade | 73 | 0 | 0 | 0 | 73 | 0 | 27 |
 | draconic-rage | Vrondiss, Rage of Ancients | 73 | 0 | 0 | 0 | 73 | 0 | 27 |
 | elven-council | Galadriel, Elven-Queen | 74 | 1 | 0 | 0 | 73 | 0 | 26 |
@@ -57,10 +57,12 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.19
 | missing: cost_discard | 6 | 4 | 6 |
 | missing: effect_destroy_all | 6 | 6 | 5 |
 | missing: keyword_protection | 3 | 2 | 3 |
+| engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only) | 2 | 2 | 1 |
 | missing: condition_commander | 2 | 2 | 2 |
 | missing: effect_exile_all | 2 | 2 | 2 |
 | missing: effect_fight | 2 | 1 | 2 |
 | missing: effect_single_pump | 2 | 1 | 2 |
+| engine: card type set ['Artifact'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only) | 1 | 1 | 1 |
 | engine: layout 'adventure' defined but not implemented | 1 | 1 | 1 |
 | engine: layout 'split' defined but not implemented | 1 | 1 | 1 |
 | missing: cost_payLife | 1 | 0 | 1 |

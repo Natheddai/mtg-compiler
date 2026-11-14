@@ -95,9 +95,9 @@ def test_layout_support_comes_from_the_manifest_only():
 
 def test_faces_on_normal_and_modes_stay_unsupported():
     assert _unsupported_with(_check({**PLAIN, "faces": [FACE, FACE]}),
-                             "faces not implemented (layout 'normal')")[0]
+                             "faces not implemented (unsupportedCardKeys)")[0]
     assert _check({**PLAIN, "modes": {"choose": 1, "options": []}}) == \
-        ("unsupported", ["modes not implemented"])
+        ("unsupported", ["modes not implemented (unsupportedCardKeys)"])
 
 
 # --- dslAccepted --------------------------------------------------------------
@@ -120,16 +120,16 @@ def test_dsl_malformed_is_not_accepted():
     ok, reasons = _unsupported_with(_check(LAND, dsl="0.x"),
                                     "DSL version '0.x' not accepted by engine")
     assert ok, reasons
-    # On a spell, the 0.2 agreement rule parses the stamp too and raises
-    # (loud; stamps are schema-validated before this stage).
-    with pytest.raises(ValueError):
-        _check(PLAIN, dsl="0.x")
+    # A spell no longer parses the stamp (spellTriples replaced the 0.2
+    # agreement rule); the dslAccepted verdict is the only one.
+    ok, reasons = _unsupported_with(_check(PLAIN, dsl="0.x"), "DSL version '0.x' not accepted")
+    assert ok, reasons
 
 
 # --- insteadPairings ------------------------------------------------------------
 
 def _replacement(node, event, **instead):
-    return {"id": "r", "oracleId": "o", "name": "R", "types": ["Enchantment"],
+    return {"id": "r", "oracleId": "o", "name": "R", "types": ["Creature"],
             "abilities": [{"kind": "replacement", "duration": "indefinite",
                            "replaces": {"event": event, "scope": "you"},
                            "instead": {"node": node, **instead}}]}

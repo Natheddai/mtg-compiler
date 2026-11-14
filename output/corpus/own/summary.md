@@ -7,8 +7,8 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.19
 
 ## Overall (217 distinct non-basic cards)
 
-- compiled: 4
-- compiled-but-engine-unsupported: 3
+- compiled: 3
+- compiled-but-engine-unsupported: 4
 - failed-validation: 0
 - unparseable: 209
 - excluded: 1
@@ -19,7 +19,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.19
 | type set | all cards | of which compiled |
 |---|---|---|
 | accepted-set | 135 | 3 |
-| Artifact | 64 | 1 |
+| Artifact | 64 | 0 |
 | Enchantment | 18 | 0 |
 | Planeswalker | 0 | 0 |
 | other | 0 | 0 |
@@ -28,8 +28,8 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.19
 
 | deck | commander | non-basic | playable | unsupported | invalid | unparseable | excluded | basics (copies) |
 |---|---|---|---|---|---|---|---|---|
-| dain | Dáin of the Ancient Halls | 79 | 4 | 3 | 0 | 72 | 0 | 21 |
-| frodo | Frodo, Determined Hero | 76 | 1 | 0 | 0 | 75 | 0 | 24 |
+| dain | Dáin of the Ancient Halls | 79 | 3 | 4 | 0 | 72 | 0 | 21 |
+| frodo | Frodo, Determined Hero | 76 | 0 | 1 | 0 | 75 | 0 | 24 |
 | vrondiss | Vrondiss, Rage of Ancients | 77 | 0 | 0 | 0 | 76 | 1 | 23 |
 
 ## Top blockers (by distinct cards affected; top 25)
@@ -49,6 +49,8 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.2.19
 | missing: cost_payLife | 2 | 2 | 2 |
 | missing: effect_tap | 2 | 1 | 2 |
 | missing: modal_modes | 2 | 2 | 1 |
-| engine: layout 'dfc' defined but not implemented | 1 | 1 | 1 |
+| engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only) | 1 | 1 | 2 |
+| engine: card type set ['Enchantment'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only) | 1 | 0 | 1 |
+| engine: layout 'dfc' defined but not implemented | 1 | 0 | 1 |
 | missing: effect_destroy_all | 1 | 1 | 1 |
 | missing: layout_prepare | 1 | 1 | 1 |

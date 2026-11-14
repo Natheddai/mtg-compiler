@@ -198,6 +198,16 @@
       "onlyBlockerFor": 2
     },
     {
+      "blocker": "engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only)",
+      "cardsAffected": 2,
+      "decks": 1,
+      "examples": [
+        "Darksteel Citadel",
+        "Great Furnace"
+      ],
+      "onlyBlockerFor": 2
+    },
+    {
       "blocker": "missing: condition_commander",
       "cardsAffected": 2,
       "decks": 2,
@@ -234,6 +244,15 @@
       "examples": [
         "Invigorate",
         "Simic Charm"
+      ],
+      "onlyBlockerFor": 1
+    },
+    {
+      "blocker": "engine: card type set ['Artifact'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only)",
+      "cardsAffected": 1,
+      "decks": 1,
+      "examples": [
+        "Pristine Talisman"
       ],
       "onlyBlockerFor": 1
     },
@@ -292,8 +311,8 @@
         "distinct": 1
       },
       "byStatus": {
-        "compiled": 3,
-        "compiled-but-engine-unsupported": 0,
+        "compiled": 0,
+        "compiled-but-engine-unsupported": 3,
         "compiler-error": 0,
         "excluded": 0,
         "failed-validation": 0,
@@ -303,7 +322,7 @@
       "copies": 100,
       "deck": "built-from-scratch",
       "nonBasicDistinct": 71,
-      "playable": 3
+      "playable": 0
     },
     {
       "basics": {
@@ -486,8 +505,8 @@
     "source": "https://api.scryfall.com/bulk-data (type oracle_cards, file oracle-cards-20261113220158.jsonl.gz; built offline by the reviewer from the user-downloaded bulk file with tools/fetch_oracle.py's own matching and trim_card)"
   },
   "overall": {
-    "compiled": 8,
-    "compiled-but-engine-unsupported": 2,
+    "compiled": 5,
+    "compiled-but-engine-unsupported": 5,
     "compiler-error": 0,
     "excluded": 0,
     "failed-validation": 0,
@@ -503,7 +522,7 @@
       "other": 0
     },
     "compiledCards": {
-      "Artifact": 3,
+      "Artifact": 0,
       "Enchantment": 0,
       "Planeswalker": 0,
       "accepted-set": 5,
