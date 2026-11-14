@@ -27,8 +27,12 @@ def _quiet(monkeypatch):
     monkeypatch.setattr(pipeline, "render_missing_report", lambda *a, **k: "m\n")
 
 
-def test_slug_id_is_lossy_so_collisions_must_be_caught():
-    assert slug_id("Glóin") == slug_id("Gl in") == "gl_in"
+def test_slug_id_folds_accents_but_stays_lossy_elsewhere():
+    assert slug_id("Glóin") == "gloin"
+    assert slug_id("Lim-Dûl's Vault") == "lim_dul_s_vault"
+    assert slug_id("Fi\ufb01") == "fifi"  # NFKD expands compatibility ligatures
+    assert slug_id("Æther Vial") == "ther_vial"  # NFKD leaves Æ alone, so it still drops
+    assert slug_id("Gl in") == slug_id("Gl-in") == "gl_in"  # still lossy: collisions must be caught
 
 
 def test_id_collision_fails_before_anything_is_written(tmp_path, monkeypatch):
@@ -60,7 +64,7 @@ def test_cli_collision_exits_1_and_writes_nothing(tmp_path, capsys):
             "mana_cost": "", "color_identity": ["W"]}
     bulk = tmp_path / "bulk.json"
     bulk.write_text(json.dumps({"data": [
-        {**base, "oracle_id": "a-1", "name": "Glóin"},
+        {**base, "oracle_id": "a-1", "name": "Gl-in"},
         {**base, "oracle_id": "a-2", "name": "Gl in"}]}), encoding="utf-8")
     out = tmp_path / "out"
     rc = main(["compile", "--bulk", str(bulk), "--schema", str(ROOT / "schema" / "card-dsl.v0.5.json"),
