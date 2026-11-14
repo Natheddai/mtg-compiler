@@ -238,6 +238,13 @@ PATTERNS: list[dict] = [
         "samples": ["Regenerate Shape"],
         "since": "0.2",
     },
+    {
+        "id": "P028_exile_target_creature",
+        "description": "Exile target creature. -> spell moveZone exile targetCreature",
+        "regex": r"^Exile target creature\.$",
+        "kind": "spell_movezone",
+        "samples": ["Path to Exile (first sentence only)"],
+    },
 ]
 
 # Missing-construct detectors: schema has NO node for these -> unparseable.
@@ -647,6 +654,13 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
             "spell": {
                 "targets": "targetCreature",
                 "effects": [{"node": "moveZone", "target": "targetCreature", "destination": dest}],
+            }
+        }
+    if pid == "P028_exile_target_creature":
+        return {
+            "spell": {
+                "targets": "targetCreature",
+                "effects": [{"node": "moveZone", "target": "targetCreature", "destination": "exile"}],
             }
         }
     if pid == "P022_modal":

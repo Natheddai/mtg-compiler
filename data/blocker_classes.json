@@ -12,8 +12,8 @@
     "note": "schema has modalModes; the compiler's own note says option-effect mapping needs per-option patterns (the option sentences are separate templates)"
   },
   "destroy target permanent": {
-    "class": "parser",
-    "note": "destroy node with objectTarget targetPermanent exists; no pattern for this sentence"
+    "class": "schema",
+    "note": "CORRECTED (was parser): destroy+targetPermanent exists for objectTarget, but a spell's cast-time targets (spellTarget) has no targetPermanent and validate rejects targets:none with a targetPermanent effect. Proposed: spellTarget gains 'targetPermanent'"
   },
   "dragon spells you cast cost {M} less to cast": {
     "class": "schema",
@@ -50,10 +50,6 @@
   "equipped creature has indestructible": {
     "class": "schema",
     "note": "no attach/equip node and staticAbility target has no equipped-creature value (teamTarget lacks it); manifest effectNodes has no attach either. Proposed: activated{costs:[mana], effects:[{node:attach,target:targetCreature}]} plus teamTarget 'equippedCreature'"
-  },
-  "exile target creature": {
-    "class": "parser",
-    "note": "moveZone with destination exile and objectTarget targetCreature exists; no pattern for this sentence"
   },
   "if you don't, this land enters tapped": {
     "class": "schema",
