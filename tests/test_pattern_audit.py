@@ -11,7 +11,7 @@ from mtg_compiler.render import roundtrip_diff
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
-CAPS = json.loads((ROOT / "capabilities-0.2.19.json").read_text(encoding="utf-8"))
+CAPS = json.loads((ROOT / "capabilities-0.3.1.json").read_text(encoding="utf-8"))
 MV = "Exile target creature with mana value 3 or less."
 
 

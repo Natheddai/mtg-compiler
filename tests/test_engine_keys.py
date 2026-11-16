@@ -108,7 +108,10 @@ def test_dsl_accepted(dsl):
     assert _check(PLAIN, dsl=dsl) == ("pass", [])
 
 
-@pytest.mark.parametrize("dsl", ["0.0", "0.6", "1.0"])
+# 0.6 left this list at engine 0.3.0 (dslAccepted gained it): the verdict follows
+# the manifest, not a literal. 0.6 is not added to test_dsl_accepted because LAND/PLAIN
+# are v0.5 shapes; how the engine treats them inside a 0.6 file is not stated.
+@pytest.mark.parametrize("dsl", ["0.0", "0.7", "1.0"])
 def test_dsl_not_accepted(dsl):
     ok, reasons = _unsupported_with(_check(LAND, dsl=dsl),
                                     f"DSL version '{dsl}' not accepted by engine")

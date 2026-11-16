@@ -1,0 +1,474 @@
+// Reference implementation of "is this v0.6 card supported?" as a pure function of the SERIALIZED capabilities manifest.
+//
+// This file deliberately uses nothing from the engine: no DslVocabulary, no V06Tables, no SubtypeTable, no CardDefinition.
+// It only parses the manifest JSON text it is given. If the oracle accepts a card the loader rejects, the manifest
+// over-promises; if it rejects a card the loader accepts, the manifest under-reports. Either fails the grid.
+//
+// The same source ships in contract/oracle/ManifestOracle.cs.txt as documentation for the compiler to port. Constraints are
+// DATA (closed grammar: implies / forbids over {path, op, value}); this file contains no constraint names.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+
+namespace MtgEngine.Tests;
+
+public sealed class ManifestOracle
+{
+    public sealed record Result(bool Supported, string? Cause, IReadOnlyList<string> Causes);
+
+    private readonly JsonElement M;     // whole manifest
+    private readonly JsonElement V;     // manifest.v06
+    private readonly string[] Ranks;    // cause order, lowest rank wins
+    private readonly List<string> bad = new();
+    private readonly Dictionary<string, Dictionary<string, string>> wordOf = new();   // position -> canon(selector) -> word
+
+    public ManifestOracle(string manifestJson)
+    {
+        M = JsonDocument.Parse(manifestJson).RootElement.Clone();
+        V = M.GetProperty("v06");
+        Ranks = M.GetProperty("rejectionCauses").EnumerateArray().Select(x => x.GetString()!).ToArray();
+    }
+
+    private ManifestOracle(ManifestOracle proto) { M = proto.M; V = proto.V; Ranks = proto.Ranks; wordOf = proto.wordOf; }
+
+    public Result Check(string cardJson)
+    {
+        var o = new ManifestOracle(this);
+        o.BuildWords();
+        using var d = JsonDocument.Parse(cardJson);
+        o.Card(d.RootElement);
+        if (o.bad.Count == 0) return new Result(true, null, o.bad);
+        string top = o.bad.OrderBy(c => Array.IndexOf(Ranks, c)).First();
+        return new Result(false, top, o.bad);
+    }
+
+    private void BuildWords()
+    {
+        foreach (var pos in V.GetProperty("selector").GetProperty("shorthands").EnumerateObject())
+        {
+            var m = new Dictionary<string, string>();
+            foreach (var w in pos.Value.EnumerateObject()) { using var d = JsonDocument.Parse(w.Value.GetString()!); m[Canon(d.RootElement)] = w.Name; }
+            wordOf[pos.Name] = m;
+        }
+    }
+
+    private void Bad(string cause) => bad.Add(cause);
+
+    // ---------------------------------------------------------------- small readers
+    private static bool Has(JsonElement arr, string s) => arr.ValueKind == JsonValueKind.Array && arr.EnumerateArray().Any(x => x.ValueKind == JsonValueKind.String && x.GetString() == s);
+    private static bool Prop(JsonElement o, string n, out JsonElement v) { v = default; return o.ValueKind == JsonValueKind.Object && o.TryGetProperty(n, out v); }
+    private static string? Str(JsonElement o, string n) => Prop(o, n, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+    private static bool Flag(JsonElement o, string n) => Prop(o, n, out var v) && v.ValueKind == JsonValueKind.True;
+    private JsonElement Subtypes => V.GetProperty("subtypes");
+    /// <summary>The manifest's subtype normalization (`v06.subtypeNormalize`, character -> replacement), applied before lookup.</summary>
+    private string NormSub(string s)
+    {
+        if (V.TryGetProperty("subtypeNormalize", out var m)) foreach (var p in m.EnumerateObject()) s = s.Replace(p.Name, p.Value.GetString());
+        return s;
+    }
+
+    // ---------------------------------------------------------------- card
+    private void Card(JsonElement c)
+    {
+        if (c.ValueKind != JsonValueKind.Object) { Bad("Structure"); return; }
+        var cardTypes = M.GetProperty("cardTypes");
+        var types = Strings(c, "types", true);
+        if (types != null)
+        {
+            if (types.Count == 0) Bad("Structure");
+            foreach (var t in types) if (!Has(cardTypes, t)) Bad("Vocabulary");
+            if (types.Count > 0 && types.All(t => Has(cardTypes, t)) && types.Distinct().Count() != 1) Bad("Unimplemented");
+        }
+        foreach (var s in Strings(c, "supertypes", false) ?? new()) if (!Has(M.GetProperty("supertypes"), s)) Bad("Vocabulary");
+        foreach (var s in Strings(c, "subtypes", false) ?? new()) if (!Has(Subtypes, NormSub(s))) Bad("Vocabulary");
+        foreach (var k in Strings(c, "keywords", false) ?? new()) if (!Has(M.GetProperty("keywords"), k.ToLowerInvariant().Replace("-", "_"))) Bad("Vocabulary");
+        if (Prop(c, "layout", out var lay))
+        {
+            if (lay.ValueKind != JsonValueKind.String) Bad("Structure");
+            else if (!M.GetProperty("layouts").EnumerateArray().Any(x => string.Equals(x.GetString(), lay.GetString(), StringComparison.OrdinalIgnoreCase)))
+                Bad(M.GetProperty("layoutsDefinedNotImplemented").EnumerateArray().Any(x => string.Equals(x.GetString(), lay.GetString(), StringComparison.OrdinalIgnoreCase)) || string.Equals(lay.GetString(), "normal", StringComparison.OrdinalIgnoreCase) ? "Unimplemented" : "Vocabulary");
+        }
+        foreach (var k in M.GetProperty("unsupportedCardKeys").EnumerateArray()) if (Prop(c, k.GetString()!, out _)) Bad("Unimplemented");
+        Constraints("card", c);
+        int wards = 0;
+        if (Prop(c, "abilities", out var abs))
+        {
+            if (abs.ValueKind != JsonValueKind.Array) Bad("Structure");
+            else foreach (var a in abs.EnumerateArray())
+            {
+                if (Str(a, "kind") == "ward") wards++;
+                Ability(a, 0);
+            }
+        }
+        if (wards > M.GetProperty("ward").GetProperty("maxPerCard").GetInt32()) Bad("Unimplemented");
+        if (Prop(c, "spell", out var sp)) { if (sp.ValueKind != JsonValueKind.Object) Bad("Structure"); else Body(sp, "spell"); }
+    }
+
+    private List<string>? Strings(JsonElement o, string n, bool required)
+    {
+        if (!Prop(o, n, out var a)) { if (required) Bad("Structure"); return required ? null : new(); }
+        if (a.ValueKind != JsonValueKind.Array) { Bad("Structure"); return null; }
+        var l = new List<string>();
+        foreach (var e in a.EnumerateArray()) { if (e.ValueKind != JsonValueKind.String) Bad("Structure"); else l.Add(e.GetString()!); }
+        return l;
+    }
+
+    // ---------------------------------------------------------------- abilities
+    private void Ability(JsonElement a, int depth)
+    {
+        if (a.ValueKind != JsonValueKind.Object) { Bad("Structure"); return; }
+        var kind = Str(a, "kind");
+        if (kind == null) { Bad("Structure"); return; }
+        if (!V.GetProperty("abilityKinds").TryGetProperty(kind, out var spec)) { Bad("Vocabulary"); return; }
+        if (!Flag(spec, "supported")) { Bad("Unimplemented"); return; }
+        if (Flag(spec, "passthrough")) return;
+        Body(a, kind);
+        if (kind == "keyword" && depth == 0) Expand(a);
+    }
+
+    private void Body(JsonElement obj, string kind)
+    {
+        var spec = V.GetProperty("abilityKinds").GetProperty(kind);
+        Fields(obj, spec.GetProperty("fields"), kind, null, obj, "kind");
+        Constraints("ability", obj);
+        if (kind == "static") StaticRules(obj);
+    }
+
+    private void StaticRules(JsonElement a)
+    {
+        var node = Str(a, "static");
+        if (node == null || !V.GetProperty("staticNodes").TryGetProperty(node, out var rule)) return;
+        var allowed = rule.GetProperty("allowed"); var required = rule.GetProperty("required");
+        foreach (var f in V.GetProperty("abilityKinds").GetProperty("static").GetProperty("fields").EnumerateObject().Select(p => p.Name))
+        {
+            if (f is "static" or "affected" or "duration" or "while") continue;
+            if (Prop(a, f, out _) && !Has(allowed, f)) Bad("Slot");
+        }
+        foreach (var r in required.EnumerateArray())
+        {
+            if (!Prop(a, r.GetString()!, out var v)) Bad("Slot");
+            else if (v.ValueKind == JsonValueKind.Array && v.GetArrayLength() == 0) Bad("Parameter");
+        }
+        if (Flag(rule, "anyOf") && !allowed.EnumerateArray().Any(f => Prop(a, f.GetString()!, out var v) && v.ValueKind == JsonValueKind.Array && v.GetArrayLength() > 0)) Bad("Slot");
+    }
+
+    private void Expand(JsonElement kw)
+    {
+        var k = Str(kw, "keyword");
+        if (k == null || !V.GetProperty("keywordExpansions").TryGetProperty(k, out var t)) return;
+        string costs = Prop(kw, "costs", out var c) ? c.GetRawText() : "[]";
+        using var d = JsonDocument.Parse(t.GetString()!.Replace("\"$costs\"", costs));
+        foreach (var a in d.RootElement.EnumerateArray()) Ability(a.Clone(), 1);
+    }
+
+    // ---------------------------------------------------------------- fields
+    private string? lastWord;
+
+    private void Fields(JsonElement obj, JsonElement specs, string kind, string? condPos, JsonElement owner, string? skip)
+    {
+        foreach (var p in obj.EnumerateObject()) if (p.Name != skip && !specs.TryGetProperty(p.Name, out _)) Bad("Structure");
+        foreach (var s in specs.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
+        {
+            if (!obj.TryGetProperty(s.Name, out var v)) { if (Flag(s.Value, "required")) Bad("Structure"); continue; }
+            Value(s.Name, s.Value, v, kind, condPos, obj);
+        }
+    }
+
+    private string[]? ValueSet(JsonElement spec)
+    {
+        if (Str(spec, "valuesFrom") == "subtypes") return Subtypes.EnumerateArray().Select(x => x.GetString()!).ToArray();
+        return Prop(spec, "values", out var v) ? v.EnumerateArray().Select(x => x.GetString()!).ToArray() : null;
+    }
+
+    private void Value(string name, JsonElement spec, JsonElement v, string kind, string? condPos, JsonElement owner)
+    {
+        if (v.ValueKind == JsonValueKind.Null) { Bad("Structure"); return; }
+        string type = Str(spec, "type")!;
+        Prop(spec, "implemented", out var impl);
+        int? min = Prop(spec, "min", out var mn) ? mn.GetInt32() : null;
+        switch (type)
+        {
+            case "enum":
+                if (v.ValueKind != JsonValueKind.String) { Bad("Structure"); break; }
+                if (!ValueSet(spec)!.Contains(v.GetString()!)) Bad("Vocabulary");
+                else if (impl.ValueKind == JsonValueKind.Array && !Has(impl, v.GetString()!)) Bad("Unimplemented");
+                break;
+            case "int":
+                if (v.ValueKind != JsonValueKind.Number || !v.TryGetInt32(out int n)) { Bad("Structure"); break; }
+                if (min != null && n < min) Bad("Parameter");
+                break;
+            case "bool": if (v.ValueKind is not (JsonValueKind.True or JsonValueKind.False)) Bad("Structure"); break;
+            case "string":
+                if (v.ValueKind != JsonValueKind.String) Bad("Structure");
+                else if (string.IsNullOrWhiteSpace(v.GetString())) Bad("Parameter");
+                break;
+            case "mana":
+                if (v.ValueKind != JsonValueKind.String) Bad("Structure");
+                else if (!System.Text.RegularExpressions.Regex.IsMatch(v.GetString()!, V.GetProperty("manaPattern").GetString()!)) Bad("Parameter");
+                break;
+            case "strlist":
+                {
+                    if (v.ValueKind != JsonValueKind.Array) { Bad("Structure"); break; }
+                    var set = ValueSet(spec); int len = 0; bool all = true;
+                    foreach (var e in v.EnumerateArray())
+                    {
+                        len++;
+                        if (e.ValueKind != JsonValueKind.String) { Bad("Structure"); all = false; continue; }
+                        if (set != null && !set.Contains(Str(spec, "valuesFrom") == "subtypes" ? NormSub(e.GetString()!) : e.GetString()!)) Bad("Vocabulary");
+                        else if (impl.ValueKind == JsonValueKind.Array && !Has(impl, e.GetString()!)) Bad("Unimplemented");
+                    }
+                    if (all && Flag(spec, "nonEmpty") && len == 0) Bad("Parameter");
+                    if (all && Prop(spec, "implLen", out var il) && len > 0 && len != il.GetInt32()) Bad("Unimplemented");
+                    break;
+                }
+            case "object":
+                if (v.ValueKind != JsonValueKind.Object) { Bad("Structure"); break; }
+                if (Prop(spec, "fields", out var nested)) Fields(v, nested, kind, condPos, v, null);
+                break;
+            case "selector":
+                {
+                    string pos = Str(spec, "position")!;
+                    var w = Selector(v, pos, out bool ok);
+                    if (ok && w == null && pos is "target" or "staticAffected" or "triggerSource") Bad("Unimplemented");
+                    if (ok && w != null && name == "target") lastWord = w;
+                    break;
+                }
+            case "amount": Amount(v, spec, min); break;
+            case "condition": Condition(v, Str(spec, "position") == "nested" ? condPos : Str(spec, "position")); break;
+            case "conditions":
+                if (v.ValueKind != JsonValueKind.Array) Bad("Structure");
+                else foreach (var e in v.EnumerateArray()) Condition(e, condPos);
+                break;
+            case "costs": Costs(v, kind); break;
+            case "effects": Effects(v, kind, owner); break;
+            default: Bad("Structure"); break;
+        }
+    }
+
+    // ---------------------------------------------------------------- selector
+    private string? Selector(JsonElement s, string position, out bool ok)
+    {
+        ok = false;
+        if (s.ValueKind != JsonValueKind.Object) { Bad("Structure"); return null; }
+        int before = bad.Count;
+        var fields = V.GetProperty("selector").GetProperty("fields");
+        foreach (var p in s.EnumerateObject())
+        {
+            if (!fields.TryGetProperty(p.Name, out var f)) { Bad("Vocabulary"); continue; }
+            if (!Has(f.GetProperty("positions"), position)) { Bad("Position"); continue; }
+            var val = p.Value; string t = Str(f, "type")!;
+            string[]? set = Str(f, "valuesFrom") == "subtypes" ? Subtypes.EnumerateArray().Select(x => x.GetString()!).ToArray()
+                : Prop(f, "values", out var vs) && vs.ValueKind == JsonValueKind.Array ? vs.EnumerateArray().Select(x => x.GetString()!).ToArray() : null;
+            switch (t)
+            {
+                case "bool": if (val.ValueKind is not (JsonValueKind.True or JsonValueKind.False)) Bad("Structure"); break;
+                case "string":
+                    if (val.ValueKind != JsonValueKind.String) Bad("Structure"); else if (string.IsNullOrWhiteSpace(val.GetString())) Bad("Parameter");
+                    break;
+                case "enum":
+                    if (val.ValueKind != JsonValueKind.String) Bad("Structure"); else if (!set!.Contains(val.GetString()!)) Bad("Vocabulary");
+                    break;
+                case "enumlist":
+                    if (val.ValueKind != JsonValueKind.Array) { Bad("Structure"); break; }
+                    if (val.GetArrayLength() == 0) Bad("Parameter");
+                    foreach (var e in val.EnumerateArray())
+                        if (e.ValueKind != JsonValueKind.String) Bad("Structure"); else if (!set!.Contains(Str(f, "valuesFrom") == "subtypes" ? NormSub(e.GetString()!) : e.GetString()!)) Bad("Vocabulary");
+                    break;
+                case "stats":
+                    if (val.ValueKind != JsonValueKind.Array) { Bad("Structure"); break; }
+                    if (val.GetArrayLength() == 0) Bad("Parameter");
+                    foreach (var e in val.EnumerateArray())
+                    {
+                        if (e.ValueKind != JsonValueKind.Object) { Bad("Structure"); continue; }
+                        foreach (var q in e.EnumerateObject()) if (q.Name is not ("stat" or "op" or "value")) Bad("Structure");
+                        SubEnum(e, "stat", f.GetProperty("sub").GetProperty("stat")); SubEnum(e, "op", f.GetProperty("sub").GetProperty("op"));
+                        if (!Prop(e, "value", out var x) || x.ValueKind != JsonValueKind.Number || !x.TryGetInt32(out _)) Bad("Structure");
+                    }
+                    break;
+                case "quantity":
+                    if (val.ValueKind != JsonValueKind.Object) { Bad("Structure"); break; }
+                    foreach (var q in val.EnumerateObject()) if (q.Name is not ("kind" or "n")) Bad("Structure");
+                    SubEnum(val, "kind", f.GetProperty("sub").GetProperty("kind"));
+                    if (Prop(val, "n", out var nn)) { if (nn.ValueKind != JsonValueKind.Number || !nn.TryGetInt32(out int nv)) Bad("Structure"); else if (nv < 1) Bad("Parameter"); }
+                    break;
+            }
+        }
+        if (!Prop(s, "of", out _) && !Prop(s, "self", out _)) Bad("Structure");
+        if (bad.Count != before) return null;
+        ok = true;
+        Constraints("selector", s);
+        if (bad.Count != before) { ok = false; return null; }
+        return wordOf.TryGetValue(position, out var m) && m.TryGetValue(Canon(s), out var w) ? w : null;
+    }
+
+    private void SubEnum(JsonElement o, string n, JsonElement set)
+    {
+        var v = Str(o, n);
+        if (v == null) Bad("Structure"); else if (!Has(set, v)) Bad("Vocabulary");
+    }
+
+    private static string Canon(JsonElement e)
+    {
+        if (e.ValueKind == JsonValueKind.Object)
+            return "{" + string.Join(",", e.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal).Select(p => JsonSerializer.Serialize(p.Name) + ":" + Canon(p.Value))) + "}";
+        if (e.ValueKind == JsonValueKind.Array)
+        {
+            var items = e.EnumerateArray().Select(Canon).ToList();
+            if (e.EnumerateArray().All(x => x.ValueKind is JsonValueKind.String or JsonValueKind.Number)) items.Sort(StringComparer.Ordinal);
+            return "[" + string.Join(",", items) + "]";
+        }
+        return e.GetRawText();
+    }
+
+    // ---------------------------------------------------------------- amount / costs / conditions
+    private void Amount(JsonElement v, JsonElement spec, int? min)
+    {
+        if (v.ValueKind == JsonValueKind.Number)
+        {
+            if (!v.TryGetInt32(out int n)) Bad("Structure"); else if (min != null && n < min) Bad("Parameter");
+            return;
+        }
+        if (v.ValueKind != JsonValueKind.Object) { Bad("Structure"); return; }
+        var k = Str(v, "kind");
+        if (k == null) { Bad("Structure"); return; }
+        if (!V.GetProperty("amount").GetProperty("kinds").TryGetProperty(k, out var kind)) { Bad("Vocabulary"); return; }
+        if (!Has(kind.GetProperty("positions"), Str(spec, "position")!)) { Bad("Position"); return; }
+        if (Prop(kind, "params", out var ps)) Fields(v, ps, "amount", null, v, "kind"); else Fields(v, JsonDocument.Parse("{}").RootElement, "amount", null, v, "kind");
+        if (k == "fixed" && Prop(v, "n", out var nv) && nv.ValueKind == JsonValueKind.Number && nv.TryGetInt32(out int fn) && min != null && fn < min) Bad("Parameter");
+        if (!Flag(kind, "supported")) Bad("Unimplemented");
+    }
+
+    private void Costs(JsonElement v, string kind)
+    {
+        if (v.ValueKind != JsonValueKind.Array) { Bad("Structure"); return; }
+        var spec = V.GetProperty("abilityKinds").GetProperty(kind);
+        int n = 0; bool allImpl = true; var seenKinds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var c in v.EnumerateArray())
+        {
+            n++;
+            if (c.ValueKind != JsonValueKind.Object) { Bad("Structure"); allImpl = false; continue; }
+            var cn = Str(c, "cost");
+            if (cn == null) { Bad("Structure"); allImpl = false; continue; }
+            if (!V.GetProperty("costs").GetProperty("kinds").TryGetProperty(cn, out var ck)) { Bad("Vocabulary"); allImpl = false; continue; }
+            string cpos = kind == "keyword" ? "activated" : kind;
+            if (!Has(ck.GetProperty("positions"), cpos) || (spec.GetProperty("costs").GetArrayLength() > 0 && !Has(spec.GetProperty("costs"), cn))) { Bad("Slot"); allImpl = false; continue; }
+            int before = bad.Count;
+            Fields(c, ck.GetProperty("params"), "cost", null, c, "cost");
+            if (ck.GetProperty("objectScope").GetArrayLength() > 0 && Prop(c, "selector", out var cs) && cs.ValueKind == JsonValueKind.Object && bad.Count == before && Canon(cs) != "{\"self\":true}") Bad("Constraint");
+            if (!Has(spec.GetProperty("costsImplemented"), cn)) allImpl = false;
+            if (!seenKinds.Add(cn) && Prop(spec, "implementedCostsMax", out _)) allImpl = false;
+        }
+        if (n == 0) Bad("Structure");
+        else if (!allImpl || (Prop(spec, "implementedCostsMax", out var mx) ? n > mx.GetInt32() : n != spec.GetProperty("implementedCosts").GetInt32())) Bad("Unimplemented");
+    }
+
+    private void Condition(JsonElement v, string? pos)
+    {
+        if (v.ValueKind != JsonValueKind.Object) { Bad("Structure"); return; }
+        var cn = Str(v, "condition");
+        if (cn == null) { Bad("Structure"); return; }
+        if (!V.GetProperty("conditions").GetProperty("kinds").TryGetProperty(cn, out var kind)) { Bad("Vocabulary"); return; }
+        if (pos != null && !Has(kind.GetProperty("positions"), pos)) { Bad("Position"); return; }
+        int before = bad.Count;
+        Fields(v, kind.GetProperty("params"), "condition", pos, v, "condition");
+        if (!Flag(kind, "supported")) { Bad("Unimplemented"); return; }
+        if (cn == "controls" && bad.Count == before)
+        {
+            bool atLeast = !Prop(v, "atLeast", out var al) || (al.TryGetInt32(out int a1) && a1 == 1);
+            bool shape = Prop(v, "selector", out var sel) && sel.ValueKind == JsonValueKind.Object && sel.EnumerateObject().Count() == 2
+                && Str(sel, "of") == "permanent" && Str(sel, "definition") != null;
+            if (!atLeast || !shape) Bad("Unimplemented");
+        }
+    }
+
+    // ---------------------------------------------------------------- effects
+    private void Effects(JsonElement v, string kind, JsonElement owner)
+    {
+        if (v.ValueKind != JsonValueKind.Array) { Bad("Structure"); return; }
+        var ak = V.GetProperty("abilityKinds").GetProperty(kind);
+        int count = v.GetArrayLength();
+        if (count == 0) { Bad("Structure"); return; }
+        if (count > ak.GetProperty("maxEffects").GetInt32()) Bad("Constraint");
+        else if (count != ak.GetProperty("implementedEffects").GetInt32()) Bad("Unimplemented");
+        string? spellTargets = Str(owner, "targets");
+        string? costKind = null;
+        if (kind == "activated" && Prop(owner, "costs", out var cs) && cs.ValueKind == JsonValueKind.Array && cs.GetArrayLength() == 1) costKind = Str(cs[0], "cost");
+        foreach (var e in v.EnumerateArray())
+        {
+            if (e.ValueKind != JsonValueKind.Object) { Bad("Structure"); continue; }
+            var node = Str(e, "node");
+            if (node == null) { Bad("Structure"); continue; }
+            if (!V.GetProperty("effects").TryGetProperty(node, out var en)) { Bad("Vocabulary"); continue; }
+            if (!Has(ak.GetProperty("effects"), node)) { Bad("Slot"); continue; }
+            int before = bad.Count; lastWord = null;
+            Fields(e, en.GetProperty("slots"), kind, null, e, "node");
+            if (!Has(ak.GetProperty("effectsImplemented"), node)) { Bad("Unimplemented"); continue; }
+            if (bad.Count != before || lastWord == null) continue;
+            string w = lastWord;
+            bool shape = kind switch
+            {
+                "spell" => M.GetProperty("spellTriples").EnumerateArray().Any(t => Str(t, "node") == node && Str(t, "target") == w && Str(t, "targets") == (spellTargets ?? "none")),
+                "triggered" => V.GetProperty("triggerShapes").TryGetProperty(node, out var ws) && Has(ws, w),
+                "activated" => node == "addMana"
+                    ? costKind != null && M.GetProperty("activatedShapes").EnumerateArray().Any(a => Str(a, "cost") == costKind && Str(a, "node") == node && Str(a, "target") == w)
+                    : V.GetProperty("activatedTargets").TryGetProperty(node, out var aws) && Has(aws, w),
+                _ => true,
+            };
+            if (!shape) Bad("Constraint");
+        }
+    }
+
+    // ---------------------------------------------------------------- constraint grammar (data)
+    private void Constraints(string scope, JsonElement obj)
+    {
+        foreach (var c in V.GetProperty("constraints").EnumerateArray())
+        {
+            if (Str(c, "scope") != scope) continue;
+            bool all = c.GetProperty("if").EnumerateArray().All(m => Holds(m, obj));
+            bool violated = Str(c, "kind") == "forbids" ? all : all && !c.GetProperty("then").EnumerateArray().All(m => Holds(m, obj));
+            if (violated) Bad("Constraint");
+        }
+    }
+
+    private static bool Holds(JsonElement m, JsonElement root)
+    {
+        var vals = Walk(root, Str(m, "path")!);
+        Prop(m, "value", out var want);
+        switch (Str(m, "op"))
+        {
+            case "present": return vals.Count > 0;
+            case "absent": return vals.Count == 0;
+            case "eq": return vals.Any(x => Same(x, want));
+            case "ne": return vals.Any(x => !Same(x, want));
+            case "in": return vals.Any(x => want.EnumerateArray().Any(y => Same(x, y)));
+            default: throw new InvalidOperationException("unknown op");
+        }
+    }
+
+    private static bool Same(JsonElement a, JsonElement b) => a.ValueKind == b.ValueKind && (a.ValueKind is JsonValueKind.True or JsonValueKind.False || a.GetRawText() == b.GetRawText());
+
+    private static List<JsonElement> Walk(JsonElement root, string path)
+    {
+        var cur = new List<JsonElement> { root };
+        foreach (var seg in path.Split('.'))
+        {
+            string name = seg, idx = "";
+            int br = seg.IndexOf('[');
+            if (br >= 0) { name = seg.Substring(0, br); idx = seg.Substring(br + 1, seg.Length - br - 2); }
+            var next = new List<JsonElement>();
+            foreach (var e in cur)
+            {
+                if (!Prop(e, name, out var ch) || ch.ValueKind == JsonValueKind.Null) continue;
+                if (br < 0) next.Add(ch);
+                else if (ch.ValueKind == JsonValueKind.Array)
+                {
+                    if (idx == "*") next.AddRange(ch.EnumerateArray());
+                    else if (int.TryParse(idx, out int i) && i < ch.GetArrayLength()) next.Add(ch[i]);
+                }
+            }
+            cur = next;
+        }
+        return cur;
+    }
+}

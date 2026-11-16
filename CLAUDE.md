@@ -1,6 +1,6 @@
 # MTG card compiler — Claude Code project memory
 
-Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for the MTG rules engine. Current: compiler pinned to engine 0.2.19 (manifest `capabilities-0.2.19.json`), live schema target v0.5.
+Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for the MTG rules engine. Current: compiler pinned to engine 0.3.1 (manifest `capabilities-0.3.1.json`, DSL v0.6 vendored), live schema target v0.5.
 
 ## Read first, every session
 1. `CLAUDE.md` and `HANDOFF.md`, always.
@@ -11,11 +11,11 @@ Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for the MT
 ```bash
 python -m pytest -q | tail -n 5        # all tests, offline
 python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
-  --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.2.19.json \
+  --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.3.1.json \
   --out output --decklist data/sample_decklist.txt --overrides overrides
 # --overrides is required for the committed output/ to reproduce byte-identically
 python -m mtg_compiler.cli check-card output/cards/<id>.json \
-  --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.2.19.json
+  --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.3.1.json
 ```
 CI runs pytest + the byte-stability check on every push; a red run blocks review. When you re-pin, update the `--capabilities` file named in `.github/workflows/ci.yml` in the same commit.
 
