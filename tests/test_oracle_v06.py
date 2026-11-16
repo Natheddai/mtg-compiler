@@ -1,0 +1,337 @@
+"""Manifest oracle port (mtg_compiler/oracle_v06.py): ruling repin-0.3.1, commit 2.
+
+(a) examples: the 30 contract examples are pre-0.6 files, so the oracle gives
+    them no verdict (the engine's lowering is not in the contract). Their
+    compiler-authored v0.6 translations, and the v0.6 behaviours the README
+    states in prose, give the verdict the README states.
+(b) a seeded 2,000-card random corpus with recorded verdicts (golden). The real
+    cross-check needs the engine loader's verdicts on the same files.
+(c) mutations: removing a manifest entry flips the verdict, so each table is
+    read, not copied.
+"""
+
+import copy
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+
+from mtg_compiler.oracle_v06 import ManifestOracle, OracleScopeError  # noqa: E402
+from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
+import oracle_gen  # noqa: E402
+
+MANIFEST_PATH = ROOT / f"capabilities-{ENGINE_VERSION}.json"
+MANIFEST = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+ORACLE = ManifestOracle(MANIFEST)
+FIXTURE = json.loads((ROOT / "tests" / "fixtures" / "oracle_examples_v06.json").read_text(encoding="utf-8"))
+ROWS = [json.loads(line) for line in oracle_gen.GOLDEN.read_text(encoding="utf-8").splitlines()]
+
+
+def verdict(card, oracle=ORACLE):
+    r = oracle.check(card)
+    return (r.supported, r.cause)
+
+
+def v06_file(card):
+    return {"schemaVersion": "0.6", "cards": [card]}
+
+
+def sel(pos, word):
+    return json.loads(MANIFEST["v06"]["selector"]["shorthands"][pos][word])
+
+
+# ============================================================ (a) examples
+
+EXAMPLES = sorted((ROOT / "examples").glob("*.json"))
+
+
+@pytest.mark.parametrize("path", EXAMPLES, ids=lambda p: p.stem)
+def test_pre_06_example_gets_no_verdict(path):
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    with pytest.raises(OracleScopeError):
+        ORACLE.check_file(doc)
+
+
+def test_fixture_covers_every_example():
+    assert {c["example"] for c in FIXTURE["cases"]} == {p.name for p in EXAMPLES}
+
+
+@pytest.mark.parametrize("case", FIXTURE["cases"], ids=lambda c: f"{c['example']}:{c['variant']}")
+def test_example_translation_verdict(case):
+    want = (case["expect"]["supported"], case["expect"]["cause"])
+    assert verdict(case["card"]) == want, case["basis"]
+    assert [r.as_dict() for r in ORACLE.check_file(v06_file(case["card"]))][0]["supported"] is want[0]
+
+
+# The README's v0.6 sections give no v0.6 card examples, only prose rules. Each
+# row is one stated rule as a card (line numbers: schema/COMPILER_README.md).
+YOU, TC, TA = sel("target", "you"), sel("target", "targetCreature"), sel("target", "targetAny")
+
+
+def land(*abilities, **extra):
+    return {"id": "l", "oracleId": "o-l", "name": "L", "types": ["Land"], "abilities": list(abilities), **extra}
+
+
+def creature(*abilities, **extra):
+    return {"id": "c", "oracleId": "o-c", "name": "C", "types": ["Creature"], "power": 1, "toughness": 1,
+            "abilities": list(abilities), **extra}
+
+
+def activated(costs, effect, **extra):
+    return {"kind": "activated", "costs": costs, "effects": [effect], **extra}
+
+
+DRAW = {"node": "draw", "count": 1, "target": YOU}
+PING = {"node": "damage", "amount": 1, "target": TA}
+
+README_RULES = [
+    # L210-213: non-mana activated abilities use v06.activatedTargets
+    ("L212 activated damage targetAny", creature(activated([{"cost": "tap"}], PING)), (True, None)),
+    ("L212 activated draw to targetCreature", creature(activated([{"cost": "tap"}], {**DRAW, "target": TC})),
+     (False, "Constraint")),
+    # L214-216: 1..implementedCostsMax costs, each implemented, no kind twice
+    ("L215 two different costs", creature(activated([{"cost": "tap"}, {"cost": "mana", "amount": "{1}"}], DRAW)),
+     (True, None)),
+    ("L215 the same cost kind twice", creature(activated([{"cost": "tap"}, {"cost": "tap"}], DRAW)),
+     (False, "Unimplemented")),
+    # L216-217: sacrifice/discard selectors are {self:true}; discard may take count
+    ("L216 sacrifice self", creature(activated([{"cost": "sacrifice", "selector": {"self": True}}], DRAW)),
+     (True, None)),
+    ("L216 sacrifice another creature",
+     creature(activated([{"cost": "sacrifice", "selector": {"of": "permanent", "types": ["Creature"]}}], DRAW)),
+     (False, "Constraint")),
+    ("L217 discard count", creature(activated([{"cost": "discard", "count": 1}], DRAW)), (True, None)),
+    # L217-218: a cost the object can't pay where it is still loads (CR 118.3)
+    ("L217 tap cost on a hand-zone ability", creature(activated([{"cost": "tap"}], DRAW, zone="hand")),
+     (True, None)),
+    # L219-220: timing / limit / zone / activateIf controls|controlsCommander
+    ("L219 sorcery timing, once per turn", creature(activated([{"cost": "tap"}], DRAW, timing="sorcery",
+                                                               limit="oncePerTurn")), (True, None)),
+    ("L220 activateIf controlsCommander",
+     creature(activated([{"cost": "tap"}], DRAW, activateIf={"condition": "controlsCommander"})), (True, None)),
+    ("L220 activateIf controls",
+     creature(activated([{"cost": "tap"}], DRAW, activateIf={"condition": "controls", "selector":
+                                                            {"of": "permanent", "definition": "grizzly"}})),
+     (True, None)),
+    # L238-239: target-mode of:any is CR 115.4 "any target"
+    ("L238 of:any in target mode is targetAny",
+     {"id": "s", "oracleId": "o-s", "name": "S", "types": ["Instant"],
+      "spell": {"targets": "targetAny", "effects": [{"node": "damage", "amount": 2, "target": TA}]}}, (True, None)),
+    # L265-266: x, count, statOf are well-formed but Unimplemented
+    ("L265 fixed amount object", creature(activated([{"cost": "tap"}], {**DRAW, "count": {"kind": "fixed", "n": 2}})),
+     (True, None)),
+    ("L265 x amount", creature(activated([{"cost": "tap"}], {**DRAW, "count": {"kind": "x"}})),
+     (False, "Unimplemented")),
+    ("L265 count amount",
+     creature(activated([{"cost": "tap"}], {**DRAW, "count": {"kind": "count", "of": {"of": "permanent"}}})),
+     (False, "Unimplemented")),
+    # L270-273: subtypes are a closed table; U+2019 normalizes to U+0027
+    ("L272 Urza's (ASCII)", land(subtypes=["Urza's"]), (True, None)),
+    ("L273 Urza’s (U+2019)", land(subtypes=["Urza’s"]), (True, None)),
+    ("L270 a subtype outside the table", land(subtypes=["Test"]), (False, "Vocabulary")),
+    # L274-277: constraints are data; a forbids rule fails whenever its if holds
+    ("L276 sorcery timing from hand",
+     creature(activated([{"cost": "tap"}], DRAW, timing="sorcery", zone="hand")), (False, "Constraint")),
+    # L130-132 / unsupportedCardKeys and layouts
+    ("L130 layout split", land(layout="split"), (False, "Unimplemented")),
+    ("L132 modes present", land(modes={}), (False, "Unimplemented")),
+    # L255-260: cause is the lowest-ranked failure in rejectionCauses order
+    ("L256 Structure outranks Unimplemented", land(layout="split", supertypes=[3]), (False, "Structure")),
+]
+
+
+@pytest.mark.parametrize("name,card,want", README_RULES, ids=[r[0] for r in README_RULES])
+def test_readme_v06_rule(name, card, want):
+    assert verdict(card) == want
+
+
+# ============================================================ (b) random corpus golden
+
+META = json.loads(oracle_gen.META.read_text(encoding="utf-8"))
+
+
+def test_corpus_is_pinned_to_the_vendored_manifest():
+    assert META["manifest"] == MANIFEST_PATH.name
+    assert META["manifestSha256"] == hashlib.sha256(MANIFEST_PATH.read_bytes()).hexdigest()
+    assert (META["seed"], META["count"], len(ROWS)) == (oracle_gen.SEED, oracle_gen.COUNT, oracle_gen.COUNT)
+
+
+def test_corpus_regenerates_byte_identically():
+    files = oracle_gen.generate(MANIFEST)
+    assert [r["file"] for r in ROWS] == files
+
+
+def test_corpus_verdicts_match_golden():
+    delta = []
+    for r in ROWS:
+        got = ORACLE.check_file(r["file"])[0].as_dict()
+        if got != r["verdict"]:
+            delta.append(f"#{r['n']}: {r['verdict']} -> {got}")
+    assert not delta, "oracle verdict delta (regenerate with tests/oracle_gen.py --write):\n" + "\n".join(delta[:20])
+
+
+def test_corpus_exercises_every_cause():
+    causes = {r["verdict"]["cause"] for r in ROWS}
+    assert set(MANIFEST["rejectionCauses"]) <= causes
+    assert sum(r["verdict"]["supported"] for r in ROWS) >= 300
+
+
+def test_cross_check_is_still_pending():
+    # Flip this when the engine's verdicts on the same files are recorded.
+    assert META["engineVerdicts"] is None
+
+
+# ============================================================ (c) mutations
+
+SUPPORTED = [r["file"]["cards"][0] for r in ROWS if r["verdict"]["supported"]]
+SUPPORTED += [c["card"] for c in FIXTURE["cases"] if c["expect"]["supported"]]
+SUPPORTED += [card for _, card, want in README_RULES if want[0]]
+# Hand witnesses for entries the random corpus rarely reaches.
+SUPPORTED += [
+    {"id": "w1", "oracleId": "o-w1", "name": "W1", "types": ["Sorcery"],
+     "spell": {"targets": "targetPlayer", "effects": [{"node": "loseLife", "amount": 1,
+                                                      "target": sel("target", "targetPlayer")}]}},
+    creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
+              "effects": [{"node": "loseLife", "amount": 1, "target": sel("target", "eachPlayer")}]}),
+    creature(activated([{"cost": "tap"}], {"node": "loseLife", "amount": 1, "target": sel("target", "eachOpponent")})),
+]
+assert all(ORACLE.check(c).supported for c in SUPPORTED)
+
+
+def _entries(m):
+    """(label, remover) for every entry of every permissive table the oracle reads."""
+    V = m["v06"]
+
+    def from_list(label, get):
+        for i, x in enumerate(get(m)):
+            yield f"{label}[{json.dumps(x)}]", lambda mm, i=i, get=get: get(mm).pop(i)
+
+    yield from from_list("cardTypes", lambda d: d["cardTypes"])
+    yield from from_list("keywords", lambda d: d["keywords"])
+    yield from from_list("layouts", lambda d: d["layouts"])
+    yield from from_list("spellTriples", lambda d: d["spellTriples"])
+    yield from from_list("activatedShapes", lambda d: d["activatedShapes"])
+    for n in V["triggerShapes"]:
+        yield from from_list(f"v06.triggerShapes.{n}", lambda d, n=n: d["v06"]["triggerShapes"][n])
+    for n in V["activatedTargets"]:
+        yield from from_list(f"v06.activatedTargets.{n}", lambda d, n=n: d["v06"]["activatedTargets"][n])
+    for k, spec in V["abilityKinds"].items():
+        for key in ("effectsImplemented", "costsImplemented"):
+            yield from from_list(f"v06.abilityKinds.{k}.{key}",
+                                 lambda d, k=k, key=key: d["v06"]["abilityKinds"][k][key])
+    for p, words in V["selector"]["shorthands"].items():
+        for w in words:
+            yield f"v06.selector.shorthands.{p}.{w}", lambda mm, p=p, w=w: mm["v06"]["selector"]["shorthands"][p].pop(w)
+
+
+def test_removing_any_permissive_entry_flips_a_supported_card():
+    unwitnessed = []
+    for label, remove in _entries(MANIFEST):
+        m = copy.deepcopy(MANIFEST)
+        remove(m)
+        o = ManifestOracle(m)
+        if not any(o.check(c).supported is False for c in SUPPORTED):
+            unwitnessed.append(label)
+    assert unwitnessed == []
+
+
+def _unreachable(c, m) -> bool:
+    """A selector `forbids` rule whose `if` fields are all `present` but share no
+    position can never fire: a field outside its position fails Position first."""
+    if c["scope"] != "selector" or c["kind"] != "forbids":
+        return False
+    if any(x["op"] != "present" or "." in x["path"] or "[" in x["path"] for x in c["if"]):
+        return False
+    fields = m["v06"]["selector"]["fields"]
+    sets = [set(fields[x["path"]]["positions"]) for x in c["if"] if x["path"] in fields]
+    return len(sets) == len(c["if"]) and not set.intersection(*sets)
+
+
+def test_removing_any_reachable_constraint_changes_a_verdict():
+    cards = [r["file"]["cards"][0] for r in ROWS] + [card for _, card, _ in README_RULES]
+    base = [ORACLE.check(c) for c in cards]
+    dead, unwitnessed = [], []
+    for i, c in enumerate(MANIFEST["v06"]["constraints"]):
+        if _unreachable(c, MANIFEST):
+            dead.append(i)
+            continue
+        m = copy.deepcopy(MANIFEST)
+        del m["v06"]["constraints"][i]
+        o = ManifestOracle(m)
+        if all(o.check(card) == b for card, b in zip(cards, base)):
+            unwitnessed.append(i)
+    assert unwitnessed == []
+    assert len(dead) == 1  # reported as a finding; recount if the table changes
+
+
+def test_constraint_table_is_data_not_code():
+    src = (ROOT / "mtg_compiler" / "oracle_v06.py").read_text(encoding="utf-8")
+    ids = [c["id"] for c in MANIFEST["v06"]["constraints"]]
+    assert ids and [i for i in ids if i in src] == []
+
+
+@pytest.mark.parametrize("mutate,card,want", [
+    # supertypes / subtypes / subtypeNormalize
+    (lambda m: m["supertypes"].remove("Basic"), land(supertypes=["Basic"]), (False, "Vocabulary")),
+    (lambda m: m["v06"]["subtypes"].remove("Plains"), land(subtypes=["Plains"]), (False, "Vocabulary")),
+    (lambda m: m["v06"].pop("subtypeNormalize"), land(subtypes=["Urza’s"]), (False, "Vocabulary")),
+    # ward.maxPerCard
+    (lambda m: m["ward"].update(maxPerCard=0),
+     creature({"kind": "ward", "costs": [{"cost": "mana", "amount": "{1}"}]}), (False, "Unimplemented")),
+    # amount kind support flag and implementedCostsMax
+    (lambda m: m["v06"]["amount"]["kinds"]["fixed"].update(supported=False),
+     creature(activated([{"cost": "tap"}], {**DRAW, "count": {"kind": "fixed", "n": 1}})), (False, "Unimplemented")),
+    (lambda m: m["v06"]["abilityKinds"]["activated"].update(implementedCostsMax=1),
+     creature(activated([{"cost": "tap"}, {"cost": "mana", "amount": "{1}"}], DRAW)), (False, "Unimplemented")),
+    # condition support flag
+    (lambda m: m["v06"]["conditions"]["kinds"]["controlsCommander"].update(supported=False),
+     creature(activated([{"cost": "tap"}], DRAW, activateIf={"condition": "controlsCommander"})),
+     (False, "Unimplemented")),
+    # manaPattern
+    (lambda m: m["v06"].update(manaPattern="^$"),
+     creature(activated([{"cost": "mana", "amount": "{1}"}], DRAW)), (False, "Parameter")),
+    # a selector field's positions
+    (lambda m: m["v06"]["selector"]["fields"]["controller"]["positions"].remove("target"),
+     creature(activated([{"cost": "tap"}], DRAW)), (False, "Position")),
+    # effect slot table
+    (lambda m: m["v06"]["effects"]["draw"]["slots"].pop("count"),
+     creature(activated([{"cost": "tap"}], DRAW)), (False, "Structure")),
+    # rejectionCauses order decides the reported cause
+    (lambda m: m["rejectionCauses"].reverse(), land(layout="split", supertypes=[3]), (False, "Unimplemented")),
+    # adding to a table is the mirror image: a new subtype is accepted
+    (lambda m: m["v06"]["subtypes"].append("Test"), land(subtypes=["Test"]), (True, None)),
+], ids=["supertypes", "subtypes", "subtypeNormalize", "ward.maxPerCard", "amount.fixed.supported",
+        "implementedCostsMax", "condition.supported", "manaPattern", "selector.positions", "effect.slots",
+        "rejectionCauses.order", "subtypes.add"])
+def test_mutation_flips_verdict(mutate, card, want):
+    before = verdict(card)
+    assert before != want
+    m = copy.deepcopy(MANIFEST)
+    mutate(m)
+    assert verdict(card, ManifestOracle(m)) == want
+
+
+def test_oracle_does_not_mutate_its_manifest():
+    m = copy.deepcopy(MANIFEST)
+    o = ManifestOracle(m)
+    m["cardTypes"].clear()
+    assert verdict(land(), o) == (True, None)
+
+
+def test_strict_json_rejects_nan():
+    with pytest.raises(ValueError):
+        ORACLE.check_json('{"id":"x","types":["Land"],"power":NaN}')
+
+
+def test_scope_needs_a_06_stamp():
+    for stamp in ("0.5", "0.7", "1.6", "0.x", None):
+        with pytest.raises(OracleScopeError):
+            ORACLE.check_file({"schemaVersion": stamp, "cards": [land()]})
+    assert ORACLE.check_file({"schemaVersion": "0.6.3", "cards": [land()]})[0].supported
