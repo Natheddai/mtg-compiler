@@ -11,7 +11,7 @@ from mtg_compiler.corpus import blockers_of, is_basic, type_set, build_summary
 ROOT = Path(__file__).resolve().parents[1]
 ARGS = ["corpus", "--name", "own",
         "--schema", str(ROOT / "schema/card-dsl.v0.5.json"),
-        "--capabilities", str(ROOT / "capabilities-0.2.19.json"),
+        "--capabilities", str(ROOT / "capabilities-0.3.1.json"),
         "--overrides", str(ROOT / "overrides")]
 
 
@@ -25,7 +25,7 @@ def test_summary_records_oracle_provenance_and_caveat(tmp_path):
     raw = (ROOT / "data/oracle/corpus-oracle.json").read_bytes()
     assert s["oracle"]["sha256"] == hashlib.sha256(raw).hexdigest()
     assert s["oracle"]["fetchedAt"] == "2026-11-13" and "oracle-cards-2026" in s["oracle"]["source"]
-    assert s["engineVersion"] == "0.2.19" and s["schemaVersion"] == "0.5"
+    assert s["engineVersion"] == "0.3.1" and s["schemaVersion"] == "0.5"
     assert "UPPER BOUND" in s["caveat"] and "UPPER BOUND" in (tmp_path / "summary.md").read_text(encoding="utf-8")
     assert s["typeLineCheck"]["allCards"]["Artifact"] > 0
 

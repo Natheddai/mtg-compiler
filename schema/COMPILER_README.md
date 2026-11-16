@@ -1,10 +1,10 @@
-# Card-compiler contract — MTG engine 0.2.19 / Card DSL 0.5
+# Card-compiler contract — MTG engine 0.3.0 / Card DSL 0.6
 
 This folder is the whole interface between the engine and the card compiler.
 The compiler vendors a copy, pinned by engine version, and never edits it. The
 engine never reads compiler code.
 
-Source of truth for **shape**: `card-dsl.v0.5.json` (JSON Schema, draft
+Source of truth for **shape**: `card-dsl.v0.6.json` (JSON Schema, draft
 2020-12; `additionalProperties: false` everywhere, so typos fail loudly).
 Source of truth for **what the engine runs**: `capabilities.json`, the output
 of the engine's `capabilities` command (generated from the loader's dispatch
@@ -18,7 +18,7 @@ tables, `DslVocabulary`; never hand-edited — invariant I12).
   unsupported. Since 0.2.18 the manifest also carries the loader's version,
   layout, instead-pairing, instead-target and copy-target tables (see
   "Manifest keys added in 0.2.18"): read them instead of hard-coding.
-- `card-dsl.v0.1.json` … `card-dsl.v0.5.json` — every schema version. Older
+- `card-dsl.v0.1.json` … `card-dsl.v0.6.json` — every schema version. Older
   files keep loading (see rule 1).
 - `schema-diff-v01-v02.json`, `-v02-v03`, `-v03-v04`, `-v04-v05` — the engine's
   machine `schema-diff` output for each step (all `versionOk: true`, all MINOR,
@@ -150,8 +150,8 @@ only when the loader's behaviour does.
   loader accepts; `dsl` is the last one. Emit the lowest listed version that
   has every field the card uses.
   ```json
-  "dsl": "0.5",
-  "dslAccepted": ["0.1", "0.2", "0.3", "0.4", "0.5"]
+  "dsl": "0.6",
+  "dslAccepted": ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6"]
   ```
 - **`layouts`** / **`layoutsDefinedNotImplemented`** — from
   `DslVocabulary.Layouts` / `DefinedLayouts`. Emit a card only if its layout
@@ -206,8 +206,80 @@ instead of hard-coding limits.
 - **`effectsPerAbility`** — `{"activated":1,"spell":1,"trigger":1}`: effects allowed per ability.
 - **`activatedShapes`** — `[{"cost":"tap","node":"addMana","target":"you"}]`: activated-ability shapes.
 - **`ward`** — `{"costKinds":["mana"],"maxPerCard":1}`.
+
+**Engine 0.3.1 (slice B1): generic activated abilities.** `activatedShapes` now covers only the mana ability (`addMana`);
+every other activated ability is described by the v0.6 tables:
+- `v06.activatedTargets` — node -> legal target words for a non-mana activated effect (today `addCounters`, `damage`,
+  `draw`, `gainLife`, `loseLife`; the words are exactly that node's `spellTriples` targets). One effect per ability.
+- `v06.abilityKinds.activated.costsImplemented` + **`implementedCostsMax`** — when `implementedCostsMax` is present, a cost
+  list of 1..max costs loads if every kind is implemented and **no kind appears twice** (otherwise `Unimplemented`); when it
+  is absent (ward), `implementedCosts` is the exact count. `sacrifice`/`discard` selectors are `{self:true}` (objectScope);
+  `discard` may instead take `count`. A cost the object can't pay where it is (e.g. `tap` on a hand-zone ability) loads but
+  can never be activated (CR 118.3).
+- `timing` (`instant`/`sorcery`), `limit` (`oncePerTurn`), `zone` (`battlefield`/`hand`) and `activateIf` with `controls`
+  or `controlsCommander` are implemented.
+
+Clarifications (docs only; no engine change, 0.2.19 behaviour as shipped):
+- **`activatedShapes` is the set of allowed (cost kind, node, target) triples, one
+  cost per entry.** It is *not* "the cost list is exactly that one cost": today only
+  `tap` + `addMana` + `you` loads, and an activated ability with a multi-cost list
+  does not. Read an absent shape as unsupported.
+- **`ward`** lists cost *kinds* (`costKinds`), not costs-per-ward shapes; there is
+  no per-ward cost-list key in 0.2.x. Only a single `mana` ward cost loads.
+- **Trigger effect targets** are not in the manifest. They are the loader's fixed sets
+  stated under "Triggers" above (`draw`/`gainLife` to `you`; `damage`/`loseLife` to
+  `you`/`eachOpponent`/`eachPlayer`); treat that prose as read from the loader, not
+  from `effectTargets`. A v0.6 design proposes making this a manifest table.
 - **`unsupportedCardKeys`** — `["faces","modes"]`: top-level keys that make a card unsupported.
 - **`selfScopedTriggerEvents`** — trigger events that require `scope: "self"`.
+
+## Engine 0.3.0 slice A2: behaviour notes (manifest and schema unchanged)
+
+- A `mode:"target"` selector with `of:"any"` means CR 115.4's "any target": a player, or a creature (planeswalkers and battles
+  do not exist in the engine yet). Outside target mode `of:"any"` means any object.
+- v0.1-v0.5 files now load by lowering to v0.6; their results are unchanged (same support verdicts, definitions and reason
+  texts). `check-card` therefore also prints `cause` for an unsupported card in a pre-0.6 file.
+- Card subtypes and copy `except.types` are checked against their tables only in files declaring 0.6.
+
+## Engine 0.3.0 / DSL 0.6 (slice A1): the `v06` manifest key
+
+Manifest delta from 0.2.19: `engine` 0.3.0, `dsl` 0.6, `dslAccepted` +`0.6`, new keys `rejectionCauses`,
+`triggerShapes` and **`v06`**. `schema-diff` v0.5 -> v0.6 is `versionOk: true` (`schema-diff-v05-v06.json`).
+`cards.json` is unchanged. v0.1-v0.5 files load exactly as before.
+
+A v0.6 card is accepted **iff** it passes every check below, and the manifest alone is enough to decide that.
+`oracle/ManifestOracle.cs.txt` is a reference implementation that reads **only** `capabilities.json` and contains no
+constraint names; the engine's loader and this oracle agree on every cell of a per-slot grid, all slot pairs and
+20,000 seeded random cards (a CI test). The examples are non-normative; the manifest and the oracle are normative.
+
+`supported(card)` walks the tables in `v06` and collects *all* failures. The card is supported iff there are none; the
+reported `cause` is the lowest-ranked failure, in the order of `rejectionCauses`:
+`Structure` (not the right JSON shape) < `Vocabulary` (a value outside a closed list, e.g. a subtype) < `Position`
+(a selector used where its position does not allow it) < `Slot` (a field the node does not define) < `Parameter`
+(a value of the wrong type or range) < `Constraint` (a data-grammar rule, below) < `Unimplemented` (well-formed and
+in the schema, but the engine has no behaviour for it yet; this seventh cause is an addition).
+
+- **Selectors** (`v06.selector.fields`, `v06.selector.shorthands`): which fields are allowed per position (`target`,
+  `effectCount`, `staticCount`, `staticAffected`, `resolutionAffected`, `triggerSource`, `costObject`, `attachment`,
+  `conditionObject`). Positions `resolutionAffected` and `staticCount` exist in the table but no slot hosts them yet.
+- **Amounts** (`v06.amount.kinds`): `fixed` is supported; `x`, `count`, `statOf` are well-formed but `Unimplemented`.
+  Each kind names its `EvaluatedAt` (parse / announce / resolve).
+- **Costs, conditions, abilities, effects, statics, triggers** (`v06.costs.kinds`, `v06.conditions.kinds`, `v06.abilityKinds`,
+  `v06.effects`, `v06.staticNodes`, `v06.triggerShapes`): per-kind field lists, `implemented` subsets and `maxEffects`.
+  `replacement` bodies pass through unchanged until the replacement slice.
+- **Subtypes** (`v06.subtypes`, `subtypeProvenance`): a closed table, checked for the card's own subtypes and for
+  selector `subtypes`. Since engine 0.3.1 it is **CR 205.3, Comprehensive Rules 2026-11-06** (see `subtypeProvenance`);
+  it moves with the CR pin, so treat additions as a manifest change, not a schema change. Before lookup, replace every
+  character listed in `v06.subtypeNormalize` (today: U+2019 -> U+0027), so `Urza’s` and `Urza's` are the same subtype.
+- **Constraints** (`v06.constraints`): data, `{id, scope: card|ability|selector, kind: implies|forbids, if:[Match],
+  then:[Match]}` with `Match = {path, op: eq|ne|in|present|absent, value}`; a path supports `a.b[*]` and `[n]`.
+  Evaluate with: `implies` fails when every `if` holds and some `then` does not; `forbids` fails whenever every `if`
+  holds (its `then` list only states what is forbidden). `v06.causes` repeats the top-level `rejectionCauses`; `v06.manaPattern`
+  is the regex a mana cost string must match.
+- **Keyword expansions** (`v06.keywordExpansions`): `equip`, `enchant`, `livingWeapon`, `reconfigure` expand to the
+  listed ability bodies (`$costs` is the keyword's own cost list); the expansion must itself pass the same checks.
+
+`check-card` now adds a `cause` field to an `unsupported` result for cards the v0.6 checker rejected (absent otherwise).
 
 Engine 0.2.19 / DSL 0.5 / Comprehensive Rules 2025-11-07. Manifest delta from
 0.2.18: the `engine` string plus the eight keys above; `effectTargets` is
