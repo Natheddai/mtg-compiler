@@ -1,0 +1,1801 @@
+{
+  "_note": "Compiler-authored v0.6 translations of the 30 contract examples (examples/*.json). The contract ships no v0.6 example and does not specify how the engine lowers v0.1-v0.5 files, so each translation lists the rule it applied. Expected verdicts were written from the README before running the oracle.",
+  "cases": [
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "id": "cinder_fires",
+        "manaCost": "{1}{R}",
+        "name": "Cinder Fires",
+        "oracleId": "cinder-fires",
+        "spell": {
+          "effects": [
+            {
+              "amount": 2,
+              "node": "damage",
+              "target": {
+                "controller": "opponent",
+                "mode": "each",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Cinder Fires deals 2 damage to each opponent.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "example": "burn.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.1",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "id": "clone_beast",
+        "manaCost": "{2}{G}",
+        "name": "Clone Beast",
+        "oracleId": "clone-beast-test",
+        "power": 0,
+        "spell": {
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "targets": "targetCreature"
+        },
+        "subtypes": [
+          "Beast"
+        ],
+        "toughness": 0,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "clone_beast.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "divination",
+        "manaCost": "{2}{U}",
+        "name": "Divination",
+        "oracleId": "divination-test-001",
+        "spell": {
+          "effects": [
+            {
+              "count": 2,
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Draw two cards.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "example": "divination.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.1",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "id": "cruel_edict_shape",
+        "manaCost": "{1}{B}",
+        "name": "Cruel Edict Shape",
+        "oracleId": "cruel-edict-shape",
+        "spell": {
+          "effects": [
+            {
+              "amount": 2,
+              "node": "loseLife",
+              "target": {
+                "controller": "opponent",
+                "mode": "each",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Each opponent loses 2 life.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "example": "edict.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.1",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "abilities": [
+          {
+            "affected": {
+              "controller": "you",
+              "mode": "each",
+              "of": "permanent",
+              "other": true,
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "untilEndOfTurn",
+            "kind": "static",
+            "power": 1,
+            "static": "modifyPT",
+            "toughness": 1
+          }
+        ],
+        "id": "ephemeral_anthem",
+        "manaCost": "{2}{W}",
+        "name": "Ephemeral Anthem",
+        "oracleId": "eph-test",
+        "power": 2,
+        "subtypes": [
+          "Soldier"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "ephemeral_anthem.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "pump -> modifyPT (README: legacy pump loads as modifyPT)",
+        "static target word -> affected (shorthands.staticAffected)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Test'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "mode": "double",
+              "node": "gainLife"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "lifeGain",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "faithmender_double",
+        "manaCost": "{3}",
+        "name": "Faithmender Double",
+        "oracleId": "faithmender-double-test",
+        "power": 2,
+        "subtypes": [
+          "Test"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "faithmender_double.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.3",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "mode": "double",
+              "node": "gainLife"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "lifeGain",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "faithmender_double",
+        "manaCost": "{3}",
+        "name": "Faithmender Double",
+        "oracleId": "faithmender-double-test",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "faithmender_double.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.3",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)",
+        "subtypes ['Test'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Test'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 2,
+              "node": "gainLife"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "lifeGain",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "faithmender_gain",
+        "manaCost": "{3}",
+        "name": "Faithmender Gain",
+        "oracleId": "faithmender-test",
+        "power": 2,
+        "subtypes": [
+          "Test"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "faithmender_gain.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 2,
+              "node": "gainLife"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "lifeGain",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "faithmender_gain",
+        "manaCost": "{3}",
+        "name": "Faithmender Gain",
+        "oracleId": "faithmender-test",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "faithmender_gain.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)",
+        "subtypes ['Test'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "interveningIf": {
+              "condition": "controlsCommander"
+            },
+            "kind": "triggered",
+            "trigger": {
+              "on": "entersBattlefield",
+              "source": {
+                "self": true
+              }
+            }
+          }
+        ],
+        "id": "fiercecub",
+        "manaCost": "{1}{W}",
+        "name": "Fierce Cub",
+        "oracleId": "fc",
+        "power": 2,
+        "subtypes": [
+          "Cat"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "fiercecub.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target",
+        "trigger scope self -> source (shorthands.triggerSource.self)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "id": "fireball",
+        "manaCost": "{1}{R}",
+        "name": "Fireball",
+        "oracleId": "fb",
+        "spell": {
+          "effects": [
+            {
+              "amount": 3,
+              "node": "damage",
+              "target": {
+                "mode": "target",
+                "of": "any"
+              }
+            }
+          ],
+          "targets": "targetAny"
+        },
+        "text": "Deal 3 damage to any target.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "example": "fireball.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Test'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 3,
+              "node": "preventDamage",
+              "target": "you"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "damage",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "fog_shield",
+        "manaCost": "{3}",
+        "name": "Fog Shield",
+        "oracleId": "fog-test",
+        "power": 2,
+        "subtypes": [
+          "Test"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "fog_shield.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 3,
+              "node": "preventDamage",
+              "target": "you"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "damage",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "fog_shield",
+        "manaCost": "{3}",
+        "name": "Fog Shield",
+        "oracleId": "fog-test",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "fog_shield.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)",
+        "subtypes ['Test'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Test'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 1,
+              "node": "createToken",
+              "token": {
+                "name": "Soldier",
+                "power": 1,
+                "subtypes": [
+                  "Soldier"
+                ],
+                "toughness": 1,
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "draw",
+              "scope": "each"
+            }
+          }
+        ],
+        "id": "hoarder_loot",
+        "manaCost": "{3}",
+        "name": "Hoarder",
+        "oracleId": "hoarder-test",
+        "power": 2,
+        "subtypes": [
+          "Test"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "hoarder_loot.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.5",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 1,
+              "node": "createToken",
+              "token": {
+                "name": "Soldier",
+                "power": 1,
+                "subtypes": [
+                  "Soldier"
+                ],
+                "toughness": 1,
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "draw",
+              "scope": "each"
+            }
+          }
+        ],
+        "id": "hoarder_loot",
+        "manaCost": "{3}",
+        "name": "Hoarder",
+        "oracleId": "hoarder-test",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "hoarder_loot.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.5",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)",
+        "subtypes ['Test'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Hound'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "amount": "{2}",
+                "cost": "mana"
+              }
+            ],
+            "kind": "ward"
+          },
+          {
+            "affected": {
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "indefinite",
+            "kind": "static",
+            "static": "removeAllAbilities"
+          },
+          {
+            "affected": {
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "indefinite",
+            "kind": "static",
+            "power": 1,
+            "static": "setPT",
+            "toughness": 1
+          }
+        ],
+        "id": "t_hum",
+        "keywords": [
+          "flying",
+          "ward"
+        ],
+        "manaCost": "{2}{W}",
+        "name": "Humility Hound",
+        "oracleId": "t-hum",
+        "power": 2,
+        "subtypes": [
+          "Hound"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "humility_hound.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.2",
+      "translation": [
+        "static target word -> affected (shorthands.staticAffected)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "amount": "{2}",
+                "cost": "mana"
+              }
+            ],
+            "kind": "ward"
+          },
+          {
+            "affected": {
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "indefinite",
+            "kind": "static",
+            "static": "removeAllAbilities"
+          },
+          {
+            "affected": {
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "indefinite",
+            "kind": "static",
+            "power": 1,
+            "static": "setPT",
+            "toughness": 1
+          }
+        ],
+        "id": "t_hum",
+        "keywords": [
+          "flying",
+          "ward"
+        ],
+        "manaCost": "{2}{W}",
+        "name": "Humility Hound",
+        "oracleId": "t-hum",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "humility_hound.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "static target word -> affected (shorthands.staticAffected)",
+        "subtypes ['Hound'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Test'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "node": "skip"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "draw",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "hush_draw",
+        "manaCost": "{3}",
+        "name": "Hushwing",
+        "oracleId": "hush-test",
+        "power": 2,
+        "subtypes": [
+          "Test"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "hush_draw.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "node": "skip"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "draw",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "hush_draw",
+        "manaCost": "{3}",
+        "name": "Hushwing",
+        "oracleId": "hush-test",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "hush_draw.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)",
+        "subtypes ['Test'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "abilities": [
+          {
+            "affected": {
+              "controller": "you",
+              "mode": "each",
+              "of": "permanent",
+              "other": true,
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "asLongAs",
+            "kind": "static",
+            "power": 1,
+            "static": "modifyPT",
+            "toughness": 1,
+            "while": {
+              "condition": "controls",
+              "selector": {
+                "definition": "grizzly",
+                "of": "permanent"
+              }
+            }
+          }
+        ],
+        "id": "lingering_anthem",
+        "manaCost": "{2}{W}",
+        "name": "Lingering Anthem",
+        "oracleId": "ling-test",
+        "power": 2,
+        "subtypes": [
+          "Soldier"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "lingering_anthem.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "controls.permanent -> controls.selector{of:permanent,definition}",
+        "pump -> modifyPT (README: legacy pump loads as modifyPT)",
+        "static target word -> affected (shorthands.staticAffected)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Seraph'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "affected": {
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "indefinite",
+            "kind": "static",
+            "static": "removeAllAbilities"
+          },
+          {
+            "affected": {
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "indefinite",
+            "keyword": "flying",
+            "kind": "static",
+            "static": "grantKeyword"
+          }
+        ],
+        "id": "moonbound_seraph",
+        "manaCost": "{3}",
+        "name": "Moonbound Seraph",
+        "oracleId": "moonbound-test-001",
+        "power": 2,
+        "subtypes": [
+          "Seraph"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "moonbound_seraph.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.2",
+      "translation": [
+        "static target word -> affected (shorthands.staticAffected)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "affected": {
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "indefinite",
+            "kind": "static",
+            "static": "removeAllAbilities"
+          },
+          {
+            "affected": {
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "indefinite",
+            "keyword": "flying",
+            "kind": "static",
+            "static": "grantKeyword"
+          }
+        ],
+        "id": "moonbound_seraph",
+        "manaCost": "{3}",
+        "name": "Moonbound Seraph",
+        "oracleId": "moonbound-test-001",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "moonbound_seraph.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "static target word -> affected (shorthands.staticAffected)",
+        "subtypes ['Seraph'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "abilities": [
+          {
+            "affected": {
+              "controller": "you",
+              "mode": "each",
+              "of": "permanent",
+              "other": true,
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "whileSourceRemains",
+            "kind": "static",
+            "power": 1,
+            "static": "modifyPT",
+            "toughness": 1
+          }
+        ],
+        "id": "moonlit_anthem",
+        "manaCost": "{2}{W}",
+        "name": "Moonlit Anthem",
+        "oracleId": "moon-test",
+        "power": 2,
+        "subtypes": [
+          "Soldier"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "moonlit_anthem.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "pump -> modifyPT (README: legacy pump loads as modifyPT)",
+        "static target word -> affected (shorthands.staticAffected)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "murder",
+        "manaCost": "{1}{B}{B}",
+        "name": "Murder",
+        "oracleId": "murder-test-001",
+        "spell": {
+          "effects": [
+            {
+              "node": "destroy",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "targets": "targetCreature"
+        },
+        "text": "Destroy target creature.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "example": "murder.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.1",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Test'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 2,
+              "node": "draw"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "damage",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "pain_scholar",
+        "manaCost": "{3}",
+        "name": "Pain Scholar",
+        "oracleId": "pain-scholar-test",
+        "power": 2,
+        "subtypes": [
+          "Test"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "pain_scholar.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.5",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 2,
+              "node": "draw"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "damage",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "pain_scholar",
+        "manaCost": "{3}",
+        "name": "Pain Scholar",
+        "oracleId": "pain-scholar-test",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "pain_scholar.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.5",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)",
+        "subtypes ['Test'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Test'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 4,
+              "node": "preventDamage",
+              "target": "you"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "damageScope": "combat",
+              "event": "damage",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "peace_watch",
+        "manaCost": "{3}",
+        "name": "Peace Watcher",
+        "oracleId": "peace-watch-test",
+        "power": 2,
+        "subtypes": [
+          "Test"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "peace_watch.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.4",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 4,
+              "node": "preventDamage",
+              "target": "you"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "damageScope": "combat",
+              "event": "damage",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "peace_watch",
+        "manaCost": "{3}",
+        "name": "Peace Watcher",
+        "oracleId": "peace-watch-test",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "peace_watch.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.4",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)",
+        "subtypes ['Test'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "color": "W",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "plains",
+        "name": "Plains",
+        "oracleId": "plains-test-001",
+        "subtypes": [
+          "Plains"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {W}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "example": "plains.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.1",
+      "translation": [
+        "addMana amount dropped (no amount slot in v06.effects.addMana)",
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "abilities": [
+          {
+            "affected": {
+              "controller": "you",
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "indefinite",
+            "kind": "static",
+            "power": 2,
+            "static": "modifyPT",
+            "toughness": 0
+          },
+          {
+            "affected": {
+              "controller": "you",
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "duration": "indefinite",
+            "keyword": "trample",
+            "kind": "static",
+            "static": "grantKeyword"
+          }
+        ],
+        "id": "t_pup",
+        "manaCost": "{2}{G}",
+        "name": "Rancor Pup",
+        "oracleId": "t-pup",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "rancor_pup.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "static target word -> affected (shorthands.staticAffected)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Test'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 2,
+              "node": "draw"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "draw",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "reflection_draw",
+        "manaCost": "{3}",
+        "name": "Reflection Draw",
+        "oracleId": "reflection-test",
+        "power": 2,
+        "subtypes": [
+          "Test"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "reflection_draw.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "amount": 2,
+              "node": "draw"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "draw",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "reflection_draw",
+        "manaCost": "{3}",
+        "name": "Reflection Draw",
+        "oracleId": "reflection-test",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "reflection_draw.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)",
+        "subtypes ['Test'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L242: subtypes are checked only in files declaring 0.6; ['Test'] not in v06.subtypes (CR 205.3)",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "destination": "exile",
+              "node": "moveZone"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "dies",
+              "scope": "each"
+            }
+          }
+        ],
+        "id": "rest_peace",
+        "manaCost": "{3}",
+        "name": "Restful Exile",
+        "oracleId": "rip-test",
+        "power": 2,
+        "subtypes": [
+          "Test"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "rest_peace.json",
+      "expect": {
+        "cause": "Vocabulary",
+        "supported": false
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card; the only v0.6-only failure is the subtype table",
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "destination": "exile",
+              "node": "moveZone"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "dies",
+              "scope": "each"
+            }
+          }
+        ],
+        "id": "rest_peace",
+        "manaCost": "{3}",
+        "name": "Restful Exile",
+        "oracleId": "rip-test",
+        "power": 2,
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "rest_peace.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)",
+        "subtypes ['Test'] removed"
+      ],
+      "variant": "subtypes-removed"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "entersBattlefield",
+              "source": {
+                "self": true
+              }
+            }
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "rune_mare",
+        "manaCost": "{2}{W}",
+        "name": "Rune Mare",
+        "oracleId": "rune-mare-test-001",
+        "power": 2,
+        "subtypes": [
+          "Horse"
+        ],
+        "text": "When Rune Mare enters the battlefield, draw a card.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "example": "rune_mare.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.1",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target",
+        "trigger scope self -> source (shorthands.triggerSource.self)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "abilities": [
+          {
+            "duration": "untilEndOfTurn",
+            "instead": {
+              "amount": 3,
+              "node": "preventDamage",
+              "target": "you"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "damage",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "spell_fog",
+        "manaCost": "{1}{G}",
+        "name": "Fog Shield",
+        "oracleId": "spell-fog-test",
+        "types": [
+          "Instant"
+        ]
+      },
+      "example": "spell_fog.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "abilities": [
+          {
+            "duration": "untilEndOfTurn",
+            "instead": {
+              "amount": 5,
+              "node": "preventDamage",
+              "target": "you"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "damageScope": "combat",
+              "event": "damage",
+              "scope": "you"
+            }
+          }
+        ],
+        "id": "tangle_fog",
+        "manaCost": "{1}{G}",
+        "name": "Tangle Fog",
+        "oracleId": "tangle-fog-test",
+        "types": [
+          "Instant"
+        ]
+      },
+      "example": "tangle_fog.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.4",
+      "translation": [
+        "replacement body unchanged (abilityKinds.replacement.passthrough)"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "id": "token_copy",
+        "manaCost": "{2}{G}",
+        "name": "Token Copy",
+        "oracleId": "token-copy-test",
+        "spell": {
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "targets": "targetCreature"
+        },
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "example": "token_copy.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "id": "twincast_choose",
+        "manaCost": "{1}{U}{U}",
+        "name": "Twincast Choose",
+        "oracleId": "twincast-choose-test",
+        "spell": {
+          "effects": [
+            {
+              "newTargets": "choose",
+              "node": "copySpell",
+              "target": {
+                "mode": "target",
+                "of": "spell"
+              }
+            }
+          ],
+          "targets": "targetSpell"
+        },
+        "types": [
+          "Instant"
+        ]
+      },
+      "example": "twincast_choose.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "id": "twincast_spell",
+        "manaCost": "{1}{U}{U}",
+        "name": "Twincast Spell",
+        "oracleId": "twincast-test",
+        "spell": {
+          "effects": [
+            {
+              "newTargets": "same",
+              "node": "copySpell",
+              "target": {
+                "mode": "target",
+                "of": "spell"
+              }
+            }
+          ],
+          "targets": "targetSpell"
+        },
+        "types": [
+          "Instant"
+        ]
+      },
+      "example": "twincast_spell.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    },
+    {
+      "basis": "README L32: all 30 pass check-card",
+      "card": {
+        "id": "wrath",
+        "manaCost": "{2}{W}{W}",
+        "name": "Wrath of God",
+        "oracleId": "w",
+        "spell": {
+          "effects": [
+            {
+              "node": "destroyAll",
+              "target": {
+                "mode": "each",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Destroy all creatures.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "example": "wrath.json",
+      "expect": {
+        "cause": null,
+        "supported": true
+      },
+      "stamp": "0.2",
+      "translation": [
+        "effect target word -> v06.selector.shorthands.target"
+      ],
+      "variant": "as-is"
+    }
+  ]
+}

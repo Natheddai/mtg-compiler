@@ -1,0 +1,808 @@
+"""Manifest oracle: is this exact DSL v0.6 card supported? (C3)
+
+A port of the engine's reference implementation,
+``schema/oracle/ManifestOracle.cs.txt`` (engine 0.3.1, sha256 in the
+VENDORED-engine hash list). The verdict is a pure function of the vendored
+manifest: every vocabulary, slot, position, constraint and limit is read from
+``capabilities-<engine>.json`` (top-level keys plus ``v06``). The constraint
+grammar (implies / forbids over {path, op, value}) is evaluated as data; this
+module names no constraint.
+
+The port mirrors the reference method by method (same names in snake_case,
+same traversal order), so ``causes`` lists the failures in the same order the
+reference collects them. ``cause`` is the lowest-ranked failure in the order of
+the manifest's ``rejectionCauses``.
+
+Known, deliberate divergences from the C# text (none reachable through the
+0.3.1 manifest's tables with ordinary JSON; listed so a cross-check mismatch can
+be traced):
+- Strings and numbers are compared by value. The reference compares
+  ``GetRawText()``, so ``"\\u0070layer"`` and ``"player"`` differ there and match
+  here; ``1`` and ``1.0`` differ in both (int vs float), but ``1E0`` vs ``1.0``
+  would differ only there.
+- A JSON object with a duplicated key keeps its last value here (Python's
+  ``json``); ``System.Text.Json`` exposes both.
+- Keywords are lower-cased with ``str.lower`` (reference: ``ToLowerInvariant``);
+  the two differ only on a few non-ASCII letters, none of which lower to a
+  listed keyword.
+- A manifest the reference would crash on (an enum spec without ``values``, an
+  unknown constraint op) raises here too, as ``OracleManifestError``.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+from dataclasses import dataclass, field
+
+from .version import dsl_at_least, dsl_tuple
+
+# The DSL minor whose ``v06`` manifest table this oracle reads. Not an engine
+# version (C3): the engine version only ever comes from the manifest.
+ORACLE_DSL = "0.6"
+_NEXT_DSL = "0.7"
+
+
+class OracleManifestError(Exception):
+    """The manifest lacks something the reference algorithm dereferences."""
+
+
+class OracleScopeError(Exception):
+    """The input is not a v0.6 file, so the oracle gives no verdict."""
+
+
+@dataclass(frozen=True)
+class Result:
+    supported: bool
+    cause: str | None
+    causes: tuple[str, ...] = field(default_factory=tuple)
+
+    def as_dict(self) -> dict:
+        return {"supported": self.supported, "cause": self.cause, "causes": list(self.causes)}
+
+
+# ---------------------------------------------------------------- JSON kinds
+# System.Text.Json's JsonValueKind, for parsed Python values.
+
+def _kind(x) -> str:
+    if x is _MISSING:
+        return "Undefined"  # default(JsonElement): an absent property
+    if x is None:
+        return "Null"
+    if x is True:
+        return "True"
+    if x is False:
+        return "False"
+    if isinstance(x, str):
+        return "String"
+    if isinstance(x, (int, float)):
+        return "Number"
+    if isinstance(x, list):
+        return "Array"
+    if isinstance(x, dict):
+        return "Object"
+    raise TypeError(f"not a JSON value: {type(x).__name__}")
+
+
+def _is_int32(x) -> bool:
+    """JsonElement.TryGetInt32: an integer literal that fits in int32."""
+    return _kind(x) == "Number" and isinstance(x, int) and -2**31 <= x < 2**31
+
+
+def _ordinal(s: str) -> bytes:
+    """StringComparer.Ordinal sorts by UTF-16 code unit."""
+    return s.encode("utf-16-be", "surrogatepass")
+
+
+def _raw(x) -> str:
+    return json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+
+
+def _canon(e) -> str:
+    k = _kind(e)
+    if k == "Object":
+        return "{" + ",".join(json.dumps(n) + ":" + _canon(e[n])
+                              for n in sorted(e, key=_ordinal)) + "}"
+    if k == "Array":
+        items = [_canon(x) for x in e]
+        if all(_kind(x) in ("String", "Number") for x in e):
+            items.sort(key=_ordinal)
+        return "[" + ",".join(items) + "]"
+    return _raw(e)
+
+
+def _same(a, b) -> bool:
+    ka, kb = _kind(a), _kind(b)
+    return ka == kb and (ka in ("True", "False") or _raw(a) == _raw(b))
+
+
+def _is_white(s: str) -> bool:
+    """string.IsNullOrWhiteSpace (Char.IsWhiteSpace; Python's isspace also
+    counts U+001C..U+001F, which .NET does not)."""
+    return all(ch.isspace() and ch not in "\x1c\x1d\x1e\x1f" for ch in s)
+
+
+# ---------------------------------------------------------------- small readers
+
+_MISSING = object()
+
+
+def _has(arr, s) -> bool:
+    return isinstance(arr, list) and any(isinstance(x, str) and x == s for x in arr)
+
+
+def _prop(o, n):
+    if isinstance(o, dict) and n in o:
+        return o[n]
+    return _MISSING
+
+
+def _str(o, n):
+    v = _prop(o, n)
+    return v if isinstance(v, str) else None
+
+
+def _flag(o, n) -> bool:
+    return _prop(o, n) is True
+
+
+def _get(o, n):
+    """JsonElement.GetProperty: the reference throws when it is absent."""
+    if not isinstance(o, dict) or n not in o:
+        raise OracleManifestError(f"manifest has no {n!r}")
+    return o[n]
+
+
+class ManifestOracle:
+    """``ManifestOracle(manifest).check(card)`` -> Result. Reads only ``manifest``."""
+
+    def __init__(self, manifest: dict):
+        self.M = copy.deepcopy(manifest)
+        self.V = _get(self.M, "v06")
+        self.ranks = [str(x) for x in _get(self.M, "rejectionCauses")]
+        self.word_of: dict[str, dict[str, str]] = {}
+        self._build_words()
+        self.bad: list[str] = []
+        self.last_word: str | None = None
+
+    # ------------------------------------------------------------ entry points
+    def check(self, card) -> Result:
+        """Verdict for one v0.6 card object (already parsed)."""
+        self.bad = []
+        self.last_word = None
+        self._card(card)
+        if not self.bad:
+            return Result(True, None, ())
+        rank = {c: i for i, c in reversed(list(enumerate(self.ranks)))}
+        top = min(self.bad, key=lambda c: rank.get(c, -1))  # IndexOf: -1 sorts first
+        return Result(False, top, tuple(self.bad))
+
+    def check_json(self, text: str) -> Result:
+        return self.check(loads_strict(text))
+
+    def check_file(self, doc: dict) -> list[Result]:
+        """Verdicts for a whole DSL file. Only a file stamped 0.6 is in scope:
+        an earlier file is lowered by the engine, and the lowering is not part
+        of the manifest, so no verdict is given for it."""
+        stamp = doc.get("schemaVersion") if isinstance(doc, dict) else None
+        try:
+            in_scope = dsl_at_least(str(stamp), ORACLE_DSL) and not dsl_at_least(str(stamp), _NEXT_DSL)
+        except ValueError:
+            in_scope = False
+        if not in_scope:
+            raise OracleScopeError(f"schemaVersion {stamp!r} is not a {ORACLE_DSL} file")
+        accepted = {".".join(map(str, dsl_tuple(a))) for a in _get(self.M, "dslAccepted")}
+        if ".".join(map(str, dsl_tuple(str(stamp)))) not in accepted:
+            raise OracleScopeError(f"manifest dslAccepted does not list {stamp!r}")
+        cards = doc.get("cards")
+        if not isinstance(cards, list):
+            raise OracleScopeError("file has no cards array")
+        return [self.check(c) for c in cards]
+
+    # ------------------------------------------------------------ setup
+    def _build_words(self) -> None:
+        for pos, words in _get(_get(self.V, "selector"), "shorthands").items():
+            self.word_of[pos] = {_canon(json.loads(sel)): word for word, sel in words.items()}
+
+    def _bad(self, cause: str) -> None:
+        self.bad.append(cause)
+
+    @property
+    def _subtypes(self):
+        return _get(self.V, "subtypes")
+
+    def _norm_sub(self, s: str) -> str:
+        m = _prop(self.V, "subtypeNormalize")
+        if m is not _MISSING:
+            for a, b in m.items():
+                s = s.replace(a, b)
+        return s
+
+    # ------------------------------------------------------------ card
+    def _card(self, c) -> None:
+        M = self.M
+        if _kind(c) != "Object":
+            self._bad("Structure")
+            return
+        card_types = _get(M, "cardTypes")
+        types = self._strings(c, "types", True)
+        if types is not None:
+            if len(types) == 0:
+                self._bad("Structure")
+            for t in types:
+                if not _has(card_types, t):
+                    self._bad("Vocabulary")
+            if types and all(_has(card_types, t) for t in types) and len(set(types)) != 1:
+                self._bad("Unimplemented")
+        for s in self._strings(c, "supertypes", False) or []:
+            if not _has(_get(M, "supertypes"), s):
+                self._bad("Vocabulary")
+        for s in self._strings(c, "subtypes", False) or []:
+            if not _has(self._subtypes, self._norm_sub(s)):
+                self._bad("Vocabulary")
+        for k in self._strings(c, "keywords", False) or []:
+            if not _has(_get(M, "keywords"), k.lower().replace("-", "_")):
+                self._bad("Vocabulary")
+        lay = _prop(c, "layout")
+        if lay is not _MISSING:
+            if not isinstance(lay, str):
+                self._bad("Structure")
+            elif not any(isinstance(x, str) and x.lower() == lay.lower() for x in _get(M, "layouts")):
+                defined = any(isinstance(x, str) and x.lower() == lay.lower()
+                              for x in _get(M, "layoutsDefinedNotImplemented"))
+                self._bad("Unimplemented" if defined or lay.lower() == "normal" else "Vocabulary")
+        for k in _get(M, "unsupportedCardKeys"):
+            if _prop(c, k) is not _MISSING:
+                self._bad("Unimplemented")
+        self._constraints("card", c)
+        wards = 0
+        abs_ = _prop(c, "abilities")
+        if abs_ is not _MISSING:
+            if _kind(abs_) != "Array":
+                self._bad("Structure")
+            else:
+                for a in abs_:
+                    if _str(a, "kind") == "ward":
+                        wards += 1
+                    self._ability(a, 0)
+        if wards > _get(_get(M, "ward"), "maxPerCard"):
+            self._bad("Unimplemented")
+        sp = _prop(c, "spell")
+        if sp is not _MISSING:
+            if _kind(sp) != "Object":
+                self._bad("Structure")
+            else:
+                self._body(sp, "spell")
+
+    def _strings(self, o, n, required):
+        a = _prop(o, n)
+        if a is _MISSING:
+            if required:
+                self._bad("Structure")
+            return None if required else []
+        if _kind(a) != "Array":
+            self._bad("Structure")
+            return None
+        out = []
+        for e in a:
+            if not isinstance(e, str):
+                self._bad("Structure")
+            else:
+                out.append(e)
+        return out
+
+    # ------------------------------------------------------------ abilities
+    def _ability(self, a, depth: int) -> None:
+        if _kind(a) != "Object":
+            self._bad("Structure")
+            return
+        kind = _str(a, "kind")
+        if kind is None:
+            self._bad("Structure")
+            return
+        spec = _prop(_get(self.V, "abilityKinds"), kind)
+        if spec is _MISSING:
+            self._bad("Vocabulary")
+            return
+        if not _flag(spec, "supported"):
+            self._bad("Unimplemented")
+            return
+        if _flag(spec, "passthrough"):
+            return
+        self._body(a, kind)
+        if kind == "keyword" and depth == 0:
+            self._expand(a)
+
+    def _body(self, obj, kind: str) -> None:
+        spec = _get(_get(self.V, "abilityKinds"), kind)
+        self._fields(obj, _get(spec, "fields"), kind, None, obj, "kind")
+        self._constraints("ability", obj)
+        if kind == "static":
+            self._static_rules(obj)
+
+    def _static_rules(self, a) -> None:
+        node = _str(a, "static")
+        rule = _prop(_get(self.V, "staticNodes"), node) if node is not None else _MISSING
+        if rule is _MISSING:
+            return
+        allowed, required = _get(rule, "allowed"), _get(rule, "required")
+        for f in _get(_get(_get(self.V, "abilityKinds"), "static"), "fields"):
+            if f in ("static", "affected", "duration", "while"):
+                continue
+            if _prop(a, f) is not _MISSING and not _has(allowed, f):
+                self._bad("Slot")
+        for r in required:
+            v = _prop(a, r)
+            if v is _MISSING:
+                self._bad("Slot")
+            elif _kind(v) == "Array" and len(v) == 0:
+                self._bad("Parameter")
+        if _flag(rule, "anyOf") and not any(
+                _kind(_prop(a, f)) == "Array" and len(a[f]) > 0
+                for f in allowed if _prop(a, f) is not _MISSING):
+            self._bad("Slot")
+
+    def _expand(self, kw) -> None:
+        k = _str(kw, "keyword")
+        t = _prop(_get(self.V, "keywordExpansions"), k) if k is not None else _MISSING
+        if t is _MISSING:
+            return
+        c = _prop(kw, "costs")
+        costs = _raw(c) if c is not _MISSING else "[]"
+        for a in json.loads(t.replace('"$costs"', costs)):
+            self._ability(a, 1)
+
+    # ------------------------------------------------------------ fields
+    def _fields(self, obj, specs, kind, cond_pos, owner, skip) -> None:
+        for name in obj:
+            if name != skip and name not in specs:
+                self._bad("Structure")
+        for name in sorted(specs, key=_ordinal):
+            s = specs[name]
+            if name not in obj:
+                if _flag(s, "required"):
+                    self._bad("Structure")
+                continue
+            self._value(name, s, obj[name], kind, cond_pos, obj)
+
+    def _value_set(self, spec):
+        if _str(spec, "valuesFrom") == "subtypes":
+            return [str(x) for x in self._subtypes]
+        v = _prop(spec, "values")
+        if v is _MISSING:
+            return None
+        if not isinstance(v, list):
+            raise OracleManifestError(f"spec values is not an array: {v!r}")
+        return [x for x in v]
+
+    def _value(self, name, spec, v, kind, cond_pos, owner) -> None:
+        if v is None:
+            self._bad("Structure")
+            return
+        typ = _str(spec, "type")
+        impl = _prop(spec, "implemented")
+        mn = _prop(spec, "min")
+        mn = mn if mn is not _MISSING else None
+        if typ == "enum":
+            if not isinstance(v, str):
+                self._bad("Structure")
+                return
+            values = self._value_set(spec)
+            if values is None:
+                raise OracleManifestError(f"enum spec for {name!r} has no values")
+            if v not in values:
+                self._bad("Vocabulary")
+            elif isinstance(impl, list) and not _has(impl, v):
+                self._bad("Unimplemented")
+        elif typ == "int":
+            if not _is_int32(v):
+                self._bad("Structure")
+                return
+            if mn is not None and v < mn:
+                self._bad("Parameter")
+        elif typ == "bool":
+            if not isinstance(v, bool):
+                self._bad("Structure")
+        elif typ == "string":
+            if not isinstance(v, str):
+                self._bad("Structure")
+            elif _is_white(v):
+                self._bad("Parameter")
+        elif typ == "mana":
+            if not isinstance(v, str):
+                self._bad("Structure")
+            elif not re.search(_get(self.V, "manaPattern"), v):
+                self._bad("Parameter")
+        elif typ == "strlist":
+            if _kind(v) != "Array":
+                self._bad("Structure")
+                return
+            values = self._value_set(spec)
+            subs = _str(spec, "valuesFrom") == "subtypes"
+            n, every = 0, True
+            for e in v:
+                n += 1
+                if not isinstance(e, str):
+                    self._bad("Structure")
+                    every = False
+                    continue
+                if values is not None and (self._norm_sub(e) if subs else e) not in values:
+                    self._bad("Vocabulary")
+                elif isinstance(impl, list) and not _has(impl, e):
+                    self._bad("Unimplemented")
+            if every and _flag(spec, "nonEmpty") and n == 0:
+                self._bad("Parameter")
+            il = _prop(spec, "implLen")
+            if every and il is not _MISSING and n > 0 and n != il:
+                self._bad("Unimplemented")
+        elif typ == "object":
+            if _kind(v) != "Object":
+                self._bad("Structure")
+                return
+            nested = _prop(spec, "fields")
+            if nested is not _MISSING:
+                self._fields(v, nested, kind, cond_pos, v, None)
+        elif typ == "selector":
+            pos = _str(spec, "position")
+            w, ok = self._selector(v, pos)
+            if ok and w is None and pos in ("target", "staticAffected", "triggerSource"):
+                self._bad("Unimplemented")
+            if ok and w is not None and name == "target":
+                self.last_word = w
+        elif typ == "amount":
+            self._amount(v, spec, mn)
+        elif typ == "condition":
+            p = _str(spec, "position")
+            self._condition(v, cond_pos if p == "nested" else p)
+        elif typ == "conditions":
+            if _kind(v) != "Array":
+                self._bad("Structure")
+            else:
+                for e in v:
+                    self._condition(e, cond_pos)
+        elif typ == "costs":
+            self._costs(v, kind)
+        elif typ == "effects":
+            self._effects(v, kind, owner)
+        else:
+            self._bad("Structure")
+
+    # ------------------------------------------------------------ selector
+    def _selector(self, s, position):
+        if _kind(s) != "Object":
+            self._bad("Structure")
+            return None, False
+        before = len(self.bad)
+        fields = _get(_get(self.V, "selector"), "fields")
+        for name, val in s.items():
+            f = _prop(fields, name)
+            if f is _MISSING:
+                self._bad("Vocabulary")
+                continue
+            if not _has(_get(f, "positions"), position):
+                self._bad("Position")
+                continue
+            t = _str(f, "type")
+            subs = _str(f, "valuesFrom") == "subtypes"
+            if subs:
+                vset = [str(x) for x in self._subtypes]
+            else:
+                vs = _prop(f, "values")
+                vset = list(vs) if isinstance(vs, list) else None
+            if t == "bool":
+                if not isinstance(val, bool):
+                    self._bad("Structure")
+            elif t == "string":
+                if not isinstance(val, str):
+                    self._bad("Structure")
+                elif _is_white(val):
+                    self._bad("Parameter")
+            elif t == "enum":
+                if not isinstance(val, str):
+                    self._bad("Structure")
+                else:
+                    if vset is None:
+                        raise OracleManifestError(f"selector enum {name!r} has no values")
+                    if val not in vset:
+                        self._bad("Vocabulary")
+            elif t == "enumlist":
+                if _kind(val) != "Array":
+                    self._bad("Structure")
+                    continue
+                if len(val) == 0:
+                    self._bad("Parameter")
+                for e in val:
+                    if not isinstance(e, str):
+                        self._bad("Structure")
+                    else:
+                        if vset is None:
+                            raise OracleManifestError(f"selector enumlist {name!r} has no values")
+                        if (self._norm_sub(e) if subs else e) not in vset:
+                            self._bad("Vocabulary")
+            elif t == "stats":
+                if _kind(val) != "Array":
+                    self._bad("Structure")
+                    continue
+                if len(val) == 0:
+                    self._bad("Parameter")
+                sub = _get(f, "sub")
+                for e in val:
+                    if _kind(e) != "Object":
+                        self._bad("Structure")
+                        continue
+                    for q in e:
+                        if q not in ("stat", "op", "value"):
+                            self._bad("Structure")
+                    self._sub_enum(e, "stat", _get(sub, "stat"))
+                    self._sub_enum(e, "op", _get(sub, "op"))
+                    if not _is_int32(_prop(e, "value")):
+                        self._bad("Structure")
+            elif t == "quantity":
+                if _kind(val) != "Object":
+                    self._bad("Structure")
+                    continue
+                for q in val:
+                    if q not in ("kind", "n"):
+                        self._bad("Structure")
+                self._sub_enum(val, "kind", _get(_get(f, "sub"), "kind"))
+                nn = _prop(val, "n")
+                if nn is not _MISSING:
+                    if not _is_int32(nn):
+                        self._bad("Structure")
+                    elif nn < 1:
+                        self._bad("Parameter")
+        if _prop(s, "of") is _MISSING and _prop(s, "self") is _MISSING:
+            self._bad("Structure")
+        if len(self.bad) != before:
+            return None, False
+        self._constraints("selector", s)
+        if len(self.bad) != before:
+            return None, False
+        return self.word_of.get(position, {}).get(_canon(s)), True
+
+    def _sub_enum(self, o, n, values) -> None:
+        v = _str(o, n)
+        if v is None:
+            self._bad("Structure")
+        elif not _has(values, v):
+            self._bad("Vocabulary")
+
+    # ------------------------------------------------------------ amount / costs / conditions
+    def _amount(self, v, spec, mn) -> None:
+        if _kind(v) == "Number":
+            if not _is_int32(v):
+                self._bad("Structure")
+            elif mn is not None and v < mn:
+                self._bad("Parameter")
+            return
+        if _kind(v) != "Object":
+            self._bad("Structure")
+            return
+        k = _str(v, "kind")
+        if k is None:
+            self._bad("Structure")
+            return
+        kind = _prop(_get(_get(self.V, "amount"), "kinds"), k)
+        if kind is _MISSING:
+            self._bad("Vocabulary")
+            return
+        if not _has(_get(kind, "positions"), _str(spec, "position")):
+            self._bad("Position")
+            return
+        ps = _prop(kind, "params")
+        self._fields(v, ps if ps is not _MISSING else {}, "amount", None, v, "kind")
+        nv = _prop(v, "n")
+        if k == "fixed" and _is_int32(nv) and mn is not None and nv < mn:
+            self._bad("Parameter")
+        if not _flag(kind, "supported"):
+            self._bad("Unimplemented")
+
+    def _costs(self, v, kind) -> None:
+        if _kind(v) != "Array":
+            self._bad("Structure")
+            return
+        spec = _get(_get(self.V, "abilityKinds"), kind)
+        cost_kinds = _get(_get(self.V, "costs"), "kinds")
+        n, all_impl, seen = 0, True, set()
+        for c in v:
+            n += 1
+            if _kind(c) != "Object":
+                self._bad("Structure")
+                all_impl = False
+                continue
+            cn = _str(c, "cost")
+            if cn is None:
+                self._bad("Structure")
+                all_impl = False
+                continue
+            ck = _prop(cost_kinds, cn)
+            if ck is _MISSING:
+                self._bad("Vocabulary")
+                all_impl = False
+                continue
+            cpos = "activated" if kind == "keyword" else kind
+            slot_costs = _get(spec, "costs")
+            if not _has(_get(ck, "positions"), cpos) or (len(slot_costs) > 0 and not _has(slot_costs, cn)):
+                self._bad("Slot")
+                all_impl = False
+                continue
+            before = len(self.bad)
+            self._fields(c, _get(ck, "params"), "cost", None, c, "cost")
+            cs = _prop(c, "selector")
+            if len(_get(ck, "objectScope")) > 0 and _kind(cs) == "Object" \
+                    and len(self.bad) == before and _canon(cs) != '{"self":true}':
+                self._bad("Constraint")
+            if not _has(_get(spec, "costsImplemented"), cn):
+                all_impl = False
+            first = cn not in seen
+            seen.add(cn)
+            if not first and _prop(spec, "implementedCostsMax") is not _MISSING:
+                all_impl = False
+        if n == 0:
+            self._bad("Structure")
+        else:
+            mx = _prop(spec, "implementedCostsMax")
+            too_many = n > mx if mx is not _MISSING else n != _get(spec, "implementedCosts")
+            if not all_impl or too_many:
+                self._bad("Unimplemented")
+
+    def _condition(self, v, pos) -> None:
+        if _kind(v) != "Object":
+            self._bad("Structure")
+            return
+        cn = _str(v, "condition")
+        if cn is None:
+            self._bad("Structure")
+            return
+        kind = _prop(_get(_get(self.V, "conditions"), "kinds"), cn)
+        if kind is _MISSING:
+            self._bad("Vocabulary")
+            return
+        if pos is not None and not _has(_get(kind, "positions"), pos):
+            self._bad("Position")
+            return
+        before = len(self.bad)
+        self._fields(v, _get(kind, "params"), "condition", pos, v, "condition")
+        if not _flag(kind, "supported"):
+            self._bad("Unimplemented")
+            return
+        if cn == "controls" and len(self.bad) == before:
+            al = _prop(v, "atLeast")
+            at_least = al is _MISSING or (_is_int32(al) and al == 1)
+            sel = _prop(v, "selector")
+            shape = _kind(sel) == "Object" and len(sel) == 2 \
+                and _str(sel, "of") == "permanent" and _str(sel, "definition") is not None
+            if not at_least or not shape:
+                self._bad("Unimplemented")
+
+    # ------------------------------------------------------------ effects
+    def _effects(self, v, kind, owner) -> None:
+        if _kind(v) != "Array":
+            self._bad("Structure")
+            return
+        M, V = self.M, self.V
+        ak = _get(_get(V, "abilityKinds"), kind)
+        count = len(v)
+        if count == 0:
+            self._bad("Structure")
+            return
+        if count > _get(ak, "maxEffects"):
+            self._bad("Constraint")
+        elif count != _get(ak, "implementedEffects"):
+            self._bad("Unimplemented")
+        spell_targets = _str(owner, "targets")
+        cost_kind = None
+        cs = _prop(owner, "costs")
+        if kind == "activated" and _kind(cs) == "Array" and len(cs) == 1:
+            cost_kind = _str(cs[0], "cost")
+        for e in v:
+            if _kind(e) != "Object":
+                self._bad("Structure")
+                continue
+            node = _str(e, "node")
+            if node is None:
+                self._bad("Structure")
+                continue
+            en = _prop(_get(V, "effects"), node)
+            if en is _MISSING:
+                self._bad("Vocabulary")
+                continue
+            if not _has(_get(ak, "effects"), node):
+                self._bad("Slot")
+                continue
+            before = len(self.bad)
+            self.last_word = None
+            self._fields(e, _get(en, "slots"), kind, None, e, "node")
+            if not _has(_get(ak, "effectsImplemented"), node):
+                self._bad("Unimplemented")
+                continue
+            if len(self.bad) != before or self.last_word is None:
+                continue
+            w = self.last_word
+            if kind == "spell":
+                want = spell_targets if spell_targets is not None else "none"
+                shape = any(_str(t, "node") == node and _str(t, "target") == w and _str(t, "targets") == want
+                            for t in _get(M, "spellTriples"))
+            elif kind == "triggered":
+                ws = _prop(_get(V, "triggerShapes"), node)
+                shape = ws is not _MISSING and _has(ws, w)
+            elif kind == "activated":
+                if node == "addMana":
+                    shape = cost_kind is not None and any(
+                        _str(a, "cost") == cost_kind and _str(a, "node") == node and _str(a, "target") == w
+                        for a in _get(M, "activatedShapes"))
+                else:
+                    aws = _prop(_get(V, "activatedTargets"), node)
+                    shape = aws is not _MISSING and _has(aws, w)
+            else:
+                shape = True
+            if not shape:
+                self._bad("Constraint")
+
+    # ------------------------------------------------------------ constraint grammar (data)
+    def _constraints(self, scope, obj) -> None:
+        for c in _get(self.V, "constraints"):
+            if _str(c, "scope") != scope:
+                continue
+            every = all(_holds(m, obj) for m in _get(c, "if"))
+            if _str(c, "kind") == "forbids":
+                violated = every
+            else:
+                violated = every and not all(_holds(m, obj) for m in _get(c, "then"))
+            if violated:
+                self._bad("Constraint")
+
+
+def _holds(m, root) -> bool:
+    vals = _walk(root, _str(m, "path"))
+    want = _prop(m, "value")
+    op = _str(m, "op")
+    if op == "present":
+        return len(vals) > 0
+    if op == "absent":
+        return len(vals) == 0
+    if op == "eq":
+        return any(_same(x, want) for x in vals)
+    if op == "ne":
+        return any(not _same(x, want) for x in vals)
+    if op == "in":
+        if not isinstance(want, list):
+            raise OracleManifestError(f"'in' needs an array value: {m!r}")
+        return any(_same(x, y) for x in vals for y in want)
+    raise OracleManifestError(f"unknown op {op!r}")
+
+
+_SEG = re.compile(r"^([^\[]*)(?:\[(.*)\])?$")
+
+
+def _walk(root, path: str) -> list:
+    if path is None:
+        raise OracleManifestError("constraint match has no path")
+    cur = [root]
+    for seg in path.split("."):
+        br = seg.find("[")
+        name, idx = (seg, None) if br < 0 else (seg[:br], seg[br + 1:-1])
+        nxt = []
+        for e in cur:
+            ch = _prop(e, name)
+            if ch is _MISSING or ch is None:
+                continue
+            if idx is None:
+                nxt.append(ch)
+            elif isinstance(ch, list):
+                if idx == "*":
+                    nxt.extend(ch)
+                elif re.fullmatch(r"[+-]?\d+", idx.strip()) and 0 <= int(idx) < len(ch):
+                    nxt.append(ch[int(idx)])
+        cur = nxt
+    return cur
+
+
+def _reject_constant(name):
+    raise ValueError(f"not JSON: {name}")
+
+
+def loads_strict(text: str):
+    """json.loads without NaN/Infinity (System.Text.Json rejects them)."""
+    return json.loads(text, parse_constant=_reject_constant)
