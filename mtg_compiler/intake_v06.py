@@ -415,5 +415,6 @@ def build_queue(oracle_paths, store_dir, overrides_dir="overrides") -> list[dict
         if not ok or c["sha"] in have or oid in over:
             continue
         rows.append({"oracleId": oid, "name": c["name"], "typeLine": c["typeLine"], "manaCost": c["manaCost"],
+                     "power": c["raw"].get("power"), "toughness": c["raw"].get("toughness"),
                      "oracleText": c["oracleText"], "oracleTextSha256": c["sha"]})
     return sorted(rows, key=lambda r: (r["name"], r["oracleId"]))
