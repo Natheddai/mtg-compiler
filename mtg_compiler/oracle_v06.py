@@ -33,8 +33,10 @@ Known, deliberate divergences from the C# text (none reachable through the
 manifest's tables with ordinary JSON; listed so a cross-check mismatch can
 be traced):
 - Strings and numbers are compared by decoded value, as the engine does since
-  0.3.3 (``"\\u0070layer"`` is ``"player"``). ``1`` and ``1.0`` differ (int vs
-  float); ``1E0`` vs ``1.0`` would too.
+  0.3.3 (``"\\u0070layer"`` is ``"player"``; ``1``, ``1.0`` and ``1E0`` are one
+  number). Python parses a non-integer literal to a float first, so a literal
+  with more digits than a double holds can compare differently than .NET's
+  28-29 digit decimal.
 - A JSON object with a duplicated key keeps its last value here (Python's
   ``json``); ``System.Text.Json`` exposes both.
 - Keywords are lower-cased with ``str.lower`` (reference: ``ToLowerInvariant``);
@@ -47,6 +49,7 @@ be traced):
 from __future__ import annotations
 
 import copy
+import decimal
 import json
 import re
 from dataclasses import dataclass, field
@@ -123,12 +126,36 @@ def _canon(e) -> str:
         if all(_kind(x) in ("String", "Number") for x in e):
             items.sort(key=_ordinal)
         return "[" + ",".join(items) + "]"
-    return _raw(e)
+    return _scalar(e)
+
+
+_DECIMAL_MAX = decimal.Decimal("79228162514264337593543950335")  # System.Decimal.MaxValue
+
+
+def _scalar(e) -> str:
+    """C# Scalar (0.3.3, F5): a scalar by its decoded value. A number is its
+    decimal value (TryGetDecimal + "G29"), so 1, 1.0 and 1E0 are one value;
+    past decimal range, its double. The text form differs from .NET's, but only
+    equality and a consistent sort order are ever used, and both hold."""
+    if _kind(e) != "Number":
+        return _raw(e)
+    try:
+        d = decimal.Decimal(e) if isinstance(e, int) else decimal.Decimal(repr(e))
+    except (decimal.InvalidOperation, ValueError):
+        return repr(float(e))
+    if abs(d) > _DECIMAL_MAX:
+        try:
+            return repr(float(e))
+        except OverflowError:
+            return "inf" if e > 0 else "-inf"
+    return "0" if d == 0 else format(d.normalize(), "f")
 
 
 def _same(a, b) -> bool:
+    """C# Same (0.3.3): same JSON kind and same canonical form (object keys and
+    scalar arrays sorted, scalars decoded)."""
     ka, kb = _kind(a), _kind(b)
-    return ka == kb and (ka in ("True", "False") or _raw(a) == _raw(b))
+    return ka == kb and (ka in ("True", "False") or _canon(a) == _canon(b))
 
 
 def _is_white(s: str) -> bool:
