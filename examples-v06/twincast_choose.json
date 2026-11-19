@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "abilities": [],
+      "id": "twincast_choose",
+      "manaCost": "{1}{U}{U}",
+      "name": "Twincast Choose",
+      "oracleId": "twincast-choose-test",
+      "spell": {
+        "effects": [
+          {
+            "newTargets": "choose",
+            "node": "copySpell",
+            "target": {
+              "mode": "target",
+              "of": "spell"
+            }
+          }
+        ],
+        "targets": "targetSpell"
+      },
+      "types": [
+        "Instant"
+      ]
+    }
+  ]
+}

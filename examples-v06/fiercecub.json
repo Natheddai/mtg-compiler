@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "fiercecub",
+      "oracleId": "fc",
+      "name": "Fierce Cub",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Cat"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "interveningIf": {
+            "condition": "controlsCommander"
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

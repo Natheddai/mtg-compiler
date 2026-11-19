@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "moonbound_seraph",
+      "oracleId": "moonbound-test-001",
+      "name": "Moonbound Seraph",
+      "manaCost": "{3}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Seraph"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "removeAllAbilities",
+          "duration": "indefinite",
+          "affected": {
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "flying",
+          "duration": "indefinite",
+          "affected": {
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "ephemeral_anthem",
+      "oracleId": "eph-test",
+      "name": "Ephemeral Anthem",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Soldier"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "power": 1,
+          "toughness": 1,
+          "duration": "untilEndOfTurn",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "other": true,
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

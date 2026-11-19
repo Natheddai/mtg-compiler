@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "abilities": [],
+      "id": "twincast_spell",
+      "manaCost": "{1}{U}{U}",
+      "name": "Twincast Spell",
+      "oracleId": "twincast-test",
+      "spell": {
+        "effects": [
+          {
+            "newTargets": "same",
+            "node": "copySpell",
+            "target": {
+              "mode": "target",
+              "of": "spell"
+            }
+          }
+        ],
+        "targets": "targetSpell"
+      },
+      "types": [
+        "Instant"
+      ]
+    }
+  ]
+}

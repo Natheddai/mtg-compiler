@@ -1,0 +1,294 @@
+{
+  "burn.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "cinder_fires",
+        "supported": true
+      }
+    ]
+  },
+  "clone_beast.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "clone_beast",
+        "supported": true
+      }
+    ]
+  },
+  "divination.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "divination",
+        "supported": true
+      }
+    ]
+  },
+  "edict.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "cruel_edict_shape",
+        "supported": true
+      }
+    ]
+  },
+  "ephemeral_anthem.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "ephemeral_anthem",
+        "supported": true
+      }
+    ]
+  },
+  "faithmender_double.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "faithmender_double",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Test' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "faithmender_gain.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "faithmender_gain",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Test' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "fiercecub.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "fiercecub",
+        "supported": true
+      }
+    ]
+  },
+  "fireball.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "fireball",
+        "supported": true
+      }
+    ]
+  },
+  "fog_shield.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "fog_shield",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Test' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "hoarder_loot.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "hoarder_loot",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Test' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "humility_hound.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "t_hum",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Hound' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "hush_draw.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "hush_draw",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Test' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "lingering_anthem.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "lingering_anthem",
+        "supported": true
+      }
+    ]
+  },
+  "moonbound_seraph.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "moonbound_seraph",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Seraph' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "moonlit_anthem.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "moonlit_anthem",
+        "supported": true
+      }
+    ]
+  },
+  "murder.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "murder",
+        "supported": true
+      }
+    ]
+  },
+  "pain_scholar.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "pain_scholar",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Test' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "peace_watch.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "peace_watch",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Test' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "plains.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "plains",
+        "supported": true
+      }
+    ]
+  },
+  "rancor_pup.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "t_pup",
+        "supported": true
+      }
+    ]
+  },
+  "reflection_draw.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "reflection_draw",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Test' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "rest_peace.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "rest_peace",
+        "supported": false,
+        "cause": "Vocabulary",
+        "reason": "subtype 'Test' not in the CR 205.3 table"
+      }
+    ]
+  },
+  "rune_mare.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "rune_mare",
+        "supported": true
+      }
+    ]
+  },
+  "spell_fog.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "spell_fog",
+        "supported": true
+      }
+    ]
+  },
+  "tangle_fog.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "tangle_fog",
+        "supported": true
+      }
+    ]
+  },
+  "token_copy.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "token_copy",
+        "supported": true
+      }
+    ]
+  },
+  "twincast_choose.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "twincast_choose",
+        "supported": true
+      }
+    ]
+  },
+  "twincast_spell.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "twincast_spell",
+        "supported": true
+      }
+    ]
+  },
+  "wrath.json": {
+    "schemaValid": true,
+    "verdicts": [
+      {
+        "id": "wrath",
+        "supported": true
+      }
+    ]
+  }
+}

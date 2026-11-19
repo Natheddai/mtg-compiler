@@ -8,6 +8,9 @@
     cross-check needs the engine loader's verdicts on the same files.
 (c) mutations: removing a manifest entry flips the verdict, so each table is
     read, not copied.
+(d) engine 0.3.2/0.3.3 manifest rules (since, effect limits, cardFields, layout).
+(e) schema first (engine F3): a schema-invalid file is Structure.
+(f) the engine loader's verdicts on examples-v06 (the contract's lowered examples).
 """
 
 import copy
@@ -23,7 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
 
-from mtg_compiler.oracle_v06 import ManifestOracle, OracleScopeError  # noqa: E402
+from mtg_compiler.oracle_v06 import (ManifestOracle, OracleScopeError, STRUCTURE,  # noqa: E402
+                                     schema_first_verdicts)
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 import oracle_gen  # noqa: E402
 
@@ -155,6 +159,7 @@ def test_readme_v06_rule(name, card, want):
 # ============================================================ (b) random corpus golden
 
 META = json.loads(oracle_gen.META.read_text(encoding="utf-8"))
+SCHEMA_V08 = json.loads(oracle_gen.SCHEMA.read_text(encoding="utf-8"))
 
 
 def test_corpus_is_pinned_to_the_vendored_manifest():
@@ -171,8 +176,9 @@ def test_corpus_regenerates_byte_identically():
 def test_corpus_verdicts_match_golden():
     delta = []
     for r in ROWS:
-        got = ORACLE.check_file(r["file"])[0].as_dict()
-        if got != r["verdict"]:
+        sv, got = schema_first_verdicts(ORACLE, r["file"], SCHEMA_V08)
+        got = got[0].as_dict()
+        if (sv, got) != (r["schemaValid"], r["verdict"]):
             delta.append(f"#{r['n']}: {r['verdict']} -> {got}")
     assert not delta, "oracle verdict delta (regenerate with tests/oracle_gen.py --write):\n" + "\n".join(delta[:20])
 
@@ -202,8 +208,8 @@ SUPPORTED += [
               "effects": [{"node": "loseLife", "amount": 1, "target": sel("target", "eachPlayer")}]}),
     creature(activated([{"cost": "tap"}], {"node": "loseLife", "amount": 1, "target": sel("target", "eachOpponent")})),
 ]
-SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": "damage", "amount": 1, "target": sel("target", w)}))
-              for w in MANIFEST["v06"]["activatedTargets"]["damage"]]
+SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "target": sel("target", w)}))
+              for n in ("damage", "gainLife") for w in MANIFEST["v06"]["activatedTargets"][n]]
 # Nodes with `since` (engine 0.3.2: pump, grantKeyword, gainControl) exist only in
 # files stamped 0.7+, so every witness is judged at the manifest's own DSL.
 LATEST = MANIFEST["dsl"]
@@ -450,3 +456,53 @@ def test_add_mana_through_activated_targets():
 def test_check_rejects_a_malformed_stamp():
     with pytest.raises(ValueError):
         ORACLE.check(land(), "0.x")
+
+
+# ============================================================ (e) schema first (engine 0.3.3 F3)
+
+def test_schema_invalid_is_structure_even_when_the_oracle_alone_says_supported():
+    # The pre-0.3.3 bug: these files are schema-invalid, the manifest oracle alone
+    # calls them supported, and the loader rejects them.
+    masked = [r for r in ROWS if not r["schemaValid"] and ORACLE.check_file(r["file"])[0].supported]
+    assert len(masked) == META["schemaInvalidOracleAloneSupported"] > 0
+    for r in masked:
+        assert schema_first_verdicts(ORACLE, r["file"], SCHEMA_V08) == (False, [STRUCTURE])
+    assert all(r["verdict"]["cause"] == "Structure" for r in ROWS if not r["schemaValid"])
+
+
+def test_schema_first_needs_the_stamps_own_schema():
+    f = {"schemaVersion": "0.6", "cards": [land()]}
+    with pytest.raises(OracleScopeError):
+        schema_first_verdicts(ORACLE, f, SCHEMA_V08)
+    v06 = json.loads((ROOT / "schema" / "card-dsl.v0.6.json").read_text(encoding="utf-8"))
+    assert schema_first_verdicts(ORACLE, f, v06) == (True, [ORACLE.check(land())])
+
+
+def test_corpus_is_stamped_with_its_schema_version():
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.8"}
+    assert META["schema"] == oracle_gen.SCHEMA.name
+    assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
+
+
+# ============================================================ (f) engine verdicts: examples-v06
+# The engine's own lowering of the 30 contract examples, stamped 0.8, with the
+# loader's verdict per card (examples-v06/expected.json, engine 0.3.3). This is
+# the one engine-produced cross-check in the contract.
+
+EXPECTED_V06 = json.loads((ROOT / "examples-v06" / "expected.json").read_text(encoding="utf-8"))
+
+
+def test_examples_v06_cover_the_frozen_examples():
+    assert set(EXPECTED_V06) == {p.name for p in EXAMPLES}
+
+
+@pytest.mark.parametrize("name", sorted(EXPECTED_V06))
+def test_examples_v06_match_the_engine_loader(name):
+    want = EXPECTED_V06[name]
+    doc = json.loads((ROOT / "examples-v06" / name).read_text(encoding="utf-8"))
+    if "cards" not in doc:  # single-card shape
+        doc = {"schemaVersion": doc["schemaVersion"], "cards": [{k: v for k, v in doc.items() if k != "schemaVersion"}]}
+    sv, got = schema_first_verdicts(ORACLE, doc, SCHEMA_V08)
+    assert sv is want["schemaValid"]
+    assert [(c.get("id"), r.supported, r.cause) for c, r in zip(doc["cards"], got)] == \
+        [(v["id"], v["supported"], v.get("cause")) for v in want["verdicts"]]

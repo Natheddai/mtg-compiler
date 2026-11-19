@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "peace_watch",
+      "oracleId": "peace-watch-test",
+      "name": "Peace Watcher",
+      "manaCost": "{3}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Test"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "damage",
+            "scope": "you",
+            "damageScope": "combat"
+          },
+          "instead": {
+            "node": "preventDamage",
+            "amount": 4,
+            "target": "you"
+          },
+          "duration": "indefinite"
+        }
+      ]
+    }
+  ]
+}

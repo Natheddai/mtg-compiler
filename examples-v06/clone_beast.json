@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "abilities": [],
+      "id": "clone_beast",
+      "manaCost": "{2}{G}",
+      "name": "Clone Beast",
+      "oracleId": "clone-beast-test",
+      "power": 0,
+      "spell": {
+        "effects": [
+          {
+            "node": "copyPermanent",
+            "target": {
+              "mode": "target",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            }
+          }
+        ],
+        "targets": "targetCreature"
+      },
+      "subtypes": [
+        "Beast"
+      ],
+      "toughness": 0,
+      "types": [
+        "Creature"
+      ]
+    }
+  ]
+}

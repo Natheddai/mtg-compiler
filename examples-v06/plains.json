@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "plains",
+      "oracleId": "plains-test-001",
+      "name": "Plains",
+      "supertypes": [
+        "Basic"
+      ],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [
+        "Plains"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "{T}: Add {W}.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "W",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

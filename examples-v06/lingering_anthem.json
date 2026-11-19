@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "lingering_anthem",
+      "oracleId": "ling-test",
+      "name": "Lingering Anthem",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Soldier"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "power": 1,
+          "toughness": 1,
+          "duration": "asLongAs",
+          "while": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "definition": "grizzly"
+            }
+          },
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "other": true,
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

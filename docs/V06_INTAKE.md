@@ -93,8 +93,9 @@ file plus the vendored oracle data, schema and manifest.
 | 5 | **Status** | `accepted` | The card is written to `output/v06/cards/`. |
 
 Order rationale: schema before oracle, because the oracle assumes a schema-valid
-card. Of the 2,000 random corpus cards, 61 are oracle-supported but
-schema-invalid, mostly from card-level keys the oracle never reads. Oracle before
+card (engine 0.3.3 F3: the loader rejects schema-invalid input, whatever the
+oracle says). Of the 2,000 random corpus cards (v0.8 schema, 0.3.3 manifest), 39
+are schema-invalid but called supported by the manifest oracle alone. Oracle before
 round-trip, because rendering an unsupported card wastes the reviewer's attention:
 an unsupported translation is not worth reading, however faithful it is. Round-trip last, because it is the
 only step that can be wrong in both directions (§4), so it should see only
