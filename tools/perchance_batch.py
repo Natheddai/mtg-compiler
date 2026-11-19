@@ -1,0 +1,235 @@
+"""The card list for a Perchance translation batch: the cards of the user's decks
+that still need a translation, the ones the pinned manifest can express first.
+
+    python tools/perchance_batch.py                      # -> output/v06/batch-01-cards.txt
+    python tools/perchance_batch.py --limit 40 --out output/v06/batch-02-cards.txt
+
+The rows are exactly what ``intake-queue`` writes (one JSON object per line), so
+the file is pasted after ``docs/PERCHANCE_JOB.md``. Basic lands and cards with no
+oracle text left after reminder text is dropped are never listed.
+
+Ranking. A line of a card is *covered* when it is a keyword line, or when its
+effect, cost, trigger event and target are all things the manifest says the
+engine implements for that kind of ability (``v06.abilityKinds``,
+``v06.triggerShapes``, ``v06.activatedTargets``, ``spellTriples``,
+``triggerEvents``, ``costs``, ``keywords``): what the engine supports is read
+from the manifest only (C3). The tool itself only knows how a handful of oracle
+phrasings map to those entries, so a card it calls uncovered may still be
+expressible. This is a heuristic for picking a useful first batch; intake is the
+judge. Cards whose every line is covered come first, varied by the kinds of
+ability they use, then the rest, closest to covered first. Offline (C1).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from mtg_compiler import intake_v06 as iv  # noqa: E402
+from mtg_compiler.corpus import is_basic  # noqa: E402
+from mtg_compiler.decks import load_decks  # noqa: E402
+from mtg_compiler.roundtrip_v06 import Vocabulary, _is_keyword_line, oracle_clean  # noqa: E402
+from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
+
+LIMIT = 40
+_N = r"(?:a|an|one|two|three|four|\d+)"
+_TARGET = {"any target": "targetAny", "target creature": "targetCreature", "target player": "targetPlayer",
+           "target opponent": "targetOpponent", "each opponent": "eachOpponent", "each player": "eachPlayer",
+           "you": "you"}
+_TARGET_RX = "|".join(sorted(map(re.escape, _TARGET), key=len, reverse=True))
+_MANA = r"(?:\{[wubrgc]\})+"
+_SELF = {"~": "self", "target creature": "targetCreature"}
+
+
+def _effect(s: str, keywords: set[str]) -> tuple[str, str] | None:
+    """(node, target word) for one oracle sentence (lower-case, no final period), or None."""
+    m = re.fullmatch(rf"(?:you )?draws? {_N} cards?", s)
+    if m:
+        return "draw", "you"
+    m = re.fullmatch(rf"~ deals \d+ damage to ({_TARGET_RX})", s)
+    if m:
+        return "damage", _TARGET[m.group(1)]
+    if s == "destroy target creature":
+        return "destroy", "targetCreature"
+    if s == "destroy all creatures":
+        return "destroyAll", "eachCreature"
+    if re.fullmatch(r"you gain \d+ life", s):
+        return "gainLife", "you"
+    m = re.fullmatch(rf"({_TARGET_RX}) loses? \d+ life", s)
+    if m:
+        return "loseLife", _TARGET[m.group(1)]
+    if s == "counter target spell":
+        return "counter", "targetSpell"
+    if re.fullmatch(rf"create {_N} [^.]*tokens?\b.*", s):
+        return "createToken", "you"
+    if re.fullmatch(rf"add {_MANA}(?: or {_MANA})*|add one mana of any color", s):
+        return "addMana", "you"
+    m = re.fullmatch(r"(~|target creature) gets? [+-]\d+/[+-]\d+ until end of turn", s)
+    if m:
+        return "pump", _SELF[m.group(1)]
+    m = re.fullmatch(r"(~|target creature) gains? ([a-z' ]+?) until end of turn", s)
+    if m and all(k.replace(" ", "_") in keywords for k in re.split(r", | and ", m.group(2))):
+        return "grantKeyword", _SELF[m.group(1)]
+    if re.fullmatch(rf"put {_N} \+1/\+1 counters? on target creature", s):
+        return "addCounters", "targetCreature"
+    if s == "gain control of target creature":
+        return "gainControl", "targetCreature"
+    return None
+
+
+def _effects(rest: str, keywords: set[str]) -> list[tuple[str, str]] | None:
+    out = []
+    for sent in re.split(r"\.\s+", rest.strip().rstrip(".")):
+        e = _effect(sent.strip(), keywords)
+        if e is None:
+            return None
+        out.append(e)
+    return out
+
+
+def _max_effects(ak: dict) -> int:
+    return ak.get("implementedEffectsMax", ak.get("implementedEffects", 0))
+
+
+_TRIGGER = re.compile(r"(?:when|whenever) (?:~|this permanent) (enters(?: the battlefield)?|dies|attacks), (.+)")
+_UPKEEP = re.compile(r"at the beginning of (your upkeep|(?:your|each) end step), (.+)")
+_EVENT = {"dies": "dies", "attacks": "attacks", "your upkeep": "upkeep"}
+
+
+def _line_kind(line: str, spell: bool, manifest: dict, vocab: Vocabulary) -> str | None:
+    """The kind of ability a covered line is ("keyword", "spell", "triggered", "activated",
+    "static"), or None when the manifest cannot be shown to express it."""
+    kws = set(manifest["keywords"])
+    v06 = manifest["v06"]
+    kinds = v06["abilityKinds"]
+    low = line.strip().rstrip(".").lower()
+    if _is_keyword_line(line, vocab):
+        return "keyword"
+    m = _TRIGGER.fullmatch(low) or _UPKEEP.fullmatch(low)
+    if m:
+        ev = m.group(1)
+        event = "entersBattlefield" if ev.startswith("enters") else _EVENT.get(ev, "endStep")
+        tk = kinds["triggered"]
+        effs = _effects(m.group(2), kws)
+        shapes = v06["triggerShapes"]
+        if (event in manifest["triggerEvents"] and effs and len(effs) <= _max_effects(tk)
+                and all(n in tk["effectsImplemented"] and t in shapes.get(n, []) for n, t in effs)):
+            return "triggered"
+        return None
+    if ":" in low:
+        cost, eff = low.split(":", 1)
+        ak = kinds["activated"]
+        toks = [c.strip() for c in cost.split(",")]
+        implemented = set(ak["costsImplemented"])
+        if not all((c == "{t}" and "tap" in implemented) or
+                   (re.fullmatch(r"(?:\{[0-9wubrgcx]\})+", c) and "mana" in implemented) for c in toks):
+            return None
+        effs = _effects(eff, kws)
+        if not effs or len(effs) > _max_effects(ak):
+            return None
+        if sum(t.startswith("target") for _, t in effs) > ak.get("maxTargetedEffects", len(effs)):
+            return None
+        at = v06["activatedTargets"]
+        if all(n in ak["effectsImplemented"] and t in at.get(n, []) for n, t in effs):
+            return "activated"
+        return None
+    st = kinds["static"]["fields"]["static"]["implemented"]
+    m = re.fullmatch(r"other creatures you control get [+-]\d+/[+-]\d+", low)
+    if m and "modifyPT" in st and "otherCreaturesYouControl" in manifest["staticTargets"]:
+        return "static"
+    m = re.fullmatch(r"creatures you control have ([a-z' ]+)", low)
+    if (m and "grantKeyword" in st and "creaturesYouControl" in manifest["staticTargets"]
+            and m.group(1).replace(" ", "_") in kws):
+        return "static"
+    if spell:
+        sk = kinds["spell"]
+        effs = _effects(low, kws)
+        triples = {(t["node"], t["target"]) for t in manifest["spellTriples"]}
+        if (effs and len(effs) <= _max_effects(sk)
+                and all(n in sk["effectsImplemented"] and (n, t) in triples for n, t in effs)):
+            return "spell"
+    return None
+
+
+def _lines(text: str, name: str, manifest: dict, vocab: Vocabulary) -> list[str]:
+    return [ln.strip() for ln in oracle_clean(text, name, vocab.normalize).split("\n") if ln.strip()]
+
+
+def _analyse(text: str, name: str, type_line: str, manifest: dict) -> list[str | None]:
+    vocab = Vocabulary(manifest)
+    spell = any(t in type_line.lower() for t in ("instant", "sorcery"))
+    return [_line_kind(ln, spell, manifest, vocab) for ln in _lines(text, name, manifest, vocab)]
+
+
+def coverage(text: str, name: str, type_line: str, manifest: dict) -> tuple[int, int]:
+    """(covered lines, lines) of the oracle text once reminder text is dropped."""
+    kinds = _analyse(text, name, type_line, manifest)
+    return sum(k is not None for k in kinds), len(kinds)
+
+
+def kinds_of(text: str, name: str, type_line: str, manifest: dict) -> frozenset[str]:
+    return frozenset(k for k in _analyse(text, name, type_line, manifest) if k)
+
+
+def select(decks_dir, oracle_paths, manifest: dict, store_dir, overrides_dir, limit: int = LIMIT) -> list[dict]:
+    names = {n for d in load_decks(decks_dir) for n in d.names}
+    full: dict[tuple, list[dict]] = {}
+    rest: list[tuple[float, str, str, dict]] = []
+    for r in iv.build_queue([str(p) for p in oracle_paths], store_dir, overrides_dir):
+        if r["name"] not in names or is_basic(r["name"]):
+            continue
+        kinds = _analyse(r["oracleText"], r["name"], r["typeLine"], manifest)
+        if not kinds:
+            continue
+        done = sum(k is not None for k in kinds)
+        if done == len(kinds):
+            full.setdefault(tuple(sorted(set(kinds))), []).append(r)
+        else:
+            rest.append(((len(kinds) - done) / len(kinds), r["name"], r["oracleId"], r))
+    # Fully covered cards, one from each kind-of-ability group in turn so the list is varied.
+    groups = [sorted(rs, key=lambda r: (r["name"], r["oracleId"])) for _, rs in sorted(full.items())]
+    out: list[dict] = []
+    for depth in range(max((len(g) for g in groups), default=0)):
+        out += [g[depth] for g in groups if len(g) > depth]
+    out += [r for *_, r in sorted(rest, key=lambda t: t[:3])]
+    return out[:limit]
+
+
+def write(rows: list[dict], out) -> None:
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in rows),
+                   encoding="utf-8", newline="\n")
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--decks", default="data/decks", help="the decks whose cards are listed")
+    ap.add_argument("--oracle", nargs="+", default=["data/oracle/corpus-oracle.json"])
+    ap.add_argument("--capabilities", default=f"capabilities-{ENGINE_VERSION}.json")
+    ap.add_argument("--store", default="output/v06/store")
+    ap.add_argument("--overrides", default="overrides")
+    ap.add_argument("--limit", type=int, default=LIMIT)
+    ap.add_argument("--out", default="output/v06/batch-01-cards.txt")
+    return ap
+
+
+def main(argv=None) -> int:
+    args = build_arg_parser().parse_args(argv)
+    manifest = json.loads(Path(args.capabilities).read_text(encoding="utf-8"))
+    rows = select(args.decks, args.oracle, manifest, args.store, args.overrides, args.limit)
+    write(rows, args.out)
+    full = sum(coverage(r["oracleText"], r["name"], r["typeLine"], manifest)[0]
+               == coverage(r["oracleText"], r["name"], r["typeLine"], manifest)[1] for r in rows)
+    print(f"{len(rows)} cards ({full} fully expressible by the manifest) -> {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
