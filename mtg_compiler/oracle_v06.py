@@ -377,17 +377,19 @@ class ManifestOracle:
 
     # ------------------------------------------------------------ fields
     def _fields(self, obj, specs, kind, cond_pos, owner, skip) -> None:
+        # C# Fields (lines 181-186): a slot newer than the file is as if undefined.
+        # A present one is flagged with the unknown keys (document order); an absent
+        # one is skipped, even if it is required.
         for name in obj:
-            if name != skip and name not in specs:
+            if name != skip and (name not in specs or not self._in_version(specs[name])):
                 self._bad("Structure")
         for name in sorted(specs, key=_ordinal):
             s = specs[name]
+            if not self._in_version(s):
+                continue
             if name not in obj:
                 if _flag(s, "required"):
                     self._bad("Structure")
-                continue
-            if not self._in_version(s):
-                self._bad("Structure")  # a slot newer than the file: as if undefined
                 continue
             self._value(name, s, obj[name], kind, cond_pos, obj)
 
