@@ -1,0 +1,275 @@
+"""tools/perchance_batch.py: the card list for a Perchance translation batch.
+
+It takes the cards of the user's decks that still need a translation (the same
+queue `intake-queue` builds), ranks them by how much of each card the pinned
+manifest can express, and writes at most 40 as the JSON lines `intake-queue`
+writes. The ranking is a heuristic to pick a useful first batch; intake is the
+judge. What the engine supports is read from the manifest only (C3).
+"""
+
+import copy
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from mtg_compiler import intake_v06 as iv  # noqa: E402
+from mtg_compiler.decks import load_decks  # noqa: E402
+from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("perchance_batch", ROOT / "tools" / "perchance_batch.py")
+pb = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(pb)
+
+MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
+OWN_ORACLE = [str(ROOT / "data" / "oracle" / "corpus-oracle.json")]
+DECKS = str(ROOT / "data" / "decks")
+NO_STORE = "/nonexistent-store"
+NO_OVERRIDES = "/nonexistent-overrides"
+
+
+def covered(text, type_line="Sorcery", name="Test Card", manifest=MANIFEST):
+    c, n = pb.coverage(text, name, type_line, manifest)
+    return c == n and n > 0
+
+
+def pick(limit=40, store=NO_STORE, overrides=NO_OVERRIDES, manifest=MANIFEST):
+    return pb.select(DECKS, OWN_ORACLE, manifest, store, overrides, limit)
+
+
+# ------------------------------------------------------------------ coverage: what the manifest can express
+
+@pytest.mark.parametrize("text,type_line", [
+    ("Flying, vigilance, lifelink", "Creature — Dwarf"),
+    ("{T}: Add {W}.", "Land"),
+    ("{T}: Add {R} or {G}.", "Artifact"),
+    ("{3}, {T}: Draw a card.", "Artifact"),
+    ("Test Card deals 3 damage to any target.", "Instant"),
+    ("Test Card deals 2 damage to each opponent.", "Sorcery"),
+    ("Destroy target creature.", "Instant"),
+    ("Destroy all creatures.", "Sorcery"),
+    ("Counter target spell.", "Instant"),
+    ("Draw two cards.", "Sorcery"),
+    ("You gain 4 life.", "Instant"),
+    ("Each opponent loses 2 life.", "Sorcery"),
+    ("Whenever Test Card dies, you gain 2 life.", "Creature — Dwarf"),
+    ("At the beginning of your upkeep, you draw a card.", "Enchantment"),
+    ("Whenever Test Card enters, Test Card deals 1 damage to each opponent.", "Creature — Dwarf"),
+    ("{R}: Test Card gets +1/+0 until end of turn.", "Creature — Dragon"),
+    ("{1}{W}: Target creature gains lifelink until end of turn.", "Creature — Cleric"),
+    ("{2}, {T}: Put a +1/+1 counter on target creature.", "Artifact"),
+    ("Other creatures you control get +1/+1.", "Creature — Dwarf"),
+])
+def test_expressible_lines_are_covered(text, type_line):
+    assert covered(text, type_line)
+
+
+@pytest.mark.parametrize("text,type_line", [
+    ("Destroy target artifact.", "Instant"),                       # narrower target than the manifest has
+    ("Destroy target creature or planeswalker.", "Instant"),
+    ("Test Card deals 3 damage to each creature without flying.", "Sorcery"),
+    ("Draw a card, then discard a card.", "Sorcery"),
+    ("Target creature gains protection from red until end of turn.", "Instant"),   # not a manifest keyword
+    ("Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.", "Sorcery"),
+    ("This land enters tapped.", "Land"),
+    ("Landfall — Whenever a land enters under your control, draw a card.", "Enchantment"),
+    ("Whenever Test Card attacks, destroy target creature.", "Creature — Dragon"),   # not a trigger shape
+    ("{T}: Destroy target creature.", "Artifact"),                                   # not an activated effect
+    ("Equip {2}", "Artifact — Equipment"),
+    ("Draw a card. You gain 2 life. Test Card deals 1 damage to any target.", "Sorcery"),   # more effects than a spell allows
+    ("", "Sorcery"),
+])
+def test_inexpressible_lines_are_not_covered(text, type_line):
+    assert not covered(text, type_line)
+
+
+def test_coverage_counts_lines_and_reminder_text_is_ignored():
+    c, n = pb.coverage("Flying (This creature can't be blocked except by creatures with flying.)\n"
+                       "Whenever Test Card dies, search your library for a card.", "Test Card", "Creature — Dwarf",
+                       MANIFEST)
+    assert (c, n) == (1, 2)
+
+
+def test_a_card_with_no_oracle_text_left_has_nothing_to_translate():
+    assert pb.coverage("({T}: Add {G}.)", "Forest", "Basic Land — Forest", MANIFEST) == (0, 0)
+
+
+def _without(manifest, path, value):
+    m = copy.deepcopy(manifest)
+    node = m
+    for k in path[:-1]:
+        node = node[k]
+    node[path[-1]] = [v for v in node[path[-1]] if v != value]
+    return m
+
+
+def test_support_is_read_from_the_manifest_not_from_the_tool():
+    # Each case: the line is covered by the pinned manifest and stops being covered when
+    # the manifest stops listing the one entry it depends on (C3: no hard-coded support).
+    ak = ("v06", "abilityKinds")
+    cases = [
+        ("Draw two cards.", "Sorcery", ak + ("spell", "effectsImplemented"), "draw"),
+        ("{3}, {T}: Draw a card.", "Artifact", ak + ("activated", "costsImplemented"), "tap"),
+        ("{3}, {T}: Draw a card.", "Artifact", ak + ("activated", "costsImplemented"), "mana"),
+        ("{3}, {T}: Draw a card.", "Artifact", ak + ("activated", "effectsImplemented"), "draw"),
+        ("Whenever Test Card dies, you gain 2 life.", "Creature", ak + ("triggered", "effectsImplemented"), "gainLife"),
+        ("Whenever Test Card dies, you gain 2 life.", "Creature", ("v06", "triggerShapes", "gainLife"), "you"),
+        ("Whenever Test Card dies, you gain 2 life.", "Creature", ("triggerEvents",), "dies"),
+        ("Flying", "Creature", ("keywords",), "flying"),
+        ("{1}{W}: Target creature gains lifelink until end of turn.", "Creature",
+         ("v06", "activatedTargets", "grantKeyword"), "targetCreature"),
+        ("Other creatures you control get +1/+1.", "Creature", ak + ("static", "fields", "static", "implemented"), "modifyPT"),
+    ]
+    for text, type_line, path, value in cases:
+        assert covered(text, type_line), (text, path, value)
+        assert not covered(text, type_line, manifest=_without(MANIFEST, path, value)), (text, path, value)
+
+
+def test_a_spell_may_not_carry_more_effects_than_the_manifest_allows():
+    two = "Draw a card. You gain 2 life."
+    assert not covered(two, "Sorcery")
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["abilityKinds"]["spell"]["implementedEffects"] = 2
+    m["v06"]["abilityKinds"]["spell"].pop("implementedEffectsMax", None)
+    assert covered(two, "Sorcery", manifest=m)
+
+
+# ------------------------------------------------------------------ select
+
+def test_the_list_is_capped_and_comes_from_the_users_decks_only():
+    rows = pick()
+    deck_names = {n for d in load_decks(DECKS) for n in d.names}
+    assert 0 < len(rows) <= 40
+    assert {r["name"] for r in rows} <= deck_names
+    assert len(pick(limit=7)) == 7
+
+
+def test_only_cards_of_the_given_decks_are_listed(tmp_path):
+    d = tmp_path / "decks"
+    d.mkdir()
+    (d / "mini.txt").write_text("1x Sol Ring (c21) 263 [Ramp]\n1x Arcane Encyclopedia (m21) 1 [Draw]\n"
+                                "1x Aerial Responder (plst) E01-2 [Lifegain]\n"
+                                "1x Dáin of the Ancient Halls (hoc) 104 [Commander]\n", encoding="utf-8")
+    rows = pb.select(str(d), OWN_ORACLE, MANIFEST, NO_STORE, NO_OVERRIDES, 40)
+    got = {r["name"] for r in rows}
+    assert got <= {"Aerial Responder", "Arcane Encyclopedia", "Sol Ring", "Dáin of the Ancient Halls"}
+    assert {"Aerial Responder", "Arcane Encyclopedia", "Sol Ring"} <= got     # and nothing from the other decks
+
+
+def test_basic_lands_and_cards_with_no_text_are_never_listed():
+    names = {r["name"] for r in pick(limit=1000)}
+    assert not names & {"Forest", "Mountain", "Plains", "Island", "Swamp"}
+    for r in pick(limit=1000):
+        assert pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)[1] > 0
+
+
+def test_rows_are_the_rows_intake_queue_writes():
+    queue = {r["oracleId"]: r for r in iv.build_queue(OWN_ORACLE, NO_STORE, NO_OVERRIDES)}
+    for r in pick():
+        assert r == queue[r["oracleId"]]
+
+
+def test_fully_expressible_cards_come_before_the_rest():
+    rows = pick(limit=1000)
+    flags = [pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST) for r in rows]
+    full = [c == n for c, n in flags]
+    assert any(full) and not all(full)
+    assert full == sorted(full, reverse=True)              # all True, then all False
+    rest = [(n - c) / n for (c, n), f in zip(flags, full) if not f]
+    assert rest == sorted(rest)                            # then the closest to expressible first
+
+
+def test_the_selection_is_deterministic_and_does_not_depend_on_input_order(tmp_path):
+    first = pick()
+    assert pick() == first
+    rev = tmp_path / "rev.json"
+    doc = json.loads(Path(OWN_ORACLE[0]).read_text(encoding="utf-8"))
+    rows = doc["data"]
+    doc["data"] = list(reversed(rows))
+    rev.write_text(json.dumps(doc), encoding="utf-8")
+    assert pb.select(DECKS, [str(rev)], MANIFEST, NO_STORE, NO_OVERRIDES, 40) == first
+
+
+def test_a_card_with_an_accepted_store_entry_or_an_override_is_left_out(tmp_path):
+    first = pick()
+    store, over = tmp_path / "store", tmp_path / "overrides"
+    store.mkdir(); over.mkdir()
+    (store / f"{first[0]['oracleTextSha256']}.json").write_text("{}", encoding="utf-8")
+    (over / f"{first[1]['oracleId']}.json").write_text("{}", encoding="utf-8")
+    again = pick(store=str(store), overrides=str(over))
+    ids = {r["oracleId"] for r in again}
+    assert first[0]["oracleId"] not in ids and first[1]["oracleId"] not in ids
+    assert len(again) == 40                                 # the gap is filled from further down
+    assert {r["oracleId"] for r in first[2:]} <= ids        # and nothing else moved out
+
+
+def test_the_list_is_varied_not_forty_of_the_same_kind():
+    """Fully expressible cards are taken one kind-of-ability group at a time: the first
+    N of them (N = number of groups) all differ in the kinds of ability they use."""
+    rows = pick(limit=1000)
+    full = [r for r in rows if (lambda c: c[0] == c[1])(pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST))]
+    sigs = [pb.kinds_of(r["oracleText"], r["name"], r["typeLine"], MANIFEST) for r in full]
+    groups = len(set(sigs))
+    assert groups >= 3
+    assert len(set(sigs[:groups])) == groups
+
+
+def test_the_ranking_follows_the_manifest():
+    # With the manifest saying the engine implements no draw effect, no card whose only
+    # lines draw can be at the front any more: the ranking follows the manifest.
+    base = pick(limit=1000)
+    m = copy.deepcopy(MANIFEST)
+    for kind in ("spell", "triggered", "activated"):
+        m["v06"]["abilityKinds"][kind]["effectsImplemented"] = [
+            e for e in m["v06"]["abilityKinds"][kind]["effectsImplemented"] if e != "draw"]
+    drawn = {r["oracleId"] for r in base if "draw a card" in r["oracleText"].lower()
+             and pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)[0]
+             == pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)[1]}
+    after = pb.select(DECKS, OWN_ORACLE, m, NO_STORE, NO_OVERRIDES, 1000)
+    full_after = {r["oracleId"] for r in after
+                  if (lambda c: c[0] == c[1])(pb.coverage(r["oracleText"], r["name"], r["typeLine"], m))}
+    assert drawn and not (drawn & full_after)
+
+
+# ------------------------------------------------------------------ the file
+
+def test_write_uses_the_intake_queue_line_format(tmp_path):
+    rows = pick(limit=5)
+    out = tmp_path / "x" / "batch.txt"
+    pb.write(rows, out)
+    text = out.read_text(encoding="utf-8")
+    assert text == "".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in rows)
+    assert "\r" not in text and text.endswith("\n") and not text.endswith("\n\n")
+
+
+def test_cli_writes_the_file_and_prints_the_count(tmp_path, capsys):
+    out = tmp_path / "b.txt"
+    assert pb.main(["--out", str(out), "--store", NO_STORE, "--overrides", NO_OVERRIDES]) == 0
+    assert len(out.read_text(encoding="utf-8").splitlines()) == len(pick())
+    assert f"{len(pick())} cards" in capsys.readouterr().out
+
+
+def test_the_committed_batch_01_list_is_current():
+    """output/v06/batch-01-cards.txt must still be a valid card list for the committed oracle
+    data: at most 40 lines, every card from the users decks, with the text hash the intake
+    will check. Regenerate it with tools/perchance_batch.py if this fails."""
+    path = ROOT / "output" / "v06" / "batch-01-cards.txt"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert 0 < len(lines) <= 40
+    index = iv.load_oracle_index(OWN_ORACLE)
+    deck_names = {n for d in load_decks(DECKS) for n in d.names}
+    seen = set()
+    for ln in lines:
+        r = json.loads(ln)
+        assert ln == json.dumps(r, sort_keys=True, ensure_ascii=False)
+        assert r["oracleId"] not in seen
+        seen.add(r["oracleId"])
+        assert r["name"] in deck_names
+        assert r["oracleTextSha256"] == index[r["oracleId"]]["sha"]
+        assert r["oracleText"] == index[r["oracleId"]]["oracleText"]
+    assert path.read_text(encoding="utf-8").endswith("\n")
