@@ -528,3 +528,26 @@ def test_max_targeted_effects_skips_effects_that_fail_their_own_checks():
         ak["effectsImplemented"] = [x for x in ak["effectsImplemented"] if x != "addCounters"]
     o = _with(lim)
     assert o.check(TWO_TARGETED).causes == ("Unimplemented",)
+
+
+def test_since_slot_present_is_flagged_in_document_order():
+    # C# flags a newer slot in the unknown-key pass, so its Structure comes in
+    # document order, ahead of the sorted per-slot checks: "extra" sorts after
+    # "count" (Parameter), so a per-slot check would put Structure second.
+    def since(m):
+        m["v06"]["effects"]["draw"]["slots"]["extra"] = {"type": "int", "required": False, "min": 1,
+                                                         "nonEmpty": False, "since": "0.7"}
+    o = _with(since)
+    card = creature(activated([{"cost": "tap"}], {"node": "draw", "extra": 2, "count": 0, "target": YOU}))
+    assert o.check(card).causes == ("Structure", "Parameter")
+
+
+def test_since_slot_absent_and_required_is_skipped_below_its_version():
+    def since(m):
+        m["v06"]["effects"]["draw"]["slots"]["bonus"] = {"type": "int", "required": True, "min": 1,
+                                                         "nonEmpty": False, "since": "0.7"}
+        _accept(m, "0.7")
+    o = _with(since)
+    card = creature(activated([{"cost": "tap"}], DRAW))
+    assert o.check_file({"schemaVersion": "0.6", "cards": [card]})[0].supported
+    assert o.check_file({"schemaVersion": "0.7", "cards": [card]})[0].cause == "Structure"
