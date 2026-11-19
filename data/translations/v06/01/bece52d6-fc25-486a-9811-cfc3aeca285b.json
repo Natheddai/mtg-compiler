@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Skyship Stalker",
+  "oracleId": "bece52d6-fc25-486a-9811-cfc3aeca285b",
+  "oracleText": "Flying\n{R}: This creature gets +1/+0 until end of turn.\n{R}: This creature gains first strike until end of turn.\n{R}: This creature gains haste until end of turn.",
+  "oracleTextSha256": "2ff5e8d0b47f5a70fcc73b8920f3989feefab61a776e3d7719d183d3653db7f3",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no specified JSON shape for mana costs; cannot encode activated abilities exactly"
+}

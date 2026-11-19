@@ -1,0 +1,33 @@
+{
+  "card": {
+    "id": "harmonize",
+    "name": "Harmonize",
+    "oracleId": "7eff84f1-f772-497a-b350-bbc93d0230f7",
+    "spell": {
+      "effects": [
+        {
+          "count": 3,
+          "node": "draw",
+          "target": {
+            "controller": "you",
+            "of": "player"
+          }
+        }
+      ],
+      "targets": "none"
+    },
+    "types": [
+      "Sorcery"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Harmonize",
+  "oracleId": "7eff84f1-f772-497a-b350-bbc93d0230f7",
+  "oracleText": "Draw three cards.",
+  "oracleTextSha256": "6ea8f033e803a4e83921c0924330565fabee293907e460719cb3ceb48c217552",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}

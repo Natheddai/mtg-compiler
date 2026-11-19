@@ -1,0 +1,50 @@
+{
+  "batch": "02",
+  "file": {
+    "cards": [
+      {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "amount": "{B}",
+                "cost": "mana"
+              }
+            ],
+            "effects": [
+              {
+                "duration": "untilEndOfTurn",
+                "node": "pump",
+                "power": 1,
+                "target": {
+                  "self": true
+                },
+                "toughness": 1
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "id": "nantuko_shade",
+        "name": "Nantuko Shade",
+        "oracleId": "40d02b8c-fb0e-4607-855f-49fbcec2e209",
+        "power": 2,
+        "subtypes": [
+          "Insect",
+          "Shade"
+        ],
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      }
+    ],
+    "schemaVersion": "0.8"
+  },
+  "name": "Nantuko Shade",
+  "oracleId": "40d02b8c-fb0e-4607-855f-49fbcec2e209",
+  "oracleTextSha256": "85f90aebc49e1d0dd16eccaa366d344f8e3f50704e2a4daba69b3e5d7eadc292",
+  "promptVersion": "perchance-v06-1",
+  "provisional": true,
+  "rendered": "{B}: ~ gets +1/+1 until end of turn"
+}

@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Explore",
+  "oracleId": "b8f566ea-8283-4afa-9ac8-737e26419283",
+  "oracleText": "You may play an additional land this turn.\nDraw a card.",
+  "oracleTextSha256": "0d11427057accc9850296edcc16be909faa72fc0cd8a53b7e57bb56097ee37dc",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no word for play an additional land"
+}

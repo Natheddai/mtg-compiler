@@ -1,0 +1,34 @@
+{
+  "batch": "02",
+  "file": {
+    "cards": [
+      {
+        "id": "counterspell",
+        "name": "Counterspell",
+        "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "spell": {
+          "effects": [
+            {
+              "node": "counter",
+              "target": {
+                "mode": "target",
+                "of": "spell"
+              }
+            }
+          ],
+          "targets": "targetSpell"
+        },
+        "types": [
+          "Instant"
+        ]
+      }
+    ],
+    "schemaVersion": "0.8"
+  },
+  "name": "Counterspell",
+  "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5",
+  "oracleTextSha256": "6e7e3fa9bb231a1c1910cd956dc7e5c91bb22e9705b39ed61a2ebd23201950e4",
+  "promptVersion": "perchance-v06-1",
+  "provisional": true,
+  "rendered": "counter target spell"
+}

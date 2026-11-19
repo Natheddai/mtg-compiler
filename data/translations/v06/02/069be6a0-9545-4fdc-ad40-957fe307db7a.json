@@ -1,0 +1,49 @@
+{
+  "card": {
+    "abilities": [
+      {
+        "costs": [
+          {
+            "amount": "{1}{R}",
+            "cost": "mana"
+          }
+        ],
+        "effects": [
+          {
+            "amount": 1,
+            "node": "damage",
+            "target": {
+              "mode": "target",
+              "of": "any"
+            }
+          }
+        ],
+        "kind": "activated"
+      }
+    ],
+    "id": "shivan_hellkite",
+    "keywords": [
+      "flying"
+    ],
+    "name": "Shivan Hellkite",
+    "oracleId": "069be6a0-9545-4fdc-ad40-957fe307db7a",
+    "power": 5,
+    "subtypes": [
+      "Dragon"
+    ],
+    "toughness": 5,
+    "types": [
+      "Creature"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Shivan Hellkite",
+  "oracleId": "069be6a0-9545-4fdc-ad40-957fe307db7a",
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\n{1}{R}: This creature deals 1 damage to any target.",
+  "oracleTextSha256": "b81e5f93ad0ea32880acf6c612be9d80c2303a35e99a85df74213bcbd6fb0ae1",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}

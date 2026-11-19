@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Mossfire Valley",
+  "oracleId": "23bbd091-f6ff-4514-97aa-42c08164b4eb",
+  "oracleText": "{1}, {T}: Add {R}{G}.",
+  "oracleTextSha256": "73c8abc48f0fcb22becfb2689dca668bdbf468ddaaec7cb7ce078f478f4047bc",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no word for Add {R}{G} as one effect; no specified shape for mana costs"
+}

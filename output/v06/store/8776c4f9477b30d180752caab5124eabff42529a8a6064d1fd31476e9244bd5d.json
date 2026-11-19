@@ -1,0 +1,32 @@
+{
+  "batch": "02",
+  "file": {
+    "cards": [
+      {
+        "id": "skyhunter_skirmisher",
+        "keywords": [
+          "flying",
+          "double_strike"
+        ],
+        "name": "Skyhunter Skirmisher",
+        "oracleId": "0c07d09e-e127-4573-b827-6c50246f7a31",
+        "power": 1,
+        "subtypes": [
+          "Cat",
+          "Knight"
+        ],
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      }
+    ],
+    "schemaVersion": "0.8"
+  },
+  "name": "Skyhunter Skirmisher",
+  "oracleId": "0c07d09e-e127-4573-b827-6c50246f7a31",
+  "oracleTextSha256": "8776c4f9477b30d180752caab5124eabff42529a8a6064d1fd31476e9244bd5d",
+  "promptVersion": "perchance-v06-1",
+  "provisional": true,
+  "rendered": "flying, double_strike"
+}

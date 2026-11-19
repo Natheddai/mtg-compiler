@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Ancient Den",
+  "oracleId": "02f16726-f2f6-4943-b71a-93f8e26251d3",
+  "oracleText": "{T}: Add {W}.",
+  "oracleTextSha256": "6e43960c60e63aa3a62c5e058729cd33a8424f1aa0fa208300266f27a6d8e846",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no specified JSON shape for costs and no word for Artifact type"
+}

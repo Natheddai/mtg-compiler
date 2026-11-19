@@ -1,0 +1,48 @@
+{
+  "batch": "02",
+  "file": {
+    "cards": [
+      {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "color": "G",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "id": "elvish_mystic",
+        "name": "Elvish Mystic",
+        "oracleId": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "power": 1,
+        "subtypes": [
+          "Elf",
+          "Druid"
+        ],
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      }
+    ],
+    "schemaVersion": "0.8"
+  },
+  "name": "Elvish Mystic",
+  "oracleId": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+  "oracleTextSha256": "9231ec8ed88e95d1df0ea928fdee13d6d3a0f8c2edfba8d1a59f03d364edfed3",
+  "promptVersion": "perchance-v06-1",
+  "provisional": true,
+  "rendered": "{T}: add {G}"
+}

@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Electrostatic Infantry",
+  "oracleId": "ba8883fc-db24-4c3d-ae36-05085089c9cc",
+  "oracleText": "Trample\nWhenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature.",
+  "oracleTextSha256": "441d4d7583760b39a6b7da134ba8887d439593f6f8b88ea747e122ca050801f3",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no trigger for cast; triggered addCounters not allowed"
+}

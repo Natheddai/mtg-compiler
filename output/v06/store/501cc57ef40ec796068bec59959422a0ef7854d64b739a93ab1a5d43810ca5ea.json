@@ -1,0 +1,31 @@
+{
+  "batch": "01",
+  "file": {
+    "cards": [
+      {
+        "id": "twinscroll_shaman",
+        "keywords": [
+          "double_strike"
+        ],
+        "name": "Twinscroll Shaman",
+        "oracleId": "a2f867cd-410d-4524-8660-38ad142f6b1f",
+        "power": 1,
+        "subtypes": [
+          "Dwarf",
+          "Shaman"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      }
+    ],
+    "schemaVersion": "0.8"
+  },
+  "name": "Twinscroll Shaman",
+  "oracleId": "a2f867cd-410d-4524-8660-38ad142f6b1f",
+  "oracleTextSha256": "501cc57ef40ec796068bec59959422a0ef7854d64b739a93ab1a5d43810ca5ea",
+  "promptVersion": "perchance-v06-1",
+  "provisional": true,
+  "rendered": "double_strike"
+}
