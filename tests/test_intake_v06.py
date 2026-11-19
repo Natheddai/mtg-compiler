@@ -361,3 +361,9 @@ def test_queue_skips_stored_and_overridden(tmp_path):
     assert all(r["oracleTextSha256"] == iv.text_sha256(r["oracleText"]) for r in q)
     full = iv.build_queue(ORACLE, tmp_path / "empty", None)
     assert set(FIXTURES) <= {r["name"] for r in full}
+
+
+def test_queue_carries_power_and_toughness_as_printed():
+    rows = {r["name"]: r for r in iv.build_queue(ORACLE, None, None)}
+    assert (rows["Elvish Visionary"]["power"], rows["Elvish Visionary"]["toughness"]) == ("1", "1")
+    assert (rows["Counterspell"]["power"], rows["Counterspell"]["toughness"]) == (None, None)
