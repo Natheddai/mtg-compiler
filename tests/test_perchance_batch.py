@@ -139,6 +139,43 @@ def test_a_spell_may_not_carry_more_effects_than_the_manifest_allows():
     assert covered(two, "Sorcery", manifest=m)
 
 
+# ------------------------------------------------------------------ addMana: only what the slots can carry
+
+@pytest.mark.parametrize("text", [
+    "{T}: Add {W}.",
+    "{T}: Add {C}{C}.",                # one colour, amount 2
+    "{T}: Add {R}{R}{R}.",
+    "{T}: Add {R} or {G}.",            # orColors
+    "{T}: Add {R} or {G} or {W}.",
+])
+def test_add_mana_that_one_colour_and_an_amount_or_orColors_can_carry_is_covered(text):
+    assert covered(text, "Land")
+
+
+@pytest.mark.parametrize("text", [
+    "{T}: Add {R}{G}.",                        # two different colours at once: no slot holds that
+    "{T}: Add {W}{U}{B}.",
+    "{T}: Add {R}{R}, {R}{W}, or {W}{W}.",
+    "{T}: Add {R}{G} or {W}.",
+    "{1}, {T}: Add {R}{G}.",                   # Mossfire Valley, which batch 01 ranked as covered
+])
+def test_add_mana_with_two_colours_at_once_is_not_covered(text):
+    assert not covered(text, "Land")
+
+
+def test_add_mana_support_is_read_from_the_addMana_slots_of_the_manifest():
+    def without(slot):
+        m = copy.deepcopy(MANIFEST)
+        del m["v06"]["effects"]["addMana"]["slots"][slot]
+        return m
+    assert covered("{T}: Add {C}{C}.", "Land") and not covered("{T}: Add {C}{C}.", "Land", manifest=without("amount"))
+    assert covered("{T}: Add {R} or {G}.", "Land") and not covered("{T}: Add {R} or {G}.", "Land", manifest=without("orColors"))
+    assert covered("{T}: Add {W}.", "Land", manifest=without("amount"))      # one mana needs neither
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["effects"]["addMana"]["slots"]["color"]["values"] = ["W", "U", "B", "R", "G"]
+    assert not covered("{T}: Add {C}.", "Land", manifest=m)                    # a colour the manifest does not list
+
+
 # ------------------------------------------------------------------ card types: read from the manifest
 
 def types_ok(type_line, manifest=MANIFEST):
@@ -299,8 +336,10 @@ def test_a_card_with_an_accepted_store_entry_or_an_override_is_left_out(tmp_path
 
 def test_the_list_is_varied_not_forty_of_the_same_kind():
     """Fully expressible cards are taken one kind-of-ability group at a time: the first
-    N of them (N = number of groups) all differ in the kinds of ability they use."""
-    rows = pick(limit=1000)
+    N of them (N = number of groups) all differ in the kinds of ability they use.
+    Uses the precon decks, which have enough fully covered cards for several groups."""
+    rows = pb.select(str(ROOT / "data" / "decks-precon"), [str(ROOT / "data" / "oracle" / "precon-oracle.json")],
+                     MANIFEST, NO_STORE, NO_OVERRIDES, 1000)
     full = [r for r in rows if (lambda c: c[0] == c[1])(pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST))]
     sigs = [pb.kinds_of(r["oracleText"], r["name"], r["typeLine"], MANIFEST) for r in full]
     groups = len(set(sigs))
