@@ -389,7 +389,7 @@ def test_implemented_effects_max_allows_one_to_max_effects():
         == (False, "Unimplemented")
 
 
-def test_max_targeted_effects_counts_target_mode_selectors_only():
+def test_max_targeted_effects_counts_target_words_only():
     def two_max(m):
         m["v06"]["abilityKinds"]["activated"].update(implementedEffectsMax=2, maxTargetedEffects=1)
     o = _with(two_max)
@@ -506,3 +506,25 @@ def test_examples_v06_match_the_engine_loader(name):
     assert sv is want["schemaValid"]
     assert [(c.get("id"), r.supported, r.cause) for c, r in zip(doc["cards"], got)] == \
         [(v["id"], v["supported"], v.get("cause")) for v in want["verdicts"]]
+
+
+def test_max_targeted_effects_one_cause_per_effect_over_the_limit():
+    # C# line 430: counted inline, so three targeted effects with a limit of one
+    # add two Unimplemented causes, after the effects' own checks.
+    def three(m):
+        ak = m["v06"]["abilityKinds"]["activated"]
+        ak.update(maxEffects=3, implementedEffectsMax=3, maxTargetedEffects=1)
+    o = _with(three)
+    card = creature({"kind": "activated", "costs": [{"cost": "tap"}], "effects": [PING, PING, PING]})
+    assert o.check(card).causes == ("Unimplemented", "Unimplemented")
+
+
+def test_max_targeted_effects_skips_effects_that_fail_their_own_checks():
+    # The second effect is a targeted node the ability kind does not implement:
+    # it is Unimplemented for that reason and is not counted as targeted.
+    def lim(m):
+        ak = m["v06"]["abilityKinds"]["activated"]
+        ak.update(implementedEffectsMax=2, maxTargetedEffects=1)
+        ak["effectsImplemented"] = [x for x in ak["effectsImplemented"] if x != "addCounters"]
+    o = _with(lim)
+    assert o.check(TWO_TARGETED).causes == ("Unimplemented",)
