@@ -13,13 +13,27 @@ same traversal order), so ``causes`` lists the failures in the same order the
 reference collects them. ``cause`` is the lowest-ranked failure in the order of
 the manifest's ``rejectionCauses``.
 
+Engine 0.3.2/0.3.3 rules (schema/COMPILER_README.md, "Engine 0.3.2 / DSL 0.7"
+and "Engine 0.3.3 / DSL 0.8") are ported from the README prose: the vendored
+C# text is still the 0.3.1 one (no 0.3.3 copy was delivered). Each is read from
+a manifest key and is a no-op when the key is absent:
+- ``since`` on a ``v06.effects`` node (Vocabulary) or slot (Structure): the
+  entry exists only in files stamped that version or later.
+- ``implementedEffectsMax`` (1..max effects load) and ``maxTargetedEffects``
+  (at most that many effects whose ``target`` is a ``mode: target`` selector;
+  a painland's ``[addMana you, damage you]`` has none), both Unimplemented.
+- ``v06.cardFields``: any other card-level key is Structure.
+- ``activatedTargets.addMana``: a mana ability with any cost list (0.3.2); the
+  legacy ``activatedShapes`` triple still loads too.
+- ``layout`` is matched exactly (``"NORMAL"`` is Vocabulary); before 0.3.3 the
+  reference compared it case-insensitively.
+
 Known, deliberate divergences from the C# text (none reachable through the
-0.3.1 manifest's tables with ordinary JSON; listed so a cross-check mismatch can
+manifest's tables with ordinary JSON; listed so a cross-check mismatch can
 be traced):
-- Strings and numbers are compared by value. The reference compares
-  ``GetRawText()``, so ``"\\u0070layer"`` and ``"player"`` differ there and match
-  here; ``1`` and ``1.0`` differ in both (int vs float), but ``1E0`` vs ``1.0``
-  would differ only there.
+- Strings and numbers are compared by decoded value, as the engine does since
+  0.3.3 (``"\\u0070layer"`` is ``"player"``). ``1`` and ``1.0`` differ (int vs
+  float); ``1E0`` vs ``1.0`` would too.
 - A JSON object with a duplicated key keeps its last value here (Python's
   ``json``); ``System.Text.Json`` exposes both.
 - Keywords are lower-cased with ``str.lower`` (reference: ``ToLowerInvariant``);
@@ -41,7 +55,6 @@ from .version import dsl_at_least, dsl_tuple
 # The DSL minor whose ``v06`` manifest table this oracle reads. Not an engine
 # version (C3): the engine version only ever comes from the manifest.
 ORACLE_DSL = "0.6"
-_NEXT_DSL = "0.7"
 
 
 class OracleManifestError(Exception):
@@ -49,7 +62,7 @@ class OracleManifestError(Exception):
 
 
 class OracleScopeError(Exception):
-    """The input is not a v0.6 file, so the oracle gives no verdict."""
+    """The input is not a v0.6+ file, so the oracle gives no verdict."""
 
 
 @dataclass(frozen=True)
@@ -165,12 +178,16 @@ class ManifestOracle:
         self._build_words()
         self.bad: list[str] = []
         self.last_word: str | None = None
+        self.dsl = ORACLE_DSL
 
     # ------------------------------------------------------------ entry points
-    def check(self, card) -> Result:
-        """Verdict for one v0.6 card object (already parsed)."""
+    def check(self, card, dsl: str = ORACLE_DSL) -> Result:
+        """Verdict for one v0.6+ card object (already parsed), as if in a file
+        stamped ``dsl`` (only ``since`` entries depend on it)."""
+        dsl_tuple(str(dsl))  # a malformed stamp raises, never defaults
         self.bad = []
         self.last_word = None
+        self.dsl = str(dsl)
         self._card(card)
         if not self.bad:
             return Result(True, None, ())
@@ -178,27 +195,28 @@ class ManifestOracle:
         top = min(self.bad, key=lambda c: rank.get(c, -1))  # IndexOf: -1 sorts first
         return Result(False, top, tuple(self.bad))
 
-    def check_json(self, text: str) -> Result:
-        return self.check(loads_strict(text))
+    def check_json(self, text: str, dsl: str = ORACLE_DSL) -> Result:
+        return self.check(loads_strict(text), dsl)
 
     def check_file(self, doc: dict) -> list[Result]:
-        """Verdicts for a whole DSL file. Only a file stamped 0.6 is in scope:
-        an earlier file is lowered by the engine, and the lowering is not part
-        of the manifest, so no verdict is given for it."""
+        """Verdicts for a whole DSL file. A file stamped 0.6 or later (and listed
+        in dslAccepted) is in scope: the engine reads 0.6, 0.7 and 0.8 files with
+        the same checker. An earlier file is lowered by the engine, and the
+        lowering is not part of the manifest, so no verdict is given for it."""
         stamp = doc.get("schemaVersion") if isinstance(doc, dict) else None
         try:
-            in_scope = dsl_at_least(str(stamp), ORACLE_DSL) and not dsl_at_least(str(stamp), _NEXT_DSL)
+            in_scope = dsl_at_least(str(stamp), ORACLE_DSL)
         except ValueError:
             in_scope = False
         if not in_scope:
-            raise OracleScopeError(f"schemaVersion {stamp!r} is not a {ORACLE_DSL} file")
+            raise OracleScopeError(f"schemaVersion {stamp!r} is not a {ORACLE_DSL}+ file")
         accepted = {".".join(map(str, dsl_tuple(a))) for a in _get(self.M, "dslAccepted")}
         if ".".join(map(str, dsl_tuple(str(stamp)))) not in accepted:
             raise OracleScopeError(f"manifest dslAccepted does not list {stamp!r}")
         cards = doc.get("cards")
         if not isinstance(cards, list):
             raise OracleScopeError("file has no cards array")
-        return [self.check(c) for c in cards]
+        return [self.check(c, str(stamp)) for c in cards]
 
     # ------------------------------------------------------------ setup
     def _build_words(self) -> None:
@@ -225,6 +243,11 @@ class ManifestOracle:
         if _kind(c) != "Object":
             self._bad("Structure")
             return
+        fields = _prop(self.V, "cardFields")
+        if fields is not _MISSING:
+            for k in c:
+                if not _has(fields, k):
+                    self._bad("Structure")
         card_types = _get(M, "cardTypes")
         types = self._strings(c, "types", True)
         if types is not None:
@@ -248,10 +271,8 @@ class ManifestOracle:
         if lay is not _MISSING:
             if not isinstance(lay, str):
                 self._bad("Structure")
-            elif not any(isinstance(x, str) and x.lower() == lay.lower() for x in _get(M, "layouts")):
-                defined = any(isinstance(x, str) and x.lower() == lay.lower()
-                              for x in _get(M, "layoutsDefinedNotImplemented"))
-                self._bad("Unimplemented" if defined or lay.lower() == "normal" else "Vocabulary")
+            elif not _has(_get(M, "layouts"), lay):
+                self._bad("Unimplemented" if _has(_get(M, "layoutsDefinedNotImplemented"), lay) else "Vocabulary")
         for k in _get(M, "unsupportedCardKeys"):
             if _prop(c, k) is not _MISSING:
                 self._bad("Unimplemented")
@@ -364,7 +385,14 @@ class ManifestOracle:
                 if _flag(s, "required"):
                     self._bad("Structure")
                 continue
+            if not self._in_version(s):
+                self._bad("Structure")  # a slot newer than the file: as if undefined
+                continue
             self._value(name, s, obj[name], kind, cond_pos, obj)
+
+    def _in_version(self, entry) -> bool:
+        since = _prop(entry, "since")
+        return since is _MISSING or dsl_at_least(self.dsl, str(since))
 
     def _value_set(self, spec):
         if _str(spec, "valuesFrom") == "subtypes":
@@ -687,9 +715,14 @@ class ManifestOracle:
         if count == 0:
             self._bad("Structure")
             return
+        imax = _prop(ak, "implementedEffectsMax")
         if count > _get(ak, "maxEffects"):
             self._bad("Constraint")
-        elif count != _get(ak, "implementedEffects"):
+        elif count > imax if imax is not _MISSING else count != _get(ak, "implementedEffects"):
+            self._bad("Unimplemented")
+        tmax = _prop(ak, "maxTargetedEffects")
+        if tmax is not _MISSING and sum(
+                1 for e in v if _str(_prop(e, "target"), "mode") == "target") > tmax:
             self._bad("Unimplemented")
         spell_targets = _str(owner, "targets")
         cost_kind = None
@@ -705,7 +738,7 @@ class ManifestOracle:
                 self._bad("Structure")
                 continue
             en = _prop(_get(V, "effects"), node)
-            if en is _MISSING:
+            if en is _MISSING or not self._in_version(en):
                 self._bad("Vocabulary")
                 continue
             if not _has(_get(ak, "effects"), node):
@@ -728,13 +761,12 @@ class ManifestOracle:
                 ws = _prop(_get(V, "triggerShapes"), node)
                 shape = ws is not _MISSING and _has(ws, w)
             elif kind == "activated":
-                if node == "addMana":
+                aws = _prop(_get(V, "activatedTargets"), node)
+                shape = aws is not _MISSING and _has(aws, w)
+                if node == "addMana" and not shape:  # legacy land triple (activatedShapes)
                     shape = cost_kind is not None and any(
                         _str(a, "cost") == cost_kind and _str(a, "node") == node and _str(a, "target") == w
                         for a in _get(M, "activatedShapes"))
-                else:
-                    aws = _prop(_get(V, "activatedTargets"), node)
-                    shape = aws is not _MISSING and _has(aws, w)
             else:
                 shape = True
             if not shape:

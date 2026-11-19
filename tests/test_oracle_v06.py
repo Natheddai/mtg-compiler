@@ -335,3 +335,102 @@ def test_scope_needs_a_06_stamp():
         with pytest.raises(OracleScopeError):
             ORACLE.check_file({"schemaVersion": stamp, "cards": [land()]})
     assert ORACLE.check_file({"schemaVersion": "0.6.3", "cards": [land()]})[0].supported
+
+
+# ============================================================ (d) engine 0.3.2 / 0.3.3 rules
+# Ported from the README prose (no 0.3.3 C# reference was delivered). Each rule
+# is read from a manifest key, so each test adds or changes that key on a copy:
+# the tests hold under the 0.3.1 pin and under 0.3.3, which ships the keys.
+
+def _with(mutate):
+    m = copy.deepcopy(MANIFEST)
+    mutate(m)
+    return ManifestOracle(m)
+
+
+def _accept(m, *versions):
+    m["dslAccepted"] = sorted(set(m["dslAccepted"]) | set(versions))
+
+
+GAIN = {"node": "gainLife", "amount": 1, "target": YOU}
+TWO = creature({"kind": "activated", "costs": [{"cost": "tap"}], "effects": [DRAW, GAIN]})
+TWO_TARGETED = creature({"kind": "activated", "costs": [{"cost": "tap"}],
+                         "effects": [PING, {"node": "addCounters", "kind": "p1p1", "count": 1, "target": TC}]})
+
+
+def test_implemented_effects_max_allows_one_to_max_effects():
+    o = _with(lambda m: m["v06"]["abilityKinds"]["activated"].update(implementedEffectsMax=2))
+    assert verdict(TWO, o) == (True, None)
+    assert verdict(creature(activated([{"cost": "tap"}], DRAW)), o) == (True, None)
+    # without the key the exact count implementedEffects (1) still decides
+    assert verdict(TWO, _with(lambda m: m["v06"]["abilityKinds"]["activated"].pop("implementedEffectsMax", None))) \
+        == (False, "Unimplemented")
+
+
+def test_max_targeted_effects_counts_target_mode_selectors_only():
+    def two_max(m):
+        m["v06"]["abilityKinds"]["activated"].update(implementedEffectsMax=2, maxTargetedEffects=1)
+    o = _with(two_max)
+    assert verdict(TWO_TARGETED, o) == (False, "Unimplemented")
+    assert verdict(TWO, o) == (True, None)  # `you` is not a target-mode selector
+    one_targeted = creature({"kind": "activated", "costs": [{"cost": "tap"}], "effects": [PING, GAIN]})
+    assert verdict(one_targeted, o) == (True, None)
+    assert verdict(TWO_TARGETED, _with(lambda m: m["v06"]["abilityKinds"]["activated"].update(
+        implementedEffectsMax=2, maxTargetedEffects=2))) == (True, None)
+
+
+def test_since_on_a_node_is_vocabulary_below_that_version():
+    def since(m):
+        m["v06"]["effects"]["draw"]["since"] = "0.7"
+        _accept(m, "0.7", "0.8")
+    o = _with(since)
+    card = creature(activated([{"cost": "tap"}], DRAW))
+    assert verdict(card, o) == (False, "Vocabulary")  # check() defaults to a 0.6 file
+    assert o.check_file({"schemaVersion": "0.6", "cards": [card]})[0].cause == "Vocabulary"
+    assert o.check_file({"schemaVersion": "0.7", "cards": [card]})[0].supported
+    assert o.check_file({"schemaVersion": "0.8.1", "cards": [card]})[0].supported
+
+
+def test_since_on_a_slot_is_structure_below_that_version():
+    # The shape of 0.3.3's addMana amount/orColors: an optional slot with since 0.7.
+    def since(m):
+        m["v06"]["effects"]["draw"]["slots"]["bonus"] = {"type": "int", "required": False, "min": 1,
+                                                         "nonEmpty": False, "since": "0.7"}
+        _accept(m, "0.7")
+    o = _with(since)
+    card = creature(activated([{"cost": "tap"}], {**DRAW, "bonus": 2}))
+    assert o.check_file({"schemaVersion": "0.6", "cards": [card]})[0].cause == "Structure"
+    assert o.check_file({"schemaVersion": "0.7", "cards": [card]})[0].supported
+    # an absent slot is not checked against its version
+    plain = creature(activated([{"cost": "tap"}], DRAW))
+    assert o.check_file({"schemaVersion": "0.6", "cards": [plain]})[0].supported
+
+
+def test_card_fields_reject_any_other_card_key():
+    o = _with(lambda m: m["v06"].update(cardFields=sorted(land()) + ["text"]))
+    assert verdict(land(text="x"), o) == (True, None)
+    assert verdict(land(bogusField=1), o) == (False, "Structure")
+    # without the key an unknown card-level key is not the oracle's business
+    assert verdict(land(bogusField=1), _with(lambda m: m["v06"].pop("cardFields", None))) == (True, None)
+
+
+def test_layout_is_matched_exactly():
+    assert verdict(land(layout="normal")) == (True, None)
+    assert verdict(land(layout="NORMAL")) == (False, "Vocabulary")
+    assert verdict(land(layout="Split")) == (False, "Vocabulary")
+    assert verdict(land(layout="split")) == (False, "Unimplemented")
+
+
+def test_add_mana_through_activated_targets():
+    mana = {"node": "addMana", "color": "G", "target": YOU}
+    paid = creature(activated([{"cost": "mana", "amount": "{1}"}], mana))
+    without = _with(lambda m: m["v06"]["activatedTargets"].pop("addMana", None))
+    assert verdict(paid, without) == (False, "Constraint")  # only the legacy tap triple
+    assert verdict(land(activated([{"cost": "tap"}], mana)), without) == (True, None)
+    o = _with(lambda m: m["v06"]["activatedTargets"].update(addMana=["you"]))
+    assert verdict(paid, o) == (True, None)
+
+
+def test_check_rejects_a_malformed_stamp():
+    with pytest.raises(ValueError):
+        ORACLE.check(land(), "0.x")

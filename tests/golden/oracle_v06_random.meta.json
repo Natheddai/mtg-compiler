@@ -6,20 +6,20 @@
   "manifestSha256": "0a0bf29e2e235a75ebdbe7397f3ef53fc3b9795bd6a30c6a41ba5b66c6b4ca35",
   "note": "Compiler oracle verdicts only. The cross-check needs the engine loader's verdicts on these same files (engineVerdicts is null until then).",
   "schemaVsOracle": {
-    "schemaValid=False supported=False": 690,
-    "schemaValid=False supported=True": 54,
+    "schemaValid=False supported=False": 691,
+    "schemaValid=False supported=True": 53,
     "schemaValid=True supported=False": 886,
     "schemaValid=True supported=True": 370
   },
   "seed": 20261115,
   "verdicts": {
-    "Constraint": 293,
-    "Parameter": 99,
+    "Constraint": 290,
+    "Parameter": 97,
     "Position": 15,
-    "Slot": 40,
+    "Slot": 39,
     "Structure": 585,
     "Unimplemented": 306,
-    "Vocabulary": 238,
-    "supported": 424
+    "Vocabulary": 245,
+    "supported": 423
   }
 }
