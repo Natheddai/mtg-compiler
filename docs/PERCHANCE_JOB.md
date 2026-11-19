@@ -2,8 +2,10 @@
 
 <!-- For the user: paste this whole file into Perchance, then paste the card list
 (lines from `python -m mtg_compiler.cli intake-queue --out queue.jsonl --limit 20`)
-after the line "CARD LIST". Save each FILE block the model writes as that file name
-in a new folder under data/translations/v06/<batch>/, then run
+after the line "CARD LIST". Save the model's whole answer as one text file, then run
+`python -m mtg_compiler.cli intake-split --text answer.txt --out data/translations/v06/<batch>`
+(one file per FILE block; it rejects a block with no header or a repeated card, naming the
+block, and writes nothing), then
 `python -m mtg_compiler.cli intake --in data/translations/v06/<batch> --batch <batch>`.
 The examples below are checked by tests/test_perchance_job.py; the vocabulary
 section is generated (see its header). -->
