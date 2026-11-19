@@ -26,4 +26,4 @@ Reviewer reads GitHub (repo, CI, `reports/`). Chat message after a slice:
 ## Rules
 Push before reporting; never force-push `main`; never rewrite pushed history;
 last commit of a slice adds `reports/<date>-<head>.md`; one slice per session.
-Output discipline: `pytest -q | tail -n 5`, never print full logs.
+Output discipline: `python -m pytest | tail -n 1` (addopts already has `-q`), never print full logs.
