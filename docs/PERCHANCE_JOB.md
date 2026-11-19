@@ -1,4 +1,4 @@
-# Perchance translation job: oracle text → Card DSL v0.6
+# Perchance translation job: oracle text → Card DSL v0.6-style card (stamped 0.8 by the intake)
 
 <!-- For the user: paste this whole file into Perchance, then paste the card list
 (lines from `python -m mtg_compiler.cli intake-queue --out queue.jsonl --limit 20`)

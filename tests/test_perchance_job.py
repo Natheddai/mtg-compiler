@@ -40,7 +40,7 @@ def run(tmp_path, docs):
     d.mkdir()
     for oid, doc in docs.items():
         (d / f"{oid}.json").write_text(json.dumps(doc), encoding="utf-8")
-    return iv.run_intake(d, "job", tmp_path / "out", schema=load_schema(ROOT / "schema" / "card-dsl.v0.6.json"),
+    return iv.run_intake(d, "job", tmp_path / "out", schema=load_schema(ROOT / "schema" / "card-dsl.v0.8.json"),
                          manifest=MANIFEST, oracle_paths=ORACLE, overrides_dir=None, reviews_dir=None)
 
 

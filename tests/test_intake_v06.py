@@ -24,7 +24,7 @@ from mtg_compiler.validate import load_schema  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = load_schema(ROOT / "schema" / "card-dsl.v0.6.json")
+SCHEMA = load_schema(ROOT / "schema" / "card-dsl.v0.8.json")
 BATCH_A = ROOT / "tests" / "fixtures" / "intake" / "batch-a"
 ORACLE = [str(ROOT / p) for p in iv.DEFAULT_ORACLE]
 INDEX = iv.load_oracle_index(ORACLE)
@@ -76,7 +76,7 @@ def test_fixture_batch_all_accepted(tmp_path):
     for p in store:
         e = json.loads(p.read_text(encoding="utf-8"))
         assert e["provisional"] is True and p.stem == e["oracleTextSha256"] == INDEX[e["oracleId"]]["sha"]
-        assert e["file"]["schemaVersion"] == "0.6"
+        assert e["file"]["schemaVersion"] == "0.8"
     sample = (out / "sample-t1.md").read_text(encoding="utf-8")
     assert "**PROVISIONAL**" in sample.splitlines()[2]
     report = json.loads((out / "batches" / "t1.json").read_text(encoding="utf-8"))
@@ -108,7 +108,7 @@ def test_cli_intake_matches_run_intake(tmp_path, capsys):
     out = tmp_path / "cli"
     rc = main(["intake", "--in", str(BATCH_A), "--batch", "t1", "--out", str(out), "--overrides", str(tmp_path / "none"),
                "--reviews", str(tmp_path / "none"), "--capabilities", str(ROOT / f"capabilities-{ENGINE_VERSION}.json"),
-               "--schema", str(ROOT / "schema" / "card-dsl.v0.6.json"), "--oracle", *ORACLE])
+               "--schema", str(ROOT / "schema" / "card-dsl.v0.8.json"), "--oracle", *ORACLE])
     assert rc == 0 and "'accepted': 8" in capsys.readouterr().out
     ref, _ = run(tmp_path / "ref", BATCH_A)
     assert tree_digest(out) == tree_digest(ref)
@@ -183,14 +183,32 @@ def test_schema_fail():
     assert judge(fx("Murder"))["status"] == "accepted"
 
 
-def test_activated_ability_fails_schema_naming_contract_f1():
+ACTIVATED_DRAW = [{"kind": "activated", "costs": [{"cost": "tap"}],
+                   "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]
+
+
+def test_activated_ability_passes_the_v08_schema():
+    # Engine F1: v0.6/v0.7's ability oneOf rejected every v0.6 activated ability;
+    # v0.8 makes it anyOf, so the card reaches the later stages.
     doc = fx("Elvish Visionary")
-    doc["card"]["abilities"] = [{"kind": "activated", "costs": [{"cost": "tap"}],
-                                 "effects": [{"node": "draw", "count": 1,
-                                              "target": {"controller": "you", "of": "player"}}]}]
+    doc["card"]["abilities"] = ACTIVATED_DRAW
     r = judge(doc)
+    assert r["stage"] != "schema", r["reasons"]
+
+
+def test_v06_schema_still_names_contract_f1_and_stamps_06():
+    j = iv.Judge(INDEX, load_schema(ROOT / "schema" / "card-dsl.v0.6.json"), MANIFEST, None)
+    assert j.stamp == "0.6"
+    doc = fx("Elvish Visionary")
+    doc["card"]["abilities"] = ACTIVATED_DRAW
+    r = j.judge(f"{doc['oracleId']}.json", json.dumps(doc).encode())
     assert (r["status"], r["stage"]) == ("failed-validation", "schema")
     assert any("contract F1" in x for x in r["reasons"])
+
+
+def test_intake_refuses_a_pre_06_schema():
+    with pytest.raises(ValueError):
+        iv.Judge({}, load_schema(ROOT / "schema" / "card-dsl.v0.5.json"), MANIFEST, None)
 
 
 def test_semantic_creature_needs_pt():

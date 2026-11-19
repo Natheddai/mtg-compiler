@@ -65,9 +65,11 @@ Path: `data/translations/v06/<oracleId>.json`, using the Scryfall `oracle_id`.
 - `oracleText` is carried for the human reviewer and must equal the vendored
   text. It is redundant with the hash, but a reviewer reading the file can see what
   was translated without a lookup.
-- `card` is one v0.6 card object. The intake wraps it as
-  `{"schemaVersion": "0.6", "cards": [card]}`, so the stamp never comes from
-  the translator (C6). `card.oracleId` must equal the file's `oracleId`.
+- `card` is one v0.6-style card object. The intake wraps it as
+  `{"schemaVersion": "<v>", "cards": [card]}`, where `<v>` is the version of the
+  schema it validates against (`schema_version_for`, C6): `0.8` with the default
+  `schema/card-dsl.v0.8.json` (engine 0.3.3 ruled v0.6/v0.7 defective, F1). The
+  stamp never comes from the translator. `card.oracleId` must equal the file's `oracleId`.
 - Instead of `card`, a translator may return `"unsure": "<reason>"` (the form the
   Perchance job asks for) or `"unparseable": {"reason": "…"}`.
   That is recorded as a translator verdict, never accepted, and the card stays in the queue
@@ -84,7 +86,7 @@ file plus the vendored oracle data, schema and manifest.
 | # | Step | Fails as | Notes |
 |---|------|----------|-------|
 | 0 | **Input**: file parses (strict JSON: no NaN/Infinity, no duplicate keys), `format` known, `oracleId` in the oracle data, file named `<oracleId>.json`, ids agree, hash matches | `failed-validation` (`input` / `stale`) | Stale files go back to the queue. A wrong hash next to the *current* `oracleText` is a copy error (`input`), not `stale`. |
-| 1 | **v0.6 schema** (`schema/card-dsl.v0.6.json`, draft 2020-12) | `failed-validation` (`schema`) | Shape and closed enums. The oracle does not check card-level keys (`bogusField`, a missing `name`), so this step must run first. See finding F1 below. |
+| 1 | **v0.8 schema** (`schema/card-dsl.v0.8.json`, draft 2020-12) | `failed-validation` (`schema`) | Shape and closed enums. The oracle does not check card-level keys (`bogusField`, a missing `name`), so this step must run first. See finding F1 below. |
 | 2 | **Semantic checks** (`validate.semantic_checks`, extended to v0.6 fields) | `failed-validation` (`semantic`) | Creature P/T present, mana cost parses, and similar. |
 | 3 | **Oracle support** (`mtg_compiler/oracle_v06.py`) | `unsupported(<cause>)` | `cause` is the manifest's rank (Structure … Unimplemented). `causes` is recorded in full. |
 | 4 | **Round-trip** (render back to text, compare with the oracle text; §4) | `round-trip-mismatch` | Hard mismatches only. Soft divergences become review notes. |
@@ -98,7 +100,7 @@ an unsupported translation is not worth reading, however faithful it is. Round-t
 only step that can be wrong in both directions (§4), so it should see only
 cards that are otherwise loadable.
 
-**Finding F1 (blocks step 1 for activated abilities).** In the vendored
+**Finding F1 (resolved by engine 0.3.3: validate with `card-dsl.v0.8.json`, stamp 0.8).** In the vendored
 `card-dsl.v0.6.json`, `$defs/ability` is a `oneOf` over the v0.5 ability defs
 plus `abilityV06`. A well-formed v0.6 activated ability such as
 `{"kind":"activated","costs":[{"cost":"tap"}],"effects":[{"node":"addMana",…}]}`

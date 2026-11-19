@@ -24,6 +24,7 @@ from collections import Counter
 from pathlib import Path
 
 from .oracle_v06 import ManifestOracle, ORACLE_DSL
+from .version import dsl_at_least, schema_version_for
 from .roundtrip_v06 import Vocabulary, oracle_clean, roundtrip
 from .validate import validate_against_schema
 
@@ -31,8 +32,8 @@ FORMAT = "mtg-v06-translation/1"
 PROVISIONAL = True  # flips when contract/oracle/verdicts-random-2000.jsonl is vendored and agrees
 SAMPLE_CAP = 40
 F1_MARK = "is valid under each of"
-F1_NOTE = ("contract F1: the v0.6 schema's ability oneOf matches both activatedAbility and abilityV06; "
-           "flips when the fixed schema is vendored")
+F1_NOTE = ("contract F1: the v0.6/v0.7 schema's ability oneOf matches both activatedAbility and abilityV06; "
+           "judge with schema/card-dsl.v0.8.json")
 
 STATUSES = ("accepted", "accepted-pending-review", "failed-validation", "unsupported", "round-trip-mismatch",
             "translator-unparseable", "rejected-by-review", "overridden")
@@ -105,6 +106,11 @@ class Judge:
     def __init__(self, index: dict, schema: dict, manifest: dict, overrides_dir: Path | None):
         self.index = index
         self.schema = schema
+        # C6: the file stamp is the schema's own version (0.8 by default: engine
+        # 0.3.3 ruled v0.6/v0.7 defective, F1). Below 0.6 there is no v0.6 checker.
+        self.stamp = schema_version_for(schema)
+        if not dsl_at_least(self.stamp, ORACLE_DSL):
+            raise ValueError(f"intake needs a v{ORACLE_DSL}+ schema, got v{self.stamp}")
         self.oracle = ManifestOracle(manifest)
         self.vocab = Vocabulary(manifest)
         self.manifest = manifest
@@ -160,7 +166,7 @@ class Judge:
             return fail("input", "no card object")
         if card.get("oracleId") != oid:
             return fail("input", f"card.oracleId {card.get('oracleId')!r} != file oracleId")
-        file_doc = {"schemaVersion": ORACLE_DSL, "cards": [card]}
+        file_doc = {"schemaVersion": self.stamp, "cards": [card]}
 
         # 1. schema
         errs = validate_against_schema(file_doc, self.schema)
@@ -171,7 +177,7 @@ class Judge:
         if sem:
             return fail("semantic", *sem)
         # 3. oracle
-        v = self.oracle.check(card)
+        v = self.oracle.check(card, self.stamp)
         row["cause"], row["causes"] = v.cause, list(v.causes)
         if not v.supported:
             return fail("oracle", f"unsupported ({v.cause}): causes {list(v.causes)}", status="unsupported")
@@ -182,7 +188,7 @@ class Judge:
         if rt["hard"]:
             return fail("round-trip", *rt["hard"], status="round-trip-mismatch")
         row.update(status="accepted", stage="accepted")
-        row["_card"] = card
+        row["_card"], row["_stamp"] = card, self.stamp
         return row
 
 
@@ -354,7 +360,7 @@ def write_outputs(rows, batch, out_dir: Path, index, always, random_part, escala
             continue
         entry = {"provisional": PROVISIONAL, "batch": batch, "oracleId": r["oracleId"], "name": r["name"],
                  "oracleTextSha256": sha, "promptVersion": r["promptVersion"], "rendered": r["rendered"],
-                 "file": {"schemaVersion": ORACLE_DSL, "cards": [r["_card"]]}}
+                 "file": {"schemaVersion": r["_stamp"], "cards": [r["_card"]]}}
         (store / f"{sha}.json").write_text(dump(entry), encoding="utf-8")
     report = {"batch": batch, "provisional": PROVISIONAL,
               "counts": dict(sorted(Counter(r["status"] for r in rows).items())),
