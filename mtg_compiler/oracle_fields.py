@@ -8,13 +8,15 @@ The list is what the pipeline reads (normalize.py, pipeline.py,
 keywords.py, patterns.py). Prices, image links and other per-day churn are
 dropped. Face-level power/toughness/loyalty are kept as well: the same
 fields the pipeline already reads at card level, for double-faced cards.
+cmc, edhrec_rank, game_changer and legalities are carried into per-card
+metadata (pipeline.bracket_fields), never into the DSL.
 """
 
 from __future__ import annotations
 
 CARD_FIELDS: tuple[str, ...] = (
-    "card_faces", "color_identity", "games", "id", "keywords", "layout",
-    "loyalty", "mana_cost", "name", "object", "oracle_id", "oracle_text",
+    "card_faces", "cmc", "color_identity", "edhrec_rank", "game_changer", "games", "id", "keywords", "layout",
+    "legalities", "loyalty", "mana_cost", "name", "object", "oracle_id", "oracle_text",
     "power", "set", "set_type", "toughness", "type_line",
 )
 FACE_FIELDS: tuple[str, ...] = (
