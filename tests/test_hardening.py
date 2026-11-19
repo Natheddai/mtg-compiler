@@ -71,7 +71,7 @@ def test_cli_collision_exits_1_and_writes_nothing(tmp_path, capsys):
         {**base, "oracle_id": "a-2", "name": "Gl in"}]}), encoding="utf-8")
     out = tmp_path / "out"
     rc = main(["compile", "--bulk", str(bulk), "--schema", str(ROOT / "schema" / "card-dsl.v0.5.json"),
-               "--capabilities", str(ROOT / "capabilities-0.3.1.json"), "--out", str(out)])
+               "--capabilities", str(ROOT / "capabilities-0.3.3.json"), "--out", str(out)])
     assert rc == 1
     assert "gl_in" in capsys.readouterr().err
     assert not out.exists()
@@ -136,7 +136,7 @@ def test_requirements_pin_jsonschema_exactly():
 def test_unknown_layout_is_named_not_guessed():
     import json as _json
     schema = _json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
-    caps = _json.loads((ROOT / "capabilities-0.3.1.json").read_text(encoding="utf-8"))
+    caps = _json.loads((ROOT / "capabilities-0.3.3.json").read_text(encoding="utf-8"))
     faces = [{"name": "A", "mana_cost": "{R}", "type_line": "Creature — Dwarf",
               "oracle_text": "Haste", "power": "1", "toughness": "1"},
              {"name": "B", "mana_cost": "{W}", "type_line": "Sorcery", "oracle_text": "Draw a card."}]

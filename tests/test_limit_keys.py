@@ -127,8 +127,11 @@ def test_effects_per_ability_activated():
     two = card(("Land",), abilities=[{"kind": "activated", "costs": [{"cost": "tap"}], "effects": [
         {"node": "addMana", "color": "W", "amount": 1, "target": "you"},
         {"node": "addMana", "color": "U", "amount": 1, "target": "you"}]}])
-    assert verdict(two) == "unsupported"
-    assert verdict(two, caps(effectsPerAbility={**LIVE["effectsPerAbility"], "activated": 2})) == "pass"
+    # Engine 0.3.2 raised effectsPerAbility.activated to 2 (implementedEffectsMax);
+    # the verdict follows the manifest both ways.
+    assert LIVE["effectsPerAbility"]["activated"] == 2
+    assert verdict(two) == "pass"
+    assert verdict(two, caps(effectsPerAbility={**LIVE["effectsPerAbility"], "activated": 1})) == "unsupported"
 
 
 # --- activatedShapes ------------------------------------------------------------

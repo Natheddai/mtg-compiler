@@ -61,7 +61,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.1.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.3.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`, exactly one): `Creature`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -74,9 +74,11 @@ Copy the object exactly where a slot says *target word*.
 
 Effect `target`:
 
+- `creaturesYouControl`: `{"controller": "you", "mode": "each", "of": "permanent", "types": ["Creature"]}`
 - `eachCreature`: `{"mode": "each", "of": "permanent", "types": ["Creature"]}`
 - `eachOpponent`: `{"controller": "opponent", "mode": "each", "of": "player"}`
 - `eachPlayer`: `{"mode": "each", "of": "player"}`
+- `self`: `{"self": true}`
 - `targetAny`: `{"mode": "target", "of": "any"}`
 - `targetCreature`: `{"mode": "target", "of": "permanent", "types": ["Creature"]}`
 - `targetOpponent`: `{"controller": "opponent", "mode": "target", "of": "player"}`
@@ -99,7 +101,7 @@ Static `affected`:
 ### Effect nodes and their slots
 
 - `addCounters`: `count`: whole number >= 1; `kind`: one of `p1p1`; `target`: a target word (see Target words)
-- `addMana`: `color`: one of `B`, `C`, `G`, `R`, `U`, `W`; `target`: a target word (see Target words)
+- `addMana`: `amount` (optional): whole number; `color`: one of `B`, `C`, `G`, `R`, `U`, `W`; `orColors` (optional): list of `B`, `C`, `G`, `R`, `U`, `W`; `target`: a target word (see Target words)
 - `copyPermanent`: `except` (optional): object; `plusCounters` (optional): object; `target`: a target word (see Target words)
 - `copySpell`: `newTargets` (optional): one of `choose`, `same`; `target`: a target word (see Target words)
 - `counter`: `target`: a target word (see Target words)
@@ -108,9 +110,12 @@ Static `affected`:
 - `destroy`: `target`: a target word (see Target words)
 - `destroyAll`: `target`: a target word (see Target words)
 - `draw`: `count`: whole number >= 1; `target`: a target word (see Target words)
+- `gainControl`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `target`: a target word (see Target words)
 - `gainLife`: `amount`: whole number >= 1; `target`: a target word (see Target words)
+- `grantKeyword`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `keyword`: one of `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`; `target`: a target word (see Target words)
 - `loseLife`: `amount`: whole number >= 1; `target`: a target word (see Target words)
 - `moveZone`: `destination`: one of `battlefield`, `exile`, `graveyard`, `hand`, `libraryBottom`, `libraryTop`; `target`: a target word (see Target words)
+- `pump`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `power`: whole number; `target`: a target word (see Target words); `toughness`: whole number
 
 ### Instants and sorceries (`spell`)
 
@@ -157,10 +162,14 @@ Costs (`costs`, 1 to 7, each kind once): `discard`, `mana`, `payLife`, `removeCo
 Exactly 1 effect. Allowed (node, target word):
 
 - `addCounters`: `targetCreature`
+- `addMana`: `you`
 - `damage`: `eachOpponent`, `eachPlayer`, `targetAny`, `targetCreature`, `targetOpponent`, `targetPlayer`, `you`
 - `draw`: `you`
+- `gainControl`: `targetCreature`
 - `gainLife`: `you`
+- `grantKeyword`: `creaturesYouControl`, `self`, `targetCreature`
 - `loseLife`: `eachOpponent`, `eachPlayer`, `targetOpponent`, `targetPlayer`, `you`
+- `pump`: `creaturesYouControl`, `self`, `targetCreature`
 - `addMana` (mana ability): only with the single cost `tap`, target `you`
 
 ### Static abilities (`"kind": "static"`)

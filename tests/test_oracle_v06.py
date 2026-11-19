@@ -202,7 +202,20 @@ SUPPORTED += [
               "effects": [{"node": "loseLife", "amount": 1, "target": sel("target", "eachPlayer")}]}),
     creature(activated([{"cost": "tap"}], {"node": "loseLife", "amount": 1, "target": sel("target", "eachOpponent")})),
 ]
-assert all(ORACLE.check(c).supported for c in SUPPORTED)
+SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": "damage", "amount": 1, "target": sel("target", w)}))
+              for w in MANIFEST["v06"]["activatedTargets"]["damage"]]
+# Nodes with `since` (engine 0.3.2: pump, grantKeyword, gainControl) exist only in
+# files stamped 0.7+, so every witness is judged at the manifest's own DSL.
+LATEST = MANIFEST["dsl"]
+_SINCE_ARGS = {"pump": {"power": 1, "toughness": 1}, "grantKeyword": {"keyword": "flying"}, "gainControl": {}}
+SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "target": sel("target", w), **_SINCE_ARGS[n]}))
+              for n in _SINCE_ARGS for w in MANIFEST["v06"]["activatedTargets"].get(n, [])]
+assert all(ORACLE.check(c, LATEST).supported for c in SUPPORTED)
+
+# Entries a removal cannot flip because another entry covers the same shape.
+# Since engine 0.3.2, activatedTargets.addMana ["you"] admits every mana ability,
+# including the legacy land triple listed in activatedShapes.
+SUBSUMED = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]'}
 
 
 def _entries(m):
@@ -237,9 +250,9 @@ def test_removing_any_permissive_entry_flips_a_supported_card():
         m = copy.deepcopy(MANIFEST)
         remove(m)
         o = ManifestOracle(m)
-        if not any(o.check(c).supported is False for c in SUPPORTED):
+        if not any(o.check(c, LATEST).supported is False for c in SUPPORTED):
             unwitnessed.append(label)
-    assert unwitnessed == []
+    assert set(unwitnessed) == SUBSUMED & {label for label, _ in _entries(MANIFEST)}
 
 
 def _unreachable(c, m) -> bool:
@@ -268,7 +281,9 @@ def test_removing_any_reachable_constraint_changes_a_verdict():
         if all(o.check(card) == b for card, b in zip(cards, base)):
             unwitnessed.append(i)
     assert unwitnessed == []
-    assert len(dead) == 1  # reported as a finding; recount if the table changes
+    # 0.3.1 had one (selfExcludes_definition); engine 0.3.3 (F4) removed it and
+    # now generates selfExcludes_* only for fields that can share a position.
+    assert len(dead) == 0
 
 
 def test_constraint_table_is_data_not_code():
@@ -330,11 +345,12 @@ def test_strict_json_rejects_nan():
         ORACLE.check_json('{"id":"x","types":["Land"],"power":NaN}')
 
 
-def test_scope_needs_a_06_stamp():
-    for stamp in ("0.5", "0.7", "1.6", "0.x", None):
+def test_scope_needs_a_06_or_later_accepted_stamp():
+    for stamp in ("0.5", "0.9", "1.6", "0.x", None):
         with pytest.raises(OracleScopeError):
             ORACLE.check_file({"schemaVersion": stamp, "cards": [land()]})
-    assert ORACLE.check_file({"schemaVersion": "0.6.3", "cards": [land()]})[0].supported
+    for stamp in ("0.6.3", "0.7", "0.8"):
+        assert ORACLE.check_file({"schemaVersion": stamp, "cards": [land()]})[0].supported
 
 
 # ============================================================ (d) engine 0.3.2 / 0.3.3 rules

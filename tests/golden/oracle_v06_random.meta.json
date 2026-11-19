@@ -2,24 +2,24 @@
   "count": 2000,
   "engineVerdicts": null,
   "generator": "tests/oracle_gen.py",
-  "manifest": "capabilities-0.3.1.json",
-  "manifestSha256": "0a0bf29e2e235a75ebdbe7397f3ef53fc3b9795bd6a30c6a41ba5b66c6b4ca35",
+  "manifest": "capabilities-0.3.3.json",
+  "manifestSha256": "1d799a18d5365f77ca0144a3004de9a8e38c003351ebf09cfc29411d00610346",
   "note": "Compiler oracle verdicts only. The cross-check needs the engine loader's verdicts on these same files (engineVerdicts is null until then).",
   "schemaVsOracle": {
-    "schemaValid=False supported=False": 691,
-    "schemaValid=False supported=True": 53,
-    "schemaValid=True supported=False": 886,
-    "schemaValid=True supported=True": 370
+    "schemaValid=False supported=False": 754,
+    "schemaValid=False supported=True": 38,
+    "schemaValid=True supported=False": 854,
+    "schemaValid=True supported=True": 354
   },
   "seed": 20261115,
   "verdicts": {
-    "Constraint": 290,
-    "Parameter": 97,
+    "Constraint": 261,
+    "Parameter": 78,
     "Position": 15,
-    "Slot": 39,
-    "Structure": 585,
-    "Unimplemented": 306,
-    "Vocabulary": 245,
-    "supported": 423
+    "Slot": 54,
+    "Structure": 580,
+    "Unimplemented": 299,
+    "Vocabulary": 321,
+    "supported": 392
   }
 }

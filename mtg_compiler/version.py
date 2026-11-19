@@ -7,7 +7,7 @@ import re
 SCHEMA_VERSION = "0.5"
 PROMPT_VERSION = "v2"
 LLM_MODEL = "offline-stub-v0"
-ENGINE_VERSION = "0.3.1"
+ENGINE_VERSION = "0.3.3"
 SCHEMA_ID = "https://perchance.org/mtg-engine/schema/card-dsl.v0.5.json"
 
 
