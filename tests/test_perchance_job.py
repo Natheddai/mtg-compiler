@@ -44,14 +44,27 @@ def run(tmp_path, docs):
                          manifest=MANIFEST, oracle_paths=ORACLE, overrides_dir=None, reviews_dir=None)
 
 
-def test_three_worked_examples_pass_intake(tmp_path):
-    assert len(EXAMPLES) == 3
-    assert run(tmp_path, EXAMPLES)["counts"] == {"accepted": 3}
+def test_the_worked_examples_pass_intake(tmp_path):
+    assert len(EXAMPLES) == 4
+    assert run(tmp_path, EXAMPLES)["counts"] == {"accepted": 4}
+
+
+def test_one_example_is_an_activated_ability_with_a_mana_cost():
+    """Perchance answered "no specified JSON shape for (mana) costs" on batch 01; the example
+    shows the cost object, in an accepted card (Skyship Stalker, 0.3.3 expresses it)."""
+    doc = EXAMPLES["bece52d6-fc25-486a-9811-cfc3aeca285b"]
+    abilities = [a for a in doc["card"]["abilities"] if a["kind"] == "activated"]
+    assert len(abilities) == 3
+    assert all(a["costs"] == [{"cost": "mana", "amount": "{R}"}] for a in abilities)
+    assert {e["node"] for a in abilities for e in a["effects"]} == {"pump", "grantKeyword"}
+    assert all(e["target"] == {"self": True} for a in abilities for e in a["effects"])
+    assert "{R}: This creature gets +1/+0" in doc["oracleText"]
 
 
 def test_examples_are_the_accepted_fixtures():
     for oid, doc in EXAMPLES.items():
-        fixture = json.loads((ROOT / "tests" / "fixtures" / "intake" / "batch-a" / f"{oid}.json").read_text(encoding="utf-8"))
+        paths = [ROOT / "tests" / "fixtures" / "intake" / d / f"{oid}.json" for d in ("batch-a", "examples")]
+        fixture = json.loads(next(p for p in paths if p.is_file()).read_text(encoding="utf-8"))
         assert {k: v for k, v in doc.items() if k != "translator"} == {k: v for k, v in fixture.items() if k != "translator"}
         assert doc["translator"] == {"tool": "perchance", "model": "perchance", "promptVersion": "perchance-v06-1"}
 
@@ -65,7 +78,7 @@ def test_unsure_example_is_declined(tmp_path):
 def test_card_list_lines_are_queue_rows():
     queue = {r["oracleId"]: r for r in iv.build_queue(ORACLE, None, None)}
     lines = re.findall(r"Card list line:\n\n```text\n(.*?)\n```", DOC)
-    assert len(lines) == 4
+    assert len(lines) == len(EXAMPLES) + len(UNSURE)
     for line in lines:
         row = json.loads(line)
         assert row == queue[row["oracleId"]]
@@ -146,3 +159,64 @@ def test_the_batch_file_the_steps_name_is_the_one_the_tool_writes_by_default():
     default = next(a.default for a in pbm.build_arg_parser()._actions if a.dest == "out")
     assert default == "output/v06/batch-01-cards.txt" and default in _steps()
     assert (ROOT / default).is_file()
+
+
+# ------------------------------------------------------------------ cost objects
+
+def _cost_shapes():
+    """{kind: (json text, rest of the line)} from the "Cost objects" list of the activated section."""
+    sec = DOC.split("Cost objects", 1)[1].split("\n\n", 2)[1]
+    return {m.group(1): (m.group(2), m.group(3))
+            for m in re.finditer(r"^- `(\w+)`: `(.*?)`(.*)$", sec, re.M)}
+
+
+def test_every_implemented_cost_has_a_shape_line_in_the_doc():
+    implemented = MANIFEST["v06"]["abilityKinds"]["activated"]["costsImplemented"]
+    shapes = _cost_shapes()
+    assert sorted(shapes) == sorted(implemented)
+    for kind, (text, _) in shapes.items():
+        assert json.loads(text)["cost"] == kind
+
+
+def test_a_mana_cost_amount_in_the_doc_matches_the_manifests_mana_pattern():
+    amount = json.loads(_cost_shapes()["mana"][0])["amount"]
+    assert re.fullmatch(MANIFEST["v06"]["manaPattern"], amount)
+    assert not re.fullmatch(MANIFEST["v06"]["manaPattern"], "{T}")        # tap is its own cost
+    assert "{T}" in DOC.split("Cost objects", 1)[1].split("\n\n", 1)[0]  # and the doc says so
+
+
+def _hypothetical(costs):
+    return {"schemaVersion": "0.8", "cards": [{
+        "id": "cost_probe", "oracleId": "cost-probe-001", "name": "Cost Probe", "types": ["Creature"],
+        "subtypes": ["Dwarf"], "power": 1, "toughness": 1,
+        "abilities": [{"kind": "activated", "costs": costs,
+                       "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]}]}
+
+
+def _judge(doc):
+    from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts
+    return schema_first_verdicts(ManifestOracle(MANIFEST), doc, load_schema(ROOT / "schema" / "card-dsl.v0.8.json"))
+
+
+def test_each_cost_shape_in_the_doc_is_accepted_by_the_schema_and_the_oracle():
+    for kind, (text, _) in _cost_shapes().items():
+        valid, verdicts = _judge(_hypothetical([json.loads(text)]))
+        assert valid and verdicts[0].supported, (kind, text, verdicts)
+
+
+def test_tap_and_a_mana_cost_together_are_accepted():
+    """The manifest allows {N}, {T}: ... No vendored card fits as a worked example (each has an
+    enters-tapped line, a sacrifice or an effect the manifest does not list), so the combined
+    shape is checked here from the doc's own two cost objects."""
+    shapes = _cost_shapes()
+    costs = [json.loads(shapes["mana"][0]), json.loads(shapes["tap"][0])]
+    valid, verdicts = _judge(_hypothetical(costs))
+    assert valid and verdicts[0].supported
+    assert "`mana` and `tap` together" in DOC or "mana, tap" in DOC.split("Cost objects", 1)[1].split("\n\n", 1)[0]
+
+
+def test_a_wrong_cost_shape_is_rejected_so_the_checks_above_can_fail():
+    valid, verdicts = _judge(_hypothetical([{"cost": "mana", "amount": "{T}"}]))
+    assert not (valid and verdicts[0].supported)
+    valid, verdicts = _judge(_hypothetical([{"cost": "mana", "amount": "1R"}]))
+    assert not (valid and verdicts[0].supported)
