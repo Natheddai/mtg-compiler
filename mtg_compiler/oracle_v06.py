@@ -23,8 +23,9 @@ reference. Each is read from a manifest key and is a no-op when the key is absen
   (at most that many effects whose target word starts with ``target``, counted
   among effects that pass their own checks; each one over is Unimplemented).
 - ``v06.cardFields``: any other card-level key is Structure.
-- ``activatedTargets.addMana``: a mana ability with any cost list (0.3.2); the
-  legacy ``activatedShapes`` triple still loads too.
+- ``activatedTargets.addMana``: a mana ability with any cost list (0.3.2). The
+  0.3.3 C# reads only activatedTargets for every activated node; the top-level
+  ``activatedShapes`` is no longer read by the oracle.
 - ``layout`` is matched exactly (``"NORMAL"`` is Vocabulary); before 0.3.3 the
   reference compared it case-insensitively.
 
@@ -727,10 +728,6 @@ class ManifestOracle:
             self._bad("Unimplemented")
         targeted = 0
         spell_targets = _str(owner, "targets")
-        cost_kind = None
-        cs = _prop(owner, "costs")
-        if kind == "activated" and _kind(cs) == "Array" and len(cs) == 1:
-            cost_kind = _str(cs[0], "cost")
         for e in v:
             if _kind(e) != "Object":
                 self._bad("Structure")
@@ -773,10 +770,6 @@ class ManifestOracle:
             elif kind == "activated":
                 aws = _prop(_get(V, "activatedTargets"), node)
                 shape = aws is not _MISSING and _has(aws, w)
-                if node == "addMana" and not shape:  # legacy land triple (activatedShapes)
-                    shape = cost_kind is not None and any(
-                        _str(a, "cost") == cost_kind and _str(a, "node") == node and _str(a, "target") == w
-                        for a in _get(M, "activatedShapes"))
             else:
                 shape = True
             if not shape:

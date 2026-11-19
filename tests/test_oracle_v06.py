@@ -218,10 +218,9 @@ SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "target": sel("t
               for n in _SINCE_ARGS for w in MANIFEST["v06"]["activatedTargets"].get(n, [])]
 assert all(ORACLE.check(c, LATEST).supported for c in SUPPORTED)
 
-# Entries a removal cannot flip because another entry covers the same shape.
-# Since engine 0.3.2, activatedTargets.addMana ["you"] admits every mana ability,
-# including the legacy land triple listed in activatedShapes.
-SUBSUMED = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]'}
+# Entries the 0.3.3 oracle does not read, so no removal can flip a verdict: the
+# C# judges every activated node, addMana included, by activatedTargets only.
+NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]'}
 
 
 def _entries(m):
@@ -258,7 +257,7 @@ def test_removing_any_permissive_entry_flips_a_supported_card():
         o = ManifestOracle(m)
         if not any(o.check(c, LATEST).supported is False for c in SUPPORTED):
             unwitnessed.append(label)
-    assert set(unwitnessed) == SUBSUMED & {label for label, _ in _entries(MANIFEST)}
+    assert set(unwitnessed) == NOT_READ & {label for label, _ in _entries(MANIFEST)}
 
 
 def _unreachable(c, m) -> bool:
@@ -447,8 +446,9 @@ def test_add_mana_through_activated_targets():
     mana = {"node": "addMana", "color": "G", "target": YOU}
     paid = creature(activated([{"cost": "mana", "amount": "{1}"}], mana))
     without = _with(lambda m: m["v06"]["activatedTargets"].pop("addMana", None))
-    assert verdict(paid, without) == (False, "Constraint")  # only the legacy tap triple
-    assert verdict(land(activated([{"cost": "tap"}], mana)), without) == (True, None)
+    assert verdict(paid, without) == (False, "Constraint")
+    # the legacy tap triple in activatedShapes no longer rescues it (C# line 435)
+    assert verdict(land(activated([{"cost": "tap"}], mana)), without) == (False, "Constraint")
     o = _with(lambda m: m["v06"]["activatedTargets"].update(addMana=["you"]))
     assert verdict(paid, o) == (True, None)
 
