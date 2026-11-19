@@ -528,3 +528,38 @@ def test_cli_covered_only(tmp_path, capsys):
                     "--store", NO_STORE, "--overrides", NO_OVERRIDES, "--out", str(out)]) == 0
     n = len(out.read_text(encoding="utf-8").splitlines())
     assert f"{n} cards ({n} fully expressible" in capsys.readouterr().out
+
+
+# ------------------------------------------------------------------ the paste file
+
+JOB = ROOT / "docs" / "PERCHANCE_JOB.md"
+
+
+def test_paste_text_is_the_job_doc_without_the_steps_comment_then_the_card_list():
+    doc = JOB.read_text(encoding="utf-8")
+    cards = '{"a": 1}\n{"b": 2}\n'
+    text = pb.paste_text(doc, cards)
+    assert "Steps for the user" not in text and "intake-split" not in text      # the steps comment is gone
+    assert "<!-- BEGIN GENERATED VOCABULARY" in text and "<!-- example:" in text   # the doc's own markers stay
+    assert text.startswith(doc.split("\n", 1)[0] + "\n")           # title line kept
+    assert text.endswith("## CARD LIST\n" + cards)
+    assert text.count("## CARD LIST") == 1
+    assert doc.split("<!--")[0] + doc.split("-->\n", 1)[1].lstrip("\n") + cards == text
+
+
+def test_paste_text_refuses_a_doc_that_does_not_end_at_the_card_list_marker():
+    with pytest.raises(ValueError):
+        pb.paste_text("# T\n\nno marker here\n", "{}\n")
+
+
+def test_committed_batch_02_paste_file_equals_job_doc_plus_list():
+    out = ROOT / "output" / "v06"
+    expected = pb.paste_text(JOB.read_text(encoding="utf-8"), (out / "batch-02-cards.txt").read_text(encoding="utf-8"))
+    assert (out / "batch-02-paste.txt").read_text(encoding="utf-8") == expected
+
+
+def test_cli_paste_writes_the_paste_file(tmp_path):
+    lst, paste = tmp_path / "l.txt", tmp_path / "p.txt"
+    assert pb.main(["--decks", PRECONS, "--oracle", *PRECON_ORACLE, "--covered-only", "--limit", "3",
+                    "--store", NO_STORE, "--overrides", NO_OVERRIDES, "--out", str(lst), "--paste", str(paste)]) == 0
+    assert paste.read_text(encoding="utf-8") == pb.paste_text(JOB.read_text(encoding="utf-8"), lst.read_text(encoding="utf-8"))

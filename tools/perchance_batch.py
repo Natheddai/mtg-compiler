@@ -284,6 +284,14 @@ def select(decks_dir, oracle_paths, manifest: dict, store_dir, overrides_dir, li
     return out[:limit]
 
 
+def paste_text(job_doc: str, card_lines: str) -> str:
+    """The one message the user pastes: the job doc without its HTML steps comment, with the card
+    list straight after the final ``## CARD LIST`` line."""
+    if not job_doc.endswith("\n## CARD LIST\n"):
+        raise ValueError("the job doc must end with the line '## CARD LIST'")
+    return re.sub(r"<!--.*?-->\n\n?", "", job_doc, count=1, flags=re.S) + card_lines
+
+
 def write(rows: list[dict], out) -> None:
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -303,6 +311,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
                     help="cards to leave out, e.g. the accepted cards of earlier batches")
     ap.add_argument("--covered-only", action="store_true",
                     help="list only cards the manifest expresses in full (may give fewer than --limit)")
+    ap.add_argument("--paste", metavar="FILE",
+                    help="also write the paste file: docs/PERCHANCE_JOB.md without its steps comment + the list")
     ap.add_argument("--out", default="output/v06/batch-01-cards.txt")
     return ap
 
@@ -313,6 +323,11 @@ def main(argv=None) -> int:
     rows = select(args.decks, args.oracle, manifest, args.store, args.overrides, args.limit, args.exclude,
                   args.covered_only)
     write(rows, args.out)
+    if args.paste:
+        job = Path(__file__).resolve().parent.parent / "docs" / "PERCHANCE_JOB.md"
+        Path(args.paste).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.paste).write_text(paste_text(job.read_text(encoding="utf-8"),
+                                               Path(args.out).read_text(encoding="utf-8")), encoding="utf-8")
     full = sum(coverage(r["oracleText"], r["name"], r["typeLine"], manifest)[0]
                == coverage(r["oracleText"], r["name"], r["typeLine"], manifest)[1] for r in rows)
     print(f"{len(rows)} cards ({full} fully expressible by the manifest, excluded {len(args.exclude)}) -> {args.out}")
