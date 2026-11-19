@@ -25,10 +25,10 @@ key skips that dimension (no data, so no verdict; never a literal copied
 from a README). effectTargets is deprecated: it is read only by a manifest
 that has no spellTriples (frozen old-manifest tests).
 
-Still hand-coded, each from COMPILER_README (rule 3, "Triggers"), with no
-manifest key to read: trigger effect nodes' targets (draw/gainLife to
-`you`, damage/loseLife to a fixed set) and the symmetric-pump spelling
-bridge. They are listed as gaps in the 0.2.19 report.
+Engine 0.3.0 added `triggerShapes` (trigger effect node -> allowed
+targets), which replaced the trigger-target rule once hand-copied from
+COMPILER_README "Triggers". Still hand-coded, with no manifest key to read:
+the symmetric-pump spelling bridge.
 """
 
 from __future__ import annotations
@@ -99,6 +99,7 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             reasons.append(f"{where} with {n} effects not implemented "
                            f"(effectsPerAbility.{kind} = {limit})")
     trigger_scopes_ok = caps.get("triggerScopes")
+    trigger_shapes = caps.get("triggerShapes")
     static_targets_ok = caps.get("staticTargets")
 
     def need_node(node: str, where: str) -> None:
@@ -183,18 +184,16 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             too_many_effects("trigger", len(effs), "trigger")
             for e in effs:
                 need_node(e.get("node", "?"), "trigger effect")
-                # Hand-coded (COMPILER_README L88-90 "Triggers"; no manifest key):
-                # draw/gainLife to `you` only; damage/loseLife to a fixed set.
+                # Manifest `triggerShapes` (engine 0.3.0+): node -> allowed targets.
+                # It replaces the rule hand-copied from COMPILER_README "Triggers".
+                # A manifest without the key skips this dimension; a node it does
+                # not list gets no verdict here (node support is need_node's).
                 node_, tgt_ = e.get("node"), e.get("target")
-                if node_ in ("draw", "gainLife") and tgt_ != "you":
+                if trigger_shapes is not None and node_ in trigger_shapes \
+                        and tgt_ not in trigger_shapes[node_]:
                     reasons.append(
                         f"trigger effect '{node_}' to '{tgt_}' not implemented "
-                        f"(README L88-90: draw/gainLife to you only)")
-                elif node_ in ("damage", "loseLife") \
-                        and tgt_ not in ("you", "eachOpponent", "eachPlayer"):
-                    reasons.append(
-                        f"trigger effect '{node_}' to '{tgt_}' not implemented "
-                        f"(README L88-90: fixed sets only)")
+                        f"(manifest triggerShapes: {node_} -> {sorted(trigger_shapes[node_])})")
             scope = ab.get("trigger", {}).get("scope", "self")
             if self_scoped is not None and on in self_scoped and scope != "self":
                 reasons.append(
