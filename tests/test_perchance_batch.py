@@ -366,6 +366,40 @@ def test_the_ranking_follows_the_manifest():
         max(i for i, r in enumerate(after) if is_full(r, m))
 
 
+# ------------------------------------------------------------------ exclusions (batch 01 accepted cards)
+
+def test_excluded_cards_are_left_out_by_name_or_by_oracle_id_and_nothing_else_moves():
+    base = pick(limit=1000)
+    by_name = next(r for r in base if r["name"] == "Aerial Responder")
+    by_id = next(r for r in base if r["name"] == "Twinscroll Shaman")
+    after = pb.select(DECKS, OWN_ORACLE, MANIFEST, NO_STORE, NO_OVERRIDES, 1000,
+                      exclude=["Aerial Responder", by_id["oracleId"]])
+    assert by_name["oracleId"] not in {r["oracleId"] for r in after}
+    assert by_id["oracleId"] not in {r["oracleId"] for r in after}
+    assert after == [r for r in base if r["oracleId"] not in (by_name["oracleId"], by_id["oracleId"])]
+
+
+def test_a_card_that_is_not_excluded_stays_eligible():
+    # batch-01 "unsure" cards are not excluded: with the cost example some may now translate.
+    after = pb.select(DECKS, OWN_ORACLE, MANIFEST, NO_STORE, NO_OVERRIDES, 1000,
+                      exclude=["Aerial Responder", "Twinscroll Shaman"])
+    assert "Skyship Stalker" in {r["name"] for r in after}
+
+
+def test_an_exclusion_that_names_no_card_is_an_error():
+    with pytest.raises(SystemExit):
+        pb.select(DECKS, OWN_ORACLE, MANIFEST, NO_STORE, NO_OVERRIDES, 40, exclude=["Aerial Responder", "Aerial Responderr"])
+
+
+def test_cli_exclude_takes_several_names(tmp_path, capsys):
+    out = tmp_path / "b.txt"
+    assert pb.main(["--out", str(out), "--store", NO_STORE, "--overrides", NO_OVERRIDES, "--limit", "1000",
+                    "--exclude", "Aerial Responder", "Twinscroll Shaman"]) == 0
+    names = {json.loads(ln)["name"] for ln in out.read_text(encoding="utf-8").splitlines()}
+    assert not names & {"Aerial Responder", "Twinscroll Shaman"} and "Skyship Stalker" in names
+    assert "excluded 2" in capsys.readouterr().out
+
+
 # ------------------------------------------------------------------ the file
 
 def test_write_uses_the_intake_queue_line_format(tmp_path):
@@ -384,13 +418,14 @@ def test_cli_writes_the_file_and_prints_the_count(tmp_path, capsys):
     assert f"{len(pick())} cards" in capsys.readouterr().out
 
 
-def test_the_committed_batch_01_list_is_current():
-    """output/v06/batch-01-cards.txt must still be a valid card list for the committed oracle
-    data: at most 40 lines, every card from the users decks, with the text hash the intake
-    will check. Regenerate it with tools/perchance_batch.py if this fails."""
-    path = ROOT / "output" / "v06" / "batch-01-cards.txt"
+@pytest.mark.parametrize("name,cap", [("batch-01-cards.txt", 40), ("batch-02-cards.txt", 20)])
+def test_the_committed_card_lists_are_current(name, cap):
+    """output/v06/<name> must still be a valid card list for the committed oracle data: at most
+    `cap` lines, every card from the users decks, with the text hash the intake will check.
+    Regenerate it with tools/perchance_batch.py if this fails."""
+    path = ROOT / "output" / "v06" / name
     lines = path.read_text(encoding="utf-8").splitlines()
-    assert 0 < len(lines) <= 40
+    assert 0 < len(lines) <= cap
     index = iv.load_oracle_index(OWN_ORACLE)
     deck_names = {n for d in load_decks(DECKS) for n in d.names}
     seen = set()
@@ -403,3 +438,16 @@ def test_the_committed_batch_01_list_is_current():
         assert r["oracleTextSha256"] == index[r["oracleId"]]["sha"]
         assert r["oracleText"] == index[r["oracleId"]]["oracleText"]
     assert path.read_text(encoding="utf-8").endswith("\n")
+
+
+def test_batch_02_leaves_out_the_cards_batch_01_accepted_and_keeps_its_unsure_ones():
+    names = [json.loads(ln)["name"] for ln in (ROOT / "output" / "v06" / "batch-02-cards.txt").read_text(encoding="utf-8").splitlines()]
+    assert not set(names) & {"Aerial Responder", "Twinscroll Shaman"}        # accepted in batch 01
+    assert names[0] == "Skyship Stalker"                                       # unsure in batch 01 (no cost example), covered now
+    full = [n for n in names if pb.coverage(*_text(n), MANIFEST)[0] == pb.coverage(*_text(n), MANIFEST)[1]]
+    assert full == names[:len(full)]                                           # fully covered cards come first
+
+
+def _text(name):
+    r = next(r for r in iv.build_queue(OWN_ORACLE, NO_STORE, NO_OVERRIDES) if r["name"] == name)
+    return r["oracleText"], r["name"], r["typeLine"]
