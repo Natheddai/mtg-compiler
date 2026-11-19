@@ -220,3 +220,58 @@ def test_a_wrong_cost_shape_is_rejected_so_the_checks_above_can_fail():
     assert not (valid and verdicts[0].supported)
     valid, verdicts = _judge(_hypothetical([{"cost": "mana", "amount": "1R"}]))
     assert not (valid and verdicts[0].supported)
+
+
+# ------------------------------------------------------------------ effect limits come from the manifest
+
+def _limit_line(manifest, kind_heading):
+    sec = pv.generate(manifest, "m.json").split(kind_heading, 1)[1].split("### ", 1)[0]
+    return next(ln for ln in sec.splitlines() if "Allowed (node, target word" in ln)
+
+
+def _with_ak(kind, **changes):
+    import copy
+    m = copy.deepcopy(MANIFEST)
+    ak = m["v06"]["abilityKinds"][kind]
+    for k, v in changes.items():
+        if v is None:
+            ak.pop(k, None)
+        else:
+            ak[k] = v
+    return m
+
+
+ACTIVATED = "### Activated abilities"
+TRIGGERED = "### Triggered abilities"
+SPELL = "### Instants and sorceries"
+
+
+def test_the_activated_limit_is_one_or_two_effects_with_at_most_one_targeted():
+    line = _limit_line(MANIFEST, ACTIVATED)
+    assert line.startswith("1 or 2 effects; at most 1 targeted. Allowed")
+    assert "Exactly 1 effect" not in line
+    assert "1 or 2 effects; at most 1 targeted" in DOC.split(ACTIVATED, 1)[1].split("### ", 1)[0]
+
+
+def test_the_activated_limit_in_the_doc_does_not_exceed_the_manifests_effects_per_ability():
+    n = MANIFEST["effectsPerAbility"]["activated"]
+    assert MANIFEST["v06"]["abilityKinds"]["activated"]["implementedEffectsMax"] <= n
+    assert f"1 or {n} effects" in _limit_line(MANIFEST, ACTIVATED)
+
+
+def test_spells_and_triggers_still_say_exactly_one_effect():
+    assert _limit_line(MANIFEST, SPELL).startswith("Exactly 1 effect.")
+    assert _limit_line(MANIFEST, TRIGGERED).startswith("Exactly 1 effect.")
+
+
+def test_the_limit_text_follows_the_manifests_numbers_not_the_tool():
+    assert _limit_line(_with_ak("activated", implementedEffectsMax=3, maxTargetedEffects=2), ACTIVATED) \
+        .startswith("1 to 3 effects; at most 2 targeted.")
+    assert _limit_line(_with_ak("activated", implementedEffectsMax=2, maxTargetedEffects=None), ACTIVATED) \
+        .startswith("1 or 2 effects. Allowed")                                    # no targeted clause without the key
+    assert _limit_line(_with_ak("activated", implementedEffectsMax=1), ACTIVATED).startswith("Exactly 1 effect; at most 1 targeted.")
+    # Without a max the oracle demands exactly implementedEffects, so the text does too.
+    assert _limit_line(_with_ak("activated", implementedEffectsMax=None), ACTIVATED) \
+        .startswith("Exactly 1 effect; at most 1 targeted.")
+    assert _limit_line(_with_ak("triggered", implementedEffects=2), TRIGGERED).startswith("Exactly 2 effects.")
+    assert _limit_line(_with_ak("spell", implementedEffects=1, implementedEffectsMax=2), SPELL).startswith("1 or 2 effects.")

@@ -171,7 +171,7 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `tap`: `{"cost": "tap"}`
 - `untap`: `{"cost": "untap"}`
 
-Exactly 1 effect. Allowed (node, target word):
+1 or 2 effects; at most 1 targeted. Allowed (node, target word):
 
 - `addCounters`: `targetCreature`
 - `addMana`: `you`
