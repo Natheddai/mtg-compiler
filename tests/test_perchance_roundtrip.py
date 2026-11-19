@@ -256,6 +256,81 @@ def test_an_empty_answer_flags_every_card(out, tmp_path):
     assert set(f) == set(ids) and all(f.values())
 
 
+# ------------------------------------------------------------------ the one tolerance: how `none` is written
+
+def only_first(out, tmp_path, first_line):
+    """Answer every card with a plain `none` except the first, whose line is `first_line`."""
+    ids = pool_ids(out)
+    return ids, flags(out, first_line.format(id=ids[0]) + "\n" + answer(ids[1:]), tmp_path)
+
+
+@pytest.mark.parametrize("line", [
+    "`{id} | none`",            # backticks around the whole line
+    "{id} | `none`",            # backticks around the verdict
+    "`{id}` | `none`",          # backticks around each part
+    "```{id} | none```",        # a run of backticks
+    "- {id} | none",            # leading bullets
+    "* {id} | none",
+    "• {id} | none",
+    "-   {id} | none",
+    "{id} | none.",             # one trailing period
+    "{id} | NONE.",
+    "{id} | `none`.",
+    "{id} | `none.`",
+    "- `{id} | none.`",         # all three together
+])
+def test_none_written_with_backticks_a_bullet_or_one_trailing_period_is_unflagged(out, tmp_path, line):
+    ids, f = only_first(out, tmp_path, line)
+    assert f[ids[0]] is None
+    assert all(v is None for v in f.values())
+
+
+@pytest.mark.parametrize("line", [
+    "{id} | none, but it drops the draw",
+    "{id} | none..",             # only one period
+    "{id} | none!",
+    "{id} | none;",
+    "{id} | **none**",           # other markup stays strict
+    "{id} | \"none\"",
+    "{id} | (none)",
+    "{id} | none (no difference)",
+    "{id} | none.\n{id} | none",  # and a duplicate is still a duplicate
+    "{id} | no difference",
+    "{id} | `none` `none`",
+    "{id} | ``",
+    "{id} | .",
+])
+def test_anything_else_near_none_stays_flagged(out, tmp_path, line):
+    ids, f = only_first(out, tmp_path, line)
+    assert f[ids[0]]
+    assert all(v is None for i, v in f.items() if i != ids[0])
+
+
+def test_a_bullet_or_backticks_do_not_rescue_a_line_that_is_not_none(out, tmp_path):
+    ids = pool_ids(out)
+    f = flags(out, f"- {ids[0]} | drops the draw\n`{ids[1]} | adds a target`\n" + answer(ids[2:]), tmp_path)
+    assert f[ids[0]] and f[ids[1]]          # not read as `none`; the card is flagged either way
+    assert not any(f[i] for i in ids[2:])
+
+
+def test_a_difference_keeps_its_backticks_and_period(out, tmp_path):
+    ids = pool_ids(out)
+    f = flags(out, answer(ids, **{ids[0]: "`drops the draw`.", ids[1]: "drops the draw."}), tmp_path)
+    assert f[ids[0]] == "`drops the draw`." and f[ids[1]] == "drops the draw."
+
+
+def test_a_bulleted_none_for_an_unknown_id_is_still_stray(out, tmp_path):
+    ids = pool_ids(out)
+    res = read(out, answer(ids[1:]) + "- not-in-batch | none.\n", tmp_path)
+    assert res["flags"][ids[0]] and res["stray"] == ["not-in-batch"]
+
+
+def test_the_tolerance_does_not_change_a_plain_none_or_a_malformed_line(out, tmp_path):
+    ids = pool_ids(out)
+    f = flags(out, answer(ids[1:]) + f"{ids[0]} |\n", tmp_path)      # empty verdict: still malformed
+    assert f[ids[0]] and "malformed" in f[ids[0]]
+
+
 # ------------------------------------------------------------------ audit pick
 
 def audit(out, text, tmp_path, batch=BATCH):
