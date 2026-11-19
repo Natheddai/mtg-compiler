@@ -1,0 +1,33 @@
+{
+  "batch": "01",
+  "file": {
+    "cards": [
+      {
+        "id": "aerial_responder",
+        "keywords": [
+          "flying",
+          "vigilance",
+          "lifelink"
+        ],
+        "name": "Aerial Responder",
+        "oracleId": "69b1b0ec-9db0-48d1-a7b5-71281aca16fe",
+        "power": 2,
+        "subtypes": [
+          "Dwarf",
+          "Soldier"
+        ],
+        "toughness": 3,
+        "types": [
+          "Creature"
+        ]
+      }
+    ],
+    "schemaVersion": "0.8"
+  },
+  "name": "Aerial Responder",
+  "oracleId": "69b1b0ec-9db0-48d1-a7b5-71281aca16fe",
+  "oracleTextSha256": "5dd5ab749baa5c50b21b79f71c66fa48bea9ed5b71a03e4fa690c2492d55e370",
+  "promptVersion": "perchance-v06-1",
+  "provisional": true,
+  "rendered": "flying, vigilance, lifelink"
+}

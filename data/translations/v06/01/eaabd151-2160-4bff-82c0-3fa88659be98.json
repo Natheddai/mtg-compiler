@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Anger",
+  "oracleId": "eaabd151-2160-4bff-82c0-3fa88659be98",
+  "oracleText": "Haste\nAs long as this card is in your graveyard and you control a Mountain, creatures you control have haste.",
+  "oracleTextSha256": "816d2bf83b2924ae905610faae7a4a550a9b7ad63071821d2dc4aa5280c7d17f",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no word for graveyard and Mountain condition"
+}

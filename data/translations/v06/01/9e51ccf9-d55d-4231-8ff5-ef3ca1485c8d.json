@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Dragonborn Champion",
+  "oracleId": "9e51ccf9-d55d-4231-8ff5-ef3ca1485c8d",
+  "oracleText": "Trample\nWhenever a source you control deals 5 or more damage to a player, draw a card.",
+  "oracleTextSha256": "ad965c04ede6a680c95128ba138b45e5905c5193614dd721a1181ab840a335b1",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no word for deals 5 or more damage trigger condition"
+}

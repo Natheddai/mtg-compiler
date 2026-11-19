@@ -1,0 +1,71 @@
+{
+  "batch": "02",
+  "file": {
+    "cards": [
+      {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "color": "C",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          },
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "color": "R",
+                "node": "addMana",
+                "orColors": [
+                  "G"
+                ],
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              },
+              {
+                "amount": 1,
+                "node": "damage",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "id": "karplusan_forest",
+        "name": "Karplusan Forest",
+        "oracleId": "bd912666-f37f-4767-af6f-9e6d0fcccacf",
+        "types": [
+          "Land"
+        ]
+      }
+    ],
+    "schemaVersion": "0.8"
+  },
+  "name": "Karplusan Forest",
+  "oracleId": "bd912666-f37f-4767-af6f-9e6d0fcccacf",
+  "oracleTextSha256": "f875b3c25094704dcef9328e7490ae403241eff307326410d9f7e79f87bcd55f",
+  "promptVersion": "perchance-v06-1",
+  "provisional": true,
+  "rendered": "{T}: add {C}\n{T}: add {R} or {G}, then ~ deals 1 damage to you"
+}

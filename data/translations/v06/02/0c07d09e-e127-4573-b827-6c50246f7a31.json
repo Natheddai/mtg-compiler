@@ -1,0 +1,30 @@
+{
+  "card": {
+    "id": "skyhunter_skirmisher",
+    "keywords": [
+      "flying",
+      "double_strike"
+    ],
+    "name": "Skyhunter Skirmisher",
+    "oracleId": "0c07d09e-e127-4573-b827-6c50246f7a31",
+    "power": 1,
+    "subtypes": [
+      "Cat",
+      "Knight"
+    ],
+    "toughness": 1,
+    "types": [
+      "Creature"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Skyhunter Skirmisher",
+  "oracleId": "0c07d09e-e127-4573-b827-6c50246f7a31",
+  "oracleText": "Flying, double strike",
+  "oracleTextSha256": "8776c4f9477b30d180752caab5124eabff42529a8a6064d1fd31476e9244bd5d",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}

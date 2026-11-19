@@ -1,0 +1,33 @@
+{
+  "card": {
+    "id": "concentrate",
+    "name": "Concentrate",
+    "oracleId": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89",
+    "spell": {
+      "effects": [
+        {
+          "count": 3,
+          "node": "draw",
+          "target": {
+            "controller": "you",
+            "of": "player"
+          }
+        }
+      ],
+      "targets": "none"
+    },
+    "types": [
+      "Sorcery"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Concentrate",
+  "oracleId": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89",
+  "oracleText": "Draw three cards.",
+  "oracleTextSha256": "6ea8f033e803a4e83921c0924330565fabee293907e460719cb3ceb48c217552",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}

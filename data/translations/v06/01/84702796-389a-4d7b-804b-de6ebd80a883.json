@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Dáin of the Ancient Halls",
+  "oracleId": "84702796-389a-4d7b-804b-de6ebd80a883",
+  "oracleText": "Vigilance, haste\nWhenever Dáin attacks, he deals damage equal to the number of Dwarves you control to each opponent.",
+  "oracleTextSha256": "9c59f9d0705fb2f90f32f5e9a7cabc40f58354d5591417a6279c0802bad1e6d5",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no word for damage equal to number of Dwarves"
+}

@@ -1,0 +1,295 @@
+{
+  "batch": "02",
+  "counts": {
+    "accepted": 11
+  },
+  "provisional": true,
+  "rows": [
+    {
+      "alwaysSampled": [
+        "first accepted card of shape activated/damage/targetAny"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "069be6a0-9545-4fdc-ad40-957fe307db7a.json",
+      "name": "Shivan Hellkite",
+      "notes": [],
+      "oracleId": "069be6a0-9545-4fdc-ad40-957fe307db7a",
+      "oracleTextSha256": "b81e5f93ad0ea32880acf6c612be9d80c2303a35e99a85df74213bcbd6fb0ae1",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "flying\n{1}{R}: ~ deals 1 damage to any target",
+      "sampled": "always",
+      "shapes": [
+        [
+          "activated",
+          "damage",
+          "targetAny"
+        ]
+      ],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "0c07d09e-e127-4573-b827-6c50246f7a31.json",
+      "name": "Skyhunter Skirmisher",
+      "notes": [],
+      "oracleId": "0c07d09e-e127-4573-b827-6c50246f7a31",
+      "oracleTextSha256": "8776c4f9477b30d180752caab5124eabff42529a8a6064d1fd31476e9244bd5d",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "flying, double_strike",
+      "sampled": "random",
+      "shapes": [],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [
+        "first accepted card of shape activated/addMana/you"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123.json",
+      "name": "Elvish Mystic",
+      "notes": [],
+      "oracleId": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+      "oracleTextSha256": "9231ec8ed88e95d1df0ea928fdee13d6d3a0f8c2edfba8d1a59f03d364edfed3",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "{T}: add {G}",
+      "sampled": "always",
+      "shapes": [
+        [
+          "activated",
+          "addMana",
+          "you"
+        ]
+      ],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [
+        "first accepted card of shape activated/pump/self"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "40d02b8c-fb0e-4607-855f-49fbcec2e209.json",
+      "name": "Nantuko Shade",
+      "notes": [],
+      "oracleId": "40d02b8c-fb0e-4607-855f-49fbcec2e209",
+      "oracleTextSha256": "85f90aebc49e1d0dd16eccaa366d344f8e3f50704e2a4daba69b3e5d7eadc292",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "{B}: ~ gets +1/+1 until end of turn",
+      "sampled": "always",
+      "shapes": [
+        [
+          "activated",
+          "pump",
+          "self"
+        ]
+      ],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [
+        "first accepted card of shape spell/draw/you"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "7eff84f1-f772-497a-b350-bbc93d0230f7.json",
+      "name": "Harmonize",
+      "notes": [],
+      "oracleId": "7eff84f1-f772-497a-b350-bbc93d0230f7",
+      "oracleTextSha256": "6ea8f033e803a4e83921c0924330565fabee293907e460719cb3ceb48c217552",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "you draws 3 cards",
+      "sampled": "always",
+      "shapes": [
+        [
+          "spell",
+          "draw",
+          "you"
+        ]
+      ],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89.json",
+      "name": "Concentrate",
+      "notes": [],
+      "oracleId": "a3d287ec-1a39-4f91-acf1-7c1d2c00ed89",
+      "oracleTextSha256": "6ea8f033e803a4e83921c0924330565fabee293907e460719cb3ceb48c217552",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "you draws 3 cards",
+      "sampled": "random",
+      "shapes": [
+        [
+          "spell",
+          "draw",
+          "you"
+        ]
+      ],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [
+        "first accepted card of shape activated/draw/you"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "bbf9fd47-10e1-4749-b06f-4fe72200afc7.json",
+      "name": "Azure Mage",
+      "notes": [],
+      "oracleId": "bbf9fd47-10e1-4749-b06f-4fe72200afc7",
+      "oracleTextSha256": "6891a9be4a1ab8812352098ba5430ce806b748f1c996892ee3f7cec24a045573",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "{3}{U}: you draws a card",
+      "sampled": "always",
+      "shapes": [
+        [
+          "activated",
+          "draw",
+          "you"
+        ]
+      ],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [
+        "first accepted card of shape activated/damage/you"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "bd912666-f37f-4767-af6f-9e6d0fcccacf.json",
+      "name": "Karplusan Forest",
+      "notes": [],
+      "oracleId": "bd912666-f37f-4767-af6f-9e6d0fcccacf",
+      "oracleTextSha256": "f875b3c25094704dcef9328e7490ae403241eff307326410d9f7e79f87bcd55f",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "{T}: add {C}\n{T}: add {R} or {G}, then ~ deals 1 damage to you",
+      "sampled": "always",
+      "shapes": [
+        [
+          "activated",
+          "addMana",
+          "you"
+        ],
+        [
+          "activated",
+          "damage",
+          "you"
+        ]
+      ],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [
+        "first accepted card of shape activated/grantKeyword/self"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "bece52d6-fc25-486a-9811-cfc3aeca285b.json",
+      "name": "Skyship Stalker",
+      "notes": [],
+      "oracleId": "bece52d6-fc25-486a-9811-cfc3aeca285b",
+      "oracleTextSha256": "2ff5e8d0b47f5a70fcc73b8920f3989feefab61a776e3d7719d183d3653db7f3",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "flying\n{R}: ~ gets +1/+0 until end of turn\n{R}: ~ gains first strike until end of turn\n{R}: ~ gains haste until end of turn",
+      "sampled": "always",
+      "shapes": [
+        [
+          "activated",
+          "grantKeyword",
+          "self"
+        ],
+        [
+          "activated",
+          "pump",
+          "self"
+        ]
+      ],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [
+        "first accepted card of shape triggered/draw/you"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "c6a3a882-a127-4590-93d7-679ef4313efe.json",
+      "name": "Elvish Visionary",
+      "notes": [],
+      "oracleId": "c6a3a882-a127-4590-93d7-679ef4313efe",
+      "oracleTextSha256": "954aa7dc40bb1cfe288d1c50e2bed4168dc38f089005949ad05df397a1145308",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "whenever ~ enters, you draws a card",
+      "sampled": "always",
+      "shapes": [
+        [
+          "triggered",
+          "draw",
+          "you"
+        ]
+      ],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [
+        "first accepted card of shape spell/counter/targetSpell"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "cc187110-1148-4090-bbb8-e205694a39f5.json",
+      "name": "Counterspell",
+      "notes": [],
+      "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5",
+      "oracleTextSha256": "6e7e3fa9bb231a1c1910cd956dc7e5c91bb22e9705b39ed61a2ebd23201950e4",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "counter target spell",
+      "sampled": "always",
+      "shapes": [
+        [
+          "spell",
+          "counter",
+          "targetSpell"
+        ]
+      ],
+      "stage": "accepted",
+      "status": "accepted"
+    }
+  ]
+}

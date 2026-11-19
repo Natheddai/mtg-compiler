@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Buried Ruin",
+  "oracleId": "3644f316-f9a3-46c9-9b1e-747f86cf4ead",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.",
+  "oracleTextSha256": "aa40ba99d82ad68936414a16e886755f3f17b6156e85382cdd0414faebc1b09c",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "activated moveZone not allowed; no word for graveyard to hand artifact"
+}

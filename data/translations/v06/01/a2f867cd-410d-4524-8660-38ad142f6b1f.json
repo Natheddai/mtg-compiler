@@ -1,0 +1,29 @@
+{
+  "card": {
+    "id": "twinscroll_shaman",
+    "keywords": [
+      "double_strike"
+    ],
+    "name": "Twinscroll Shaman",
+    "oracleId": "a2f867cd-410d-4524-8660-38ad142f6b1f",
+    "power": 1,
+    "subtypes": [
+      "Dwarf",
+      "Shaman"
+    ],
+    "toughness": 2,
+    "types": [
+      "Creature"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Twinscroll Shaman",
+  "oracleId": "a2f867cd-410d-4524-8660-38ad142f6b1f",
+  "oracleText": "Double strike",
+  "oracleTextSha256": "501cc57ef40ec796068bec59959422a0ef7854d64b739a93ab1a5d43810ca5ea",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}

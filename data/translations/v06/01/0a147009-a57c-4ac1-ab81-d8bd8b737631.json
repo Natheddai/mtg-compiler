@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Scourge of Valkas",
+  "oracleId": "0a147009-a57c-4ac1-ab81-d8bd8b737631",
+  "oracleText": "Flying\nWhenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.\n{R}: This creature gets +1/+0 until end of turn.",
+  "oracleTextSha256": "40908fc5a04239d4424eaa2c7e7f4b073b3e9311e974c29c607dc218695a6715",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no word for X damage variable and 'another Dragon you control' trigger source"
+}

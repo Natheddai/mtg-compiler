@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Clifftop Retreat",
+  "oracleId": "d7faa3c8-46cf-46b2-bfa4-89000307cf18",
+  "oracleText": "This land enters tapped unless you control a Mountain or a Plains.\n{T}: Add {R} or {W}.",
+  "oracleTextSha256": "81d48e369f7c4d1b7d48729b615db74fb7aecfe9deab97d88c23d0e06e9fb2aa",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no word for enters tapped unless you control"
+}

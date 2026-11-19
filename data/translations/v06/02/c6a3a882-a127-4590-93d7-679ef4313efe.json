@@ -1,0 +1,47 @@
+{
+  "card": {
+    "abilities": [
+      {
+        "effects": [
+          {
+            "count": 1,
+            "node": "draw",
+            "target": {
+              "controller": "you",
+              "of": "player"
+            }
+          }
+        ],
+        "kind": "triggered",
+        "trigger": {
+          "on": "entersBattlefield",
+          "source": {
+            "self": true
+          }
+        }
+      }
+    ],
+    "id": "elvish_visionary",
+    "name": "Elvish Visionary",
+    "oracleId": "c6a3a882-a127-4590-93d7-679ef4313efe",
+    "power": 1,
+    "subtypes": [
+      "Elf",
+      "Shaman"
+    ],
+    "toughness": 1,
+    "types": [
+      "Creature"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Elvish Visionary",
+  "oracleId": "c6a3a882-a127-4590-93d7-679ef4313efe",
+  "oracleText": "When this creature enters, draw a card.",
+  "oracleTextSha256": "954aa7dc40bb1cfe288d1c50e2bed4168dc38f089005949ad05df397a1145308",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}

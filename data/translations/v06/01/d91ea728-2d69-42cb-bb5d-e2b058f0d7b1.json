@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Arcane Encyclopedia",
+  "oracleId": "d91ea728-2d69-42cb-bb5d-e2b058f0d7b1",
+  "oracleText": "{3}, {T}: Draw a card.",
+  "oracleTextSha256": "bf1e67d0e4e1aeb614f7a32f6bab65acee354e896e952f286b365985c530c6a5",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "type Artifact not in allowed types; no specified shape for mana plus tap costs"
+}

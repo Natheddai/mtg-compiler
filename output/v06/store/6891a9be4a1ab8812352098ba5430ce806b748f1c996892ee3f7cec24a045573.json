@@ -1,0 +1,49 @@
+{
+  "batch": "02",
+  "file": {
+    "cards": [
+      {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "amount": "{3}{U}",
+                "cost": "mana"
+              }
+            ],
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "id": "azure_mage",
+        "name": "Azure Mage",
+        "oracleId": "bbf9fd47-10e1-4749-b06f-4fe72200afc7",
+        "power": 2,
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      }
+    ],
+    "schemaVersion": "0.8"
+  },
+  "name": "Azure Mage",
+  "oracleId": "bbf9fd47-10e1-4749-b06f-4fe72200afc7",
+  "oracleTextSha256": "6891a9be4a1ab8812352098ba5430ce806b748f1c996892ee3f7cec24a045573",
+  "promptVersion": "perchance-v06-1",
+  "provisional": true,
+  "rendered": "{3}{U}: you draws a card"
+}

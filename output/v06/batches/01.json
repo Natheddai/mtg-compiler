@@ -1,0 +1,410 @@
+{
+  "batch": "01",
+  "counts": {
+    "accepted": 2,
+    "translator-unparseable": 18
+  },
+  "provisional": true,
+  "rows": [
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "02f16726-f2f6-4943-b71a-93f8e26251d3.json",
+      "name": "Ancient Den",
+      "notes": [],
+      "oracleId": "02f16726-f2f6-4943-b71a-93f8e26251d3",
+      "oracleTextSha256": "6e43960c60e63aa3a62c5e058729cd33a8424f1aa0fa208300266f27a6d8e846",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no specified JSON shape for costs and no word for Artifact type"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "0a147009-a57c-4ac1-ab81-d8bd8b737631.json",
+      "name": "Scourge of Valkas",
+      "notes": [],
+      "oracleId": "0a147009-a57c-4ac1-ab81-d8bd8b737631",
+      "oracleTextSha256": "40908fc5a04239d4424eaa2c7e7f4b073b3e9311e974c29c607dc218695a6715",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for X damage variable and 'another Dragon you control' trigger source"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "195107ad-879d-4b02-a44a-a3ba70fedf88.json",
+      "name": "Desert",
+      "notes": [],
+      "oracleId": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+      "oracleTextSha256": "20b995d9b5455da89048669388d992b8bddcb7d30c3131bb3a7412a218a14127",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for attacking restriction and activate only during end of combat"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "23bbd091-f6ff-4514-97aa-42c08164b4eb.json",
+      "name": "Mossfire Valley",
+      "notes": [],
+      "oracleId": "23bbd091-f6ff-4514-97aa-42c08164b4eb",
+      "oracleTextSha256": "73c8abc48f0fcb22becfb2689dca668bdbf468ddaaec7cb7ce078f478f4047bc",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for Add {R}{G} as one effect; no specified shape for mana costs"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "3644f316-f9a3-46c9-9b1e-747f86cf4ead.json",
+      "name": "Buried Ruin",
+      "notes": [],
+      "oracleId": "3644f316-f9a3-46c9-9b1e-747f86cf4ead",
+      "oracleTextSha256": "aa40ba99d82ad68936414a16e886755f3f17b6156e85382cdd0414faebc1b09c",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: activated moveZone not allowed; no word for graveyard to hand artifact"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "651dea9c-2375-4e44-8e65-ba8e40f0c0ef.json",
+      "name": "Furycalm Snarl",
+      "notes": [],
+      "oracleId": "651dea9c-2375-4e44-8e65-ba8e40f0c0ef",
+      "oracleTextSha256": "40b626e428b6cf26a60d99da4404cb3a61cc35d6b491a0495a9e653f37e0b5fb",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for reveal and enters tapped condition"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [
+        "new prompt version 'perchance-v06-1'"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "69b1b0ec-9db0-48d1-a7b5-71281aca16fe.json",
+      "name": "Aerial Responder",
+      "notes": [],
+      "oracleId": "69b1b0ec-9db0-48d1-a7b5-71281aca16fe",
+      "oracleTextSha256": "5dd5ab749baa5c50b21b79f71c66fa48bea9ed5b71a03e4fa690c2492d55e370",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "flying, vigilance, lifelink",
+      "sampled": "always",
+      "shapes": [],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "6ad8011d-3471-4369-9d68-b264cc027487.json",
+      "name": "Sol Ring",
+      "notes": [],
+      "oracleId": "6ad8011d-3471-4369-9d68-b264cc027487",
+      "oracleTextSha256": "8310b06afdea748af91bd3f1f23206140bba9309ef34fbd71e3211a8c3542d58",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: type Artifact not in allowed types"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "84702796-389a-4d7b-804b-de6ebd80a883.json",
+      "name": "Dáin of the Ancient Halls",
+      "notes": [],
+      "oracleId": "84702796-389a-4d7b-804b-de6ebd80a883",
+      "oracleTextSha256": "9c59f9d0705fb2f90f32f5e9a7cabc40f58354d5591417a6279c0802bad1e6d5",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for damage equal to number of Dwarves"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "9e51ccf9-d55d-4231-8ff5-ef3ca1485c8d.json",
+      "name": "Dragonborn Champion",
+      "notes": [],
+      "oracleId": "9e51ccf9-d55d-4231-8ff5-ef3ca1485c8d",
+      "oracleTextSha256": "ad965c04ede6a680c95128ba138b45e5905c5193614dd721a1181ab840a335b1",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for deals 5 or more damage trigger condition"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [
+        "new prompt version 'perchance-v06-1'"
+      ],
+      "cause": null,
+      "causes": [],
+      "file": "a2f867cd-410d-4524-8660-38ad142f6b1f.json",
+      "name": "Twinscroll Shaman",
+      "notes": [],
+      "oracleId": "a2f867cd-410d-4524-8660-38ad142f6b1f",
+      "oracleTextSha256": "501cc57ef40ec796068bec59959422a0ef7854d64b739a93ab1a5d43810ca5ea",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [],
+      "rendered": "double_strike",
+      "sampled": "always",
+      "shapes": [],
+      "stage": "accepted",
+      "status": "accepted"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "b8f566ea-8283-4afa-9ac8-737e26419283.json",
+      "name": "Explore",
+      "notes": [],
+      "oracleId": "b8f566ea-8283-4afa-9ac8-737e26419283",
+      "oracleTextSha256": "0d11427057accc9850296edcc16be909faa72fc0cd8a53b7e57bb56097ee37dc",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for play an additional land"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "ba8883fc-db24-4c3d-ae36-05085089c9cc.json",
+      "name": "Electrostatic Infantry",
+      "notes": [],
+      "oracleId": "ba8883fc-db24-4c3d-ae36-05085089c9cc",
+      "oracleTextSha256": "441d4d7583760b39a6b7da134ba8887d439593f6f8b88ea747e122ca050801f3",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no trigger for cast; triggered addCounters not allowed"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "bece52d6-fc25-486a-9811-cfc3aeca285b.json",
+      "name": "Skyship Stalker",
+      "notes": [],
+      "oracleId": "bece52d6-fc25-486a-9811-cfc3aeca285b",
+      "oracleTextSha256": "2ff5e8d0b47f5a70fcc73b8920f3989feefab61a776e3d7719d183d3653db7f3",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no specified JSON shape for mana costs; cannot encode activated abilities exactly"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "c0b3bbce-977c-42a9-afcb-dabdfc717c97.json",
+      "name": "Atarka, World Render",
+      "notes": [],
+      "oracleId": "c0b3bbce-977c-42a9-afcb-dabdfc717c97",
+      "oracleTextSha256": "1b02e2f0a764612bfb4701092d699a7c22bfd41da8957cef537dc36866fecb39",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: triggered grantKeyword not allowed"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "cee583b7-7cc3-40ea-a227-b760839ec291.json",
+      "name": "Dwalin, Weaponmaster",
+      "notes": [],
+      "oracleId": "cee583b7-7cc3-40ea-a227-b760839ec291",
+      "oracleTextSha256": "e4d28804b2be3deb86ad9d7d877b5cbc76332ecd7bfc2ae12ad360efc01efde7",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for hone counters and Equipment"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "d7faa3c8-46cf-46b2-bfa4-89000307cf18.json",
+      "name": "Clifftop Retreat",
+      "notes": [],
+      "oracleId": "d7faa3c8-46cf-46b2-bfa4-89000307cf18",
+      "oracleTextSha256": "81d48e369f7c4d1b7d48729b615db74fb7aecfe9deab97d88c23d0e06e9fb2aa",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for enters tapped unless you control"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "d91ea728-2d69-42cb-bb5d-e2b058f0d7b1.json",
+      "name": "Arcane Encyclopedia",
+      "notes": [],
+      "oracleId": "d91ea728-2d69-42cb-bb5d-e2b058f0d7b1",
+      "oracleTextSha256": "bf1e67d0e4e1aeb614f7a32f6bab65acee354e896e952f286b365985c530c6a5",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: type Artifact not in allowed types; no specified shape for mana plus tap costs"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "eaabd151-2160-4bff-82c0-3fa88659be98.json",
+      "name": "Anger",
+      "notes": [],
+      "oracleId": "eaabd151-2160-4bff-82c0-3fa88659be98",
+      "oracleTextSha256": "816d2bf83b2924ae905610faae7a4a550a9b7ad63071821d2dc4aa5280c7d17f",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for graveyard and Mountain condition"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    },
+    {
+      "alwaysSampled": [],
+      "cause": null,
+      "causes": [],
+      "file": "f7f435bc-1716-4412-9505-a1f2f2d83d08.json",
+      "name": "Dragonhawk, Fate's Tempest",
+      "notes": [],
+      "oracleId": "f7f435bc-1716-4412-9505-a1f2f2d83d08",
+      "oracleTextSha256": "7ed612b9a3004e6e76592cb92a20b99081460c7c6ab84c82b0d58471c4112b7b",
+      "perCardFallback": false,
+      "promptVersion": "perchance-v06-1",
+      "reasons": [
+        "translator declined: no word for exile, play, and X variable"
+      ],
+      "rendered": null,
+      "sampled": null,
+      "shapes": [],
+      "stage": "translator",
+      "status": "translator-unparseable"
+    }
+  ]
+}

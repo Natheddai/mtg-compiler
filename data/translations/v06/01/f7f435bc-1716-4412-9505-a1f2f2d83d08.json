@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Dragonhawk, Fate's Tempest",
+  "oracleId": "f7f435bc-1716-4412-9505-a1f2f2d83d08",
+  "oracleText": "Flying\nWhenever Dragonhawk enters or attacks, exile the top X cards of your library, where X is the number of creatures you control with power 4 or greater. You may play those cards until your next end step. At the beginning of your next end step, Dragonhawk deals 2 damage to each opponent for each of those cards that are still exiled.",
+  "oracleTextSha256": "7ed612b9a3004e6e76592cb92a20b99081460c7c6ab84c82b0d58471c4112b7b",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no word for exile, play, and X variable"
+}

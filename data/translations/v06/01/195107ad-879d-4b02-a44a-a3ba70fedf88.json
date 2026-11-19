@@ -1,0 +1,13 @@
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Desert",
+  "oracleId": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+  "oracleText": "{T}: Add {C}.\n{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+  "oracleTextSha256": "20b995d9b5455da89048669388d992b8bddcb7d30c3131bb3a7412a218a14127",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no word for attacking restriction and activate only during end of combat"
+}
