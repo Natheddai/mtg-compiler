@@ -20,8 +20,8 @@ reference. Each is read from a manifest key and is a no-op when the key is absen
 - ``since`` on a ``v06.effects`` node (Vocabulary) or slot (Structure): the
   entry exists only in files stamped that version or later.
 - ``implementedEffectsMax`` (1..max effects load) and ``maxTargetedEffects``
-  (at most that many effects whose ``target`` is a ``mode: target`` selector;
-  a painland's ``[addMana you, damage you]`` has none), both Unimplemented.
+  (at most that many effects whose target word starts with ``target``, counted
+  among effects that pass their own checks; each one over is Unimplemented).
 - ``v06.cardFields``: any other card-level key is Structure.
 - ``activatedTargets.addMana``: a mana ability with any cost list (0.3.2); the
   legacy ``activatedShapes`` triple still loads too.
@@ -721,10 +721,7 @@ class ManifestOracle:
             self._bad("Constraint")
         elif count > imax if imax is not _MISSING else count != _get(ak, "implementedEffects"):
             self._bad("Unimplemented")
-        tmax = _prop(ak, "maxTargetedEffects")
-        if tmax is not _MISSING and sum(
-                1 for e in v if _str(_prop(e, "target"), "mode") == "target") > tmax:
-            self._bad("Unimplemented")
+        targeted = 0
         spell_targets = _str(owner, "targets")
         cost_kind = None
         cs = _prop(owner, "costs")
@@ -754,6 +751,14 @@ class ManifestOracle:
             if len(self.bad) != before or self.last_word is None:
                 continue
             w = self.last_word
+            # C# line 430: an effect whose target word starts with "target" (targetCreature,
+            # targetPlayer, ...) counts, once it has passed every check above; each one past
+            # maxTargetedEffects is Unimplemented.
+            tmax = _prop(ak, "maxTargetedEffects")
+            if w.startswith("target") and tmax is not _MISSING:
+                targeted += 1
+                if targeted > tmax:
+                    self._bad("Unimplemented")
             if kind == "spell":
                 want = spell_targets if spell_targets is not None else "none"
                 shape = any(_str(t, "node") == node and _str(t, "target") == w and _str(t, "targets") == want
