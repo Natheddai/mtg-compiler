@@ -551,3 +551,10 @@ def test_since_slot_absent_and_required_is_skipped_below_its_version():
     card = creature(activated([{"cost": "tap"}], DRAW))
     assert o.check_file({"schemaVersion": "0.6", "cards": [card]})[0].supported
     assert o.check_file({"schemaVersion": "0.7", "cards": [card]})[0].cause == "Structure"
+
+
+def test_card_fields_come_after_layout_in_causes():
+    # C# order: types, supertypes, subtypes, keywords, layout, then unknown card keys.
+    o = _with(lambda m: m["v06"].update(cardFields=sorted(land(layout="normal"))))
+    card = {"bogusField": 1, **land(layout="NORMAL")}
+    assert o.check(card).causes == ("Vocabulary", "Structure")

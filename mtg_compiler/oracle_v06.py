@@ -244,11 +244,6 @@ class ManifestOracle:
         if _kind(c) != "Object":
             self._bad("Structure")
             return
-        fields = _prop(self.V, "cardFields")
-        if fields is not _MISSING:
-            for k in c:
-                if not _has(fields, k):
-                    self._bad("Structure")
         card_types = _get(M, "cardTypes")
         types = self._strings(c, "types", True)
         if types is not None:
@@ -274,6 +269,13 @@ class ManifestOracle:
                 self._bad("Structure")
             elif not _has(_get(M, "layouts"), lay):
                 self._bad("Unimplemented" if _has(_get(M, "layoutsDefinedNotImplemented"), lay) else "Vocabulary")
+        # C# line 102: unknown card keys after layout. The C# requires cardFields;
+        # here a manifest without it (before 0.3.3) skips the check.
+        fields = _prop(self.V, "cardFields")
+        if fields is not _MISSING:
+            for k in c:
+                if not _has(fields, k):
+                    self._bad("Structure")
         for k in _get(M, "unsupportedCardKeys"):
             if _prop(c, k) is not _MISSING:
                 self._bad("Unimplemented")
