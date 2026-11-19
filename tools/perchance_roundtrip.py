@@ -34,6 +34,11 @@ from mtg_compiler import intake_v06 as iv  # noqa: E402
 from mtg_compiler.roundtrip_v06 import oracle_clean  # noqa: E402
 
 AUDIT_SIZE = 5
+# Intake reasons that keep a card in the read list whatever Perchance answers: the intake found a
+# concrete risk there. "new prompt version" is deliberately not one (every card of a first batch has
+# it; the audit covers that risk), and neither is the per-card round-trip fallback (not ruled in).
+KEEP_PREFIX = "first accepted card of shape"
+KEEP_EXACT = "soft round-trip divergence"
 READ_STATUSES = ("accepted", "accepted-pending-review")
 
 HEADER = """\
@@ -127,6 +132,11 @@ def _flag(records: list[tuple[str, str]]) -> str | None:
     return "; ".join(why)
 
 
+def kept_reasons(row: dict) -> list[str]:
+    """The intake reasons of this row that keep it in the read list."""
+    return [w for w in row.get("alwaysSampled") or [] if w.startswith(KEEP_PREFIX) or w == KEEP_EXACT]
+
+
 def audit_pick(batch: str, unflagged: list[str]) -> list[str]:
     """The AUDIT_SIZE unflagged cards with the smallest sha256(batch, id). Ranking
     each card by its own hash makes the pick a pure function of the batch id and
@@ -142,13 +152,18 @@ def read(batch: str, response_path, out_dir, oracle_paths=None) -> dict:
     ids = [r["oracleId"] for r in pool]
     recs, stray = parse_answer(Path(response_path).read_text(encoding="utf-8"), set(ids))
     flags = {i: _flag(recs.get(i, [])) for i in ids}
-    unflagged = [i for i in ids if flags[i] is None]
+    kept_all = {r["oracleId"] for r in pool if kept_reasons(r)}
+    kept = [i for i in ids if i in kept_all and flags[i] is None]   # already-flagged cards show under Flagged
+    # Kept cards are read anyway, so they are not audit candidates; the pick stays a pure function of
+    # the batch id and the report.
+    unflagged = [i for i in ids if flags[i] is None and i not in kept_all]
     chosen = set(audit_pick(batch, unflagged))
     audit = [i for i in ids if i in chosen]
     index = iv.load_oracle_index(_oracle_paths(oracle_paths))
     path = out_dir / f"sample-{batch}.md"
-    path.write_text(_render(batch, pool, flags, audit, stray, index, out_dir), encoding="utf-8", newline="\n")
-    return {"flags": flags, "audit": audit, "stray": stray, "path": path}
+    path.write_text(_render(batch, pool, flags, kept, audit, stray, index, out_dir),
+                    encoding="utf-8", newline="\n")
+    return {"flags": flags, "kept": kept, "audit": audit, "stray": stray, "path": path}
 
 
 def _store_card(batch: str, row: dict, out_dir: Path) -> dict | None:
@@ -159,16 +174,20 @@ def _store_card(batch: str, row: dict, out_dir: Path) -> dict | None:
     return e["file"]["cards"][0] if e.get("batch") == batch else None
 
 
-def _render(batch, pool, flags, audit, stray, index, out_dir: Path) -> str:
+def _render(batch, pool, flags, kept, audit, stray, index, out_dir: Path) -> str:
     flagged = [r for r in pool if flags[r["oracleId"]] is not None]
+    kept_rows = [r for r in pool if r["oracleId"] in set(kept)]
     audited = [r for r in pool if r["oracleId"] in set(audit)]
     n_unflagged = len(pool) - len(flagged)
+    n_candidates = len([r for r in pool if flags[r["oracleId"]] is None and not kept_reasons(r)])
     out = [f"# v0.6 round-trip pre-screen — batch `{batch}`", "",
            "Perchance compared each card's oracle text with the English render of its DSL. Read the flagged "
-           "cards, then the audit cards, which are unflagged cards picked from the batch id to check that "
-           "Perchance's `none` can be trusted. This file only chooses what to read: it accepts and rejects "
-           "nothing, and statuses are still intake's.", "",
-           f"Flagged: {len(flagged)}. Unflagged: {n_unflagged}. Audit: {len(audited)} of {n_unflagged}.", ""]
+           "cards, the cards intake keeps for a reason of its own (a new shape or a soft divergence), then the "
+           "audit cards, which are unflagged cards picked from the batch id to check that Perchance's "
+           "`none` can be trusted. This file only chooses what to read: it accepts and rejects nothing, "
+           "and statuses are still intake's.", "",
+           f"Flagged: {len(flagged)}. Kept by intake: {len(kept_rows)}. Unflagged: {n_unflagged}. "
+           f"Audit: {len(audited)} of {n_candidates}.", ""]
     if stray:
         out += ["Stray lines (id not in this batch, ignored): " + ", ".join(f"`{s}`" for s in stray), ""]
     n = 0
@@ -180,6 +199,8 @@ def _render(batch, pool, flags, audit, stray, index, out_dir: Path) -> str:
         lines = [f"### {n}. {r['name']} — `{r['oracleId']}`", "", f"Status: {r['status']}."]
         if why is not None:
             lines.append(f"Perchance: {why}")
+        if kept_reasons(r):
+            lines.append("Kept by intake: " + "; ".join(kept_reasons(r)))
         lines += ["", "Oracle text:", "", "```text", ref_text, "```", "",
                   "Rendered DSL:", "", "```text", r["rendered"] or "", "```", ""]
         doc = _store_card(batch, r, out_dir)
@@ -194,6 +215,11 @@ def _render(batch, pool, flags, audit, stray, index, out_dir: Path) -> str:
         out += ["None.", ""]
     for r in flagged:
         out += card(r, flags[r["oracleId"]])
+    out += ["## Kept by intake (unflagged)", ""]
+    if not kept_rows:
+        out += ["None.", ""]
+    for r in kept_rows:
+        out += card(r, None)
     out += ["## Audit (unflagged)", ""]
     if not audited:
         out += ["None.", ""]
