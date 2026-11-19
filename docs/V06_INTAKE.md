@@ -194,6 +194,29 @@ and the user commits the reply as `reviews/v06-<batch>.json`.
   caught it, the fix is a new round-trip rule with a test, not a per-card
   exception.
 
+### 6.1 Perchance pre-screen (optional)
+
+So the reviewer need not read every sampled card, Perchance can flag what each
+translation dropped (`tools/perchance_roundtrip.py`):
+
+1. `python tools/perchance_roundtrip.py make --batch <id>` writes
+   `output/v06/perchance-<id>.txt`: a fixed instruction header, then for each
+   accepted card its id, cleaned oracle text and the English render (§4).
+   Paste it into Perchance. It answers one line per card: `<id> | none` or
+   `<id> | <every difference, at most 40 words>`.
+2. `python tools/perchance_roundtrip.py read --batch <id> <response.txt>`
+   rewrites `output/v06/sample-<id>.md`: flagged cards first, then an audit of
+   5 unflagged cards (the 5 with the smallest `sha256(batch, id)`, so the pick
+   is reproducible and does not move when an unrelated card is flagged). A card
+   is unflagged only when exactly one well-formed `none` line names it, so a
+   missing, duplicate or malformed line counts as flagged. Lines for ids not in
+   the batch are listed and ignored.
+
+The pre-screen only decides what is read. It never changes a status, the batch
+report or the store, and the hard round-trip gate of §4 is unchanged. Note that
+`read` replaces the sample file intake wrote, so the always-sampled cards that
+Perchance answers `none` for are not shown unless the audit picks them.
+
 ## 7. Statuses
 
 | Status | Meaning | Card shipped? |
