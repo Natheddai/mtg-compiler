@@ -47,8 +47,8 @@ def pick(limit=40, store=NO_STORE, overrides=NO_OVERRIDES, manifest=MANIFEST):
 @pytest.mark.parametrize("text,type_line", [
     ("Flying, vigilance, lifelink", "Creature — Dwarf"),
     ("{T}: Add {W}.", "Land"),
-    ("{T}: Add {R} or {G}.", "Artifact"),
-    ("{3}, {T}: Draw a card.", "Artifact"),
+    ("{T}: Add {R} or {G}.", "Land"),
+    ("{3}, {T}: Draw a card.", "Creature — Dwarf"),
     ("Test Card deals 3 damage to any target.", "Instant"),
     ("Test Card deals 2 damage to each opponent.", "Sorcery"),
     ("Destroy target creature.", "Instant"),
@@ -58,11 +58,11 @@ def pick(limit=40, store=NO_STORE, overrides=NO_OVERRIDES, manifest=MANIFEST):
     ("You gain 4 life.", "Instant"),
     ("Each opponent loses 2 life.", "Sorcery"),
     ("Whenever Test Card dies, you gain 2 life.", "Creature — Dwarf"),
-    ("At the beginning of your upkeep, you draw a card.", "Enchantment"),
+    ("At the beginning of your upkeep, you draw a card.", "Creature — Elf"),
     ("Whenever Test Card enters, Test Card deals 1 damage to each opponent.", "Creature — Dwarf"),
     ("{R}: Test Card gets +1/+0 until end of turn.", "Creature — Dragon"),
     ("{1}{W}: Target creature gains lifelink until end of turn.", "Creature — Cleric"),
-    ("{2}, {T}: Put a +1/+1 counter on target creature.", "Artifact"),
+    ("{2}, {T}: Put a +1/+1 counter on target creature.", "Creature — Cleric"),
     ("Other creatures you control get +1/+1.", "Creature — Dwarf"),
 ])
 def test_expressible_lines_are_covered(text, type_line):
@@ -114,9 +114,9 @@ def test_support_is_read_from_the_manifest_not_from_the_tool():
     ak = ("v06", "abilityKinds")
     cases = [
         ("Draw two cards.", "Sorcery", ak + ("spell", "effectsImplemented"), "draw"),
-        ("{3}, {T}: Draw a card.", "Artifact", ak + ("activated", "costsImplemented"), "tap"),
-        ("{3}, {T}: Draw a card.", "Artifact", ak + ("activated", "costsImplemented"), "mana"),
-        ("{3}, {T}: Draw a card.", "Artifact", ak + ("activated", "effectsImplemented"), "draw"),
+        ("{3}, {T}: Draw a card.", "Creature", ak + ("activated", "costsImplemented"), "tap"),
+        ("{3}, {T}: Draw a card.", "Creature", ak + ("activated", "costsImplemented"), "mana"),
+        ("{3}, {T}: Draw a card.", "Creature", ak + ("activated", "effectsImplemented"), "draw"),
         ("Whenever Test Card dies, you gain 2 life.", "Creature", ak + ("triggered", "effectsImplemented"), "gainLife"),
         ("Whenever Test Card dies, you gain 2 life.", "Creature", ("v06", "triggerShapes", "gainLife"), "you"),
         ("Whenever Test Card dies, you gain 2 life.", "Creature", ("triggerEvents",), "dies"),
@@ -137,6 +137,95 @@ def test_a_spell_may_not_carry_more_effects_than_the_manifest_allows():
     m["v06"]["abilityKinds"]["spell"]["implementedEffects"] = 2
     m["v06"]["abilityKinds"]["spell"].pop("implementedEffectsMax", None)
     assert covered(two, "Sorcery", manifest=m)
+
+
+# ------------------------------------------------------------------ card types: read from the manifest
+
+def types_ok(type_line, manifest=MANIFEST):
+    return pb.types_ok(type_line, manifest)
+
+
+@pytest.mark.parametrize("type_line", [
+    "Creature — Dwarf Soldier", "Legendary Creature — Dwarf Noble", "Land", "Instant", "Sorcery",
+    "Creature — Cat Dragon", "Land — Desert", "Legendary Land",
+])
+def test_type_lines_made_of_listed_words_are_ok(type_line):
+    assert types_ok(type_line)
+
+
+@pytest.mark.parametrize("type_line,field", [
+    ("Artifact", "card type"),
+    ("Artifact Land", "card type"),
+    ("Artifact Creature — Golem", "card type"),
+    ("Enchantment Creature — Elf", "card type"),
+    ("Legendary Planeswalker — Ajani", "card type"),
+    ("Snow Land", "supertype"),
+    ("Legendary Snow Creature — Elf", "supertype"),
+    ("World Enchantment", "supertype"),
+    ("Creature — Zzyzx", "subtype"),
+    ("Creature — Dwarf Zzyzx", "subtype"),
+    ("Land — Zzyzx", "subtype"),
+    ("Creature — Dwarf // Creature — Elf", "faces"),
+    ("", "nothing"),
+])
+def test_one_unlisted_word_in_any_field_makes_the_type_line_not_ok(type_line, field):
+    assert not types_ok(type_line), field
+
+
+def test_a_multi_word_subtype_is_matched_as_one_subtype():
+    multi = next(s for s in MANIFEST["v06"]["subtypes"] if " " in s)
+    assert types_ok(f"Creature — {multi}")
+    assert types_ok(f"Creature — Dwarf {multi}")
+    assert not types_ok(f"Creature — {multi} Zzyzx")
+
+
+def test_apostrophes_are_normalized_as_the_manifest_says_before_subtypes_are_matched():
+    assert MANIFEST["v06"]["subtypeNormalize"]
+    odd = next((s for s in MANIFEST["v06"]["subtypes"] if "'" in s), None)
+    if odd:
+        assert types_ok("Creature — " + odd.replace("'", "\u2019"))
+
+
+def test_the_type_words_are_read_from_the_manifest_not_from_the_tool():
+    m = copy.deepcopy(MANIFEST)
+    assert not types_ok("Artifact", m) and not types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
+    m["cardTypes"].append("Artifact")
+    assert types_ok("Artifact", m) and not types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
+    m["supertypes"].append("Snow")
+    assert types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
+    m["v06"]["subtypes"].append("Zzyzx")
+    assert types_ok("Creature — Zzyzx", m)
+    m2 = copy.deepcopy(MANIFEST)
+    m2["cardTypes"].remove("Land")                       # and the other way: a listed type taken away
+    assert not types_ok("Land", m2) and not types_ok("Legendary Land", m2)
+
+
+def test_a_covered_line_on_a_card_of_an_unlisted_type_is_not_covered():
+    # Sol Ring, Ancient Den and Arcane Encyclopedia ranked "fully covered" in batch 01 and could not load.
+    assert covered("{T}: Add {W}.", "Land")
+    assert not covered("{T}: Add {W}.", "Artifact Land")
+    assert not covered("{3}, {T}: Draw a card.", "Artifact")
+    assert not covered("Draw two cards.", "Snow Sorcery")
+    assert not covered("Flying", "Creature — Zzyzx")
+    assert pb.coverage("{3}, {T}: Draw a card.", "Test Card", "Artifact", MANIFEST) == (0, 1)
+
+
+def test_a_listed_type_in_a_copy_of_the_manifest_makes_the_same_card_covered():
+    m = copy.deepcopy(MANIFEST)
+    m["cardTypes"].append("Artifact")
+    assert covered("{3}, {T}: Draw a card.", "Artifact", manifest=m)
+
+
+def test_no_fully_expressible_card_has_an_unlisted_type():
+    for r in pick(limit=1000):
+        c, n = pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)
+        if c == n:
+            assert types_ok(r["typeLine"]), r["name"]
+    names = [r["name"] for r in pick(limit=1000)]
+    ranked_full = {r["name"] for r in pick(limit=1000)
+                   if (lambda c: c[0] == c[1])(pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST))}
+    assert not ranked_full & {"Sol Ring", "Ancient Den", "Arcane Encyclopedia"}
+    assert {"Sol Ring", "Ancient Den", "Arcane Encyclopedia"} <= set(names)     # still eligible filler, ranked last
 
 
 # ------------------------------------------------------------------ select
@@ -220,20 +309,22 @@ def test_the_list_is_varied_not_forty_of_the_same_kind():
 
 
 def test_the_ranking_follows_the_manifest():
-    # With the manifest saying the engine implements no draw effect, no card whose only
-    # lines draw can be at the front any more: the ranking follows the manifest.
+    # Skyship Stalker is fully covered through its activated pump and grantKeyword abilities.
+    # With the manifest saying the engine implements no activated pump, it must leave the full group.
+    def is_full(r, m):
+        c, n = pb.coverage(r["oracleText"], r["name"], r["typeLine"], m)
+        return c == n
+
     base = pick(limit=1000)
+    stalker = next(r["oracleId"] for r in base if r["name"] == "Skyship Stalker")
+    assert is_full(next(r for r in base if r["oracleId"] == stalker), MANIFEST)
     m = copy.deepcopy(MANIFEST)
-    for kind in ("spell", "triggered", "activated"):
-        m["v06"]["abilityKinds"][kind]["effectsImplemented"] = [
-            e for e in m["v06"]["abilityKinds"][kind]["effectsImplemented"] if e != "draw"]
-    drawn = {r["oracleId"] for r in base if "draw a card" in r["oracleText"].lower()
-             and pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)[0]
-             == pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)[1]}
+    ak = m["v06"]["abilityKinds"]["activated"]
+    ak["effectsImplemented"] = [e for e in ak["effectsImplemented"] if e != "pump"]
     after = pb.select(DECKS, OWN_ORACLE, m, NO_STORE, NO_OVERRIDES, 1000)
-    full_after = {r["oracleId"] for r in after
-                  if (lambda c: c[0] == c[1])(pb.coverage(r["oracleText"], r["name"], r["typeLine"], m))}
-    assert drawn and not (drawn & full_after)
+    assert not is_full(next(r for r in after if r["oracleId"] == stalker), m)
+    assert after.index(next(r for r in after if r["oracleId"] == stalker)) > \
+        max(i for i, r in enumerate(after) if is_full(r, m))
 
 
 # ------------------------------------------------------------------ the file
