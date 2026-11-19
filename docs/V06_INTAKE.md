@@ -209,7 +209,9 @@ translation dropped (`tools/perchance_roundtrip.py`):
    5 unflagged cards (the 5 with the smallest `sha256(batch, id)`, so the pick
    is reproducible and does not move when an unrelated card is flagged). A card
    is unflagged only when exactly one well-formed `none` line names it, so a
-   missing, duplicate or malformed line counts as flagged. Lines for ids not in
+   missing, duplicate or malformed line counts as flagged. `none` may be written
+   with surrounding backticks, a leading bullet (`-`, `*`, `•`) and one trailing
+   period (`- <id> | none.` passes); nothing else is tolerated (`none, but …` is flagged). Lines for ids not in
    the batch are listed and ignored.
 
 The pre-screen only decides what is read. It never changes a status, the batch

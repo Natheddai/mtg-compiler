@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -91,11 +92,32 @@ def make(batch: str, out_dir, oracle_paths=None, paste_path=None) -> Path:
 
 # ------------------------------------------------------------------ read
 
+_BULLET = re.compile(r"^[-*\u2022]\s*")
+
+
+def none_line(line: str) -> str | None:
+    """The id of a line that says `none`, allowing three ways of writing it and nothing else:
+    surrounding backticks, one leading bullet (`-`, `*`, `\u2022`) and one trailing period after the
+    verdict. Returns None for every other line, which then gets the strict reading."""
+    t = line.strip("` \t")
+    t = _BULLET.sub("", t, count=1).strip("` \t")
+    left, sep, right = t.partition("|")
+    if not sep:
+        return None
+    v = right.strip().strip("`")
+    if v.endswith("."):
+        v = v[:-1]
+    if v.strip("`").lower() != "none":
+        return None
+    return left.strip("` \t") or None
+
+
 def parse_answer(text: str, ids: set[str]) -> tuple[dict[str, list[tuple[str, str]]], list[str]]:
     """({id: [("ok", verdict) | ("malformed", line), ...]}, stray lines).
 
     A line is well-formed when it is ``<id> | <verdict>`` with a non-empty verdict
-    (split on the first pipe). A line that names a card of the batch but is not
+    (split on the first pipe). The only tolerance is in how ``none`` is written
+    (see ``none_line``). A line that names a card of the batch but is not
     well-formed is recorded against that card; a line that names nothing in the
     batch is stray."""
     recs: dict[str, list[tuple[str, str]]] = {}
@@ -103,6 +125,13 @@ def parse_answer(text: str, ids: set[str]) -> tuple[dict[str, list[tuple[str, st
     for raw in text.splitlines():
         line = raw.strip()
         if not line:
+            continue
+        nid = none_line(line)
+        if nid is not None:
+            if nid in ids:
+                recs.setdefault(nid, []).append(("ok", "none"))
+            else:
+                stray.append(nid)
             continue
         left, sep, right = line.partition("|")
         oid, verdict = left.strip(), right.strip()
