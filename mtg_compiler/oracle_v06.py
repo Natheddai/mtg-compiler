@@ -14,9 +14,9 @@ reference collects them. ``cause`` is the lowest-ranked failure in the order of
 the manifest's ``rejectionCauses``.
 
 Engine 0.3.2/0.3.3 rules (schema/COMPILER_README.md, "Engine 0.3.2 / DSL 0.7"
-and "Engine 0.3.3 / DSL 0.8") are ported from the README prose: the vendored
-C# text is still the 0.3.1 one (no 0.3.3 copy was delivered). Each is read from
-a manifest key and is a no-op when the key is absent:
+and "Engine 0.3.3 / DSL 0.8") were first ported from the README prose; the
+0.3.3 C# (schema/oracle/ManifestOracle.cs.txt) is now vendored and is the
+reference. Each is read from a manifest key and is a no-op when the key is absent:
 - ``since`` on a ``v06.effects`` node (Vocabulary) or slot (Structure): the
   entry exists only in files stamped that version or later.
 - ``implementedEffectsMax`` (1..max effects load) and ``maxTargetedEffects``
