@@ -458,16 +458,24 @@ def test_cli_writes_the_file_and_prints_the_count(tmp_path, capsys):
     assert f"{len(pick())} cards" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("name,cap", [("batch-01-cards.txt", 40), ("batch-02-cards.txt", 20)])
-def test_the_committed_card_lists_are_current(name, cap):
+PRECON_ORACLE = [str(ROOT / "data" / "oracle" / "precon-oracle.json")]
+PRECONS = str(ROOT / "data" / "decks-precon")
+
+
+@pytest.mark.parametrize("name,cap,decks,oracle", [
+    ("batch-01-cards.txt", 40, DECKS, OWN_ORACLE),
+    ("batch-02-decks-cards.txt", 20, DECKS, OWN_ORACLE),
+    ("batch-02-cards.txt", 15, PRECONS, PRECON_ORACLE),
+])
+def test_the_committed_card_lists_are_current(name, cap, decks, oracle):
     """output/v06/<name> must still be a valid card list for the committed oracle data: at most
     `cap` lines, every card from the users decks, with the text hash the intake will check.
     Regenerate it with tools/perchance_batch.py if this fails."""
     path = ROOT / "output" / "v06" / name
     lines = path.read_text(encoding="utf-8").splitlines()
     assert 0 < len(lines) <= cap
-    index = iv.load_oracle_index(OWN_ORACLE)
-    deck_names = {n for d in load_decks(DECKS) for n in d.names}
+    index = iv.load_oracle_index(oracle)
+    deck_names = {n for d in load_decks(decks) for n in d.names}
     seen = set()
     for ln in lines:
         r = json.loads(ln)
@@ -480,8 +488,8 @@ def test_the_committed_card_lists_are_current(name, cap):
     assert path.read_text(encoding="utf-8").endswith("\n")
 
 
-def test_batch_02_leaves_out_the_cards_batch_01_accepted_and_keeps_its_unsure_ones():
-    names = [json.loads(ln)["name"] for ln in (ROOT / "output" / "v06" / "batch-02-cards.txt").read_text(encoding="utf-8").splitlines()]
+def test_batch_02_decks_list_leaves_out_the_cards_batch_01_accepted_and_keeps_its_unsure_ones():
+    names = [json.loads(ln)["name"] for ln in (ROOT / "output" / "v06" / "batch-02-decks-cards.txt").read_text(encoding="utf-8").splitlines()]
     assert not set(names) & {"Aerial Responder", "Twinscroll Shaman"}        # accepted in batch 01
     assert names[0] == "Skyship Stalker"                                       # unsure in batch 01 (no cost example), covered now
     full = [n for n in names if pb.coverage(*_text(n), MANIFEST)[0] == pb.coverage(*_text(n), MANIFEST)[1]]
@@ -491,3 +499,32 @@ def test_batch_02_leaves_out_the_cards_batch_01_accepted_and_keeps_its_unsure_on
 def _text(name):
     r = next(r for r in iv.build_queue(OWN_ORACLE, NO_STORE, NO_OVERRIDES) if r["name"] == name)
     return r["oracleText"], r["name"], r["typeLine"]
+
+
+# ------------------------------------------------------------------ --covered-only
+
+def test_covered_only_returns_just_the_fully_covered_cards_and_never_pads():
+    every = pb.select(PRECONS, PRECON_ORACLE, MANIFEST, NO_STORE, NO_OVERRIDES, 1000)
+    only = pb.select(PRECONS, PRECON_ORACLE, MANIFEST, NO_STORE, NO_OVERRIDES, 1000, covered_only=True)
+    assert 0 < len(only) < len(every)
+    assert all(pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)[0]
+               == pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)[1] for r in only)
+    assert [r["oracleId"] for r in only] == [r["oracleId"] for r in every][:len(only)]
+
+
+def test_the_precon_batch_is_fully_covered_and_spans_several_kinds_of_ability():
+    rows = [json.loads(ln) for ln in (ROOT / "output" / "v06" / "batch-02-cards.txt").read_text(encoding="utf-8").splitlines()]
+    kinds = set()
+    for r in rows:
+        c, n = pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)
+        assert c == n, r["name"]
+        kinds |= pb.kinds_of(r["oracleText"], r["name"], r["typeLine"], MANIFEST)
+    assert len(kinds) >= 3, kinds
+
+
+def test_cli_covered_only(tmp_path, capsys):
+    out = tmp_path / "c.txt"
+    assert pb.main(["--decks", PRECONS, "--oracle", *PRECON_ORACLE, "--limit", "15", "--covered-only",
+                    "--store", NO_STORE, "--overrides", NO_OVERRIDES, "--out", str(out)]) == 0
+    n = len(out.read_text(encoding="utf-8").splitlines())
+    assert f"{n} cards ({n} fully expressible" in capsys.readouterr().out
