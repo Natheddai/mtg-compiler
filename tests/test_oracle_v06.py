@@ -558,3 +558,25 @@ def test_card_fields_come_after_layout_in_causes():
     o = _with(lambda m: m["v06"].update(cardFields=sorted(land(layout="normal"))))
     card = {"bogusField": 1, **land(layout="NORMAL")}
     assert o.check(card).causes == ("Vocabulary", "Structure")
+
+
+def _forbid(*matches):
+    return lambda m: m["v06"]["constraints"].append(
+        {"id": "testForbid", "scope": "card", "kind": "forbids", "if": list(matches), "then": []})
+
+
+def test_constraint_numbers_compare_by_decimal_value():
+    # C# Same/Scalar (0.3.3, F5): 2, 2.0 and 2E0 are one number.
+    o = _with(_forbid({"path": "power", "op": "eq", "value": 2.0}))
+    assert "Constraint" in o.check(creature(power=2)).causes
+    assert "Constraint" in o.check_json(json.dumps(creature(power=1)).replace('"power": 1', '"power": 2E0')).causes
+    assert "Constraint" not in o.check(creature(power=3)).causes
+
+
+def test_constraint_objects_compare_canonically():
+    # C# Same compares Canon: object key order does not matter.
+    o = _with(_forbid({"path": "abilities[*].effects[*].target", "op": "eq",
+                       "value": {"of": "player", "controller": "you"}}))
+    card = creature(activated([{"cost": "tap"}], {"node": "draw", "count": 1,
+                                                  "target": {"controller": "you", "of": "player"}}))
+    assert "Constraint" in o.check(card).causes
