@@ -238,7 +238,53 @@ def build_parser() -> argparse.ArgumentParser:
     k.add_argument("--schema", required=True)
     k.add_argument("--capabilities", default=None)
     k.set_defaults(func=cmd_check_card)
+    from .version import ENGINE_VERSION
+    pinned = f"capabilities-{ENGINE_VERSION}.json"
+    n = sub.add_parser("intake", help="judge a batch of externally translated v0.6 cards (docs/V06_INTAKE.md)")
+    n.add_argument("--in", dest="in_dir", required=True, help="directory of <oracleId>.json translation files")
+    n.add_argument("--batch", required=True, help="batch id; ids must sort in batch order")
+    n.add_argument("--out", default="output/v06")
+    n.add_argument("--schema", default="schema/card-dsl.v0.6.json")
+    n.add_argument("--capabilities", default=pinned)
+    n.add_argument("--oracle", nargs="+", default=None, help="oracle data files (default: the vendored ones)")
+    n.add_argument("--overrides", default="overrides")
+    n.add_argument("--reviews", default="reviews")
+    n.set_defaults(func=cmd_intake)
+    q = sub.add_parser("intake-queue", help="list cards still needing a v0.6 translation")
+    q.add_argument("--out", required=True)
+    q.add_argument("--store", default="output/v06/store")
+    q.add_argument("--oracle", nargs="+", default=None)
+    q.add_argument("--overrides", default="overrides")
+    q.add_argument("--limit", type=int, default=None)
+    q.set_defaults(func=cmd_intake_queue)
     return p
+
+
+def cmd_intake(args: argparse.Namespace) -> int:
+    import re
+    from .intake_v06 import DEFAULT_ORACLE, run_intake
+    from .validate import load_schema
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.batch):
+        print(f"fail: batch id {args.batch!r} must be [A-Za-z0-9._-]")
+        return 1
+    manifest = json.loads(Path(args.capabilities).read_text(encoding="utf-8"))
+    res = run_intake(args.in_dir, args.batch, args.out, schema=load_schema(args.schema), manifest=manifest,
+                     oracle_paths=args.oracle or DEFAULT_ORACLE, overrides_dir=args.overrides,
+                     reviews_dir=args.reviews)
+    print(f"batch {res['batch']}: {res['files']} files {res['counts']}")
+    return 0
+
+
+def cmd_intake_queue(args: argparse.Namespace) -> int:
+    from .intake_v06 import DEFAULT_ORACLE, build_queue
+    rows = build_queue(args.oracle or DEFAULT_ORACLE, args.store, args.overrides)
+    if args.limit is not None:
+        rows = rows[:args.limit]
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text("".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in rows),
+                              encoding="utf-8")
+    print(f"queued {len(rows)} cards -> {args.out}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

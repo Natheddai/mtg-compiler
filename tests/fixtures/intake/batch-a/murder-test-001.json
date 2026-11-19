@@ -1,0 +1,35 @@
+{
+  "card": {
+    "id": "murder",
+    "name": "Murder",
+    "oracleId": "murder-test-001",
+    "spell": {
+      "effects": [
+        {
+          "node": "destroy",
+          "target": {
+            "mode": "target",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      ],
+      "targets": "targetCreature"
+    },
+    "types": [
+      "Instant"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Murder",
+  "oracleId": "murder-test-001",
+  "oracleText": "Destroy target creature.",
+  "oracleTextSha256": "4450f881acf81db3f315d77019f00046464eb918f33660e720624cd8c9f9a605",
+  "translator": {
+    "model": "fixture",
+    "promptVersion": "fixture-1",
+    "tool": "hand"
+  }
+}

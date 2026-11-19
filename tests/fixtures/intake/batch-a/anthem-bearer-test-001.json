@@ -1,0 +1,43 @@
+{
+  "card": {
+    "abilities": [
+      {
+        "affected": {
+          "controller": "you",
+          "mode": "each",
+          "of": "permanent",
+          "other": true,
+          "types": [
+            "Creature"
+          ]
+        },
+        "duration": "whileSourceRemains",
+        "kind": "static",
+        "power": 1,
+        "static": "modifyPT",
+        "toughness": 1
+      }
+    ],
+    "id": "anthem_bearer",
+    "name": "Anthem Bearer",
+    "oracleId": "anthem-bearer-test-001",
+    "power": 2,
+    "subtypes": [
+      "Soldier"
+    ],
+    "toughness": 2,
+    "types": [
+      "Creature"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Anthem Bearer",
+  "oracleId": "anthem-bearer-test-001",
+  "oracleText": "Other creatures you control get +1/+1.",
+  "oracleTextSha256": "51a409183459ccfb4d2671d3bcf939a1266a125ddbf46a7ea601b8f0bccb5821",
+  "translator": {
+    "model": "fixture",
+    "promptVersion": "fixture-1",
+    "tool": "hand"
+  }
+}

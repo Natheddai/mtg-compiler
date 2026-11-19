@@ -1,0 +1,34 @@
+{
+  "card": {
+    "id": "cruel_edict_shape",
+    "name": "Cruel Edict Shape",
+    "oracleId": "cruel-001",
+    "spell": {
+      "effects": [
+        {
+          "amount": 2,
+          "node": "loseLife",
+          "target": {
+            "controller": "opponent",
+            "mode": "each",
+            "of": "player"
+          }
+        }
+      ],
+      "targets": "none"
+    },
+    "types": [
+      "Sorcery"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Cruel Edict Shape",
+  "oracleId": "cruel-001",
+  "oracleText": "Each opponent loses 2 life.",
+  "oracleTextSha256": "661f79b144b722339ddea22ae88828a82866979eb5874e9a1e3c245511ddefc1",
+  "translator": {
+    "model": "fixture",
+    "promptVersion": "fixture-1",
+    "tool": "hand"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "card": {
+    "id": "thrill_of_possibility",
+    "name": "Thrill of Possibility",
+    "oracleId": "1cb0610b-a731-42c2-b93f-0a29f63cebf4",
+    "spell": {
+      "effects": [
+        {
+          "count": 2,
+          "node": "draw",
+          "target": {
+            "controller": "you",
+            "of": "player"
+          }
+        }
+      ],
+      "targets": "none"
+    },
+    "types": [
+      "Instant"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Thrill of Possibility",
+  "oracleId": "1cb0610b-a731-42c2-b93f-0a29f63cebf4",
+  "oracleText": "As an additional cost to cast this spell, discard a card.\nDraw two cards.",
+  "oracleTextSha256": "be6c82d2ad1424ca059be6c864de656543aa343aa6e8b35b2cf9494bdaabfd28",
+  "translator": {
+    "model": "fixture",
+    "promptVersion": "fixture-1",
+    "tool": "hand"
+  }
+}

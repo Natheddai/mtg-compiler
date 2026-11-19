@@ -1,0 +1,33 @@
+{
+  "card": {
+    "id": "divination",
+    "name": "Divination",
+    "oracleId": "divination-test-001",
+    "spell": {
+      "effects": [
+        {
+          "count": 2,
+          "node": "draw",
+          "target": {
+            "controller": "you",
+            "of": "player"
+          }
+        }
+      ],
+      "targets": "none"
+    },
+    "types": [
+      "Sorcery"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Divination",
+  "oracleId": "divination-test-001",
+  "oracleText": "Draw two cards.",
+  "oracleTextSha256": "6fad500ac8bcb7545b9c91657704f68beb07f6b12e264edff0d07f3de3be9f36",
+  "translator": {
+    "model": "fixture",
+    "promptVersion": "fixture-1",
+    "tool": "hand"
+  }
+}

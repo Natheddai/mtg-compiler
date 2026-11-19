@@ -1,0 +1,33 @@
+{
+  "card": {
+    "id": "lightning_bolt",
+    "name": "Lightning Bolt",
+    "oracleId": "bolt-001",
+    "spell": {
+      "effects": [
+        {
+          "amount": 3,
+          "node": "damage",
+          "target": {
+            "mode": "target",
+            "of": "any"
+          }
+        }
+      ],
+      "targets": "targetAny"
+    },
+    "types": [
+      "Instant"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Lightning Bolt",
+  "oracleId": "bolt-001",
+  "oracleText": "Lightning Bolt deals 3 damage to any target.",
+  "oracleTextSha256": "1c8ec5180252d4d2258eec2c0312b6f3c86b101696246288422c2d46aaa5ff8b",
+  "translator": {
+    "model": "fixture",
+    "promptVersion": "fixture-1",
+    "tool": "hand"
+  }
+}
