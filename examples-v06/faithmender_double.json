@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "abilities": [
+        {
+          "duration": "indefinite",
+          "instead": {
+            "mode": "double",
+            "node": "gainLife"
+          },
+          "kind": "replacement",
+          "replaces": {
+            "event": "lifeGain",
+            "scope": "you"
+          }
+        }
+      ],
+      "id": "faithmender_double",
+      "manaCost": "{3}",
+      "name": "Faithmender Double",
+      "oracleId": "faithmender-double-test",
+      "power": 2,
+      "subtypes": [
+        "Test"
+      ],
+      "toughness": 2,
+      "types": [
+        "Creature"
+      ]
+    }
+  ]
+}

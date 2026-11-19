@@ -1,4 +1,8 @@
-"""Seeded random DSL v0.6 cards for the manifest-oracle cross-check corpus.
+"""Seeded random DSL v0.6-style cards for the manifest-oracle cross-check corpus.
+
+Files are stamped with the version of SCHEMA (0.8: engine 0.3.3 ruled the v0.6
+and v0.7 schemas defective, F1) and judged schema-first: a schema-invalid file
+is ``Structure`` (engine F3), whatever the manifest oracle alone would say.
 
 Every choice is drawn from the vendored manifest's tables (``v06`` plus the
 top-level vocabularies the oracle reads); nothing here names a constraint,
@@ -26,6 +30,7 @@ SEED = 20261115
 COUNT = 2000
 GOLDEN = ROOT / "tests" / "golden" / "oracle_v06_random.jsonl"
 META = ROOT / "tests" / "golden" / "oracle_v06_random.meta.json"
+SCHEMA = ROOT / "schema" / "card-dsl.v0.8.json"
 
 JUNK_WORDS = ["Artifact", "bogus", "Test", "targetPermanent", "eachArtifact", "pump"]
 
@@ -367,38 +372,50 @@ def manifest_path() -> Path:
     return ROOT / f"capabilities-{ENGINE_VERSION}.json"
 
 
+def stamp() -> str:
+    sys.path.insert(0, str(ROOT))
+    from mtg_compiler.version import schema_version_for
+    return schema_version_for(json.loads(SCHEMA.read_text(encoding="utf-8")))
+
+
 def generate(manifest: dict, seed: int = SEED, count: int = COUNT) -> list[dict]:
     g = Gen(manifest, seed)
-    return [{"schemaVersion": "0.6", "cards": [g.card(i)]} for i in range(count)]
+    v = stamp()
+    return [{"schemaVersion": v, "cards": [g.card(i)]} for i in range(count)]
 
 
 def build(manifest_file: Path | None = None) -> tuple[list[dict], dict]:
     sys.path.insert(0, str(ROOT))
-    from mtg_compiler.oracle_v06 import ManifestOracle
-    from mtg_compiler.validate import validate_against_schema
+    from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts
 
     mpath = manifest_file or manifest_path()
     manifest = json.loads(mpath.read_text(encoding="utf-8"))
-    schema = json.loads((ROOT / "schema" / "card-dsl.v0.6.json").read_text(encoding="utf-8"))
+    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     oracle = ManifestOracle(manifest)
     rows, causes, valid = [], collections.Counter(), collections.Counter()
+    masked = 0
     for n, f in enumerate(generate(manifest)):
         # Judge the file as committed (sorted keys), which is also what the engine
         # reads: an unknown-key failure is collected in document order, so the
         # in-memory insertion order can give a different `causes` order.
         f = json.loads(dump_rows([f]))
-        r = oracle.check_file(f)[0]
-        sv = validate_against_schema(f, schema) == []
+        sv, verdicts = schema_first_verdicts(oracle, f, schema)
+        r = verdicts[0]
         rows.append({"n": n, "file": f, "schemaValid": sv, "verdict": r.as_dict()})
         causes[r.cause or "supported"] += 1
         valid[f"schemaValid={sv} supported={r.supported}"] += 1
+        if not sv and oracle.check_file(f)[0].supported:
+            masked += 1  # the pre-0.3.3 bug: the manifest oracle alone says supported
     meta = {"seed": SEED, "count": COUNT, "generator": "tests/oracle_gen.py",
             "manifest": mpath.name,
             "manifestSha256": hashlib.sha256(mpath.read_bytes()).hexdigest(),
+            "schema": SCHEMA.name, "schemaSha256": hashlib.sha256(SCHEMA.read_bytes()).hexdigest(),
+            "order": "schema first: schemaValid=false gives Structure (engine 0.3.3 F3)",
             "verdicts": dict(sorted(causes.items())), "schemaVsOracle": dict(sorted(valid.items())),
+            "schemaInvalidOracleAloneSupported": masked,
             "engineVerdicts": None,
-            "note": "Compiler oracle verdicts only. The cross-check needs the engine loader's "
-                    "verdicts on these same files (engineVerdicts is null until then)."}
+            "note": "Compiler verdicts only (schema, then manifest oracle). The cross-check needs the engine "
+                    "loader's verdicts on these same files (engineVerdicts is null until then)."}
     return rows, meta
 
 

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "reflection_draw",
+      "oracleId": "reflection-test",
+      "name": "Reflection Draw",
+      "manaCost": "{3}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Test"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "draw",
+            "scope": "you"
+          },
+          "instead": {
+            "node": "draw",
+            "amount": 2
+          },
+          "duration": "indefinite"
+        }
+      ]
+    }
+  ]
+}

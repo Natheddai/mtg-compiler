@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "t_hum",
+      "oracleId": "t-hum",
+      "name": "Humility Hound",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Hound"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "keywords": [
+        "flying",
+        "ward"
+      ],
+      "abilities": [
+        {
+          "kind": "ward",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "removeAllAbilities",
+          "duration": "indefinite",
+          "affected": {
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        },
+        {
+          "kind": "static",
+          "static": "setPT",
+          "power": 1,
+          "toughness": 1,
+          "duration": "indefinite",
+          "affected": {
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

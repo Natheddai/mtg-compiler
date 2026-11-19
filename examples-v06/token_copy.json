@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "abilities": [],
+      "id": "token_copy",
+      "manaCost": "{2}{G}",
+      "name": "Token Copy",
+      "oracleId": "token-copy-test",
+      "spell": {
+        "effects": [
+          {
+            "node": "copyPermanent",
+            "target": {
+              "mode": "target",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            }
+          }
+        ],
+        "targets": "targetCreature"
+      },
+      "types": [
+        "Sorcery"
+      ]
+    }
+  ]
+}

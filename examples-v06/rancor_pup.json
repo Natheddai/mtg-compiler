@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "t_pup",
+      "oracleId": "t-pup",
+      "name": "Rancor Pup",
+      "manaCost": "{2}{G}",
+      "types": [
+        "Creature"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "power": 2,
+          "toughness": 0,
+          "duration": "indefinite",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "trample",
+          "duration": "indefinite",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 Heads: engine 0.3.3 (contract from mtg-engine d6bfe2f), compiler pinned to `capabilities-0.3.3.json`.
 Engine accepts DSL v0.1–v0.8; live emission stays v0.5 (schema v0.8 vendored; v0.7 not vendored).
+v0.6-style files (intake, oracle corpus) are stamped 0.8 and judged schema-first against
+`schema/card-dsl.v0.8.json`. `examples-v06/expected.json` is the engine's own verdicts (30/30 agree).
 Latest state: `git log -5` and `reports/`.
 Reviewer reads GitHub (repo, CI, `reports/`). Chat message after a slice:
 `pushed <SHA>, CI green, report in reports/`.

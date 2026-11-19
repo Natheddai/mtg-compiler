@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "fog_shield",
+      "oracleId": "fog-test",
+      "name": "Fog Shield",
+      "manaCost": "{3}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Test"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "damage",
+            "scope": "you"
+          },
+          "instead": {
+            "node": "preventDamage",
+            "amount": 3,
+            "target": "you"
+          },
+          "duration": "indefinite"
+        }
+      ]
+    }
+  ]
+}

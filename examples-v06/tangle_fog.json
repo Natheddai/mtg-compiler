@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "0.8",
+  "cards": [
+    {
+      "id": "tangle_fog",
+      "oracleId": "tangle-fog-test",
+      "name": "Tangle Fog",
+      "manaCost": "{1}{G}",
+      "types": [
+        "Instant"
+      ],
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "damage",
+            "scope": "you",
+            "damageScope": "combat"
+          },
+          "instead": {
+            "node": "preventDamage",
+            "amount": 5,
+            "target": "you"
+          },
+          "duration": "untilEndOfTurn"
+        }
+      ]
+    }
+  ]
+}

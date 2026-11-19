@@ -199,7 +199,8 @@ class ManifestOracle:
         return self.check(loads_strict(text), dsl)
 
     def check_file(self, doc: dict) -> list[Result]:
-        """Verdicts for a whole DSL file. A file stamped 0.6 or later (and listed
+        """Manifest verdicts for a whole DSL file, assuming it is schema-valid
+        (use ``schema_first_verdicts`` for the loader's full order). A file stamped 0.6 or later (and listed
         in dslAccepted) is in scope: the engine reads 0.6, 0.7 and 0.8 files with
         the same checker. An earlier file is lowered by the engine, and the
         lowering is not part of the manifest, so no verdict is given for it."""
@@ -784,6 +785,35 @@ class ManifestOracle:
                 violated = every and not all(_holds(m, obj) for m in _get(c, "then"))
             if violated:
                 self._bad("Constraint")
+
+
+STRUCTURE = Result(False, "Structure", ("Structure",))
+
+
+def schema_first_verdicts(oracle: ManifestOracle, doc: dict, schema: dict) -> tuple[bool, list[Result]]:
+    """The loader's order (engine 0.3.3, ruling 9be8fc7 F3): validate the file
+    against the schema of its own version first; a schema-invalid file gets
+    ``Structure`` for every card, because the oracle assumes schema-valid input
+    and its verdict on anything else means nothing. Returns (schemaValid, verdicts).
+
+    ``schema`` must be the stamp's own version (C6): a 0.6 file judged against
+    the v0.8 schema would fail on ``schemaVersion`` alone, so a mismatch raises.
+    """
+    from .validate import validate_against_schema
+    from .version import schema_version_for
+
+    stamp = doc.get("schemaVersion") if isinstance(doc, dict) else None
+    sv = schema_version_for(schema)
+    try:
+        same = dsl_tuple(str(stamp)) == dsl_tuple(sv)
+    except ValueError:
+        same = False
+    if not same:
+        raise OracleScopeError(f"schemaVersion {stamp!r} judged against the v{sv} schema")
+    if validate_against_schema(doc, schema):
+        cards = doc.get("cards")
+        return False, [STRUCTURE] * (len(cards) if isinstance(cards, list) else 1)
+    return True, oracle.check_file(doc)
 
 
 def _holds(m, root) -> bool:
