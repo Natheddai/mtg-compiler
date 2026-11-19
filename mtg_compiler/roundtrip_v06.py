@@ -1,0 +1,552 @@
+"""Round-trip for DSL v0.6 cards (docs/V06_INTAKE.md §4).
+
+Two outputs per card:
+- an English rendering, one phrase per DSL field, for the reviewer's sample;
+- a *qualifier inventory* (another, controller, target, types, numbers, ...)
+  built from the DSL fields and, independently, from the oracle text.
+
+A qualifier present on one side only is a **hard** mismatch: "another target
+creature" without `other: true` fails, and so does `other: true` on "target
+creature". Content words missing from the rendering are **soft** (a review note).
+
+The phrase tables below are keyed by manifest vocabulary (selector fields,
+effect nodes, cost kinds, condition kinds, static nodes). A name with no row is
+*unrenderable*, which is a hard mismatch, so a new manifest entry can never
+render as blank; ``tests/test_intake_v06.py`` checks every manifest name has a row.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+
+from .normalize import strip_reminder_text, substitute_tilde
+
+
+class Unrenderable(Exception):
+    pass
+
+
+# ------------------------------------------------------------------ number words
+
+_NUMBER_WORDS = {w: str(i) for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen "
+    "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+
+
+def _numbers(text: str) -> set[str]:
+    words = re.findall(r"[a-z]+|\d+", text.lower())
+    return {_NUMBER_WORDS.get(w, w) for w in words if w.isdigit() or w in _NUMBER_WORDS} - {"0"}
+
+
+# ------------------------------------------------------------------ selectors
+
+SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quantity", "other", "supertypes",
+                   "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone")
+_STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
+_OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
+_QTY = {"one": "one", "all": "all", "upTo": "up to", "exactly": "exactly"}
+
+
+def _types_words(xs):
+    return " or ".join(x.lower() for x in xs)
+
+
+def render_selector(s: dict) -> str:
+    for f in s:
+        if f not in SELECTOR_FIELDS:
+            raise Unrenderable(f"selector field {f!r}")
+    if s.get("self"):
+        return "~"
+    if "ref" in s:
+        return {"createdByPreviousEffect": "the created token",
+                "movedByPreviousEffect": "the moved card"}.get(s["ref"], f"<ref {s['ref']}>")
+    if s.get("relation") == "host":
+        noun = _types_words(s["types"]) if s.get("types") else "permanent"
+        return f"enchanted or equipped {noun}"
+    if "definition" in s:
+        return f"a {s['definition']} (definition)"
+    of = s.get("of", "any")
+    mode = s.get("mode")
+    if of == "player":
+        ctl = s.get("controller")
+        who = {"you": "you", "opponent": "opponent"}.get(ctl, "player")
+        if mode == "each":
+            return "each opponent" if who == "opponent" else ("each player" if who == "player" else "you")
+        if mode == "target":
+            return f"target {who}"
+        return who if who == "you" else f"a chosen {who}" if mode == "chosen" else f"an {who}" if who == "opponent" else f"a {who}"
+    if of == "any" and mode == "target":
+        return "any target"
+    words = []
+    if mode:
+        words.append({"target": "target", "each": "each", "chosen": "chosen"}[mode])
+    q = s.get("quantity")
+    if q:
+        words.append(_QTY.get(q.get("kind"), q.get("kind")) + (f" {q['n']}" if "n" in q else ""))
+    if s.get("other"):
+        words.append("another" if mode != "each" and not q else "other")
+    words += [x.lower() for x in s.get("supertypes", [])]
+    words += [x for x in s.get("state", [])]
+    words += [f"non{x.lower()}" for x in s.get("notTypes", [])]
+    words += [f"non-{x}" for x in s.get("notSubtypes", [])]
+    words += list(s.get("subtypes", []))
+    noun = _types_words(s["types"]) if s.get("types") else {"permanent": "permanent", "card": "card",
+                                                              "spell": "spell", "any": "object"}[of]
+    if s.get("types") and of in ("spell", "card"):
+        noun += f" {of}"
+    words.append(noun)
+    ctl = s.get("controller")
+    if ctl == "you":
+        words.append("you control")
+    elif ctl == "opponent":
+        words.append("an opponent controls")
+    for st in s.get("stats", []):
+        words.append(f"with {_STAT_WORD[st['stat']]} {st['value']} {_OP_WORD[st['op']]}".rstrip())
+    if "zone" in s:
+        words.append(f"in a {s['zone']}")
+    return " ".join(words)
+
+
+def selector_keys(s: dict) -> set[str]:
+    keys: set[str] = set()
+    if not isinstance(s, dict):
+        return keys
+    of = s.get("of")
+    if s.get("other"):
+        keys.add("another")
+    ctl = s.get("controller")
+    if of == "player":
+        if ctl == "opponent":
+            keys.add("opponent")
+    elif ctl == "you":
+        keys.add("ctl:you")
+    elif ctl == "opponent":
+        keys.add("ctl:opp")
+    if s.get("mode") == "target":
+        keys.add("target")
+        if of == "any":
+            keys.add("anytarget")
+    for t in s.get("types", []):
+        keys.add(f"type:{t.lower()}")
+    for t in s.get("subtypes", []):
+        keys.add(f"sub:{t}")
+    for t in s.get("notTypes", []) + s.get("notSubtypes", []):
+        keys.add(f"non:{t.lower()}")
+    for t in s.get("supertypes", []):
+        keys.add(f"super:{t.lower()}")
+    for st in s.get("state", []):
+        if st in ("tapped", "untapped"):
+            keys.add(st)
+    if (s.get("quantity") or {}).get("kind") == "upTo":
+        keys.add("upto")
+    for st in s.get("stats", []):
+        keys.add(f"stat:{st['stat']}{st['op']}{st['value']}")
+    if s.get("relation") == "host":
+        keys.add("host")
+    if s.get("zone") in ("graveyard", "hand", "library", "exile"):
+        keys.add(f"zone:{s['zone']}")
+    return keys
+
+
+# ------------------------------------------------------------------ amounts, costs, conditions
+
+def render_amount(a) -> str:
+    if isinstance(a, int) and not isinstance(a, bool):
+        return str(a)
+    if isinstance(a, dict):
+        k = a.get("kind")
+        if k == "fixed":
+            return str(a.get("n"))
+        if k == "x":
+            return "X"
+        if k == "count":
+            return f"the number of {render_selector(a.get('of', {}))}"
+        if k == "statOf":
+            return f"{a.get('stat', 'stat')} of {render_selector(a.get('of', {}))}"
+        raise Unrenderable(f"amount kind {k!r}")
+    raise Unrenderable(f"amount {a!r}")
+
+
+COSTS = {
+    "mana": lambda c: c.get("amount", ""),
+    "tap": lambda c: "{T}",
+    "untap": lambda c: "{Q}",
+    "sacrifice": lambda c: f"sacrifice {render_selector(c.get('selector', {}))}",
+    "discard": lambda c: f"discard {c.get('count', 1)} card" + ("s" if c.get("count", 1) != 1 else ""),
+    "payLife": lambda c: f"pay {c.get('amount')} life",
+    "removeCounters": lambda c: f"remove {c.get('count')} +1/+1 counter" + ("s" if c.get("count") != 1 else "") + " from ~",
+}
+
+CONDITIONS = {
+    "controls": lambda c: (f"you control at least {c['atLeast']} " if "atLeast" in c else "you control ")
+                          + render_selector(c.get("selector", {})),
+    "controlsCommander": lambda c: "you control your commander",
+    "opponents": lambda c: f"you have at least {c.get('atLeast')} opponents",
+    "selfState": lambda c: f"~ is {' and '.join(c.get('state', []))}",
+    "turn": lambda c: f"it's {c.get('whose')} turn",
+    "not": lambda c: f"not ({render_condition(c.get('of', {}))})",
+    "all": lambda c: " and ".join(render_condition(x) for x in c.get("of", [])),
+    "any": lambda c: " or ".join(render_condition(x) for x in c.get("of", [])),
+}
+
+
+def render_condition(c: dict) -> str:
+    k = c.get("condition")
+    if k not in CONDITIONS:
+        raise Unrenderable(f"condition {k!r}")
+    return CONDITIONS[k](c)
+
+
+def _condition_selectors(c) -> list[dict]:
+    if not isinstance(c, dict):
+        return []
+    out = [c["selector"]] if isinstance(c.get("selector"), dict) else []
+    of = c.get("of")
+    for x in (of if isinstance(of, list) else [of] if isinstance(of, dict) else []):
+        out += _condition_selectors(x)
+    return out
+
+
+# ------------------------------------------------------------------ effects
+
+def _cnt(n, noun):
+    n = render_amount(n)
+    return f"a {noun}" if n == "1" else f"{n} {noun}s"
+
+
+EFFECTS = {
+    "draw": lambda e: f"{render_selector(e['target'])} draws {_cnt(e.get('count', 1), 'card')}",
+    "destroy": lambda e: f"destroy {render_selector(e['target'])}",
+    "destroyAll": lambda e: f"destroy all {render_selector(e['target'])}",
+    "damage": lambda e: f"~ deals {render_amount(e['amount'])} damage to {render_selector(e['target'])}",
+    "gainLife": lambda e: f"{render_selector(e['target'])} gains {render_amount(e['amount'])} life",
+    "loseLife": lambda e: f"{render_selector(e['target'])} loses {render_amount(e['amount'])} life",
+    "counter": lambda e: f"counter {render_selector(e['target'])}",
+    "addMana": lambda e: f"add {{{e.get('color')}}}",
+    "createToken": lambda e: (f"{render_selector(e['target'])} creates "
+                              f"{_cnt(e.get('count', 1), '')}".rstrip()
+                              + f" {e.get('power')}/{e.get('toughness')} "
+                              + " ".join(list(e.get("subtypes", [])) + [t.lower() for t in e.get("types", [])])
+                              + f" token named {e.get('name')}"
+                              + (" with " + " and ".join(k.replace('_', ' ') for k in e["keywords"])
+                                 if e.get("keywords") else "")),
+    "addCounters": lambda e: f"put {render_amount(e['count'])} {'+1/+1' if e.get('kind') == 'p1p1' else e.get('kind')} "
+                             f"counter(s) on {render_selector(e['target'])}",
+    "moveZone": lambda e: f"put {render_selector(e['target'])} into {e.get('destination')}",
+    "preventDamage": lambda e: f"prevent the next {render_amount(e['amount'])} damage to {render_selector(e['target'])}",
+    "copyPermanent": lambda e: f"~ enters as a copy of {render_selector(e['target'])}",
+    "copySpell": lambda e: f"copy {render_selector(e['target'])}"
+                           + (" and you may choose new targets" if e.get("newTargets") == "choose" else ""),
+    "attach": lambda e: f"attach {render_selector(e['attachment'])} to {render_selector(e['to'])}",
+    "unattach": lambda e: f"unattach {render_selector(e['attachment'])}",
+    "enterTapped": lambda e: "~ enters tapped",
+    "enterWithCounters": lambda e: f"~ enters with {render_amount(e['count'])} +1/+1 counter(s)",
+    "skip": lambda e: "skip that event",
+}
+
+_DEST_ZONE = {"graveyard": "graveyard", "hand": "hand", "exile": "exile", "libraryTop": "library",
+              "libraryBottom": "library"}
+
+
+def render_effect(e: dict) -> str:
+    n = e.get("node")
+    if n not in EFFECTS:
+        raise Unrenderable(f"effect node {n!r}")
+    return EFFECTS[n](e)
+
+
+# ------------------------------------------------------------------ abilities
+
+STATICS = {
+    "modifyPT": lambda a: f"{_signed(a.get('power'))}/{_signed(a.get('toughness'))}",
+    "setPT": lambda a: f"base power and toughness {a.get('power')}/{a.get('toughness')}",
+    "definePT": lambda a: f"power {a.get('power')} and toughness {a.get('toughness')}",
+    "grantKeyword": lambda a: f"has {str(a.get('keyword', '')).replace('_', ' ')}",
+    "removeKeyword": lambda a: f"loses {str(a.get('keyword', '')).replace('_', ' ')}",
+    "removeAllAbilities": lambda a: "loses all abilities",
+    "changeTypes": lambda a: "is " + " ".join(list(a.get("addSubtypes", [])) + [t.lower() for t in a.get("addTypes", [])])
+                             + (" and loses " + " ".join([t.lower() for t in a.get("removeTypes", [])]
+                                                         + list(a.get("removeSubtypes", [])))
+                                if a.get("removeTypes") or a.get("removeSubtypes") else ""),
+    "changeColors": lambda a: "is " + "/".join(a.get("colors", [])),
+    "setController": lambda a: f"{a.get('player', 'you')} control(s) it",
+}
+
+_DURATION = {"untilEndOfTurn": " until end of turn", "indefinite": "", "whileSourceRemains": "",
+             "asLongAs": " for as long as"}
+_TRIGGERS = {"attacks": "attacks", "dealsDamage": "deals damage", "dies": "dies", "draw": "draws a card",
+             "endStep": "end step", "entersBattlefield": "enters", "leavesBattlefield": "leaves the battlefield",
+             "upkeep": "upkeep"}
+
+
+def _signed(n):
+    return f"+{n}" if isinstance(n, int) and n >= 0 else str(n)
+
+
+def render_ability(a: dict) -> str:
+    k = a.get("kind")
+    if k == "keyword":
+        return str(a.get("keyword", "")).replace("_", " ")
+    if k == "ward":
+        return "ward " + ", ".join(COSTS[c["cost"]](c) if c.get("cost") in COSTS else "?" for c in a.get("costs", []))
+    if k == "replacement":
+        return "replacement: " + json.dumps({x: a[x] for x in sorted(a) if x != "kind"}, sort_keys=True)
+    if k == "static":
+        node = a.get("static")
+        if node not in STATICS:
+            raise Unrenderable(f"static node {node!r}")
+        text = f"{render_selector(a['affected'])} {STATICS[node](a)}{_DURATION.get(a.get('duration'), '')}"
+        if "while" in a:
+            text += f" {render_condition(a['while'])}" if a.get("duration") == "asLongAs" else f" while {render_condition(a['while'])}"
+        return text
+    if k == "triggered":
+        t = a.get("trigger", {})
+        on = t.get("on")
+        if on not in _TRIGGERS:
+            raise Unrenderable(f"trigger {on!r}")
+        src = render_selector(t.get("source", {}))
+        head = (f"at the beginning of {'each' if src in ('object',) else 'your' if src == 'you' else 'the'} {_TRIGGERS[on]}"
+                if on in ("upkeep", "endStep") else f"whenever {src} {_TRIGGERS[on]}")
+        if "interveningIf" in a:
+            head += f", if {render_condition(a['interveningIf'])}"
+        body = ", then ".join(render_effect(e) for e in a.get("effects", []))
+        return f"{head}, {body}"
+    if k == "activated":
+        costs = []
+        for c in a.get("costs", []):
+            if c.get("cost") not in COSTS:
+                raise Unrenderable(f"cost {c.get('cost')!r}")
+            costs.append(COSTS[c["cost"]](c))
+        tail = []
+        if a.get("timing") == "sorcery":
+            tail.append("activate only as a sorcery")
+        if a.get("limit") == "oncePerTurn":
+            tail.append("activate only once each turn")
+        if a.get("zone") == "hand":
+            tail.append("activate only from your hand")
+        if "activateIf" in a:
+            tail.append(f"activate only if {render_condition(a['activateIf'])}")
+        text = ", ".join(costs) + ": " + ", then ".join(render_effect(e) for e in a.get("effects", []))
+        return text + ("" if not tail else ". " + ". ".join(tail))
+    if k == "spell":
+        return render_spell(a)
+    raise Unrenderable(f"ability kind {k!r}")
+
+
+def render_spell(sp: dict) -> str:
+    return ", then ".join(render_effect(e) for e in sp.get("effects", []))
+
+
+# ------------------------------------------------------------------ DSL inventory
+
+def _walk_keys(o, keys: set[str]) -> None:
+    """Qualifiers carried anywhere in an ability/spell body."""
+    if isinstance(o, dict):
+        node = o.get("node")
+        if node == "moveZone" and o.get("destination") in _DEST_ZONE:
+            keys.add(f"zone:{_DEST_ZONE[o['destination']]}")
+        if node == "enterTapped":
+            keys.add("tapped")
+        if node == "createToken":
+            keys.update(f"type:{t.lower()}" for t in o.get("types", []))
+            keys.update(f"sub:{t}" for t in o.get("subtypes", []))
+            keys.update(f"kw:{k}" for k in o.get("keywords", []))
+        if o.get("static") in ("grantKeyword", "removeKeyword") and o.get("keyword"):
+            keys.add(f"kw:{o['keyword']}")
+        if o.get("static") == "changeTypes":
+            for f in ("addTypes", "removeTypes"):
+                keys.update(f"type:{t.lower()}" for t in o.get(f, []))
+            for f in ("addSubtypes", "removeSubtypes"):
+                keys.update(f"sub:{t}" for t in o.get(f, []))
+        if o.get("zone") == "hand" and o.get("kind") == "activated":
+            keys.add("zone:hand")
+        if "except" in o and isinstance(o["except"], dict):
+            keys.update(f"kw:{k}" for k in o["except"].get("keywords", []))
+            keys.update(f"type:{t.lower()}" for t in o["except"].get("types", []))
+        for name, v in o.items():
+            if name in ("target", "source", "affected", "selector", "attachment", "to") and isinstance(v, dict) \
+                    and ("of" in v or "self" in v or "relation" in v or "ref" in v or "definition" in v):
+                keys.update(selector_keys(v))
+            _walk_keys(v, keys)
+    elif isinstance(o, list):
+        for x in o:
+            _walk_keys(x, keys)
+
+
+def unit_keys(body: dict) -> set[str]:
+    keys: set[str] = set()
+    _walk_keys(body, keys)
+    return keys
+
+
+# ------------------------------------------------------------------ oracle inventory
+
+class Vocabulary:
+    """Words the oracle-side extraction looks for, read from the manifest."""
+
+    def __init__(self, manifest: dict):
+        v = manifest["v06"]
+        sel_types = v["selector"]["fields"]["types"].get("values") or []
+        self.types = sorted({t.lower() for t in list(manifest["cardTypes"]) + list(sel_types)})
+        self.subtypes = sorted(v["subtypes"])
+        self.keywords = sorted(manifest["keywords"])
+        self.normalize = dict(v.get("subtypeNormalize", {}))
+
+
+_SELF_REF = re.compile(r"\b[Tt]his (creature|land|artifact|enchantment|permanent|spell|card)\b")
+
+
+def oracle_clean(text: str, name: str, normalize: dict | None = None) -> str:
+    """Reminder text dropped, the card's own name and "this creature"-style
+    self-references (current Oracle templating) replaced by ~."""
+    t = _SELF_REF.sub("~", substitute_tilde(strip_reminder_text(text), name))
+    for a, b in (normalize or {}).items():
+        t = t.replace(a, b)
+    return t
+
+
+_STAT_RE = re.compile(r"\b(power|toughness|mana value) (\d+) or (less|greater)\b")
+_STAT_EQ_RE = re.compile(r"\bwith (power|toughness|mana value) (\d+)\b(?! or)")
+
+
+def oracle_keys(text: str, vocab: Vocabulary) -> set[str]:
+    """Qualifier inventory of already-cleaned oracle text (one line or the whole card)."""
+    keys: set[str] = set()
+    low = text.lower()
+    if re.search(r"\b(another|other)\b", low):
+        keys.add("another")
+    if re.search(r"\byou control\b", low):
+        keys.add("ctl:you")
+    opp_ctl = re.compile(r"\b(an opponent|your opponents|opponents?) controls?\b")
+    if opp_ctl.search(low):
+        keys.add("ctl:opp")
+    if re.search(r"\bopponents?\b", opp_ctl.sub("", low)):
+        keys.add("opponent")
+    if re.search(r"\btarget\b", low):
+        keys.add("target")
+    if "any target" in low:
+        keys.add("anytarget")
+    for t in vocab.types:
+        if re.search(rf"\b{re.escape(t)}s?\b", low):
+            keys.add(f"type:{t}")
+    for s in vocab.subtypes:
+        if re.search(rf"\b{re.escape(s)}(s|es)?\b", text):
+            keys.add(f"sub:{s}")
+    for m in re.finditer(r"\bnon-?([a-z]+)\b", low):
+        keys.add(f"non:{m.group(1)}")
+    for sup in ("legendary", "basic"):
+        if re.search(rf"\b{sup}\b", low):
+            keys.add(f"super:{sup}")
+    for st in ("tapped", "untapped"):
+        if re.search(rf"\b{st}\b", low):
+            keys.add(st)
+    if "up to" in low:
+        keys.add("upto")
+    if re.search(r"\b(enchanted|equipped) (creature|permanent|land)\b", low):
+        keys.add("host")
+    for m in _STAT_RE.finditer(low):
+        keys.add(f"stat:{m.group(1).replace('mana value', 'manaValue')}{'<=' if m.group(3) == 'less' else '>='}{m.group(2)}")
+    for m in _STAT_EQ_RE.finditer(low):
+        keys.add(f"stat:{m.group(1).replace('mana value', 'manaValue')}={m.group(2)}")
+    for z, rx in (("graveyard", r"\bgraveyards?\b"), ("hand", r"\bhands?\b"), ("library", r"\blibrar(y|ies)\b"),
+                  ("exile", r"\bexiled?\b|\bexiles\b")):
+        if re.search(rx, low):
+            keys.add(f"zone:{z}")
+    for k in vocab.keywords:
+        words = k.replace("cant_", "can't ").replace("_", " ")
+        if re.search(rf"\b{re.escape(words)}\b", low):
+            keys.add(f"kw:{k}")
+    return keys
+
+
+def _is_keyword_line(line: str, vocab: Vocabulary) -> bool:
+    parts = [p.strip().lower() for p in line.split(",") if p.strip()]
+    words = [k.replace("cant_", "can't ").replace("_", " ") for k in vocab.keywords]
+    return bool(parts) and all(any(p == w or p.startswith(w + " ") for w in words) for p in parts)
+
+
+# ------------------------------------------------------------------ comparison
+
+SOFT_WORDS = ("draw", "destroy", "counter", "life", "damage", "token", "add", "exile", "gain", "lose",
+              "sacrifice", "discard", "return", "copy", "attach", "prevent", "create")
+
+
+def roundtrip(card: dict, oracle_text: str, vocab: Vocabulary) -> dict:
+    """{rendered, hard: [..], soft: [..], perCardFallback: bool}."""
+    name = card.get("name", "~")
+    text = oracle_clean(oracle_text, name, vocab.normalize)
+    hard: list[str] = []
+    units: list[tuple[str, dict, str]] = []  # (rendered, body, label)
+    keyword_units: list[str] = [str(k) for k in card.get("keywords", [])]
+    try:
+        for i, a in enumerate(card.get("abilities", []) or []):
+            if a.get("kind") in ("keyword", "ward"):
+                keyword_units.append(render_ability(a))
+                continue
+            units.append((render_ability(a), a, f"ability {i}"))
+        if isinstance(card.get("spell"), dict):
+            units.append((render_spell(card["spell"]), card["spell"], "spell"))
+    except Unrenderable as e:
+        return {"rendered": "", "hard": [f"unrenderable {e}"], "soft": [], "perCardFallback": False}
+    rendered = "\n".join([", ".join(keyword_units)] if keyword_units else []) \
+        + ("\n" if keyword_units and units else "") + "\n".join(r for r, _, _ in units)
+
+    lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
+    kw_lines = [ln for ln in lines if _is_keyword_line(ln, vocab)]
+    body_lines = [ln for ln in lines if ln not in kw_lines]
+
+    # Keywords compare at card level.
+    kw_dsl = {f"kw:{k.lower().replace('-', '_')}" for k in card.get("keywords", []) if isinstance(k, str)}
+    kw_dsl |= {"kw:ward" for a in card.get("abilities", []) or [] if a.get("kind") == "ward"}
+    kw_or = set().union(*(oracle_keys(ln, vocab) for ln in kw_lines)) if kw_lines else set()
+    kw_or = {k for k in kw_or if k.startswith("kw:")}
+    for k in sorted(kw_or - kw_dsl):
+        hard.append(f"{k}: keyword line only")
+    for k in sorted(kw_dsl - kw_or - _unit_kw(units)):
+        hard.append(f"{k}: DSL keywords only")
+    kw_nums = set().union(*(_numbers(ln) for ln in kw_lines)) if kw_lines else set()
+    kw_render_nums = _numbers(", ".join(keyword_units))
+    for n in sorted(kw_nums - kw_render_nums):
+        hard.append(f"number {n}: keyword line only")
+
+    fallback = not (len(body_lines) == len(units) and not (card.get("spell") and card.get("abilities")
+                                                             and len(units) > 1))
+    pairs = list(zip(body_lines, units)) if not fallback else [(" ".join(body_lines), ("\n".join(r for r, _, _ in units),
+                                                                                       {"_": [b for _, b, _ in units]},
+                                                                                       "card"))]
+    for oline, (r, body, label) in pairs:
+        o_keys = {k for k in oracle_keys(oline, vocab) if not k.startswith("kw:")}
+        d_keys = {k for k in unit_keys(body) if not k.startswith("kw:")}
+        o_kw = {k for k in oracle_keys(oline, vocab) if k.startswith("kw:")}
+        d_kw = {k for k in unit_keys(body) if k.startswith("kw:")}
+        where = "card" if fallback else label
+        for k in sorted(o_keys - d_keys):
+            hard.append(f"{k}: oracle only ({where})")
+        for k in sorted(d_keys - o_keys):
+            hard.append(f"{k}: DSL only ({where})")
+        for k in sorted(o_kw - d_kw):
+            hard.append(f"{k}: oracle only ({where})")
+        for k in sorted(d_kw - o_kw):
+            hard.append(f"{k}: DSL only ({where})")
+        o_nums, r_nums = _numbers(oline), _numbers(r)
+        for n in sorted(o_nums - r_nums):
+            hard.append(f"number {n}: oracle only ({where})")
+        for n in sorted(r_nums - o_nums - {"1"}):
+            hard.append(f"number {n}: DSL only ({where})")
+    o_words = set(re.findall(r"[a-z]+", " ".join(body_lines).lower()))
+    r_words = set(re.findall(r"[a-z]+", rendered.lower()))
+    soft = []
+    def has(words, w):
+        return any(re.fullmatch(rf"{w}(s|es|ed|d|ing)?", x) for x in words)
+    for w in SOFT_WORDS:
+        if has(o_words, w) and not has(r_words, w):
+            soft.append(f"'{w}' not rendered")
+    return {"rendered": rendered, "hard": hard, "soft": soft, "perCardFallback": fallback}
+
+
+def _unit_kw(units) -> set[str]:
+    out: set[str] = set()
+    for _, body, _ in units:
+        out |= {k for k in unit_keys(body) if k.startswith("kw:")}
+    return out

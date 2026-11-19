@@ -1,6 +1,7 @@
 # v0.6 intake: externally translated cards (design)
 
-Status: design only (ruling repin-0.3.1, commit 3). Nothing here is built yet.
+Status: built (`mtg_compiler/intake_v06.py`, `roundtrip_v06.py`; CLI `intake`, `intake-queue`), ruling intake-build.
+All outputs are **provisional** until the engine's verdicts on the oracle cross-check corpus are vendored and agree 2,000/2,000.
 
 Externally translated cards are v0.6 card JSON written by a free external AI
 (Perchance) from oracle text. This document describes the gate those files pass
@@ -25,9 +26,9 @@ output/v06/queue.jsonl  ─────────►│ Perchance: prompt + ca
                                                            ▼
                                    input → schema → oracle → round-trip → status
                                                            │
-                                   output/v06/intake.json  (one row per file)
-                                   output/v06/cards/       (accepted only)
-                                   output/v06/sample-<batch>.md (for the reviewer)
+                                   output/v06/batches/<batch>.json  (one row per file)
+                                   output/v06/store/<oracleTextSha256>.json  (accepted only)
+                                   output/v06/sample-<batch>.md  (for the reviewer)
 ```
 
 The compiler never calls Perchance. The queue file is produced offline. The
@@ -67,7 +68,8 @@ Path: `data/translations/v06/<oracleId>.json`, using the Scryfall `oracle_id`.
 - `card` is one v0.6 card object. The intake wraps it as
   `{"schemaVersion": "0.6", "cards": [card]}`, so the stamp never comes from
   the translator (C6). `card.oracleId` must equal the file's `oracleId`.
-- Instead of `card`, a translator may return `"unparseable": {"reason": "…"}`.
+- Instead of `card`, a translator may return `"unsure": "<reason>"` (the form the
+  Perchance job asks for) or `"unparseable": {"reason": "…"}`.
   That is recorded as a translator verdict, never accepted, and the card stays in the queue
   for a later prompt version.
 - `translator` is provenance: it is recorded and is not part of the verdict. The
@@ -81,7 +83,7 @@ file plus the vendored oracle data, schema and manifest.
 
 | # | Step | Fails as | Notes |
 |---|------|----------|-------|
-| 0 | **Input**: file parses (strict JSON: no NaN/Infinity, no duplicate keys), `format` known, `oracleId` in the oracle data, ids agree, hash matches | `failed-validation` (`input` / `stale`) | Stale files go back to the queue. |
+| 0 | **Input**: file parses (strict JSON: no NaN/Infinity, no duplicate keys), `format` known, `oracleId` in the oracle data, file named `<oracleId>.json`, ids agree, hash matches | `failed-validation` (`input` / `stale`) | Stale files go back to the queue. A wrong hash next to the *current* `oracleText` is a copy error (`input`), not `stale`. |
 | 1 | **v0.6 schema** (`schema/card-dsl.v0.6.json`, draft 2020-12) | `failed-validation` (`schema`) | Shape and closed enums. The oracle does not check card-level keys (`bogusField`, a missing `name`), so this step must run first. See finding F1 below. |
 | 2 | **Semantic checks** (`validate.semantic_checks`, extended to v0.6 fields) | `failed-validation` (`semantic`) | Creature P/T present, mana cost parses, and similar. |
 | 3 | **Oracle support** (`mtg_compiler/oracle_v06.py`) | `unsupported(<cause>)` | `cause` is the manifest's rank (Structure … Unimplemented). `causes` is recorded in full. |
@@ -199,6 +201,7 @@ and the user commits the reply as `reviews/v06-<batch>.json`.
 | `round-trip-mismatch` | loadable, but it does not say what the oracle text says | no |
 | `translator-unparseable` | Perchance declined | no |
 | `rejected-by-review` / `accepted-pending-review` | human sampling (§6) | no |
+| `overridden` | `overrides/<oracleId>.json` exists (§8) | no (the override ships) |
 
 The ruling lists four statuses; the last three rows are proposed additions. `stale` is kept as a sub-reason of
 `failed-validation` rather than a fifth top-level status, but it is counted

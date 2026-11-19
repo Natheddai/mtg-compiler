@@ -1,0 +1,35 @@
+{
+  "card": {
+    "id": "wrath_of_god",
+    "name": "Wrath of God",
+    "oracleId": "wrath-001",
+    "spell": {
+      "effects": [
+        {
+          "node": "destroyAll",
+          "target": {
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      ],
+      "targets": "none"
+    },
+    "types": [
+      "Sorcery"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Wrath of God",
+  "oracleId": "wrath-001",
+  "oracleText": "Destroy all creatures.",
+  "oracleTextSha256": "fd4a790cd3a16482604c4ca155f30aebccf5210d690f1a4ddcff908fd61a205a",
+  "translator": {
+    "model": "fixture",
+    "promptVersion": "fixture-1",
+    "tool": "hand"
+  }
+}

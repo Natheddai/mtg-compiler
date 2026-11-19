@@ -1,0 +1,32 @@
+{
+  "card": {
+    "id": "counterspell",
+    "name": "Counterspell",
+    "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5",
+    "spell": {
+      "effects": [
+        {
+          "node": "counter",
+          "target": {
+            "mode": "target",
+            "of": "spell"
+          }
+        }
+      ],
+      "targets": "targetSpell"
+    },
+    "types": [
+      "Instant"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Counterspell",
+  "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5",
+  "oracleText": "Counter target spell.",
+  "oracleTextSha256": "6e7e3fa9bb231a1c1910cd956dc7e5c91bb22e9705b39ed61a2ebd23201950e4",
+  "translator": {
+    "model": "fixture",
+    "promptVersion": "fixture-1",
+    "tool": "hand"
+  }
+}
