@@ -472,6 +472,15 @@ SOFT_WORDS = ("draw", "destroy", "counter", "life", "damage", "token", "add", "e
               "sacrifice", "discard", "return", "copy", "attach", "prevent", "create")
 
 
+# Oracle phrases the DSL must carry or the card is wrong (ruling 2026-11-19, F7). A phrase is
+# added only when a batch shows a real miss, each with a test and a negative. The renderer
+# never emits these, so a card whose oracle text has one is a hard mismatch until the
+# renderer learns the construct. {reason label: regex over the lower-cased oracle text}.
+HARD_PHRASES = {
+    "additional cost": r"\badditional costs?\b",
+}
+
+
 def roundtrip(card: dict, oracle_text: str, vocab: Vocabulary) -> dict:
     """{rendered, hard: [..], soft: [..], perCardFallback: bool}."""
     name = card.get("name", "~")
@@ -534,6 +543,9 @@ def roundtrip(card: dict, oracle_text: str, vocab: Vocabulary) -> dict:
             hard.append(f"number {n}: oracle only ({where})")
         for n in sorted(r_nums - o_nums - {"1"}):
             hard.append(f"number {n}: DSL only ({where})")
+    for label, pat in HARD_PHRASES.items():
+        if re.search(pat, " ".join(body_lines).lower()) and not re.search(pat, rendered.lower()):
+            hard.append(f"phrase '{label}': oracle only")
     o_words = set(re.findall(r"[a-z]+", " ".join(body_lines).lower()))
     r_words = set(re.findall(r"[a-z]+", rendered.lower()))
     soft = []
