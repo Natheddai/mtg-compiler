@@ -78,3 +78,28 @@ def test_vocabulary_section_is_generated_from_the_vendored_manifest():
 
 def test_unsure_rule_is_stated():
     assert 'If unsure, output `{"unsure": "<reason>"}` for that card' in DOC
+
+
+def _since_versions(node):
+    if isinstance(node, dict):
+        if isinstance(node.get("since"), str):
+            yield node["since"]
+        for v in node.values():
+            yield from _since_versions(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _since_versions(v)
+
+
+def test_intake_stamp_covers_every_since_entry_the_vocabulary_lists():
+    # Ruling f4bff80 finding 4: perchance_vocab.py ignores `since`, so the job
+    # lists pump/grantKeyword/gainControl and addMana amount/orColors (since 0.7).
+    # That is right only while the intake stamps at least the newest `since`;
+    # below it the intake would reject what the job tells the translator to write.
+    from mtg_compiler.cli import build_parser
+    from mtg_compiler.version import dsl_at_least, schema_version_for
+    args = build_parser().parse_args(["intake", "--in", "x", "--batch", "b"])
+    stamp = schema_version_for(load_schema(ROOT / args.schema))
+    since = sorted(set(_since_versions(MANIFEST["v06"])))
+    assert since, "no since entries: this guard is moot, revisit it"
+    assert all(dsl_at_least(stamp, v) for v in since), (stamp, since)
