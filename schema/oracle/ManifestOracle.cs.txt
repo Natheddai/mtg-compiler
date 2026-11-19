@@ -4,6 +4,11 @@
 // It only parses the manifest JSON text it is given. If the oracle accepts a card the loader rejects, the manifest
 // over-promises; if it rejects a card the loader accepts, the manifest under-reports. Either fails the grid.
 //
+// INPUT CONTRACT (0.3.3, ruling 9be8fc7 F3): the card is assumed SCHEMA-VALID. Validate it against the JSON schema its file
+// stamps first; on schema-invalid input this oracle's verdict is meaningless (it may say supported, e.g. for
+// {"kind":"spell"} inside `abilities`, which the schema rejects). The loader never accepts such a card.
+// Every comparison is on decoded JSON values, never raw text ("\u0070layer" is "player", F5).
+//
 // The same source ships in contract/oracle/ManifestOracle.cs.txt as documentation for the compiler to port. Constraints are
 // DATA (closed grammar: implies / forbids over {path, op, value}); this file contains no constraint names.
 using System;
@@ -32,9 +37,13 @@ public sealed class ManifestOracle
 
     private ManifestOracle(ManifestOracle proto) { M = proto.M; V = proto.V; Ranks = proto.Ranks; wordOf = proto.wordOf; }
 
-    public Result Check(string cardJson)
+    private int minor = 6;
+    /// <summary>0.3.2: an entry (node or field) carrying "since" exists only in files of that schema version or later.</summary>
+    private bool InVersion(JsonElement spec) => !Prop(spec, "since", out var sv) || int.Parse(sv.GetString()!.Split('.')[1]) <= minor;
+
+    public Result Check(string cardJson, string version = "0.6")
     {
-        var o = new ManifestOracle(this);
+        var o = new ManifestOracle(this) { minor = int.Parse(version.Split('.')[1]) };
         o.BuildWords();
         using var d = JsonDocument.Parse(cardJson);
         o.Card(d.RootElement);
@@ -85,10 +94,12 @@ public sealed class ManifestOracle
         foreach (var k in Strings(c, "keywords", false) ?? new()) if (!Has(M.GetProperty("keywords"), k.ToLowerInvariant().Replace("-", "_"))) Bad("Vocabulary");
         if (Prop(c, "layout", out var lay))
         {
+            // exact match (the schema enum is case-sensitive)
             if (lay.ValueKind != JsonValueKind.String) Bad("Structure");
-            else if (!M.GetProperty("layouts").EnumerateArray().Any(x => string.Equals(x.GetString(), lay.GetString(), StringComparison.OrdinalIgnoreCase)))
-                Bad(M.GetProperty("layoutsDefinedNotImplemented").EnumerateArray().Any(x => string.Equals(x.GetString(), lay.GetString(), StringComparison.OrdinalIgnoreCase)) || string.Equals(lay.GetString(), "normal", StringComparison.OrdinalIgnoreCase) ? "Unimplemented" : "Vocabulary");
+            else if (!Has(M.GetProperty("layouts"), lay.GetString()!))
+                Bad(Has(M.GetProperty("layoutsDefinedNotImplemented"), lay.GetString()!) ? "Unimplemented" : "Vocabulary");
         }
+        foreach (var p in c.EnumerateObject()) if (!Has(V.GetProperty("cardFields"), p.Name)) Bad("Structure"); // unknown card key
         foreach (var k in M.GetProperty("unsupportedCardKeys").EnumerateArray()) if (Prop(c, k.GetString()!, out _)) Bad("Unimplemented");
         Constraints("card", c);
         int wards = 0;
@@ -167,9 +178,10 @@ public sealed class ManifestOracle
 
     private void Fields(JsonElement obj, JsonElement specs, string kind, string? condPos, JsonElement owner, string? skip)
     {
-        foreach (var p in obj.EnumerateObject()) if (p.Name != skip && !specs.TryGetProperty(p.Name, out _)) Bad("Structure");
+        foreach (var p in obj.EnumerateObject()) if (p.Name != skip && (!specs.TryGetProperty(p.Name, out var ps) || !InVersion(ps))) Bad("Structure");
         foreach (var s in specs.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
         {
+            if (!InVersion(s.Value)) continue;
             if (!obj.TryGetProperty(s.Name, out var v)) { if (Flag(s.Value, "required")) Bad("Structure"); continue; }
             Value(s.Name, s.Value, v, kind, condPos, obj);
         }
@@ -318,8 +330,16 @@ public sealed class ManifestOracle
             if (e.EnumerateArray().All(x => x.ValueKind is JsonValueKind.String or JsonValueKind.Number)) items.Sort(StringComparer.Ordinal);
             return "[" + string.Join(",", items) + "]";
         }
-        return e.GetRawText();
+        return Scalar(e);
     }
+
+    // A scalar by its decoded value, never its raw text: "\u0070layer" is "player" (ruling 9be8fc7 F5).
+    private static string Scalar(JsonElement e) => e.ValueKind switch
+    {
+        JsonValueKind.String => JsonSerializer.Serialize(e.GetString()),
+        JsonValueKind.Number => e.TryGetDecimal(out var d) ? d.ToString("G29", System.Globalization.CultureInfo.InvariantCulture) : e.GetDouble().ToString("R", System.Globalization.CultureInfo.InvariantCulture),
+        _ => e.GetRawText(),
+    };
 
     // ---------------------------------------------------------------- amount / costs / conditions
     private void Amount(JsonElement v, JsonElement spec, int? min)
@@ -390,7 +410,8 @@ public sealed class ManifestOracle
         int count = v.GetArrayLength();
         if (count == 0) { Bad("Structure"); return; }
         if (count > ak.GetProperty("maxEffects").GetInt32()) Bad("Constraint");
-        else if (count != ak.GetProperty("implementedEffects").GetInt32()) Bad("Unimplemented");
+        else if (Prop(ak, "implementedEffectsMax", out var emx) ? count > emx.GetInt32() : count != ak.GetProperty("implementedEffects").GetInt32()) Bad("Unimplemented");
+        int targeted = 0;
         string? spellTargets = Str(owner, "targets");
         string? costKind = null;
         if (kind == "activated" && Prop(owner, "costs", out var cs) && cs.ValueKind == JsonValueKind.Array && cs.GetArrayLength() == 1) costKind = Str(cs[0], "cost");
@@ -399,20 +420,19 @@ public sealed class ManifestOracle
             if (e.ValueKind != JsonValueKind.Object) { Bad("Structure"); continue; }
             var node = Str(e, "node");
             if (node == null) { Bad("Structure"); continue; }
-            if (!V.GetProperty("effects").TryGetProperty(node, out var en)) { Bad("Vocabulary"); continue; }
+            if (!V.GetProperty("effects").TryGetProperty(node, out var en) || !InVersion(en)) { Bad("Vocabulary"); continue; }
             if (!Has(ak.GetProperty("effects"), node)) { Bad("Slot"); continue; }
             int before = bad.Count; lastWord = null;
             Fields(e, en.GetProperty("slots"), kind, null, e, "node");
             if (!Has(ak.GetProperty("effectsImplemented"), node)) { Bad("Unimplemented"); continue; }
             if (bad.Count != before || lastWord == null) continue;
             string w = lastWord;
+            if (w.StartsWith("target", StringComparison.Ordinal) && Prop(ak, "maxTargetedEffects", out var mt) && ++targeted > mt.GetInt32()) Bad("Unimplemented");
             bool shape = kind switch
             {
                 "spell" => M.GetProperty("spellTriples").EnumerateArray().Any(t => Str(t, "node") == node && Str(t, "target") == w && Str(t, "targets") == (spellTargets ?? "none")),
                 "triggered" => V.GetProperty("triggerShapes").TryGetProperty(node, out var ws) && Has(ws, w),
-                "activated" => node == "addMana"
-                    ? costKind != null && M.GetProperty("activatedShapes").EnumerateArray().Any(a => Str(a, "cost") == costKind && Str(a, "node") == node && Str(a, "target") == w)
-                    : V.GetProperty("activatedTargets").TryGetProperty(node, out var aws) && Has(aws, w),
+                "activated" => V.GetProperty("activatedTargets").TryGetProperty(node, out var aws) && Has(aws, w),
                 _ => true,
             };
             if (!shape) Bad("Constraint");
@@ -446,7 +466,7 @@ public sealed class ManifestOracle
         }
     }
 
-    private static bool Same(JsonElement a, JsonElement b) => a.ValueKind == b.ValueKind && (a.ValueKind is JsonValueKind.True or JsonValueKind.False || a.GetRawText() == b.GetRawText());
+    private static bool Same(JsonElement a, JsonElement b) => a.ValueKind == b.ValueKind && (a.ValueKind is JsonValueKind.True or JsonValueKind.False || Canon(a) == Canon(b));
 
     private static List<JsonElement> Walk(JsonElement root, string path)
     {
