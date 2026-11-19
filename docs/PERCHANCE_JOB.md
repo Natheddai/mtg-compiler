@@ -1,14 +1,15 @@
 # Perchance translation job: oracle text → Card DSL v0.6-style card (stamped 0.8 by the intake)
 
-<!-- For the user: paste this whole file into Perchance, then paste the card list
-(lines from `python -m mtg_compiler.cli intake-queue --out queue.jsonl --limit 20`)
-after the line "CARD LIST". Save the model's whole answer as one text file, then run
-`python -m mtg_compiler.cli intake-split --text answer.txt --out data/translations/v06/<batch>`
-(one file per FILE block; it rejects a block with no header or a repeated card, naming the
-block, and writes nothing), then
-`python -m mtg_compiler.cli intake --in data/translations/v06/<batch> --batch <batch>`.
-The examples below are checked by tests/test_perchance_job.py; the vocabulary
-section is generated (see its header). -->
+<!-- Steps for the user (batch 01; use 02, 03… for later batches):
+1. Paste this whole file into Perchance, then paste output/v06/batch-01-cards.txt after the line "CARD LIST".
+2. Save the whole answer as answer.txt.
+3. `python -m mtg_compiler.cli intake-split --text answer.txt --out data/translations/v06/01`
+4. `python -m mtg_compiler.cli intake --in data/translations/v06/01 --batch 01`
+5. `python tools/perchance_roundtrip.py make --batch 01`, then paste output/v06/perchance-01.txt into a new Perchance chat.
+6. Save its answer as check.txt.
+7. `python tools/perchance_roundtrip.py read --batch 01 check.txt`
+8. Send output/v06/sample-01.md to the reviewer.
+Make a new card list with `python tools/perchance_batch.py --out output/v06/batch-02-cards.txt`. -->
 
 You translate Magic: The Gathering cards into JSON. A strict program checks every
 answer and throws away anything that is not exactly right, so **copying the rules
