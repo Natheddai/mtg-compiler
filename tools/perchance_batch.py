@@ -44,12 +44,28 @@ _TARGET = {"any target": "targetAny", "target creature": "targetCreature", "targ
            "target opponent": "targetOpponent", "each opponent": "eachOpponent", "each player": "eachPlayer",
            "you": "you"}
 _TARGET_RX = "|".join(sorted(map(re.escape, _TARGET), key=len, reverse=True))
-_MANA = r"(?:\{[wubrgc]\})+"
 _SELF = {"~": "self", "target creature": "targetCreature"}
 
 
-def _effect(s: str, keywords: set[str]) -> tuple[str, str] | None:
+def _add_mana(s: str, manifest: dict) -> bool:
+    """"Add {C}{C}" (one colour, ``amount``) or "Add {R} or {G}" (``orColors``) when the manifest's
+    addMana slots carry them. Two different colours at once ("Add {R}{G}") fit no slot."""
+    slots = manifest["v06"]["effects"]["addMana"]["slots"]
+    colors = {c.lower() for c in slots["color"]["values"]}
+    m = re.fullmatch(r"add ((?:\{[wubrgc]\})+)", s)
+    if m:
+        syms = re.findall(r"\{(.)\}", m.group(1))
+        return len(set(syms)) == 1 and syms[0] in colors and (len(syms) == 1 or "amount" in slots)
+    m = re.fullmatch(r"add (\{[wubrgc]\}(?: or \{[wubrgc]\})+)", s)
+    if m:
+        syms = re.findall(r"\{(.)\}", m.group(1))
+        return "orColors" in slots and set(syms) <= colors
+    return False
+
+
+def _effect(s: str, manifest: dict) -> tuple[str, str] | None:
     """(node, target word) for one oracle sentence (lower-case, no final period), or None."""
+    keywords = set(manifest["keywords"])
     m = re.fullmatch(rf"(?:you )?draws? {_N} cards?", s)
     if m:
         return "draw", "you"
@@ -69,7 +85,7 @@ def _effect(s: str, keywords: set[str]) -> tuple[str, str] | None:
         return "counter", "targetSpell"
     if re.fullmatch(rf"create {_N} [^.]*tokens?\b.*", s):
         return "createToken", "you"
-    if re.fullmatch(rf"add {_MANA}(?: or {_MANA})*|add one mana of any color", s):
+    if _add_mana(s, manifest):
         return "addMana", "you"
     m = re.fullmatch(r"(~|target creature) gets? [+-]\d+/[+-]\d+ until end of turn", s)
     if m:
@@ -84,10 +100,10 @@ def _effect(s: str, keywords: set[str]) -> tuple[str, str] | None:
     return None
 
 
-def _effects(rest: str, keywords: set[str]) -> list[tuple[str, str]] | None:
+def _effects(rest: str, manifest: dict) -> list[tuple[str, str]] | None:
     out = []
     for sent in re.split(r"\.\s+", rest.strip().rstrip(".")):
-        e = _effect(sent.strip(), keywords)
+        e = _effect(sent.strip(), manifest)
         if e is None:
             return None
         out.append(e)
@@ -117,7 +133,7 @@ def _line_kind(line: str, spell: bool, manifest: dict, vocab: Vocabulary) -> str
         ev = m.group(1)
         event = "entersBattlefield" if ev.startswith("enters") else _EVENT.get(ev, "endStep")
         tk = kinds["triggered"]
-        effs = _effects(m.group(2), kws)
+        effs = _effects(m.group(2), manifest)
         shapes = v06["triggerShapes"]
         if (event in manifest["triggerEvents"] and effs and len(effs) <= _max_effects(tk)
                 and all(n in tk["effectsImplemented"] and t in shapes.get(n, []) for n, t in effs)):
@@ -131,7 +147,7 @@ def _line_kind(line: str, spell: bool, manifest: dict, vocab: Vocabulary) -> str
         if not all((c == "{t}" and "tap" in implemented) or
                    (re.fullmatch(r"(?:\{[0-9wubrgcx]\})+", c) and "mana" in implemented) for c in toks):
             return None
-        effs = _effects(eff, kws)
+        effs = _effects(eff, manifest)
         if not effs or len(effs) > _max_effects(ak):
             return None
         if sum(t.startswith("target") for _, t in effs) > ak.get("maxTargetedEffects", len(effs)):
@@ -150,7 +166,7 @@ def _line_kind(line: str, spell: bool, manifest: dict, vocab: Vocabulary) -> str
         return "static"
     if spell:
         sk = kinds["spell"]
-        effs = _effects(low, kws)
+        effs = _effects(low, manifest)
         triples = {(t["node"], t["target"]) for t in manifest["spellTriples"]}
         if (effs and len(effs) <= _max_effects(sk)
                 and all(n in sk["effectsImplemented"] and (n, t) in triples for n, t in effs)):
