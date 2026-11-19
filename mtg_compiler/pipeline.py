@@ -321,6 +321,19 @@ def _finalise(card: dict, oid: str, name: str, norm: dict,
             "reasons": review_note, "missing": [], "card": card, "via": via}
 
 
+def bracket_fields(scry: dict) -> dict:
+    """Commander-bracket inputs carried from bulk data into per-card metadata
+    (output index), never into the DSL (C2: the schema is the engine's).
+    A field missing from the bulk data is null, never guessed."""
+    leg = scry.get("legalities")
+    return {
+        "cmc": scry.get("cmc"),
+        "commanderLegality": leg.get("commander") if isinstance(leg, dict) else None,
+        "edhrecRank": scry.get("edhrec_rank"),
+        "gameChanger": scry.get("game_changer"),
+    }
+
+
 def run_compiler(
     bulk_cards: list[dict],
     schema: dict,
@@ -347,6 +360,7 @@ def run_compiler(
     for scry in sorted(deduped, key=lambda c: (c.get("name", ""), c.get("oracle_id", ""))):
         try:
             results.append(compile_one(scry, schema, caps, overrides, cache_dir, llm_api_fn))
+            results[-1]["bracket"] = bracket_fields(scry)
         except Exception as exc:  # noqa: BLE001 - any crash is a compiler bug
             # C4: a compiler bug is its own fact, counted apart from invalid
             # cards (failed-validation). The card is blocked, the run goes on,
@@ -355,7 +369,8 @@ def run_compiler(
                 "oracleId": scry.get("oracle_id", ""), "name": scry.get("name", ""),
                 "status": "compiler-error",
                 "reasons": [f"compiler error: {type(exc).__name__}: {exc}"],
-                "missing": [], "card": None, "via": "compiler-error"})
+                "missing": [], "card": None, "via": "compiler-error",
+                "bracket": bracket_fields(scry)})
 
     # Coverage totals (overall; decklist subset computed by oracle id or name).
     def tally(rows: list[dict]) -> dict:
@@ -454,6 +469,8 @@ def write_outputs(
     for r in sorted(run["results"], key=lambda x: (x.get("name", ""), x["oracleId"])):
         entry: dict = {"oracleId": r["oracleId"], "name": r.get("name", ""),
                        "status": r["status"], "reasons": r.get("reasons", [])}
+        if "bracket" in r:
+            entry["bracket"] = r["bracket"]
         if r["status"] in ("compiled", "compiled-but-engine-unsupported") and r.get("card"):
             cid = r["card"]["id"]
             entry["id"] = cid
