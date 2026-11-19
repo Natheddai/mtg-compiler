@@ -43,7 +43,24 @@ def out(tmp_path):
     d = tmp_path / "v06"
     iv.run_intake(BATCH_A, BATCH, d, schema=SCHEMA, manifest=MANIFEST, oracle_paths=ORACLE,
                   overrides_dir=None, reviews_dir=None)
+    # Intake marks every card of a first batch with both reasons. Leave only the one the
+    # pre-screen does not act on, so the tests below see no kept cards unless they add one.
+    set_reasons(d, {r["oracleId"]: [PROMPT_REASON] for r in report(d)["rows"]})
     return d
+
+
+PROMPT_REASON = "new prompt version 'fixture-1'"
+SHAPE_REASON = "first accepted card of shape spell/draw/you"
+SOFT_REASON = "soft round-trip divergence"
+FALLBACK_REASON = "per-card round-trip fallback"
+
+
+def set_reasons(out, reasons, batch=BATCH):
+    rep = report(out, batch)
+    for r in rep["rows"]:
+        if r["oracleId"] in reasons:
+            r["alwaysSampled"] = reasons[r["oracleId"]]
+    (out / "batches" / f"{batch}.json").write_text(json.dumps(rep), encoding="utf-8")
 
 
 def report(out, batch=BATCH):
@@ -308,7 +325,7 @@ def sections(md):
     for ln in md.splitlines():
         if ln.startswith("# "):
             continue
-        m = re.match(r"^## (Flagged|Audit)\b", ln)
+        m = re.match(r"^## (Flagged|Kept|Audit)\b", ln)
         if m:
             sec = m.group(1)
         m = re.match(r"^### \d+\. .* — `(.+)`$", ln)
@@ -374,6 +391,87 @@ def test_read_is_byte_stable(out, tmp_path):
     read(out, text, tmp_path)
     assert (out / f"sample-{BATCH}.md").read_bytes() == first
     assert str(tmp_path).encode() not in first
+
+
+# ------------------------------------------------------------------ cards intake already wants read
+
+def test_a_new_shape_card_is_kept_whatever_perchance_answers(out, tmp_path):
+    ids = pool_ids(out)
+    set_reasons(out, {ids[3]: [SHAPE_REASON, PROMPT_REASON]})
+    res = read(out, answer(ids), tmp_path)
+    md = (out / f"sample-{BATCH}.md").read_text(encoding="utf-8")
+    assert sections(md)[0] == ("Kept", ids[3])
+    assert res["kept"] == [ids[3]] and res["flags"][ids[3]] is None
+    card = md.split(f"`{ids[3]}`", 1)[1].split("\n### ", 1)[0]
+    assert SHAPE_REASON in card                  # marked with its intake reason
+    assert PROMPT_REASON not in card             # not with the one that is dropped
+
+
+def test_a_soft_divergence_card_is_kept_whatever_perchance_answers(out, tmp_path):
+    ids = pool_ids(out)
+    set_reasons(out, {ids[0]: [SOFT_REASON]})
+    res = read(out, answer(ids), tmp_path)
+    assert res["kept"] == [ids[0]]
+    md = (out / f"sample-{BATCH}.md").read_text(encoding="utf-8")
+    assert sections(md)[0] == ("Kept", ids[0]) and SOFT_REASON in md
+
+
+def test_a_new_prompt_version_alone_keeps_nothing(out, tmp_path):
+    ids = pool_ids(out)                           # the fixture gives every card only that reason
+    res = read(out, answer(ids), tmp_path)
+    assert res["kept"] == []
+    md = (out / f"sample-{BATCH}.md").read_text(encoding="utf-8")
+    assert {g[0] for g in sections(md)} == {"Audit"} and PROMPT_REASON not in md
+
+
+def test_a_per_card_fallback_alone_keeps_nothing(out, tmp_path):
+    ids = pool_ids(out)                           # ruled: only new shape and soft divergence are kept
+    set_reasons(out, {ids[0]: [FALLBACK_REASON]})
+    assert read(out, answer(ids), tmp_path)["kept"] == []
+
+
+def test_a_kept_card_that_is_also_flagged_is_shown_once_under_flagged_with_both(out, tmp_path):
+    ids = pool_ids(out)
+    set_reasons(out, {ids[2]: [SHAPE_REASON]})
+    res = read(out, answer(ids, **{ids[2]: "drops the draw"}), tmp_path)
+    md = (out / f"sample-{BATCH}.md").read_text(encoding="utf-8")
+    assert [g for g in sections(md) if g[1] == ids[2]] == [("Flagged", ids[2])]
+    card = md.split(f"`{ids[2]}`", 1)[1].split("\n### ", 1)[0]
+    assert "drops the draw" in card and SHAPE_REASON in card
+    assert res["kept"] == []                      # kept lists only the cards that are not already flagged
+
+
+def test_the_section_order_is_flagged_then_kept_then_audit(out, tmp_path):
+    ids = pool_ids(out)
+    set_reasons(out, {ids[5]: [SOFT_REASON], ids[1]: [SHAPE_REASON]})
+    read(out, answer(ids, **{ids[7]: "differs"}), tmp_path)
+    got = sections((out / f"sample-{BATCH}.md").read_text(encoding="utf-8"))
+    assert [g[0] for g in got] == ["Flagged", "Kept", "Kept"] + ["Audit"] * 5
+    assert [g[1] for g in got[:3]] == [ids[7], ids[1], ids[5]]
+
+
+def test_kept_cards_are_not_audit_candidates(out, tmp_path):
+    ids = pool_ids(out)
+    set_reasons(out, {i: [SHAPE_REASON] for i in ids[:3]})
+    res = read(out, answer(ids), tmp_path)
+    assert res["kept"] == ids[:3]
+    assert not set(res["audit"]) & set(ids[:3])
+    assert len(res["audit"]) == 5 and set(res["audit"]) == set(ids[3:])   # all that remain
+
+
+def test_audit_stays_stable_when_a_kept_card_is_flagged_instead(out, tmp_path):
+    ids = pool_ids(out)
+    set_reasons(out, {ids[0]: [SHAPE_REASON]})
+    base = read(out, answer(ids), tmp_path)["audit"]
+    assert read(out, answer(ids, **{ids[0]: "differs"}), tmp_path)["audit"] == base
+
+
+def test_the_summary_counts_kept_cards(out, tmp_path):
+    ids = pool_ids(out)
+    set_reasons(out, {ids[0]: [SHAPE_REASON]})
+    read(out, answer(ids, **{ids[1]: "differs"}), tmp_path)
+    md = (out / f"sample-{BATCH}.md").read_text(encoding="utf-8")
+    assert "Flagged: 1." in md and "Kept by intake: 1." in md and "Unflagged: 7." in md and "Audit: 5 of 6." in md
 
 
 # ------------------------------------------------------------------ the pre-screen never gates

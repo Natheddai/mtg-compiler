@@ -213,9 +213,13 @@ translation dropped (`tools/perchance_roundtrip.py`):
    the batch are listed and ignored.
 
 The pre-screen only decides what is read. It never changes a status, the batch
-report or the store, and the hard round-trip gate of §4 is unchanged. Note that
-`read` replaces the sample file intake wrote, so the always-sampled cards that
-Perchance answers `none` for are not shown unless the audit picks them.
+report or the store, and the hard round-trip gate of §4 is unchanged.
+
+`read` replaces the sample file intake wrote. Cards intake always samples for a
+**new shape** or a **soft divergence** stay in the read list whatever Perchance
+answers, under "Kept by intake" and marked with that reason; they are not audit
+candidates. "New prompt version" does not keep a card (every card of a first
+batch has it; the audit covers that risk).
 
 ## 7. Statuses
 
