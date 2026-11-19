@@ -16,7 +16,8 @@ engine implements for that kind of ability (``v06.abilityKinds``,
 from the manifest only (C3). The tool itself only knows how a handful of oracle
 phrasings map to those entries, so a card it calls uncovered may still be
 expressible. This is a heuristic for picking a useful first batch; intake is the
-judge. Cards whose every line is covered come first, varied by the kinds of
+judge. A card whose type line has a word the manifest does not list (an Artifact, a Snow land, an
+unknown subtype) covers nothing. Cards whose every line is covered come first, varied by the kinds of
 ability they use, then the rest, closest to covered first. Offline (C1).
 """
 
@@ -161,10 +162,37 @@ def _lines(text: str, name: str, manifest: dict, vocab: Vocabulary) -> list[str]
     return [ln.strip() for ln in oracle_clean(text, name, vocab.normalize).split("\n") if ln.strip()]
 
 
+def types_ok(type_line: str, manifest: dict) -> bool:
+    """Every word of the type line is one the manifest lists: card types (``cardTypes``) and
+    supertypes (``supertypes``) before the dash, subtypes (``v06.subtypes``, after
+    ``v06.subtypeNormalize``) after it. A card with any other word, such as Artifact or Snow,
+    cannot be loaded, whatever its text says."""
+    if " // " in type_line:
+        return False                      # faces: not a single-face card
+    left, dash, right = type_line.partition(" — ")
+    words = left.split()
+    card_types, supertypes = set(manifest["cardTypes"]), set(manifest["supertypes"])
+    if not any(w in card_types for w in words) or any(w not in card_types | supertypes for w in words):
+        return False
+    if not dash:
+        return True
+    for a, b in manifest["v06"].get("subtypeNormalize", {}).items():
+        right = right.replace(a, b)
+    known = set(manifest["v06"]["subtypes"])
+    sub = right.split()
+    reach = [True] + [False] * len(sub)            # reach[i]: sub[:i] splits into known subtypes
+    for i in range(1, len(sub) + 1):
+        reach[i] = any(reach[j] and " ".join(sub[j:i]) in known for j in range(max(0, i - 4), i))
+    return bool(sub) and reach[-1]
+
+
 def _analyse(text: str, name: str, type_line: str, manifest: dict) -> list[str | None]:
     vocab = Vocabulary(manifest)
     spell = any(t in type_line.lower() for t in ("instant", "sorcery"))
-    return [_line_kind(ln, spell, manifest, vocab) for ln in _lines(text, name, manifest, vocab)]
+    lines = _lines(text, name, manifest, vocab)
+    if not types_ok(type_line, manifest):
+        return [None] * len(lines)
+    return [_line_kind(ln, spell, manifest, vocab) for ln in lines]
 
 
 def coverage(text: str, name: str, type_line: str, manifest: dict) -> tuple[int, int]:
