@@ -1,7 +1,8 @@
 # Compiler handoff
 
-Heads: engine 0.3.1 (commit 9ccc12a), compiler pinned to `capabilities-0.3.1.json`.
-Engine accepts DSL v0.1–v0.6; live emission stays v0.5 (schema v0.6 vendored, not emitted). Latest state: `git log -5` and `reports/`.
+Heads: engine 0.3.3 (contract from mtg-engine d6bfe2f), compiler pinned to `capabilities-0.3.3.json`.
+Engine accepts DSL v0.1–v0.8; live emission stays v0.5 (schema v0.8 vendored; v0.7 not vendored).
+Latest state: `git log -5` and `reports/`.
 Reviewer reads GitHub (repo, CI, `reports/`). Chat message after a slice:
 `pushed <SHA>, CI green, report in reports/`.
 

@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.1",
+  "engine": "0.3.3",
   "schema": "0.5",
   "statuses": {
     "adamant-golem-test-001": "compiled",

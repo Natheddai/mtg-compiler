@@ -223,7 +223,7 @@ EFFECTS = {
     "gainLife": lambda e: f"{render_selector(e['target'])} gains {render_amount(e['amount'])} life",
     "loseLife": lambda e: f"{render_selector(e['target'])} loses {render_amount(e['amount'])} life",
     "counter": lambda e: f"counter {render_selector(e['target'])}",
-    "addMana": lambda e: f"add {{{e.get('color')}}}",
+    "addMana": lambda e: _render_add_mana(e),
     "createToken": lambda e: (f"{render_selector(e['target'])} creates "
                               f"{_cnt(e.get('count', 1), '')}".rstrip()
                               + f" {e.get('power')}/{e.get('toughness')} "
@@ -243,7 +243,26 @@ EFFECTS = {
     "enterTapped": lambda e: "~ enters tapped",
     "enterWithCounters": lambda e: f"~ enters with {render_amount(e['count'])} +1/+1 counter(s)",
     "skip": lambda e: "skip that event",
+    # since 0.7 (engine 0.3.2): resolution-created effects; duration defaults to untilEndOfTurn
+    "pump": lambda e: f"{render_selector(e['target'])} gets {_signed(e.get('power'))}/{_signed(e.get('toughness'))}"
+                      + _effect_duration(e),
+    "grantKeyword": lambda e: f"{render_selector(e['target'])} gains {str(e.get('keyword', '')).replace('_', ' ')}"
+                              + _effect_duration(e),
+    "gainControl": lambda e: f"gain control of {render_selector(e['target'])}" + _effect_duration(e),
 }
+
+
+def _effect_duration(e: dict) -> str:
+    return "" if e.get("duration") == "indefinite" else " until end of turn"
+
+
+def _render_add_mana(e: dict) -> str:
+    colors = [e.get("color")] + list(e.get("orColors", []))
+    n = e.get("amount", 1)
+    if len(colors) == 1:
+        return "add " + f"{{{colors[0]}}}" * (n if isinstance(n, int) and n > 0 else 1)
+    choice = " or ".join(f"{{{c}}}" for c in colors)
+    return f"add {choice}" if n == 1 else f"add {n} mana, each {choice}"
 
 _DEST_ZONE = {"graveyard": "graveyard", "hand": "hand", "exile": "exile", "libraryTop": "library",
               "libraryBottom": "library"}
@@ -352,7 +371,7 @@ def _walk_keys(o, keys: set[str]) -> None:
             keys.update(f"type:{t.lower()}" for t in o.get("types", []))
             keys.update(f"sub:{t}" for t in o.get("subtypes", []))
             keys.update(f"kw:{k}" for k in o.get("keywords", []))
-        if o.get("static") in ("grantKeyword", "removeKeyword") and o.get("keyword"):
+        if (o.get("static") in ("grantKeyword", "removeKeyword") or node == "grantKeyword") and o.get("keyword"):
             keys.add(f"kw:{o['keyword']}")
         if o.get("static") == "changeTypes":
             for f in ("addTypes", "removeTypes"):
