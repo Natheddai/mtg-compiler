@@ -1,6 +1,6 @@
 """v0.6 intake (ruling intake-build, commit 1): one test per status, each with a
 negative, plus byte stability, the store, review rules, the sample cap and the
-round-trip phrase tables. Fixtures: tests/fixtures/intake/batch-a (9 real cards
+round-trip phrase tables. Fixtures: tests/fixtures/intake/batch-a (8 real cards
 from the vendored oracle data, hand-translated)."""
 
 import copy
@@ -30,8 +30,9 @@ ORACLE = [str(ROOT / p) for p in iv.DEFAULT_ORACLE]
 INDEX = iv.load_oracle_index(ORACLE)
 JUDGE = iv.Judge(INDEX, SCHEMA, MANIFEST, None)
 VOCAB = Vocabulary(MANIFEST)
+F7_DIR = ROOT / "tests" / "fixtures" / "intake" / "f7"
 FIXTURES = {json.loads(p.read_text(encoding="utf-8"))["name"]: json.loads(p.read_text(encoding="utf-8"))
-            for p in sorted(BATCH_A.glob("*.json"))}
+            for p in sorted(list(BATCH_A.glob("*.json")) + list(F7_DIR.glob("*.json")))}
 
 
 def judge(doc, name=None, judge_=JUDGE):
@@ -48,8 +49,9 @@ def fx(name):
 def run(tmp_path, in_dir, batch="t1", **kw):
     kw.setdefault("overrides_dir", None)
     kw.setdefault("reviews_dir", None)
+    kw.setdefault("oracle_paths", ORACLE)
     out = tmp_path / "out"
-    res = iv.run_intake(in_dir, batch, out, schema=SCHEMA, manifest=MANIFEST, oracle_paths=ORACLE, **kw)
+    res = iv.run_intake(in_dir, batch, out, schema=SCHEMA, manifest=MANIFEST, **kw)
     return out, res
 
 
@@ -68,9 +70,9 @@ def tree_digest(d: Path) -> dict:
 
 def test_fixture_batch_all_accepted(tmp_path):
     out, res = run(tmp_path, BATCH_A)
-    assert res["counts"] == {"accepted": 9}
+    assert res["counts"] == {"accepted": 8}
     store = sorted((out / "store").glob("*.json"))
-    assert len(store) == 9
+    assert len(store) == 8
     for p in store:
         e = json.loads(p.read_text(encoding="utf-8"))
         assert e["provisional"] is True and p.stem == e["oracleTextSha256"] == INDEX[e["oracleId"]]["sha"]
@@ -99,7 +101,7 @@ def test_a_failing_card_leaves_the_store(tmp_path):
     write_batch(d, [murder])
     out, res = run(tmp_path, d)
     assert not (out / "store" / f"{sha}.json").exists()
-    assert res["counts"]["accepted"] == 8
+    assert res["counts"]["accepted"] == 7
 
 
 def test_cli_intake_matches_run_intake(tmp_path, capsys):
@@ -107,7 +109,7 @@ def test_cli_intake_matches_run_intake(tmp_path, capsys):
     rc = main(["intake", "--in", str(BATCH_A), "--batch", "t1", "--out", str(out), "--overrides", str(tmp_path / "none"),
                "--reviews", str(tmp_path / "none"), "--capabilities", str(ROOT / f"capabilities-{ENGINE_VERSION}.json"),
                "--schema", str(ROOT / "schema" / "card-dsl.v0.6.json"), "--oracle", *ORACLE])
-    assert rc == 0 and "'accepted': 9" in capsys.readouterr().out
+    assert rc == 0 and "'accepted': 8" in capsys.readouterr().out
     ref, _ = run(tmp_path / "ref", BATCH_A)
     assert tree_digest(out) == tree_digest(ref)
 
@@ -239,15 +241,49 @@ def test_hard_round_trip_mismatch_number():
     assert {"number 3: oracle only (spell)", "number 2: DSL only (spell)"} <= set(r["reasons"])
 
 
-def test_soft_divergence_is_a_note_and_always_sampled(tmp_path):
+def test_hard_phrase_additional_cost_blocks_a_dropped_cost():
+    # F7: Thrill of Possibility translated as just "draw two" used to be accepted with a
+    # soft note. v0.6 has no additional-cost construct, so the phrase can never render.
     r = judge(fx("Thrill of Possibility"))
+    assert r["status"] == "round-trip-mismatch"
+    assert r["reasons"] == ["phrase 'additional cost': oracle only"]
+
+
+def test_hard_phrase_does_not_over_match():
+    card = fx("Divination")["card"]
+    assert roundtrip(card, "Draw two cards.", VOCAB)["hard"] == []
+    # "additional" in another sense, and "cost" alone, are not the phrase
+    assert roundtrip(card, "Draw two cards. You may reveal an additional card.", VOCAB)["hard"] == []
+    assert roundtrip(card, "Draw two cards. This costs less.", VOCAB)["hard"] == []
+    assert roundtrip(card, "As an additional cost to cast this spell, discard a card.\nDraw two cards.",
+                     VOCAB)["hard"] == ["phrase 'additional cost': oracle only"]
+    assert roundtrip(card, "Additional costs you pay are doubled.\nDraw two cards.",
+                     VOCAB)["hard"] == ["phrase 'additional cost': oracle only"]
+
+
+def test_soft_divergence_is_a_note_and_always_sampled(tmp_path):
+    # Divination whose oracle text also says "Discard a card." (soft word, not a hard phrase)
+    bulk = json.loads((ROOT / "data" / "sample_bulk.json").read_text(encoding="utf-8"))
+    rows = bulk.get("data", bulk) if isinstance(bulk, dict) else bulk
+    text = "Draw two cards.\nDiscard a card."
+    for c in rows:
+        if c.get("oracle_id") == "divination-test-001":
+            c["oracle_text"] = text
+    oracle = tmp_path / "bulk.json"
+    oracle.write_text(json.dumps(bulk), encoding="utf-8")
+    doc = fx("Divination")
+    doc["oracleText"], doc["oracleTextSha256"] = text, iv.text_sha256(text)
+    r = judge(doc, judge_=iv.Judge(iv.load_oracle_index([str(oracle)]), SCHEMA, MANIFEST, None))
     assert r["status"] == "accepted" and r["notes"] == ["round-trip review: 'discard' not rendered"]
     assert judge(fx("Divination"))["notes"] == []
-    out, _ = run(tmp_path, BATCH_A)
-    rows = {x["name"]: x for x in json.loads((out / "batches" / "t1.json").read_text(encoding="utf-8"))["rows"]}
-    assert "soft round-trip divergence" in rows["Thrill of Possibility"]["alwaysSampled"]
-    assert "soft round-trip divergence" not in rows["Divination"]["alwaysSampled"]
+    inp = write_batch(tmp_path / "in", [doc])
+    out, _ = run(tmp_path, inp, oracle_paths=[str(oracle)])
+    got = json.loads((out / "batches" / "t1.json").read_text(encoding="utf-8"))["rows"]
+    assert "soft round-trip divergence" in got[0]["alwaysSampled"]
     assert "'discard' not rendered" in (out / "sample-t1.md").read_text(encoding="utf-8")
+    ref, _ = run(tmp_path / "ref", BATCH_A)
+    rows = {x["name"]: x for x in json.loads((ref / "batches" / "t1.json").read_text(encoding="utf-8"))["rows"]}
+    assert "soft round-trip divergence" not in rows["Divination"]["alwaysSampled"]
 
 
 # ------------------------------------------------------------------ declined / override / review
@@ -278,7 +314,7 @@ def test_review_bad_rejects_and_drops_from_store(tmp_path):
     oid = fx("Murder")["oracleId"]
     (rv / "v06-t1.json").write_text(json.dumps({"bad": {oid: "wrong target"}}), encoding="utf-8")
     out, res = run(tmp_path, BATCH_A, reviews_dir=rv)
-    assert res["counts"] == {"accepted": 8, "rejected-by-review": 1}
+    assert res["counts"] == {"accepted": 7, "rejected-by-review": 1}
     assert not (out / "store" / f"{INDEX[oid]['sha']}.json").exists()
 
 
@@ -318,7 +354,7 @@ def test_sample_header_says_over_cap(tmp_path, monkeypatch):
     monkeypatch.setattr(iv, "SAMPLE_CAP", 3)
     out, _ = run(tmp_path, BATCH_A)  # first batch: every card is always-sampled (new prompt version)
     md = (out / "sample-t1.md").read_text(encoding="utf-8")
-    assert "**9 cards are always-sampled, over the cap of 3.**" in md
+    assert "**8 cards are always-sampled, over the cap of 3.**" in md
     assert md.count("\n## ") == 3 + 1  # 3 full cards + the by-id list
     assert "## Always-sampled, listed by id (over the cap)" in md
 
@@ -355,7 +391,7 @@ def test_queue_skips_stored_and_overridden(tmp_path):
     (ov / f"{fx('Cruel Edict Shape')['oracleId']}.json").write_text("{}", encoding="utf-8")
     q = iv.build_queue(ORACLE, out / "store", ov)
     names = {r["name"] for r in q}
-    assert not names & set(FIXTURES)
+    assert not names & {fx(n)['name'] for n in FIXTURES if n != 'Thrill of Possibility'}
     assert "Concentrate" in names
     assert q == sorted(q, key=lambda r: (r["name"], r["oracleId"]))
     assert all(r["oracleTextSha256"] == iv.text_sha256(r["oracleText"]) for r in q)
