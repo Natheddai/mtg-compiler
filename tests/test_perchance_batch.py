@@ -139,6 +139,46 @@ def test_a_spell_may_not_carry_more_effects_than_the_manifest_allows():
     assert covered(two, "Sorcery", manifest=m)
 
 
+def test_a_spell_over_two_lines_is_one_ability_and_counts_its_effects_across_the_lines():
+    two_lines = "Draw a card.\nYou gain 2 life."
+    assert not covered(two_lines, "Sorcery")                       # two effects in one spell
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["abilityKinds"]["spell"]["implementedEffects"] = 2
+    m["v06"]["abilityKinds"]["spell"].pop("implementedEffectsMax", None)
+    assert covered(two_lines, "Sorcery", manifest=m)
+    assert covered("Draw a card.", "Sorcery")                      # one effect still passes
+
+
+@pytest.mark.parametrize("text", [
+    "Create a 1/1 white Spirit creature token with flying.",       # colour: the token shape has no slot
+    "Create three 1/1 white Soldier creature tokens.",
+    "Create an X/X green Elemental creature token.",              # X power/toughness
+    "Create a Treasure token.",                                    # no P/T
+    "Create a 2/2 Wolf creature token with \"Sacrifice this: draw a card.\"",   # quoted ability
+    "Create a 2/2 Wolf creature token with haste until end of turn, then draw a card.",
+    "Create a 2/2 Wolf creature token with annihilator.",         # keyword not in the slot's values
+    "Create a 2/2 Nonsuch creature token.",                       # subtype not in v06.subtypes
+])
+def test_a_token_is_not_covered_when_the_token_shape_cannot_say_all_of_it(text):
+    assert not covered(text, "Sorcery"), text
+
+
+@pytest.mark.parametrize("text, subtype, keyword", [
+    ("Create a 1/1 Soldier creature token.", "Soldier", None),
+    ("Create two 2/2 Wolf creature tokens.", "Wolf", None),
+    ("Create a 2/2 Wolf creature token with flying.", "Wolf", "flying"),
+    ("Create a 2/2 Wolf creature token with flying and lifelink.", "Wolf", "lifelink"),
+])
+def test_a_plain_token_is_covered_and_each_part_of_it_comes_from_the_manifest(text, subtype, keyword):
+    assert covered(text, "Sorcery"), text
+    triple = {"node": "createToken", "target": "you", "targets": "none"}
+    assert not covered(text, "Sorcery", manifest=_without(MANIFEST, ("spellTriples",), triple))
+    assert not covered(text, "Sorcery", manifest=_without(MANIFEST, ("v06", "subtypes"), subtype))
+    if keyword:
+        slots = ("v06", "effects", "createToken", "slots", "keywords", "values")
+        assert not covered(text, "Sorcery", manifest=_without(MANIFEST, slots, keyword))
+
+
 # ------------------------------------------------------------------ addMana: only what the slots can carry
 
 @pytest.mark.parametrize("text", [

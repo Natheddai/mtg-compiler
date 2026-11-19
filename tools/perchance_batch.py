@@ -83,7 +83,7 @@ def _effect(s: str, manifest: dict) -> tuple[str, str] | None:
         return "loseLife", _TARGET[m.group(1)]
     if s == "counter target spell":
         return "counter", "targetSpell"
-    if re.fullmatch(rf"create {_N} [^.]*tokens?\b.*", s):
+    if _token(s, manifest):
         return "createToken", "you"
     if _add_mana(s, manifest):
         return "addMana", "you"
@@ -98,6 +98,21 @@ def _effect(s: str, manifest: dict) -> tuple[str, str] | None:
     if s == "gain control of target creature":
         return "gainControl", "targetCreature"
     return None
+
+
+def _token(s: str, manifest: dict) -> bool:
+    """``create <count> <P>/<T> <subtypes> creature token(s) [with <keywords>]``, and nothing the
+    token shape cannot carry: no colour, no X, no named or quoted abilities. Subtypes come from
+    ``v06.subtypes`` and keywords from the createToken ``keywords`` slot."""
+    m = re.fullmatch(rf"create {_N} \d+/\d+ ([a-z]+(?: [a-z]+)*) creature tokens?(?: with ([a-z]+(?:(?:, | and |, and )[a-z]+)*))?", s)
+    if not m:
+        return False
+    known = set(manifest["v06"]["subtypes"])
+    slots = manifest["v06"]["effects"]["createToken"]["slots"]
+    allowed = set(slots.get("keywords", {}).get("values", []))
+    return (all(w.capitalize() in known for w in m.group(1).split())
+            and (m.group(2) is None
+                 or all(k in allowed for k in re.split(r", and |, | and ", m.group(2)))))
 
 
 def _effects(rest: str, manifest: dict) -> list[tuple[str, str]] | None:
@@ -164,14 +179,21 @@ def _line_kind(line: str, spell: bool, manifest: dict, vocab: Vocabulary) -> str
     if (m and "grantKeyword" in st and "creaturesYouControl" in manifest["staticTargets"]
             and m.group(1).replace(" ", "_") in kws):
         return "static"
-    if spell:
-        sk = kinds["spell"]
-        effs = _effects(low, manifest)
-        triples = {(t["node"], t["target"]) for t in manifest["spellTriples"]}
-        if (effs and len(effs) <= _max_effects(sk)
-                and all(n in sk["effectsImplemented"] and (n, t) in triples for n, t in effs)):
-            return "spell"
     return None
+
+
+def _spell_ok(lines: list[str], manifest: dict) -> bool:
+    """One spell ability: the effects of all its lines together fit the manifest's spell limit."""
+    sk = manifest["v06"]["abilityKinds"]["spell"]
+    triples = {(t["node"], t["target"]) for t in manifest["spellTriples"]}
+    effs: list[tuple[str, str]] = []
+    for ln in lines:
+        e = _effects(ln.strip().rstrip(".").lower(), manifest)
+        if e is None:
+            return False
+        effs += e
+    return bool(effs) and len(effs) <= _max_effects(sk) and all(
+        n in sk["effectsImplemented"] and (n, t) in triples for n, t in effs)
 
 
 def _lines(text: str, name: str, manifest: dict, vocab: Vocabulary) -> list[str]:
@@ -208,7 +230,13 @@ def _analyse(text: str, name: str, type_line: str, manifest: dict) -> list[str |
     lines = _lines(text, name, manifest, vocab)
     if not types_ok(type_line, manifest):
         return [None] * len(lines)
-    return [_line_kind(ln, spell, manifest, vocab) for ln in lines]
+    kinds = [_line_kind(ln, spell, manifest, vocab) for ln in lines]
+    if spell:
+        rest = [i for i, k in enumerate(kinds) if k is None]
+        if rest and _spell_ok([lines[i] for i in rest], manifest):
+            for i in rest:
+                kinds[i] = "spell"
+    return kinds
 
 
 def coverage(text: str, name: str, type_line: str, manifest: dict) -> tuple[int, int]:
