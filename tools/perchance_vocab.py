@@ -22,6 +22,24 @@ BEGIN = "<!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->"
 END = "<!-- END GENERATED VOCABULARY -->"
 
 
+def _cost_lines(V, implemented):
+    """One line per implemented cost kind: the cost object with its required slots filled by an
+    example of the right type, then the optional slots by name."""
+    out = []
+    for kind in implemented:
+        params = V["costs"]["kinds"][kind]["params"]
+        obj = {"cost": kind}
+        for name, p in sorted(params.items()):
+            if not p.get("required"):
+                continue
+            t = p["type"]
+            obj[name] = ("{1}{R}" if t == "mana" else {"self": True} if t == "selector"
+                         else p.get("min", 1) if t == "int" else p["values"][0] if t == "enum" else "x")
+        opt = sorted(n for n, p in params.items() if not p.get("required"))
+        out.append(f"- `{kind}`: `{json.dumps(obj)}`" + (f"; optional: {', '.join(f'`{n}`' for n in opt)}" if opt else ""))
+    return out
+
+
 def _slots(V, node):
     out = []
     for name, s in sorted(V["effects"][node]["slots"].items()):
@@ -72,8 +90,12 @@ def generate(manifest: dict, manifest_name: str) -> str:
     L += [f"- `{n}`: " + ", ".join(f"`{w}`" for w in ws) for n, ws in sorted(V["triggerShapes"].items())]
     L += ["", "### Activated abilities (`\"kind\": \"activated\"`)", "",
           "Costs (`costs`, 1 to " + str(ak["activated"].get("implementedCostsMax", 1)) + ", each kind once): "
-          + ", ".join(f"`{c}`" for c in ak["activated"]["costsImplemented"]) + ".",
-          f"Exactly {ak['activated']['implementedEffects']} effect. Allowed (node, target word):", ""]
+          + ", ".join(f"`{c}`" for c in ak["activated"]["costsImplemented"]) + ".", "",
+          "Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is never written inside a "
+          "`mana` amount: a cost like `{1}{R}, {T}` is two cost objects, `mana` and `tap` together, in the `costs` "
+          "list. A `mana` amount is only digits and the letters W, U, B, R, G, C, each in braces.", ""]
+    L += _cost_lines(V, ak["activated"]["costsImplemented"])
+    L += ["", f"Exactly {ak['activated']['implementedEffects']} effect. Allowed (node, target word):", ""]
     L += [f"- `{n}`: " + ", ".join(f"`{w}`" for w in ws) for n, ws in sorted(V["activatedTargets"].items())]
     L += [f"- `{s['node']}` (mana ability): only with the single cost `{s['cost']}`, target `{s['target']}`"
           for s in manifest["activatedShapes"]]

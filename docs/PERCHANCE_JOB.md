@@ -160,6 +160,17 @@ Exactly 1 effect. Allowed (node, target word):
 ### Activated abilities (`"kind": "activated"`)
 
 Costs (`costs`, 1 to 7, each kind once): `discard`, `mana`, `payLife`, `removeCounters`, `sacrifice`, `tap`, `untap`.
+
+Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is never written inside a `mana` amount: a cost like `{1}{R}, {T}` is two cost objects, `mana` and `tap` together, in the `costs` list. A `mana` amount is only digits and the letters W, U, B, R, G, C, each in braces.
+
+- `discard`: `{"cost": "discard"}`; optional: `count`, `selector`
+- `mana`: `{"cost": "mana", "amount": "{1}{R}"}`
+- `payLife`: `{"cost": "payLife", "amount": 1}`
+- `removeCounters`: `{"cost": "removeCounters", "count": 1, "kind": "p1p1"}`
+- `sacrifice`: `{"cost": "sacrifice", "selector": {"self": true}}`
+- `tap`: `{"cost": "tap"}`
+- `untap`: `{"cost": "untap"}`
+
 Exactly 1 effect. Allowed (node, target word):
 
 - `addCounters`: `targetCreature`
@@ -348,7 +359,111 @@ FILE: wrath-001.json
 }
 ```
 
-## Example 4: unsure
+## Example 4: activated abilities with a mana cost
+
+Card list line:
+
+```text
+{"manaCost": "{2}{R}{R}", "name": "Skyship Stalker", "oracleId": "bece52d6-fc25-486a-9811-cfc3aeca285b", "oracleText": "Flying\n{R}: This creature gets +1/+0 until end of turn.\n{R}: This creature gains first strike until end of turn.\n{R}: This creature gains haste until end of turn.", "oracleTextSha256": "2ff5e8d0b47f5a70fcc73b8920f3989feefab61a776e3d7719d183d3653db7f3", "power": "3", "toughness": "3", "typeLine": "Creature — Cat Dragon"}
+```
+
+"Flying" is in `keywords`. Each `{R}:` line is its own activated ability. Its cost is one cost object, `{"cost": "mana", "amount": "{R}"}`, copied from the cost objects list: the symbols stay in braces and are never split. "This creature" is the target word `self`. "gets +1/+0 until end of turn" is `pump` with `power` 1, `toughness` 0 and `duration` `untilEndOfTurn`; "gains first strike" and "gains haste" are `grantKeyword` with the keyword in lower case, underscores for spaces. A cost with a tap symbol as well, such as `{1}{R}, {T}`, is two cost objects in the same list: `{"cost": "mana", "amount": "{1}{R}"}` and `{"cost": "tap"}`.
+
+FILE: bece52d6-fc25-486a-9811-cfc3aeca285b.json
+<!-- example: bece52d6-fc25-486a-9811-cfc3aeca285b -->
+```json
+{
+  "card": {
+    "abilities": [
+      {
+        "costs": [
+          {
+            "amount": "{R}",
+            "cost": "mana"
+          }
+        ],
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "pump",
+            "power": 1,
+            "target": {
+              "self": true
+            },
+            "toughness": 0
+          }
+        ],
+        "kind": "activated"
+      },
+      {
+        "costs": [
+          {
+            "amount": "{R}",
+            "cost": "mana"
+          }
+        ],
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "keyword": "first_strike",
+            "node": "grantKeyword",
+            "target": {
+              "self": true
+            }
+          }
+        ],
+        "kind": "activated"
+      },
+      {
+        "costs": [
+          {
+            "amount": "{R}",
+            "cost": "mana"
+          }
+        ],
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "keyword": "haste",
+            "node": "grantKeyword",
+            "target": {
+              "self": true
+            }
+          }
+        ],
+        "kind": "activated"
+      }
+    ],
+    "id": "skyship_stalker",
+    "keywords": [
+      "flying"
+    ],
+    "name": "Skyship Stalker",
+    "oracleId": "bece52d6-fc25-486a-9811-cfc3aeca285b",
+    "power": 3,
+    "subtypes": [
+      "Cat",
+      "Dragon"
+    ],
+    "toughness": 3,
+    "types": [
+      "Creature"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Skyship Stalker",
+  "oracleId": "bece52d6-fc25-486a-9811-cfc3aeca285b",
+  "oracleText": "Flying\n{R}: This creature gets +1/+0 until end of turn.\n{R}: This creature gains first strike until end of turn.\n{R}: This creature gains haste until end of turn.",
+  "oracleTextSha256": "2ff5e8d0b47f5a70fcc73b8920f3989feefab61a776e3d7719d183d3653db7f3",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}
+```
+
+## Example 5: unsure
 
 Card list line:
 
