@@ -9,7 +9,7 @@
 6. Save its answer as check.txt.
 7. `python tools/perchance_roundtrip.py read --batch 01 check.txt`
 8. Send output/v06/sample-01.md to the reviewer.
-Make a new card list with `python tools/perchance_batch.py --out output/v06/batch-02-cards.txt`. -->
+Next card list: `python tools/perchance_batch.py --limit 20 --exclude <accepted cards> --out output/v06/batch-02-cards.txt`. -->
 
 You translate Magic: The Gathering cards into JSON. A strict program checks every
 answer and throws away anything that is not exactly right, so **copying the rules
