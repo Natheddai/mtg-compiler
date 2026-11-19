@@ -250,6 +250,10 @@ def build_parser() -> argparse.ArgumentParser:
     n.add_argument("--overrides", default="overrides")
     n.add_argument("--reviews", default="reviews")
     n.set_defaults(func=cmd_intake)
+    sp = sub.add_parser("intake-split", help="split pasted model output (FILE blocks) into one file per card")
+    sp.add_argument("--text", required=True, help="the pasted model output")
+    sp.add_argument("--out", required=True, help="batch directory to write <name>.json files into")
+    sp.set_defaults(func=cmd_intake_split)
     q = sub.add_parser("intake-queue", help="list cards still needing a v0.6 translation")
     q.add_argument("--out", required=True)
     q.add_argument("--store", default="output/v06/store")
@@ -272,6 +276,26 @@ def cmd_intake(args: argparse.Namespace) -> int:
                      oracle_paths=args.oracle or DEFAULT_ORACLE, overrides_dir=args.overrides,
                      reviews_dir=args.reviews)
     print(f"batch {res['batch']}: {res['files']} files {res['counts']}")
+    return 0
+
+
+def cmd_intake_split(args: argparse.Namespace) -> int:
+    from .intake_split import SplitError, split_blocks
+    try:
+        files = split_blocks(Path(args.text).read_text(encoding="utf-8"))
+    except SplitError as e:
+        for err in e.errors:
+            print(f"fail: {err}")
+        return 1
+    out = Path(args.out)
+    clash = [n for n, _ in files if (out / n).exists()]
+    if clash:
+        print(f"fail: exists, not overwriting: {', '.join(clash)}")
+        return 1
+    out.mkdir(parents=True, exist_ok=True)
+    for name, body in files:
+        (out / name).write_text(body, encoding="utf-8")
+    print(f"split {len(files)} blocks -> {out}")
     return 0
 
 
