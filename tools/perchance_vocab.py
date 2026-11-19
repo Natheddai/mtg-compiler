@@ -22,6 +22,20 @@ BEGIN = "<!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->"
 END = "<!-- END GENERATED VOCABULARY -->"
 
 
+def _effect_limit(kind: dict) -> str:
+    """How many effects one ability of this kind may carry, as the oracle reads it: up to
+    ``implementedEffectsMax`` when the manifest gives one, else exactly ``implementedEffects``;
+    plus ``maxTargetedEffects`` when present."""
+    hi = kind.get("implementedEffectsMax")
+    if hi is None or hi == 1:
+        n = kind["implementedEffects"] if hi is None else 1
+        text = f"Exactly {n} effect" + ("" if n == 1 else "s")
+    else:
+        text = "1 or 2 effects" if hi == 2 else f"1 to {hi} effects"
+    t = kind.get("maxTargetedEffects")
+    return text + (f"; at most {t} targeted" if t is not None else "")
+
+
 def _cost_lines(V, implemented):
     """One line per implemented cost kind: the cost object with its required slots filled by an
     example of the right type, then the optional slots by name."""
@@ -80,13 +94,13 @@ def generate(manifest: dict, manifest_name: str) -> str:
     L += ["### Effect nodes and their slots", ""]
     L += [f"- `{n}`: {_slots(V, n)}" for n in nodes]
     L += ["", "### Instants and sorceries (`spell`)", "",
-          f"Exactly {ak['spell']['implementedEffects']} effect. Allowed (node, target word, `spell.targets`):", ""]
+          f"{_effect_limit(ak['spell'])}. Allowed (node, target word, `spell.targets`):", ""]
     L += [f"- `{t['node']}` + `{t['target']}` + `\"targets\": \"{t['targets']}\"`"
           for t in sorted(manifest["spellTriples"], key=lambda t: (t["node"], t["target"], t["targets"]))]
     trig = ak["triggered"]["fields"]["trigger"]["fields"]["on"]["values"]
     L += ["", "### Triggered abilities (`\"kind\": \"triggered\"`)", "",
           f"`trigger.on`: " + ", ".join(f"`{x}`" for x in trig) + ". `trigger.source`: a trigger source word.",
-          f"Exactly {ak['triggered']['implementedEffects']} effect. Allowed (node, target word):", ""]
+          f"{_effect_limit(ak['triggered'])}. Allowed (node, target word):", ""]
     L += [f"- `{n}`: " + ", ".join(f"`{w}`" for w in ws) for n, ws in sorted(V["triggerShapes"].items())]
     L += ["", "### Activated abilities (`\"kind\": \"activated\"`)", "",
           "Costs (`costs`, 1 to " + str(ak["activated"].get("implementedCostsMax", 1)) + ", each kind once): "
@@ -95,7 +109,7 @@ def generate(manifest: dict, manifest_name: str) -> str:
           "`mana` amount: a cost like `{1}{R}, {T}` is two cost objects, `mana` and `tap` together, in the `costs` "
           "list. A `mana` amount is only digits and the letters W, U, B, R, G, C, each in braces.", ""]
     L += _cost_lines(V, ak["activated"]["costsImplemented"])
-    L += ["", f"Exactly {ak['activated']['implementedEffects']} effect. Allowed (node, target word):", ""]
+    L += ["", f"{_effect_limit(ak['activated'])}. Allowed (node, target word):", ""]
     L += [f"- `{n}`: " + ", ".join(f"`{w}`" for w in ws) for n, ws in sorted(V["activatedTargets"].items())]
     L += [f"- `{s['node']}` (mana ability): only with the single cost `{s['cost']}`, target `{s['target']}`"
           for s in manifest["activatedShapes"]]
