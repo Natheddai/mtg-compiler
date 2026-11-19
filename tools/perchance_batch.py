@@ -250,10 +250,11 @@ def kinds_of(text: str, name: str, type_line: str, manifest: dict) -> frozenset[
 
 
 def select(decks_dir, oracle_paths, manifest: dict, store_dir, overrides_dir, limit: int = LIMIT,
-           exclude=()) -> list[dict]:
+           exclude=(), covered_only: bool = False) -> list[dict]:
     """``exclude``: card names or oracle ids to leave out (the accepted cards of earlier batches).
     An entry that is neither a card of the decks nor an oracle id is an error, so a typo cannot
-    silently leave a card in."""
+    silently leave a card in. ``covered_only``: only cards the manifest expresses in full; the list
+    is then shorter than ``limit`` rather than padded with partly covered cards."""
     names = {n for d in load_decks(decks_dir) for n in d.names}
     known_ids = set(iv.load_oracle_index([str(p) for p in oracle_paths]))
     unknown = [e for e in exclude if e not in names and e not in known_ids]
@@ -278,7 +279,8 @@ def select(decks_dir, oracle_paths, manifest: dict, store_dir, overrides_dir, li
     out: list[dict] = []
     for depth in range(max((len(g) for g in groups), default=0)):
         out += [g[depth] for g in groups if len(g) > depth]
-    out += [r for *_, r in sorted(rest, key=lambda t: t[:3])]
+    if not covered_only:
+        out += [r for *_, r in sorted(rest, key=lambda t: t[:3])]
     return out[:limit]
 
 
@@ -299,6 +301,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--limit", type=int, default=LIMIT)
     ap.add_argument("--exclude", nargs="+", default=[], metavar="NAME_OR_ID",
                     help="cards to leave out, e.g. the accepted cards of earlier batches")
+    ap.add_argument("--covered-only", action="store_true",
+                    help="list only cards the manifest expresses in full (may give fewer than --limit)")
     ap.add_argument("--out", default="output/v06/batch-01-cards.txt")
     return ap
 
@@ -306,7 +310,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
 def main(argv=None) -> int:
     args = build_arg_parser().parse_args(argv)
     manifest = json.loads(Path(args.capabilities).read_text(encoding="utf-8"))
-    rows = select(args.decks, args.oracle, manifest, args.store, args.overrides, args.limit, args.exclude)
+    rows = select(args.decks, args.oracle, manifest, args.store, args.overrides, args.limit, args.exclude,
+                  args.covered_only)
     write(rows, args.out)
     full = sum(coverage(r["oracleText"], r["name"], r["typeLine"], manifest)[0]
                == coverage(r["oracleText"], r["name"], r["typeLine"], manifest)[1] for r in rows)
