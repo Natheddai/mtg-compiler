@@ -1,0 +1,365 @@
+# Perchance translation job: oracle text → Card DSL v0.6
+
+<!-- For the user: paste this whole file into Perchance, then paste the card list
+(lines from `python -m mtg_compiler.cli intake-queue --out queue.jsonl --limit 20`)
+after the line "CARD LIST". Save each FILE block the model writes as that file name
+in a new folder under data/translations/v06/<batch>/, then run
+`python -m mtg_compiler.cli intake --in data/translations/v06/<batch> --batch <batch>`.
+The examples below are checked by tests/test_perchance_job.py; the vocabulary
+section is generated (see its header). -->
+
+You translate Magic: The Gathering cards into JSON. A strict program checks every
+answer and throws away anything that is not exactly right, so **copying the rules
+below exactly matters more than being clever**. Never invent a word that is not
+in this document.
+
+## What to output
+
+For **each** card in the CARD LIST, write one line `FILE: <oracleId>.json`, then
+one ```json block holding exactly this object, then nothing else for that card:
+
+```text
+{
+  "format": "mtg-v06-translation/1",
+  "oracleId":         copied from the card list,
+  "name":             copied from the card list,
+  "oracleText":       copied from the card list, character for character,
+  "oracleTextSha256": copied from the card list, character for character,
+  "translator": {"tool": "perchance", "model": "perchance", "promptVersion": "perchance-v06-1"},
+  "card": { ...the card, see below... }
+}
+```
+
+**If unsure, output `{"unsure": "<reason>"}` for that card**: keep every line
+above except `card`, and put `"unsure": "<reason>"` where `card` would be. Do this
+whenever any sentence of the card has no matching word in this document, or you are
+not sure which word fits. A short honest `unsure` is always better than a guess.
+
+## The card object
+
+- `id`: the name in lower case, spaces as `_`, other punctuation removed.
+- `oracleId`, `name`: copied.
+- `types`: a list with exactly one card type from the type line (before the dash).
+- `subtypes` (only if the type line has a dash): the words after the dash, as printed.
+- `power`, `toughness`: the card list's values as whole numbers, creatures only. If the
+  card list has `*` or no value, answer `unsure`.
+- `keywords` (only if the card has a keyword line): the keywords, lower case.
+- Instants and sorceries: `"spell": {"targets": ..., "effects": [ one effect ]}`.
+- Other cards: `"abilities": [ ... ]`, one object per ability sentence, in card order.
+- Each effect is an object with `"node"` plus that node's slots. Slots marked
+  *target word* take the object listed for that word, copied exactly.
+- Numbers are digits: "a card" is `1`, "two" is `2`.
+- Never add a field that is not listed. Never leave out a word like **another**,
+  **other**, **you control**, **target**, or a number: the checker compares them
+  with the oracle text in both directions. "Other creatures you control" is the
+  static affected word `otherCreaturesYouControl`, never `creaturesYouControl`.
+- Every sentence of the card must be translated. If one sentence (for example an
+  additional cost, or "islandcycling") has no word here, the whole card is `unsure`.
+
+## Allowed words
+
+<!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
+Generated from `capabilities-0.3.1.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+
+**Card types** (`types`, exactly one): `Creature`, `Instant`, `Land`, `Sorcery`.
+**Supertypes**: `Basic`, `Legendary`.
+**Keywords** (`keywords`, lower case, `_` for spaces): `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`.
+**Subtypes**: the creature/land types from the card's type line, spelled as printed.
+
+### Target words
+
+Copy the object exactly where a slot says *target word*.
+
+Effect `target`:
+
+- `eachCreature`: `{"mode": "each", "of": "permanent", "types": ["Creature"]}`
+- `eachOpponent`: `{"controller": "opponent", "mode": "each", "of": "player"}`
+- `eachPlayer`: `{"mode": "each", "of": "player"}`
+- `targetAny`: `{"mode": "target", "of": "any"}`
+- `targetCreature`: `{"mode": "target", "of": "permanent", "types": ["Creature"]}`
+- `targetOpponent`: `{"controller": "opponent", "mode": "target", "of": "player"}`
+- `targetPlayer`: `{"mode": "target", "of": "player"}`
+- `targetSpell`: `{"mode": "target", "of": "spell"}`
+- `you`: `{"controller": "you", "of": "player"}`
+
+Trigger `source`:
+
+- `each`: `{"of": "any"}`
+- `self`: `{"self": true}`
+- `you`: `{"controller": "you", "of": "any"}`
+
+Static `affected`:
+
+- `creaturesYouControl`: `{"controller": "you", "mode": "each", "of": "permanent", "types": ["Creature"]}`
+- `eachCreature`: `{"mode": "each", "of": "permanent", "types": ["Creature"]}`
+- `otherCreaturesYouControl`: `{"controller": "you", "mode": "each", "of": "permanent", "other": true, "types": ["Creature"]}`
+
+### Effect nodes and their slots
+
+- `addCounters`: `count`: whole number >= 1; `kind`: one of `p1p1`; `target`: a target word (see Target words)
+- `addMana`: `color`: one of `B`, `C`, `G`, `R`, `U`, `W`; `target`: a target word (see Target words)
+- `copyPermanent`: `except` (optional): object; `plusCounters` (optional): object; `target`: a target word (see Target words)
+- `copySpell`: `newTargets` (optional): one of `choose`, `same`; `target`: a target word (see Target words)
+- `counter`: `target`: a target word (see Target words)
+- `createToken`: `count` (optional): whole number >= 1; `keywords` (optional): list of `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`; `name`: string; `power`: whole number; `subtypes` (optional): list of card subtypes; `target`: a target word (see Target words); `toughness`: whole number; `types`: list of `Creature`
+- `damage`: `amount`: whole number >= 1; `target`: a target word (see Target words)
+- `destroy`: `target`: a target word (see Target words)
+- `destroyAll`: `target`: a target word (see Target words)
+- `draw`: `count`: whole number >= 1; `target`: a target word (see Target words)
+- `gainLife`: `amount`: whole number >= 1; `target`: a target word (see Target words)
+- `loseLife`: `amount`: whole number >= 1; `target`: a target word (see Target words)
+- `moveZone`: `destination`: one of `battlefield`, `exile`, `graveyard`, `hand`, `libraryBottom`, `libraryTop`; `target`: a target word (see Target words)
+
+### Instants and sorceries (`spell`)
+
+Exactly 1 effect. Allowed (node, target word, `spell.targets`):
+
+- `addCounters` + `targetCreature` + `"targets": "targetCreature"`
+- `copyPermanent` + `targetCreature` + `"targets": "targetCreature"`
+- `copySpell` + `targetSpell` + `"targets": "targetSpell"`
+- `counter` + `targetSpell` + `"targets": "targetSpell"`
+- `createToken` + `eachOpponent` + `"targets": "none"`
+- `createToken` + `eachPlayer` + `"targets": "none"`
+- `createToken` + `you` + `"targets": "none"`
+- `damage` + `eachOpponent` + `"targets": "none"`
+- `damage` + `eachPlayer` + `"targets": "none"`
+- `damage` + `targetAny` + `"targets": "targetAny"`
+- `damage` + `targetCreature` + `"targets": "targetCreature"`
+- `damage` + `targetOpponent` + `"targets": "targetOpponent"`
+- `damage` + `targetPlayer` + `"targets": "targetPlayer"`
+- `damage` + `you` + `"targets": "none"`
+- `destroy` + `targetCreature` + `"targets": "targetCreature"`
+- `destroyAll` + `eachCreature` + `"targets": "none"`
+- `draw` + `you` + `"targets": "none"`
+- `gainLife` + `you` + `"targets": "none"`
+- `loseLife` + `eachOpponent` + `"targets": "none"`
+- `loseLife` + `eachPlayer` + `"targets": "none"`
+- `loseLife` + `targetOpponent` + `"targets": "targetOpponent"`
+- `loseLife` + `targetPlayer` + `"targets": "targetPlayer"`
+- `loseLife` + `you` + `"targets": "none"`
+- `moveZone` + `targetCreature` + `"targets": "targetCreature"`
+
+### Triggered abilities (`"kind": "triggered"`)
+
+`trigger.on`: `attacks`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `leavesBattlefield`, `upkeep`. `trigger.source`: a trigger source word.
+Exactly 1 effect. Allowed (node, target word):
+
+- `damage`: `eachOpponent`, `eachPlayer`, `you`
+- `draw`: `you`
+- `gainLife`: `you`
+- `loseLife`: `eachOpponent`, `eachPlayer`, `you`
+
+### Activated abilities (`"kind": "activated"`)
+
+Costs (`costs`, 1 to 7, each kind once): `discard`, `mana`, `payLife`, `removeCounters`, `sacrifice`, `tap`, `untap`.
+Exactly 1 effect. Allowed (node, target word):
+
+- `addCounters`: `targetCreature`
+- `damage`: `eachOpponent`, `eachPlayer`, `targetAny`, `targetCreature`, `targetOpponent`, `targetPlayer`, `you`
+- `draw`: `you`
+- `gainLife`: `you`
+- `loseLife`: `eachOpponent`, `eachPlayer`, `targetOpponent`, `targetPlayer`, `you`
+- `addMana` (mana ability): only with the single cost `tap`, target `you`
+
+### Static abilities (`"kind": "static"`)
+
+`affected`: a static affected word. `duration`: `indefinite`, `untilEndOfTurn`, `whileSourceRemains`, `asLongAs`.
+
+- `setController`: needs `player`
+- `changeTypes`: needs nothing else (at least one of `addSubtypes`, `addTypes`, `removeSubtypes`, `removeTypes`)
+- `changeColors`: needs `colors`
+- `grantKeyword`: needs `keyword`
+- `removeKeyword`: needs `keyword`
+- `removeAllAbilities`: needs nothing else
+- `definePT`: needs `power`, `toughness`
+- `setPT`: needs `power`, `toughness`
+- `modifyPT`: needs `power`, `toughness`
+
+<!-- END GENERATED VOCABULARY -->
+
+## Example 1: a creature with an enters trigger
+
+Card list line:
+
+```text
+{"manaCost": "{1}{G}", "name": "Elvish Visionary", "oracleId": "c6a3a882-a127-4590-93d7-679ef4313efe", "oracleText": "When this creature enters, draw a card.", "oracleTextSha256": "954aa7dc40bb1cfe288d1c50e2bed4168dc38f089005949ad05df397a1145308", "power": "1", "toughness": "1", "typeLine": "Creature — Elf Shaman"}
+```
+
+"When this creature enters" is a trigger with `"on": "entersBattlefield"` and source word `self`. "draw a card" is `draw` with `count` 1 to target word `you`. `power` and `toughness` are the card list's values as whole numbers.
+
+FILE: c6a3a882-a127-4590-93d7-679ef4313efe.json
+<!-- example: c6a3a882-a127-4590-93d7-679ef4313efe -->
+```json
+{
+  "card": {
+    "abilities": [
+      {
+        "effects": [
+          {
+            "count": 1,
+            "node": "draw",
+            "target": {
+              "controller": "you",
+              "of": "player"
+            }
+          }
+        ],
+        "kind": "triggered",
+        "trigger": {
+          "on": "entersBattlefield",
+          "source": {
+            "self": true
+          }
+        }
+      }
+    ],
+    "id": "elvish_visionary",
+    "name": "Elvish Visionary",
+    "oracleId": "c6a3a882-a127-4590-93d7-679ef4313efe",
+    "power": 1,
+    "subtypes": [
+      "Elf",
+      "Shaman"
+    ],
+    "toughness": 1,
+    "types": [
+      "Creature"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Elvish Visionary",
+  "oracleId": "c6a3a882-a127-4590-93d7-679ef4313efe",
+  "oracleText": "When this creature enters, draw a card.",
+  "oracleTextSha256": "954aa7dc40bb1cfe288d1c50e2bed4168dc38f089005949ad05df397a1145308",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}
+```
+
+## Example 2: an instant with a target
+
+Card list line:
+
+```text
+{"manaCost": "{U}{U}", "name": "Counterspell", "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5", "oracleText": "Counter target spell.", "oracleTextSha256": "6e7e3fa9bb231a1c1910cd956dc7e5c91bb22e9705b39ed61a2ebd23201950e4", "power": null, "toughness": null, "typeLine": "Instant"}
+```
+
+One effect, `counter`, with target word `targetSpell`; the spell's `targets` must then be `"targetSpell"` (see the instants and sorceries list).
+
+FILE: cc187110-1148-4090-bbb8-e205694a39f5.json
+<!-- example: cc187110-1148-4090-bbb8-e205694a39f5 -->
+```json
+{
+  "card": {
+    "id": "counterspell",
+    "name": "Counterspell",
+    "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5",
+    "spell": {
+      "effects": [
+        {
+          "node": "counter",
+          "target": {
+            "mode": "target",
+            "of": "spell"
+          }
+        }
+      ],
+      "targets": "targetSpell"
+    },
+    "types": [
+      "Instant"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Counterspell",
+  "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5",
+  "oracleText": "Counter target spell.",
+  "oracleTextSha256": "6e7e3fa9bb231a1c1910cd956dc7e5c91bb22e9705b39ed61a2ebd23201950e4",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}
+```
+
+## Example 3: a sorcery that affects every creature
+
+Card list line:
+
+```text
+{"manaCost": "{2}{W}{W}", "name": "Wrath of God", "oracleId": "wrath-001", "oracleText": "Destroy all creatures.", "oracleTextSha256": "fd4a790cd3a16482604c4ca155f30aebccf5210d690f1a4ddcff908fd61a205a", "power": null, "toughness": null, "typeLine": "Sorcery"}
+```
+
+"Destroy all creatures" is `destroyAll` with target word `eachCreature`; nothing is targeted, so `targets` is `"none"`. Had the card said "Destroy all other creatures", there is no word for that here: the answer would be `unsure`.
+
+FILE: wrath-001.json
+<!-- example: wrath-001 -->
+```json
+{
+  "card": {
+    "id": "wrath_of_god",
+    "name": "Wrath of God",
+    "oracleId": "wrath-001",
+    "spell": {
+      "effects": [
+        {
+          "node": "destroyAll",
+          "target": {
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      ],
+      "targets": "none"
+    },
+    "types": [
+      "Sorcery"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Wrath of God",
+  "oracleId": "wrath-001",
+  "oracleText": "Destroy all creatures.",
+  "oracleTextSha256": "fd4a790cd3a16482604c4ca155f30aebccf5210d690f1a4ddcff908fd61a205a",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}
+```
+
+## Example 4: unsure
+
+Card list line:
+
+```text
+{"manaCost": "{3}{U}{U}", "name": "Lórien Revealed", "oracleId": "66f28905-c7fc-4ada-8fa0-199626d9bedb", "oracleText": "Draw three cards.\nIslandcycling {1} ({1}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)", "oracleTextSha256": "f3c3d98f77f131ed0f856e63746b0b519ec4dee572a6775419d2b4fe38c9eb72", "power": null, "toughness": null, "typeLine": "Sorcery"}
+```
+
+FILE: 66f28905-c7fc-4ada-8fa0-199626d9bedb.json
+<!-- example-unsure: 66f28905-c7fc-4ada-8fa0-199626d9bedb -->
+```json
+{
+  "format": "mtg-v06-translation/1",
+  "name": "Lórien Revealed",
+  "oracleId": "66f28905-c7fc-4ada-8fa0-199626d9bedb",
+  "oracleText": "Draw three cards.\nIslandcycling {1} ({1}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)",
+  "oracleTextSha256": "f3c3d98f77f131ed0f856e63746b0b519ec4dee572a6775419d2b4fe38c9eb72",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  },
+  "unsure": "no word for islandcycling"
+}
+```
+
+## CARD LIST
