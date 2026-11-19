@@ -103,3 +103,46 @@ def test_intake_stamp_covers_every_since_entry_the_vocabulary_lists():
     since = sorted(set(_since_versions(MANIFEST["v06"])))
     assert since, "no since entries: this guard is moot, revisit it"
     assert all(dsl_at_least(stamp, v) for v in since), (stamp, since)
+
+
+# ------------------------------------------------------------------ the steps at the top of the doc
+
+def _steps():
+    m = re.search(r"<!-- Steps for the user.*?-->", DOC, re.S)
+    assert DOC.index(m.group(0)) < 200 if m else True   # right under the title
+    assert m, "the doc must open with the steps for the user"
+    return m.group(0)
+
+
+def test_the_steps_are_at_most_ten_lines_and_cover_the_whole_loop():
+    steps = _steps()
+    assert len(steps.splitlines()) <= 10
+    for needle in ("batch-01-cards.txt", "CARD LIST", "intake-split", "cli intake ", "perchance_roundtrip.py make",
+                   "perchance_roundtrip.py read", "perchance-01.txt", "sample-01.md", "reviewer"):
+        assert needle in steps, needle
+    order = [steps.index(n) for n in ("batch-01-cards.txt", "intake-split", "cli intake ",
+                                      "perchance_roundtrip.py make", "perchance_roundtrip.py read", "sample-01.md")]
+    assert order == sorted(order)
+
+
+def test_every_command_in_the_steps_parses_and_every_script_exists():
+    from mtg_compiler.cli import build_parser
+    import shlex
+    cmds = re.findall(r"`(python [^`]+)`", _steps())
+    assert len(cmds) >= 5
+    for c in cmds:
+        argv = shlex.split(c)
+        if argv[1] == "-m":
+            assert argv[2] == "mtg_compiler.cli"
+            build_parser().parse_args(argv[3:])          # exits with an error on a wrong flag
+        else:
+            assert (ROOT / argv[1]).is_file(), argv[1]
+
+
+def test_the_batch_file_the_steps_name_is_the_one_the_tool_writes_by_default():
+    spec = importlib.util.spec_from_file_location("perchance_batch", ROOT / "tools" / "perchance_batch.py")
+    pbm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pbm)
+    default = next(a.default for a in pbm.build_arg_parser()._actions if a.dest == "out")
+    assert default == "output/v06/batch-01-cards.txt" and default in _steps()
+    assert (ROOT / default).is_file()
