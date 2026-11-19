@@ -383,6 +383,10 @@ def build(manifest_file: Path | None = None) -> tuple[list[dict], dict]:
     oracle = ManifestOracle(manifest)
     rows, causes, valid = [], collections.Counter(), collections.Counter()
     for n, f in enumerate(generate(manifest)):
+        # Judge the file as committed (sorted keys), which is also what the engine
+        # reads: an unknown-key failure is collected in document order, so the
+        # in-memory insertion order can give a different `causes` order.
+        f = json.loads(dump_rows([f]))
         r = oracle.check_file(f)[0]
         sv = validate_against_schema(f, schema) == []
         rows.append({"n": n, "file": f, "schemaValid": sv, "verdict": r.as_dict()})
