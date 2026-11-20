@@ -9,7 +9,9 @@ express. A card with no blockers is fully covered, by the same rules as
 
 Keys:
     type:<Word>          card type or supertype the manifest does not list
-    subtype:<Word>       subtype the manifest does not list (or a combination it cannot split)
+    subtype:<Word>       subtype the manifest does not list (or a combination it cannot split),
+                         or one in v06.unimplementedSubtypes on an Enchantment (Aura, Saga, ...)
+    type:multiple        more than one card type (the oracle allows exactly one)
     layout:multi-face    a card with faces
     keyword:<name>       keyword (named by Scryfall's own ``keywords`` list) the manifest lacks
     trigger:<event>      trigger event not in ``triggerEvents``, or the template of a condition
@@ -71,6 +73,8 @@ def _type_blockers(type_line: str, manifest: dict) -> set[str]:
     out |= {f"type:{w}" for w in words if w not in known}
     if not any(w in manifest["cardTypes"] for w in words) and not out:
         out.add("type:none")
+    if not out and len({w for w in words if w in manifest["cardTypes"]}) > 1:
+        out.add("type:multiple")          # the oracle: a card's type set must have exactly one member
     if dash:
         for a, b in manifest["v06"].get("subtypeNormalize", {}).items():
             right = right.replace(a, b)
@@ -80,6 +84,9 @@ def _type_blockers(type_line: str, manifest: dict) -> set[str]:
             parts = {w for s in subs for w in s.split()}
             unknown = [w for w in sub if w not in parts]
             out |= {f"subtype:{w}" for w in unknown} or {f"subtype:{' '.join(sub)}"}
+        elif "Enchantment" in words:      # 0.3.6: listed subtypes the engine cannot load on an Enchantment
+            unimpl = set(manifest["v06"].get("unimplementedSubtypes", manifest.get("unimplementedSubtypes", [])))
+            out |= {f"subtype:{w}" for w in sub if w in unimpl}
     return out
 
 

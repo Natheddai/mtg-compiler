@@ -413,7 +413,7 @@ class Vocabulary:
         self.normalize = dict(v.get("subtypeNormalize", {}))
 
 
-_SELF_REF = re.compile(r"\b[Tt]his (creature|land|artifact|enchantment|permanent|spell|card)\b")
+_SELF_REF = re.compile(r"\b[Tt]his (creature|land|artifact|enchantment|permanent|spell|card|Equipment|Aura)\b")
 
 
 def oracle_clean(text: str, name: str, normalize: dict | None = None) -> str:

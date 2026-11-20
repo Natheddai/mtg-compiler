@@ -584,3 +584,28 @@ def test_cli_make_then_read(out, tmp_path, capsys):
     assert pr.main(["read", "--batch", BATCH, str(resp), "--out", str(out), "--oracle", *ORACLE]) == 0
     assert "Flagged: 1" in capsys.readouterr().out
     assert sections((out / f"sample-{BATCH}.md").read_text(encoding="utf-8"))[0] == ("Flagged", ids[0])
+
+
+# ------------------------------------------------------------------ "this Equipment" / "this Aura" (0.3.6 slice)
+
+@pytest.mark.parametrize("text,want", [
+    ("Sacrifice this Equipment: Draw a card.", "Sacrifice ~: Draw a card."),
+    ("When this Aura enters, draw a card.", "When ~ enters, draw a card."),
+    ("Sacrifice this artifact: Draw a card.", "Sacrifice ~: Draw a card."),                   # already so
+    ("Sacrifice this enchantment: Draw a card.", "Sacrifice ~: Draw a card."),
+    ("Sacrifice this Vehicle: Draw a card.", "Sacrifice this Vehicle: Draw a card."),          # not in the set: left alone
+])
+def test_this_equipment_and_this_aura_are_self_references(text, want):
+    assert oracle_clean(text, "Some Name") == want
+
+
+@pytest.mark.parametrize("text", [
+    "Equipped creature gets +1/+1.",                      # a host word is not a self-reference
+    "Enchanted creature gets +1/+1.",
+    "Destroy target Equipment.",                          # no "this"
+    "Attach target Equipment you control to this creature's controller.".replace("this creature's", "this player's"),
+    "Until end of turn, this equipment-like effect lasts.",   # "equipment-like" is not the word "Equipment"
+    "Return this turn's Auras.",                          # "this turn's"
+])
+def test_other_this_phrases_are_not_rewritten(text):
+    assert "~" not in oracle_clean(text, "Some Name")
