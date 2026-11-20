@@ -86,7 +86,21 @@ def cost_ok(cost: str, ak: dict, manifest: dict) -> bool:
         return "tap" in implemented
     if re.fullmatch(r"(?:\{[0-9wubrgcx]\})+", cost):
         return "mana" in implemented
+    m = re.fullmatch(r"pay (\d+) life", cost)
+    if m:
+        return _pay_life(int(m.group(1)), implemented, manifest)
     return _sacrifice_self(cost, implemented, manifest)
+
+
+def _pay_life(n: int, implemented: set[str], manifest: dict) -> bool:
+    """"Pay N life" as an activated cost: the manifest lists `payLife` for activated abilities
+    (`costsImplemented`, `costs.kinds.payLife.positions`) and its `amount` is an int with a minimum
+    (`costs.kinds.payLife.params.amount`). "Pay X life" and "pay half your life" do not match."""
+    kind = manifest["v06"]["costs"]["kinds"].get("payLife")
+    if "payLife" not in implemented or not kind or "activated" not in kind.get("positions", []):
+        return False
+    amount = kind.get("params", {}).get("amount", {})
+    return amount.get("type") == "int" and n >= amount.get("min", 0)
 
 
 def _effect(s: str, manifest: dict) -> tuple[str, str] | None:
@@ -272,7 +286,8 @@ def types_ok(type_line: str, manifest: dict) -> bool:
     """Every word of the type line is one the manifest lists: card types (``cardTypes``) and
     supertypes (``supertypes``) before the dash, subtypes (``v06.subtypes``, after
     ``v06.subtypeNormalize``) after it. A card with any other word, such as Artifact or Snow,
-    cannot be loaded, whatever its text says."""
+    cannot be loaded, whatever its text says. Mirrors the oracle: exactly one card type, and an
+    Enchantment with a ``v06.unimplementedSubtypes`` subtype is blocked."""
     if " // " in type_line:
         return False                      # faces: not a single-face card
     left, dash, right = type_line.partition(" — ")
@@ -280,6 +295,8 @@ def types_ok(type_line: str, manifest: dict) -> bool:
     card_types, supertypes = set(manifest["cardTypes"]), set(manifest["supertypes"])
     if not any(w in card_types for w in words) or any(w not in card_types | supertypes for w in words):
         return False
+    if len({w for w in words if w in card_types}) != 1:
+        return False                      # the oracle: a card's type set must have exactly one member
     if not dash:
         return True
     for a, b in manifest["v06"].get("subtypeNormalize", {}).items():
@@ -289,7 +306,13 @@ def types_ok(type_line: str, manifest: dict) -> bool:
     reach = [True] + [False] * len(sub)            # reach[i]: sub[:i] splits into known subtypes
     for i in range(1, len(sub) + 1):
         reach[i] = any(reach[j] and " ".join(sub[j:i]) in known for j in range(max(0, i - 4), i))
-    return bool(sub) and reach[-1]
+    if not (bool(sub) and reach[-1]):
+        return False
+    if "Enchantment" in words:             # 0.3.6: Aura, Saga, ... are listed subtypes the engine cannot load yet
+        unimpl = set(manifest["v06"].get("unimplementedSubtypes", manifest.get("unimplementedSubtypes", [])))
+        if unimpl & set(sub) or any(u in right for u in unimpl if " " in u):
+            return False
+    return True
 
 
 def _analyse(text: str, name: str, type_line: str, manifest: dict) -> list[str | None]:

@@ -77,7 +77,7 @@ def test_expressible_lines_are_covered(text, type_line):
     ("Target creature gains protection from red until end of turn.", "Instant"),   # not a manifest keyword
     ("Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.", "Sorcery"),
     ("This land enters tapped.", "Land"),
-    ("Landfall — Whenever a land enters under your control, draw a card.", "Enchantment"),
+    ("Landfall — Whenever a land enters under your control, draw a card.", "Planeswalker"),
     ("Whenever Test Card attacks, destroy target creature.", "Creature — Dragon"),   # not a trigger shape
     ("{T}: Destroy target creature.", "Artifact"),                                   # not an activated effect
     ("Equip Dwarf {1}", "Artifact — Equipment"),                                     # no shape for a restricted equip
@@ -254,14 +254,19 @@ def types_ok(type_line, manifest=MANIFEST):
 @pytest.mark.parametrize("type_line", [
     "Creature — Dwarf Soldier", "Legendary Creature — Dwarf Noble", "Land", "Instant", "Sorcery",
     "Creature — Cat Dragon", "Land — Desert", "Legendary Land",
+    "Enchantment", "Legendary Enchantment", "Enchantment — Shrine", "Artifact — Equipment",   # 0.3.6: a plain Enchantment loads
 ])
 def test_type_lines_made_of_listed_words_are_ok(type_line):
     assert types_ok(type_line)
 
 
 @pytest.mark.parametrize("type_line,field", [
-    ("Enchantment", "card type"),
+    ("Planeswalker", "card type"),
+    ("Enchantment — Aura", "unimplemented subtype"),             # v06.unimplementedSubtypes
+    ("Enchantment — Saga", "unimplemented subtype"),
+    ("Legendary Enchantment — Background", "unimplemented subtype"),
     ("Enchantment Land", "card type"),
+    ("Artifact Creature — Golem", "more than one card type"),    # the oracle: a type set must have exactly one member
     ("Enchantment Creature — Golem", "card type"),
     ("Enchantment Creature — Elf", "card type"),
     ("Legendary Planeswalker — Ajani", "card type"),
@@ -276,6 +281,21 @@ def test_type_lines_made_of_listed_words_are_ok(type_line):
 ])
 def test_one_unlisted_word_in_any_field_makes_the_type_line_not_ok(type_line, field):
     assert not types_ok(type_line), field
+
+
+def test_unimplemented_subtypes_are_read_from_the_manifest_and_only_bind_enchantments():
+    assert not types_ok("Enchantment — Aura")
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["unimplementedSubtypes"].remove("Aura")
+    assert types_ok("Enchantment — Aura", m)                   # the list decides, not the tool
+    m["v06"]["unimplementedSubtypes"].append("Shrine")
+    assert not types_ok("Enchantment — Shrine", m)
+    del m["v06"]["unimplementedSubtypes"]
+    assert types_ok("Enchantment — Saga", m)                   # an older manifest has no such list
+    assert types_ok("Creature — Zzyzx", MANIFEST) is False
+    m2 = copy.deepcopy(MANIFEST)
+    m2["v06"]["unimplementedSubtypes"].append("Dwarf")
+    assert types_ok("Creature — Dwarf", m2)                    # negative: other card types are not bound
 
 
 def test_a_multi_word_subtype_is_matched_as_one_subtype():
@@ -294,9 +314,9 @@ def test_apostrophes_are_normalized_as_the_manifest_says_before_subtypes_are_mat
 
 def test_the_type_words_are_read_from_the_manifest_not_from_the_tool():
     m = copy.deepcopy(MANIFEST)
-    assert not types_ok("Enchantment", m) and not types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
-    m["cardTypes"].append("Enchantment")
-    assert types_ok("Enchantment", m) and not types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
+    assert not types_ok("Planeswalker", m) and not types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
+    m["cardTypes"].append("Planeswalker")
+    assert types_ok("Planeswalker", m) and not types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
     m["supertypes"].append("Snow")
     assert types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
     m["v06"]["subtypes"].append("Zzyzx")
@@ -310,16 +330,17 @@ def test_a_covered_line_on_a_card_of_an_unlisted_type_is_not_covered():
     # Sol Ring, Ancient Den and Arcane Encyclopedia ranked "fully covered" in batch 01 and could not load.
     assert covered("{T}: Add {W}.", "Land")
     assert not covered("{T}: Add {W}.", "Enchantment Land")
-    assert not covered("{3}, {T}: Draw a card.", "Enchantment")
+    assert not covered("{3}, {T}: Draw a card.", "Planeswalker")
+    assert not covered("{3}, {T}: Draw a card.", "Enchantment — Aura")
     assert not covered("Draw two cards.", "Snow Sorcery")
     assert not covered("Flying", "Creature — Zzyzx")
-    assert pb.coverage("{3}, {T}: Draw a card.", "Test Card", "Enchantment", MANIFEST) == (0, 1)
+    assert pb.coverage("{3}, {T}: Draw a card.", "Test Card", "Planeswalker", MANIFEST) == (0, 1)
 
 
 def test_a_listed_type_in_a_copy_of_the_manifest_makes_the_same_card_covered():
     m = copy.deepcopy(MANIFEST)
-    m["cardTypes"].append("Enchantment")
-    assert covered("{3}, {T}: Draw a card.", "Enchantment", manifest=m)
+    m["cardTypes"].append("Planeswalker")
+    assert covered("{3}, {T}: Draw a card.", "Planeswalker", manifest=m)
 
 
 def test_no_fully_expressible_card_has_an_unlisted_type():
@@ -328,14 +349,18 @@ def test_no_fully_expressible_card_has_an_unlisted_type():
         if c == n:
             assert types_ok(r["typeLine"]), r["name"]
     # Sol Ring, Ancient Den and Arcane Encyclopedia were "fully covered" on lines alone in batch 01 and
-    # could not load (Artifact was unlisted). Artifact is listed since 0.3.5, so they are covered now;
-    # the type check, not a card list, is what keeps an unlisted type out.
+    # could not load (Artifact was unlisted). Artifact is listed since 0.3.5, so Sol Ring and Arcane
+    # Encyclopedia are covered now. Ancient Den is an Artifact Land: the oracle rejects a type set of
+    # two (Unimplemented), so it stays out; 0.3.5's ranking counted it by mistake (finding, 0.3.6).
     by_name = {r["name"]: r for r in pick(limit=1000)}
     assert {"Sol Ring", "Ancient Den", "Arcane Encyclopedia"} <= set(by_name)
-    for n in ("Sol Ring", "Ancient Den", "Arcane Encyclopedia"):
+    for n in ("Sol Ring", "Arcane Encyclopedia"):
         r = by_name[n]
         c, k = pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)
         assert c == k and types_ok(r["typeLine"]), n
+    den = by_name["Ancient Den"]
+    assert den["typeLine"] == "Artifact Land" and not types_ok(den["typeLine"])
+    assert pb.coverage(den["oracleText"], den["name"], den["typeLine"], MANIFEST)[0] == 0
 
 
 # ------------------------------------------------------------------ select
@@ -596,3 +621,40 @@ def test_cli_paste_writes_the_paste_file(tmp_path):
     assert pb.main(["--decks", PRECONS, "--oracle", *PRECON_ORACLE, "--covered-only", "--limit", "3",
                     "--store", NO_STORE, "--overrides", NO_OVERRIDES, "--out", str(lst), "--paste", str(paste)]) == 0
     assert paste.read_text(encoding="utf-8") == pb.paste_text(JOB.read_text(encoding="utf-8"), lst.read_text(encoding="utf-8"))
+
+
+# ------------------------------------------------------------------ pay N life cost (0.3.6 slice)
+
+def test_pay_n_life_is_a_covered_activated_cost_when_the_manifest_lists_it():
+    kind = MANIFEST["v06"]["costs"]["kinds"]["payLife"]
+    assert "activated" in kind["positions"] and "payLife" in MANIFEST["v06"]["abilityKinds"]["activated"]["costsImplemented"]
+    assert covered("Pay 2 life: Draw a card.", "Artifact")
+    assert covered("{T}, Pay 1 life: Add {B}.", "Land")
+    assert covered("{1}, Pay 3 life, Sacrifice ~: Draw a card.", "Artifact")
+    old = copy.deepcopy(MANIFEST)
+    old["v06"]["abilityKinds"]["activated"]["costsImplemented"].remove("payLife")
+    assert not covered("Pay 2 life: Draw a card.", "Artifact", manifest=old)       # the manifest decides
+    old2 = copy.deepcopy(MANIFEST)
+    old2["v06"]["costs"]["kinds"]["payLife"]["positions"] = []
+    assert not covered("Pay 2 life: Draw a card.", "Artifact", manifest=old2)
+
+
+@pytest.mark.parametrize("line", [
+    "Pay X life: Draw a card.",                    # variable amount: the cost's amount is an int >= 1
+    "Pay 0 life: Draw a card.",                    # below the cost's min
+    "Pay half your life, rounded up: Draw a card.",
+    "Pay 2 life or sacrifice ~: Draw a card.",
+    "Pay life: Draw a card.",
+    "Pay 2 energy: Draw a card.",
+    "Pay 2 life, Discard a card: Draw a card.",     # a discard cost with no listed selector shape stays blocked
+])
+def test_pay_life_costs_outside_the_listed_shape_stay_blocked(line):
+    assert not covered(line, "Artifact"), line
+
+
+def test_enters_tapped_stays_blocked_because_the_engine_has_no_replacement_for_it():
+    # Slice C of the engine is where an enters-tapped replacement would land (C3, C4): not recognised here.
+    assert not covered("~ enters tapped.", "Land")
+    assert not covered("This land enters tapped.", "Land")
+    assert not covered("{T}: Add {G}.\n~ enters tapped.", "Land")
+    assert not covered("Enchant creature\n~ enters tapped.", "Enchantment")

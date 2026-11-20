@@ -62,9 +62,9 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.5.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.6.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
-**Card types** (`types`, exactly one): `Artifact`, `Creature`, `Instant`, `Land`, `Sorcery`.
+**Card types** (`types`, exactly one): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
 **Keywords** (`keywords`, lower case, `_` for spaces): `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`.
 **Subtypes**: the creature/land types from the card's type line, spelled as printed.

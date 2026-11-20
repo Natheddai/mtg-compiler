@@ -28,7 +28,13 @@ def b(text, type_line="Creature — Dwarf", name="Test Card", keywords=(), manif
 # ------------------------------------------------------------------ blocker keys: one per kind, each with a negative
 
 def test_an_unknown_card_type_or_subtype_blocks_and_known_ones_do_not():
-    assert "type:Enchantment" in b("", "Enchantment — Aura")
+    assert "type:Planeswalker" in b("", "Planeswalker — Ajani")
+    assert b("", "Enchantment") == frozenset()                       # listed since 0.3.6
+    assert b("", "Enchantment — Aura") == {"subtype:Aura"}           # v06.unimplementedSubtypes
+    assert b("", "Enchantment — Saga") == {"subtype:Saga"}
+    assert b("", "Artifact — Equipment") == frozenset()              # negative: the rule binds Enchantments only
+    assert b("", "Artifact Land") == {"type:multiple"}               # the oracle wants exactly one card type
+    assert b("", "Enchantment Creature — Elf") == {"type:multiple"}
     assert "type:Artifact" not in b("", "Artifact — Equipment")  # listed since 0.3.5
     assert "subtype:Frobnitz" in b("", "Creature — Frobnitz")
     assert b("", "Creature — Dwarf") == frozenset()
@@ -231,7 +237,7 @@ def test_host_statics_need_the_host_word_in_the_manifest():
 
 
 @pytest.mark.parametrize("line", [
-    "Enchanted creature gets +1/+1.",               # no Enchantment type yet
+    "Enchanted creature gets +1/+1.",               # an Aura: the host word is not in the manifest
     "Enchanted creature has flying.",
     "Equipped creature gets +1/+1 and has flying.",  # two effects in one line: no shape
     "Equipped creature has ward {1}.",              # a keyword with a cost
@@ -247,7 +253,7 @@ def test_host_static_negatives_stay_blocked(line):
 
 
 def test_a_host_static_is_not_a_blocker_on_a_card_with_an_unlisted_type():
-    assert b("Equipped creature gets +2/+2.", "Enchantment — Aura") == {"type:Enchantment"}
+    assert b("Equipped creature gets +2/+2.", "Planeswalker") == {"type:Planeswalker"}
 
 
 def test_the_report_names_every_fully_covered_card():
@@ -316,3 +322,12 @@ def test_any_color_mana_follows_the_manifest():
     m = _caps()
     m["v06"]["effects"]["addMana"]["slots"]["orColors"]["values"] = ["W", "U", "B", "R"]   # green missing
     assert b("{T}: Add one mana of any color.", "Land", manifest=m) != frozenset()
+
+
+def test_pay_n_life_cost_unblocks_and_other_life_costs_stay_blocked_in_the_ranking():
+    assert b("Pay 2 life: Draw a card.", ART) == frozenset()
+    assert b("{T}, Pay 1 life: Add {B}.", "Land") == frozenset()
+    for line in ("Pay X life: Draw a card.", "Pay half your life, rounded up: Draw a card."):
+        got = b(line, ART)
+        assert got and all(k.startswith(("cost:", "unparsed:")) for k in got), (line, got)
+    assert b("This land enters tapped.", "Land") != frozenset()          # no enters-tapped replacement yet (C3, C4)
