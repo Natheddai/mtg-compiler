@@ -1,7 +1,7 @@
 # Compiler handoff
 
-Heads: engine 0.3.5 (slice AE, engine edb1cc6; the pack is "changed files only", so schemas and examples are still
-the 0.3.3 copies), compiler pinned to `capabilities-0.3.5.json`.
+Heads: engine 0.3.6 (plain Enchantment plus an oracle fix; the pack is "changed files only", so schemas and examples
+are still the 0.3.3 copies), compiler pinned to `capabilities-0.3.6.json`.
 Engine accepts DSL v0.1–v0.8; live emission stays v0.5 (schema v0.8 vendored; v0.7 not vendored).
 Equip and "equipped creature" statics load only from v0.6+ files; v0.5 gains only the `Artifact` card type.
 v0.6-style files (intake, oracle corpus) are stamped 0.8 and judged schema-first against
@@ -22,9 +22,12 @@ Reviewer reads GitHub (repo, CI, `reports/`). Chat message after a slice:
    `has <kw> [and <kw>]`) are read from the manifest (`abilityKinds.keyword`, `staticNodes.<node>.hostAffected`).
    Equip variants (`equip Dwarf {1}`, non-mana equip costs) and `equipped creature` triggers stay blocked.
    Also read: `sacrifice ~` as an activated cost, and "add one mana of any color" (`orColors`, all five colours).
-   Known recogniser gaps vs the 0.3.5 manifest, not yet fixed (ruling 8ba2d48 report): `~ enters tapped` (card field
-   `entersTapped`), `pay N life` cost (`payLife` is listed), "this Equipment/Aura/…" self-reference is not
-   normalised to `~`.
+   0.3.6 (ruling f528649): `pay N life` is read from `costsImplemented`/`costs.kinds.payLife`; "this Equipment/Aura"
+   is normalised to `~` by `oracle_clean`; `types_ok` and the ranking read `v06.unimplementedSubtypes` (Aura, Saga, ...
+   blocked on an Enchantment) and require exactly one card type (the oracle's rule; Ancient Den, an Artifact Land,
+   was wrongly counted covered at 0.3.5). Still blocked on purpose: `~ enters tapped` (the engine has no enters-tapped
+   replacement yet, slice C; C3/C4). Open gap: the engine's reference C# reads `unimplementedSubtypes` from the manifest
+   root but the manifest carries it under `v06`; our oracle reads `v06` first, then the root.
 5. **Engine verdicts file.** `schema/oracle/verdicts-random-2000.jsonl` is the engine's own sample; it does not
    match our generated 2000 files by index (1556 of 2000 rows differ at 0.3.3 already), so no cross-check is
    possible from this pack alone.
