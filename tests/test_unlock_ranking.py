@@ -40,7 +40,8 @@ def test_a_multi_face_card_is_one_layout_blocker():
 
 
 def test_a_keyword_the_manifest_lacks_is_named_after_the_cards_own_keyword_list():
-    assert b("Equip {2}", "Creature — Dwarf", keywords=["Equip"]) == {"keyword:equip"}
+    # (equip was the example until 0.3.5, which implements it as a keyword ability)
+    assert b("Prowess", "Creature — Dwarf", keywords=["Prowess"]) == {"keyword:prowess"}
     assert b("Flying", keywords=["Flying"]) == frozenset()
     # an ability-word line that merely starts with a keyword word is not a keyword line
     got = b("Landfall — Draw a card.", keywords=["Landfall"])
@@ -163,3 +164,93 @@ def test_the_report_is_deterministic():
     cards, decks, _ = _deck_rows()
     a = ur.render(cards, decks, "x.json")
     assert a == ur.render(dict(reversed(list(cards.items()))), decks, "x.json")
+
+
+# ------------------------------------------------------------------ engine 0.3.5 (AE): equip and host statics
+
+EQUIP = "Equip {2}"
+ART = "Artifact — Equipment"
+
+
+def _caps():
+    return copy.deepcopy(MANIFEST)
+
+
+def test_equip_with_a_mana_cost_is_covered_because_the_manifest_lists_the_keyword_ability():
+    kw = MANIFEST["v06"]["abilityKinds"]["keyword"]
+    assert "equip" in kw["fields"]["keyword"]["implemented"] and "mana" in kw["costsImplemented"]
+    assert b(EQUIP, ART, keywords=["Equip"]) == frozenset()
+    assert b("Equip {1}{R}", ART, keywords=["Equip"]) == frozenset()
+
+
+def test_equip_is_a_keyword_blocker_again_when_the_manifest_does_not_list_it():
+    m = _caps()
+    m["v06"]["abilityKinds"]["keyword"]["fields"]["keyword"]["implemented"] = []
+    assert b(EQUIP, ART, keywords=["Equip"], manifest=m) == {"keyword:equip"}
+    assert pb.coverage(EQUIP, "Test Card", ART, m) == (0, 1)
+
+
+def test_equip_is_not_covered_when_its_cost_kind_is_not_listed():
+    m = _caps()
+    m["v06"]["abilityKinds"]["keyword"]["costsImplemented"] = ["tap"]
+    assert b(EQUIP, ART, keywords=["Equip"], manifest=m) != frozenset()
+    assert pb.coverage(EQUIP, "Test Card", ART, m) == (0, 1)
+
+
+@pytest.mark.parametrize("line", [
+    "Equip Dwarf {1}", "Equip legendary creature {3}", "Equip—Discard a card", "Equip {T}", "Equip",
+])
+def test_an_equip_form_without_a_shape_is_unparsed_not_a_missing_keyword(line):
+    got = b(line, ART, keywords=["Equip"])
+    assert got and not any(k.startswith("keyword:") for k in got), got
+    assert any(k.startswith("unparsed:equip") for k in got), got
+
+
+def test_a_host_pt_static_is_covered_only_where_the_manifest_marks_the_node():
+    assert b("Equipped creature gets +2/+2.", ART) == frozenset()
+    assert b("Equipped creature gets -1/-1.", ART) == frozenset()
+    m = _caps()
+    del m["v06"]["staticNodes"]["modifyPT"]["hostAffected"]
+    assert b("Equipped creature gets +2/+2.", ART, manifest=m) == {"unparsed:equipped creature gets +N/+N"}
+
+
+def test_a_host_keyword_static_is_covered_for_one_or_two_keywords():
+    assert b("Equipped creature has flying.", ART) == frozenset()
+    assert b("Equipped creature has deathtouch and lifelink.", ART) == frozenset()
+    assert b("Equipped creature has first strike and trample.", ART) == frozenset()
+    m = _caps()
+    del m["v06"]["staticNodes"]["grantKeyword"]["hostAffected"]
+    assert b("Equipped creature has flying.", ART, manifest=m) == {"unparsed:equipped creature has flying"}
+
+
+def test_host_statics_need_the_host_word_in_the_manifest():
+    m = _caps()
+    del m["v06"]["selector"]["shorthands"]["staticAffected"]["equippedCreature"]
+    assert b("Equipped creature gets +2/+2.", ART, manifest=m) != frozenset()
+    assert b("Equipped creature has flying.", ART, manifest=m) != frozenset()
+
+
+@pytest.mark.parametrize("line", [
+    "Enchanted creature gets +1/+1.",               # no Enchantment type yet
+    "Enchanted creature has flying.",
+    "Equipped creature gets +1/+1 and has flying.",  # two effects in one line: no shape
+    "Equipped creature has ward {1}.",              # a keyword with a cost
+    "Equipped creature has zzzzz.",                 # not a manifest keyword
+    "Equipped creature has flying and zzzzz.",      # one unknown word blocks the line
+    "Equipped creature gets +X/+X.",
+    "Creatures you control get +1/+1.",
+    "Equipped creature gets +1/+1 until end of turn.",
+])
+def test_host_static_negatives_stay_blocked(line):
+    got = b(line, ART)
+    assert got and all(k.startswith("unparsed:") for k in got), (line, got)
+
+
+def test_a_host_static_is_not_a_blocker_on_a_card_with_an_unlisted_type():
+    assert b("Equipped creature gets +2/+2.", "Enchantment — Aura") == {"type:Enchantment"}
+
+
+def test_the_report_names_every_fully_covered_card():
+    cards = {"A": frozenset(), "B": frozenset({"x"}), "C": frozenset()}
+    text = ur.render(cards, {"d": ["A", "B", "C"]}, "m.json")
+    assert "## Fully covered cards (2)\n\nA, C\n" in text

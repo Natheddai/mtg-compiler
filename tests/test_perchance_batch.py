@@ -80,12 +80,27 @@ def test_expressible_lines_are_covered(text, type_line):
     ("Landfall — Whenever a land enters under your control, draw a card.", "Enchantment"),
     ("Whenever Test Card attacks, destroy target creature.", "Creature — Dragon"),   # not a trigger shape
     ("{T}: Destroy target creature.", "Artifact"),                                   # not an activated effect
-    ("Equip {2}", "Artifact — Equipment"),
+    ("Equip Dwarf {1}", "Artifact — Equipment"),                                     # no shape for a restricted equip
+    ("Equipped creature gets +1/+1 and has flying.", "Artifact — Equipment"),
+    ("Enchanted creature gets +1/+1.", "Artifact — Equipment"),
     ("Draw a card. You gain 2 life. Test Card deals 1 damage to any target.", "Sorcery"),   # more effects than a spell allows
     ("", "Sorcery"),
 ])
 def test_inexpressible_lines_are_not_covered(text, type_line):
     assert not covered(text, type_line)
+
+
+@pytest.mark.parametrize("text", [
+    "Equip {2}", "Equip {1}{R}",
+    "Equipped creature gets +2/+2.", "Equipped creature has flying.", "Equipped creature has deathtouch and lifelink.",
+])
+def test_equip_and_host_statics_are_covered_from_engine_0_3_5(text):
+    assert covered(text, "Artifact — Equipment")
+    old = copy.deepcopy(MANIFEST)
+    old["v06"]["abilityKinds"]["keyword"]["fields"]["keyword"]["implemented"] = []
+    for n in ("modifyPT", "grantKeyword"):
+        old["v06"]["staticNodes"][n].pop("hostAffected", None)
+    assert not covered(text, "Artifact — Equipment", manifest=old)
 
 
 def test_coverage_counts_lines_and_reminder_text_is_ignored():
