@@ -25,14 +25,14 @@ jobs:
         shell: bash
         run: |
           python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
-            --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.3.3.json \
+            --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.3.5.json \
             --out output --decklist data/sample_decklist.txt --overrides overrides
           for n in own precon; do
             python -m mtg_compiler.cli corpus --name $n --schema schema/card-dsl.v0.5.json \
-              --capabilities capabilities-0.3.3.json --out output/corpus/$n --overrides overrides
+              --capabilities capabilities-0.3.5.json --out output/corpus/$n --overrides overrides
           done
           python -m mtg_compiler.cli corpus-combined --schema schema/card-dsl.v0.5.json \
-            --capabilities capabilities-0.3.3.json --out output/corpus --overrides overrides
+            --capabilities capabilities-0.3.5.json --out output/corpus --overrides overrides
           git diff --exit-code output/
           test -z "$(git status --porcelain output/)" || { git status --porcelain output/; exit 1; }
       - name: Coverage summary

@@ -51,9 +51,9 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.3.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.5.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
-**Card types** (`types`, exactly one): `Creature`, `Instant`, `Land`, `Sorcery`.
+**Card types** (`types`, exactly one): `Artifact`, `Creature`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
 **Keywords** (`keywords`, lower case, `_` for spaces): `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`.
 **Subtypes**: the creature/land types from the card's type line, spelled as printed.
@@ -71,6 +71,7 @@ Effect `target`:
 - `self`: `{"self": true}`
 - `targetAny`: `{"mode": "target", "of": "any"}`
 - `targetCreature`: `{"mode": "target", "of": "permanent", "types": ["Creature"]}`
+- `targetCreatureYouControl`: `{"controller": "you", "mode": "target", "of": "permanent", "types": ["Creature"]}` (files stamped 0.6 or later only)
 - `targetOpponent`: `{"controller": "opponent", "mode": "target", "of": "player"}`
 - `targetPlayer`: `{"mode": "target", "of": "player"}`
 - `targetSpell`: `{"mode": "target", "of": "spell"}`
@@ -86,12 +87,18 @@ Static `affected`:
 
 - `creaturesYouControl`: `{"controller": "you", "mode": "each", "of": "permanent", "types": ["Creature"]}`
 - `eachCreature`: `{"mode": "each", "of": "permanent", "types": ["Creature"]}`
+- `equippedCreature`: `{"of": "permanent", "relation": "host"}` (files stamped 0.6 or later only)
 - `otherCreaturesYouControl`: `{"controller": "you", "mode": "each", "of": "permanent", "other": true, "types": ["Creature"]}`
+
+Attach `attachment`:
+
+- `self`: `{"self": true}` (files stamped 0.6 or later only)
 
 ### Effect nodes and their slots
 
 - `addCounters`: `count`: whole number >= 1; `kind`: one of `p1p1`; `target`: a target word (see Target words)
 - `addMana`: `amount` (optional): whole number; `color`: one of `B`, `C`, `G`, `R`, `U`, `W`; `orColors` (optional): list of `B`, `C`, `G`, `R`, `U`, `W`; `target`: a target word (see Target words)
+- `attach`: `attachment`: a target word (see Target words); `to`: a target word (see Target words)
 - `copyPermanent`: `except` (optional): object; `plusCounters` (optional): object; `target`: a target word (see Target words)
 - `copySpell`: `newTargets` (optional): one of `choose`, `same`; `target`: a target word (see Target words)
 - `counter`: `target`: a target word (see Target words)
@@ -164,6 +171,7 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 
 - `addCounters`: `targetCreature`
 - `addMana`: `you`
+- `attach`: `targetCreatureYouControl`
 - `damage`: `eachOpponent`, `eachPlayer`, `targetAny`, `targetCreature`, `targetOpponent`, `targetPlayer`, `you`
 - `draw`: `you`
 - `gainControl`: `targetCreature`
@@ -180,12 +188,12 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `setController`: needs `player`
 - `changeTypes`: needs nothing else (at least one of `addSubtypes`, `addTypes`, `removeSubtypes`, `removeTypes`)
 - `changeColors`: needs `colors`
-- `grantKeyword`: needs `keyword`
+- `grantKeyword`: needs `keyword`; `affected` may also be `equippedCreature`
 - `removeKeyword`: needs `keyword`
 - `removeAllAbilities`: needs nothing else
 - `definePT`: needs `power`, `toughness`
 - `setPT`: needs `power`, `toughness`
-- `modifyPT`: needs `power`, `toughness`
+- `modifyPT`: needs `power`, `toughness`; `affected` may also be `equippedCreature`
 
 <!-- END GENERATED VOCABULARY -->
 

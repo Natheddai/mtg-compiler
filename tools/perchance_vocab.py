@@ -78,6 +78,8 @@ def generate(manifest: dict, manifest_name: str) -> str:
     V = manifest["v06"]
     ak = V["abilityKinds"]
     sh = {p: {w: json.loads(s) for w, s in ws.items()} for p, ws in V["selector"]["shorthands"].items()}
+    # Engine 0.3.5 key: words the v0.1-v0.5 rewrite does not apply (position -> words). Absent before 0.3.5.
+    v06_only = {p: set(ws) for p, ws in V["selector"].get("v06OnlyShorthands", {}).items()}
     L = [BEGIN, f"Generated from `{manifest_name}` by `tools/perchance_vocab.py`. Do not edit by hand.", ""]
     L += ["**Card types** (`types`, exactly one): " + ", ".join(f"`{t}`" for t in manifest["cardTypes"]) + ".",
           "**Supertypes**: " + ", ".join(f"`{t}`" for t in manifest["supertypes"]) + ".",
@@ -85,9 +87,13 @@ def generate(manifest: dict, manifest_name: str) -> str:
           "**Subtypes**: the creature/land types from the card's type line, spelled as printed.", ""]
     L += ["### Target words", "", "Copy the object exactly where a slot says *target word*.", ""]
     for pos, title in (("target", "Effect `target`"), ("triggerSource", "Trigger `source`"),
-                       ("staticAffected", "Static `affected`")):
+                       ("staticAffected", "Static `affected`"), ("attachment", "Attach `attachment`")):
+        if pos not in sh:        # `attachment` exists from 0.3.5
+            continue
         L += [f"{title}:", ""]
-        L += [f"- `{w}`: `{json.dumps(s, sort_keys=True, separators=(', ', ': '))}`" for w, s in sorted(sh[pos].items())]
+        L += [f"- `{w}`: `{json.dumps(s, sort_keys=True, separators=(', ', ': '))}`"
+              + (" (files stamped 0.6 or later only)" if w in v06_only.get(pos, ()) else "")
+              for w, s in sorted(sh[pos].items())]
         L.append("")
     nodes = sorted(set(ak["spell"]["effectsImplemented"]) | set(ak["triggered"]["effectsImplemented"])
                    | set(ak["activated"]["effectsImplemented"]))
@@ -120,8 +126,12 @@ def generate(manifest: dict, manifest_name: str) -> str:
     for n in sfields["static"]["implemented"]:
         rule = V["staticNodes"][n]
         need = ", ".join(f"`{f}`" for f in rule["required"]) or "nothing else"
+        # staticNodes.<node>.hostAffected (0.3.5, written only when true): the node accepts a host
+        # (`relation`) `affected`, i.e. the words whose object carries `relation`. Any other node: Unimplemented.
+        host = sorted(w for w, o in sh["staticAffected"].items() if "relation" in o) if rule.get("hostAffected") else []
         L.append(f"- `{n}`: needs {need}" + (" (at least one of " + ", ".join(f"`{f}`" for f in rule["allowed"]) + ")"
-                                              if rule["anyOf"] else ""))
+                                              if rule["anyOf"] else "")
+                 + ("; `affected` may also be " + ", ".join(f"`{w}`" for w in host) if host else ""))
     L += ["", END]
     return "\n".join(L)
 

@@ -1,4 +1,4 @@
-# Card-compiler contract — MTG engine 0.3.3 / Card DSL 0.8
+# Card-compiler contract — MTG engine 0.3.4 / Card DSL 0.8
 
 This folder is the whole interface between the engine and the card compiler.
 The compiler vendors a copy, pinned by engine version, and never edits it. The
@@ -72,15 +72,43 @@ emits v0.6+ directly should produce what this rewrite produces:
 4. The static alias `pump` becomes `modifyPT` (power/toughness default 1) only when the pre-0.6 pump rules hold
    (symmetric deltas, none of keyword/colors/player/type params); otherwise it stays `pump`, which v0.6 does not
    define for statics, so the card is unsupported with the pre-0.6 reason.
-5. An effect field with no v0.6 slot is dropped: the pre-0.6 parser never read it. That includes a slot whose
-   manifest entry has `since` above 0.6 (`addMana` `amount`/`orColors`), so a lowered `addMana` is always one
-   mana. **`addMana.amount` exists since 0.7**: emit it only in files stamped 0.7 or later.
+5. **Since 0.3.4 T1 (ruling 8f3814e), a field the rewrite would drop rejects the card by name** (`supported: false`,
+   cause `Unimplemented`, reason `<node>.<field> not implemented (pre-0.6 field with no v0.6 slot)`). That covers an
+   effect field with no v0.6 slot, or whose manifest entry has `since` above 0.6 (`addMana` `amount`/`orColors`):
+   e.g. a v0.5 `addMana` with `amount: 2` is rejected (it used to load as one mana). The one exception is `addMana`
+   `amount: 1`, which every pre-0.6 schema requires and which means exactly what v0.6 `addMana` does. It also covers
+   extra keys on a `controls` condition (`controls.<field>`) and an existing `trigger.source` / static `affected`
+   that the renames in item 1 would overwrite. **`addMana.amount` exists since 0.7**: emit it only in files stamped
+   0.7 or later.
 6. An enum field holding JSON `null` is dropped (pre-0.6 read it as absent).
-Nothing else changes: ids, names, costs, types, subtypes, keywords' order and every other field are copied.
+Nothing else is dropped or changed: ids, names, costs, types, subtypes, keywords' order and every other field are copied.
+
+7. **Since 0.3.5 (slice AE), some shorthand words are v0.6-only** (`v06.selector.v06OnlyShorthands`: `target`
+   `targetCreatureYouControl`, `staticAffected` `equippedCreature`, `attachment` `self`). The rewrite does not apply them, so a
+   v0.1-v0.5 file that uses one is rejected; and `attach` is not a v0.5 node.
+
+## Engine 0.3.5 slice AE: artifacts and Equipment (ruling f6ebf39)
+
+- **Contract fact: equip and "equipped creature" statics load only from v0.6+ files; a v0.5 file gains only the `Artifact`
+  card type.** Write Equipment as v0.6+ (v0.8 is current).
+- `cardTypes` gains `Artifact` (single-type only: "Artifact Creature", "Artifact Land" stay multi-type rejections), and so do
+  the selector `types`/`notTypes` values and `changeTypes` `addTypes`/`removeTypes`. No schema change (`types` is a free
+  string array), so there is no new schema version.
+- `abilityKinds.keyword.keyword.implemented` = `["equip"]`, with the activated cost kinds (the expansion is checked as an
+  activated ability: equip `[Cost]` may be any implemented activated cost list). `enchant`, `livingWeapon`, `reconfigure`
+  stay Unimplemented.
+- `attach` is implemented in `activated` (`activatedTargets.attach` = `["targetCreatureYouControl"]`): only the equip shape,
+  `attachment: {"self":true}` and `to: {"controller":"you","mode":"target","of":"permanent","types":["Creature"]}`. Any other
+  `attachment` selector has no engine shape (Unimplemented).
+- "Equipped creature" is `affected: {"of":"permanent","relation":"host"}` (shorthand `equippedCreature`), implemented only for
+  the static nodes marked `staticNodes.<node>.hostAffected: true` (`grantKeyword`, `modifyPT`); on any other static node it
+  is Unimplemented. New manifest keys: `staticNodes.<node>.hostAffected` (written only when true) and
+  `selector.v06OnlyShorthands` (position -> words), both generated from the tables.
+- `sacrifice` with `selector:{"self":true}` on an artifact works as on any permanent (implemented since B1).
 
 ## Known limitations
 
-- A permanent that becomes a copy does not yet gain the copied object's activated abilities (CR 707.2); fix scheduled first in D1.
+None at 0.3.4. (0.3.4 fixed the one listed before: a permanent that becomes a copy now has the copied object's activated abilities, CR 707.2.)
 
 ## Rules the compiler must obey
 
@@ -272,6 +300,12 @@ Also in 0.3.3 (ruling 9be8fc7 F3-F5), for v0.6+ files:
   first). 16 differ on schema-valid lines because the fixture was made with the **0.3.1** manifest and engine 0.3.2
   (slice B2) changed those verdicts; re-run against this manifest. The engine's list with reasons:
   `tests/fixtures/oracle_v06_random.expected-diff.json` in the engine repo.
+
+**Engine 0.3.4: random fixture re-vendored (ruling d6bfe2f, corpus addendum).** `oracle/verdicts-random-2000.jsonl` is now
+the loader's verdict on your regenerated `oracle_v06_random.jsonl` (sha256 `e7e2371b…f767`, stamp 0.8, 2,000 lines). All
+1,299 schema-valid lines equal yours, and the reference oracle equals the loader on each when given the line's stamp.
+**Schema-invalid v0.6+ input: the contract is "rejected" (`supported: false`); the cause is unspecified** (ruling 1641bdf).
+On those lines the engine's cross-check compares only `supported`, so all 2,000 lines agree with yours.
 
 **Engine 0.3.2 / DSL 0.7 (slice B2): effect lists, mana abilities, resolution-created effects.** `schema-diff` v0.6 -> v0.7
 is `versionOk: true`, MINOR (`schema-diff-v06-v07.json`; it lists the three node-enum additions; the new effect properties

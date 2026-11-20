@@ -138,9 +138,13 @@ def test_pyproject_version_matches_engine_pin():
     assert m.group(1) == ENGINE_VERSION
 
 
-# The engine's own hash list for the pack (contract-SHA256SUMS-<engine>, from
-# 0.3.3 v2 on). Every file we vendor from that pack must carry the engine's hash.
-PACK_SUMS = ROOT / f"contract-SHA256SUMS-{ENGINE_VERSION}"
+# The engine's own hash lists for the packs (contract-SHA256SUMS-<engine>, from
+# 0.3.3 v2 on). Every file we vendor from a pack must carry the engine's hash.
+# A "changed files only" pack (0.3.5) lists just what changed, so the lists are
+# read oldest to newest and a newer entry replaces an older one.
+def _pack_sums_files() -> list[Path]:
+    key = lambda p: tuple(int(x) for x in p.name.rsplit("-", 1)[1].split("."))
+    return sorted(ROOT.glob("contract-SHA256SUMS-*"), key=key)
 
 
 def _pack_to_repo(p: str) -> str:
@@ -152,9 +156,12 @@ def _pack_to_repo(p: str) -> str:
 
 def test_vendored_files_carry_the_engines_pack_hashes():
     pack = {}
-    for line in PACK_SUMS.read_text(encoding="utf-8").splitlines():
-        digest, path = line.split(maxsplit=1)
-        pack[_pack_to_repo(path)] = digest
+    for sums in _pack_sums_files():
+        for line in sums.read_text(encoding="utf-8").splitlines():
+            digest, path = line.split(maxsplit=1)
+            if path.removeprefix("./") == "SHA256SUMS":
+                continue  # a sums file cannot list itself
+            pack[_pack_to_repo(path)] = digest
     recorded = dict((p, d) for d, p in _recorded())
     from_pack = {p for p in recorded if p in pack}
     # what we vendor from this pack: the manifest, the v0.8 schema, the README, oracle/, examples-v06/

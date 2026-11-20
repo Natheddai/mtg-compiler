@@ -1,6 +1,6 @@
 # Coverage report
 
-Schema: 0.5  Oracle: 2026-11-11  Engine: 0.3.3
+Schema: 0.5  Oracle: 2026-11-11  Engine: 0.3.5
 Duplicates dropped: 0
 
 ## Overall
@@ -47,7 +47,7 @@ Duplicates dropped: 0
 - [unparseable] Frost Breath — no pattern covered: Tap up to two target creatures.
 - [unparseable] Giant Growth — no pattern covered: Target creature gets +3/+3 until end of turn.
 - [compiled] Giant Spider
-- [compiled-but-engine-unsupported] Glorious Anthem — card type set ['Enchantment'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only)
+- [compiled-but-engine-unsupported] Glorious Anthem — card type set ['Enchantment'] not implemented (cardTypes: Artifact, Creature, Instant, Land, Sorcery; single type only)
 - [excluded] Goblin Token — excluded layout 'token'
 - [compiled] Grizzly Bears
 - [compiled-but-engine-unsupported] Healing Salve — modes not implemented (unsupportedCardKeys); round-trip review: missing words/phrases: ['choose one']; missing numbers: []

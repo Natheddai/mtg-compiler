@@ -1,4 +1,5 @@
 """C4/C8 audit: every branch a pattern regex accepts must be consumed by its builder."""
+from mtg_compiler.version import ENGINE_VERSION
 import json
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from mtg_compiler.render import roundtrip_diff
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
-CAPS = json.loads((ROOT / "capabilities-0.3.3.json").read_text(encoding="utf-8"))
+CAPS = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 MV = "Exile target creature with mana value 3 or less."
 
 

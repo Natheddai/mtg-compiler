@@ -231,9 +231,9 @@ def test_type_lines_made_of_listed_words_are_ok(type_line):
 
 
 @pytest.mark.parametrize("type_line,field", [
-    ("Artifact", "card type"),
-    ("Artifact Land", "card type"),
-    ("Artifact Creature — Golem", "card type"),
+    ("Enchantment", "card type"),
+    ("Enchantment Land", "card type"),
+    ("Enchantment Creature — Golem", "card type"),
     ("Enchantment Creature — Elf", "card type"),
     ("Legendary Planeswalker — Ajani", "card type"),
     ("Snow Land", "supertype"),
@@ -265,9 +265,9 @@ def test_apostrophes_are_normalized_as_the_manifest_says_before_subtypes_are_mat
 
 def test_the_type_words_are_read_from_the_manifest_not_from_the_tool():
     m = copy.deepcopy(MANIFEST)
-    assert not types_ok("Artifact", m) and not types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
-    m["cardTypes"].append("Artifact")
-    assert types_ok("Artifact", m) and not types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
+    assert not types_ok("Enchantment", m) and not types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
+    m["cardTypes"].append("Enchantment")
+    assert types_ok("Enchantment", m) and not types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
     m["supertypes"].append("Snow")
     assert types_ok("Snow Land", m) and not types_ok("Creature — Zzyzx", m)
     m["v06"]["subtypes"].append("Zzyzx")
@@ -280,17 +280,17 @@ def test_the_type_words_are_read_from_the_manifest_not_from_the_tool():
 def test_a_covered_line_on_a_card_of_an_unlisted_type_is_not_covered():
     # Sol Ring, Ancient Den and Arcane Encyclopedia ranked "fully covered" in batch 01 and could not load.
     assert covered("{T}: Add {W}.", "Land")
-    assert not covered("{T}: Add {W}.", "Artifact Land")
-    assert not covered("{3}, {T}: Draw a card.", "Artifact")
+    assert not covered("{T}: Add {W}.", "Enchantment Land")
+    assert not covered("{3}, {T}: Draw a card.", "Enchantment")
     assert not covered("Draw two cards.", "Snow Sorcery")
     assert not covered("Flying", "Creature — Zzyzx")
-    assert pb.coverage("{3}, {T}: Draw a card.", "Test Card", "Artifact", MANIFEST) == (0, 1)
+    assert pb.coverage("{3}, {T}: Draw a card.", "Test Card", "Enchantment", MANIFEST) == (0, 1)
 
 
 def test_a_listed_type_in_a_copy_of_the_manifest_makes_the_same_card_covered():
     m = copy.deepcopy(MANIFEST)
-    m["cardTypes"].append("Artifact")
-    assert covered("{3}, {T}: Draw a card.", "Artifact", manifest=m)
+    m["cardTypes"].append("Enchantment")
+    assert covered("{3}, {T}: Draw a card.", "Enchantment", manifest=m)
 
 
 def test_no_fully_expressible_card_has_an_unlisted_type():
@@ -298,11 +298,15 @@ def test_no_fully_expressible_card_has_an_unlisted_type():
         c, n = pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)
         if c == n:
             assert types_ok(r["typeLine"]), r["name"]
-    names = [r["name"] for r in pick(limit=1000)]
-    ranked_full = {r["name"] for r in pick(limit=1000)
-                   if (lambda c: c[0] == c[1])(pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST))}
-    assert not ranked_full & {"Sol Ring", "Ancient Den", "Arcane Encyclopedia"}
-    assert {"Sol Ring", "Ancient Den", "Arcane Encyclopedia"} <= set(names)     # still eligible filler, ranked last
+    # Sol Ring, Ancient Den and Arcane Encyclopedia were "fully covered" on lines alone in batch 01 and
+    # could not load (Artifact was unlisted). Artifact is listed since 0.3.5, so they are covered now;
+    # the type check, not a card list, is what keeps an unlisted type out.
+    by_name = {r["name"]: r for r in pick(limit=1000)}
+    assert {"Sol Ring", "Ancient Den", "Arcane Encyclopedia"} <= set(by_name)
+    for n in ("Sol Ring", "Ancient Den", "Arcane Encyclopedia"):
+        r = by_name[n]
+        c, k = pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)
+        assert c == k and types_ok(r["typeLine"]), n
 
 
 # ------------------------------------------------------------------ select

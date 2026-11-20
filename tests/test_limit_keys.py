@@ -43,16 +43,19 @@ def test_live_manifest_declares_the_limit_keys():
 # --- cardTypes / supertypes -------------------------------------------------
 
 def test_card_types():
-    art = card(("Artifact",))
+    # Artifact became a listed type in 0.3.5 (slice AE); Enchantment is still unlisted.
+    assert verdict(card(("Artifact",))) == "pass"
+    art = card(("Enchantment",))
     assert verdict(art) == "unsupported"
     assert any("cardTypes" in r for r in reasons(art))
-    assert verdict(art, caps(cardTypes=LIVE["cardTypes"] + ["Artifact"])) == "pass"
+    assert verdict(art, caps(cardTypes=LIVE["cardTypes"] + ["Enchantment"])) == "pass"
+    assert verdict(card(("Artifact",)), caps(cardTypes=[t for t in LIVE["cardTypes"] if t != "Artifact"])) == "unsupported"
     assert verdict(card(("Creature",)), caps(cardTypes=["Land"])) == "unsupported"
 
 
 def test_multi_type_set_is_unsupported_even_if_each_type_is_listed():
     artland = card(("Artifact", "Land"))
-    both = caps(cardTypes=LIVE["cardTypes"] + ["Artifact"])
+    both = caps(cardTypes=LIVE["cardTypes"] + ["Artifact"])  # already listed; kept explicit
     assert verdict(artland, both) == "unsupported"
 
 
@@ -190,6 +193,6 @@ def test_manifest_without_the_keys_has_no_verdict_on_them():
     old = {k: v for k, v in LIVE.items() if k not in (
         "cardTypes", "supertypes", "spellTriples", "effectsPerAbility", "activatedShapes",
         "ward", "unsupportedCardKeys", "selfScopedTriggerEvents")}
-    assert verdict(card(("Artifact",)), old) == "pass"
+    assert verdict(card(("Enchantment",)), old) == "pass"
     assert verdict(TWO_SPELL, old) == "pass"
     assert verdict(card(("Instant",), modes={"choose": 1, "options": []}), old) == "pass"
