@@ -21,6 +21,10 @@ Reviewer reads GitHub (repo, CI, `reports/`). Chat message after a slice:
 4. **Ranking recognisers (0.3.5).** `equip {mana}` and the host statics (`equipped creature gets +N/+N`,
    `has <kw> [and <kw>]`) are read from the manifest (`abilityKinds.keyword`, `staticNodes.<node>.hostAffected`).
    Equip variants (`equip Dwarf {1}`, non-mana equip costs) and `equipped creature` triggers stay blocked.
+   Also read: `sacrifice ~` as an activated cost, and "add one mana of any color" (`orColors`, all five colours).
+   Known recogniser gaps vs the 0.3.5 manifest, not yet fixed (ruling 8ba2d48 report): `~ enters tapped` (card field
+   `entersTapped`), `pay N life` cost (`payLife` is listed), "this Equipment/Aura/…" self-reference is not
+   normalised to `~`.
 5. **Engine verdicts file.** `schema/oracle/verdicts-random-2000.jsonl` is the engine's own sample; it does not
    match our generated 2000 files by index (1556 of 2000 rows differ at 0.3.3 already), so no cross-check is
    possible from this pack alone.
