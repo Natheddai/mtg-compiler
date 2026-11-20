@@ -125,9 +125,13 @@ def _sentences(rest: str) -> list[str]:
     return [s for s in re.split(r"\.\s+", rest.strip().rstrip(".")) if s.strip()]
 
 
-def _keyword_blockers(line: str, vocab: Vocabulary, keywords: set[str]) -> set[str] | None:
+def _keyword_blockers(line: str, vocab: Vocabulary, keywords: set[str],
+                      abilities: frozenset[str] = frozenset()) -> set[str] | None:
     """Keys for a line made only of keywords (named by the card's own Scryfall keyword list),
-    or None when the line is not such a line."""
+    or None when the line is not such a line. ``abilities``: keywords the manifest implements as
+    the keyword *ability* (`v06.abilityKinds.keyword.fields.keyword.implemented`, e.g. equip). Such
+    a keyword is not missing; a line of it that the recogniser did not cover (a form it has no
+    shape for) is reported as an unparsed sentence, not as `keyword:<name>`."""
     parts = [p.strip().lower() for p in line.rstrip(".").split(",") if p.strip()]
     if not parts or any("—" in p or ":" in p or len(p.split()) > 5 for p in parts):
         return None
@@ -137,7 +141,7 @@ def _keyword_blockers(line: str, vocab: Vocabulary, keywords: set[str]) -> set[s
         if any(p == w or p.startswith(w + " ") for w in mine):
             continue
         k = next((k for k in sorted(keywords, key=len, reverse=True) if p == k or p.startswith(k + " ")), None)
-        if k is None:
+        if k is None or k in abilities:
             return None
         out.add(f"keyword:{k}")
     return out
@@ -153,12 +157,13 @@ def blockers(text: str, name: str, type_line: str, manifest: dict, keywords=()) 
     if "layout:multi-face" in out:
         return frozenset(out)
     kinds = manifest["v06"]["abilityKinds"]
+    kw_abilities = frozenset(kinds.get("keyword", {}).get("fields", {}).get("keyword", {}).get("implemented", []))
     spell_sentences: list[str] = []
     for line in pb._lines(text, name, manifest, vocab):
         if pb._line_kind(line, spell, manifest, vocab):
             continue
         low = line.strip().rstrip(".").lower()
-        kb = _keyword_blockers(line, vocab, kws)
+        kb = _keyword_blockers(line, vocab, kws, kw_abilities)
         if kb is not None:
             out |= kb
             continue
@@ -285,6 +290,9 @@ def render(cards, decks, manifest_name: str, top: int = 30, raw_top: int = 20) -
              "| deck | covered | total |", "|---|---:|---:|"]
     for slug, names in decks.items():
         lines.append(f"| {slug} | {sum(not cards[n] for n in names)} | {len(names)} |")
+    covered = sorted(n for n, b in cards.items() if not b)
+    lines += ["", f"## Fully covered cards ({len(covered)})", "",
+              ", ".join(covered) if covered else "none"]
     lines += ["", f"## Greedy unlock curve (top {top})", "",
               "Each step adds the blocker that fully unlocks the most still-blocked cards. A step that "
               "unlocks 0 only brings later cards closer.", "",

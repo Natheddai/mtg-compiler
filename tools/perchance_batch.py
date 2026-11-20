@@ -134,6 +134,38 @@ _UPKEEP = re.compile(r"at the beginning of (your upkeep|(?:your|each) end step),
 _EVENT = {"dies": "dies", "attacks": "attacks", "your upkeep": "upkeep"}
 
 
+_EQUIP = re.compile(r"equip ((?:\{[0-9wubrgc]\})+)")
+
+
+def _keyword_ability(low: str, manifest: dict) -> bool:
+    """`equip {cost}` as the keyword ability (engine 0.3.5): the manifest lists the keyword under
+    `abilityKinds.keyword.fields.keyword.implemented` and a mana cost among that kind's cost kinds.
+    Other equip forms (`equip Dwarf {1}`, `equip - discard a card`) are not matched."""
+    kw = manifest["v06"]["abilityKinds"].get("keyword")
+    if not kw or not _EQUIP.fullmatch(low):
+        return False
+    return ("equip" in kw["fields"]["keyword"].get("implemented", []) and "mana" in kw.get("costsImplemented", [])
+            and kw.get("implementedCostsMax", kw.get("implementedCosts", 0)) >= 1)
+
+
+def _host_word(manifest: dict) -> str | None:
+    """The `staticAffected` shorthand word whose selector is the host (`relation: host`), if any."""
+    words = manifest["v06"]["selector"]["shorthands"].get("staticAffected", {})
+    return next((w for w, sel in sorted(words.items()) if json.loads(sel).get("relation") == "host"), None)
+
+
+def _host_static(node: str, manifest: dict) -> bool:
+    """The engine implements `affected: host` on this static node (`staticNodes.<node>.hostAffected`)
+    and the manifest has the word for it."""
+    v06 = manifest["v06"]
+    return (node in v06["abilityKinds"]["static"]["fields"]["static"]["implemented"]
+            and v06["staticNodes"].get(node, {}).get("hostAffected") is True and _host_word(manifest) is not None)
+
+
+def _keyword_words(vocab: Vocabulary) -> set[str]:
+    return {k.replace("cant_", "can't ").replace("_", " ") for k in vocab.keywords}
+
+
 def _line_kind(line: str, spell: bool, manifest: dict, vocab: Vocabulary) -> str | None:
     """The kind of ability a covered line is ("keyword", "spell", "triggered", "activated",
     "static"), or None when the manifest cannot be shown to express it."""
@@ -171,7 +203,19 @@ def _line_kind(line: str, spell: bool, manifest: dict, vocab: Vocabulary) -> str
         if all(n in ak["effectsImplemented"] and t in at.get(n, []) for n, t in effs):
             return "activated"
         return None
+    if _keyword_ability(low, manifest):
+        return "keyword"
     st = kinds["static"]["fields"]["static"]["implemented"]
+    # Engine 0.3.5 (AE): "equipped creature ..." is a static whose `affected` has `relation: host`,
+    # implemented only for the nodes the manifest marks `staticNodes.<node>.hostAffected`.
+    m = re.fullmatch(r"equipped creature gets [+-]\d+/[+-]\d+", low)
+    if m and _host_static("modifyPT", manifest):
+        return "static"
+    m = re.fullmatch(r"equipped creature has ([a-z' ]+)", low)
+    if m and _host_static("grantKeyword", manifest):
+        words = _keyword_words(vocab)
+        if all(p in words for p in m.group(1).split(" and ")):
+            return "static"
     m = re.fullmatch(r"other creatures you control get [+-]\d+/[+-]\d+", low)
     if m and "modifyPT" in st and "otherCreaturesYouControl" in manifest["staticTargets"]:
         return "static"
