@@ -185,6 +185,8 @@ def blockers(text: str, name: str, type_line: str, manifest: dict, keywords=()) 
             ak = kinds["activated"]
             implemented = set(ak["costsImplemented"])
             for c in (c.strip() for c in cost.split(",")):
+                if pb.cost_ok(c, ak, manifest):
+                    continue
                 if c == "{t}":
                     if "tap" not in implemented:
                         out.add("cost:tap")
