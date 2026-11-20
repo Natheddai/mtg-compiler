@@ -738,7 +738,7 @@
 {"n":737,"verdict":{"supported":true,"cause":null}}
 {"n":738,"verdict":{"supported":false,"cause":"Unimplemented"}}
 {"n":739,"verdict":{"supported":true,"cause":null}}
-{"n":740,"verdict":{"supported":true,"cause":null}}
+{"n":740,"verdict":{"supported":false,"cause":"Constraint"}}
 {"n":741,"verdict":{"supported":false,"cause":"Vocabulary"}}
 {"n":742,"verdict":{"supported":false,"cause":"Vocabulary"}}
 {"n":743,"verdict":{"supported":false,"cause":"Constraint"}}
@@ -1394,7 +1394,7 @@
 {"n":1393,"verdict":{"supported":false,"cause":"Unimplemented"}}
 {"n":1394,"verdict":{"supported":false,"cause":"Vocabulary"}}
 {"n":1395,"verdict":{"supported":false,"cause":"Constraint"}}
-{"n":1396,"verdict":{"supported":true,"cause":null}}
+{"n":1396,"verdict":{"supported":false,"cause":"Constraint"}}
 {"n":1397,"verdict":{"supported":false,"cause":"Constraint"}}
 {"n":1398,"verdict":{"supported":false,"cause":"Structure"}}
 {"n":1399,"verdict":{"supported":false,"cause":"Unimplemented"}}
@@ -1718,7 +1718,7 @@
 {"n":1717,"verdict":{"supported":false,"cause":"Structure"}}
 {"n":1718,"verdict":{"supported":false,"cause":"Unimplemented"}}
 {"n":1719,"verdict":{"supported":false,"cause":"Structure"}}
-{"n":1720,"verdict":{"supported":true,"cause":null}}
+{"n":1720,"verdict":{"supported":false,"cause":"Constraint"}}
 {"n":1721,"verdict":{"supported":false,"cause":"Unimplemented"}}
 {"n":1722,"verdict":{"supported":false,"cause":"Constraint"}}
 {"n":1723,"verdict":{"supported":false,"cause":"Structure"}}

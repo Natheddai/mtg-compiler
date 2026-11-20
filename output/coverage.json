@@ -1,8 +1,8 @@
 {
   "bulkFile": "data/sample_bulk.json",
   "decklist": {
-    "compiled": 10,
-    "compiled-but-engine-unsupported": 2,
+    "compiled": 11,
+    "compiled-but-engine-unsupported": 1,
     "compiler-error": 0,
     "excluded": 0,
     "failed-validation": 0,
@@ -12,11 +12,11 @@
     "unparseable": 0
   },
   "duplicates": 0,
-  "engineVersion": "0.3.5",
+  "engineVersion": "0.3.6",
   "oracleVersion": "2026-11-11",
   "overall": {
-    "compiled": 47,
-    "compiled-but-engine-unsupported": 5,
+    "compiled": 48,
+    "compiled-but-engine-unsupported": 4,
     "compiler-error": 0,
     "excluded": 3,
     "failed-validation": 1,
@@ -211,10 +211,8 @@
     {
       "name": "Glorious Anthem",
       "oracleId": "anthem-001",
-      "reasons": [
-        "card type set ['Enchantment'] not implemented (cardTypes: Artifact, Creature, Instant, Land, Sorcery; single type only)"
-      ],
-      "status": "compiled-but-engine-unsupported",
+      "reasons": [],
+      "status": "compiled",
       "via": "patterns"
     },
     {

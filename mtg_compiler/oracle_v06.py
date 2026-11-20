@@ -295,6 +295,17 @@ class ManifestOracle:
                     self._bad("Vocabulary")
             if types and all(_has(card_types, t) for t in types) and len(set(types)) != 1:
                 self._bad("Unimplemented")
+        # 0.3.6: a plain Enchantment is loadable; these subtypes (Aura, Saga, ...) are not. The key is
+        # absent from older manifests, which list no Enchantment type either. The reference C# reads it
+        # from the manifest root (`M.GetProperty`), but the 0.3.6 manifest carries it under `v06`; read
+        # `v06` first and the root second (finding in reports/ for 0.3.6).
+        unimpl = _prop(self.V, "unimplementedSubtypes")
+        if unimpl is _MISSING:
+            unimpl = _prop(M, "unimplementedSubtypes")
+        if types is not None and "Enchantment" in types and unimpl is not _MISSING:
+            for s in self._strings(c, "subtypes", False) or []:
+                if _has(unimpl, self._norm_sub(s)):
+                    self._bad("Unimplemented")
         for s in self._strings(c, "supertypes", False) or []:
             if not _has(_get(M, "supertypes"), s):
                 self._bad("Vocabulary")
@@ -527,7 +538,9 @@ class ManifestOracle:
             w, ok = self._selector(v, pos)
             if ok and w is None and pos in ("target", "staticAffected", "triggerSource", "attachment"):
                 self._bad("Unimplemented")
-            if ok and w is not None and name == "target":
+            # 0.3.6 (C# T1): the chosen target is the slot at selector POSITION `target`, not the field
+            # named `target` (`attach` names its chosen target `to`), so activatedTargets.attach is read.
+            if ok and w is not None and pos == "target" and kind is not None:
                 self.last_word = w
         elif typ == "amount":
             self._amount(v, spec, mn)

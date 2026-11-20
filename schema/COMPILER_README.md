@@ -96,7 +96,8 @@ Nothing else is dropped or changed: ids, names, costs, types, subtypes, keywords
   string array), so there is no new schema version.
 - `abilityKinds.keyword.keyword.implemented` = `["equip"]`, with the activated cost kinds (the expansion is checked as an
   activated ability: equip `[Cost]` may be any implemented activated cost list). `enchant`, `livingWeapon`, `reconfigure`
-  stay Unimplemented.
+  stay Unimplemented. Constraint `equipNeedsEquipmentSubtype` (T1, ruling edb1cc6): a card with equip must have `Equipment`
+  in its printed `subtypes` (else the ability could never attach anything).
 - `attach` is implemented in `activated` (`activatedTargets.attach` = `["targetCreatureYouControl"]`): only the equip shape,
   `attachment: {"self":true}` and `to: {"controller":"you","mode":"target","of":"permanent","types":["Creature"]}`. Any other
   `attachment` selector has no engine shape (Unimplemented).
@@ -104,6 +105,15 @@ Nothing else is dropped or changed: ids, names, costs, types, subtypes, keywords
   the static nodes marked `staticNodes.<node>.hostAffected: true` (`grantKeyword`, `modifyPT`); on any other static node it
   is Unimplemented. New manifest keys: `staticNodes.<node>.hostAffected` (written only when true) and
   `selector.v06OnlyShorthands` (position -> words), both generated from the tables.
+- **Engine 0.3.6 (ruling 669541a): plain Enchantment.** `cardTypes` gains `Enchantment` (single-type only; "Enchantment Creature" etc.
+  stay multi-type rejections). New manifest key **`unimplementedSubtypes`** (`["Aura","Background","Case","Class","Role","Room","Saga"]`):
+  a card whose types include `Enchantment` and whose subtypes include one of these is Unimplemented, reason
+  `enchantment subtype 'X' not implemented`. New constraint `spellBodyNotOnEnchantment` (an Enchantment has no `spell` body).
+  No schema change (still v0.8). Auras stay rejected (parked until after the trigger-scope slice).
+- Oracle note: `activatedTargets.attach` is meaningful. The effect's chosen-target slot is the one at selector **position** `target`
+  (for `attach` the field is `to`, not `target`); the word it reduces to must be listed there, else Constraint. The reference
+  oracle used to track that slot by field name and skipped the check for `attach`; fixed in `contract/oracle/ManifestOracle.cs.txt`.
+- Constraint `spellBodyNotOnArtifact` (0.3.5 fix): an Artifact card has no `spell` body (use triggered/activated abilities).
 - `sacrifice` with `selector:{"self":true}` on an artifact works as on any permanent (implemented since B1).
 
 ## Known limitations

@@ -3,7 +3,7 @@
 > UPPER BOUND: until the engine publishes its real acceptance rules, `compiled` counts overstate what can be played. The engine rejects every card whose type set is not exactly Creature, Land, Instant or Sorcery, and the compiler does not check that. `typeLineCheck` below counts from `type_line` (front face) to show the size of the overcount; it does not change any status.
 
 Oracle: `precon-oracle.json` sha256 `80e0a73b7318c6e91b3c3818e71f2b17e4fc899008688cca1c782fc7c072c518`  
-Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.5
+Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.6
 
 ## Overall (647 distinct non-basic cards)
 
@@ -57,7 +57,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.5
 | missing: cost_discard | 6 | 4 | 6 |
 | missing: effect_destroy_all | 6 | 6 | 5 |
 | missing: keyword_protection | 3 | 2 | 3 |
-| engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Artifact, Creature, Instant, Land, Sorcery; single type only) | 2 | 2 | 1 |
+| engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Artifact, Creature, Enchantment, Instant, Land, Sorcery; single type only) | 2 | 2 | 1 |
 | missing: condition_commander | 2 | 2 | 2 |
 | missing: effect_exile_all | 2 | 2 | 2 |
 | missing: effect_fight | 2 | 1 | 2 |

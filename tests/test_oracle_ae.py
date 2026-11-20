@@ -180,3 +180,86 @@ def test_vocabulary_without_the_key_marks_nothing():
     m = copy.deepcopy(MANIFEST)
     del m["v06"]["selector"]["v06OnlyShorthands"]
     assert "files stamped 0.6 or later only" not in _vocab(m)
+
+
+# =================================================================== engine 0.3.6: plain Enchantment, T1 target by position
+
+def _card(types, subtypes=(), abilities=(), **extra):
+    c = {"id": "x", "oracleId": "o-x", "name": "X", "types": list(types), "abilities": list(abilities), **extra}
+    if subtypes:
+        c["subtypes"] = list(subtypes)
+    return c
+
+
+def test_a_plain_enchantment_is_supported_and_a_multi_type_enchantment_is_not():
+    assert "Enchantment" in MANIFEST["cardTypes"]
+    assert verdict(_card(["Enchantment"])) == (True, None)
+    assert verdict(_card(["Enchantment", "Creature"], power=1, toughness=1)) == (False, "Unimplemented")
+
+
+def test_the_enchantment_subtypes_the_manifest_lists_are_unimplemented():
+    listed = V["unimplementedSubtypes"]
+    assert {"Aura", "Saga", "Class"} <= set(listed)
+    for sub in listed:
+        assert verdict(_card(["Enchantment"], [sub])) == (False, "Unimplemented"), sub
+
+
+def test_the_subtype_rule_follows_the_manifest_and_the_enchantment_type():
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["unimplementedSubtypes"] = [s for s in V["unimplementedSubtypes"] if s != "Saga"]
+    assert verdict(_card(["Enchantment"], ["Saga"]), m) == (True, None)
+    assert verdict(_card(["Enchantment"], ["Aura"]), m) == (False, "Unimplemented")
+    # negative: the rule is about Enchantment cards only
+    assert verdict(_card(["Creature"], ["Saga"], power=1, toughness=1)) != (False, "Unimplemented")
+
+
+def test_a_manifest_without_the_key_has_no_enchantment_subtype_rule():
+    old = json.loads((ROOT / "capabilities-0.3.5.json").read_text(encoding="utf-8"))
+    assert "unimplementedSubtypes" not in old["v06"]
+    ManifestOracle(old).check(_card(["Creature"], power=1, toughness=1), old["dsl"])    # no KeyError
+
+
+def test_the_new_card_constraints():
+    spell = {"targets": "targetAny", "effects": [{"node": "damage", "amount": 2, "target": sel("target", "targetAny")}]}
+    assert verdict(_card(["Enchantment"], spell=spell)) == (False, "Constraint")      # spellBodyNotOnEnchantment
+    assert verdict(_card(["Artifact"], spell=spell)) == (False, "Constraint")         # spellBodyNotOnArtifact
+    assert verdict(_card(["Instant"], spell=spell)) == (True, None)
+    equip = {"kind": "keyword", "keyword": "equip", "costs": [{"cost": "mana", "amount": "{2}"}]}
+    assert verdict(_card(["Artifact"], ["Equipment"], [equip])) == (True, None)
+    assert verdict(_card(["Artifact"], [], [equip])) == (False, "Constraint")         # equipNeedsEquipmentSubtype
+
+
+# ---- T1: the chosen target is the slot at selector position `target`, not the field named `target`
+
+def _attach_to(word):
+    return {"id": "a", "oracleId": "o-a", "name": "A", "types": ["Artifact"], "subtypes": ["Equipment"],
+            "abilities": [{"kind": "activated", "costs": [{"cost": "mana", "amount": "{2}"}], "timing": "sorcery",
+                           "effects": [{"node": "attach", "attachment": sel("attachment", "self"),
+                                        "to": sel("target", word)}]}]}
+
+
+def test_attach_to_is_checked_against_activated_targets_attach():
+    listed = V["activatedTargets"]["attach"]
+    assert listed == ["targetCreatureYouControl"]
+    assert verdict(_attach_to("targetCreatureYouControl")) == (True, None)
+    # A `to` word the table does not list is a Constraint. The old by-name rule never looked at `to`
+    # and answered supported, so this fails on it.
+    assert verdict(_attach_to("targetCreature")) == (False, "Constraint")
+    assert verdict(_attach_to("targetAny")) == (False, "Constraint")
+
+
+def test_the_attach_table_is_read_from_the_manifest():
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["activatedTargets"]["attach"] = ["targetCreatureYouControl", "targetCreature"]
+    assert verdict(_attach_to("targetCreature"), m) == (True, None)
+    m["v06"]["activatedTargets"]["attach"] = []
+    assert verdict(_attach_to("targetCreatureYouControl"), m) == (False, "Constraint")
+
+
+def test_a_target_named_field_is_still_checked():
+    # unchanged: damage names its chosen target `target`
+    ok = _attach_to("targetCreatureYouControl")
+    dmg = {"id": "d", "oracleId": "o-d", "name": "D", "types": ["Creature"], "power": 1, "toughness": 1,
+           "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}],
+                          "effects": [{"node": "damage", "amount": 1, "target": sel("target", "targetCreatureYouControl")}]}]}
+    assert verdict(ok) == (True, None) and verdict(dmg) == (False, "Constraint")

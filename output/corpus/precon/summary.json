@@ -198,7 +198,7 @@
       "onlyBlockerFor": 2
     },
     {
-      "blocker": "engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Artifact, Creature, Instant, Land, Sorcery; single type only)",
+      "blocker": "engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Artifact, Creature, Enchantment, Instant, Land, Sorcery; single type only)",
       "cardsAffected": 2,
       "decks": 1,
       "examples": [
@@ -488,7 +488,7 @@
     }
   ],
   "distinctNonBasicCards": 647,
-  "engineVersion": "0.3.5",
+  "engineVersion": "0.3.6",
   "oracle": {
     "fetchedAt": "2026-11-13",
     "file": "precon-oracle.json",

@@ -89,6 +89,8 @@ public sealed class ManifestOracle
             foreach (var t in types) if (!Has(cardTypes, t)) Bad("Vocabulary");
             if (types.Count > 0 && types.All(t => Has(cardTypes, t)) && types.Distinct().Count() != 1) Bad("Unimplemented");
         }
+        if (types != null && types.Contains("Enchantment"))
+            foreach (var s in Strings(c, "subtypes", false) ?? new()) if (Has(M.GetProperty("unimplementedSubtypes"), NormSub(s))) Bad("Unimplemented");
         foreach (var s in Strings(c, "supertypes", false) ?? new()) if (!Has(M.GetProperty("supertypes"), s)) Bad("Vocabulary");
         foreach (var s in Strings(c, "subtypes", false) ?? new()) if (!Has(Subtypes, NormSub(s))) Bad("Vocabulary");
         foreach (var k in Strings(c, "keywords", false) ?? new()) if (!Has(M.GetProperty("keywords"), k.ToLowerInvariant().Replace("-", "_"))) Bad("Vocabulary");
@@ -245,7 +247,7 @@ public sealed class ManifestOracle
                     string pos = Str(spec, "position")!;
                     var w = Selector(v, pos, out bool ok);
                     if (ok && w == null && pos is "target" or "staticAffected" or "triggerSource" or "attachment") Bad("Unimplemented");
-                    if (ok && w != null && name == "target") lastWord = w;
+                    if (ok && w != null && pos == "target" && kind != null) lastWord = w; // T1: by position, not field name (attach names its chosen target `to`) // T1: by position, not field name (attach names its chosen target `to`) // T1: by position, not field name (attach names its chosen target `to`)
                     break;
                 }
             case "amount": Amount(v, spec, min); break;

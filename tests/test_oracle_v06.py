@@ -96,6 +96,9 @@ DRAW = {"node": "draw", "count": 1, "target": YOU}
 PING = {"node": "damage", "amount": 1, "target": TA}
 
 README_RULES = [
+    # selector constraint selfExcludes_ref: `self` and `ref` cannot share a selector
+    ("selector self + ref", creature(activated([{"cost": "tap"}], {"node": "damage", "amount": 1,
+        "target": {"self": True, "ref": "createdByPreviousEffect"}})), (False, "Constraint")),
     # L210-213: non-mana activated abilities use v06.activatedTargets
     ("L212 activated damage targetAny", creature(activated([{"cost": "tap"}], PING)), (True, None)),
     ("L212 activated draw to targetCreature", creature(activated([{"cost": "tap"}], {**DRAW, "target": TC})),
@@ -186,7 +189,8 @@ def test_corpus_verdicts_match_golden():
 def test_corpus_exercises_every_cause():
     causes = {r["verdict"]["cause"] for r in ROWS}
     assert set(MANIFEST["rejectionCauses"]) <= causes
-    assert sum(r["verdict"]["supported"] for r in ROWS) >= 300
+    # 0.3.6 adds Enchantment to the types the generator can draw, so fewer random cards are single-typed
+    assert sum(r["verdict"]["supported"] for r in ROWS) >= 250
 
 
 def test_cross_check_is_still_pending():
@@ -213,8 +217,8 @@ SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "ta
 # Engine 0.3.5 (AE) entries the random corpus does not reach: the loseLife trigger shapes, the equip
 # keyword with each implemented keyword cost, and `attach` with each of its targets.
 SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
-                        "effects": [{"node": "loseLife", "amount": 1, "target": sel("target", w)}]})
-              for w in MANIFEST["v06"]["triggerShapes"]["loseLife"]]
+                        "effects": [{"node": n, ("count" if n == "draw" else "amount"): 1, "target": sel("target", w)}]})
+              for n, words in MANIFEST["v06"]["triggerShapes"].items() for w in words]
 
 
 def _cost_object(kind):
@@ -246,11 +250,7 @@ assert not _bad, _bad
 
 # Entries the 0.3.3 oracle does not read, so no removal can flip a verdict: the
 # C# judges every activated node, addMana included, by activatedTargets only.
-# 0.3.5: likewise `activatedTargets.attach`. The C# sets its last-word only for a slot named `target`
-# (line 248) and skips the activatedTargets lookup when there is none (line 430); attach's selectors are
-# `attachment` and `to`, so the table is never consulted and `to` is judged by the selector shorthand alone.
-NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]',
-            'v06.activatedTargets.attach["targetCreatureYouControl"]'}
+NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]'}
 
 
 def _entries(m):
