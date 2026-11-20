@@ -209,18 +209,48 @@ SUPPORTED += [
     creature(activated([{"cost": "tap"}], {"node": "loseLife", "amount": 1, "target": sel("target", "eachOpponent")})),
 ]
 SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "target": sel("target", w)}))
-              for n in ("damage", "gainLife") for w in MANIFEST["v06"]["activatedTargets"][n]]
+              for n in ("damage", "gainLife", "loseLife") for w in MANIFEST["v06"]["activatedTargets"][n]]
+# Engine 0.3.5 (AE) entries the random corpus does not reach: the loseLife trigger shapes, the equip
+# keyword with each implemented keyword cost, and `attach` with each of its targets.
+SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
+                        "effects": [{"node": "loseLife", "amount": 1, "target": sel("target", w)}]})
+              for w in MANIFEST["v06"]["triggerShapes"]["loseLife"]]
+
+
+def _cost_object(kind):
+    """A cost object with its required params filled by an example of the right type."""
+    obj = {"cost": kind}
+    for name, prm in MANIFEST["v06"]["costs"]["kinds"][kind]["params"].items():
+        if prm.get("required"):
+            t = prm["type"]
+            obj[name] = ("{1}" if t == "mana" else {"self": True} if t == "selector"
+                         else prm.get("min", 1) if t == "int" else prm["values"][0] if t == "enum" else "x")
+    return obj
+
+
+EQUIPMENT = {"id": "e", "oracleId": "o-e", "name": "E", "types": ["Artifact"], "subtypes": ["Equipment"]}
+SUPPORTED += [{**EQUIPMENT, "abilities": [{"kind": "keyword", "keyword": "equip", "costs": [_cost_object(k)]}]}
+              for k in MANIFEST["v06"]["abilityKinds"]["keyword"]["costsImplemented"]]
+SUPPORTED += [{**EQUIPMENT, "abilities": [activated([{"cost": "mana", "amount": "{2}"}],
+                                                    {"node": "attach", "attachment": sel("attachment", "self"),
+                                                     "to": sel("target", w)})]}
+              for w in MANIFEST["v06"]["activatedTargets"]["attach"]]
 # Nodes with `since` (engine 0.3.2: pump, grantKeyword, gainControl) exist only in
 # files stamped 0.7+, so every witness is judged at the manifest's own DSL.
 LATEST = MANIFEST["dsl"]
 _SINCE_ARGS = {"pump": {"power": 1, "toughness": 1}, "grantKeyword": {"keyword": "flying"}, "gainControl": {}}
 SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "target": sel("target", w), **_SINCE_ARGS[n]}))
               for n in _SINCE_ARGS for w in MANIFEST["v06"]["activatedTargets"].get(n, [])]
-assert all(ORACLE.check(c, LATEST).supported for c in SUPPORTED)
+_bad = [(c.get("name"), ORACLE.check(c, LATEST).cause) for c in SUPPORTED if not ORACLE.check(c, LATEST).supported]
+assert not _bad, _bad
 
 # Entries the 0.3.3 oracle does not read, so no removal can flip a verdict: the
 # C# judges every activated node, addMana included, by activatedTargets only.
-NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]'}
+# 0.3.5: likewise `activatedTargets.attach`. The C# sets its last-word only for a slot named `target`
+# (line 248) and skips the activatedTargets lookup when there is none (line 430); attach's selectors are
+# `attachment` and `to`, so the table is never consulted and `to` is judged by the selector shorthand alone.
+NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]',
+            'v06.activatedTargets.attach["targetCreatureYouControl"]'}
 
 
 def _entries(m):

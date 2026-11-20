@@ -28,7 +28,8 @@ def b(text, type_line="Creature — Dwarf", name="Test Card", keywords=(), manif
 # ------------------------------------------------------------------ blocker keys: one per kind, each with a negative
 
 def test_an_unknown_card_type_or_subtype_blocks_and_known_ones_do_not():
-    assert "type:Artifact" in b("", "Artifact — Equipment")
+    assert "type:Enchantment" in b("", "Enchantment — Aura")
+    assert "type:Artifact" not in b("", "Artifact — Equipment")  # listed since 0.3.5
     assert "subtype:Frobnitz" in b("", "Creature — Frobnitz")
     assert b("", "Creature — Dwarf") == frozenset()
     assert b("", "Legendary Creature — Dwarf") == frozenset()

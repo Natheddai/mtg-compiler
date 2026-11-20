@@ -162,6 +162,8 @@ public sealed class ManifestOracle
             else if (v.ValueKind == JsonValueKind.Array && v.GetArrayLength() == 0) Bad("Parameter");
         }
         if (Flag(rule, "anyOf") && !allowed.EnumerateArray().Any(f => Prop(a, f.GetString()!, out var v) && v.ValueKind == JsonValueKind.Array && v.GetArrayLength() > 0)) Bad("Slot");
+        // AE (manifest staticNodes.<node>.hostAffected): `relation` in affected is implemented only where the node says so.
+        if (Prop(a, "affected", out var af) && af.ValueKind == JsonValueKind.Object && af.TryGetProperty("relation", out _) && !Flag(rule, "hostAffected")) Bad("Unimplemented");
     }
 
     private void Expand(JsonElement kw)
@@ -242,7 +244,7 @@ public sealed class ManifestOracle
                 {
                     string pos = Str(spec, "position")!;
                     var w = Selector(v, pos, out bool ok);
-                    if (ok && w == null && pos is "target" or "staticAffected" or "triggerSource") Bad("Unimplemented");
+                    if (ok && w == null && pos is "target" or "staticAffected" or "triggerSource" or "attachment") Bad("Unimplemented");
                     if (ok && w != null && name == "target") lastWord = w;
                     break;
                 }

@@ -354,7 +354,7 @@
       "name": "Glorious Anthem",
       "oracleId": "anthem-001",
       "reasons": [
-        "card type set ['Enchantment'] not implemented (cardTypes: Creature, Instant, Land, Sorcery; single type only)"
+        "card type set ['Enchantment'] not implemented (cardTypes: Artifact, Creature, Instant, Land, Sorcery; single type only)"
       ],
       "status": "compiled-but-engine-unsupported"
     },

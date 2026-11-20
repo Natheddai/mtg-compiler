@@ -249,8 +249,21 @@ class ManifestOracle:
 
     # ------------------------------------------------------------ setup
     def _build_words(self) -> None:
-        for pos, words in _get(_get(self.V, "selector"), "shorthands").items():
+        shorthands = _get(_get(self.V, "selector"), "shorthands")
+        for pos, words in shorthands.items():
             self.word_of[pos] = {_canon(json.loads(sel)): word for word, sel in words.items()}
+        # Engine 0.3.5 key `selector.v06OnlyShorthands` (position -> words): shorthand words the
+        # v0.1-v0.5 rewrite does not apply. Optional (absent before 0.3.5). The reference C# does not
+        # read it, so it changes no verdict here (this oracle judges 0.6+ files only); it is read for
+        # `shorthand_applies`.
+        listed = _prop(_get(self.V, "selector"), "v06OnlyShorthands")
+        self.v06_only: dict[str, frozenset] = (
+            {} if listed is _MISSING else {pos: frozenset(words) for pos, words in listed.items()})
+
+    def shorthand_applies(self, pos: str, word: str, dsl: str) -> bool:
+        """Whether the shorthand `word` is available in a file stamped `dsl`: a v0.6-only word is not
+        applied by the rewrite of a v0.1-v0.5 file."""
+        return word not in self.v06_only.get(pos, ()) or dsl_at_least(dsl, ORACLE_DSL)
 
     def _bad(self, cause: str) -> None:
         self.bad.append(cause)
@@ -394,6 +407,11 @@ class ManifestOracle:
                 _kind(_prop(a, f)) == "Array" and len(a[f]) > 0
                 for f in allowed if _prop(a, f) is not _MISSING):
             self._bad("Slot")
+        # AE (manifest staticNodes.<node>.hostAffected, written only when true): a `relation` in
+        # `affected` is implemented only where the node says so.
+        aff = _prop(a, "affected")
+        if _kind(aff) == "Object" and "relation" in aff and not _flag(rule, "hostAffected"):
+            self._bad("Unimplemented")
 
     def _expand(self, kw) -> None:
         k = _str(kw, "keyword")
@@ -507,7 +525,7 @@ class ManifestOracle:
         elif typ == "selector":
             pos = _str(spec, "position")
             w, ok = self._selector(v, pos)
-            if ok and w is None and pos in ("target", "staticAffected", "triggerSource"):
+            if ok and w is None and pos in ("target", "staticAffected", "triggerSource", "attachment"):
                 self._bad("Unimplemented")
             if ok and w is not None and name == "target":
                 self.last_word = w
