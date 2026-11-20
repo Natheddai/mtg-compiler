@@ -35,5 +35,6 @@ Always pass `--capabilities` explicitly with a versioned file. There is no unver
 - One change per commit set, then stop for external review. The reviewer is a separate chat and reads GitHub: the repo, CI and `reports/`. Never print full logs; use `| tail -n 5`.
 - When re-pinning to a new engine version: vendor only what code or tests read (manifest, schemas, `COMPILER_README.md`, examples, hash list), each file unchanged, bump `ENGINE_VERSION`, regenerate `output/`, and report the coverage delta (before → after per status) plus any card that changed status and why.
 - Run the code before claiming a fix works. Silent Python bugs (e.g. missing commas in adjacent string literals) have slipped past prose review before.
+- Rulings live in `Natheddai/mtg-reviewer` under `rulings/compiler/` (read-only for builders). When the user says "new ruling `<file>`", attach that repo read-only, fetch the file from `main`, and commit it verbatim to `rulings/` as the slice's first commit, as before. Never write to mtg-reviewer.
 - Never read or edit the engine repo. If the engine contract is wrong or missing something, write it up in `missing-nodes.md` / the report for the user to relay.
 - Commit messages: `compiler <version>: <change>`.
