@@ -43,12 +43,12 @@ def test_live_manifest_declares_the_limit_keys():
 # --- cardTypes / supertypes -------------------------------------------------
 
 def test_card_types():
-    # Artifact became a listed type in 0.3.5 (slice AE); Enchantment is still unlisted.
+    # Artifact became a listed type in 0.3.5 (slice AE); Enchantment in 0.3.6; Planeswalker is still unlisted.
     assert verdict(card(("Artifact",))) == "pass"
-    art = card(("Enchantment",))
+    art = card(("Planeswalker",))
     assert verdict(art) == "unsupported"
     assert any("cardTypes" in r for r in reasons(art))
-    assert verdict(art, caps(cardTypes=LIVE["cardTypes"] + ["Enchantment"])) == "pass"
+    assert verdict(art, caps(cardTypes=LIVE["cardTypes"] + ["Planeswalker"])) == "pass"
     assert verdict(card(("Artifact",)), caps(cardTypes=[t for t in LIVE["cardTypes"] if t != "Artifact"])) == "unsupported"
     assert verdict(card(("Creature",)), caps(cardTypes=["Land"])) == "unsupported"
 
@@ -60,11 +60,11 @@ def test_multi_type_set_is_unsupported_even_if_each_type_is_listed():
 
 
 def test_glorious_anthem_enchantment_is_caught_by_cardtypes():
-    ench = card(("Enchantment",), abilities=[
+    ench = card(("Planeswalker",), abilities=[
         {"kind": "static", "static": "pump", "power": 1, "toughness": 1,
          "target": "otherCreaturesYouControl", "duration": "indefinite"}])
     assert verdict(ench) == "unsupported"
-    assert verdict(ench, caps(cardTypes=LIVE["cardTypes"] + ["Enchantment"])) == "pass"
+    assert verdict(ench, caps(cardTypes=LIVE["cardTypes"] + ["Planeswalker"])) == "pass"
 
 
 def test_supertypes():
@@ -193,6 +193,6 @@ def test_manifest_without_the_keys_has_no_verdict_on_them():
     old = {k: v for k, v in LIVE.items() if k not in (
         "cardTypes", "supertypes", "spellTriples", "effectsPerAbility", "activatedShapes",
         "ward", "unsupportedCardKeys", "selfScopedTriggerEvents")}
-    assert verdict(card(("Enchantment",)), old) == "pass"
+    assert verdict(card(("Planeswalker",)), old) == "pass"
     assert verdict(TWO_SPELL, old) == "pass"
     assert verdict(card(("Instant",), modes={"choose": 1, "options": []}), old) == "pass"

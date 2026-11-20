@@ -3,7 +3,7 @@
 > UPPER BOUND: until the engine publishes its real acceptance rules, `compiled` counts overstate what can be played. The engine rejects every card whose type set is not exactly Creature, Land, Instant or Sorcery, and the compiler does not check that. `typeLineCheck` below counts from `type_line` (front face) to show the size of the overcount; it does not change any status.
 
 Oracle: `corpus-oracle.json` sha256 `940c9f65e3ca2494e68e8f58a37c8b0b86bf6b2fe2899bb4522638fd5b586c0d`  
-Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.5
+Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.6
 
 ## Overall (217 distinct non-basic cards)
 
@@ -49,8 +49,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.5
 | missing: cost_payLife | 2 | 2 | 2 |
 | missing: effect_tap | 2 | 1 | 2 |
 | missing: modal_modes | 2 | 2 | 1 |
-| engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Artifact, Creature, Instant, Land, Sorcery; single type only) | 1 | 1 | 2 |
-| engine: card type set ['Enchantment'] not implemented (cardTypes: Artifact, Creature, Instant, Land, Sorcery; single type only) | 1 | 0 | 1 |
-| engine: layout 'dfc' defined but not implemented | 1 | 0 | 1 |
+| engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Artifact, Creature, Enchantment, Instant, Land, Sorcery; single type only) | 1 | 1 | 2 |
+| engine: layout 'dfc' defined but not implemented | 1 | 1 | 1 |
 | missing: effect_destroy_all | 1 | 1 | 1 |
 | missing: layout_prepare | 1 | 1 | 1 |

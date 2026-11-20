@@ -1,10 +1,10 @@
 {
-  "engine": "0.3.5",
+  "engine": "0.3.6",
   "schema": "0.5",
   "statuses": {
     "adamant-golem-test-001": "compiled",
     "alarm-001": "compiled",
-    "anthem-001": "compiled-but-engine-unsupported",
+    "anthem-001": "compiled",
     "anthem-bearer-test-001": "compiled",
     "art-001": "excluded",
     "ashen-giant-test-001": "compiled",
