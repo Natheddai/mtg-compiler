@@ -18,9 +18,9 @@ Reviewer reads GitHub (repo, CI, `reports/`). Chat message after a slice:
    unlock ranking (`output/v06/unlock-ranking.md`).
 3. **Parked drafts D01a–D05** (X, kicker, protection, fight, tap): stay isolated under C7 until the manifest declares
    the exact capability.
-4. **Ranking tool does not see keyword abilities.** `unlock_ranking.py` reads only the manifest's card `keywords`
-   list, so `keyword:equip` still counts as a blocker (46 cards) although 0.3.5 implements `equip` as a keyword
-   ability (`v06.abilityKinds.keyword`). Not fixed; awaiting a ruling (report 2026-11-20).
+4. **Ranking recognisers (0.3.5).** `equip {mana}` and the host statics (`equipped creature gets +N/+N`,
+   `has <kw> [and <kw>]`) are read from the manifest (`abilityKinds.keyword`, `staticNodes.<node>.hostAffected`).
+   Equip variants (`equip Dwarf {1}`, non-mana equip costs) and `equipped creature` triggers stay blocked.
 5. **Engine verdicts file.** `schema/oracle/verdicts-random-2000.jsonl` is the engine's own sample; it does not
    match our generated 2000 files by index (1556 of 2000 rows differ at 0.3.3 already), so no cross-check is
    possible from this pack alone.
