@@ -60,7 +60,33 @@ def _add_mana(s: str, manifest: dict) -> bool:
     if m:
         syms = re.findall(r"\{(.)\}", m.group(1))
         return "orColors" in slots and set(syms) <= colors
+    # "Add one mana of any color": `orColors` = the five colours (not {C}), when the slot lists all five.
+    # "of any type", "of any one color" and "in your commander's color identity" are other shapes.
+    if s == "add one mana of any color":
+        return "orColors" in slots and set("wubrg") <= {c.lower() for c in slots["orColors"].get("values", [])}
     return False
+
+
+def _sacrifice_self(cost: str, implemented: set[str], manifest: dict) -> bool:
+    """"Sacrifice ~" as an activated cost ("this <type>" is already "~" after `oracle_clean`): the manifest lists the
+    `sacrifice` cost for activated abilities (`costsImplemented`) and its selector scope includes
+    `self` (`costs.kinds.sacrifice.objectScope`). "Sacrifice a creature" has no listed selector."""
+    kind = manifest["v06"]["costs"]["kinds"].get("sacrifice")
+    if "sacrifice" not in implemented or not kind:
+        return False
+    if "self" not in kind.get("objectScope", []) or "activated" not in kind.get("positions", []):
+        return False
+    return cost == "sacrifice ~"
+
+
+def cost_ok(cost: str, ak: dict, manifest: dict) -> bool:
+    """One comma-separated cost token of an activated ability, as the manifest can express it."""
+    implemented = set(ak["costsImplemented"])
+    if cost == "{t}":
+        return "tap" in implemented
+    if re.fullmatch(r"(?:\{[0-9wubrgcx]\})+", cost):
+        return "mana" in implemented
+    return _sacrifice_self(cost, implemented, manifest)
 
 
 def _effect(s: str, manifest: dict) -> tuple[str, str] | None:
@@ -190,9 +216,7 @@ def _line_kind(line: str, spell: bool, manifest: dict, vocab: Vocabulary) -> str
         cost, eff = low.split(":", 1)
         ak = kinds["activated"]
         toks = [c.strip() for c in cost.split(",")]
-        implemented = set(ak["costsImplemented"])
-        if not all((c == "{t}" and "tap" in implemented) or
-                   (re.fullmatch(r"(?:\{[0-9wubrgcx]\})+", c) and "mana" in implemented) for c in toks):
+        if not all(cost_ok(c, ak, manifest) for c in toks):
             return None
         effs = _effects(eff, manifest)
         if not effs or len(effs) > _max_effects(ak):

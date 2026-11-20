@@ -72,7 +72,7 @@ def test_too_many_effects_in_one_ability_is_a_limit_blocker_counted_across_lines
 
 
 def test_a_cost_kind_the_manifest_lacks_blocks():
-    assert b("Sacrifice ~: Draw a card.") == {"cost:sacrifice ~"}
+    assert b("Sacrifice a creature: Draw a card.") == {"cost:sacrifice a creature"}   # no listed selector
     assert b("{T}: Add {G}.") == frozenset()
     m = copy.deepcopy(MANIFEST)
     ak = m["v06"]["abilityKinds"]["activated"]
@@ -254,3 +254,65 @@ def test_the_report_names_every_fully_covered_card():
     cards = {"A": frozenset(), "B": frozenset({"x"}), "C": frozenset()}
     text = ur.render(cards, {"d": ["A", "B", "C"]}, "m.json")
     assert "## Fully covered cards (2)\n\nA, C\n" in text
+
+
+# ------------------------------------------------------------------ sacrifice-self cost and "any color"
+
+def test_sacrifice_self_is_a_covered_activated_cost_when_the_manifest_lists_it():
+    kind = MANIFEST["v06"]["costs"]["kinds"]["sacrifice"]
+    assert "self" in kind["objectScope"] and "activated" in kind["positions"]
+    assert b("Sacrifice ~: Draw a card.") == frozenset()
+    assert b("{1}, {T}, Sacrifice ~: Draw a card.") == frozenset()
+    # "this <type>" reaches the recogniser already as "~" (oracle_clean)
+    assert b("Sacrifice this artifact: Draw a card.", ART) == frozenset()
+    assert b("Sacrifice this permanent: You gain 2 life.", "Creature — Dwarf") == frozenset()
+
+
+@pytest.mark.parametrize("line", [
+    "Sacrifice a creature: Draw a card.",
+    "Sacrifice another creature: Draw a card.",
+    "Sacrifice two artifacts: Draw a card.",
+    "Sacrifice target creature: Draw a card.",
+])
+def test_a_sacrifice_cost_with_any_other_selector_stays_blocked(line):
+    got = b(line)
+    assert got and all(k.startswith("cost:") for k in got), (line, got)
+
+
+def test_the_sacrifice_cost_follows_the_manifest():
+    m = _caps()
+    ak = m["v06"]["abilityKinds"]["activated"]
+    ak["costsImplemented"] = [c for c in ak["costsImplemented"] if c != "sacrifice"]
+    assert b("Sacrifice ~: Draw a card.", manifest=m) == {"cost:sacrifice ~"}
+    m = _caps()
+    m["v06"]["costs"]["kinds"]["sacrifice"]["objectScope"] = []
+    assert b("Sacrifice ~: Draw a card.", manifest=m) == {"cost:sacrifice ~"}
+    m = _caps()
+    m["v06"]["costs"]["kinds"]["sacrifice"]["positions"] = []
+    assert b("Sacrifice ~: Draw a card.", manifest=m) == {"cost:sacrifice ~"}
+
+
+def test_add_one_mana_of_any_color_is_covered_by_or_colors_with_all_five_colours():
+    assert b("{T}: Add one mana of any color.", "Artifact") == frozenset()
+    assert b("{T}: Add one mana of any color.", "Land") == frozenset()
+
+
+@pytest.mark.parametrize("line", [
+    "{T}: Add one mana of any color in your commander's color identity.",
+    "{T}: Add one mana of any type.",
+    "{T}: Add one mana of any one color.",
+    "{T}: Add two mana of any color.",
+    "{T}: Add one mana of any color that a land you control could produce.",
+])
+def test_the_other_any_color_mana_wordings_stay_blocked(line):
+    got = b(line, "Land")
+    assert got and all(k.startswith("unparsed:") or k.startswith("effect:") for k in got), (line, got)
+
+
+def test_any_color_mana_follows_the_manifest():
+    m = _caps()
+    del m["v06"]["effects"]["addMana"]["slots"]["orColors"]
+    assert b("{T}: Add one mana of any color.", "Land", manifest=m) != frozenset()
+    m = _caps()
+    m["v06"]["effects"]["addMana"]["slots"]["orColors"]["values"] = ["W", "U", "B", "R"]   # green missing
+    assert b("{T}: Add one mana of any color.", "Land", manifest=m) != frozenset()

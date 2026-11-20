@@ -103,6 +103,20 @@ def test_equip_and_host_statics_are_covered_from_engine_0_3_5(text):
     assert not covered(text, "Artifact — Equipment", manifest=old)
 
 
+def test_sacrifice_self_cost_and_any_color_mana_are_covered_by_the_manifest():
+    assert covered("Sacrifice ~: Draw a card.", "Artifact")
+    assert covered("{2}, {T}, Sacrifice this artifact: Draw two cards.", "Artifact")
+    assert covered("{T}: Add one mana of any color.", "Land")
+    assert not covered("Sacrifice a creature: Draw a card.", "Artifact")
+    assert not covered("{T}: Add one mana of any color in your commander's color identity.", "Land")
+    assert not covered("{T}: Add one mana of any type.", "Land")
+    old = copy.deepcopy(MANIFEST)
+    old["v06"]["costs"]["kinds"]["sacrifice"]["objectScope"] = []
+    del old["v06"]["effects"]["addMana"]["slots"]["orColors"]
+    assert not covered("Sacrifice ~: Draw a card.", "Artifact", manifest=old)
+    assert not covered("{T}: Add one mana of any color.", "Land", manifest=old)
+
+
 def test_coverage_counts_lines_and_reminder_text_is_ignored():
     c, n = pb.coverage("Flying (This creature can't be blocked except by creatures with flying.)\n"
                        "Whenever Test Card dies, search your library for a card.", "Test Card", "Creature — Dwarf",
