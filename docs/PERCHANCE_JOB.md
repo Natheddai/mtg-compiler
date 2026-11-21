@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.6.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.7.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`, exactly one): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -163,6 +163,21 @@ Exactly 1 effect. Allowed (node, target word):
 - `draw`: `you`
 - `gainLife`: `you`
 - `loseLife`: `eachOpponent`, `eachPlayer`, `you`
+
+**Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `dies`, `entersBattlefield`, `leavesBattlefield`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
+
+- `controller`: `"you"` = "you control"
+- `notSubtypes`
+- `notTypes`
+- `of`
+- `other`: `true` = "another" / "other"
+- `relation`: `"host"` = the permanent it is attached to
+- `subtypes`
+- `supertypes`
+- `token`: `false` = "nontoken", `true` = "token" (files stamped 0.9 or later only)
+- `types`: the card types, e.g. `["Creature"]`
+
+`trigger.oneOrMore`: `true` for "whenever one or more ... die" (one trigger per event, however many permanents) (files stamped 0.9 or later only). It needs a watcher source.
 
 ### Activated abilities (`"kind": "activated"`)
 
@@ -471,7 +486,75 @@ FILE: bece52d6-fc25-486a-9811-cfc3aeca285b.json
 }
 ```
 
-## Example 5: unsure
+## Example 5: a trigger that watches other creatures
+
+Card list line:
+
+```text
+{"manaCost": "{2}{B}", "name": "Ashen Chronicler", "oracleId": "ashen-chronicler-test-001", "oracleText": "Whenever another nontoken creature you control dies, draw a card.", "oracleTextSha256": "ceae06bd5a3ec11c8283c40c8913981b4cd1b0fa9a8d86adb48b2d068dac8443", "power": "2", "toughness": "2", "typeLine": "Creature — Human Cleric"}
+```
+
+"Whenever another nontoken creature you control dies" is a trigger with `"on": "dies"` whose source is not a word: it is a selector written out, because the card watches other permanents (see "Watcher source" above). "another" is `other: true`, "nontoken" is `token: false`, "you control" is `controller: "you"`, and `types` is `["Creature"]`. "draw a card" is `draw` with `count` 1 to target word `you`.
+
+FILE: ashen-chronicler-test-001.json
+<!-- example: ashen-chronicler-test-001 -->
+```json
+{
+  "card": {
+    "abilities": [
+      {
+        "effects": [
+          {
+            "count": 1,
+            "node": "draw",
+            "target": {
+              "controller": "you",
+              "of": "player"
+            }
+          }
+        ],
+        "kind": "triggered",
+        "trigger": {
+          "on": "dies",
+          "source": {
+            "controller": "you",
+            "of": "permanent",
+            "other": true,
+            "token": false,
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      }
+    ],
+    "id": "ashen_chronicler",
+    "name": "Ashen Chronicler",
+    "oracleId": "ashen-chronicler-test-001",
+    "power": 2,
+    "subtypes": [
+      "Human",
+      "Cleric"
+    ],
+    "toughness": 2,
+    "types": [
+      "Creature"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Ashen Chronicler",
+  "oracleId": "ashen-chronicler-test-001",
+  "oracleText": "Whenever another nontoken creature you control dies, draw a card.",
+  "oracleTextSha256": "ceae06bd5a3ec11c8283c40c8913981b4cd1b0fa9a8d86adb48b2d068dac8443",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}
+```
+
+## Example 6: unsure
 
 Card list line:
 
