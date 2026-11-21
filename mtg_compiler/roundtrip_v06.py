@@ -42,7 +42,7 @@ def _numbers(text: str) -> set[str]:
 # ------------------------------------------------------------------ selectors
 
 SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quantity", "other", "supertypes",
-                   "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone")
+                   "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone", "token")
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
 _QTY = {"one": "one", "all": "all", "upTo": "up to", "exactly": "exactly"}
@@ -52,7 +52,18 @@ def _types_words(xs):
     return " or ".join(x.lower() for x in xs)
 
 
-def render_selector(s: dict) -> str:
+def _plural_noun(s: dict, of: str) -> str:
+    """Plural noun phrase for "one or more ..." triggers. No plural table: a subtype or an irregular type is
+    unrenderable, never guessed."""
+    if s.get("subtypes") or s.get("notSubtypes"):
+        raise Unrenderable("plural of a subtype")
+    nouns = [x.lower() for x in s["types"]] if s.get("types") else [{"permanent": "permanent"}.get(of, "")]
+    if not nouns[0] or any(n.endswith("y") for n in nouns):
+        raise Unrenderable("plural of this noun")
+    return " or ".join(n + "s" for n in nouns)
+
+
+def render_selector(s: dict, plural: bool = False) -> str:
     for f in s:
         if f not in SELECTOR_FIELDS:
             raise Unrenderable(f"selector field {f!r}")
@@ -85,7 +96,9 @@ def render_selector(s: dict) -> str:
     if q:
         words.append(_QTY.get(q.get("kind"), q.get("kind")) + (f" {q['n']}" if "n" in q else ""))
     if s.get("other"):
-        words.append("another" if mode != "each" and not q else "other")
+        words.append("another" if mode != "each" and not q and not plural else "other")
+    if "token" in s:
+        words.append("token" if s["token"] else "nontoken")
     words += [x.lower() for x in s.get("supertypes", [])]
     words += [x for x in s.get("state", [])]
     words += [f"non{x.lower()}" for x in s.get("notTypes", [])]
@@ -93,6 +106,8 @@ def render_selector(s: dict) -> str:
     words += list(s.get("subtypes", []))
     noun = _types_words(s["types"]) if s.get("types") else {"permanent": "permanent", "card": "card",
                                                               "spell": "spell", "any": "object"}[of]
+    if plural:
+        noun = _plural_noun(s, of)
     if s.get("types") and of in ("spell", "card"):
         noun += f" {of}"
     words.append(noun)
@@ -144,6 +159,8 @@ def selector_keys(s: dict) -> set[str]:
         keys.add(f"stat:{st['stat']}{st['op']}{st['value']}")
     if s.get("relation") == "host":
         keys.add("host")
+    if s.get("token") is False:
+        keys.add("non:token")                # "nontoken"; `token: true` has no oracle key
     if s.get("zone") in ("graveyard", "hand", "library", "exile"):
         keys.add(f"zone:{s['zone']}")
     return keys
@@ -299,6 +316,9 @@ _TRIGGERS = {"attacks": "attacks", "dealsDamage": "deals damage", "dies": "dies"
              "upkeep": "upkeep"}
 
 
+_ONE_OR_MORE_VERB = {"dies": "die", "entersBattlefield": "enter", "leavesBattlefield": "leave the battlefield"}
+
+
 def _signed(n):
     return f"+{n}" if isinstance(n, int) and n >= 0 else str(n)
 
@@ -324,9 +344,14 @@ def render_ability(a: dict) -> str:
         on = t.get("on")
         if on not in _TRIGGERS:
             raise Unrenderable(f"trigger {on!r}")
-        src = render_selector(t.get("source", {}))
+        if t.get("oneOrMore"):
+            if on not in _ONE_OR_MORE_VERB or set(t.get("source", {})) & {"self", "relation", "ref", "definition"}:
+                raise Unrenderable(f"one or more with trigger {on!r}")
+            src = "one or more " + render_selector(t.get("source", {}), plural=True)
+        else:
+            src = render_selector(t.get("source", {}))
         head = (f"at the beginning of {'each' if src in ('object',) else 'your' if src == 'you' else 'the'} {_TRIGGERS[on]}"
-                if on in ("upkeep", "endStep") else f"whenever {src} {_TRIGGERS[on]}")
+                if on in ("upkeep", "endStep") else f"whenever {src} {_ONE_OR_MORE_VERB[on] if t.get('oneOrMore') else _TRIGGERS[on]}")
         if "interveningIf" in a:
             head += f", if {render_condition(a['interveningIf'])}"
         body = ", then ".join(render_effect(e) for e in a.get("effects", []))
@@ -363,6 +388,8 @@ def _walk_keys(o, keys: set[str]) -> None:
     """Qualifiers carried anywhere in an ability/spell body."""
     if isinstance(o, dict):
         node = o.get("node")
+        if o.get("oneOrMore") is True:
+            keys.add("oneormore")
         if node == "moveZone" and o.get("destination") in _DEST_ZONE:
             keys.add(f"zone:{_DEST_ZONE[o['destination']]}")
         if node == "enterTapped":
@@ -462,6 +489,8 @@ def oracle_keys(text: str, vocab: Vocabulary) -> set[str]:
             keys.add(st)
     if "up to" in low:
         keys.add("upto")
+    if re.search(r"\bwhenever one or more\b", low):
+        keys.add("oneormore")                 # a trigger's "one or more", not the same words inside an effect
     if re.search(r"\b(enchanted|equipped) (creature|permanent|land)\b", low):
         keys.add("host")
     for m in _STAT_RE.finditer(low):

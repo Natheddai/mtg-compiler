@@ -31,7 +31,7 @@ pr = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pr)
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = load_schema(ROOT / "schema" / "card-dsl.v0.8.json")
+SCHEMA = load_schema(ROOT / "schema" / "card-dsl.v0.9.json")
 BATCH_A = ROOT / "tests" / "fixtures" / "intake" / "batch-a"
 ORACLE = [str(ROOT / p) for p in iv.DEFAULT_ORACLE]
 INDEX = iv.load_oracle_index(ORACLE)
@@ -609,3 +609,75 @@ def test_this_equipment_and_this_aura_are_self_references(text, want):
 ])
 def test_other_this_phrases_are_not_rewritten(text):
     assert "~" not in oracle_clean(text, "Some Name")
+
+
+# ------------------------------------------------------------------ watcher triggers (engine 0.3.7, slice E1)
+
+from mtg_compiler import roundtrip_v06 as rt  # noqa: E402
+
+_VOCAB = rt.Vocabulary(MANIFEST)
+_WATCH = {"of": "permanent", "other": True, "controller": "you", "types": ["Creature"]}
+
+
+def _watch_card(src, on="dies", one_or_more=False):
+    trig = {"on": on, "source": src}
+    if one_or_more:
+        trig["oneOrMore"] = True
+    return {"name": "Zed Watcher", "abilities": [{"kind": "triggered", "trigger": trig, "effects": [
+        {"node": "draw", "target": {"controller": "you", "of": "player"}, "count": 1}]}]}
+
+
+def test_a_nontoken_watcher_selector_renders_and_keys():
+    s = {**_WATCH, "token": False}
+    assert rt.render_selector(s) == "another nontoken creature you control"
+    assert "non:token" in rt.selector_keys(s)
+    assert rt.render_selector({**_WATCH, "token": True}) == "another token creature you control"
+    assert "non:token" not in rt.selector_keys({**_WATCH, "token": True})      # negative: `token: true` is not "non"
+    assert "non:token" not in rt.selector_keys(_WATCH)
+
+
+@pytest.mark.parametrize("src,text", [
+    (_WATCH, "Whenever another creature you control dies, draw a card."),
+    ({**_WATCH, "token": False}, "Whenever another nontoken creature you control dies, draw a card."),
+    ({"of": "permanent", "controller": "you", "types": ["Creature"]}, "Whenever a creature you control dies, draw a card."),
+])
+def test_a_watcher_trigger_round_trips(src, text):
+    r = rt.roundtrip(_watch_card(src), text, _VOCAB)
+    assert r["hard"] == [], r
+
+
+@pytest.mark.parametrize("on,verb", [("dies", "dies"), ("entersBattlefield", "enters"), ("leavesBattlefield", "leaves the battlefield")])
+def test_the_three_watcher_events_render(on, verb):
+    r = rt.roundtrip(_watch_card(_WATCH, on), f"Whenever another creature you control {verb}, draw a card.", _VOCAB)
+    assert r["hard"] == [], r
+
+
+def test_a_nontoken_word_in_the_oracle_text_but_not_in_the_dsl_is_a_hard_mismatch():
+    r = rt.roundtrip(_watch_card(_WATCH), "Whenever another nontoken creature you control dies, draw a card.", _VOCAB)
+    assert any("non:token" in h for h in r["hard"]), r
+    r2 = rt.roundtrip(_watch_card({**_WATCH, "token": False}), "Whenever another creature you control dies, draw a card.", _VOCAB)
+    assert any("non:token" in h for h in r2["hard"]), r2
+
+
+def test_one_or_more_renders_plural_and_round_trips():
+    c = _watch_card(_WATCH, "dies", one_or_more=True)
+    assert rt.render_ability(c["abilities"][0]).startswith("whenever one or more other creatures you control die,")
+    assert rt.roundtrip(c, "Whenever one or more other creatures you control die, draw a card.", _VOCAB)["hard"] == []
+    e = _watch_card(_WATCH, "entersBattlefield", one_or_more=True)
+    assert rt.roundtrip(e, "Whenever one or more other creatures you control enter, draw a card.", _VOCAB)["hard"] == []
+
+
+def test_one_or_more_in_one_side_only_is_a_hard_mismatch():
+    r = rt.roundtrip(_watch_card(_WATCH, one_or_more=True), "Whenever another creature you control dies, draw a card.", _VOCAB)
+    assert any("oneormore" in h for h in r["hard"]), r
+    r2 = rt.roundtrip(_watch_card(_WATCH), "Whenever one or more other creatures you control die, draw a card.", _VOCAB)
+    assert any("oneormore" in h for h in r2["hard"]), r2
+    # negative: "one or more" in an effect is not a trigger key
+    spell = {"name": "S", "spell": {"effects": [{"node": "draw", "target": {"controller": "you", "of": "player"}, "count": 1}]}}
+    assert "oneormore" not in " ".join(rt.roundtrip(spell, "Draw a card. Discard one or more cards.", _VOCAB)["hard"])
+
+
+def test_a_plural_the_renderer_cannot_spell_is_unrenderable_not_guessed():
+    c = _watch_card({**_WATCH, "subtypes": ["Dwarf"]}, one_or_more=True)      # "Dwarves": no plural table, no guess
+    r = rt.roundtrip(c, "Whenever one or more other Dwarves you control die, draw a card.", _VOCAB)
+    assert r["hard"] and r["hard"][0].startswith("unrenderable"), r
