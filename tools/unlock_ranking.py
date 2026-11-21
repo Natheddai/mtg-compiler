@@ -168,7 +168,15 @@ def blockers(text: str, name: str, type_line: str, manifest: dict, keywords=()) 
     kinds = manifest["v06"]["abilityKinds"]
     kw_abilities = frozenset(kinds.get("keyword", {}).get("fields", {}).get("keyword", {}).get("implemented", []))
     spell_sentences: list[str] = []
+    # Oracle text refers to a legendary card by the part of its name before the comma ("Dwalin"). The compiler
+    # substitutes only the full name, so such a line is never recognised: name that once, then read the line as
+    # if it said "~" so its other blockers are still named.
+    short = name.split(",")[0].strip() if "," in name else ""
+    short_rx = re.compile(rf"(?<![\w]){re.escape(short)}(?![\w])") if short else None
     for line in pb._lines(text, name, manifest, vocab):
+        if short_rx and short_rx.search(line):
+            out.add("name:short-reference")
+            line = short_rx.sub("~", line)
         if pb._line_kind(line, spell, manifest, vocab):
             continue
         low = line.strip().rstrip(".").lower()
