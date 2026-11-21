@@ -745,7 +745,6 @@ E2_COVERED = [
     "Whenever another legendary creature you control dies, draw a card.",
     "Whenever another Dwarf you control dies, draw a card.",
     "Whenever a creature an opponent controls dies, you gain 1 life.",
-    "Whenever one or more Dwarves you control attack, draw a card.",
     "Whenever one or more creatures an opponent controls enter, you gain 1 life.",
 ]
 
@@ -767,6 +766,7 @@ def test_e2_triggers_are_covered(line):
     "Whenever ~ attacks or blocks, draw a card.",
     "Whenever one or more creatures you control attack a player, draw a card.",
     "Whenever another Zorblax you control dies, draw a card.",                          # not a known subtype
+    "Whenever one or more Dwarves you control attack, draw a card.",                    # the round-trip has no subtype plural
     "Whenever another permanent you control dies, draw a card.",                        # not a selector type
     "Whenever another creature you control attacks, draw two cards and gain 1 life.",
 ])

@@ -315,6 +315,8 @@ def watcher_ok(w: dict, manifest: dict) -> list[str]:
         missing.append("watcher relation")
     if w["oneOrMore"] and "oneOrMore" not in trig:
         missing.append("oneOrMore")
+    if w["oneOrMore"] and w["subtype"]:
+        missing.append("watcher subtypes plural")      # no plural table: the round-trip cannot write "Dwarves", never guesses
     cond = {"on": w["event"], **({"combat": True} if w["combat"] else {}),
             **({"recipient": w["recipient"]} if w["recipient"] else {})}
     missing += [k for k in trigger_missing([cond], manifest) if k not in missing and k != w["event"]]

@@ -434,6 +434,12 @@ def test_a_keyword_on_the_watched_creature_is_its_own_blocker():
     assert b("Whenever another creature you control with flying dies, draw a card.") == {"trigger:watcher keyword"}
 
 
+def test_one_or_more_of_a_subtype_is_named_because_the_round_trip_cannot_write_the_plural():
+    assert b("Whenever one or more Dwarves you control attack, draw a card.") == {"trigger:watcher subtypes plural"}
+    assert b("Whenever another Dwarf you control attacks, draw a card.") == frozenset()           # singular is fine
+    assert b("Whenever one or more creatures you control attack, draw a card.") == frozenset()    # a type plural is fine
+
+
 def test_e2_negatives_keep_their_generic_blocker():
     assert b("Whenever equipped creature deals combat damage to a creature, draw a card.", ART) == \
         {"trigger:whenever equipped creature deals combat damage to a creature"}
