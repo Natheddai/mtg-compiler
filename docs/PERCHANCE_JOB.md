@@ -183,11 +183,15 @@ Exactly 1 effect. Allowed (node, target word):
 - `token`: `false` = "nontoken", `true` = "token" (files stamped 0.9 or later only)
 - `types`: the card types, e.g. `["Creature"]`
 
+"Whenever equipped creature ...": `trigger.source` is `{"of": "permanent", "relation": "host"}`, with no `types`.
+
 `trigger.oneOrMore`: `true` for "whenever one or more ... die" (one trigger per event, however many permanents) (files stamped 0.9 or later only). It needs a watcher source.
 
 `trigger.combat`: `true` for "deals combat damage" (files stamped 0.10 or later only). It is required when a watcher source's `trigger.on` is `dealsDamage`, and only `dealsDamage` may use it.
 
 `trigger.recipient`: who is dealt the damage ("to a player", "to an opponent"), a recipient word (see Trigger `recipient`) (files stamped 0.10 or later only). Only `dealsDamage` may use it.
+
+"Whenever ~ enters or attacks" is two abilities, never one: a triggered ability with `trigger.on` `entersBattlefield` and a second with `attacks`, both with `source` `{"self": true}` and the same `effects`.
 
 ### Activated abilities (`"kind": "activated"`)
 
