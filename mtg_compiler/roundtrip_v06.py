@@ -316,7 +316,18 @@ _TRIGGERS = {"attacks": "attacks", "dealsDamage": "deals damage", "dies": "dies"
              "upkeep": "upkeep"}
 
 
-_ONE_OR_MORE_VERB = {"dies": "die", "entersBattlefield": "enter", "leavesBattlefield": "leave the battlefield"}
+_ONE_OR_MORE_VERB = {"dies": "die", "entersBattlefield": "enter", "leavesBattlefield": "leave the battlefield",
+                     "attacks": "attack", "dealsDamage": "deal damage"}
+
+
+def _event_phrase(t: dict, plural: bool) -> str:
+    """The verb phrase of a trigger: "attacks", "deals combat damage to an opponent", "die" (one or more)."""
+    on = t.get("on")
+    if on == "dealsDamage":                     # engine 0.3.8: `combat` and `recipient`
+        phrase = ("deal" if plural else "deals") + (" combat damage" if t.get("combat") else " damage")
+        rec = t.get("recipient")
+        return phrase + (f" to {render_selector(rec)}" if isinstance(rec, dict) else "")
+    return _ONE_OR_MORE_VERB[on] if plural else _TRIGGERS[on]
 
 
 def _signed(n):
@@ -351,7 +362,7 @@ def render_ability(a: dict) -> str:
         else:
             src = render_selector(t.get("source", {}))
         head = (f"at the beginning of {'each' if src in ('object',) else 'your' if src == 'you' else 'the'} {_TRIGGERS[on]}"
-                if on in ("upkeep", "endStep") else f"whenever {src} {_ONE_OR_MORE_VERB[on] if t.get('oneOrMore') else _TRIGGERS[on]}")
+                if on in ("upkeep", "endStep") else f"whenever {src} {_event_phrase(t, bool(t.get('oneOrMore')))}")
         if "interveningIf" in a:
             head += f", if {render_condition(a['interveningIf'])}"
         body = ", then ".join(render_effect(e) for e in a.get("effects", []))
@@ -390,6 +401,8 @@ def _walk_keys(o, keys: set[str]) -> None:
         node = o.get("node")
         if o.get("oneOrMore") is True:
             keys.add("oneormore")
+        if o.get("combat") is True and o.get("on") == "dealsDamage":
+            keys.add("combat")                          # "deals combat damage" (engine 0.3.8, `trigger.combat`)
         if node == "moveZone" and o.get("destination") in _DEST_ZONE:
             keys.add(f"zone:{_DEST_ZONE[o['destination']]}")
         if node == "enterTapped":
@@ -411,7 +424,7 @@ def _walk_keys(o, keys: set[str]) -> None:
             keys.update(f"kw:{k}" for k in o["except"].get("keywords", []))
             keys.update(f"type:{t.lower()}" for t in o["except"].get("types", []))
         for name, v in o.items():
-            if name in ("target", "source", "affected", "selector", "attachment", "to") and isinstance(v, dict) \
+            if name in ("target", "source", "affected", "selector", "attachment", "to", "recipient") and isinstance(v, dict) \
                     and ("of" in v or "self" in v or "relation" in v or "ref" in v or "definition" in v):
                 keys.update(selector_keys(v))
             _walk_keys(v, keys)
@@ -504,6 +517,8 @@ def oracle_keys(text: str, vocab: Vocabulary) -> set[str]:
         keys.add("upto")
     if re.search(r"\bwhenever one or more\b", low):
         keys.add("oneormore")                 # a trigger's "one or more", not the same words inside an effect
+    if re.search(r"\b(?:when|whenever)\b[^,]*\bdeals? combat damage\b", low):
+        keys.add("combat")                    # a trigger's "deals combat damage", not "prevent all combat damage"
     if re.search(r"\b(enchanted|equipped) (creature|permanent|land)\b", low):
         keys.add("host")
     for m in _STAT_RE.finditer(low):
@@ -580,11 +595,12 @@ def roundtrip(card: dict, oracle_text: str, vocab: Vocabulary) -> dict:
     for n in sorted(kw_nums - kw_render_nums):
         hard.append(f"number {n}: keyword line only")
 
-    fallback = not (len(body_lines) == len(units) and not (card.get("spell") and card.get("abilities")
-                                                             and len(units) > 1))
-    pairs = list(zip(body_lines, units)) if not fallback else [(" ".join(body_lines), ("\n".join(r for r, _, _ in units),
+    grouped = _group_units(body_lines, units)
+    fallback = grouped is None or bool(card.get("spell") and card.get("abilities") and len(units) > 1)
+    pairs = list(zip(body_lines, grouped)) if not fallback else [(" ".join(body_lines), ("\n".join(r for r, _, _ in units),
                                                                                        {"_": [b for _, b, _ in units]},
                                                                                        "card"))]
+    hard += _enters_or_attacks(body_lines, units)
     for oline, (r, body, label) in pairs:
         o_keys = {k for k in oracle_keys(oline, vocab) if not k.startswith("kw:")}
         d_keys = {k for k in unit_keys(body) if not k.startswith("kw:")}
@@ -616,6 +632,45 @@ def roundtrip(card: dict, oracle_text: str, vocab: Vocabulary) -> dict:
         if has(o_words, w) and not has(r_words, w):
             soft.append(f"'{w}' not rendered")
     return {"rendered": rendered, "hard": hard, "soft": soft, "perCardFallback": fallback}
+
+
+_ENTERS_OR_ATTACKS = re.compile(r"(?:when|whenever) (?:~|this permanent) enters(?: the battlefield)? or attacks\b")
+
+
+def _is_enters_or_attacks(line: str) -> bool:
+    return bool(_ENTERS_OR_ATTACKS.match(line.strip().lower()))
+
+
+def _group_units(body_lines: list[str], units: list) -> list | None:
+    """One unit per oracle line, or None when the counts cannot be matched. "Whenever ~ enters or attacks" is one
+    line and two abilities (engine COMPILER_README: one `entersBattlefield`, one `attacks`), so such a line takes the
+    next two units, joined; every other line takes one."""
+    out, j = [], 0
+    for line in body_lines:
+        n = 2 if _is_enters_or_attacks(line) else 1
+        if j + n > len(units):
+            return None
+        chunk = units[j:j + n]
+        j += n
+        out.append(chunk[0] if n == 1 else ("\n".join(r for r, _, _ in chunk), {"_": [b for _, b, _ in chunk]},
+                                            "+".join(lbl for _, _, lbl in chunk)))
+    return out if j == len(units) else None
+
+
+def _enters_or_attacks(body_lines: list[str], units: list) -> list[str]:
+    """Hard mismatches for an "enters or attacks" line: the card must carry an `entersBattlefield` and an `attacks`
+    ability, both about the card itself, with the same effects."""
+    if not any(_is_enters_or_attacks(ln) for ln in body_lines):
+        return []
+    mine: dict[str, list] = {}
+    for _, body, _ in units:
+        t = body.get("trigger") if isinstance(body, dict) else None
+        if isinstance(t, dict) and t.get("source") == {"self": True} and t.get("on") in ("entersBattlefield", "attacks"):
+            mine.setdefault(t["on"], []).append(body.get("effects"))
+    msg = "enters or attacks: needs two abilities, `entersBattlefield` and `attacks`, both with source self and the same effects"
+    ok = all(mine.get(k) for k in ("entersBattlefield", "attacks")) and any(
+        e == a for e in mine["entersBattlefield"] for a in mine["attacks"])
+    return [] if ok else [msg]
 
 
 def _unit_kw(units) -> set[str]:

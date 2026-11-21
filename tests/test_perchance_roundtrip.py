@@ -712,3 +712,128 @@ def test_a_host_phrase_does_not_excuse_a_type_the_dsl_invents():
     typed = {"name": "Blade", "abilities": [{"kind": "triggered", "trigger": {"on": "dies", "source": {**_HOST, "types": ["Land"]}},
                                              "effects": [{"node": "draw", "target": {"controller": "you", "of": "player"}, "count": 1}]}]}
     assert "type:land: DSL only (ability 0)" in _hard(typed, "Whenever equipped creature dies, draw a card.")
+
+
+# ------------------------------------------------------------------ attacks and combat damage (engine 0.3.8, slice E2)
+
+_DRAW = {"node": "draw", "target": {"controller": "you", "of": "player"}, "count": 1}
+_SELF = {"self": True}
+_YOURS = {"of": "permanent", "controller": "you", "types": ["Creature"]}
+
+
+def _trig(on, src, effects=None, **t):
+    return {"kind": "triggered", "trigger": {"on": on, "source": src, **t}, "effects": effects or [_DRAW]}
+
+
+def _card(*abilities):
+    return {"name": "Zed Watcher", "abilities": list(abilities)}
+
+
+@pytest.mark.parametrize("ability,head", [
+    (_trig("attacks", _SELF), "whenever ~ attacks, "),
+    (_trig("attacks", _YOURS), "whenever creature you control attacks, "),            # E1 renders no article without `other`
+    (_trig("attacks", {**_YOURS, "other": True}), "whenever another creature you control attacks, "),
+    (_trig("attacks", _YOURS, oneOrMore=True), "whenever one or more creatures you control attack, "),
+    (_trig("dealsDamage", _SELF, combat=True, recipient={"of": "player"}), "whenever ~ deals combat damage to a player, "),
+    (_trig("dealsDamage", _SELF, combat=True, recipient={"controller": "opponent", "of": "player"}),
+     "whenever ~ deals combat damage to an opponent, "),
+    (_trig("dealsDamage", _YOURS, combat=True, recipient={"of": "player"}, oneOrMore=True),
+     "whenever one or more creatures you control deal combat damage to a player, "),
+    (_trig("dealsDamage", _SELF, combat=True), "whenever ~ deals combat damage, "),
+    (_trig("dealsDamage", _SELF), "whenever ~ deals damage, "),
+])
+def test_attack_and_combat_damage_triggers_render(ability, head):
+    assert rt.render_ability(ability).startswith(head)
+
+
+def test_a_one_or_more_trigger_still_refuses_a_self_or_host_source():
+    for src in (_SELF, {"of": "permanent", "relation": "host"}):
+        with pytest.raises(rt.Unrenderable):
+            rt.render_ability(_trig("attacks", src, oneOrMore=True))
+
+
+def test_one_or_more_of_a_subtype_stays_unrenderable_there_is_no_plural_table():
+    with pytest.raises(rt.Unrenderable):
+        rt.render_ability(_trig("attacks", {"of": "permanent", "controller": "you", "subtypes": ["Dwarf"]}, oneOrMore=True))
+
+
+@pytest.mark.parametrize("ability,text", [
+    (_trig("attacks", _YOURS), "Whenever a creature you control attacks, draw a card."),
+    (_trig("attacks", _YOURS, oneOrMore=True), "Whenever one or more creatures you control attack, draw a card."),
+    (_trig("attacks", {"of": "permanent", "relation": "host"}), "Whenever equipped creature attacks, draw a card."),
+    (_trig("dealsDamage", {"of": "permanent", "relation": "host"}, combat=True, recipient={"of": "player"}),
+     "Whenever equipped creature deals combat damage to a player, draw a card."),
+    (_trig("dealsDamage", _SELF, combat=True, recipient={"controller": "opponent", "of": "player"}),
+     "Whenever ~ deals combat damage to an opponent, draw a card."),
+    (_trig("dealsDamage", _YOURS, combat=True, recipient={"of": "player"}, oneOrMore=True),
+     "Whenever one or more creatures you control deal combat damage to a player, draw a card."),
+    (_trig("dies", {"of": "permanent", "controller": "opponent", "types": ["Creature"]}),
+     "Whenever a creature an opponent controls dies, draw a card."),
+    (_trig("dies", {"of": "permanent", "other": True, "controller": "you", "supertypes": ["Legendary"], "types": ["Creature"]}),
+     "Whenever another legendary creature you control dies, draw a card."),
+    (_trig("dies", {"of": "permanent", "other": True, "controller": "you", "subtypes": ["Dwarf"]}),
+     "Whenever another Dwarf you control dies, draw a card."),
+])
+def test_e2_translations_round_trip_clean(ability, text):
+    assert _hard(_card(ability), text) == [], text
+
+
+@pytest.mark.parametrize("ability,text,expected", [
+    (_trig("dealsDamage", _SELF, recipient={"of": "player"}),
+     "Whenever ~ deals combat damage to a player, draw a card.", "combat: oracle only (ability 0)"),
+    (_trig("dealsDamage", _SELF, combat=True), "Whenever ~ deals damage to a player, draw a card.", "combat: DSL only (ability 0)"),
+    (_trig("dealsDamage", _SELF, combat=True, recipient={"of": "player"}),
+     "Whenever ~ deals combat damage to an opponent, draw a card.", "opponent: oracle only (ability 0)"),
+    (_trig("dealsDamage", _SELF, combat=True, recipient={"controller": "opponent", "of": "player"}),
+     "Whenever ~ deals combat damage to a player, draw a card.", "opponent: DSL only (ability 0)"),
+    (_trig("attacks", _YOURS), "Whenever one or more creatures you control attack, draw a card.", "oneormore: oracle only (ability 0)"),
+    (_trig("attacks", _YOURS, oneOrMore=True), "Whenever a creature you control attacks, draw a card.", "oneormore: DSL only (ability 0)"),
+    (_trig("attacks", {"of": "permanent", "types": ["Creature"]}), "Whenever a creature you control attacks, draw a card.",
+     "ctl:you: oracle only (ability 0)"),
+])
+def test_e2_mismatches_are_hard(ability, text, expected):
+    assert expected in _hard(_card(ability), text)
+
+
+def test_the_combat_key_is_a_trigger_phrase_not_the_word_combat_anywhere():
+    fog = {"name": "Fog", "spell": {"effects": [{"node": "damage", "amount": 1, "target": {"controller": "you", "of": "player"}}]}}
+    assert "combat: oracle only (spell)" not in rt.roundtrip(fog, "Prevent all combat damage that would be dealt this turn.", _VOCAB)["hard"]
+    assert "combat" not in rt.oracle_keys("prevent all combat damage that would be dealt this turn.", _VOCAB)
+    assert "combat" in rt.oracle_keys("whenever ~ deals combat damage to a player, draw a card.", _VOCAB)
+    assert "combat" in rt.unit_keys(_trig("dealsDamage", _SELF, combat=True))
+    assert "combat" not in rt.unit_keys(_trig("dealsDamage", _SELF))
+
+
+# "Whenever ~ enters or attacks" is one oracle line and two abilities (engine COMPILER_README, ruling 4ff86d6)
+
+def _pair(eff1=None, eff2=None):
+    return [_trig("entersBattlefield", _SELF, eff1), _trig("attacks", _SELF, eff2)]
+
+
+def test_enters_or_attacks_pairs_one_oracle_line_with_two_abilities():
+    r = rt.roundtrip(_card(*_pair()), "Whenever Zed Watcher enters or attacks, draw a card.", _VOCAB)
+    assert r["hard"] == [] and r["perCardFallback"] is False
+    r = rt.roundtrip(_card(*_pair()), "Whenever ~ enters the battlefield or attacks, draw a card.", _VOCAB)
+    assert r["hard"] == [] and r["perCardFallback"] is False
+    two = "Whenever ~ enters or attacks, draw a card.\nWhenever ~ dies, draw a card."
+    r = rt.roundtrip(_card(*_pair(), _trig("dies", _SELF)), two, _VOCAB)
+    assert r["hard"] == [] and r["perCardFallback"] is False
+
+
+def test_enters_or_attacks_needs_both_abilities_with_the_same_effects():
+    text = "Whenever ~ enters or attacks, draw a card."
+    only_one = rt.roundtrip(_card(_trig("entersBattlefield", _SELF)), text, _VOCAB)["hard"]
+    assert any(h.startswith("enters or attacks:") for h in only_one), only_one
+    only_attacks = rt.roundtrip(_card(_trig("attacks", _SELF)), text, _VOCAB)["hard"]
+    assert any(h.startswith("enters or attacks:") for h in only_attacks), only_attacks
+    other = [{"node": "gainLife", "amount": 1, "target": {"controller": "you", "of": "player"}}]
+    differ = rt.roundtrip(_card(*_pair(None, other)), text, _VOCAB)["hard"]
+    assert any(h.startswith("enters or attacks:") for h in differ), differ
+    watcher = rt.roundtrip(_card(_trig("entersBattlefield", _YOURS), _trig("attacks", _YOURS)), text, _VOCAB)["hard"]
+    assert any(h.startswith("enters or attacks:") for h in watcher), watcher      # both must be the card itself
+
+
+def test_two_separate_oracle_lines_are_not_an_enters_or_attacks_line():
+    two = "Whenever ~ enters, draw a card.\nWhenever ~ attacks, draw a card."
+    r = rt.roundtrip(_card(*_pair()), two, _VOCAB)
+    assert r["hard"] == [] and r["perCardFallback"] is False
