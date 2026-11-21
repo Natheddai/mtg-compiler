@@ -20,6 +20,10 @@ DOC = (ROOT / "docs" / "PERCHANCE_JOB.md").read_text(encoding="utf-8")
 MANIFEST_PATH = ROOT / f"capabilities-{ENGINE_VERSION}.json"
 MANIFEST = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 ORACLE = [str(ROOT / p) for p in iv.DEFAULT_ORACLE]
+# Example 5 (a watcher trigger, engine 0.3.7) is a fictional card: no card of the user's decks is fully expressible
+# as one yet, so intake could not accept a real one. It lives in a fixture oracle file, not in sample_bulk.json.
+WATCHER_ORACLE = ROOT / "tests" / "fixtures" / "oracle_job_watcher.json"
+JOB_ORACLE = ORACLE + [str(WATCHER_ORACLE)]
 
 _spec = importlib.util.spec_from_file_location("perchance_vocab", ROOT / "tools" / "perchance_vocab.py")
 pv = importlib.util.module_from_spec(_spec)
@@ -40,13 +44,52 @@ def run(tmp_path, docs):
     d.mkdir()
     for oid, doc in docs.items():
         (d / f"{oid}.json").write_text(json.dumps(doc), encoding="utf-8")
-    return iv.run_intake(d, "job", tmp_path / "out", schema=load_schema(ROOT / "schema" / "card-dsl.v0.8.json"),
-                         manifest=MANIFEST, oracle_paths=ORACLE, overrides_dir=None, reviews_dir=None)
+    return iv.run_intake(d, "job", tmp_path / "out", schema=load_schema(ROOT / "schema" / "card-dsl.v0.9.json"),
+                         manifest=MANIFEST, oracle_paths=JOB_ORACLE, overrides_dir=None, reviews_dir=None)
 
 
 def test_the_worked_examples_pass_intake(tmp_path):
-    assert len(EXAMPLES) == 4
-    assert run(tmp_path, EXAMPLES)["counts"] == {"accepted": 4}
+    assert len(EXAMPLES) == 5
+    assert run(tmp_path, EXAMPLES)["counts"] == {"accepted": 5}
+
+
+WATCHER_ID = "ashen-chronicler-test-001"
+
+
+def test_one_example_is_a_watcher_trigger_and_it_is_accepted(tmp_path):
+    """Engine 0.3.7: "whenever another nontoken creature you control dies" is a trigger source
+    selector, not a word. The example shows the fields and that `token: false` is "nontoken"."""
+    doc = EXAMPLES[WATCHER_ID]
+    (ab,) = doc["card"]["abilities"]
+    assert ab["trigger"] == {"on": "dies", "source": {"controller": "you", "of": "permanent", "other": True,
+                                                       "token": False, "types": ["Creature"]}}
+    assert doc["oracleText"] == "Whenever another nontoken creature you control dies, draw a card."
+    assert run(tmp_path, {WATCHER_ID: doc})["counts"] == {"accepted": 1}
+    # negative: the same file with the watcher source left out of its own manifest is not accepted
+    import copy
+    old = copy.deepcopy(MANIFEST)
+    del old["v06"]["watcherSource"]
+    d = tmp_path / "in2"
+    d.mkdir()
+    (d / f"{WATCHER_ID}.json").write_text(json.dumps(doc), encoding="utf-8")
+    res = iv.run_intake(d, "job", tmp_path / "out2", schema=load_schema(ROOT / "schema" / "card-dsl.v0.9.json"),
+                        manifest=old, oracle_paths=JOB_ORACLE, overrides_dir=None, reviews_dir=None)
+    assert res["counts"] == {"unsupported": 1}
+
+
+def test_the_vocabulary_describes_watcher_sources_from_the_manifest():
+    ws = MANIFEST["v06"]["watcherSource"]
+    text = pv.generate(MANIFEST, MANIFEST_PATH.name)
+    assert "Watcher source" in text
+    for f in ws["fields"]:
+        assert f"`{f}`" in text.split("Watcher source", 1)[1].split("###", 1)[0], f
+    for ev in ws["events"]:
+        assert f"`{ev}`" in text.split("Watcher source", 1)[1].split("###", 1)[0], ev
+    assert "`trigger.oneOrMore`" in text and "nontoken" in text
+    import copy
+    old = copy.deepcopy(MANIFEST)
+    del old["v06"]["watcherSource"]
+    assert "Watcher source" not in pv.generate(old, "capabilities-x.json")
 
 
 def test_one_example_is_an_activated_ability_with_a_mana_cost():
@@ -76,7 +119,7 @@ def test_unsure_example_is_declined(tmp_path):
 
 
 def test_card_list_lines_are_queue_rows():
-    queue = {r["oracleId"]: r for r in iv.build_queue(ORACLE, None, None)}
+    queue = {r["oracleId"]: r for r in iv.build_queue(JOB_ORACLE, None, None)}
     lines = re.findall(r"Card list line:\n\n```text\n(.*?)\n```", DOC)
     assert len(lines) == len(EXAMPLES) + len(UNSURE)
     for line in lines:
@@ -186,7 +229,7 @@ def test_a_mana_cost_amount_in_the_doc_matches_the_manifests_mana_pattern():
 
 
 def _hypothetical(costs):
-    return {"schemaVersion": "0.8", "cards": [{
+    return {"schemaVersion": "0.9", "cards": [{
         "id": "cost_probe", "oracleId": "cost-probe-001", "name": "Cost Probe", "types": ["Creature"],
         "subtypes": ["Dwarf"], "power": 1, "toughness": 1,
         "abilities": [{"kind": "activated", "costs": costs,
@@ -195,7 +238,7 @@ def _hypothetical(costs):
 
 def _judge(doc):
     from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts
-    return schema_first_verdicts(ManifestOracle(MANIFEST), doc, load_schema(ROOT / "schema" / "card-dsl.v0.8.json"))
+    return schema_first_verdicts(ManifestOracle(MANIFEST), doc, load_schema(ROOT / "schema" / "card-dsl.v0.9.json"))
 
 
 def test_each_cost_shape_in_the_doc_is_accepted_by_the_schema_and_the_oracle():

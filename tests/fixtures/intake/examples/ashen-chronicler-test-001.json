@@ -1,0 +1,53 @@
+{
+  "card": {
+    "abilities": [
+      {
+        "effects": [
+          {
+            "count": 1,
+            "node": "draw",
+            "target": {
+              "controller": "you",
+              "of": "player"
+            }
+          }
+        ],
+        "kind": "triggered",
+        "trigger": {
+          "on": "dies",
+          "source": {
+            "controller": "you",
+            "of": "permanent",
+            "other": true,
+            "token": false,
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      }
+    ],
+    "id": "ashen_chronicler",
+    "name": "Ashen Chronicler",
+    "oracleId": "ashen-chronicler-test-001",
+    "power": 2,
+    "subtypes": [
+      "Human",
+      "Cleric"
+    ],
+    "toughness": 2,
+    "types": [
+      "Creature"
+    ]
+  },
+  "format": "mtg-v06-translation/1",
+  "name": "Ashen Chronicler",
+  "oracleId": "ashen-chronicler-test-001",
+  "oracleText": "Whenever another nontoken creature you control dies, draw a card.",
+  "oracleTextSha256": "ceae06bd5a3ec11c8283c40c8913981b4cd1b0fa9a8d86adb48b2d068dac8443",
+  "translator": {
+    "model": "perchance",
+    "promptVersion": "perchance-v06-1",
+    "tool": "perchance"
+  }
+}

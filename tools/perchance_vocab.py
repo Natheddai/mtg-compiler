@@ -74,6 +74,34 @@ def _slots(V, node):
     return "; ".join(out)
 
 
+def _since(entry: dict) -> str:
+    return f" (files stamped {entry['since']} or later only)" if entry.get("since") else ""
+
+
+def _watcher_lines(V: dict, trigger_fields: dict) -> list[str]:
+    """Engine 0.3.7 (E1) `v06.watcherSource`: a trigger source that is a selector, not a word. Everything
+    here is read from the manifest: the events, the allowed fields, which of them carry `since`, and
+    `trigger.oneOrMore`. A manifest without the key has no watcher sources, so nothing is written."""
+    ws = V.get("watcherSource")
+    if not ws:
+        return []
+    fields = V["selector"]["fields"]
+    L = ["", "**Watcher source** (\"whenever another creature you control dies\"): when `trigger.on` is "
+         + ", ".join(f"`{e}`" for e in ws["events"]) + ", `trigger.source` may be a selector object written out, "
+         f"not a word. It needs `of`: `\"{ws['of']}\"` and may use only these fields:", ""]
+    meaning = {"other": "`true` = \"another\" / \"other\"", "controller": "`\"you\"` = \"you control\"",
+               "token": "`false` = \"nontoken\", `true` = \"token\"",
+               "relation": "`\"host\"` = the permanent it is attached to", "types": "the card types, e.g. `[\"Creature\"]`"}
+    for f in ws["fields"]:
+        note = f": {meaning[f]}" if f in meaning else ""
+        L.append(f"- `{f}`{note}{_since(fields.get(f, {}))}")
+    one = trigger_fields.get("oneOrMore")
+    if one:
+        L += ["", "`trigger.oneOrMore`: `true` for \"whenever one or more ... die\" (one trigger per event, however many "
+              "permanents)" + _since(one) + ". It needs a watcher source."]
+    return L
+
+
 def generate(manifest: dict, manifest_name: str) -> str:
     V = manifest["v06"]
     ak = V["abilityKinds"]
@@ -108,6 +136,7 @@ def generate(manifest: dict, manifest_name: str) -> str:
           f"`trigger.on`: " + ", ".join(f"`{x}`" for x in trig) + ". `trigger.source`: a trigger source word.",
           f"{_effect_limit(ak['triggered'])}. Allowed (node, target word):", ""]
     L += [f"- `{n}`: " + ", ".join(f"`{w}`" for w in ws) for n, ws in sorted(V["triggerShapes"].items())]
+    L += _watcher_lines(V, ak["triggered"]["fields"]["trigger"]["fields"])
     L += ["", "### Activated abilities (`\"kind\": \"activated\"`)", "",
           "Costs (`costs`, 1 to " + str(ak["activated"].get("implementedCostsMax", 1)) + ", each kind once): "
           + ", ".join(f"`{c}`" for c in ak["activated"]["costsImplemented"]) + ".", "",

@@ -1,0 +1,23 @@
+{
+  "_note": "Fictional card for PERCHANCE_JOB.md example 5 (a watcher trigger, engine 0.3.7). Not in any deck.",
+  "data": [
+    {
+      "oracle_id": "ashen-chronicler-test-001",
+      "name": "Ashen Chronicler",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Cleric",
+      "oracle_text": "Whenever another nontoken creature you control dies, draw a card.",
+      "color_identity": [
+        "B"
+      ],
+      "power": "2",
+      "toughness": "2",
+      "layout": "normal",
+      "set": "tst",
+      "set_type": "expansion",
+      "games": [
+        "paper"
+      ]
+    }
+  ]
+}
