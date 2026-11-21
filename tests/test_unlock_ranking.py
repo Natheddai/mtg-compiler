@@ -360,8 +360,66 @@ def test_a_watcher_with_an_unexpressible_effect_blocks_on_the_effect_not_the_tri
     assert got and not any(k.startswith("trigger:") for k in got), got
 
 
-def test_equipped_creature_triggers_stay_blocked_until_e2():
-    assert b("Whenever equipped creature attacks, draw a card.", ART) == {"trigger:whenever equipped creature attacks"}
-    assert b("Whenever another creature you control attacks, draw a card.") == \
-        {"trigger:whenever another creature you control attacks"}
+# ------------------------------------------------------------------ attacks and combat damage (engine 0.3.8, slice E2)
+
+E2_LINES = [
+    "Whenever equipped creature attacks, draw a card.",
+    "Whenever equipped creature dies, draw a card.",
+    "Whenever equipped creature deals combat damage to a player, draw a card.",
+    "Whenever ~ deals combat damage to an opponent, draw a card.",
+    "Whenever another creature you control attacks, draw a card.",
+    "Whenever one or more creatures you control attack, draw a card.",
+    "Whenever ~ enters or attacks, draw a card.",
+    "Whenever another legendary creature you control dies, draw a card.",
+    "Whenever another Dwarf you control dies, draw a card.",
+    "Whenever a creature an opponent controls dies, you gain 1 life.",
+]
+
+
+@pytest.mark.parametrize("line", E2_LINES)
+def test_e2_triggers_have_no_blockers(line):
+    assert b(line, ART) == frozenset(), line
+
+
+def test_what_the_manifest_lacks_for_e2_is_named_per_field():
+    dmg = "Whenever equipped creature deals combat damage to a player, draw a card."
+    m = _caps()
+    del m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["combat"]
+    assert b(dmg, ART, manifest=m) == {"trigger:combat"}
+    assert b("Whenever ~ deals combat damage to a player, draw a card.", manifest=m) == {"trigger:combat"}
+    assert b("Whenever another creature you control attacks, draw a card.", manifest=m) == frozenset()
+    m = _caps()
+    del m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["recipient"]
+    assert b(dmg, ART, manifest=m) == {"trigger:recipient"}
+    m = _caps()
+    m["v06"]["watcherSource"]["events"].remove("attacks")
+    assert b("Whenever another creature you control attacks, draw a card.", manifest=m) == {"trigger:attacks"}
+    assert b("Whenever ~ attacks, draw a card.", manifest=m) == frozenset()
+    m = _caps()
+    m["v06"]["watcherSource"]["fields"].remove("relation")
+    assert b("Whenever equipped creature dies, draw a card.", ART, manifest=m) == {"trigger:watcher relation"}
+    m = _caps()
+    m["triggerEvents"].remove("attacks")
+    assert b("Whenever ~ enters or attacks, draw a card.", manifest=m) == {"trigger:attacks"}
+    assert b("Whenever ~ enters, draw a card.", manifest=m) == frozenset()
+    m = _caps()
+    m["v06"]["watcherSource"]["fields"].remove("supertypes")
+    assert b("Whenever another legendary creature you control dies, draw a card.", manifest=m) == {"trigger:watcher supertypes"}
+    m = _caps()
+    m["v06"]["watcherSource"]["fields"].remove("subtypes")
+    assert b("Whenever another Dwarf you control dies, draw a card.", manifest=m) == {"trigger:watcher subtypes"}
+    m = _caps()
+    m["v06"]["selector"]["fields"]["controller"]["values"].remove("opponent")
+    assert b("Whenever a creature an opponent controls dies, you gain 1 life.", manifest=m) == {"trigger:watcher controller"}
+
+
+def test_a_keyword_on_the_watched_creature_is_its_own_blocker():
+    assert b("Whenever another creature you control with flying dies, draw a card.") == {"trigger:watcher keyword"}
+
+
+def test_e2_negatives_keep_their_generic_blocker():
+    assert b("Whenever equipped creature deals combat damage to a creature, draw a card.", ART) == \
+        {"trigger:whenever equipped creature deals combat damage to a creature"}
+    assert b("Whenever equipped creature enters, draw a card.", ART) == {"trigger:whenever equipped creature enters"}
+    assert b("Whenever ~ enters or dies, draw a card.") == {"trigger:whenever ~ enters or dies"}
     assert b("Whenever a player dies, draw a card.") == {"trigger:whenever a player dies"}
