@@ -273,6 +273,16 @@ def raw_counts(cards: dict[str, frozenset]) -> list[tuple[str, list[str]]]:
     return sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0]))
 
 
+def one_away(cards: dict[str, frozenset]) -> list[tuple[str, list[str]]]:
+    """Cards with exactly one blocker, grouped by that blocker: [(blocker, sorted card names)], biggest group first,
+    ties by blocker key. Covered cards and cards with two or more blockers are not listed."""
+    by: dict[str, list[str]] = {}
+    for n, b in cards.items():
+        if len(b) == 1:
+            by.setdefault(next(iter(b)), []).append(n)
+    return sorted(((k, sorted(v)) for k, v in by.items()), key=lambda kv: (-len(kv[1]), kv[0]))
+
+
 # ------------------------------------------------------------------ the decks
 
 def deck_cards(decks_dir, oracle_paths, manifest: dict) -> tuple[dict[str, frozenset], dict[str, list[str]]]:
@@ -303,7 +313,7 @@ def deck_cards(decks_dir, oracle_paths, manifest: dict) -> tuple[dict[str, froze
     return cards, decks
 
 
-def render(cards, decks, manifest_name: str, top: int = 30, raw_top: int = 20) -> str:
+def render(cards, decks, manifest_name: str, top: int = 10, raw_top: int = 20) -> str:
     blocked = {n: b for n, b in cards.items() if b}
     curve = greedy(blocked, top)
     lines = [f"# Unlock ranking: which missing concepts block the most deck cards",
@@ -334,6 +344,12 @@ def render(cards, decks, manifest_name: str, top: int = 30, raw_top: int = 20) -
               "| rank | blocker | cards | examples |", "|---:|---|---:|---|"]
     for i, (k, ns) in enumerate(raw_counts(blocked)[:raw_top], 1):
         lines.append(f"| {i} | `{k}` | {len(ns)} | {', '.join(ns[:3])} |")
+    near = one_away(cards)
+    lines += ["", f"## One blocker away ({sum(len(v) for _, v in near)} cards)", "",
+              "Cards with exactly one blocker, grouped by it: fixing that one thing makes the card fully covered.", "",
+              "| blocker | cards | names |", "|---|---:|---|"]
+    for k, ns in near:
+        lines.append(f"| `{k}` | {len(ns)} | {', '.join(ns)} |")
     return "\n".join(lines) + "\n"
 
 
@@ -342,7 +358,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--decks", default="data/decks")
     ap.add_argument("--oracle", nargs="+", default=["data/oracle/corpus-oracle.json"])
     ap.add_argument("--capabilities", default=f"capabilities-{ENGINE_VERSION}.json")
-    ap.add_argument("--top", type=int, default=30)
+    ap.add_argument("--top", type=int, default=10, help="steps of the greedy curve to show")
     ap.add_argument("--out", default="output/v06/unlock-ranking.md")
     return ap
 
