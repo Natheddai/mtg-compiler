@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.7.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.8.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`, exactly one): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -104,6 +104,12 @@ Static `affected`:
 Attach `attachment`:
 
 - `self`: `{"self": true}` (files stamped 0.6 or later only)
+
+Trigger `recipient`:
+
+- `opponent`: `{"controller": "opponent", "of": "player"}` (files stamped 0.6 or later only)
+- `player`: `{"of": "player"}` (files stamped 0.6 or later only)
+- `you`: `{"controller": "you", "of": "player"}` (files stamped 0.6 or later only)
 
 ### Effect nodes and their slots
 
@@ -164,7 +170,7 @@ Exactly 1 effect. Allowed (node, target word):
 - `gainLife`: `you`
 - `loseLife`: `eachOpponent`, `eachPlayer`, `you`
 
-**Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `dies`, `entersBattlefield`, `leavesBattlefield`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
+**Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `attacks`, `dealsDamage`, `dies`, `entersBattlefield`, `leavesBattlefield`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
 
 - `controller`: `"you"` = "you control"
 - `notSubtypes`
@@ -178,6 +184,10 @@ Exactly 1 effect. Allowed (node, target word):
 - `types`: the card types, e.g. `["Creature"]`
 
 `trigger.oneOrMore`: `true` for "whenever one or more ... die" (one trigger per event, however many permanents) (files stamped 0.9 or later only). It needs a watcher source.
+
+`trigger.combat`: `true` for "deals combat damage" (files stamped 0.10 or later only). It is required when a watcher source's `trigger.on` is `dealsDamage`, and only `dealsDamage` may use it.
+
+`trigger.recipient`: who is dealt the damage ("to a player", "to an opponent"), a recipient word (see Trigger `recipient`) (files stamped 0.10 or later only). Only `dealsDamage` may use it.
 
 ### Activated abilities (`"kind": "activated"`)
 

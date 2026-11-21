@@ -1,0 +1,13 @@
+{
+  "oldVersion": "0.9",
+  "newVersion": "0.10",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "property #/$defs/triggerConditionV06: \u002Bcombat",
+    "property #/$defs/triggerConditionV06: \u002Brecipient"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

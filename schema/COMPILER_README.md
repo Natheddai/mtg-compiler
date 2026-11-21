@@ -105,6 +105,17 @@ Nothing else is dropped or changed: ids, names, costs, types, subtypes, keywords
   the static nodes marked `staticNodes.<node>.hostAffected: true` (`grantKeyword`, `modifyPT`); on any other static node it
   is Unimplemented. New manifest keys: `staticNodes.<node>.hostAffected` (written only when true) and
   `selector.v06OnlyShorthands` (position -> words), both generated from the tables.
+- **Engine 0.3.8 (ruling b40c0c9): attacks and combat damage, schema v0.10.** `attacks` and `dealsDamage` take watcher
+  sources too (`v06.watcherSource.events`); `selfScopedTriggerNeedsSelfSource` is retired. New in **v0.10**
+  (`card-dsl.v0.10.json`, `schema-diff-v09-v010.json`): `trigger.combat` (bool) and `trigger.recipient` (selector at the new
+  position `damageRecipient`: shorthand words `player` {of: player}, `opponent`, `you`; a permanent recipient is rejected by
+  name). Both only with `on: "dealsDamage"` (`combatNeedsDealsDamage`, `recipientNeedsDealsDamage`); a `dealsDamage` watcher
+  needs `combat: true` (`damageWatcherNeedsCombat`). Examples: "Whenever equipped creature deals combat damage to a player" =
+  `{on: dealsDamage, source: {of: permanent, relation: host}, combat: true, recipient: {of: player}}`; "Whenever equipped
+  creature attacks" = `{on: attacks, source: {of: permanent, relation: host}}`; "Whenever one or more creatures you control
+  attack" = `{on: attacks, source: {of: permanent, types: [Creature], controller: you}, oneOrMore: true}`. Counting (INT-5): an
+  unqualified "deals damage" triggers once per event; with `recipient`, once per matching recipient. Schema-diff file names now
+  allow a two-digit minor (`v010`).
 - **Engine 0.3.7 (ruling 4ff86d6): watcher triggers, schema v0.9.** A `dies`, `entersBattlefield` or `leavesBattlefield`
   trigger may take a `source` that watches other permanents: a selector with `of: "permanent"` and only the fields in
   **`v06.watcherSource.fields`** (`controller`, `notSubtypes`, `notTypes`, `of`, `other`, `relation`, `subtypes`, `supertypes`,

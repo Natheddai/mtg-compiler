@@ -536,7 +536,7 @@ class ManifestOracle:
         elif typ == "selector":
             pos = _str(spec, "position")
             w, ok = self._selector(v, pos)
-            if ok and w is None and not self._watcher(v, pos) and pos in ("target", "staticAffected", "triggerSource", "attachment"):
+            if ok and w is None and not self._watcher(v, pos) and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient"):
                 self._bad("Unimplemented")
             # 0.3.6 (C# T1): the chosen target is the slot at selector POSITION `target`, not the field
             # named `target` (`attach` names its chosen target `to`), so activatedTargets.attach is read.

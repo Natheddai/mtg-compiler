@@ -959,7 +959,7 @@
 {"n":958,"verdict":{"supported":false,"cause":"Unimplemented"}}
 {"n":959,"verdict":{"supported":false,"cause":"Unimplemented"}}
 {"n":960,"verdict":{"supported":false,"cause":"Structure"}}
-{"n":961,"verdict":{"supported":false,"cause":"Constraint"}}
+{"n":961,"verdict":{"supported":false,"cause":"Unimplemented"}}
 {"n":962,"verdict":{"supported":false,"cause":"Vocabulary"}}
 {"n":963,"verdict":{"supported":false,"cause":"Vocabulary"}}
 {"n":964,"verdict":{"supported":false,"cause":"Structure"}}
@@ -1048,7 +1048,7 @@
 {"n":1047,"verdict":{"supported":false,"cause":"Slot"}}
 {"n":1048,"verdict":{"supported":false,"cause":"Parameter"}}
 {"n":1049,"verdict":{"supported":false,"cause":"Structure"}}
-{"n":1050,"verdict":{"supported":false,"cause":"Constraint"}}
+{"n":1050,"verdict":{"supported":true,"cause":null}}
 {"n":1051,"verdict":{"supported":false,"cause":"Vocabulary"}}
 {"n":1052,"verdict":{"supported":false,"cause":"Constraint"}}
 {"n":1053,"verdict":{"supported":false,"cause":"Structure"}}
