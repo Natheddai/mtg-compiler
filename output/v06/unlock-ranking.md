@@ -59,11 +59,11 @@ After 30 steps 164 blocked cards are still blocked.
 
 | rank | blocker | cards | examples |
 |---:|---|---:|---|
-| 1 | `unparsed:create a treasure token` | 7 | Gimli of the Glittering Caves, Glóin, Dwarf Emissary, Gold Pan |
-| 2 | `keyword:storied` | 6 | Balin, Loremaster, Bifur, Melodic Rider, Dáin, Lord of the Iron Hills |
-| 3 | `unparsed:~ enters tapped` | 5 | Gruul Turf, Mosswort Bridge, Path of Ancestry |
-| 4 | `layout:multi-face` | 4 | Bofur, Reliable Guardian // Concerted Care, Glóin the Mighty // Easy Pickings, Lorehold Archivist // Restore Relic |
-| 5 | `trigger:whenever ~ enters or attacks` | 4 | Bifur, Melodic Rider, Dragonhawk, Fate's Tempest, Dwalin, Weaponmaster |
+| 1 | `name:short-reference` | 13 | Balin, Loremaster, Bifur, Melodic Rider, Depala, Pilot Exemplar |
+| 2 | `unparsed:create a treasure token` | 7 | Gimli of the Glittering Caves, Glóin, Dwarf Emissary, Gold Pan |
+| 3 | `keyword:storied` | 6 | Balin, Loremaster, Bifur, Melodic Rider, Dáin, Lord of the Iron Hills |
+| 4 | `unparsed:~ enters tapped` | 5 | Gruul Turf, Mosswort Bridge, Path of Ancestry |
+| 5 | `layout:multi-face` | 4 | Bofur, Reliable Guardian // Concerted Care, Glóin the Mighty // Easy Pickings, Lorehold Archivist // Restore Relic |
 | 6 | `unparsed:add one mana of any color in your commander's color identity` | 4 | Arcane Signet, Command Tower, Commander's Sphere |
 | 7 | `unparsed:as an additional cost to cast ~, discard a card` | 4 | Big Score, Seize the Spoils, Thrill of Possibility |
 | 8 | `keyword:enchant` | 3 | Ethereal Armor, Knight's Pledge, Ossification |
@@ -76,6 +76,6 @@ After 30 steps 164 blocked cards are still blocked.
 | 15 | `unparsed:equip legendary creature {M}` | 3 | Blackblade Reforged, Brotherhood Regalia, Excalibur, Sword of Eden |
 | 16 | `cost:{M}` | 2 | Rugged Prairie, Thorin, Company's Leader |
 | 17 | `trigger:at the beginning of combat on your turn` | 2 | Chaos Dragon, Helm of the Host |
-| 18 | `trigger:when ~ enters` | 2 | Ori, Plate Stacker, Thorin, Mountain-king |
-| 19 | `trigger:whenever dáin attacks` | 2 | Dáin Ironfoot, Dáin of the Ancient Halls |
-| 20 | `trigger:whenever you cast an instant or sorcery spell` | 2 | Electrostatic Infantry, Erebor Flamesmith |
+| 18 | `trigger:whenever dáin attacks` | 2 | Dáin Ironfoot, Dáin of the Ancient Halls |
+| 19 | `trigger:whenever you cast an instant or sorcery spell` | 2 | Electrostatic Infantry, Erebor Flamesmith |
+| 20 | `trigger:whenever ~ becomes tapped` | 2 | Depala, Pilot Exemplar, Warchanter Skald |
