@@ -1,0 +1,13 @@
+{
+  "oldVersion": "0.8",
+  "newVersion": "0.9",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "property #/$defs/selector: \u002Btoken",
+    "property #/$defs/triggerConditionV06: \u002BoneOrMore"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

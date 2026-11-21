@@ -229,7 +229,7 @@ class ManifestOracle:
     def check_file(self, doc: dict) -> list[Result]:
         """Manifest verdicts for a whole DSL file, assuming it is schema-valid
         (use ``schema_first_verdicts`` for the loader's full order). A file stamped 0.6 or later (and listed
-        in dslAccepted) is in scope: the engine reads 0.6, 0.7 and 0.8 files with
+        in dslAccepted) is in scope: the engine reads 0.6 to 0.9 files with
         the same checker. An earlier file is lowered by the engine, and the
         lowering is not part of the manifest, so no verdict is given for it."""
         stamp = doc.get("schemaVersion") if isinstance(doc, dict) else None
@@ -536,7 +536,7 @@ class ManifestOracle:
         elif typ == "selector":
             pos = _str(spec, "position")
             w, ok = self._selector(v, pos)
-            if ok and w is None and pos in ("target", "staticAffected", "triggerSource", "attachment"):
+            if ok and w is None and not self._watcher(v, pos) and pos in ("target", "staticAffected", "triggerSource", "attachment"):
                 self._bad("Unimplemented")
             # 0.3.6 (C# T1): the chosen target is the slot at selector POSITION `target`, not the field
             # named `target` (`attach` names its chosen target `to`), so activatedTargets.attach is read.
@@ -561,6 +561,15 @@ class ManifestOracle:
             self._bad("Structure")
 
     # ------------------------------------------------------------ selector
+    def _watcher(self, v, pos) -> bool:
+        """0.3.7 (C# E1): at ``triggerSource`` a selector of the watched kind (``v06.watcherSource.of``) that uses
+        only ``v06.watcherSource.fields`` needs no shorthand word. A manifest without the key has no watchers."""
+        ws = _prop(self.V, "watcherSource")
+        if pos != "triggerSource" or ws is _MISSING or _kind(v) != "Object":
+            return False
+        of = _prop(v, "of")
+        return isinstance(of, str) and of == _str(ws, "of") and all(_has(_get(ws, "fields"), k) for k in v)
+
     def _selector(self, s, position):
         if _kind(s) != "Object":
             self._bad("Structure")
@@ -569,7 +578,7 @@ class ManifestOracle:
         fields = _get(_get(self.V, "selector"), "fields")
         for name, val in s.items():
             f = _prop(fields, name)
-            if f is _MISSING:
+            if f is _MISSING or not self._in_version(f):       # 0.3.7: a selector field with `since` (token, 0.9)
                 self._bad("Vocabulary")
                 continue
             if not _has(_get(f, "positions"), position):
@@ -857,7 +866,7 @@ def schema_first_verdicts(oracle: ManifestOracle, doc: dict, schema: dict) -> tu
     and its verdict on anything else means nothing. Returns (schemaValid, verdicts).
 
     ``schema`` must be the stamp's own version (C6): a 0.6 file judged against
-    the v0.8 schema would fail on ``schemaVersion`` alone, so a mismatch raises.
+    the v0.9 schema would fail on ``schemaVersion`` alone, so a mismatch raises.
     """
     from .validate import validate_against_schema
     from .version import schema_version_for

@@ -90,7 +90,7 @@ public sealed class ManifestOracle
             if (types.Count > 0 && types.All(t => Has(cardTypes, t)) && types.Distinct().Count() != 1) Bad("Unimplemented");
         }
         if (types != null && types.Contains("Enchantment"))
-            foreach (var s in Strings(c, "subtypes", false) ?? new()) if (Has(M.GetProperty("unimplementedSubtypes"), NormSub(s))) Bad("Unimplemented");
+            foreach (var s in Strings(c, "subtypes", false) ?? new()) if (Has(V.GetProperty("unimplementedSubtypes"), NormSub(s))) Bad("Unimplemented"); // 0.3.6 fix (ruling 4ff86d6): the key is under v06
         foreach (var s in Strings(c, "supertypes", false) ?? new()) if (!Has(M.GetProperty("supertypes"), s)) Bad("Vocabulary");
         foreach (var s in Strings(c, "subtypes", false) ?? new()) if (!Has(Subtypes, NormSub(s))) Bad("Vocabulary");
         foreach (var k in Strings(c, "keywords", false) ?? new()) if (!Has(M.GetProperty("keywords"), k.ToLowerInvariant().Replace("-", "_"))) Bad("Vocabulary");
@@ -246,8 +246,12 @@ public sealed class ManifestOracle
                 {
                     string pos = Str(spec, "position")!;
                     var w = Selector(v, pos, out bool ok);
-                    if (ok && w == null && pos is "target" or "staticAffected" or "triggerSource" or "attachment") Bad("Unimplemented");
-                    if (ok && w != null && pos == "target" && kind != null) lastWord = w; // T1: by position, not field name (attach names its chosen target `to`) // T1: by position, not field name (attach names its chosen target `to`) // T1: by position, not field name (attach names its chosen target `to`)
+                    // E1: v06.watcherSource: at triggerSource, a selector with of "permanent" and only the listed fields needs no word.
+                    bool watcher = pos == "triggerSource" && Prop(v, "of", out var wof) && wof.ValueKind == JsonValueKind.String
+                        && wof.GetString() == V.GetProperty("watcherSource").GetProperty("of").GetString()
+                        && v.EnumerateObject().All(x => Has(V.GetProperty("watcherSource").GetProperty("fields"), x.Name));
+                    if (ok && w == null && !watcher && pos is "target" or "staticAffected" or "triggerSource" or "attachment") Bad("Unimplemented");
+                    if (ok && w != null && pos == "target" && kind != null) lastWord = w; // T1: by position, not field name (attach names its chosen target `to`)
                     break;
                 }
             case "amount": Amount(v, spec, min); break;
@@ -271,7 +275,7 @@ public sealed class ManifestOracle
         var fields = V.GetProperty("selector").GetProperty("fields");
         foreach (var p in s.EnumerateObject())
         {
-            if (!fields.TryGetProperty(p.Name, out var f)) { Bad("Vocabulary"); continue; }
+            if (!fields.TryGetProperty(p.Name, out var f) || !InVersion(f)) { Bad("Vocabulary"); continue; } // E1: a field with since
             if (!Has(f.GetProperty("positions"), position)) { Bad("Position"); continue; }
             var val = p.Value; string t = Str(f, "type")!;
             string[]? set = Str(f, "valuesFrom") == "subtypes" ? Subtypes.EnumerateArray().Select(x => x.GetString()!).ToArray()
