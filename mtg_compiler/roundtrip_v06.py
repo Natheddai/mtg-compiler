@@ -452,6 +452,19 @@ def oracle_clean(text: str, name: str, normalize: dict | None = None) -> str:
     return t
 
 
+_HOST_PHRASE = re.compile(r"\b(?:enchanted|equipped) (?:creature|permanent|land)\b")
+
+
+def host_only_types(text: str, vocab: Vocabulary) -> set[str]:
+    """`type:` keys of types that the line names only inside "equipped creature" / "enchanted land" phrases. The
+    engine's host selector (`{of: permanent, relation: host}`, shorthand `equippedCreature`) carries no `types`, so
+    such a type is not a qualifier the DSL must repeat; any other mention of the type still is."""
+    low = text.lower()
+    rest = _HOST_PHRASE.sub(" ", low)
+    return {f"type:{t}" for t in vocab.types
+            if re.search(rf"\b{re.escape(t)}s?\b", low) and not re.search(rf"\b{re.escape(t)}s?\b", rest)}
+
+
 _STAT_RE = re.compile(r"\b(power|toughness|mana value) (\d+) or (less|greater)\b")
 _STAT_EQ_RE = re.compile(r"\bwith (power|toughness|mana value) (\d+)\b(?! or)")
 
@@ -578,7 +591,7 @@ def roundtrip(card: dict, oracle_text: str, vocab: Vocabulary) -> dict:
         o_kw = {k for k in oracle_keys(oline, vocab) if k.startswith("kw:")}
         d_kw = {k for k in unit_keys(body) if k.startswith("kw:")}
         where = "card" if fallback else label
-        for k in sorted(o_keys - d_keys):
+        for k in sorted(o_keys - d_keys - host_only_types(oline, vocab)):
             hard.append(f"{k}: oracle only ({where})")
         for k in sorted(d_keys - o_keys):
             hard.append(f"{k}: DSL only ({where})")

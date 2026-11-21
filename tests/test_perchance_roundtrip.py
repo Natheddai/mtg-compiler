@@ -681,3 +681,34 @@ def test_a_plural_the_renderer_cannot_spell_is_unrenderable_not_guessed():
     c = _watch_card({**_WATCH, "subtypes": ["Dwarf"]}, one_or_more=True)      # "Dwarves": no plural table, no guess
     r = rt.roundtrip(c, "Whenever one or more other Dwarves you control die, draw a card.", _VOCAB)
     assert r["hard"] and r["hard"][0].startswith("unrenderable"), r
+
+
+# ------------------------------------------------------------------ "equipped creature" is the host word (bug in the 0.3.5 round-trip)
+
+_HOST = {"of": "permanent", "relation": "host"}          # the engine's `equippedCreature`: no `types`
+
+
+def _hard(card, text):
+    return rt.roundtrip(card, text, _VOCAB)["hard"]
+
+
+def test_equipped_creature_with_the_engine_host_selector_has_no_creature_mismatch():
+    static = {"name": "Blade", "abilities": [{"kind": "static", "static": "modifyPT", "affected": _HOST,
+                                              "power": 1, "toughness": 1, "duration": "indefinite"}]}
+    assert _hard(static, "Equipped creature gets +1/+1.") == []
+    assert _hard(_watch_card(_HOST, on="dies"), "Whenever equipped creature dies, draw a card.") == []
+
+
+def test_a_creature_elsewhere_in_the_line_is_still_checked():
+    card = {"name": "Blade", "abilities": [{"kind": "triggered", "trigger": {"on": "dies", "source": _HOST}, "effects": [
+        {"node": "destroy", "target": {"mode": "target", "of": "permanent"}}]}]}
+    assert "type:creature: oracle only (ability 0)" in _hard(card, "Whenever equipped creature dies, destroy target creature.")
+    typed = {"name": "Blade", "abilities": [{"kind": "triggered", "trigger": {"on": "dies", "source": _HOST}, "effects": [
+        {"node": "destroy", "target": {"mode": "target", "of": "permanent", "types": ["Creature"]}}]}]}
+    assert _hard(typed, "Whenever equipped creature dies, destroy target creature.") == []
+
+
+def test_a_host_phrase_does_not_excuse_a_type_the_dsl_invents():
+    typed = {"name": "Blade", "abilities": [{"kind": "triggered", "trigger": {"on": "dies", "source": {**_HOST, "types": ["Land"]}},
+                                             "effects": [{"node": "draw", "target": {"controller": "you", "of": "player"}, "count": 1}]}]}
+    assert "type:land: DSL only (ability 0)" in _hard(typed, "Whenever equipped creature dies, draw a card.")
