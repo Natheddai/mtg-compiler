@@ -14,7 +14,7 @@ mtg_compiler/   normalize, keywords, patterns, llm (offline stub + hash cache),
                 oracle_fields, version; draft_patterns.py is parked (C7)
 schema/         vendored card-dsl.v0.1–v0.6, v0.8 + COMPILER_README.md + oracle/ (do not edit)
 capabilities-*.json  vendored engine manifests (live pin: 0.3.3)
-VENDORED-engine-0.3.7.sha256  hashes of the vendored contract files
+VENDORED-engine-0.3.8.sha256  hashes of the vendored contract files
 examples/       the contract pack's 30 example cards
 data/           sample_bulk.json, sample_decklist.txt, decks/ (Moxfield
                 lists), oracle/ (fetched data, once committed)
@@ -32,13 +32,13 @@ python -m pytest -q | tail -n 5
 python -m mtg_compiler.cli compile \
   --bulk data/sample_bulk.json \
   --schema schema/card-dsl.v0.5.json \
-  --capabilities capabilities-0.3.7.json \
+  --capabilities capabilities-0.3.8.json \
   --out output \
   --decklist data/sample_decklist.txt \
   --overrides overrides
 python -m mtg_compiler.cli check-card output/cards/divination.json \
   --schema schema/card-dsl.v0.5.json \
-  --capabilities capabilities-0.3.7.json  # exit 0 pass / 2 unsupported / 1 fail
+  --capabilities capabilities-0.3.8.json  # exit 0 pass / 2 unsupported / 1 fail
 ```
 
 `--overrides overrides` is required for `output/` to reproduce byte-identically.

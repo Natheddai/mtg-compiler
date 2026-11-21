@@ -250,7 +250,7 @@ public sealed class ManifestOracle
                     bool watcher = pos == "triggerSource" && Prop(v, "of", out var wof) && wof.ValueKind == JsonValueKind.String
                         && wof.GetString() == V.GetProperty("watcherSource").GetProperty("of").GetString()
                         && v.EnumerateObject().All(x => Has(V.GetProperty("watcherSource").GetProperty("fields"), x.Name));
-                    if (ok && w == null && !watcher && pos is "target" or "staticAffected" or "triggerSource" or "attachment") Bad("Unimplemented");
+                    if (ok && w == null && !watcher && pos is "target" or "staticAffected" or "triggerSource" or "attachment" or "damageRecipient") Bad("Unimplemented");
                     if (ok && w != null && pos == "target" && kind != null) lastWord = w; // T1: by position, not field name (attach names its chosen target `to`)
                     break;
                 }

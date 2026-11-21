@@ -19,6 +19,7 @@ from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 OLD = json.loads((ROOT / "capabilities-0.3.6.json").read_text(encoding="utf-8"))
 V = MANIFEST["v06"]
+OLD = json.loads((ROOT / "capabilities-0.3.7.json").read_text(encoding="utf-8"))
 WS = V["watcherSource"]
 ANOTHER_YOURS = {"of": "permanent", "other": True, "controller": "you", "types": ["Creature"]}
 
@@ -41,14 +42,20 @@ def card(on, source, one_or_more=None, effects=None):
 
 def test_the_manifest_declares_the_watcher_events_and_fields():
     assert WS["of"] == "permanent"
-    assert WS["events"] == ["dies", "entersBattlefield", "leavesBattlefield"]
+    assert WS["events"] == ["attacks", "dealsDamage", "dies", "entersBattlefield", "leavesBattlefield"]   # 0.3.8 added two
     assert {"token", "other", "controller", "types", "relation"} <= set(WS["fields"])
     assert "self" not in WS["fields"] and "state" not in WS["fields"]
 
 
 def test_a_watcher_source_is_supported_on_every_watcher_event():
     for on in WS["events"]:
-        assert verdict(card(on, ANOTHER_YOURS)) == (True, None), on
+        if on == "dealsDamage":      # a watcher of damage also needs combat (0.3.8, v0.10): see test_oracle_e2
+            assert verdict(card(on, ANOTHER_YOURS), dsl="0.9") == (False, "Constraint")   # damageWatcherNeedsCombat
+            c = card(on, ANOTHER_YOURS)
+            c["abilities"][0]["trigger"]["combat"] = True
+            assert verdict(c, dsl="0.10") == (True, None)
+        else:
+            assert verdict(card(on, ANOTHER_YOURS)) == (True, None), on
 
 
 def test_the_watcher_source_needs_no_shorthand_word():
@@ -89,21 +96,13 @@ def test_the_host_relation_is_a_watcher_source_for_equipped_creature_dies():
 
 # ---------------------------------------------------------------- constraints
 
-def test_selfScopedTriggerNeedsSelfSource_covers_only_attacks_and_dealsDamage():
-    c = next(x for x in V["constraints"] if x["id"] == "selfScopedTriggerNeedsSelfSource")
-    assert c["if"][0]["value"] == ["attacks", "dealsDamage"]
-    assert verdict(card("attacks", ANOTHER_YOURS)) == (False, "Constraint")
-    assert verdict(card("dealsDamage", ANOTHER_YOURS)) == (False, "Constraint")
-    for on in WS["events"]:
-        assert verdict(card(on, {"self": True})) == (True, None)           # the self source still loads
-
-
-def test_the_old_constraint_text_would_have_refused_every_watcher():
-    m = copy.deepcopy(MANIFEST)
-    for c in m["v06"]["constraints"]:
-        if c["id"] == "selfScopedTriggerNeedsSelfSource":
-            c["if"][0]["value"] = ["attacks", "dealsDamage", "dies", "entersBattlefield", "leavesBattlefield"]
-    assert verdict(card("dies", ANOTHER_YOURS), m) == (False, "Constraint")
+def test_selfScopedTriggerNeedsSelfSource_is_retired_in_0_3_8_and_its_old_text_is_manifest_data():
+    assert "selfScopedTriggerNeedsSelfSource" not in {x["id"] for x in V["constraints"]}
+    assert verdict(card("attacks", ANOTHER_YOURS)) == (True, None)
+    old = next(x for x in OLD["v06"]["constraints"] if x["id"] == "selfScopedTriggerNeedsSelfSource")
+    m = copy.deepcopy(MANIFEST)       # putting the 0.3.7 entry back refuses a watcher again: the oracle only reads data
+    m["v06"]["constraints"].append(old)
+    assert verdict(card("attacks", ANOTHER_YOURS), m) == (False, "Constraint")
 
 
 def test_watcherEventSourceIsPermanent():

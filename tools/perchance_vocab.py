@@ -99,6 +99,14 @@ def _watcher_lines(V: dict, trigger_fields: dict) -> list[str]:
     if one:
         L += ["", "`trigger.oneOrMore`: `true` for \"whenever one or more ... die\" (one trigger per event, however many "
               "permanents)" + _since(one) + ". It needs a watcher source."]
+    # Engine 0.3.8 (E2): combat damage. Both fields are read from the manifest, so an older one writes nothing.
+    combat, recipient = trigger_fields.get("combat"), trigger_fields.get("recipient")
+    if combat:
+        L += ["", "`trigger.combat`: `true` for \"deals combat damage\"" + _since(combat) + ". It is required when a watcher "
+              "source's `trigger.on` is `dealsDamage`, and only `dealsDamage` may use it."]
+    if recipient:
+        L += ["", "`trigger.recipient`: who is dealt the damage (\"to a player\", \"to an opponent\"), a recipient word "
+              "(see Trigger `recipient`)" + _since(recipient) + ". Only `dealsDamage` may use it."]
     return L
 
 
@@ -115,8 +123,9 @@ def generate(manifest: dict, manifest_name: str) -> str:
           "**Subtypes**: the creature/land types from the card's type line, spelled as printed.", ""]
     L += ["### Target words", "", "Copy the object exactly where a slot says *target word*.", ""]
     for pos, title in (("target", "Effect `target`"), ("triggerSource", "Trigger `source`"),
-                       ("staticAffected", "Static `affected`"), ("attachment", "Attach `attachment`")):
-        if pos not in sh:        # `attachment` exists from 0.3.5
+                       ("staticAffected", "Static `affected`"), ("attachment", "Attach `attachment`"),
+                       ("damageRecipient", "Trigger `recipient`")):
+        if pos not in sh:        # `attachment` exists from 0.3.5, `damageRecipient` from 0.3.8
             continue
         L += [f"{title}:", ""]
         L += [f"- `{w}`: `{json.dumps(s, sort_keys=True, separators=(', ', ': '))}`"
