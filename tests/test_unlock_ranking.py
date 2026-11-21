@@ -146,6 +146,23 @@ def test_raw_counts_orders_by_number_of_cards_then_key():
     assert [(k, len(v)) for k, v in ur.raw_counts(cards)] == [("x", 2), ("y", 1), ("z", 1)]
 
 
+def test_one_away_groups_the_cards_with_exactly_one_blocker_by_that_blocker():
+    cards = {"A": frozenset({"x"}), "B": frozenset({"x"}), "C": frozenset({"x", "y"}), "D": frozenset(),
+             "E": frozenset({"y"}), "F": frozenset({"z"})}
+    assert ur.one_away(cards) == [("x", ["A", "B"]), ("y", ["E"]), ("z", ["F"])]
+    assert ur.one_away({"C": frozenset({"x", "y"}), "D": frozenset()}) == []          # two blockers and covered: neither
+    assert ur.one_away({"b": frozenset({"k"}), "a": frozenset({"k"}), "c": frozenset({"j"}), "d": frozenset({"j"})}) == \
+        [("j", ["c", "d"]), ("k", ["a", "b"])]                                         # equal sizes: by key, names sorted
+
+
+def test_the_report_lists_one_blocker_away_cards_by_blocker():
+    cards = {"A": frozenset({"x"}), "B": frozenset({"x"}), "C": frozenset({"x", "y"}), "D": frozenset()}
+    text = ur.render(cards, {"deck": ["A", "B", "C", "D"]}, "x.json")
+    sec = text.split("## One blocker away")[1]
+    assert "2 cards" in sec.splitlines()[0] and "| `x` | 2 | A, B |" in sec
+    assert "C" not in sec.split("| `x` | 2 | A, B |")[1]
+
+
 # ------------------------------------------------------------------ the committed report
 
 def test_the_committed_report_is_what_the_tool_writes_now(tmp_path):
@@ -157,10 +174,10 @@ def test_the_committed_report_is_what_the_tool_writes_now(tmp_path):
 
 def test_the_report_has_the_curve_the_raw_table_and_the_deck_split():
     text = (ROOT / "output" / "v06" / "unlock-ranking.md").read_text(encoding="utf-8")
-    assert text.count("\n| ") and "## Greedy unlock curve (top 30)" in text
+    assert text.count("\n| ") and "## Greedy unlock curve (top 10)" in text
     curve = text.split("## Greedy unlock curve")[1].split("## Top 20")[0]
-    assert sum(1 for ln in curve.splitlines() if ln.startswith("| ") and ln.split("|")[1].strip().isdigit()) == 30
-    raw = text.split("## Top 20")[1]
+    assert sum(1 for ln in curve.splitlines() if ln.startswith("| ") and ln.split("|")[1].strip().isdigit()) == 10
+    raw = text.split("## Top 20")[1].split("## One blocker away")[0]
     assert sum(1 for ln in raw.splitlines() if ln.startswith("| ") and ln.split("|")[1].strip().isdigit()) == 20
     for slug in ("dain", "frodo", "vrondiss"):
         assert f"| {slug} |" in text
