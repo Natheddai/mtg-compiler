@@ -95,6 +95,10 @@ def _watcher_lines(V: dict, trigger_fields: dict) -> list[str]:
     for f in ws["fields"]:
         note = f": {meaning[f]}" if f in meaning else ""
         L.append(f"- `{f}`{note}{_since(fields.get(f, {}))}")
+    # "Equipped creature" is the host relation (engine 0.3.8 README: `{of: permanent, relation: host}`, no `types`).
+    if "relation" in ws["fields"] and "host" in fields.get("relation", {}).get("values", []):
+        L += ["", "\"Whenever equipped creature ...\": `trigger.source` is `{\"of\": \"permanent\", \"relation\": \"host\"}`, "
+              "with no `types`."]
     one = trigger_fields.get("oneOrMore")
     if one:
         L += ["", "`trigger.oneOrMore`: `true` for \"whenever one or more ... die\" (one trigger per event, however many "
@@ -146,6 +150,9 @@ def generate(manifest: dict, manifest_name: str) -> str:
           f"{_effect_limit(ak['triggered'])}. Allowed (node, target word):", ""]
     L += [f"- `{n}`: " + ", ".join(f"`{w}`" for w in ws) for n, ws in sorted(V["triggerShapes"].items())]
     L += _watcher_lines(V, ak["triggered"]["fields"]["trigger"]["fields"])
+    if {"entersBattlefield", "attacks"} <= set(manifest["triggerEvents"]):
+        L += ["", "\"Whenever ~ enters or attacks\" is two abilities, never one: a triggered ability with `trigger.on` "
+              "`entersBattlefield` and a second with `attacks`, both with `source` `{\"self\": true}` and the same `effects`."]
     L += ["", "### Activated abilities (`\"kind\": \"activated\"`)", "",
           "Costs (`costs`, 1 to " + str(ak["activated"].get("implementedCostsMax", 1)) + ", each kind once): "
           + ", ".join(f"`{c}`" for c in ak["activated"]["costsImplemented"]) + ".", "",

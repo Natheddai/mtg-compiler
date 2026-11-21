@@ -92,6 +92,24 @@ def test_the_vocabulary_describes_watcher_sources_from_the_manifest():
     assert "Watcher source" not in pv.generate(old, "capabilities-x.json")
 
 
+def test_the_vocabulary_tells_a_translator_how_to_write_equipped_creature_combat_damage_and_enters_or_attacks():
+    import copy
+    text = pv.generate(MANIFEST, MANIFEST_PATH.name)
+    assert '"Whenever equipped creature' in text and '{"of": "permanent", "relation": "host"}' in text
+    assert "no `types`" in text
+    assert "`trigger.combat`" in text and "`trigger.recipient`" in text
+    assert "whenever ~ enters or attacks" in text.lower() and "two abilities" in text
+    old = copy.deepcopy(MANIFEST)
+    old["v06"]["watcherSource"]["fields"].remove("relation")
+    assert "equipped creature" not in pv.generate(old, "capabilities-x.json").split("Watcher source", 1)[1].split("###", 1)[0]
+    old = copy.deepcopy(MANIFEST)
+    old["triggerEvents"].remove("attacks")
+    assert "enters or attacks" not in pv.generate(old, "capabilities-x.json")
+    old = copy.deepcopy(MANIFEST)
+    del old["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["combat"]
+    assert "`trigger.combat`" not in pv.generate(old, "capabilities-x.json")
+
+
 def test_one_example_is_an_activated_ability_with_a_mana_cost():
     """Perchance answered "no specified JSON shape for (mana) costs" on batch 01; the example
     shows the cost object, in an accepted card (Skyship Stalker, 0.3.3 expresses it)."""
