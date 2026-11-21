@@ -169,43 +169,122 @@ def _max_effects(ak: dict) -> int:
     return ak.get("implementedEffectsMax", ak.get("implementedEffects", 0))
 
 
-_TRIGGER = re.compile(r"(?:when|whenever) (?:~|this permanent) (enters(?: the battlefield)?|dies|attacks), (.+)")
-# Engine 0.3.7 (E1) watcher triggers: another permanent dies / enters / leaves. The grammar is only the
-# words the manifest can say (`v06.watcherSource`); everything else is a plain unparsed trigger.
-_WATCH_ONE = re.compile(r"(?:when|whenever) (another|an?) (nontoken )?([a-z]+)( you control)? "
-                        r"(dies|enters(?: the battlefield)?|leaves the battlefield), (.+)")
-_WATCH_MANY = re.compile(r"(?:when|whenever) one or more (other )?(nontoken )?([a-z]+)( you control)? "
-                         r"(die|enter(?: the battlefield)?|leave the battlefield), (.+)")
+# Engine 0.3.8 (E2): "whenever ~ enters or attacks" is two abilities, and "deals combat damage to a player/an opponent"
+# is `dealsDamage` with `combat` (and `recipient`). The self forms are not watchers: the source is `{self: true}`.
+_TRIGGER = re.compile(r"(?:when|whenever) (?:~|this permanent) "
+                      r"(enters(?: the battlefield)? or attacks|enters(?: the battlefield)?|dies|attacks"
+                      r"|deals combat damage(?: to (?:a player|an opponent))?), (.+)")
+_RECIPIENT = {"a player": {"of": "player"}, "an opponent": {"controller": "opponent", "of": "player"}}
+
+
+def _events(ev: str) -> list[dict]:
+    """The trigger conditions one self-trigger phrase makes: [{on, combat?, recipient?}], one per ability."""
+    if ev.endswith(" or attacks"):
+        return [{"on": "entersBattlefield"}, {"on": "attacks"}]
+    if ev.startswith("deals combat damage"):
+        rec = ev.partition(" to ")[2]
+        return [{"on": "dealsDamage", "combat": True, **({"recipient": _RECIPIENT[rec]} if rec else {})}]
+    return [{"on": "entersBattlefield" if ev.startswith("enters") else ev}]
+
+
+def trigger_missing(conds: list[dict], manifest: dict) -> list[str]:
+    """What the manifest lacks to say these trigger conditions (empty = it can): each `on` in `triggerEvents`;
+    for combat damage the trigger fields `combat` and `recipient` and the `damageRecipient` word whose
+    selector is the recipient (a recipient that no word spells is Unimplemented, so it cannot be said)."""
+    v06 = manifest["v06"]
+    trig = v06["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]
+    words = [json.loads(j) for j in v06["selector"]["shorthands"].get("damageRecipient", {}).values()]
+    missing: list[str] = []
+    for c in conds:
+        if c["on"] not in manifest["triggerEvents"]:
+            missing.append(c["on"])
+        if c.get("combat") and "combat" not in trig:
+            missing.append("combat")
+        if "recipient" in c and ("recipient" not in trig or c["recipient"] not in words):
+            missing.append("recipient")
+    return sorted(set(missing))
+
+
+def self_trigger(low: str) -> dict | None:
+    """{"conds": [...], "rest": text} for "whenever ~ <event>, <effects>", else None."""
+    m = _TRIGGER.fullmatch(low)
+    return {"conds": _events(m.group(1)), "rest": m.group(2)} if m else None
+
+
+# Engine 0.3.7 (E1) / 0.3.8 (E2) watcher triggers: another permanent, or the equipped creature, dies / enters /
+# leaves / attacks / deals combat damage. The grammar is only the words the manifest can say
+# (`v06.watcherSource`); everything else is a plain unparsed trigger.
+_WATCH_ONE = re.compile(r"(?:when|whenever) (another|an?) (nontoken )?(legendary )?([a-z]+)( you control| an opponent controls)?"
+                        r"(?: with ([a-z ]+?))? (dies|enters(?: the battlefield)?|leaves the battlefield|attacks"
+                        r"|deals combat damage(?: to (?:a player|an opponent))?), (.+)")
+_WATCH_MANY = re.compile(r"(?:when|whenever) one or more (other )?(nontoken )?(legendary )?([a-z]+)( you control| an opponent controls)?"
+                         r"(?: with ([a-z ]+?))? (die|enter(?: the battlefield)?|leave the battlefield|attack"
+                         r"|deal combat damage(?: to (?:a player|an opponent))?), (.+)")
+_WATCH_HOST = re.compile(r"(?:when|whenever) equipped creature (dies|attacks|deals combat damage(?: to (?:a player|an opponent))?), (.+)")
 _WATCH_EVENT = {"die": "dies", "dies": "dies", "enter": "entersBattlefield", "enters": "entersBattlefield",
-                "leave": "leavesBattlefield", "leaves": "leavesBattlefield"}
+                "leave": "leavesBattlefield", "leaves": "leavesBattlefield", "attack": "attacks", "attacks": "attacks",
+                "deal": "dealsDamage", "deals": "dealsDamage"}
+
+
+def _singular(noun: str) -> list[str]:
+    """Candidate singulars of a plural noun: creatures, Dwarves, Wolves, Faeries..."""
+    out = [noun[:-1]] if noun.endswith("s") else []
+    if noun.endswith("ves"):
+        out += [noun[:-3] + "f", noun[:-3] + "fe"]
+    if noun.endswith("ies"):
+        out.append(noun[:-3] + "y")
+    return out
 
 
 def _watcher(low: str, manifest: dict) -> dict | None:
-    """Parse "whenever [another|one or more [other]] [nontoken] <type> [you control] dies/enters/leaves, <effects>"
-    into the selector parts it needs, or None. The noun must be a `selector.types` value (plural: its
-    plural); nothing is checked about the engine here (see `watcher_ok`)."""
-    types = {t.lower(): t for t in manifest["v06"]["selector"]["fields"]["types"].get("values", [])}
-    m = _WATCH_ONE.fullmatch(low)
-    if m:
-        art, nt, noun, ctl, ev, rest = m.groups()
-        many, other = False, art == "another"
+    """Parse "whenever [another|one or more [other]] [nontoken] [legendary] <noun> [you control|an opponent controls]
+    <event>, <effects>" or "whenever equipped creature <event>, <effects>" into the selector parts it needs, or
+    None. The noun is a `selector.types` value (plural: its plural) or a known subtype (`v06.subtypes`); nothing
+    is checked about the engine here (see `watcher_ok`)."""
+    v06 = manifest["v06"]
+    types = {t.lower(): t for t in v06["selector"]["fields"]["types"].get("values", [])}
+    subs = {t.lower(): t for t in v06.get("subtypes", [])}
+    w = {"subject": "watch", "oneOrMore": False, "other": False, "nontoken": False, "controller": None, "type": None,
+         "subtype": None, "supertype": None, "keyword": None, "combat": False, "recipient": None}
+    h = _WATCH_HOST.fullmatch(low)
+    if h:
+        ev, rest = h.groups()
+        w["subject"] = "host"
     else:
-        m = _WATCH_MANY.fullmatch(low)
-        if not m:
+        m = _WATCH_ONE.fullmatch(low)
+        if m:
+            art, nt, leg, noun, ctl, kw, ev, rest = m.groups()
+            w["other"] = art == "another"
+            nouns = [noun]
+        else:
+            m = _WATCH_MANY.fullmatch(low)
+            if not m:
+                return None
+            oth, nt, leg, noun, ctl, kw, ev, rest = m.groups()
+            w["oneOrMore"], w["other"] = True, bool(oth)
+            nouns = _singular(noun)
+        hit = next((n for n in nouns if n in types or n in subs), None)
+        if hit is None:
             return None
-        oth, nt, noun, ctl, ev, rest = m.groups()
-        many, other = True, bool(oth)
-        noun = noun[:-1] if noun.endswith("s") else noun
-    if noun not in types:
-        return None
-    return {"event": _WATCH_EVENT[ev.split(" ")[0]], "rest": rest, "oneOrMore": many, "other": other,
-            "nontoken": bool(nt), "you": bool(ctl), "type": types[noun]}
+        w["type"], w["subtype"] = (types[hit], None) if hit in types else (None, subs[hit])
+        w["nontoken"], w["supertype"] = bool(nt), "Legendary" if leg else None
+        w["controller"] = {" you control": "you", " an opponent controls": "opponent"}.get(ctl)
+        w["keyword"] = kw
+    w["you"] = w["controller"] == "you"
+    w["event"] = _WATCH_EVENT[ev.split(" ")[0]]
+    if w["event"] == "dealsDamage":
+        w["combat"] = True
+        rec = ev.partition(" to ")[2]
+        w["recipient"] = _RECIPIENT[rec] if rec else None
+    w["rest"] = rest
+    return w
 
 
 def watcher_ok(w: dict, manifest: dict) -> list[str]:
     """What the manifest lacks for this watcher selector (empty = it can be said): the key
     `v06.watcherSource` (its `of`, `events`, `fields`), every selector field used at position
-    `triggerSource`, the trigger event, and `trigger.oneOrMore` for "one or more"."""
+    `triggerSource` and the value used, the trigger event, `trigger.oneOrMore` for "one or more", and for
+    combat damage `trigger.combat` and the `recipient` word."""
     v06 = manifest["v06"]
     ws = v06.get("watcherSource")
     if not ws:
@@ -217,17 +296,28 @@ def watcher_ok(w: dict, manifest: dict) -> list[str]:
         missing.append(w["event"])
     if ws.get("of") not in sel.get("of", {}).get("values", []):
         missing.append("watcherSource")
-    used = {"of", "types"} | ({"other"} if w["other"] else set()) | ({"token"} if w["nontoken"] else set()) \
-        | ({"controller"} if w["you"] else set())
+    used = {"of"} | ({"types"} if w["type"] else set()) | ({"subtypes"} if w["subtype"] else set()) \
+        | ({"supertypes"} if w["supertype"] else set()) | ({"other"} if w["other"] else set()) \
+        | ({"token"} if w["nontoken"] else set()) | ({"controller"} if w["controller"] else set()) \
+        | ({"relation"} if w["subject"] == "host" else set()) | ({"keyword"} if w["keyword"] else set())
     for f in sorted(used):
         if f not in ws.get("fields", []) or "triggerSource" not in sel.get(f, {}).get("positions", []):
             missing.append(f"watcher {f}")
-    if w["type"] not in sel.get("types", {}).get("values", []):
+    if w["type"] and w["type"] not in sel.get("types", {}).get("values", []):
         missing.append("watcher types")
-    if w["you"] and "you" not in sel.get("controller", {}).get("values", []):
+    if w["subtype"] and w["subtype"] not in v06.get("subtypes", []):
+        missing.append("watcher subtypes")
+    if w["supertype"] and w["supertype"] not in sel.get("supertypes", {}).get("values", []):
+        missing.append("watcher supertypes")
+    if w["controller"] and w["controller"] not in sel.get("controller", {}).get("values", []):
         missing.append("watcher controller")
+    if w["subject"] == "host" and "host" not in sel.get("relation", {}).get("values", []):
+        missing.append("watcher relation")
     if w["oneOrMore"] and "oneOrMore" not in trig:
         missing.append("oneOrMore")
+    cond = {"on": w["event"], **({"combat": True} if w["combat"] else {}),
+            **({"recipient": w["recipient"]} if w["recipient"] else {})}
+    missing += [k for k in trigger_missing([cond], manifest) if k not in missing and k != w["event"]]
     return missing
 
 
@@ -288,10 +378,13 @@ def _line_kind(line: str, spell: bool, manifest: dict, vocab: Vocabulary) -> str
     w = _watcher(low, manifest)
     if w:
         return "triggered" if not watcher_ok(w, manifest) and _triggered_effects_ok(w["rest"], w["event"], manifest) else None
-    m = _TRIGGER.fullmatch(low) or _UPKEEP.fullmatch(low)
+    st_ = self_trigger(low)
+    if st_:
+        return "triggered" if not trigger_missing(st_["conds"], manifest) and all(
+            _triggered_effects_ok(st_["rest"], c["on"], manifest) for c in st_["conds"]) else None
+    m = _UPKEEP.fullmatch(low)
     if m:
-        ev = m.group(1)
-        event = "entersBattlefield" if ev.startswith("enters") else _EVENT.get(ev, "endStep")
+        event = _EVENT.get(m.group(1), "endStep")
         return "triggered" if _triggered_effects_ok(m.group(2), event, manifest) else None
     if ":" in low:
         cost, eff = low.split(":", 1)

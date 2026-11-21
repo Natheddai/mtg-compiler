@@ -682,15 +682,9 @@ def test_watcher_triggers_are_covered_when_the_manifest_has_watcherSource(line):
 
 
 @pytest.mark.parametrize("line", [
-    "Whenever equipped creature attacks, draw a card.",              # E2: stays blocked
-    "Whenever equipped creature dies, draw a card.",                 # the host relation is not recognised here
-    "Whenever another creature you control attacks, draw a card.",   # attacks is not a watcher event
-    "Whenever one or more creatures you control attack, draw a card.",
     "Whenever another creature you control deals damage, draw a card.",
     "Whenever another creature you control dies, draw two cards and gain 1 life.",     # two effects: one allowed
     "Whenever another creature you control dies, destroy target creature.",            # no such trigger effect shape
-    "Whenever another creature an opponent controls dies, draw a card.",               # not the listed controller words
-    "Whenever another Dwarf you control dies, draw a card.",                            # subtypes: no word here
     "Whenever a player dies, draw a card.",
     "Whenever another creature you control dies during your turn, draw a card.",
     "Whenever one or more another creature you control dies, draw a card.",             # malformed
@@ -729,3 +723,129 @@ def test_every_watcher_rule_is_read_from_the_manifest():
     m = copy.deepcopy(MANIFEST)
     m["v06"]["selector"]["fields"]["types"]["values"].remove("Artifact")
     assert not covered("Whenever another artifact you control dies, draw a card.", "Creature", manifest=m)
+
+
+# ------------------------------------------------------------------ attacks and combat damage (engine 0.3.8, slice E2)
+
+E2_COVERED = [
+    "Whenever equipped creature attacks, draw a card.",
+    "Whenever equipped creature dies, draw a card.",
+    "Whenever equipped creature deals combat damage to a player, draw a card.",
+    "Whenever equipped creature deals combat damage to an opponent, you gain 1 life.",
+    "Whenever ~ deals combat damage to a player, draw a card.",
+    "Whenever ~ deals combat damage to an opponent, draw a card.",
+    "Whenever another creature you control attacks, draw a card.",
+    "Whenever a creature you control attacks, you gain 1 life.",
+    "Whenever one or more creatures you control attack, draw a card.",
+    "Whenever one or more creatures you control deal combat damage to a player, draw a card.",
+    "Whenever ~ enters or attacks, draw a card.",
+    "Whenever ~ enters the battlefield or attacks, draw a card.",
+    "Whenever ~ attacks, draw a card.",
+    # the wider watcher grammar: exactly the fields watcherSource lists
+    "Whenever another legendary creature you control dies, draw a card.",
+    "Whenever another Dwarf you control dies, draw a card.",
+    "Whenever a creature an opponent controls dies, you gain 1 life.",
+    "Whenever one or more Dwarves you control attack, draw a card.",
+    "Whenever one or more creatures an opponent controls enter, you gain 1 life.",
+]
+
+
+@pytest.mark.parametrize("line", E2_COVERED)
+def test_e2_triggers_are_covered(line):
+    assert covered(line, "Creature — Dwarf"), line
+
+
+@pytest.mark.parametrize("line", [
+    "Whenever equipped creature deals combat damage to a creature, draw a card.",     # no recipient word
+    "Whenever equipped creature deals damage, draw a card.",                           # a watcher of damage needs combat
+    "Whenever equipped creature enters, draw a card.",                                 # the narrow host events only
+    "Whenever equipped creature attacks, destroy target creature.",                    # no such trigger effect shape
+    "Whenever another creature you control with flying dies, draw a card.",            # no keyword field on a watcher
+    "Whenever another creature you control deals damage, draw a card.",
+    "Whenever ~ deals combat damage to a creature, draw a card.",
+    "Whenever ~ enters or dies, draw a card.",                                         # only "enters or attacks" is taught
+    "Whenever ~ attacks or blocks, draw a card.",
+    "Whenever one or more creatures you control attack a player, draw a card.",
+    "Whenever another Zorblax you control dies, draw a card.",                          # not a known subtype
+    "Whenever another permanent you control dies, draw a card.",                        # not a selector type
+    "Whenever another creature you control attacks, draw two cards and gain 1 life.",
+])
+def test_e2_negatives_stay_blocked(line):
+    assert not covered(line, "Creature — Dwarf"), line
+
+
+def _minus(path, value=None, *, key=None):
+    """A copy of the manifest with `value` removed from the list at `path`, or the dict `key` deleted there."""
+    m = copy.deepcopy(MANIFEST)
+    node = m
+    for p in path:
+        node = node[p]
+    if key is not None:
+        del node[key]
+    else:
+        node.remove(value)
+    return m
+
+
+TRIG = ["v06", "abilityKinds", "triggered", "fields", "trigger", "fields"]
+
+
+def test_every_e2_rule_is_read_from_the_manifest():
+    atk, host, many = ("Whenever another creature you control attacks, draw a card.",
+                       "Whenever equipped creature attacks, draw a card.",
+                       "Whenever one or more creatures you control attack, draw a card.")
+    dmg, selfdmg = ("Whenever equipped creature deals combat damage to a player, draw a card.",
+                    "Whenever ~ deals combat damage to a player, draw a card.")
+    m = _minus(["v06", "watcherSource", "events"], "attacks")
+    assert not covered(atk, "Creature", manifest=m) and not covered(host, "Creature", manifest=m)
+    assert not covered(many, "Creature", manifest=m)
+    assert covered("Whenever ~ attacks, draw a card.", "Creature", manifest=m)                 # the self trigger is not a watcher
+    m = _minus(["v06", "watcherSource", "events"], "dealsDamage")
+    assert not covered(dmg, "Creature", manifest=m) and covered(selfdmg, "Creature", manifest=m)
+    m = _minus(["v06", "watcherSource", "fields"], "relation")
+    assert not covered(host, "Creature", manifest=m) and covered(atk, "Creature", manifest=m)
+    m = _minus(["triggerEvents"], "attacks")
+    assert not covered(atk, "Creature", manifest=m) and not covered("Whenever ~ attacks, draw a card.", "Creature", manifest=m)
+    assert not covered("Whenever ~ enters or attacks, draw a card.", "Creature", manifest=m)
+    assert covered("Whenever ~ enters, draw a card.", "Creature", manifest=m)
+    m = _minus(["triggerEvents"], "entersBattlefield")
+    assert not covered("Whenever ~ enters or attacks, draw a card.", "Creature", manifest=m)
+    assert covered("Whenever ~ attacks, draw a card.", "Creature", manifest=m)
+    m = _minus(["triggerEvents"], "dealsDamage")
+    assert not covered(dmg, "Creature", manifest=m) and not covered(selfdmg, "Creature", manifest=m)
+    assert covered(atk, "Creature", manifest=m)
+    m = _minus(TRIG, key="combat")
+    assert not covered(dmg, "Creature", manifest=m) and not covered(selfdmg, "Creature", manifest=m)
+    assert covered(atk, "Creature", manifest=m) and covered(many, "Creature", manifest=m)
+    m = _minus(TRIG, key="recipient")
+    assert not covered(dmg, "Creature", manifest=m) and not covered(selfdmg, "Creature", manifest=m)
+    assert covered(atk, "Creature", manifest=m)
+    m = copy.deepcopy(MANIFEST)
+    del m["v06"]["selector"]["shorthands"]["damageRecipient"]["opponent"]
+    assert not covered("Whenever ~ deals combat damage to an opponent, draw a card.", "Creature", manifest=m)
+    assert covered(selfdmg, "Creature", manifest=m)                                            # "a player" has its word
+    m = _minus(["v06", "selector", "shorthands", "damageRecipient"], key="player")
+    assert not covered(selfdmg, "Creature", manifest=m)
+    assert covered("Whenever ~ deals combat damage to an opponent, draw a card.", "Creature", manifest=m)
+
+
+def test_every_wider_grammar_rule_is_read_from_the_manifest():
+    legend = "Whenever another legendary creature you control dies, draw a card."
+    sub = "Whenever another Dwarf you control dies, draw a card."
+    opp = "Whenever a creature an opponent controls dies, you gain 1 life."
+    mine = "Whenever another creature you control dies, draw a card."
+    m = _minus(["v06", "watcherSource", "fields"], "supertypes")
+    assert not covered(legend, "Creature", manifest=m) and covered(mine, "Creature", manifest=m)
+    m = _minus(["v06", "watcherSource", "fields"], "subtypes")
+    assert not covered(sub, "Creature", manifest=m) and covered(mine, "Creature", manifest=m)
+    m = _minus(["v06", "selector", "fields", "controller", "values"], "opponent")
+    assert not covered(opp, "Creature", manifest=m) and covered(mine, "Creature", manifest=m)
+    m = _minus(["v06", "selector", "fields", "supertypes", "values"], "Legendary")
+    assert not covered(legend, "Creature", manifest=m)
+    m = _minus(["v06", "subtypes"], "Dwarf")
+    assert not covered(sub, "Creature", manifest=m) and covered(legend, "Creature", manifest=m)
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["selector"]["fields"]["subtypes"]["positions"].remove("triggerSource")
+    assert not covered(sub, "Creature", manifest=m)
+    m = _minus(["v06", "selector", "fields", "relation", "positions"], "triggerSource")
+    assert not covered("Whenever equipped creature dies, draw a card.", "Creature", manifest=m)

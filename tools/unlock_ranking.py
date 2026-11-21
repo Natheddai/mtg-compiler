@@ -181,10 +181,14 @@ def blockers(text: str, name: str, type_line: str, manifest: dict, keywords=()) 
             out |= {f"trigger:{k}" for k in pb.watcher_ok(w, manifest)}
             out |= _effect_blockers(_sentences(w["rest"]), "triggered", manifest, name)
             continue
-        m = pb._TRIGGER.fullmatch(low) or pb._UPKEEP.fullmatch(low)
+        st_ = pb.self_trigger(low)       # engine 0.3.8 (E2): "~ enters or attacks" is two abilities, "~ deals combat damage"
+        if st_:
+            out |= {f"trigger:{k}" for k in pb.trigger_missing(st_["conds"], manifest)}
+            out |= _effect_blockers(_sentences(st_["rest"]), "triggered", manifest, name)
+            continue
+        m = pb._UPKEEP.fullmatch(low)
         if m:
-            ev = m.group(1)
-            event = "entersBattlefield" if ev.startswith("enters") else pb._EVENT.get(ev, "endStep")
+            event = pb._EVENT.get(m.group(1), "endStep")
             if event not in manifest["triggerEvents"]:
                 out.add(f"trigger:{event}")
             out |= _effect_blockers(_sentences(m.group(2)), "triggered", manifest, name)

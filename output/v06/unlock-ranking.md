@@ -24,36 +24,36 @@ Each step adds the blocker that fully unlocks the most still-blocked cards. A st
 |---:|---|---:|---:|---|
 | 1 | `layout:multi-face` | 4 | 4 | Bofur, Reliable Guardian // Concerted Care, Glóin the Mighty // Easy Pickings, Lorehold Archivist // Restore Relic |
 | 2 | `unparsed:add one mana of any color in your commander's color identity` | 3 | 7 | Arcane Signet, Command Tower, Commander's Sphere |
-| 3 | `unparsed:~ enters tapped` | 2 | 9 | The Autonomous Furnace, The Hunter Maze |
-| 4 | `unparsed:as an additional cost to cast ~, discard a card` | 2 | 11 | Thrill of Possibility, Tormenting Voice |
-| 5 | `unparsed:dragon spells you cast cost {M} less to cast` | 2 | 13 | Dragonlord's Servant, Dragonspeaker Shaman |
-| 6 | `unparsed:~ enters tapped unless you control N or more basic lands` | 2 | 15 | Cinder Glade, Radiant Summit |
-| 7 | `unparsed:~ enters tapped unless you have N or more opponents` | 2 | 17 | Spectator Seating, Spire Garden |
-| 8 | `unparsed:create a treasure token` | 1 | 18 | Gold Pan |
-| 9 | `trigger:whenever equipped creature deals combat damage to a player` | 1 | 19 | Goldvein Pick |
-| 10 | `trigger:whenever you cast an instant or sorcery spell` | 1 | 20 | Erebor Flamesmith |
-| 11 | `unparsed:add {M}{M}` | 1 | 21 | Mossfire Valley |
-| 12 | `unparsed:create a colorless equipment artifact token named axe with "equipped creature gets +N/+N" and equip {M}` | 1 | 22 | Iron Hills Blacksmith |
-| 13 | `unparsed:equipped creature gets +N/+N and has trample and lifelink` | 1 | 23 | Loxodon Warhammer |
-| 14 | `unparsed:equipped creature gets +N/+N and has vigilance` | 1 | 24 | Kor Halberd |
-| 15 | `unparsed:if you control a creature with power N or greater, draw a card` | 1 | 25 | Colossal Majesty |
-| 16 | `effect:grantKeyword` | 1 | 26 | Withstand Death |
-| 17 | `trigger:whenever a creature you control with power N or greater enters` | 1 | 27 | Garruk's Uprising |
-| 18 | `trigger:whenever a source you control deals N or more damage to a player` | 1 | 28 | Dragonborn Champion |
-| 19 | `type:multiple` | 1 | 29 | Ancient Den |
-| 20 | `unparsed:activate only if you control a mountain or a plains` | 1 | 30 | Sunbillow Verge |
-| 21 | `unparsed:add one mana of any color that a land an opponent controls could produce` | 1 | 31 | Exotic Orchard |
-| 22 | `unparsed:as long as equipped creature is legendary, it has hexproof` | 1 | 32 | Champion's Helm |
-| 23 | `unparsed:as long as equipped creature is legendary, it has trample and haste` | 1 | 33 | Hero's Heirloom |
-| 24 | `unparsed:as long as ~ is in your graveyard and you control a mountain, creatures you control have haste` | 1 | 34 | Anger |
-| 25 | `unparsed:as ~ enters, you may reveal a mountain or forest card from your hand. if you don't, ~ enters tapped` | 1 | 35 | Game Trail |
-| 26 | `unparsed:as ~ enters, you may reveal a mountain or plains card from your hand. if you don't, ~ enters tapped` | 1 | 36 | Furycalm Snarl |
-| 27 | `unparsed:attach it to target legendary creature you control` | 1 | 37 | Mithril Coat |
-| 28 | `unparsed:creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures` | 1 | 38 | Norn's Annex |
-| 29 | `unparsed:creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures, where x is the number of enchantments you control` | 1 | 39 | Sphere of Safety |
-| 30 | `unparsed:creatures can't attack you unless their controller pays {M} for each creature they control that's attacking you` | 1 | 40 | Ghostly Prison |
+| 3 | `unparsed:create a treasure token` | 2 | 9 | Gold Pan, Goldvein Pick |
+| 4 | `unparsed:~ enters tapped` | 2 | 11 | The Autonomous Furnace, The Hunter Maze |
+| 5 | `unparsed:as an additional cost to cast ~, discard a card` | 2 | 13 | Thrill of Possibility, Tormenting Voice |
+| 6 | `unparsed:dragon spells you cast cost {M} less to cast` | 2 | 15 | Dragonlord's Servant, Dragonspeaker Shaman |
+| 7 | `unparsed:~ enters tapped unless you control N or more basic lands` | 2 | 17 | Cinder Glade, Radiant Summit |
+| 8 | `unparsed:~ enters tapped unless you have N or more opponents` | 2 | 19 | Spectator Seating, Spire Garden |
+| 9 | `unparsed:destroy target permanent` | 1 | 20 | Argentum Armor |
+| 10 | `trigger:whenever you cast an instant or sorcery spell` | 1 | 21 | Erebor Flamesmith |
+| 11 | `unparsed:add {M}{M}` | 1 | 22 | Mossfire Valley |
+| 12 | `unparsed:create a colorless equipment artifact token named axe with "equipped creature gets +N/+N" and equip {M}` | 1 | 23 | Iron Hills Blacksmith |
+| 13 | `unparsed:equipped creature gets +N/+N and has trample and lifelink` | 1 | 24 | Loxodon Warhammer |
+| 14 | `unparsed:equipped creature gets +N/+N and has vigilance` | 1 | 25 | Kor Halberd |
+| 15 | `unparsed:if you control a creature with power N or greater, draw a card` | 1 | 26 | Colossal Majesty |
+| 16 | `effect:grantKeyword` | 1 | 27 | Withstand Death |
+| 17 | `trigger:whenever a creature you control with power N or greater enters` | 1 | 28 | Garruk's Uprising |
+| 18 | `trigger:whenever a source you control deals N or more damage to a player` | 1 | 29 | Dragonborn Champion |
+| 19 | `type:multiple` | 1 | 30 | Ancient Den |
+| 20 | `unparsed:activate only if you control a mountain or a plains` | 1 | 31 | Sunbillow Verge |
+| 21 | `unparsed:add one mana of any color that a land an opponent controls could produce` | 1 | 32 | Exotic Orchard |
+| 22 | `unparsed:as long as equipped creature is legendary, it has hexproof` | 1 | 33 | Champion's Helm |
+| 23 | `unparsed:as long as equipped creature is legendary, it has trample and haste` | 1 | 34 | Hero's Heirloom |
+| 24 | `unparsed:as long as ~ is in your graveyard and you control a mountain, creatures you control have haste` | 1 | 35 | Anger |
+| 25 | `unparsed:as ~ enters, you may reveal a mountain or forest card from your hand. if you don't, ~ enters tapped` | 1 | 36 | Game Trail |
+| 26 | `unparsed:as ~ enters, you may reveal a mountain or plains card from your hand. if you don't, ~ enters tapped` | 1 | 37 | Furycalm Snarl |
+| 27 | `unparsed:attach it to target legendary creature you control` | 1 | 38 | Mithril Coat |
+| 28 | `unparsed:creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures` | 1 | 39 | Norn's Annex |
+| 29 | `unparsed:creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures, where x is the number of enchantments you control` | 1 | 40 | Sphere of Safety |
+| 30 | `unparsed:creatures can't attack you unless their controller pays {M} for each creature they control that's attacking you` | 1 | 41 | Ghostly Prison |
 
-After 30 steps 165 blocked cards are still blocked.
+After 30 steps 164 blocked cards are still blocked.
 
 ## Top 20 blockers by raw count (cards needing each)
 
@@ -61,21 +61,21 @@ After 30 steps 165 blocked cards are still blocked.
 |---:|---|---:|---|
 | 1 | `unparsed:create a treasure token` | 7 | Gimli of the Glittering Caves, Glóin, Dwarf Emissary, Gold Pan |
 | 2 | `keyword:storied` | 6 | Balin, Loremaster, Bifur, Melodic Rider, Dáin, Lord of the Iron Hills |
-| 3 | `trigger:whenever equipped creature attacks` | 5 | Argentum Armor, Genji Glove, Strength-Testing Hammer |
-| 4 | `unparsed:~ enters tapped` | 5 | Gruul Turf, Mosswort Bridge, Path of Ancestry |
-| 5 | `layout:multi-face` | 4 | Bofur, Reliable Guardian // Concerted Care, Glóin the Mighty // Easy Pickings, Lorehold Archivist // Restore Relic |
-| 6 | `trigger:whenever equipped creature deals combat damage to a player` | 4 | Buster Sword, Goldvein Pick, Mask of Memory |
-| 7 | `trigger:whenever ~ enters or attacks` | 4 | Bifur, Melodic Rider, Dragonhawk, Fate's Tempest, Dwalin, Weaponmaster |
-| 8 | `unparsed:add one mana of any color in your commander's color identity` | 4 | Arcane Signet, Command Tower, Commander's Sphere |
-| 9 | `unparsed:as an additional cost to cast ~, discard a card` | 4 | Big Score, Seize the Spoils, Thrill of Possibility |
-| 10 | `keyword:enchant` | 3 | Ethereal Armor, Knight's Pledge, Ossification |
-| 11 | `subtype:Aura` | 3 | Ethereal Armor, Knight's Pledge, Ossification |
-| 12 | `trigger:whenever you roll one or more dice` | 3 | Barbarian Class, Vexing Puzzlebox, Vrondiss, Rage of Ancients |
-| 13 | `unparsed:attach it to target creature you control` | 3 | Celestial Armor, Embercleave, Silver Shroud Costume |
-| 14 | `unparsed:choose one —` | 3 | Return to Nature, Umezawa's Jitte, You Look Upon the Tarrasque |
-| 15 | `unparsed:create a N/N red dwarf creature token` | 3 | Dwarven Mine, Fíli the Pathfinder, The Lonely Mountain |
-| 16 | `unparsed:destroy target permanent` | 3 | Argentum Armor, Beast Within, Generous Gift |
-| 17 | `unparsed:equip legendary creature {M}` | 3 | Blackblade Reforged, Brotherhood Regalia, Excalibur, Sword of Eden |
-| 18 | `cost:{M}` | 2 | Rugged Prairie, Thorin, Company's Leader |
-| 19 | `trigger:at the beginning of combat on your turn` | 2 | Chaos Dragon, Helm of the Host |
-| 20 | `trigger:when ~ enters` | 2 | Ori, Plate Stacker, Thorin, Mountain-king |
+| 3 | `unparsed:~ enters tapped` | 5 | Gruul Turf, Mosswort Bridge, Path of Ancestry |
+| 4 | `layout:multi-face` | 4 | Bofur, Reliable Guardian // Concerted Care, Glóin the Mighty // Easy Pickings, Lorehold Archivist // Restore Relic |
+| 5 | `trigger:whenever ~ enters or attacks` | 4 | Bifur, Melodic Rider, Dragonhawk, Fate's Tempest, Dwalin, Weaponmaster |
+| 6 | `unparsed:add one mana of any color in your commander's color identity` | 4 | Arcane Signet, Command Tower, Commander's Sphere |
+| 7 | `unparsed:as an additional cost to cast ~, discard a card` | 4 | Big Score, Seize the Spoils, Thrill of Possibility |
+| 8 | `keyword:enchant` | 3 | Ethereal Armor, Knight's Pledge, Ossification |
+| 9 | `subtype:Aura` | 3 | Ethereal Armor, Knight's Pledge, Ossification |
+| 10 | `trigger:whenever you roll one or more dice` | 3 | Barbarian Class, Vexing Puzzlebox, Vrondiss, Rage of Ancients |
+| 11 | `unparsed:attach it to target creature you control` | 3 | Celestial Armor, Embercleave, Silver Shroud Costume |
+| 12 | `unparsed:choose one —` | 3 | Return to Nature, Umezawa's Jitte, You Look Upon the Tarrasque |
+| 13 | `unparsed:create a N/N red dwarf creature token` | 3 | Dwarven Mine, Fíli the Pathfinder, The Lonely Mountain |
+| 14 | `unparsed:destroy target permanent` | 3 | Argentum Armor, Beast Within, Generous Gift |
+| 15 | `unparsed:equip legendary creature {M}` | 3 | Blackblade Reforged, Brotherhood Regalia, Excalibur, Sword of Eden |
+| 16 | `cost:{M}` | 2 | Rugged Prairie, Thorin, Company's Leader |
+| 17 | `trigger:at the beginning of combat on your turn` | 2 | Chaos Dragon, Helm of the Host |
+| 18 | `trigger:when ~ enters` | 2 | Ori, Plate Stacker, Thorin, Mountain-king |
+| 19 | `trigger:whenever dáin attacks` | 2 | Dáin Ironfoot, Dáin of the Ancient Halls |
+| 20 | `trigger:whenever you cast an instant or sorcery spell` | 2 | Electrostatic Infantry, Erebor Flamesmith |
