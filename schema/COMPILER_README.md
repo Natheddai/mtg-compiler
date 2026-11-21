@@ -105,6 +105,19 @@ Nothing else is dropped or changed: ids, names, costs, types, subtypes, keywords
   the static nodes marked `staticNodes.<node>.hostAffected: true` (`grantKeyword`, `modifyPT`); on any other static node it
   is Unimplemented. New manifest keys: `staticNodes.<node>.hostAffected` (written only when true) and
   `selector.v06OnlyShorthands` (position -> words), both generated from the tables.
+- **Engine 0.3.7 (ruling 4ff86d6): watcher triggers, schema v0.9.** A `dies`, `entersBattlefield` or `leavesBattlefield`
+  trigger may take a `source` that watches other permanents: a selector with `of: "permanent"` and only the fields in
+  **`v06.watcherSource.fields`** (`controller`, `notSubtypes`, `notTypes`, `of`, `other`, `relation`, `subtypes`, `supertypes`,
+  `token`, `types`); events in `v06.watcherSource.events`. It needs no shorthand word. `controller`/`other` are relative to the
+  ability's source; `relation: "host"` = the permanent it is attached to ("whenever equipped creature dies").
+  New in **v0.9** (`card-dsl.v0.9.json`, `schema-diff-v08-v09.json`; a v0.8 file may not use them): `selector.token` (bool;
+  `false` = "nontoken", position `triggerSource` only) and `trigger.oneOrMore` (bool; "whenever one or more ...": once per event).
+  Constraints: `selfScopedTriggerNeedsSelfSource` now covers only `attacks`/`dealsDamage`; new `watcherEventSourceIsPermanent`,
+  `watcherSourceNeedsWatcherEvent`, `oneOrMoreNeedsWatcherSource`. The legacy key `selfScopedTriggerEvents` still describes
+  v0.1-v0.5 `scope` (unchanged there). **Encoding "Whenever ~ enters or attacks"** (ruling 4ff86d6 ask 2): emit **two**
+  triggered abilities with the same effects, one `on: "entersBattlefield"` and one `on: "attacks"`, both `source: {self: true}`.
+  No schema change; `trigger.on` stays a single string. (`attacks` itself is E2.) Oracle fix: `unimplementedSubtypes` is read
+  from `v06`, not the manifest root.
 - **Engine 0.3.6 (ruling 669541a): plain Enchantment.** `cardTypes` gains `Enchantment` (single-type only; "Enchantment Creature" etc.
   stay multi-type rejections). New manifest key **`unimplementedSubtypes`** (`["Aura","Background","Case","Class","Role","Room","Saga"]`):
   a card whose types include `Enchantment` and whose subtypes include one of these is Unimplemented, reason

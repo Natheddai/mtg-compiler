@@ -1,6 +1,6 @@
 """Seeded random DSL v0.6-style cards for the manifest-oracle cross-check corpus.
 
-Files are stamped with the version of SCHEMA (0.8: engine 0.3.3 ruled the v0.6
+Files are stamped with the version of SCHEMA (0.9 since engine 0.3.7; 0.8 at 0.3.3, which ruled the v0.6
 and v0.7 schemas defective, F1) and judged schema-first: a schema-invalid file
 is ``Structure`` (engine F3), whatever the manifest oracle alone would say.
 
@@ -30,7 +30,7 @@ SEED = 20261115
 COUNT = 2000
 GOLDEN = ROOT / "tests" / "golden" / "oracle_v06_random.jsonl"
 META = ROOT / "tests" / "golden" / "oracle_v06_random.meta.json"
-SCHEMA = ROOT / "schema" / "card-dsl.v0.8.json"
+SCHEMA = ROOT / "schema" / "card-dsl.v0.9.json"
 
 JUNK_WORDS = ["Artifact", "bogus", "Test", "targetPermanent", "eachArtifact", "pump"]
 

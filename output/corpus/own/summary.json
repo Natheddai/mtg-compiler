@@ -264,7 +264,7 @@
     }
   ],
   "distinctNonBasicCards": 217,
-  "engineVersion": "0.3.6",
+  "engineVersion": "0.3.7",
   "oracle": {
     "fetchedAt": "2026-11-13",
     "file": "corpus-oracle.json",

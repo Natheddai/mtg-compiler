@@ -162,7 +162,7 @@ def test_readme_v06_rule(name, card, want):
 # ============================================================ (b) random corpus golden
 
 META = json.loads(oracle_gen.META.read_text(encoding="utf-8"))
-SCHEMA_V08 = json.loads(oracle_gen.SCHEMA.read_text(encoding="utf-8"))
+SCHEMA_V09 = json.loads(oracle_gen.SCHEMA.read_text(encoding="utf-8"))
 
 
 def test_corpus_is_pinned_to_the_vendored_manifest():
@@ -179,7 +179,7 @@ def test_corpus_regenerates_byte_identically():
 def test_corpus_verdicts_match_golden():
     delta = []
     for r in ROWS:
-        sv, got = schema_first_verdicts(ORACLE, r["file"], SCHEMA_V08)
+        sv, got = schema_first_verdicts(ORACLE, r["file"], SCHEMA_V09)
         got = got[0].as_dict()
         if (sv, got) != (r["schemaValid"], r["verdict"]):
             delta.append(f"#{r['n']}: {r['verdict']} -> {got}")
@@ -302,9 +302,25 @@ def _unreachable(c, m) -> bool:
     return len(sets) == len(c["if"]) and not set.intersection(*sets)
 
 
+def _watch(on, source, **trig):
+    return creature({"kind": "triggered", "trigger": {"on": on, "source": source, **trig}, "effects": [DRAW]})
+
+
+# Engine 0.3.7 (E1) constraints, checked at their own stamp (`token` and `oneOrMore` exist from 0.9): hand
+# witnesses, so the check below does not depend on what the random corpus happens to draw.
+E1_WITNESSES = [
+    _watch("dies", {"of": "player"}),                                   # watcherEventSourceIsPermanent
+    _watch("upkeep", {"of": "permanent"}),                              # watcherSourceNeedsWatcherEvent
+    _watch("dies", {"self": True}, oneOrMore=True),                     # oneOrMoreNeedsWatcherSource
+    _watch("dies", {"self": True, "token": False}),                     # selfExcludes_token
+    _watch("attacks", {"of": "permanent", "controller": "you"}),        # selfScopedTriggerNeedsSelfSource (attacks)
+]
+
+
 def test_removing_any_reachable_constraint_changes_a_verdict():
-    cards = [r["file"]["cards"][0] for r in ROWS] + [card for _, card, _ in README_RULES]
-    base = [ORACLE.check(c) for c in cards]
+    cards = [(r["file"]["cards"][0], r["file"]["schemaVersion"]) for r in ROWS] \
+        + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES]
+    base = [ORACLE.check(c, v) for c, v in cards]
     dead, unwitnessed = [], []
     for i, c in enumerate(MANIFEST["v06"]["constraints"]):
         if _unreachable(c, MANIFEST):
@@ -313,7 +329,7 @@ def test_removing_any_reachable_constraint_changes_a_verdict():
         m = copy.deepcopy(MANIFEST)
         del m["v06"]["constraints"][i]
         o = ManifestOracle(m)
-        if all(o.check(card) == b for card, b in zip(cards, base)):
+        if all(o.check(card, v) == b for (card, v), b in zip(cards, base)):
             unwitnessed.append(i)
     assert unwitnessed == []
     # 0.3.1 had one (selfExcludes_definition); engine 0.3.3 (F4) removed it and
@@ -381,10 +397,10 @@ def test_strict_json_rejects_nan():
 
 
 def test_scope_needs_a_06_or_later_accepted_stamp():
-    for stamp in ("0.5", "0.9", "1.6", "0.x", None):
+    for stamp in ("0.5", "1.0", "1.6", "0.x", None):
         with pytest.raises(OracleScopeError):
             ORACLE.check_file({"schemaVersion": stamp, "cards": [land()]})
-    for stamp in ("0.6.3", "0.7", "0.8"):
+    for stamp in ("0.6.3", "0.7", "0.8", "0.9"):
         assert ORACLE.check_file({"schemaVersion": stamp, "cards": [land()]})[0].supported
 
 
@@ -496,26 +512,26 @@ def test_schema_invalid_is_structure_even_when_the_oracle_alone_says_supported()
     masked = [r for r in ROWS if not r["schemaValid"] and ORACLE.check_file(r["file"])[0].supported]
     assert len(masked) == META["schemaInvalidOracleAloneSupported"] > 0
     for r in masked:
-        assert schema_first_verdicts(ORACLE, r["file"], SCHEMA_V08) == (False, [STRUCTURE])
+        assert schema_first_verdicts(ORACLE, r["file"], SCHEMA_V09) == (False, [STRUCTURE])
     assert all(r["verdict"]["cause"] == "Structure" for r in ROWS if not r["schemaValid"])
 
 
 def test_schema_first_needs_the_stamps_own_schema():
     f = {"schemaVersion": "0.6", "cards": [land()]}
     with pytest.raises(OracleScopeError):
-        schema_first_verdicts(ORACLE, f, SCHEMA_V08)
+        schema_first_verdicts(ORACLE, f, SCHEMA_V09)
     v06 = json.loads((ROOT / "schema" / "card-dsl.v0.6.json").read_text(encoding="utf-8"))
     assert schema_first_verdicts(ORACLE, f, v06) == (True, [ORACLE.check(land())])
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.8"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.9"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 
 
 # ============================================================ (f) engine verdicts: examples-v06
-# The engine's own lowering of the 30 contract examples, stamped 0.8, with the
+# The engine's own lowering of the 30 contract examples, stamped 0.9 (restamped by engine 0.3.7; verdicts as at 0.3.3), with the
 # loader's verdict per card (examples-v06/expected.json, engine 0.3.3). This is
 # the one engine-produced cross-check in the contract.
 
@@ -532,7 +548,7 @@ def test_examples_v06_match_the_engine_loader(name):
     doc = json.loads((ROOT / "examples-v06" / name).read_text(encoding="utf-8"))
     if "cards" not in doc:  # single-card shape
         doc = {"schemaVersion": doc["schemaVersion"], "cards": [{k: v for k, v in doc.items() if k != "schemaVersion"}]}
-    sv, got = schema_first_verdicts(ORACLE, doc, SCHEMA_V08)
+    sv, got = schema_first_verdicts(ORACLE, doc, SCHEMA_V09)
     assert sv is want["schemaValid"]
     assert [(c.get("id"), r.supported, r.cause) for c, r in zip(doc["cards"], got)] == \
         [(v["id"], v["supported"], v.get("cause")) for v in want["verdicts"]]
