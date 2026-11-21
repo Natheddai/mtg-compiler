@@ -658,3 +658,74 @@ def test_enters_tapped_stays_blocked_because_the_engine_has_no_replacement_for_i
     assert not covered("This land enters tapped.", "Land")
     assert not covered("{T}: Add {G}.\n~ enters tapped.", "Land")
     assert not covered("Enchant creature\n~ enters tapped.", "Enchantment")
+
+
+# ------------------------------------------------------------------ watcher triggers (engine 0.3.7, slice E1)
+
+WATCHERS = [
+    "Whenever another creature you control dies, draw a card.",
+    "Whenever a creature you control dies, you gain 1 life.",
+    "Whenever another nontoken creature you control dies, draw a card.",
+    "Whenever another creature you control enters, draw a card.",
+    "Whenever a creature enters, you gain 1 life.",
+    "Whenever another creature you control leaves the battlefield, draw a card.",
+    "When another creature you control dies, draw a card.",
+    "Whenever one or more creatures you control die, draw a card.",
+    "Whenever one or more other nontoken creatures you control enter, you gain 2 life.",
+    "Whenever another artifact you control dies, draw a card.",
+]
+
+
+@pytest.mark.parametrize("line", WATCHERS)
+def test_watcher_triggers_are_covered_when_the_manifest_has_watcherSource(line):
+    assert covered(line, "Creature — Dwarf"), line
+
+
+@pytest.mark.parametrize("line", [
+    "Whenever equipped creature attacks, draw a card.",              # E2: stays blocked
+    "Whenever equipped creature dies, draw a card.",                 # the host relation is not recognised here
+    "Whenever another creature you control attacks, draw a card.",   # attacks is not a watcher event
+    "Whenever one or more creatures you control attack, draw a card.",
+    "Whenever another creature you control deals damage, draw a card.",
+    "Whenever another creature you control dies, draw two cards and gain 1 life.",     # two effects: one allowed
+    "Whenever another creature you control dies, destroy target creature.",            # no such trigger effect shape
+    "Whenever another creature an opponent controls dies, draw a card.",               # not the listed controller words
+    "Whenever another Dwarf you control dies, draw a card.",                            # subtypes: no word here
+    "Whenever a player dies, draw a card.",
+    "Whenever another creature you control dies during your turn, draw a card.",
+    "Whenever one or more another creature you control dies, draw a card.",             # malformed
+])
+def test_watcher_negatives_stay_blocked(line):
+    assert not covered(line, "Creature — Dwarf"), line
+
+
+def test_every_watcher_rule_is_read_from_the_manifest():
+    line = "Whenever another nontoken creature you control dies, draw a card."
+    one = "Whenever one or more other creatures you control die, draw a card."
+    assert covered(line, "Creature") and covered(one, "Creature")
+    m = copy.deepcopy(MANIFEST)
+    del m["v06"]["watcherSource"]
+    assert not covered(line, "Creature", manifest=m) and not covered(one, "Creature", manifest=m)
+    assert covered("Whenever ~ dies, draw a card.", "Creature", manifest=m)               # the self trigger is untouched
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["watcherSource"]["events"].remove("dies")
+    assert not covered(line, "Creature", manifest=m)
+    assert covered("Whenever another creature you control enters, draw a card.", "Creature", manifest=m)
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["watcherSource"]["fields"].remove("token")
+    assert not covered(line, "Creature", manifest=m)                                        # nontoken needs the field
+    assert covered("Whenever another creature you control dies, draw a card.", "Creature", manifest=m)
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["watcherSource"]["fields"].remove("other")
+    assert not covered("Whenever another creature you control dies, draw a card.", "Creature", manifest=m)
+    assert covered("Whenever a creature you control dies, draw a card.", "Creature", manifest=m)
+    m = copy.deepcopy(MANIFEST)
+    del m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["oneOrMore"]
+    assert not covered(one, "Creature", manifest=m)
+    assert covered(line, "Creature", manifest=m)
+    m = copy.deepcopy(MANIFEST)
+    m["triggerEvents"].remove("leavesBattlefield")
+    assert not covered("Whenever another creature you control leaves the battlefield, draw a card.", "Creature", manifest=m)
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["selector"]["fields"]["types"]["values"].remove("Artifact")
+    assert not covered("Whenever another artifact you control dies, draw a card.", "Creature", manifest=m)

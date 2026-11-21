@@ -170,6 +170,76 @@ def _max_effects(ak: dict) -> int:
 
 
 _TRIGGER = re.compile(r"(?:when|whenever) (?:~|this permanent) (enters(?: the battlefield)?|dies|attacks), (.+)")
+# Engine 0.3.7 (E1) watcher triggers: another permanent dies / enters / leaves. The grammar is only the
+# words the manifest can say (`v06.watcherSource`); everything else is a plain unparsed trigger.
+_WATCH_ONE = re.compile(r"(?:when|whenever) (another|an?) (nontoken )?([a-z]+)( you control)? "
+                        r"(dies|enters(?: the battlefield)?|leaves the battlefield), (.+)")
+_WATCH_MANY = re.compile(r"(?:when|whenever) one or more (other )?(nontoken )?([a-z]+)( you control)? "
+                         r"(die|enter(?: the battlefield)?|leave the battlefield), (.+)")
+_WATCH_EVENT = {"die": "dies", "dies": "dies", "enter": "entersBattlefield", "enters": "entersBattlefield",
+                "leave": "leavesBattlefield", "leaves": "leavesBattlefield"}
+
+
+def _watcher(low: str, manifest: dict) -> dict | None:
+    """Parse "whenever [another|one or more [other]] [nontoken] <type> [you control] dies/enters/leaves, <effects>"
+    into the selector parts it needs, or None. The noun must be a `selector.types` value (plural: its
+    plural); nothing is checked about the engine here (see `watcher_ok`)."""
+    types = {t.lower(): t for t in manifest["v06"]["selector"]["fields"]["types"].get("values", [])}
+    m = _WATCH_ONE.fullmatch(low)
+    if m:
+        art, nt, noun, ctl, ev, rest = m.groups()
+        many, other = False, art == "another"
+    else:
+        m = _WATCH_MANY.fullmatch(low)
+        if not m:
+            return None
+        oth, nt, noun, ctl, ev, rest = m.groups()
+        many, other = True, bool(oth)
+        noun = noun[:-1] if noun.endswith("s") else noun
+    if noun not in types:
+        return None
+    return {"event": _WATCH_EVENT[ev.split(" ")[0]], "rest": rest, "oneOrMore": many, "other": other,
+            "nontoken": bool(nt), "you": bool(ctl), "type": types[noun]}
+
+
+def watcher_ok(w: dict, manifest: dict) -> list[str]:
+    """What the manifest lacks for this watcher selector (empty = it can be said): the key
+    `v06.watcherSource` (its `of`, `events`, `fields`), every selector field used at position
+    `triggerSource`, the trigger event, and `trigger.oneOrMore` for "one or more"."""
+    v06 = manifest["v06"]
+    ws = v06.get("watcherSource")
+    if not ws:
+        return ["watcherSource"]
+    sel = v06["selector"]["fields"]
+    trig = v06["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]
+    missing = []
+    if w["event"] not in ws.get("events", []) or w["event"] not in manifest["triggerEvents"]:
+        missing.append(w["event"])
+    if ws.get("of") not in sel.get("of", {}).get("values", []):
+        missing.append("watcherSource")
+    used = {"of", "types"} | ({"other"} if w["other"] else set()) | ({"token"} if w["nontoken"] else set()) \
+        | ({"controller"} if w["you"] else set())
+    for f in sorted(used):
+        if f not in ws.get("fields", []) or "triggerSource" not in sel.get(f, {}).get("positions", []):
+            missing.append(f"watcher {f}")
+    if w["type"] not in sel.get("types", {}).get("values", []):
+        missing.append("watcher types")
+    if w["you"] and "you" not in sel.get("controller", {}).get("values", []):
+        missing.append("watcher controller")
+    if w["oneOrMore"] and "oneOrMore" not in trig:
+        missing.append("oneOrMore")
+    return missing
+
+
+def _triggered_effects_ok(rest: str, event: str, manifest: dict) -> bool:
+    v06 = manifest["v06"]
+    tk = v06["abilityKinds"]["triggered"]
+    effs = _effects(rest, manifest)
+    shapes = v06["triggerShapes"]
+    return bool(event in manifest["triggerEvents"] and effs and len(effs) <= _max_effects(tk)
+                and all(n in tk["effectsImplemented"] and t in shapes.get(n, []) for n, t in effs))
+
+
 _UPKEEP = re.compile(r"at the beginning of (your upkeep|(?:your|each) end step), (.+)")
 _EVENT = {"dies": "dies", "attacks": "attacks", "your upkeep": "upkeep"}
 
@@ -215,17 +285,14 @@ def _line_kind(line: str, spell: bool, manifest: dict, vocab: Vocabulary) -> str
     low = line.strip().rstrip(".").lower()
     if _is_keyword_line(line, vocab):
         return "keyword"
+    w = _watcher(low, manifest)
+    if w:
+        return "triggered" if not watcher_ok(w, manifest) and _triggered_effects_ok(w["rest"], w["event"], manifest) else None
     m = _TRIGGER.fullmatch(low) or _UPKEEP.fullmatch(low)
     if m:
         ev = m.group(1)
         event = "entersBattlefield" if ev.startswith("enters") else _EVENT.get(ev, "endStep")
-        tk = kinds["triggered"]
-        effs = _effects(m.group(2), manifest)
-        shapes = v06["triggerShapes"]
-        if (event in manifest["triggerEvents"] and effs and len(effs) <= _max_effects(tk)
-                and all(n in tk["effectsImplemented"] and t in shapes.get(n, []) for n, t in effs)):
-            return "triggered"
-        return None
+        return "triggered" if _triggered_effects_ok(m.group(2), event, manifest) else None
     if ":" in low:
         cost, eff = low.split(":", 1)
         ak = kinds["activated"]

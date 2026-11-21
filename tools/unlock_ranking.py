@@ -16,6 +16,8 @@ Keys:
     keyword:<name>       keyword (named by Scryfall's own ``keywords`` list) the manifest lacks
     trigger:<event>      trigger event not in ``triggerEvents``, or the template of a condition
                          no pattern recognises
+    trigger:watcherSource / trigger:oneOrMore / trigger:watcher <field>
+                         what a "whenever another <type> you control dies" line lacks in the manifest
     effect:<node>        effect node the ability kind does not list as implemented
     target:<kind>:<node>/<target>   target the manifest does not allow for that node and kind
     limit:<kind>:<N>     N effects in one ability of a kind that allows fewer
@@ -173,6 +175,11 @@ def blockers(text: str, name: str, type_line: str, manifest: dict, keywords=()) 
         kb = _keyword_blockers(line, vocab, kws, kw_abilities)
         if kb is not None:
             out |= kb
+            continue
+        w = pb._watcher(low, manifest)
+        if w:            # engine 0.3.7 (E1): name what the manifest lacks for the watcher selector, then the effects
+            out |= {f"trigger:{k}" for k in pb.watcher_ok(w, manifest)}
+            out |= _effect_blockers(_sentences(w["rest"]), "triggered", manifest, name)
             continue
         m = pb._TRIGGER.fullmatch(low) or pb._UPKEEP.fullmatch(low)
         if m:

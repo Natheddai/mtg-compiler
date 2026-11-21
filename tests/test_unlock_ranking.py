@@ -331,3 +331,37 @@ def test_pay_n_life_cost_unblocks_and_other_life_costs_stay_blocked_in_the_ranki
         got = b(line, ART)
         assert got and all(k.startswith(("cost:", "unparsed:")) for k in got), (line, got)
     assert b("This land enters tapped.", "Land") != frozenset()          # no enters-tapped replacement yet (C3, C4)
+
+
+# ------------------------------------------------------------------ watcher triggers (engine 0.3.7, slice E1)
+
+def test_a_watcher_trigger_unblocks_and_names_what_the_manifest_lacks():
+    line = "Whenever another nontoken creature you control dies, draw a card."
+    many = "Whenever one or more other creatures you control enter, you gain 1 life."
+    assert b(line) == frozenset() and b(many) == frozenset()
+    m = _caps()
+    del m["v06"]["watcherSource"]
+    assert b(line, manifest=m) == {"trigger:watcherSource"}
+    m = _caps()
+    m["v06"]["watcherSource"]["events"].remove("dies")
+    assert b(line, manifest=m) == {"trigger:dies"}
+    m = _caps()
+    m["v06"]["watcherSource"]["fields"].remove("token")
+    assert b(line, manifest=m) == {"trigger:watcher token"}
+    assert b("Whenever another creature you control dies, draw a card.", manifest=m) == frozenset()
+    m = _caps()
+    del m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["oneOrMore"]
+    assert b(many, manifest=m) == {"trigger:oneOrMore"}
+    assert b(line, manifest=m) == frozenset()
+
+
+def test_a_watcher_with_an_unexpressible_effect_blocks_on_the_effect_not_the_trigger():
+    got = b("Whenever another creature you control dies, destroy target creature.")
+    assert got and not any(k.startswith("trigger:") for k in got), got
+
+
+def test_equipped_creature_triggers_stay_blocked_until_e2():
+    assert b("Whenever equipped creature attacks, draw a card.", ART) == {"trigger:whenever equipped creature attacks"}
+    assert b("Whenever another creature you control attacks, draw a card.") == \
+        {"trigger:whenever another creature you control attacks"}
+    assert b("Whenever a player dies, draw a card.") == {"trigger:whenever a player dies"}
