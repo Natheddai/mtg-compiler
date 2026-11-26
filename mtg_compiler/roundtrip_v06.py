@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import re
 
+from . import plurals
 from .normalize import strip_reminder_text, substitute_tilde
 
 
@@ -53,10 +54,18 @@ def _types_words(xs):
 
 
 def _plural_noun(s: dict, of: str) -> str:
-    """Plural noun phrase for "one or more ..." triggers. No plural table: a subtype or an irregular type is
-    unrenderable, never guessed."""
-    if s.get("subtypes") or s.get("notSubtypes"):
-        raise Unrenderable("plural of a subtype")
+    """Plural noun phrase for "one or more ..." triggers. A subtype plural comes from the table in `plurals` (subtype
+    alone, no `types`); a subtype the table cannot spell, or an irregular type, is unrenderable, never guessed."""
+    if s.get("notSubtypes"):
+        raise Unrenderable("plural with notSubtypes")
+    if s.get("subtypes") and not s.get("types"):
+        out = []
+        for st in s["subtypes"]:
+            p = plurals.plural_of(st)
+            if p is None:
+                raise Unrenderable(f"plural of subtype {st!r}")
+            out.append(p)
+        return " or ".join(out)
     nouns = [x.lower() for x in s["types"]] if s.get("types") else [{"permanent": "permanent"}.get(of, "")]
     if not nouns[0] or any(n.endswith("y") for n in nouns):
         raise Unrenderable("plural of this noun")
@@ -103,7 +112,8 @@ def render_selector(s: dict, plural: bool = False) -> str:
     words += [x for x in s.get("state", [])]
     words += [f"non{x.lower()}" for x in s.get("notTypes", [])]
     words += [f"non-{x}" for x in s.get("notSubtypes", [])]
-    words += list(s.get("subtypes", []))
+    if not (plural and s.get("subtypes") and not s.get("types")):    # a lone subtype plural is the noun itself
+        words += list(s.get("subtypes", []))
     noun = _types_words(s["types"]) if s.get("types") else {"permanent": "permanent", "card": "card",
                                                               "spell": "spell", "any": "object"}[of]
     if plural:

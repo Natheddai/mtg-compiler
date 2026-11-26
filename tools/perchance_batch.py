@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from mtg_compiler import intake_v06 as iv  # noqa: E402
+from mtg_compiler import plurals  # noqa: E402
 from mtg_compiler.corpus import is_basic  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.roundtrip_v06 import Vocabulary, _is_keyword_line, oracle_clean  # noqa: E402
@@ -229,6 +230,8 @@ _WATCH_EVENT = {"die": "dies", "dies": "dies", "enter": "entersBattlefield", "en
 def _singular(noun: str) -> list[str]:
     """Candidate singulars of a plural noun: creatures, Dwarves, Wolves, Faeries..."""
     out = [noun[:-1]] if noun.endswith("s") else []
+    if noun.endswith("es"):
+        out.append(noun[:-2])                          # Nautiluses, Foxes
     if noun.endswith("ves"):
         out += [noun[:-3] + "f", noun[:-3] + "fe"]
     if noun.endswith("ies"):
@@ -263,10 +266,22 @@ def _watcher(low: str, manifest: dict) -> dict | None:
             oth, nt, leg, noun, ctl, kw, ev, rest = m.groups()
             w["oneOrMore"], w["other"] = True, bool(oth)
             nouns = _singular(noun)
-        hit = next((n for n in nouns if n in types or n in subs), None)
+        hit = next((n for n in nouns if n in types or n in subs), None) if not w["oneOrMore"] else None
+        if w["oneOrMore"]:
+            # plural noun: a type's plural is "+s"; a subtype's is only the table's spelling. A subtype the table
+            # cannot spell is still recognised (so watcher_ok can name it), but a wrong plural ("Dwarfs") is not.
+            rev = {p.lower(): sname for sname, p in plurals.build_table(v06.get("subtypes", [])).items()}
+            hit = next((n for n in nouns if n in types), None)
+            sub = rev.get(noun) or next((subs[n] for n in nouns if n in subs and plurals.plural_of(subs[n]) is None), None)
+            if hit is None and sub is not None:
+                w["type"], w["subtype"] = None, sub
+                hit = ""
         if hit is None:
             return None
-        w["type"], w["subtype"] = (types[hit], None) if hit in types else (None, subs[hit])
+        if not w["oneOrMore"]:
+            w["type"], w["subtype"] = (types[hit], None) if hit in types else (None, subs[hit])
+        elif hit:
+            w["type"], w["subtype"] = types[hit], None
         w["nontoken"], w["supertype"] = bool(nt), "Legendary" if leg else None
         w["controller"] = {" you control": "you", " an opponent controls": "opponent"}.get(ctl)
         w["keyword"] = kw
@@ -315,8 +330,8 @@ def watcher_ok(w: dict, manifest: dict) -> list[str]:
         missing.append("watcher relation")
     if w["oneOrMore"] and "oneOrMore" not in trig:
         missing.append("oneOrMore")
-    if w["oneOrMore"] and w["subtype"]:
-        missing.append("watcher subtypes plural")      # no plural table: the round-trip cannot write "Dwarves", never guesses
+    if w["oneOrMore"] and w["subtype"] and plurals.plural_of(w["subtype"]) is None:
+        missing.append("watcher subtypes plural")      # the table cannot spell it: never guessed (mtg_compiler.plurals)
     cond = {"on": w["event"], **({"combat": True} if w["combat"] else {}),
             **({"recipient": w["recipient"]} if w["recipient"] else {})}
     missing += [k for k in trigger_missing([cond], manifest) if k not in missing and k != w["event"]]
