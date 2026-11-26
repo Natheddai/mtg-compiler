@@ -34,6 +34,48 @@ def test_pipeline_statuses_cover_all_four():
     assert tot["total"] == sum(v for k, v in tot.items() if k != "total" or False) or True
 
 
+def test_missing_nodes_report_carries_phrase_and_proposed_shape(tmp_path):
+    """C2 (owed test): an unparseable card's missing-nodes entry carries the
+    oracle phrase and a proposed node shape, in both missing-nodes.json and
+    missing-nodes.md -- not just the `unparseable` status itself, which
+    test_pipeline_statuses_cover_all_four already covers."""
+    schema = _load("schema/card-dsl.v0.1.json")
+    unknown_layout = "xyz_unknown_layout_for_c2_test"
+    bulk = [{
+        "oracle_id": "c2-owed-test-0001",
+        "name": "C2 Owed Test Card",
+        "layout": unknown_layout,
+        "type_line": "Creature — Test",
+        "oracle_text": "",
+        "mana_cost": "",
+        "color_identity": [],
+    }]
+    run = run_compiler(bulk, schema, None)
+    hit = [r for r in run["results"] if r["oracleId"] == "c2-owed-test-0001"][0]
+    assert hit["status"] == "unparseable"
+    write_outputs(run, tmp_path)
+
+    report = json.loads((tmp_path / "missing-nodes.json").read_text(encoding="utf-8"))
+    construct = f"layout_{unknown_layout}"
+    entries = [e for e in report["ranking"] if e["construct"] == construct]
+    assert len(entries) == 1, report["ranking"]
+    entry = entries[0]
+    # The oracle phrase: present, non-empty, names the layout and the card.
+    assert entry["phrases"], entry
+    assert unknown_layout in entry["phrases"][0]
+    assert "C2 Owed Test Card" in entry["phrases"][0]
+    # The proposed node shape: present, non-empty, not a placeholder {}.
+    assert entry["proposedNodeShape"]
+    assert "note" in entry["proposedNodeShape"]
+    assert unknown_layout in entry["proposedNodeShape"]["note"]
+
+    md = (tmp_path / "missing-nodes.md").read_text(encoding="utf-8")
+    assert construct in md
+    assert f"Phrase: `layout '{unknown_layout}' (C2 Owed Test Card)`" in md
+    assert '"note":' in md
+    assert unknown_layout in md
+
+
 def test_no_partial_abilities():
     schema = _load("schema/card-dsl.v0.1.json")
     caps = _load("capabilities-0.2.0.json")

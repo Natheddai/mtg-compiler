@@ -22,8 +22,7 @@ Tests never touch the network. The only network code is `tools/fetch_oracle.py`,
 ## C2 — The compiler never extends the schema.
 A construct the schema lacks → `unparseable`, with the oracle phrase and a proposed node shape in the missing-nodes report.
 
-**Tests:** `tests/test_pipeline.py::test_pipeline_statuses_cover_all_four` and `tests/test_corpus.py::test_blockers_of_each_status` / `::test_blockers_include_engine_unsupported_and_unparseable` cover the `unparseable` status and its `missing`-construct blockers.
-**Owed:** no test asserts on the *content* `write_outputs()` (`mtg_compiler/pipeline.py`) renders into `missing-nodes.json` / `missing-nodes.md` — that each entry actually carries the oracle phrase and a `proposedNodeShape`. The status is tested; the report's shape isn't.
+**Tests:** `tests/test_pipeline.py::test_pipeline_statuses_cover_all_four` and `tests/test_corpus.py::test_blockers_of_each_status` / `::test_blockers_include_engine_unsupported_and_unparseable` cover the `unparseable` status and its `missing`-construct blockers. `tests/test_pipeline.py::test_missing_nodes_report_carries_phrase_and_proposed_shape` covers the report's *content*: that each `missing-nodes.json` entry carries the oracle phrase and a `proposedNodeShape`, and that `missing-nodes.md` renders both.
 
 ## C3 — Engine support is read only from the vendored manifest.
 No hard-coded engine-version floors. (A `_engine_at_least("0.2.5")` guard was removed for exactly this reason. Don't reintroduce one.)
@@ -53,8 +52,7 @@ Nothing in `draft_patterns.py` reaches the live pipeline until the engine manife
 ## C8 — Each pattern is data with tests.
 Including a negative test that confirms it does not over-match. A target phrase maps to the narrowest correct target kind (`any target` ≠ `target creature`).
 
-**Tests:** `tests/test_pattern_audit.py` is the standing C4/C8 audit (`test_p021_rejects_clauses_it_cannot_carry`, `test_p021_still_matches_bounce`, `test_p019_rejects_unconsumed_keywords`, `test_p019_flying_still_compiles`) — each a positive/negative pair for one pattern. The per-construct negative cases for the rest of the pattern library live inside the oracle test suite (`tests/test_oracle_e1.py`, `tests/test_oracle_e2.py`, `tests/test_oracle_ae.py`, `tests/test_p028_exile.py`, `tests/test_trigger_shapes.py`).
-**Owed:** `test_pattern_audit.py` exercises two named patterns (P019, P021); it does not loop over every pattern in `patterns.py`, so a new pattern added without its own negative test would not be caught by the audit alone.
+**Tests:** `tests/test_pattern_audit.py` is the standing C4/C8 audit (`test_p021_rejects_clauses_it_cannot_carry`, `test_p021_still_matches_bounce`, `test_p019_rejects_unconsumed_keywords`, `test_p019_flying_still_compiles`) — each a positive/negative pair for one pattern. `test_every_pattern_has_a_negative_case_or_is_allowlisted` loops over every pattern in `patterns.PATTERNS` and fails if the set of patterns with and without a negative case (`PATTERNS_WITHOUT_NEGATIVE_CASE`, named in that file) doesn't exactly cover it — the allowlist may only shrink. The per-construct negative cases for the rest of the pattern library live inside the oracle test suite (`tests/test_oracle_e1.py`, `tests/test_oracle_e2.py`, `tests/test_oracle_ae.py`, `tests/test_p028_exile.py`, `tests/test_trigger_shapes.py`).
 
 ## Retiring a rule
 A retired rule keeps its heading, with one line under it: `Superseded by C<n> (<date>)` or `Retired: <reason> (<date>)`. `CLAUDE.md` drops that rule's one-liner from "Hard rules" when this happens. This file never contradicts itself silently.
