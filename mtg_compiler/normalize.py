@@ -29,14 +29,21 @@ KNOWN_TYPES = {
 }
 
 
-def substitute_tilde(text: str, name: str) -> str:
-    """Replace occurrences of the card name with ~ for canonical matching."""
+def substitute_tilde(text: str, name: str, legendary: bool = False) -> str:
+    """Replace occurrences of the card name with ~ for canonical matching.
+
+    For a legendary card whose name has a comma, Oracle text refers to the card by the part before the comma
+    ("Whenever Dwalin attacks"), so that short form is a self-reference too (ruling 2026-11-25). It is never
+    substituted for a non-legendary card, inside double quotes (a named card), as part of a longer word, or when a
+    capitalised word follows it (another card's name, "Dwalin Ironfist")."""
     if not text or not name:
         return text
-    # Longest-first: full name, then first word for legendary short refs is NOT
-    # substituted (too ambiguous). Only full-name substitution.
-    pattern = re.compile(re.escape(name), re.IGNORECASE)
-    return pattern.sub("~", text)
+    out = re.compile(re.escape(name), re.IGNORECASE).sub("~", text)
+    short = name.split(",")[0].strip() if legendary and "," in name else ""
+    if not short:
+        return out
+    rx = re.compile(rf"(?<![\w\"]){re.escape(short)}(?!\w)(?! [A-Z])")
+    return rx.sub(lambda m: m.group(0) if out.count('"', 0, m.start()) % 2 else "~", out)
 
 
 def strip_reminder_text(text: str) -> str:
@@ -197,10 +204,10 @@ def normalize_card(scry: dict) -> dict:
     faces = []
     for f in faces_raw:
         raw_text = f.get("oracle_text", "") or ""
-        tilde = substitute_tilde(raw_text, f.get("name", ""))
-        tilde = substitute_tilde(tilde, scry.get("name", ""))
-        stripped = strip_reminder_text(tilde)
         sup, typ, sub = parse_type_line(f.get("type_line", ""))
+        tilde = substitute_tilde(raw_text, f.get("name", ""), "Legendary" in sup)
+        tilde = substitute_tilde(tilde, scry.get("name", ""), "Legendary" in sup)
+        stripped = strip_reminder_text(tilde)
         faces.append(
             {
                 "name": f.get("name", ""),

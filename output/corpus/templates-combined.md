@@ -1,6 +1,6 @@
 # Combined blocker templates
 
-779 distinct unparseable cards across own, precon; 1260 distinct templates; top 40 by `total`. Columns are distinct cards; a card in two corpora counts once in `total`. Template normalisation and classes as in `output/corpus/<name>/templates.md`; `?` = not classified (no guessed classes).
+779 distinct unparseable cards across own, precon; 1259 distinct templates; top 40 by `total`. Columns are distinct cards; a card in two corpora counts once in `total`. Template normalisation and classes as in `output/corpus/<name>/templates.md`; `?` = not classified (no guessed classes).
 
 | # | template | own | precon | total | construct | class | example |
 |---|---|---|---|---|---|---|---|

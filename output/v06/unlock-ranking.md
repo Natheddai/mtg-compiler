@@ -39,28 +39,28 @@ After 10 steps 184 blocked cards are still blocked.
 
 | rank | blocker | cards | examples |
 |---:|---|---:|---|
-| 1 | `name:short-reference` | 13 | Balin, Loremaster, Bifur, Melodic Rider, Depala, Pilot Exemplar |
-| 2 | `unparsed:create a treasure token` | 7 | Gimli of the Glittering Caves, Glóin, Dwarf Emissary, Gold Pan |
-| 3 | `keyword:storied` | 6 | Balin, Loremaster, Bifur, Melodic Rider, Dáin, Lord of the Iron Hills |
-| 4 | `unparsed:~ enters tapped` | 5 | Gruul Turf, Mosswort Bridge, Path of Ancestry |
-| 5 | `layout:multi-face` | 4 | Bofur, Reliable Guardian // Concerted Care, Glóin the Mighty // Easy Pickings, Lorehold Archivist // Restore Relic |
-| 6 | `unparsed:add one mana of any color in your commander's color identity` | 4 | Arcane Signet, Command Tower, Commander's Sphere |
-| 7 | `unparsed:as an additional cost to cast ~, discard a card` | 4 | Big Score, Seize the Spoils, Thrill of Possibility |
-| 8 | `keyword:enchant` | 3 | Ethereal Armor, Knight's Pledge, Ossification |
-| 9 | `subtype:Aura` | 3 | Ethereal Armor, Knight's Pledge, Ossification |
-| 10 | `trigger:whenever you roll one or more dice` | 3 | Barbarian Class, Vexing Puzzlebox, Vrondiss, Rage of Ancients |
-| 11 | `unparsed:attach it to target creature you control` | 3 | Celestial Armor, Embercleave, Silver Shroud Costume |
-| 12 | `unparsed:choose one —` | 3 | Return to Nature, Umezawa's Jitte, You Look Upon the Tarrasque |
-| 13 | `unparsed:create a N/N red dwarf creature token` | 3 | Dwarven Mine, Fíli the Pathfinder, The Lonely Mountain |
-| 14 | `unparsed:destroy target permanent` | 3 | Argentum Armor, Beast Within, Generous Gift |
-| 15 | `unparsed:equip legendary creature {M}` | 3 | Blackblade Reforged, Brotherhood Regalia, Excalibur, Sword of Eden |
-| 16 | `cost:{M}` | 2 | Rugged Prairie, Thorin, Company's Leader |
-| 17 | `trigger:at the beginning of combat on your turn` | 2 | Chaos Dragon, Helm of the Host |
-| 18 | `trigger:whenever dáin attacks` | 2 | Dáin Ironfoot, Dáin of the Ancient Halls |
-| 19 | `trigger:whenever you cast an instant or sorcery spell` | 2 | Electrostatic Infantry, Erebor Flamesmith |
-| 20 | `trigger:whenever ~ becomes tapped` | 2 | Depala, Pilot Exemplar, Warchanter Skald |
+| 1 | `unparsed:create a treasure token` | 7 | Gimli of the Glittering Caves, Glóin, Dwarf Emissary, Gold Pan |
+| 2 | `keyword:storied` | 6 | Balin, Loremaster, Bifur, Melodic Rider, Dáin, Lord of the Iron Hills |
+| 3 | `unparsed:~ enters tapped` | 5 | Gruul Turf, Mosswort Bridge, Path of Ancestry |
+| 4 | `layout:multi-face` | 4 | Bofur, Reliable Guardian // Concerted Care, Glóin the Mighty // Easy Pickings, Lorehold Archivist // Restore Relic |
+| 5 | `unparsed:add one mana of any color in your commander's color identity` | 4 | Arcane Signet, Command Tower, Commander's Sphere |
+| 6 | `unparsed:as an additional cost to cast ~, discard a card` | 4 | Big Score, Seize the Spoils, Thrill of Possibility |
+| 7 | `keyword:enchant` | 3 | Ethereal Armor, Knight's Pledge, Ossification |
+| 8 | `subtype:Aura` | 3 | Ethereal Armor, Knight's Pledge, Ossification |
+| 9 | `trigger:whenever you roll one or more dice` | 3 | Barbarian Class, Vexing Puzzlebox, Vrondiss, Rage of Ancients |
+| 10 | `unparsed:attach it to target creature you control` | 3 | Celestial Armor, Embercleave, Silver Shroud Costume |
+| 11 | `unparsed:choose one —` | 3 | Return to Nature, Umezawa's Jitte, You Look Upon the Tarrasque |
+| 12 | `unparsed:create a N/N red dwarf creature token` | 3 | Dwarven Mine, Fíli the Pathfinder, The Lonely Mountain |
+| 13 | `unparsed:destroy target permanent` | 3 | Argentum Armor, Beast Within, Generous Gift |
+| 14 | `unparsed:equip legendary creature {M}` | 3 | Blackblade Reforged, Brotherhood Regalia, Excalibur, Sword of Eden |
+| 15 | `cost:{M}` | 2 | Rugged Prairie, Thorin, Company's Leader |
+| 16 | `trigger:at the beginning of combat on your turn` | 2 | Chaos Dragon, Helm of the Host |
+| 17 | `trigger:whenever dáin attacks` | 2 | Dáin Ironfoot, Dáin of the Ancient Halls |
+| 18 | `trigger:whenever you cast an instant or sorcery spell` | 2 | Electrostatic Infantry, Erebor Flamesmith |
+| 19 | `trigger:whenever ~ becomes tapped` | 2 | Depala, Pilot Exemplar, Warchanter Skald |
+| 20 | `trigger:whenever ~ or another dwarf you control enters` | 2 | Balin, Loremaster, Thorin, King of Durin's Folk |
 
-## One blocker away (89 cards)
+## One blocker away (91 cards)
 
 Cards with exactly one blocker, grouped by it: fixing that one thing makes the card fully covered.
 
@@ -121,6 +121,7 @@ Cards with exactly one blocker, grouped by it: fixing that one thing makes the c
 | `unparsed:it deals damage equal to its power to any target` | 1 | Warstorm Surge |
 | `unparsed:it gains double strike until end of turn` | 1 | Atarka, World Render |
 | `unparsed:permanents you control gain hexproof and indestructible until end of turn` | 1 | Heroic Intervention |
+| `unparsed:put a hone counter on each equipment you control` | 1 | Dwalin, Weaponmaster |
 | `unparsed:red legendary creatures you control have "bands with other legendary creatures."` | 1 | Mountain Stronghold |
 | `unparsed:return target artifact card from your graveyard to your hand` | 1 | Buried Ruin |
 | `unparsed:search your library for a basic land card, put that card onto the battlefield tapped, then shuffle` | 1 | Rampant Growth |
@@ -141,6 +142,7 @@ Cards with exactly one blocker, grouped by it: fixing that one thing makes the c
 | `unparsed:you may play an additional land this turn` | 1 | Explore |
 | `unparsed:you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle` | 1 | Sword of the Animist |
 | `unparsed:your opponents can't cast spells this turn` | 1 | Silence |
+| `unparsed:~ deals N damage to that creature's controller` | 1 | Gimli, Counter of Kills |
 | `unparsed:~ deals x damage to each creature without flying and each planeswalker` | 1 | Magmaquake |
 | `unparsed:~ deals x damage to each creature, where x is the number of creatures on the battlefield` | 1 | Chain Reaction |
 | `unparsed:~ enters tapped unless you control a mountain or a plains` | 1 | Clifftop Retreat |

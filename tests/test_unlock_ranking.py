@@ -446,27 +446,3 @@ def test_e2_negatives_keep_their_generic_blocker():
     assert b("Whenever equipped creature enters, draw a card.", ART) == {"trigger:whenever equipped creature enters"}
     assert b("Whenever ~ enters or dies, draw a card.") == {"trigger:whenever ~ enters or dies"}
     assert b("Whenever a player dies, draw a card.") == {"trigger:whenever a player dies"}
-
-
-# ------------------------------------------------------------------ short-name self-references
-
-def test_a_legendary_short_name_in_the_text_is_its_own_blocker_and_the_line_is_named_as_if_it_said_tilde():
-    name = "Dwalin, Weaponmaster"
-    assert b("Whenever Dwalin enters or attacks, draw a card.", name=name) == {"name:short-reference"}
-    got = b("Whenever Dwalin enters or attacks, destroy target creature.", name=name)
-    assert "name:short-reference" in got and not any(k.startswith("trigger:") for k in got), got
-    assert b("Equipped creature gets +1/+1.\nWhenever Dwalin attacks, draw a card.", ART, name=name) == {"name:short-reference"}
-
-
-def test_the_short_name_blocker_needs_the_name_in_a_line():
-    name = "Dwalin, Weaponmaster"
-    assert b("Whenever ~ enters or attacks, draw a card.", name=name) == frozenset()
-    assert b("Whenever Dwalin, Weaponmaster enters or attacks, draw a card.", name=name) == frozenset()   # the full name is substituted
-    assert b("Whenever a Dwalinesque creature attacks, draw a card.", name=name) != {"name:short-reference"}
-    assert b("Whenever this creature attacks, draw a card.", name=name) == frozenset()
-    assert b("Whenever Dwalin attacks, draw a card.", name="Dwalin") == frozenset()          # no comma: the whole name is substituted
-
-
-def test_the_short_name_inside_reminder_text_is_not_a_reference():
-    name = "Dwalin, Weaponmaster"
-    assert b("Whenever ~ attacks, draw a card. (Dwalin is a Dwarf.)", name=name) == frozenset()
