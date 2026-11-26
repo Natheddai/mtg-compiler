@@ -42,7 +42,7 @@ def hit(source=HOST, **extra):
 
 def test_a_two_digit_minor_compares_numerically():
     assert dsl_at_least("0.10", "0.9") and not dsl_at_least("0.9", "0.10") and dsl_at_least("0.10", "0.10")
-    assert MANIFEST["dsl"] == "0.10" and "0.10" in MANIFEST["dslAccepted"]
+    assert MANIFEST["dsl"] == "0.12" and "0.10" in MANIFEST["dslAccepted"]
 
 
 # ---------------------------------------------------------------- attacks

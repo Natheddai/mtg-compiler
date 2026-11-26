@@ -1,0 +1,18 @@
+{
+  "oldVersion": "0.10",
+  "newVersion": "0.11",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/replacementAbility/properties/instead/properties/kind/enum: \u002Bp1p1",
+    "enum #/$defs/replacementAbility/properties/instead/properties/node/enum: \u002BenterTapped",
+    "enum #/$defs/replacementAbility/properties/instead/properties/node/enum: \u002BenterUntapped",
+    "enum #/$defs/replacementAbility/properties/instead/properties/node/enum: \u002BenterWithCounters",
+    "enum #/$defs/replacementAbility/properties/replaces/properties/event/enum: \u002BentersBattlefield",
+    "property #/$defs/replacementAbility: \u002Bunless",
+    "property #/$defs/replacementAbility/properties/instead: \u002Bkind"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

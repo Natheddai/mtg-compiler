@@ -164,8 +164,10 @@ def test_vendored_files_carry_the_engines_pack_hashes():
             pack[_pack_to_repo(path)] = digest
     recorded = dict((p, d) for d, p in _recorded())
     from_pack = {p for p in recorded if p in pack}
-    # what we vendor from this pack: the manifest, the v0.8 schema, the README, oracle/, examples-v06/
-    assert {f"capabilities-{ENGINE_VERSION}.json", "schema/card-dsl.v0.8.json", "schema/COMPILER_README.md",
-            "schema/oracle/ManifestOracle.cs.txt", "schema/oracle/verdicts-random-2000.jsonl"} <= from_pack
+    # what we vendor from this pack: the manifest, the v0.12 schema, the README, oracle/, examples-v06/.
+    # verdicts-random-2000.jsonl is not in the 0.3.11 pack (unchanged since 0.3.8, so not re-vendored --
+    # "changed files only"); it stays pinned to its 0.3.8 hash.
+    assert {f"capabilities-{ENGINE_VERSION}.json", "schema/card-dsl.v0.12.json", "schema/COMPILER_README.md",
+            "schema/oracle/ManifestOracle.cs.txt"} <= from_pack
     assert {p for p in recorded if p.startswith("examples-v06/")} <= from_pack
     assert [p for p in from_pack if recorded[p] != pack[p]] == []

@@ -186,7 +186,14 @@ public sealed class ManifestOracle
         foreach (var s in specs.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
         {
             if (!InVersion(s.Value)) continue;
-            if (!obj.TryGetProperty(s.Name, out var v)) { if (Flag(s.Value, "required")) Bad("Structure"); continue; }
+            if (!obj.TryGetProperty(s.Name, out var v))
+            {
+                // 0.3.11 (schema 0.12): "requiredUnless": a required field is excused when the named sibling is present (and in version).
+                bool excused = Prop(s.Value, "requiredUnless", out var ru) && obj.TryGetProperty(ru.GetString()!, out _)
+                    && specs.TryGetProperty(ru.GetString()!, out var us) && InVersion(us);
+                if (Flag(s.Value, "required") && !excused) Bad("Structure");
+                continue;
+            }
             Value(s.Name, s.Value, v, kind, condPos, obj);
         }
     }

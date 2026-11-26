@@ -1,4 +1,4 @@
-# Card-compiler contract — MTG engine 0.3.4 / Card DSL 0.8
+# Card-compiler contract — MTG engine 0.3.11 / Card DSL 0.12
 
 This folder is the whole interface between the engine and the card compiler.
 The compiler vendors a copy, pinned by engine version, and never edits it. The
@@ -18,11 +18,11 @@ tables, `DslVocabulary`; never hand-edited — invariant I12).
   unsupported. Since 0.2.18 the manifest also carries the loader's version,
   layout, instead-pairing, instead-target and copy-target tables (see
   "Manifest keys added in 0.2.18"): read them instead of hard-coding.
-- `card-dsl.v0.1.json` … `card-dsl.v0.8.json` — every schema version. Older
+- `card-dsl.v0.1.json` … `card-dsl.v0.12.json` — every schema version. Older
   files keep loading (see rule 1).
-- `schema-diff-v01-v02.json`, `-v02-v03`, `-v03-v04`, `-v04-v05`, `-v05-v06`, `-v06-v07`, `-v07-v08` — the engine's
+- `schema-diff-v01-v02.json`, `-v02-v03`, `-v03-v04`, `-v04-v05`, `-v05-v06`, `-v06-v07`, `-v07-v08`, `-v08-v09`, `-v09-v010`, `-v010-v011`, `-v011-v012` — the engine's
   machine `schema-diff` output for each step (all `versionOk: true`, all MINOR,
-  0 breaking). v05-v06 was added in 0.3.0, v06-v07 in 0.3.2, v07-v08 in 0.3.3.
+  0 breaking). v05-v06 was added in 0.3.0, v06-v07 in 0.3.2, v07-v08 in 0.3.3, v011-v012 in 0.3.11.
 - `card-dsl-v0.1-spec.md` — versioning + loader contract (schema wins on shape,
   spec wins on process). `card-dsl-v0.2-diff.md` — the v0.1→v0.2 design note.
 - `cards.json` — the engine's 40-card test set (DSL 0.1, all Supported). Copy
@@ -105,6 +105,9 @@ Nothing else is dropped or changed: ids, names, costs, types, subtypes, keywords
   the static nodes marked `staticNodes.<node>.hostAffected: true` (`grantKeyword`, `modifyPT`); on any other static node it
   is Unimplemented. New manifest keys: `staticNodes.<node>.hostAffected` (written only when true) and
   `selector.v06OnlyShorthands` (position -> words), both generated from the tables.
+- **Engine 0.3.9 (ruling 7a205ad): stored-controller sweep.** No vocabulary or schema change (manifest differs only in
+  `engine`). Rules reads of "you"/controller now use the derived (layer-2) controller everywhere, so a stolen permanent's
+  triggers, lifelink, protection, scope `you` and layers 5–7 follow its current controller.
 - **Engine 0.3.8 (ruling b40c0c9): attacks and combat damage, schema v0.10.** `attacks` and `dealsDamage` take watcher
   sources too (`v06.watcherSource.events`); `selfScopedTriggerNeedsSelfSource` is retired. New in **v0.10**
   (`card-dsl.v0.10.json`, `schema-diff-v09-v010.json`): `trigger.combat` (bool) and `trigger.recipient` (selector at the new
@@ -140,9 +143,53 @@ Nothing else is dropped or changed: ids, names, costs, types, subtypes, keywords
 - Constraint `spellBodyNotOnArtifact` (0.3.5 fix): an Artifact card has no `spell` body (use triggered/activated abilities).
 - `sacrifice` with `selector:{"self":true}` on an artifact works as on any permanent (implemented since B1).
 
+## Engine 0.3.10 slice C1: entry replacements (ruling 5a5c02b, schema v0.11)
+
+- **Emit these only in files stamped `0.11`.** A 0.10-or-earlier file that uses `entersBattlefield`, the three nodes or `unless`
+  loads unsupported, the reason naming 0.11 (I13). Manifest key `entryReplacements` is the whole table (since, event, scopes,
+  nodes, durations, counterKinds, amountKinds, unless conditions/selector fields); `insteadPairings` gains the three nodes
+  under `entersBattlefield`, `replacesEvents` gains `entersBattlefield`.
+- Shape: `{"kind":"replacement","replaces":{"event":"entersBattlefield","scope":"self"},"instead":{"node":"enterTapped"},
+  "duration":"indefinite","unless":{...}}`. Nodes: `enterTapped`, `enterUntapped`, `enterWithCounters` (`"kind":"p1p1"`,
+  `"amount"`: an integer >= 1). `replaces` takes only `event` + `scope`; scope `self` only; duration `indefinite` only; no `while`.
+- `unless` (optional): `{"condition":"controls","selector":{"of":"permanent", ...},"atLeast":N}` ("you control N or more
+  ..."; selector fields `types`, `notTypes`, `subtypes`, `notSubtypes`, `supertypes`, `other`), `{"condition":"any","of":[c1,c2,...]}`
+  (checklands), `{"condition":"not","of":c}` (fastlands: `not` controls 3+ other lands). Judged on the state before the move
+  (INT-6); "basic" is the supertype `Basic`. Cinder Glade: `selector {"of":"permanent","types":["Land"],"supertypes":["Basic"]}`,
+  `atLeast: 2`.
+- Card-level `entersTapped: true` keeps working in every version (the engine lowers it to the same path). Prefer it for an
+  unconditional "enters tapped"; use the replacement for counters, `unless` or "enters untapped".
+- Not in 0.11 (later versions): other-scope entries ("creatures your opponents control enter tapped", `replaces.affected`),
+  "as this enters, you may pay/reveal", counter modifiers (Hardened Scales shape).
+
+## Engine 0.3.11 slice D1: commander-identity mana (ruling 19f32e5, schema v0.12)
+
+- **Emit only in files stamped `0.12`.** New effect node `addManaIdentity` (activated abilities only; slot `target`, the word
+  `you`): "Add one mana of any color in your commander's color identity." Command Tower: `{"kind":"activated","costs":
+  [{"cost":"tap"}],"effects":[{"node":"addManaIdentity","target":{"controller":"you","of":"player"}}]}`; Arcane Signet is the
+  same ability on a `{2}` Artifact. It is a mana ability (605.1a). Manifest: `v06.effects.addManaIdentity` (since 0.12),
+  `v06.activatedTargets.addManaIdentity`.
+- At resolution (INT-7): two or more colors in the identity → the player chooses one; one color → that color; a colorless
+  identity or no commander → no mana (not {C}); two commanders → their combined identity. The identity is the commander
+  card's `colorIdentity` field (903.4a), so emit `colorIdentity` on every card that can be a commander.
+
+## Engine 0.3.11 slice D2: Treasure and token colors (ruling 19f32e5, schema v0.12)
+
+- **Emit only in files stamped `0.12`.** "Create a Treasure token." = `{"node":"createToken","target":{"controller":"you",
+  "of":"player"},"predefined":"Treasure"}` (optional `count`). With `predefined`, give no `name`, `power`, `toughness`,
+  `types`, `subtypes`, `keywords` or `colors` (rejected by name: modified predefined tokens are not in 0.12). The manifest marks
+  the excused fields `"requiredUnless": "predefined"` (v06.effects.createToken.slots).
+- `colors` (any createToken): the token's colors, e.g. `["W"]` for "a 1/1 white Soldier creature token"; `[]` or absent =
+  colorless. Not in the `instead createToken` token object.
+- Not in 0.12: other predefined tokens (Food, Clue, Blood, ...), and paying a spell with a Treasure mid-payment (mana is
+  pool-first: activate it before casting, DECISIONS D29).
+
 ## Known limitations
 
-None at 0.3.4. (0.3.4 fixed the one listed before: a permanent that becomes a copy now has the copied object's activated abilities, CR 707.2.)
+- 0.3.10 (DECISIONS D41): a **token** never applies `entersBattlefield` replacements, a token copy included (a token copy of a
+  card with card-level `entersTapped` still enters tapped). D42: a self entry that becomes applicable after a redirect onto the
+  battlefield applies without a new order choice; a battlefield "lose all abilities" effect does not switch an entry off.
+- (0.3.4 fixed the one listed before: a permanent that becomes a copy now has the copied object's activated abilities, CR 707.2.)
 
 ## Rules the compiler must obey
 

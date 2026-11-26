@@ -251,13 +251,7 @@ EFFECTS = {
     "loseLife": lambda e: f"{render_selector(e['target'])} loses {render_amount(e['amount'])} life",
     "counter": lambda e: f"counter {render_selector(e['target'])}",
     "addMana": lambda e: _render_add_mana(e),
-    "createToken": lambda e: (f"{render_selector(e['target'])} creates "
-                              f"{_cnt(e.get('count', 1), '')}".rstrip()
-                              + f" {e.get('power')}/{e.get('toughness')} "
-                              + " ".join(list(e.get("subtypes", [])) + [t.lower() for t in e.get("types", [])])
-                              + f" token named {e.get('name')}"
-                              + (" with " + " and ".join(k.replace('_', ' ') for k in e["keywords"])
-                                 if e.get("keywords") else "")),
+    "createToken": lambda e: _render_create_token(e),
     "addCounters": lambda e: f"put {render_amount(e['count'])} {'+1/+1' if e.get('kind') == 'p1p1' else e.get('kind')} "
                              f"counter(s) on {render_selector(e['target'])}",
     "moveZone": lambda e: f"put {render_selector(e['target'])} into {e.get('destination')}",
@@ -276,7 +270,25 @@ EFFECTS = {
     "grantKeyword": lambda e: f"{render_selector(e['target'])} gains {str(e.get('keyword', '')).replace('_', ' ')}"
                               + _effect_duration(e),
     "gainControl": lambda e: f"gain control of {render_selector(e['target'])}" + _effect_duration(e),
+    # since 0.12 (engine 0.3.11, D1): commander-identity mana, activated abilities only.
+    "addManaIdentity": lambda e: f"{render_selector(e['target'])} adds one mana of any color "
+                                  f"in {'their' if e['target'].get('controller') == 'you' else 'its'} "
+                                  f"commander's color identity",
 }
+
+
+def _render_create_token(e: dict) -> str:
+    # since 0.12 (engine 0.3.11, D2): a predefined token (e.g. Treasure) carries no name/P/T/types/
+    # subtypes/keywords of its own -- those fields are excused (requiredUnless: predefined).
+    if e.get("predefined"):
+        return f"{render_selector(e['target'])} creates {_cnt(e.get('count', 1), e['predefined'])}"
+    return (f"{render_selector(e['target'])} creates "
+            f"{_cnt(e.get('count', 1), '')}".rstrip()
+            + f" {e.get('power')}/{e.get('toughness')} "
+            + " ".join(list(e.get("subtypes", [])) + [t.lower() for t in e.get("types", [])])
+            + f" token named {e.get('name')}"
+            + (" with " + " and ".join(k.replace('_', ' ') for k in e["keywords"])
+               if e.get("keywords") else ""))
 
 
 def _effect_duration(e: dict) -> str:
