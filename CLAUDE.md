@@ -1,40 +1,61 @@
-# MTG card compiler — Claude Code project memory
+# MTG card compiler — Start
 
-Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for the MTG rules engine. Current: compiler pinned to engine 0.3.8 (manifest `capabilities-0.3.8.json`, DSL v0.10 vendored), live schema target v0.5.
+Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for a separate C# MTG rules engine (a different repo; never read or edit it — relay anything you need from it through the user).
 
-## Read first, every session
-1. `CLAUDE.md` and `HANDOFF.md`, always.
-2. `README.md` and `DESIGN_NOTE.md` only when the slice touches the pipeline.
-3. Never read `reports/`, `output/cards/` or `schema/` unless the slice needs a specific file.
+This doc is **Start**: read every session, first, before anything else. It carries no state — no version numbers, no commit hashes, no open items — enforced by the `docs-lint` CI workflow. If a line here would be wrong after the next slice, it doesn't belong here; it belongs in `HANDOFF.md`. The full text of every hard rule below, with its tests, lives in `docs/INVARIANTS.md`.
+
+## Connect-and-verify checklist
+Run this at session start, and again after any resume, before reading anything past this doc:
+1. **Attach and fetch:** `add_repo` `Natheddai/mtg-compiler` (push) + `Natheddai/mtg-reviewer` (read). `git fetch`. Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
+2. **State freshness:** `HANDOFF.md` names the last **code** commit it describes (it can't name its own head). Check that commit is in `origin/main`'s history, and that `git log <state-commit>..origin/main` lists only docs commits. A docs commit = every file in `git diff --name-only <state-commit>..origin/main` is a `*.md` file or under `reports/` or `rulings/`. Anything else → say `HANDOFF.md` is stale.
+3. **Push check:** a dry-run push to the branch you'll actually push to — `git push --dry-run origin HEAD:main`.
+4. **CI:** check-runs on the full hash of the latest commit that touched code (a docs-only head is skipped by CI). The `test` job (workflow `ci`) completed with success on every matrix entry it ran, and no run on that commit failed (the `docs-lint` run alone never counts). Valid results: success, "skipped (docs only)" for a docs-only head, "not run yet", or the failure — never a bare "ok".
+5. **Fallback, only if step 1 or step 3 fails:** the GitHub plugin tools (`mcp__github__*`). Plugin present but erroring = "failed"; absent = "unavailable". Writing through the plugin is a declared fallback only, with `push_files` as **one commit for the whole slice**, never per-file commits. Afterwards, fetch and confirm the remote head equals the commit the plugin returned, **and** `git diff <local commit> origin/main` is empty, so the tested tree is the pushed tree.
+6. **First line of the first reply:** the evidence, not "ok" — e.g. `access: State commit <state-sha> is an ancestor of head <head-sha> (N docs commits since), push dry-run ok to main, CI success on <head-sha> (2 runs), plugin not needed`.
+
+## Hard rules
+Each line below is the exact heading of its entry in `docs/INVARIANTS.md` — read the full text and test names there, not here.
+- C1 — No network by default.
+- C2 — The compiler never extends the schema.
+- C3 — Engine support is read only from the vendored manifest.
+- C4 — Never guess, never emit partial abilities.
+- C5 — Deterministic, byte-stable output.
+- C6 — Stamp matches the schema validated against.
+- C7 — Draft patterns stay isolated.
+- C8 — Each pattern is data with tests.
 
 ## Commands
 ```bash
 python -m pytest | tail -n 1            # all tests, offline; addopts has -q, a second -q hides the summary
 python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
-  --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.3.8.json \
+  --schema schema/card-dsl.v<schema>.json --capabilities capabilities-<engine>.json \
   --out output --decklist data/sample_decklist.txt --overrides overrides
-# --overrides is required for the committed output/ to reproduce byte-identically
+# <schema> and <engine> are the versions named in HANDOFF.md. --overrides is
+# required for the committed output/ to reproduce byte-identically.
 python -m mtg_compiler.cli check-card output/cards/<id>.json \
-  --schema schema/card-dsl.v0.5.json --capabilities capabilities-0.3.8.json
+  --schema schema/card-dsl.v<schema>.json --capabilities capabilities-<engine>.json
 ```
-CI runs pytest + the byte-stability check on every push; a red run blocks review. When you re-pin, update the `--capabilities` file named in `.github/workflows/ci.yml` in the same commit.
+CI runs `pytest` plus the byte-stability check (C5) in the `test` job on every push; a red run blocks review. A separate `docs-lint` job also runs on every push, but only checks this file and `docs/INVARIANTS.md` (see "Docs lint" below) — it never blocks `test`, and `test` never blocks it. When you re-pin, update the `--capabilities` file named in `.github/workflows/ci.yml` in the same commit.
 
-Always pass `--capabilities` explicitly with a versioned file. There is no unversioned `capabilities.json`; the old engine-0.2.0 copy is `capabilities-0.2.0.json`, kept only for the frozen v0.1 tests.
+Always pass `--capabilities` explicitly with a versioned file. There is no unversioned `capabilities.json`. The oldest vendored copy is kept only for its matching frozen-version tests — see `HANDOFF.md` for which.
 
-## Compiler invariants (starter set — promote to `docs/INVARIANTS.md` with tests)
-- C1. **No network by default.** Tests never touch the network. The only network code is `tools/fetch_oracle.py`, run by the user, never imported by `mtg_compiler/` or `tests/` (`tests/test_offline_guard.py`). The LLM stage is an offline stub with a hash cache, and failures are never cached.
-- C2. **The compiler never extends the schema.** A construct the schema lacks → `unparseable`, with the oracle phrase and a proposed node shape in the missing-nodes report.
-- C3. **Engine support is read only from the vendored manifest.** No hard-coded engine-version floors. (A `_engine_at_least("0.2.5")` guard was removed for exactly this reason. Don't reintroduce one.)
-- C4. **Never guess, never emit partial abilities.** Any stage failure blocks the card from play with a reason (`compiled-but-engine-unsupported`, `failed-validation`, `unparseable`, `excluded`, or `compiler-error` when the compiler itself raises; that one also makes `compile` exit non-zero).
-- C5. **Deterministic, byte-stable output.** Sorted keys, indent 2, trailing newline, cards sorted by name. Re-running on the same inputs gives an empty `git diff output/`.
-- C6. **Stamp matches the schema validated against.** `schema_version_for()` derives the stamp from the loaded schema.
-- C7. **Draft patterns stay isolated.** Nothing in `draft_patterns.py` reaches the live pipeline until the engine manifest declares the exact capability the pattern emits, not just the node name. A listed node means the engine handles that node's existing shapes; it says nothing about a new shape such as a variable `{x: X}` amount on `damage`/`draw`. Promotion requires both: the live schema allows the shape, and the manifest declares the engine resolves it. Promotion lands with goldens in the same commit, and the isolation test stays green. (D01a/D01b stay parked on this rule: v0.5 has no X shape, and no manifest declares variable amounts.)
-- C8. **Each pattern is data with tests,** including a negative test that confirms it does not over-match. A target phrase maps to the narrowest correct target kind (`any target` ≠ `target creature`).
+## Docs lint
+A CI workflow (`docs-lint`, `tools/docs_lint.py`) checks two things on every push: this file has no version number and no commit hash outside a line marked `<!-- lint-ok -->` (for the rare legitimate case), and every "Hard rules" one-liner above exactly matches a non-retired heading in `docs/INVARIANTS.md`.
+
+## Where everything else is
+- `HANDOFF.md` — **State**: current version, head, current ruling, "this slice touches", open items (`O-n`). Read every session, second. Replaced each slice, not appended.
+- `docs/INVARIANTS.md` — **Reference**: full text of C1–C8 and their tests. Read on demand.
+- `README.md`, `DESIGN_NOTE.md` — only when the slice touches the pipeline.
+- `rulings/` — every ruling this repo has received, committed verbatim. History; never read unless a ruling or `HANDOFF.md` names one.
+- `reports/` — one file per finished slice (`<date>-<head>.md`); where finished `HANDOFF.md` items move to. History; never read unless you need a specific one.
+- Never read `output/cards/` or `schema/` unless the slice needs a specific file.
 
 ## How work is done here
-- One change per commit set, then stop for external review. The reviewer is a separate chat and reads GitHub: the repo, CI and `reports/`. Never print full logs; use `| tail -n 5`.
+- One change per commit set, then stop for external review. The reviewer is a separate chat and reads GitHub only: the repo, CI and `reports/`. Never print full logs; use `| tail -n 5` (`| tail -n 1` for pytest, whose addopts already has `-q`).
+- Push before reporting. Never force-push `main`; never rewrite pushed history. The last commit of a slice adds its `reports/<date>-<head>.md`. One slice per session.
+- After a slice, tell the user: `pushed <SHA>, CI green, report in reports/`.
 - When re-pinning to a new engine version: vendor only what code or tests read (manifest, schemas, `COMPILER_README.md`, examples, hash list), each file unchanged, bump `ENGINE_VERSION`, regenerate `output/`, and report the coverage delta (before → after per status) plus any card that changed status and why.
 - Run the code before claiming a fix works. Silent Python bugs (e.g. missing commas in adjacent string literals) have slipped past prose review before.
-- Rulings live in `Natheddai/mtg-reviewer` under `rulings/compiler/` (read-only for builders). When the user says "new ruling `<file>`", attach that repo read-only, fetch the file from `main`, and commit it verbatim to `rulings/` as the slice's first commit, as before. Never write to mtg-reviewer.
+- Rulings live in `Natheddai/mtg-reviewer` under `rulings/compiler/` (read-only for builders). When the user says "new ruling `<file>`", attach that repo read-only, fetch the file from `main`, and commit it verbatim to `rulings/` here as the slice's first commit. Never write to `mtg-reviewer`.
 - Never read or edit the engine repo. If the engine contract is wrong or missing something, write it up in `missing-nodes.md` / the report for the user to relay.
 - Commit messages: `compiler <version>: <change>`.

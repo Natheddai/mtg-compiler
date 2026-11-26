@@ -1,0 +1,15 @@
+name: docs-lint
+on:
+  push:
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Docs lint (CLAUDE.md vs docs/INVARIANTS.md)
+        shell: bash
+        run: python tools/docs_lint.py
