@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.8.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.11.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`, exactly one): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -115,11 +115,12 @@ Trigger `recipient`:
 
 - `addCounters`: `count`: whole number >= 1; `kind`: one of `p1p1`; `target`: a target word (see Target words)
 - `addMana`: `amount` (optional): whole number; `color`: one of `B`, `C`, `G`, `R`, `U`, `W`; `orColors` (optional): list of `B`, `C`, `G`, `R`, `U`, `W`; `target`: a target word (see Target words)
+- `addManaIdentity`: `target`: a target word (see Target words)
 - `attach`: `attachment`: a target word (see Target words); `to`: a target word (see Target words)
 - `copyPermanent`: `except` (optional): object; `plusCounters` (optional): object; `target`: a target word (see Target words)
 - `copySpell`: `newTargets` (optional): one of `choose`, `same`; `target`: a target word (see Target words)
 - `counter`: `target`: a target word (see Target words)
-- `createToken`: `count` (optional): whole number >= 1; `keywords` (optional): list of `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`; `name`: string; `power`: whole number; `subtypes` (optional): list of card subtypes; `target`: a target word (see Target words); `toughness`: whole number; `types`: list of `Creature`
+- `createToken`: `colors` (optional): list of `B`, `G`, `R`, `U`, `W`; `count` (optional): whole number >= 1; `keywords` (optional): list of `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`; `name`: string; `power`: whole number; `predefined` (optional): one of `Treasure`; `subtypes` (optional): list of card subtypes; `target`: a target word (see Target words); `toughness`: whole number; `types`: list of `Creature`
 - `damage`: `amount`: whole number >= 1; `target`: a target word (see Target words)
 - `destroy`: `target`: a target word (see Target words)
 - `destroyAll`: `target`: a target word (see Target words)
@@ -211,6 +212,7 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 
 - `addCounters`: `targetCreature`
 - `addMana`: `you`
+- `addManaIdentity`: `you`
 - `attach`: `targetCreatureYouControl`
 - `damage`: `eachOpponent`, `eachPlayer`, `targetAny`, `targetCreature`, `targetOpponent`, `targetPlayer`, `you`
 - `draw`: `you`

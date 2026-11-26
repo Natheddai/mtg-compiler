@@ -1,0 +1,20 @@
+{
+  "oldVersion": "0.11",
+  "newVersion": "0.12",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/effectV06/properties/colors/items/enum: \u002BB",
+    "enum #/$defs/effectV06/properties/colors/items/enum: \u002BG",
+    "enum #/$defs/effectV06/properties/colors/items/enum: \u002BR",
+    "enum #/$defs/effectV06/properties/colors/items/enum: \u002BU",
+    "enum #/$defs/effectV06/properties/colors/items/enum: \u002BW",
+    "enum #/$defs/effectV06/properties/node/enum: \u002BaddManaIdentity",
+    "enum #/$defs/effectV06/properties/predefined/enum: \u002BTreasure",
+    "property #/$defs/effectV06: \u002Bcolors",
+    "property #/$defs/effectV06: \u002Bpredefined"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

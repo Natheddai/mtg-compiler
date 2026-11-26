@@ -33,7 +33,7 @@ PROVISIONAL = True  # flips when contract/oracle/verdicts-random-2000.jsonl is v
 SAMPLE_CAP = 40
 F1_MARK = "is valid under each of"
 F1_NOTE = ("contract F1: the v0.6/v0.7 schema's ability oneOf matches both activatedAbility and abilityV06; "
-           "judge with schema/card-dsl.v0.10.json")
+           "judge with schema/card-dsl.v0.12.json (any 0.10-or-later schema resolves it)")
 
 STATUSES = ("accepted", "accepted-pending-review", "failed-validation", "unsupported", "round-trip-mismatch",
             "translator-unparseable", "rejected-by-review", "overridden")

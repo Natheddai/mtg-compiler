@@ -447,7 +447,13 @@ class ManifestOracle:
             if not self._in_version(s):
                 continue
             if name not in obj:
-                if _flag(s, "required"):
+                # 0.3.11 (schema 0.12): "requiredUnless" excuses a required field when the
+                # named sibling is present (and in version) -- e.g. a Treasure token's fixed
+                # shape excuses the fields a predefined token doesn't need.
+                ru = _str(s, "requiredUnless")
+                excused = (ru is not None and ru in obj
+                           and ru in specs and self._in_version(specs[ru]))
+                if _flag(s, "required") and not excused:
                     self._bad("Structure")
                 continue
             self._value(name, s, obj[name], kind, cond_pos, obj)
