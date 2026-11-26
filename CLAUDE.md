@@ -1,17 +1,17 @@
 # MTG card compiler — Start
 
-Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for a separate C# MTG rules engine (a different repo; never read or edit it — relay anything you need from it through the user).
+Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for a separate C# MTG rules engine (a different repo; never read or edit it — relay anything you need from it through the user). Engine files the reviewer places in `Natheddai/mtg-reviewer` `relay/` for you may be read, vendored and run as given, never changed. In mtg-reviewer, read only your own rulings and the relay files addressed to you.
 
 This doc is **Start**: read every session, first, before anything else. It carries no state — no version numbers, no commit hashes, no open items — enforced by the `docs-lint` CI workflow. If a line here would be wrong after the next slice, it doesn't belong here; it belongs in `HANDOFF.md`. The full text of every hard rule below, with its tests, lives in `docs/INVARIANTS.md`.
 
 ## Connect-and-verify checklist
 Run this at session start, and again after any resume, before reading anything past this doc:
 1. **Attach and fetch:** `add_repo` `Natheddai/mtg-compiler` (push) + `Natheddai/mtg-reviewer` (read). `git fetch`. Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
-2. **State freshness:** `HANDOFF.md` names the last **code** commit it describes (it can't name its own head). Check that commit is in `origin/main`'s history, and that `git log <state-commit>..origin/main` lists only docs commits. A docs commit = every file in `git diff --name-only <state-commit>..origin/main` is a `*.md` file or under `reports/` or `rulings/`. Anything else → say `HANDOFF.md` is stale.
+2. **State freshness:** run `git fetch --depth=50 origin main` first. The anchor is the last commit that touched `HANDOFF.md`: `git log -1 --format=%H origin/main -- HANDOFF.md`. Every commit after it must be docs-only (every file in `git diff --name-only <anchor>..origin/main` is a `*.md` file or under `reports/` or `rulings/`). If the anchor has no parent in the clone (`git rev-parse <anchor>^` fails), fetch deeper before you judge: in a shallow clone the boundary commit looks like it touched every file. Anything else → say State is stale.
 3. **Push check:** a dry-run push to the branch you'll actually push to — `git push --dry-run origin HEAD:main`.
-4. **CI:** check-runs are created once per `git push`, against that push's final SHA — not against every commit the push contains. If a push lands several commits at once, only the last one gets check-runs; the others show none, which is normal and not evidence CI didn't run on them. `ci.yml` has no path filter, so the `test` job runs on every push, docs-only included — expect `test (<each matrix entry>)` success on that SHA, never "skipped". Check: the `test` job completed with success on every matrix entry, and no run on that commit failed (the separate `docs-lint` job, named `lint`, never counts either way). Valid results: success, "not run yet", or the failure — never a bare "ok".
+4. **CI:** check-runs are created once per `git push`, against that push's final SHA — not against every commit the push contains. If a push lands several commits at once, only the last one gets check-runs; the others show none, which is normal and not evidence CI didn't run on them. `ci.yml` has no path filter, so the `test` job runs on every push, docs-only included — expect `test (<each matrix entry>)` success on that SHA, never "skipped". Check: the `test` job completed with success on every matrix entry, and no run on that commit failed. A green `lint` job is not CI evidence on its own, and a red `lint` job is a failure to report. Valid results: success, "not run yet", or the failure — never a bare "ok".
 5. **Fallback, only if step 1 or step 3 fails:** the GitHub plugin tools (`mcp__github__*`). Plugin present but erroring = "failed"; absent = "unavailable". Writing through the plugin is a declared fallback only, with `push_files` as **one commit for the whole slice**, never per-file commits. Afterwards, fetch and confirm the remote head equals the commit the plugin returned, **and** `git diff <local commit> origin/main` is empty, so the tested tree is the pushed tree.
-6. **First line of the first reply:** the evidence, not "ok" — e.g. `access: State commit <state-sha> is an ancestor of head <head-sha> (N docs commits since), push dry-run ok to main, CI success on <head-sha> (2 runs), plugin not needed`.
+6. **First line of the first reply:** the evidence, not "ok" — e.g. `access: anchor <sha> (last HANDOFF.md commit), N docs-only commits since, head <sha>, push dry-run ok to main, CI success on <sha> (M runs), plugin not needed`.
 
 ## Hard rules
 Each line below is the exact heading of its entry in `docs/INVARIANTS.md` — read the full text and test names there, not here.
@@ -45,7 +45,7 @@ A CI workflow (`docs-lint`, `tools/docs_lint.py`) checks two things on every pus
 ## Where everything else is
 - `HANDOFF.md` — **State**: current version, head, current ruling, "this slice touches", open items (`O-n`). Read every session, second. Replaced each slice, not appended.
 - `docs/INVARIANTS.md` — **Reference**: full text of C1–C8 and their tests. Read on demand.
-- `README.md`, `DESIGN_NOTE.md` — only when the slice touches the pipeline.
+- `README.md`, `DESIGN_NOTE.md` — only when the slice touches the pipeline. `DESIGN_NOTE.md` "Recogniser rules": read before changing any recogniser, ranking or oracle code.
 - `rulings/` — every ruling this repo has received, committed verbatim. History; never read unless a ruling or `HANDOFF.md` names one.
 - `reports/` — one file per finished slice (`<date>-<head>.md`); where finished `HANDOFF.md` items move to. History; never read unless you need a specific one.
 - Never read `output/cards/` or `schema/` unless the slice needs a specific file.

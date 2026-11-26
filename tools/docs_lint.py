@@ -7,6 +7,10 @@
    the literal marker ``<!-- lint-ok -->``.
 2. Every "Hard rules" one-liner in CLAUDE.md exactly matches a heading in
    docs/INVARIANTS.md, and that heading is not marked Superseded/Retired.
+3. The reverse of 2: every non-retired "C<n> — ..." heading in
+   docs/INVARIANTS.md has a matching one-liner under "Hard rules" in
+   CLAUDE.md. Without this, a new invariant added to the Reference doc
+   without a Start pointer passes silently.
 
 Run offline, no network, no third-party deps (stdlib only) — this is CI
 tooling, not part of the compiler package, so it is exempt from C1 by
@@ -30,6 +34,7 @@ HASH_RE = re.compile(
 )
 HEADING_RE = re.compile(r"^##\s+(.+?)\s*$")
 RULE_RE = re.compile(r"^-\s+(.+?)\s*$")
+C_HEADING_RE = re.compile(r"^C\d+\s+—\s+")
 
 
 def check_no_version_or_hash(text: str) -> list[str]:
@@ -96,6 +101,27 @@ def check_one_liners_match(start_text: str, reference_text: str) -> list[str]:
     return problems
 
 
+def reference_rule_headings(text: str) -> dict[str, bool]:
+    """reference_headings(), restricted to 'C<n> — ...' invariant headings
+    (excludes non-rule headings like 'Index' or 'Retiring a rule')."""
+    return {h: retired for h, retired in reference_headings(text).items() if C_HEADING_RE.match(h)}
+
+
+def check_reference_headings_have_one_liner(start_text: str, reference_text: str) -> list[str]:
+    """Reverse of check_one_liners_match: every non-retired C<n> heading in
+    docs/INVARIANTS.md must have a matching CLAUDE.md Hard rules one-liner."""
+    problems = []
+    rules = set(hard_rule_one_liners(start_text))
+    for heading, retired in reference_rule_headings(reference_text).items():
+        if retired:
+            continue
+        if heading not in rules:
+            problems.append(
+                f"docs/INVARIANTS.md heading has no CLAUDE.md Hard rules one-liner: {heading!r}"
+            )
+    return problems
+
+
 def main() -> int:
     if not START.exists():
         print(f"docs lint: {START} not found")
@@ -105,8 +131,10 @@ def main() -> int:
         return 1
     start_text = START.read_text(encoding="utf-8")
     reference_text = REFERENCE.read_text(encoding="utf-8")
-    problems = check_no_version_or_hash(start_text) + check_one_liners_match(
-        start_text, reference_text
+    problems = (
+        check_no_version_or_hash(start_text)
+        + check_one_liners_match(start_text, reference_text)
+        + check_reference_headings_have_one_liner(start_text, reference_text)
     )
     if problems:
         print("docs lint failed:")
@@ -115,7 +143,7 @@ def main() -> int:
         return 1
     print(
         "docs lint ok: no version/hash in CLAUDE.md; "
-        "all Hard rules one-liners match docs/INVARIANTS.md headings"
+        "Hard rules one-liners and docs/INVARIANTS.md headings match both ways"
     )
     return 0
 
