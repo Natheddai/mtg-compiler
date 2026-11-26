@@ -1,7 +1,7 @@
 # v0.6 intake: externally translated cards (design)
 
 Status: built (`mtg_compiler/intake_v06.py`, `roundtrip_v06.py`; CLI `intake`, `intake-queue`), ruling intake-build.
-All outputs are **provisional** until the engine's verdicts on the oracle cross-check corpus are vendored and agree 2,000/2,000.
+All outputs are **provisional** until the R-5 cross-check runs in CI.
 
 Externally translated cards are v0.6 card JSON written by a free external AI
 (Perchance) from oracle text. This document describes the gate those files pass
@@ -67,8 +67,8 @@ Path: `data/translations/v06/<oracleId>.json`, using the Scryfall `oracle_id`.
   was translated without a lookup.
 - `card` is one v0.6-style card object. The intake wraps it as
   `{"schemaVersion": "<v>", "cards": [card]}`, where `<v>` is the version of the
-  schema it validates against (`schema_version_for`, C6): `0.8` with the default
-  `schema/card-dsl.v0.8.json` (engine 0.3.3 ruled v0.6/v0.7 defective, F1). The
+  schema it validates against (`schema_version_for`, C6): the schema named in
+  `HANDOFF.md` (engine 0.3.3 ruled v0.6/v0.7 defective, F1). The
   stamp never comes from the translator. `card.oracleId` must equal the file's `oracleId`.
 - Instead of `card`, a translator may return `"unsure": "<reason>"` (the form the
   Perchance job asks for) or `"unparseable": {"reason": "…"}`.

@@ -1,5 +1,5 @@
 """C4/C8 audit: every branch a pattern regex accepts must be consumed by its builder."""
-from mtg_compiler.version import ENGINE_VERSION
+from mtg_compiler.version import ENGINE_VERSION, schema_version_for
 import json
 from pathlib import Path
 
@@ -15,6 +15,10 @@ SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding=
 CAPS = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 MV = "Exile target creature with mana value 3 or less."
 
+# The DSL stamp the live pipeline actually compiles against (derived from the
+# same schema file compile_one() below uses), not a hardcoded guess.
+LIVE_DSL = schema_version_for(SCHEMA)
+
 
 def _card(text, type_line="Instant", name="Audit Probe"):
     return {"oracle_id": "audit-" + name.lower().replace(" ", "-"), "name": name, "mana_cost": "{2}{W}",
@@ -26,6 +30,8 @@ def _status(text, **kw):
     return compile_one(_card(text, **kw), SCHEMA, CAPS)
 
 
+# Deeper, compile-level tests for the two patterns that had them before this
+# slice (kept: they exercise the full pipeline, not just the regex).
 @pytest.mark.parametrize("text", [MV, "Return target creature with mana value 3 or less.",
                                   "Exile target creature to its owner's hand."])
 def test_p021_rejects_clauses_it_cannot_carry(text):
@@ -48,38 +54,146 @@ def test_p019_flying_still_compiles():
     assert c["spell"]["effects"][0]["keywords"] == ["flying"]
 
 
-# C8 (owed test): every pattern in patterns.PATTERNS must have a dedicated
-# negative (must-not-match) test above, or be named here. This allowlist may
-# only SHRINK -- a pattern added to PATTERNS must ship with its own negative
-# case, never be added to this set. Current size (reported in reports/): 26.
-PATTERNS_WITHOUT_NEGATIVE_CASE = {
-    "P001_land_mana", "P002_draw_spell", "P003_destroy", "P004_counter",
-    "P005_gainlife_spell", "P006_etb_draw", "P007_dies_draw", "P008_leaves_draw",
-    "P009_attacks_draw", "P010_dealsdamage_draw", "P011_upkeep_gain",
-    "P012_endstep_draw", "P013_draw_gain", "P014_anthem", "P015_intervening_controls",
-    "P016_delayed_endstep", "P017_lose_life_opponents", "P018_damage_spell",
-    "P020_counters", "P022_modal", "P023_until_eot_team", "P024_anthem_yours",
-    "P025_destroy_all", "P026_commander_trigger", "P027_replacement_dies_exile",
-    "P028_exile_target_creature",
+# C8 (owed test, C8 ruling 2026-11-26-b15944c): every pattern in
+# patterns.PATTERNS maps to at least one negative (must-not-match) case --
+# real-Magic-style wording that shares the pattern's key words but means
+# something the pattern cannot carry. The covered set is DERIVED from this
+# table's keys (test_every_pattern_has_a_negative_case below), so there is no
+# separate hand-written allowlist to fall out of sync. P019/P021's sentences
+# here are the same ones exercised at compile level above (folded in, not
+# duplicated effort) -- the compile-level tests additionally prove *what*
+# happens to them (residue -> unparseable); this table only proves this
+# pattern's regex does not also claim them.
+NEGATIVE_CASES: dict[str, list[str]] = {
+    "P001_land_mana": [
+        # Command Tower-style filter land: shares "{T}: Add" but names no
+        # single WUBRGC letter.
+        "{T}: Add one mana of any color.",
+    ],
+    "P002_draw_spell": [
+        # Tormenting Voice-style loot: shares "Draw two cards" but the
+        # pattern has no slot for a forced discard.
+        "Draw two cards, then discard a card.",
+    ],
+    "P003_destroy": [
+        "Destroy target creature. Its controller creates a 1/1 colorless Eldrazi Spawn creature token.",
+    ],
+    "P004_counter": [
+        # Mana Leak.
+        "Counter target spell unless its controller pays {3}.",
+    ],
+    "P005_gainlife_spell": [
+        "You gain 3 life and draw a card.",
+    ],
+    "P006_etb_draw": [
+        "When ~ enters the battlefield, draw a card if you control three or more artifacts.",
+    ],
+    "P007_dies_draw": [
+        "When ~ dies, draw a card unless its controller pays {2}.",
+    ],
+    "P008_leaves_draw": [
+        "When ~ leaves the battlefield, draw a card for each creature card in your graveyard.",
+    ],
+    "P009_attacks_draw": [
+        "Whenever ~ attacks, draw a card and you lose 1 life.",
+    ],
+    "P010_dealsdamage_draw": [
+        # Bloodhall Priest-style: narrower recipient ("to a player") than
+        # the pattern's bare "deals damage,".
+        "Whenever ~ deals damage to a player, draw a card.",
+    ],
+    "P011_upkeep_gain": [
+        "At the beginning of your upkeep, you gain 1 life for each Cleric you control.",
+    ],
+    "P012_endstep_draw": [
+        "At the beginning of each end step, draw a card if you have no cards in hand.",
+    ],
+    "P013_draw_gain": [
+        "Whenever you draw a card, you gain 1 life and your opponent loses 1 life.",
+    ],
+    "P014_anthem": [
+        # Tribal anthem (this repo's own Dain deck is Dwarves): restricted
+        # to a subtype, not "Other creatures you control".
+        "Other Dwarves you control get +1/+1.",
+    ],
+    "P015_intervening_controls": [
+        # A count ("two or more") where the pattern only has "a/an <type>".
+        "When ~ enters the battlefield, if you control two or more Clerics, draw a card.",
+    ],
+    "P016_delayed_endstep": [
+        "Whenever ~ attacks, you may draw a card at the beginning of the next end step.",
+    ],
+    "P017_lose_life_opponents": [
+        "Each opponent loses 1 life and you gain 1 life.",
+    ],
+    "P018_damage_spell": [
+        # Arc Lightning/Electrickery-style divided damage: a wholly
+        # different target shape than "to any target|target creature|...".
+        "~ deals 3 damage divided as you choose among any number of target creatures.",
+    ],
+    "P019_token": [
+        "Create a 1/1 Goblin creature token with haste.",
+        "Create a 1/1 Goblin creature token with flying and haste.",
+        "Create a 1/1 Goblin creature token with vigilance.",
+    ],
+    "P020_counters": [
+        "Put a +1/+1 counter on each creature you control.",
+    ],
+    "P021_movezone": [
+        MV,
+        "Return target creature with mana value 3 or less.",
+        "Exile target creature to its owner's hand.",
+        "Return target creature to its owner's hand unless its controller pays {2}.",
+    ],
+    "P022_modal": [
+        # "You may choose one --" doesn't even start with "Choose".
+        "You may choose one —",
+    ],
+    "P023_until_eot_team": [
+        "Creatures you control get +1/+1 and gain trample until end of turn.",
+    ],
+    "P024_anthem_yours": [
+        "Creatures you control get +1/+1 as long as you control a Dwarf.",
+    ],
+    "P025_destroy_all": [
+        "Destroy all creatures. They can't be regenerated.",
+    ],
+    "P026_commander_trigger": [
+        "When ~ enters the battlefield, if you control your commander, draw a card for each opponent.",
+    ],
+    "P027_replacement_dies_exile": [
+        "If ~ would die, exile it instead and you gain 1 life.",
+    ],
+    "P028_exile_target_creature": [
+        "Exile target creature to its owner's hand.",
+        "Exile target creature with mana value 3 or less.",
+    ],
 }
 
-# Patterns covered by a dedicated negative-case test elsewhere in this file.
-_PATTERNS_WITH_NEGATIVE_CASE = {"P021_movezone", "P019_token"}
 
-
-def test_every_pattern_has_a_negative_case_or_is_allowlisted():
-    """C8 (owed test): loops over every pattern in patterns.PATTERNS and
-    checks each one has a negative (must-not-match) case -- either a
-    dedicated test in this file, or an explicit entry in the allowlist
-    above. The allowlist may only shrink, never grow: a new pattern must
-    ship with its own negative case, not be added here."""
+def test_every_pattern_has_a_negative_case():
+    """C8 (owed test): the set of patterns covered by NEGATIVE_CASES must
+    exactly equal patterns.PATTERNS -- no hand-written allowlist to fall out
+    of sync. A pattern added to PATTERNS without an entry here fails this;
+    so does removing a pattern's entry without removing the pattern."""
     all_ids = {p["id"] for p in patterns.PATTERNS}
-    assert PATTERNS_WITHOUT_NEGATIVE_CASE | _PATTERNS_WITH_NEGATIVE_CASE == all_ids, (
-        "pattern set changed: give the new/removed pattern a negative case, "
-        "or update PATTERNS_WITHOUT_NEGATIVE_CASE (shrink only)"
+    assert set(NEGATIVE_CASES.keys()) == all_ids, (
+        "pattern set and NEGATIVE_CASES diverged -- give the new pattern a "
+        "negative case, or remove the stale entry"
     )
-    assert PATTERNS_WITHOUT_NEGATIVE_CASE.isdisjoint(_PATTERNS_WITH_NEGATIVE_CASE)
-    assert len(PATTERNS_WITHOUT_NEGATIVE_CASE) <= 26, (
-        "allowlist grew -- a pattern without a negative case was added; "
-        "it must ship with one instead of being allowlisted"
+
+
+_CASES = [(pid, text) for pid, texts in NEGATIVE_CASES.items() for text in texts]
+
+
+@pytest.mark.parametrize("pattern_id,text", _CASES, ids=[f"{pid}:{t[:40]!r}" for pid, t in _CASES])
+def test_negative_case_is_not_claimed_by_its_pattern(pattern_id, text):
+    """Each near-miss sentence must not be matched by the pattern it is a
+    near miss for: match_pattern() must return no pattern at all, or a
+    different pattern's id. Run at the live DSL stamp, same as the pipeline."""
+    pat, _m = match_pattern(text, dsl=LIVE_DSL)
+    got = pat["id"] if pat is not None else None
+    assert got != pattern_id, (
+        f"{pattern_id} over-matches its own negative case {text!r} "
+        f"(matched {got!r}) -- narrow the pattern's regex"
     )
