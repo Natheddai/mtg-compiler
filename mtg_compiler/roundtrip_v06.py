@@ -456,10 +456,14 @@ class Vocabulary:
 _SELF_REF = re.compile(r"\b[Tt]his (creature|land|artifact|enchantment|permanent|spell|card|Equipment|Aura)\b")
 
 
-def oracle_clean(text: str, name: str, normalize: dict | None = None) -> str:
+def _legendary(type_line: str) -> bool:
+    return "Legendary" in type_line.partition("—")[0].split()
+
+
+def oracle_clean(text: str, name: str, normalize: dict | None = None, type_line: str = "") -> str:
     """Reminder text dropped, the card's own name and "this creature"-style
     self-references (current Oracle templating) replaced by ~."""
-    t = _SELF_REF.sub("~", substitute_tilde(strip_reminder_text(text), name))
+    t = _SELF_REF.sub("~", substitute_tilde(strip_reminder_text(text), name, _legendary(type_line)))
     for a, b in (normalize or {}).items():
         t = t.replace(a, b)
     return t
@@ -557,10 +561,10 @@ HARD_PHRASES = {
 }
 
 
-def roundtrip(card: dict, oracle_text: str, vocab: Vocabulary) -> dict:
+def roundtrip(card: dict, oracle_text: str, vocab: Vocabulary, type_line: str = "") -> dict:
     """{rendered, hard: [..], soft: [..], perCardFallback: bool}."""
     name = card.get("name", "~")
-    text = oracle_clean(oracle_text, name, vocab.normalize)
+    text = oracle_clean(oracle_text, name, vocab.normalize, type_line)
     hard: list[str] = []
     units: list[tuple[str, dict, str]] = []  # (rendered, body, label)
     keyword_units: list[str] = [str(k) for k in card.get("keywords", [])]

@@ -71,7 +71,7 @@ def _oracle_text(row: dict, index: dict) -> str:
     ref = index.get(row["oracleId"])
     if ref is None:
         raise SystemExit(f"{row['oracleId']} is not in the oracle data")
-    return oracle_clean(ref["oracleText"], ref["name"])
+    return oracle_clean(ref["oracleText"], ref["name"], type_line=ref["typeLine"])
 
 
 def _oracle_paths(paths) -> list[str]:

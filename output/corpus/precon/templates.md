@@ -1,6 +1,6 @@
 # Corpus blocker templates
 
-637 unparseable cards, 1047 distinct sentence templates; top 40 by distinct cards. A card counts once per template. `only` = cards for which this is the only remaining template (a lower bound on what fixing it unlocks; a card may also hit an engine or validation check afterwards).
+637 unparseable cards, 1046 distinct sentence templates; top 40 by distinct cards. A card counts once per template. `only` = cards for which this is the only remaining template (a lower bound on what fixing it unlocks; a card may also hit an engine or validation check afterwards).
 
 Template: card name -> CARDNAME, digits -> N, mana symbols -> {M} ({T}, {Q}, {X} kept), lower-cased, reminder text dropped. Class: parser = schema has the node, only a pattern is missing; schema = no DSL node (C2); engine = node exists, engine rejects; ? = not verified.
 

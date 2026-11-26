@@ -182,7 +182,7 @@ class Judge:
         if not v.supported:
             return fail("oracle", f"unsupported ({v.cause}): causes {list(v.causes)}", status="unsupported")
         # 4. round-trip
-        rt = roundtrip(card, ref["oracleText"], self.vocab)
+        rt = roundtrip(card, ref["oracleText"], self.vocab, ref["typeLine"])
         row["rendered"], row["perCardFallback"] = rt["rendered"], rt["perCardFallback"]
         row["notes"] = [f"round-trip review: {s}" for s in rt["soft"]]
         if rt["hard"]:
@@ -396,7 +396,7 @@ def render_sample(batch, rows, index, always, random_part, escalated, suspended)
                 f"Prompt version: `{r['promptVersion']}`.", ""]
         if r["notes"]:
             out += ["Notes: " + "; ".join(r["notes"]), ""]
-        out += ["Oracle text:", "", "```text", oracle_clean(ref["oracleText"], ref["name"]), "```", "",
+        out += ["Oracle text:", "", "```text", oracle_clean(ref["oracleText"], ref["name"], type_line=ref["typeLine"]), "```", "",
                 "Rendered DSL:", "", "```text", r["rendered"] or "", "```", "",
                 "JSON:", "", "```json", json.dumps(r["_card"], indent=2, sort_keys=True, ensure_ascii=False), "```", ""]
     if len(always) > SAMPLE_CAP:

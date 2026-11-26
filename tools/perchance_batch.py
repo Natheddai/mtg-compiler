@@ -440,8 +440,8 @@ def _spell_ok(lines: list[str], manifest: dict) -> bool:
         n in sk["effectsImplemented"] and (n, t) in triples for n, t in effs)
 
 
-def _lines(text: str, name: str, manifest: dict, vocab: Vocabulary) -> list[str]:
-    return [ln.strip() for ln in oracle_clean(text, name, vocab.normalize).split("\n") if ln.strip()]
+def _lines(text: str, name: str, manifest: dict, vocab: Vocabulary, type_line: str = "") -> list[str]:
+    return [ln.strip() for ln in oracle_clean(text, name, vocab.normalize, type_line).split("\n") if ln.strip()]
 
 
 def types_ok(type_line: str, manifest: dict) -> bool:
@@ -480,7 +480,7 @@ def types_ok(type_line: str, manifest: dict) -> bool:
 def _analyse(text: str, name: str, type_line: str, manifest: dict) -> list[str | None]:
     vocab = Vocabulary(manifest)
     spell = any(t in type_line.lower() for t in ("instant", "sorcery"))
-    lines = _lines(text, name, manifest, vocab)
+    lines = _lines(text, name, manifest, vocab, type_line)
     if not types_ok(type_line, manifest):
         return [None] * len(lines)
     kinds = [_line_kind(ln, spell, manifest, vocab) for ln in lines]
