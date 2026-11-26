@@ -678,8 +678,8 @@ def test_one_or_more_in_one_side_only_is_a_hard_mismatch():
 
 
 def test_a_plural_the_renderer_cannot_spell_is_unrenderable_not_guessed():
-    c = _watch_card({**_WATCH, "subtypes": ["Dwarf"]}, one_or_more=True)      # "Dwarves": no plural table, no guess
-    r = rt.roundtrip(c, "Whenever one or more other Dwarves you control die, draw a card.", _VOCAB)
+    c = _watch_card({"of": "permanent", "controller": "you", "subtypes": ["Nautilus"]}, one_or_more=True)   # no table plural for it: no guess
+    r = rt.roundtrip(c, "Whenever one or more other Nautiluses you control die, draw a card.", _VOCAB)
     assert r["hard"] and r["hard"][0].startswith("unrenderable"), r
 
 
@@ -752,9 +752,11 @@ def test_a_one_or_more_trigger_still_refuses_a_self_or_host_source():
             rt.render_ability(_trig("attacks", src, oneOrMore=True))
 
 
-def test_one_or_more_of_a_subtype_stays_unrenderable_there_is_no_plural_table():
+def test_one_or_more_of_a_subtype_renders_the_table_plural_and_is_unrenderable_without_one():
+    assert rt.render_ability(_trig("attacks", {"of": "permanent", "controller": "you", "subtypes": ["Dwarf"]}, oneOrMore=True)) \
+        .startswith("whenever one or more Dwarves you control attack, ")
     with pytest.raises(rt.Unrenderable):
-        rt.render_ability(_trig("attacks", {"of": "permanent", "controller": "you", "subtypes": ["Dwarf"]}, oneOrMore=True))
+        rt.render_ability(_trig("attacks", {"of": "permanent", "controller": "you", "subtypes": ["Nautilus"]}, oneOrMore=True))
 
 
 @pytest.mark.parametrize("ability,text", [
