@@ -34,13 +34,17 @@ Reviewer reads GitHub (repo, CI, `reports/`). Chat message after a slice:
    deals combat damage [to a player | an opponent]", "whenever ~ deals combat damage [to a player | an opponent]" and
    "whenever ~ enters or attacks" (two abilities; the round-trip pairs the one line with both). Each field is gated on
    `watcherSource.fields`, its position and its value. Blocked on purpose: `with <keyword>` (no keyword field; named
-   `trigger:watcher keyword`), a recipient that no `damageRecipient` word spells, "one or more <subtype>s" (the
-   round-trip has no plural table; named `trigger:watcher subtypes plural`), a host that is not dies/attacks/combat
+   `trigger:watcher keyword`), a recipient that no `damageRecipient` word spells, "one or more <subtype>s" when
+   `mtg_compiler/plurals.py` cannot spell the plural (named `trigger:watcher subtypes plural`), a host that is not dies/attacks/combat
    damage. Worked example 5 in `PERCHANCE_JOB.md` is a fictional card in `tests/fixtures/oracle_job_watcher.json`.
-4b. **Short-name self-references.** Oracle text calls a legendary card by the part of its name before the comma;
-   `substitute_tilde` substitutes only the full name, so those lines are never recognised. The ranking names this
-   `name:short-reference` (13 cards, 2 of them otherwise one blocker away). Changing the substitution is a ruling,
-   not a tool change.
+4b. **Short-name self-references (ruling 2026-11-25).** `substitute_tilde(text, name, legendary)` also replaces the part
+   of a legendary card's name before the comma ("Dwalin"), case-sensitively, not inside double quotes, not as part of a
+   longer word and not before a capitalised word (read as another card's name). A non-legendary comma name stays
+   literal. Not covered: legendary names whose short form has no comma (Dáin Ironfoot, Dáin of the Ancient Halls).
+4c. **Subtype plurals (ruling 2026-11-25).** `mtg_compiler/plurals.py`: "+s" where the ending is safe, an explicit
+   `IRREGULAR` list (every key a manifest subtype, each tested), nothing else. The round-trip renders only the table's
+   plural and the batch parser accepts only it ("Dwarfs" is not recognised). A subtype with no plural is the named
+   blocker `trigger:watcher subtypes plural`; add it to `IRREGULAR` with a test, never guess.
 5. **Engine verdicts file.** `schema/oracle/verdicts-random-2000.jsonl` is the engine's own sample; it does not
    match our generated 2000 files by index (1556 of 2000 rows differ at 0.3.3 already), so no cross-check is
    possible from this pack alone.
