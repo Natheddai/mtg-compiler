@@ -111,8 +111,8 @@ def test_committed_outputs_match_a_fresh_run():
 
 
 def test_an_unimplemented_entry_condition_is_not_accepted_as_compiler_only():
-    # ManifestOracle passes `replacement` bodies through unchecked, so it alone would accept this. The
-    # manifest's entryReplacements table does not list `opponents` (and the real checker rejects it).
+    # The manifest's entryReplacements table does not list `opponents` (and the real checker rejects it).
+    # The triage tool has no check of its own: the reason is ManifestOracle's (O-11).
     witness = {"id": "w", "oracleId": "w", "name": "W", "types": ["Land"], "abilities": [
         {"kind": "replacement", "replaces": {"event": "entersBattlefield", "scope": "self"},
          "instead": {"node": "enterTapped"}, "duration": "indefinite",
@@ -120,5 +120,5 @@ def test_an_unimplemented_entry_condition_is_not_accepted_as_compiler_only():
     bad = {"capabilities": {"c": {"class": "compiler-only", "manifest": ["entryReplacements.unless"],
                                   "readme": "Engine 0.3.10 slice C1", "witness": witness}},
            "phrases": {}}
-    with pytest.raises(TriageError, match="entry condition 'opponents'"):
+    with pytest.raises(TriageError, match="rejected.*condition 'opponents' is not in entryReplacements"):
         check_capabilities(bad, MANIFEST, SCHEMA, README)

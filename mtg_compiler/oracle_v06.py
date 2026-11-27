@@ -74,6 +74,8 @@ class Result:
     supported: bool
     cause: str | None
     causes: tuple[str, ...] = field(default_factory=tuple)
+    # Named reasons, today only from the replacement check. Not part of as_dict: the C# comparison is on causes.
+    details: tuple[str, ...] = field(default_factory=tuple)
 
     def as_dict(self) -> dict:
         return {"supported": self.supported, "cause": self.cause, "causes": list(self.causes)}
@@ -214,6 +216,7 @@ class ManifestOracle:
         stamped ``dsl`` (only ``since`` entries depend on it)."""
         dsl_tuple(str(dsl))  # a malformed stamp raises, never defaults
         self.bad = []
+        self.details: list[str] = []
         self.last_word = None
         self.dsl = str(dsl)
         self._card(card)
@@ -221,7 +224,7 @@ class ManifestOracle:
             return Result(True, None, ())
         rank = {c: i for i, c in reversed(list(enumerate(self.ranks)))}
         top = min(self.bad, key=lambda c: rank.get(c, -1))  # IndexOf: -1 sorts first
-        return Result(False, top, tuple(self.bad))
+        return Result(False, top, tuple(self.bad), tuple(self.details))
 
     def check_json(self, text: str, dsl: str = ORACLE_DSL) -> Result:
         return self.check(loads_strict(text), dsl)
@@ -384,11 +387,131 @@ class ManifestOracle:
         if not _flag(spec, "supported"):
             self._bad("Unimplemented")
             return
+        if kind == "replacement":
+            self._replacement(a)
         if _flag(spec, "passthrough"):
             return
         self._body(a, kind)
         if kind == "keyword" and depth == 0:
             self._expand(a)
+
+    # ------------------------------------------------------------ replacements (O-11)
+    # The manifest marks replacement bodies `passthrough` (no v06 field list), but it declares them in
+    # top-level tables. Only what those tables list is checked (C3): per-node params other than the entry
+    # nodes', and `while` on non-entry replacements, have no table and are not judged.
+    def _reject(self, cause: str, why: str) -> None:
+        self._bad(cause)
+        self.details.append(why)
+
+    def _replacement(self, a) -> None:
+        replaces, instead = a.get("replaces"), a.get("instead")
+        for name, val in (("replaces", replaces), ("instead", instead)):
+            if _kind(val) != "Object":
+                self._reject("Structure", f"replacement: {name} is missing or not an object")
+                return
+        event, node = _str(replaces, "event"), _str(instead, "node")
+        if event not in _get(self.M, "replacesEvents"):
+            self._reject("Vocabulary", f"replacement: event {event!r} is not in replacesEvents")
+            return
+        if node not in _get(self.M, "insteadNodes"):
+            self._reject("Vocabulary", f"replacement: node {node!r} is not in insteadNodes")
+            return
+        modes = _get(self.M, "insteadPairings").get(node, {}).get(event)
+        if modes is None:
+            self._reject("Unimplemented", f"replacement: {node!r} on {event!r} is not in insteadPairings")
+            return
+        if "mode" in instead and instead["mode"] not in modes:
+            self._reject("Unimplemented", f"replacement: mode {instead['mode']!r} is not listed for "
+                                          f"{node!r} on {event!r}")
+        if "target" in instead and instead["target"] not in _get(self.M, "insteadTargets"):
+            self._reject("Unimplemented", f"replacement: target {instead['target']!r} is not in insteadTargets")
+        if "damageScope" in replaces and replaces["damageScope"] not in _get(self.M, "damageScopes"):
+            self._reject("Vocabulary", f"replacement: damageScope {replaces['damageScope']!r} is not in damageScopes")
+        if a.get("duration") not in _get(self.M, "durations"):
+            self._reject("Vocabulary", f"replacement: duration {a.get('duration')!r} is not in durations")
+        entry = _prop(self.M, "entryReplacements")
+        if entry is not _MISSING and event == _str(entry, "event"):
+            self._entry_replacement(a, replaces, instead, node, entry)
+        elif "unless" in a:
+            self._reject("Unimplemented", "replacement: 'unless' is declared for entry replacements only")
+
+    def _entry_replacement(self, a, replaces, instead, node, table) -> None:
+        if not self._in_version(table):
+            self._reject("Vocabulary", f"replacement: entry replacements need a {_str(table, 'since')} stamp")
+        if node not in _get(table, "nodes"):
+            self._reject("Unimplemented", f"replacement: node {node!r} is not in entryReplacements.nodes")
+        if replaces.get("scope") not in _get(table, "scopes"):
+            self._reject("Unimplemented", f"replacement: scope {replaces.get('scope')!r} is not in "
+                                          "entryReplacements.scopes")
+        for key in replaces:
+            if key not in ("event", "scope"):
+                self._reject("Unimplemented", f"replacement: entry replaces key {key!r} is not declared")
+        if a.get("duration") not in _get(table, "durations"):
+            self._reject("Unimplemented", f"replacement: duration {a.get('duration')!r} is not in "
+                                          "entryReplacements.durations")
+        if "while" in a:
+            self._reject("Unimplemented", "replacement: 'while' is not declared for entry replacements")
+        if node == "enterWithCounters":
+            if instead.get("kind") not in _get(table, "counterKinds"):
+                self._reject("Vocabulary", f"replacement: counter kind {instead.get('kind')!r} is not in "
+                                           "entryReplacements.counterKinds")
+            amount = instead.get("amount")
+            if not _is_int32(amount):
+                self._reject("Unimplemented", "replacement: only a fixed integer amount is declared (amountKinds)")
+            elif amount < 1:
+                self._reject("Parameter", "replacement: amount must be at least 1")
+        if "unless" in a:
+            self._unless(a["unless"], _get(table, "unless"))
+
+    def _unless(self, cond, table) -> None:
+        where = "replacement unless"
+        if _kind(cond) != "Object":
+            self._reject("Structure", f"{where}: a condition must be an object")
+            return
+        name = _str(cond, "condition")
+        if name not in _get(table, "conditions"):
+            self._reject("Vocabulary", f"{where}: condition {name!r} is not in entryReplacements.unless.conditions")
+            return
+        keys = {"controls": ("condition", "selector", "atLeast")}.get(name, ("condition", "of"))
+        for key in cond:
+            if key not in keys:
+                self._reject("Structure", f"{where}: key {key!r} does not belong to condition {name!r}")
+        if name == "any":
+            parts = cond.get("of")
+            if _kind(parts) != "Array":
+                self._reject("Structure", f"{where}: 'any' needs a list in 'of'")
+            elif not parts:
+                self._reject("Parameter", f"{where}: 'any' needs at least one condition")
+            else:
+                for part in parts:
+                    self._unless(part, table)
+        elif name == "not":
+            self._unless(cond.get("of"), table)
+        else:
+            if "atLeast" in cond:
+                if not _is_int32(cond["atLeast"]):
+                    self._reject("Structure", f"{where}: atLeast must be an integer")
+                elif cond["atLeast"] < 1:
+                    self._reject("Parameter", f"{where}: atLeast must be at least 1")
+            self._unless_selector(cond.get("selector"), table)
+
+    def _unless_selector(self, sel, table) -> None:
+        where = "replacement unless"
+        if _kind(sel) != "Object":
+            self._reject("Structure", f"{where}: 'controls' needs a selector object")
+            return
+        extra = [k for k in sel if k not in _get(table, "selectorFields")]
+        for key in extra:
+            self._reject("Unimplemented", f"{where}: selector field {key!r} is not in "
+                                          "entryReplacements.unless.selectorFields")
+        if sel.get("of") not in _get(table, "selectorOf"):
+            self._reject("Unimplemented", f"{where}: selector of {sel.get('of')!r} is not in "
+                                          "entryReplacements.unless.selectorOf")
+        elif not extra:
+            before = len(self.bad)
+            self._selector(sel, "conditionObject")      # field types and values, from v06.selector
+            if len(self.bad) != before:
+                self.details.append(f"{where}: selector rejected by v06.selector")
 
     def _body(self, obj, kind: str) -> None:
         spec = _get(_get(self.V, "abilityKinds"), kind)
