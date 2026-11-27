@@ -23,6 +23,7 @@ from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.oracle_v06 import ManifestOracle  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 from deck_report import build_report, compile_card, judge_card  # noqa: E402
+from mtg_compiler.normalize import stripped_cost_text  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
@@ -125,3 +126,56 @@ def test_a_card_the_compiler_believes_supported_gets_a_real_checker_verdict():
     assert rec["compilerVerdict"] == "supported"
     assert rec["checkerVerdict"] in ("pass", "unsupported", "fail")  # a real verdict, never "skipped"
     assert rec["fullySupported"] == (rec["checkerVerdict"] == "pass")
+
+
+# Ruling 2026-11-27-a81c4fc item 0: a basic-typed land prints its mana only as reminder text (CR 305.6),
+# which normalisation removes, and the 0.3.11 manifest declares no intrinsic land mana. Real oracle text.
+@pytest.mark.parametrize("name", ["Plateau", "Radiant Summit", "Cinder Glade", "Forest"])
+def test_basic_typed_land_without_explicit_mana_ability_is_not_compiled(name):
+    assert BY_NAME[name]["oracle_text"].startswith("({T}: Add ")
+    card, residue = compile_card(BY_NAME[name], "0.12", MANIFEST)
+    assert card is None
+    assert "needs intrinsic mana, CR 305.6" in residue
+
+
+def test_basic_typed_land_with_an_explicit_mana_ability_is_not_blocked():
+    scry = dict(BY_NAME["Plateau"], oracle_text="{T}: Add {W}.")
+    card, residue = compile_card(scry, "0.12", MANIFEST)
+    assert residue == [] and card is not None
+
+
+def test_a_land_without_a_basic_land_type_needs_no_intrinsic_mana():
+    card, residue = compile_card(BY_NAME["Command Tower"], "0.12", MANIFEST)
+    assert residue == [] and card is not None
+
+
+def test_a_quoted_mana_ability_is_not_the_lands_own():
+    scry = dict(BY_NAME["Plateau"], oracle_text='Creatures you control have "{T}: Add {G}."')
+    _card, residue = compile_card(scry, "0.12", MANIFEST)
+    assert "needs intrinsic mana, CR 305.6" in residue
+
+
+def test_residue_phrases_are_not_repeated():
+    # parse_text reports a sentence in both `residue` and `missing[].oraclePhrase`.
+    for name in ("Lightning Greaves", "Blade of Selves", "Rampant Growth", "Chain Reaction"):
+        _card, residue = compile_card(BY_NAME[name], "0.12", MANIFEST)
+        assert residue and len(residue) == len(set(residue)), (name, residue)
+
+
+def test_stripped_cost_reminder_text_is_flagged():
+    oracle = ManifestOracle(MANIFEST)
+    rec = judge_card("Plateau", BY_NAME["Plateau"], oracle, SCHEMA, "0.12", False, MANIFEST)
+    assert rec["strippedCostText"] == ["({T}: Add {R} or {W}.)"]
+    rec = judge_card("Command Tower", BY_NAME["Command Tower"], oracle, SCHEMA, "0.12", False, MANIFEST)
+    assert rec["strippedCostText"] == []
+
+
+@pytest.mark.parametrize("text,flagged", [
+    ("({T}: Add {G}.)", True),
+    ("Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)", True),
+    ("Cycling (Pay 2 life, Sacrifice this: Draw a card.)", True),
+    ("Flying (This creature can't be blocked except by creatures with flying or reach.)", False),
+    ("Scry 1. (Look at the top card of your library.)", False),
+])
+def test_stripped_cost_text_detector(text, flagged):
+    assert bool(stripped_cost_text(text)) is flagged

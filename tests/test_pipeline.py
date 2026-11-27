@@ -422,3 +422,18 @@ def test_compiler_error_is_per_card_and_fails_the_run(tmp_path, monkeypatch, cap
     assert cov["overall"]["compiler-error"] == 1
     assert cov["overall"]["compiled"] == committed["overall"]["compiled"] - 1
     assert "- compiler-error: 1" in (out / "report.md").read_text(encoding="utf-8")
+
+
+def test_basic_typed_land_with_only_reminder_mana_is_unsupported_in_the_live_pipeline():
+    # Ruling 2026-11-27-a81c4fc item 0 (CR 305.6). Real Plateau text. No card file may be written:
+    # a Plateau with no mana ability would be a partial card (C4).
+    from mtg_compiler.pipeline import compile_one
+    schema = json.loads((Path(__file__).resolve().parents[1] / "schema" / "card-dsl.v0.5.json")
+                        .read_text(encoding="utf-8"))
+    scry = {"oracle_id": "t-plateau", "name": "Plateau", "mana_cost": "", "type_line": "Land — Mountain Plains",
+            "oracle_text": "({T}: Add {R} or {W}.)", "color_identity": ["R", "W"], "layout": "normal",
+            "set": "tst", "set_type": "expansion", "games": ["paper"]}
+    rec = compile_one(scry, schema, None)
+    assert rec["status"] == "compiled-but-engine-unsupported"
+    assert rec["reasons"] == ["needs intrinsic mana, CR 305.6"]
+    assert rec["card"] is None

@@ -10,7 +10,8 @@
       "residue": [
         "This land enters tapped unless you control a basic land.",
         "{3}{W}, {T}: Put a +1/+1 counter on each creature you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Aerial Responder": {
       "checkerReport": {
@@ -29,7 +30,8 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Aerial Responder",
-      "residue": []
+      "residue": [],
+      "strippedCostText": []
     },
     "Ancient Den": {
       "checkerReport": null,
@@ -38,7 +40,8 @@
       "compilerVerdict": "unsupported",
       "fullySupported": false,
       "name": "Ancient Den",
-      "residue": []
+      "residue": [],
+      "strippedCostText": []
     },
     "Anger": {
       "checkerReport": null,
@@ -49,7 +52,8 @@
       "name": "Anger",
       "residue": [
         "As long as this card is in your graveyard and you control a Mountain, creatures you control have haste."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Apostle's Blessing": {
       "checkerReport": null,
@@ -59,9 +63,9 @@
       "fullySupported": false,
       "name": "Apostle's Blessing",
       "residue": [
-        "Target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.",
         "Target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Arcane Encyclopedia": {
       "checkerReport": null,
@@ -72,7 +76,8 @@
       "name": "Arcane Encyclopedia",
       "residue": [
         "{3}, {T}: Draw a card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Arcane Signet": {
       "checkerReport": {
@@ -91,7 +96,8 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Arcane Signet",
-      "residue": []
+      "residue": [],
+      "strippedCostText": []
     },
     "Arena of Glory": {
       "checkerReport": null,
@@ -104,7 +110,8 @@
         "This land enters tapped unless you control a Mountain.",
         "{R}, {T}, Exert this land: Add {R}{R}.",
         "If any of that mana is spent on a creature spell, it gains haste until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Argentum Armor": {
       "checkerReport": null,
@@ -115,7 +122,8 @@
       "name": "Argentum Armor",
       "residue": [
         "Whenever equipped creature attacks, destroy target permanent."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Arid Mesa": {
       "checkerReport": null,
@@ -125,9 +133,9 @@
       "fullySupported": false,
       "name": "Arid Mesa",
       "residue": [
-        "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle.",
         "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Atarka, World Render": {
       "checkerReport": null,
@@ -138,7 +146,8 @@
       "name": "Atarka, World Render",
       "residue": [
         "Whenever a Dragon you control attacks, it gains double strike until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Authority of the Consuls": {
       "checkerReport": null,
@@ -150,7 +159,8 @@
       "residue": [
         "Creatures your opponents control enter tapped.",
         "Whenever a creature an opponent controls enters, you gain 1 life."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Balin, Loremaster": {
       "checkerReport": null,
@@ -163,11 +173,9 @@
         "Storied.",
         "Whenever ~ or another Dwarf you control enters, you may discard your hand.",
         "Draw X cards, where X is the number of cards discarded this way.",
-        "If you have an enduring story, ~ deals X damage to each opponent.",
-        "Whenever ~ or another Dwarf you control enters, you may discard your hand.",
-        "Draw X cards, where X is the number of cards discarded this way.",
         "If you have an enduring story, ~ deals X damage to each opponent."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Banishing Light": {
       "checkerReport": null,
@@ -178,7 +186,8 @@
       "name": "Banishing Light",
       "residue": [
         "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Barbarian Class": {
       "checkerReport": null,
@@ -192,9 +201,9 @@
         "{1}{R}: Level 2.",
         "Whenever you roll one or more dice, target creature you control gets +2/+0 and gains menace until end of turn.",
         "{2}{R}: Level 3.",
-        "Creatures you control have haste.",
-        "If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll."
-      ]
+        "Creatures you control have haste."
+      ],
+      "strippedCostText": []
     },
     "Basilisk Collar": {
       "checkerReport": {
@@ -213,7 +222,10 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Basilisk Collar",
-      "residue": []
+      "residue": [],
+      "strippedCostText": [
+        "({2}: Attach to target creature you control. Equip only as a sorcery.)"
+      ]
     },
     "Beast Within": {
       "checkerReport": null,
@@ -225,7 +237,8 @@
       "residue": [
         "Destroy target permanent.",
         "Its controller creates a 3/3 green Beast creature token."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Bifur, Melodic Rider": {
       "checkerReport": null,
@@ -238,7 +251,8 @@
         "Storied.",
         "Whenever ~ enters or attacks, put a +1/+1 counter on target creature.",
         "As long as you have an enduring story, if a triggered ability of a Dwarf you control triggers, that ability triggers an additional time."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Big Score": {
       "checkerReport": null,
@@ -249,8 +263,10 @@
       "name": "Big Score",
       "residue": [
         "As an additional cost to cast this spell, discard a card.",
-        "Draw two cards and create two Treasure tokens.",
-        "As an additional cost to cast this spell, discard a card."
+        "Draw two cards and create two Treasure tokens."
+      ],
+      "strippedCostText": [
+        "(They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
       ]
     },
     "Bilbo's Ring": {
@@ -264,6 +280,10 @@
         "During your turn, equipped creature has hexproof and can't be blocked.",
         "Whenever equipped creature attacks alone, you draw a card and you lose 1 life.",
         "Equip Halfling {1}."
+      ],
+      "strippedCostText": [
+        "({1}: Attach to target Halfling you control. Equip only as a sorcery.)",
+        "({4}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Blackblade Reforged": {
@@ -276,7 +296,8 @@
       "residue": [
         "Equipped creature gets +1/+1 for each land you control.",
         "Equip legendary creature {3}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Blacksmith's Skill": {
       "checkerReport": null,
@@ -288,7 +309,8 @@
       "residue": [
         "Target permanent gains hexproof and indestructible until end of turn.",
         "If it's an artifact creature, it gets +2/+2 until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Blade of Selves": {
       "checkerReport": null,
@@ -299,7 +321,8 @@
       "name": "Blade of Selves",
       "residue": [
         "Equipped creature has myriad."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Bofur, Reliable Guardian // Concerted Care": {
       "checkerReport": null,
@@ -310,7 +333,8 @@
       "name": "Bofur, Reliable Guardian // Concerted Care",
       "residue": [
         "layout 'adventure' not implemented (multi-face card)"
-      ]
+      ],
+      "strippedCostText": []
     },
     "Brainstone": {
       "checkerReport": null,
@@ -321,7 +345,8 @@
       "name": "Brainstone",
       "residue": [
         "{2}, {T}, Sacrifice this artifact: Draw three cards, then put two cards from your hand on top of your library in any order."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Brave the Elements": {
       "checkerReport": null,
@@ -332,9 +357,9 @@
       "name": "Brave the Elements",
       "residue": [
         "Choose a color.",
-        "White creatures you control gain protection from the chosen color until end of turn.",
         "White creatures you control gain protection from the chosen color until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Brotherhood Regalia": {
       "checkerReport": null,
@@ -346,6 +371,9 @@
       "residue": [
         "Equipped creature has ward {2}, is an Assassin in addition to its other types, and can't be blocked.",
         "Equip legendary creature {1}."
+      ],
+      "strippedCostText": [
+        "({3}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Bruenor Battlehammer": {
@@ -358,7 +386,8 @@
       "residue": [
         "Each creature you control gets +2/+0 for each Equipment attached to it.",
         "You may pay {0} rather than pay the equip cost of the first equip ability you activate each turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Buried Ruin": {
       "checkerReport": null,
@@ -369,7 +398,8 @@
       "name": "Buried Ruin",
       "residue": [
         "{2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Buster Sword": {
       "checkerReport": null,
@@ -380,7 +410,8 @@
       "name": "Buster Sword",
       "residue": [
         "Whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Cadric, Soul Kindler": {
       "checkerReport": null,
@@ -395,7 +426,8 @@
         "If you do, create a token that's a copy of it.",
         "That token gains haste.",
         "Sacrifice it at the beginning of the next end step."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Carnelian Orb of Dragonkind": {
       "checkerReport": null,
@@ -406,7 +438,8 @@
       "name": "Carnelian Orb of Dragonkind",
       "residue": [
         "If that mana is spent on a Dragon creature spell, it gains haste until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Cathedral of Serra": {
       "checkerReport": null,
@@ -417,7 +450,8 @@
       "name": "Cathedral of Serra",
       "residue": [
         "White legendary creatures you control have \"bands with other legendary creatures.\"."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Celestial Armor": {
       "checkerReport": null,
@@ -429,6 +463,9 @@
       "residue": [
         "When this Equipment enters, attach it to target creature you control.",
         "That creature gains hexproof and indestructible until end of turn."
+      ],
+      "strippedCostText": [
+        "({3}{W}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Chain Reaction": {
@@ -439,9 +476,9 @@
       "fullySupported": false,
       "name": "Chain Reaction",
       "residue": [
-        "~ deals X damage to each creature, where X is the number of creatures on the battlefield.",
         "~ deals X damage to each creature, where X is the number of creatures on the battlefield."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Champion's Helm": {
       "checkerReport": null,
@@ -452,7 +489,8 @@
       "name": "Champion's Helm",
       "residue": [
         "As long as equipped creature is legendary, it has hexproof."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Chaos Dragon": {
       "checkerReport": null,
@@ -465,26 +503,22 @@
         "This creature attacks each combat if able.",
         "At the beginning of combat on your turn, each player rolls a d20.",
         "If one or more opponents had the highest result, this creature can't attack those players or planeswalkers they control this combat."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Cinder Glade": {
-      "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
-        "results": [
-          {
-            "card": "cinder_glade",
-            "outcome": "pass",
-            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board)"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+      "checkerReport": null,
+      "checkerVerdict": null,
       "compilerReason": null,
-      "compilerVerdict": "supported",
-      "fullySupported": true,
+      "compilerVerdict": null,
+      "fullySupported": false,
       "name": "Cinder Glade",
-      "residue": []
+      "residue": [
+        "needs intrinsic mana, CR 305.6"
+      ],
+      "strippedCostText": [
+        "({T}: Add {R} or {G}.)"
+      ]
     },
     "Clifftop Retreat": {
       "checkerReport": null,
@@ -495,7 +529,8 @@
       "name": "Clifftop Retreat",
       "residue": [
         "{T}: Add {R} or {W}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Cloudshift": {
       "checkerReport": null,
@@ -506,7 +541,8 @@
       "name": "Cloudshift",
       "residue": [
         "Exile target creature you control, then return that card to the battlefield under your control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Colossal Majesty": {
       "checkerReport": null,
@@ -517,7 +553,8 @@
       "name": "Colossal Majesty",
       "residue": [
         "At the beginning of your upkeep, if you control a creature with power 4 or greater, draw a card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Command Tower": {
       "checkerReport": {
@@ -536,7 +573,8 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Command Tower",
-      "residue": []
+      "residue": [],
+      "strippedCostText": []
     },
     "Commander's Plate": {
       "checkerReport": null,
@@ -547,9 +585,9 @@
       "name": "Commander's Plate",
       "residue": [
         "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.",
-        "Equip commander {3}.",
-        "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity."
-      ]
+        "Equip commander {3}."
+      ],
+      "strippedCostText": []
     },
     "Commander's Sphere": {
       "checkerReport": null,
@@ -560,7 +598,8 @@
       "name": "Commander's Sphere",
       "residue": [
         "Sacrifice this artifact: Draw a card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Component Pouch": {
       "checkerReport": null,
@@ -574,7 +613,8 @@
         "{T}: Roll a d20.",
         "1—9 | Put a component counter on this artifact.",
         "10—20 | Put two component counters on this artifact."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Cori Mountain Monastery": {
       "checkerReport": null,
@@ -586,7 +626,8 @@
       "residue": [
         "{3}{R}, {T}: Exile the top card of your library.",
         "Until the end of your next turn, you may play that card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Crucible of the Spirit Dragon": {
       "checkerReport": null,
@@ -598,9 +639,9 @@
       "residue": [
         "{1}, {T}: Put a storage counter on this land.",
         "{T}, Remove X storage counters from this land: Add X mana in any combination of colors.",
-        "Spend this mana only to cast Dragon spells or activate abilities of Dragons.",
-        "{T}, Remove X storage counters from this land: Add X mana in any combination of colors."
-      ]
+        "Spend this mana only to cast Dragon spells or activate abilities of Dragons."
+      ],
+      "strippedCostText": []
     },
     "Cultivate": {
       "checkerReport": null,
@@ -610,9 +651,9 @@
       "fullySupported": false,
       "name": "Cultivate",
       "residue": [
-        "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
         "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Darksteel Plate": {
       "checkerReport": {
@@ -631,7 +672,8 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Darksteel Plate",
-      "residue": []
+      "residue": [],
+      "strippedCostText": []
     },
     "Defense Grid": {
       "checkerReport": null,
@@ -642,7 +684,8 @@
       "name": "Defense Grid",
       "residue": [
         "Each spell costs {3} more to cast except during its controller's turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Depala, Pilot Exemplar": {
       "checkerReport": null,
@@ -655,10 +698,9 @@
         "Other Dwarves you control get +1/+1.",
         "Each Vehicle you control gets +1/+1 as long as it's a creature.",
         "Whenever ~ becomes tapped, you may pay {X}.",
-        "If you do, reveal the top X cards of your library, put all Dwarf and Vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order.",
-        "Whenever ~ becomes tapped, you may pay {X}.",
         "If you do, reveal the top X cards of your library, put all Dwarf and Vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Desert": {
       "checkerReport": null,
@@ -670,7 +712,8 @@
       "residue": [
         "{T}: This land deals 1 damage to target attacking creature.",
         "Activate only during the end of combat step."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dragon Tempest": {
       "checkerReport": null,
@@ -681,9 +724,9 @@
       "name": "Dragon Tempest",
       "residue": [
         "Whenever a creature you control with flying enters, it gains haste until end of turn.",
-        "Whenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.",
         "Whenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dragon's Hoard": {
       "checkerReport": null,
@@ -696,7 +739,8 @@
         "Whenever a Dragon you control enters, put a gold counter on this artifact.",
         "{T}, Remove a gold counter from this artifact: Draw a card.",
         "{T}: Add one mana of any color."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dragonborn Champion": {
       "checkerReport": null,
@@ -707,7 +751,8 @@
       "name": "Dragonborn Champion",
       "residue": [
         "Whenever a source you control deals 5 or more damage to a player, draw a card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dragonhawk, Fate's Tempest": {
       "checkerReport": null,
@@ -719,9 +764,9 @@
       "residue": [
         "Whenever ~ enters or attacks, exile the top X cards of your library, where X is the number of creatures you control with power 4 or greater.",
         "You may play those cards until your next end step.",
-        "At the beginning of your next end step, ~ deals 2 damage to each opponent for each of those cards that are still exiled.",
-        "Whenever ~ enters or attacks, exile the top X cards of your library, where X is the number of creatures you control with power 4 or greater."
-      ]
+        "At the beginning of your next end step, ~ deals 2 damage to each opponent for each of those cards that are still exiled."
+      ],
+      "strippedCostText": []
     },
     "Dragonlord's Servant": {
       "checkerReport": null,
@@ -732,7 +777,8 @@
       "name": "Dragonlord's Servant",
       "residue": [
         "Dragon spells you cast cost {1} less to cast."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dragonmaster Outcast": {
       "checkerReport": null,
@@ -743,7 +789,8 @@
       "name": "Dragonmaster Outcast",
       "residue": [
         "At the beginning of your upkeep, if you control six or more lands, create a 5/5 red Dragon creature token with flying."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dragonspeaker Shaman": {
       "checkerReport": null,
@@ -754,7 +801,8 @@
       "name": "Dragonspeaker Shaman",
       "residue": [
         "Dragon spells you cast cost {2} less to cast."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Druid of Purification": {
       "checkerReport": null,
@@ -766,7 +814,8 @@
       "residue": [
         "When this creature enters, starting with you, each player may choose an artifact or enchantment you don't control.",
         "Destroy each permanent chosen this way."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Duergar Hedge-Mage": {
       "checkerReport": null,
@@ -778,7 +827,8 @@
       "residue": [
         "When this creature enters, if you control two or more Mountains, you may destroy target artifact.",
         "When this creature enters, if you control two or more Plains, you may destroy target enchantment."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Duergar Mine-Captain": {
       "checkerReport": null,
@@ -789,7 +839,8 @@
       "name": "Duergar Mine-Captain",
       "residue": [
         "{1}{R/W}, {Q}: Attacking creatures get +1/+0 until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dwalin, Weaponmaster": {
       "checkerReport": null,
@@ -800,7 +851,8 @@
       "name": "Dwalin, Weaponmaster",
       "residue": [
         "Whenever ~ enters or attacks, put a hone counter on each Equipment you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dwarven Mauler": {
       "checkerReport": null,
@@ -811,7 +863,8 @@
       "name": "Dwarven Mauler",
       "residue": [
         "Equip abilities you activate that target this creature cost {2} less to activate."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dwarven Mine": {
       "checkerReport": null,
@@ -822,7 +875,11 @@
       "name": "Dwarven Mine",
       "residue": [
         "This land enters tapped unless you control three or more other Mountains.",
-        "When this land enters untapped, create a 1/1 red Dwarf creature token."
+        "When this land enters untapped, create a 1/1 red Dwarf creature token.",
+        "needs intrinsic mana, CR 305.6"
+      ],
+      "strippedCostText": [
+        "({T}: Add {R}.)"
       ]
     },
     "Dwarven Provisioner": {
@@ -834,7 +891,8 @@
       "name": "Dwarven Provisioner",
       "residue": [
         "{3}{W}: Creatures you control get +1/+1 until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dwarven Recruiter": {
       "checkerReport": null,
@@ -844,9 +902,9 @@
       "fullySupported": false,
       "name": "Dwarven Recruiter",
       "residue": [
-        "When this creature enters, search your library for any number of Dwarf cards, reveal them, then shuffle and put those cards on top in any order.",
         "When this creature enters, search your library for any number of Dwarf cards, reveal them, then shuffle and put those cards on top in any order."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dwarven Vigilantes": {
       "checkerReport": null,
@@ -858,7 +916,8 @@
       "residue": [
         "Whenever this creature attacks and isn't blocked, you may have it deal damage equal to its power to target creature.",
         "If you do, this creature assigns no combat damage this turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dáin Ironfoot": {
       "checkerReport": null,
@@ -871,7 +930,8 @@
         "When Dáin enters, create a colorless Equipment artifact token named Axe with \"Equipped creature gets +1/+0\" and equip {2}.",
         "When you do, attach it to target creature you control.",
         "Whenever Dáin attacks, each equipped attacking creature gains double strike until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dáin of the Ancient Halls": {
       "checkerReport": null,
@@ -882,7 +942,8 @@
       "name": "Dáin of the Ancient Halls",
       "residue": [
         "Whenever Dáin attacks, he deals damage equal to the number of Dwarves you control to each opponent."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dáin's Company": {
       "checkerReport": null,
@@ -896,7 +957,8 @@
         "When this creature enters, look at the top four cards of your library.",
         "You may reveal a Dwarf or Equipment card from among them and put it into your hand.",
         "Put the rest on the bottom of your library in a random order."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dáin, Lord of the Iron Hills": {
       "checkerReport": null,
@@ -908,7 +970,8 @@
       "residue": [
         "Storied.",
         "As long as you have an enduring story, creatures can't attack you unless their controller pays {1} for each of those creatures."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Dúnedain Blade": {
       "checkerReport": null,
@@ -919,6 +982,9 @@
       "name": "Dúnedain Blade",
       "residue": [
         "Equip Human {1}."
+      ],
+      "strippedCostText": [
+        "({3}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Earthquake Dragon": {
@@ -930,10 +996,9 @@
       "name": "Earthquake Dragon",
       "residue": [
         "This spell costs {X} less to cast, where X is the total mana value of Dragons you control.",
-        "{2}{G}, Sacrifice a land: Return this card from your graveyard to your hand.",
-        "This spell costs {X} less to cast, where X is the total mana value of Dragons you control.",
         "{2}{G}, Sacrifice a land: Return this card from your graveyard to your hand."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Eerie Interlude": {
       "checkerReport": null,
@@ -945,7 +1010,8 @@
       "residue": [
         "Exile any number of target creatures you control.",
         "Return those cards to the battlefield under their owner's control at the beginning of the next end step."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Electrostatic Infantry": {
       "checkerReport": null,
@@ -956,7 +1022,8 @@
       "name": "Electrostatic Infantry",
       "residue": [
         "Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Embercleave": {
       "checkerReport": null,
@@ -968,7 +1035,8 @@
       "residue": [
         "This spell costs {1} less to cast for each attacking creature you control.",
         "When ~ enters, attach it to target creature you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Erebor Flamesmith": {
       "checkerReport": null,
@@ -979,7 +1047,8 @@
       "name": "Erebor Flamesmith",
       "residue": [
         "Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Ethereal Armor": {
       "checkerReport": null,
@@ -990,9 +1059,9 @@
       "name": "Ethereal Armor",
       "residue": [
         "Enchant creature.",
-        "Enchanted creature gets +1/+1 for each enchantment you control and has first strike.",
-        "Enchant creature."
-      ]
+        "Enchanted creature gets +1/+1 for each enchantment you control and has first strike."
+      ],
+      "strippedCostText": []
     },
     "Excalibur, Sword of Eden": {
       "checkerReport": null,
@@ -1003,9 +1072,9 @@
       "name": "Excalibur, Sword of Eden",
       "residue": [
         "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control.",
-        "Equip legendary creature {2}.",
-        "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control."
-      ]
+        "Equip legendary creature {2}."
+      ],
+      "strippedCostText": []
     },
     "Exotic Orchard": {
       "checkerReport": null,
@@ -1016,7 +1085,8 @@
       "name": "Exotic Orchard",
       "residue": [
         "{T}: Add one mana of any color that a land an opponent controls could produce."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Explore": {
       "checkerReport": null,
@@ -1027,7 +1097,8 @@
       "name": "Explore",
       "residue": [
         "You may play an additional land this turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Feat of Resistance": {
       "checkerReport": null,
@@ -1038,9 +1109,9 @@
       "name": "Feat of Resistance",
       "residue": [
         "Put a +1/+1 counter on target creature you control.",
-        "It gains protection from the color of your choice until end of turn.",
         "It gains protection from the color of your choice until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Fireshrieker": {
       "checkerReport": {
@@ -1059,7 +1130,10 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Fireshrieker",
-      "residue": []
+      "residue": [],
+      "strippedCostText": [
+        "({2}: Attach to target creature you control. Equip only as a sorcery.)"
+      ]
     },
     "Forebear's Blade": {
       "checkerReport": null,
@@ -1070,7 +1144,8 @@
       "name": "Forebear's Blade",
       "residue": [
         "Whenever equipped creature dies, attach this Equipment to target creature you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Forge Anew": {
       "checkerReport": null,
@@ -1083,7 +1158,8 @@
         "When this enchantment enters, return target Equipment card from your graveyard to the battlefield.",
         "During your turn, you may activate equip abilities any time you could cast an instant.",
         "You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Frodo, Determined Hero": {
       "checkerReport": null,
@@ -1095,7 +1171,8 @@
       "residue": [
         "Whenever ~ enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to ~.",
         "During your turn, prevent all damage that would be dealt to ~."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Furycalm Snarl": {
       "checkerReport": null,
@@ -1108,7 +1185,8 @@
         "As this land enters, you may reveal a Mountain or Plains card from your hand.",
         "If you don't, this land enters tapped.",
         "{T}: Add {R} or {W}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Fíli and Kíli, Joyous": {
       "checkerReport": null,
@@ -1120,7 +1198,8 @@
       "residue": [
         "{T}: Add {R}{R}.",
         "Spend this mana only to cast Dwarf, Equipment, and Saga spells."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Fíli the Pathfinder": {
       "checkerReport": null,
@@ -1133,7 +1212,8 @@
         "Storied.",
         "As long as you have an enduring story, creatures you control get +1/+1.",
         "Whenever Fíli or another nontoken Dwarf you control enters, create a 2/2 red Dwarf creature token."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Game Trail": {
       "checkerReport": null,
@@ -1146,7 +1226,8 @@
         "As this land enters, you may reveal a Mountain or Forest card from your hand.",
         "If you don't, this land enters tapped.",
         "{T}: Add {R} or {G}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Garruk's Uprising": {
       "checkerReport": null,
@@ -1159,7 +1240,8 @@
         "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.",
         "Creatures you control have trample.",
         "Whenever a creature you control with power 4 or greater enters, draw a card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Generous Gift": {
       "checkerReport": null,
@@ -1171,7 +1253,8 @@
       "residue": [
         "Destroy target permanent.",
         "Its controller creates a 3/3 green Elephant creature token."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Genji Glove": {
       "checkerReport": null,
@@ -1183,7 +1266,8 @@
       "residue": [
         "Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it.",
         "After this phase, there is an additional combat phase."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Ghostly Prison": {
       "checkerReport": null,
@@ -1194,7 +1278,8 @@
       "name": "Ghostly Prison",
       "residue": [
         "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Gimli of the Glittering Caves": {
       "checkerReport": null,
@@ -1206,7 +1291,8 @@
       "residue": [
         "Whenever another legendary creature you control enters, put a +1/+1 counter on Gimli.",
         "Whenever Gimli deals combat damage to a player, create a Treasure token."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Gimli, Counter of Kills": {
       "checkerReport": null,
@@ -1217,7 +1303,8 @@
       "name": "Gimli, Counter of Kills",
       "residue": [
         "Whenever a creature an opponent controls dies, ~ deals 1 damage to that creature's controller."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Giott, King of the Dwarves": {
       "checkerReport": null,
@@ -1228,9 +1315,9 @@
       "name": "Giott, King of the Dwarves",
       "residue": [
         "Whenever ~ or another Dwarf you control enters and whenever an Equipment you control enters, you may discard a card.",
-        "If you do, draw a card.",
-        "Whenever ~ or another Dwarf you control enters and whenever an Equipment you control enters, you may discard a card."
-      ]
+        "If you do, draw a card."
+      ],
+      "strippedCostText": []
     },
     "Glóin the Mighty // Easy Pickings": {
       "checkerReport": null,
@@ -1241,7 +1328,8 @@
       "name": "Glóin the Mighty // Easy Pickings",
       "residue": [
         "layout 'adventure' not implemented (multi-face card)"
-      ]
+      ],
+      "strippedCostText": []
     },
     "Glóin, Dwarf Emissary": {
       "checkerReport": null,
@@ -1253,9 +1341,9 @@
       "residue": [
         "Whenever you cast a historic spell, create a Treasure token.",
         "This ability triggers only once each turn.",
-        "{T}, Sacrifice a Treasure: Goad target creature.",
         "{T}, Sacrifice a Treasure: Goad target creature."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Goblin Anarchomancer": {
       "checkerReport": null,
@@ -1266,7 +1354,8 @@
       "name": "Goblin Anarchomancer",
       "residue": [
         "Each spell you cast that's red or green costs {1} less to cast."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Gods Willing": {
       "checkerReport": null,
@@ -1277,9 +1366,9 @@
       "name": "Gods Willing",
       "residue": [
         "Target creature you control gains protection from the color of your choice until end of turn.",
-        "Scry 1.",
-        "Target creature you control gains protection from the color of your choice until end of turn."
-      ]
+        "Scry 1."
+      ],
+      "strippedCostText": []
     },
     "Gold Pan": {
       "checkerReport": null,
@@ -1290,6 +1379,10 @@
       "name": "Gold Pan",
       "residue": [
         "When this Equipment enters, create a Treasure token."
+      ],
+      "strippedCostText": [
+        "(It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+        "({1}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Goldspan Dragon": {
@@ -1302,7 +1395,8 @@
       "residue": [
         "Whenever this creature attacks or becomes the target of a spell, create a Treasure token.",
         "Treasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\"."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Goldvein Pick": {
       "checkerReport": null,
@@ -1313,6 +1407,10 @@
       "name": "Goldvein Pick",
       "residue": [
         "Whenever equipped creature deals combat damage to a player, create a Treasure token."
+      ],
+      "strippedCostText": [
+        "(It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+        "({1}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Green Sun's Twilight": {
@@ -1326,10 +1424,9 @@
         "Reveal the top X plus one cards of your library.",
         "Choose a creature card and/or a land card from among them.",
         "Put those cards into your hand and the rest on the bottom of your library in a random order.",
-        "If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.",
-        "Reveal the top X plus one cards of your library.",
         "If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Gruul Turf": {
       "checkerReport": null,
@@ -1341,7 +1438,8 @@
       "residue": [
         "When this land enters, return a land you control to its owner's hand.",
         "{T}: Add {R}{G}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Hammer of Nazahn": {
       "checkerReport": null,
@@ -1352,7 +1450,8 @@
       "name": "Hammer of Nazahn",
       "residue": [
         "Whenever ~ or another Equipment you control enters, you may attach that Equipment to target creature you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Hammers of Moradin": {
       "checkerReport": null,
@@ -1363,9 +1462,9 @@
       "name": "Hammers of Moradin",
       "residue": [
         "Myriad.",
-        "Whenever this creature attacks, for each opponent, tap up to one target creature that player controls.",
         "Whenever this creature attacks, for each opponent, tap up to one target creature that player controls."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Haven of the Spirit Dragon": {
       "checkerReport": null,
@@ -1378,7 +1477,8 @@
         "{T}: Add one mana of any color.",
         "Spend this mana only to cast a Dragon creature spell.",
         "{2}, {T}, Sacrifice this land: Return target Dragon creature card or Ugin planeswalker card from your graveyard to your hand."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Hedron Archive": {
       "checkerReport": null,
@@ -1389,7 +1489,8 @@
       "name": "Hedron Archive",
       "residue": [
         "{2}, {T}, Sacrifice this artifact: Draw two cards."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Helm of the Host": {
       "checkerReport": null,
@@ -1401,7 +1502,8 @@
       "residue": [
         "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary.",
         "That token gains haste."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Hero's Blade": {
       "checkerReport": null,
@@ -1412,6 +1514,9 @@
       "name": "Hero's Blade",
       "residue": [
         "Whenever a legendary creature you control enters, you may attach this Equipment to it."
+      ],
+      "strippedCostText": [
+        "({4}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Hero's Heirloom": {
@@ -1423,7 +1528,8 @@
       "name": "Hero's Heirloom",
       "residue": [
         "As long as equipped creature is legendary, it has trample and haste."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Heroic Intervention": {
       "checkerReport": null,
@@ -1434,7 +1540,8 @@
       "name": "Heroic Intervention",
       "residue": [
         "Permanents you control gain hexproof and indestructible until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Hoard-Smelter Dragon": {
       "checkerReport": null,
@@ -1445,9 +1552,9 @@
       "name": "Hoard-Smelter Dragon",
       "residue": [
         "{3}{R}: Destroy target artifact.",
-        "This creature gets +X/+0 until end of turn, where X is that artifact's mana value.",
         "This creature gets +X/+0 until end of turn, where X is that artifact's mana value."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Inventors' Fair": {
       "checkerReport": null,
@@ -1459,9 +1566,9 @@
       "residue": [
         "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.",
         "{4}, {T}, Sacrifice ~: Search your library for an artifact card, reveal it, put it into your hand, then shuffle.",
-        "Activate only if you control three or more artifacts.",
-        "{4}, {T}, Sacrifice ~: Search your library for an artifact card, reveal it, put it into your hand, then shuffle."
-      ]
+        "Activate only if you control three or more artifacts."
+      ],
+      "strippedCostText": []
     },
     "Iron Hills Blacksmith": {
       "checkerReport": null,
@@ -1472,7 +1579,8 @@
       "name": "Iron Hills Blacksmith",
       "residue": [
         "When this creature enters, create a colorless Equipment artifact token named Axe with \"Equipped creature gets +1/+0\" and equip {2}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Klauth's Will": {
       "checkerReport": null,
@@ -1485,11 +1593,9 @@
         "Choose one.",
         "If you control a commander as you cast this spell, you may choose both instead.",
         "Breathe Flame — ~ deals X damage to each creature without flying.",
-        "Smash Relics — Destroy up to X target artifacts and/or enchantments.",
-        "If you control a commander as you cast this spell, you may choose both instead.",
-        "Breathe Flame — ~ deals X damage to each creature without flying.",
         "Smash Relics — Destroy up to X target artifacts and/or enchantments."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Klauth, Unrivaled Ancient": {
       "checkerReport": null,
@@ -1501,9 +1607,9 @@
       "residue": [
         "Whenever ~ attacks, add X mana in any combination of colors, where X is the total power of attacking creatures.",
         "Spend this mana only to cast spells.",
-        "Until end of turn, you don't lose this mana as steps and phases end.",
-        "Whenever ~ attacks, add X mana in any combination of colors, where X is the total power of attacking creatures."
-      ]
+        "Until end of turn, you don't lose this mana as steps and phases end."
+      ],
+      "strippedCostText": []
     },
     "Knight's Pledge": {
       "checkerReport": null,
@@ -1514,9 +1620,9 @@
       "name": "Knight's Pledge",
       "residue": [
         "Enchant creature.",
-        "Enchanted creature gets +2/+2.",
-        "Enchant creature."
-      ]
+        "Enchanted creature gets +2/+2."
+      ],
+      "strippedCostText": []
     },
     "Koll, the Forgemaster": {
       "checkerReport": null,
@@ -1528,7 +1634,8 @@
       "residue": [
         "Whenever another nontoken creature you control dies, if it was enchanted or equipped, return it to its owner's hand.",
         "Creature tokens you control that are enchanted or equipped get +1/+1."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Kor Halberd": {
       "checkerReport": {
@@ -1547,7 +1654,10 @@
       "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Kor Halberd",
-      "residue": []
+      "residue": [],
+      "strippedCostText": [
+        "({1}: Attach to target creature you control. Equip only as a sorcery.)"
+      ]
     },
     "Kíli the Resourceful": {
       "checkerReport": null,
@@ -1561,7 +1671,8 @@
         "As long as you have an enduring story, you may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.",
         "Whenever another Dwarf or Equipment you control enters, draw a card.",
         "This ability triggers only once each turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Lightning Greaves": {
       "checkerReport": null,
@@ -1572,7 +1683,8 @@
       "name": "Lightning Greaves",
       "residue": [
         "Equipped creature has haste and shroud."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Loran's Escape": {
       "checkerReport": null,
@@ -1584,7 +1696,8 @@
       "residue": [
         "Target artifact or creature gains hexproof and indestructible until end of turn.",
         "Scry 1."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Lorehold Archivist // Restore Relic": {
       "checkerReport": null,
@@ -1595,7 +1708,8 @@
       "name": "Lorehold Archivist // Restore Relic",
       "residue": [
         "layout 'prepare' not implemented (multi-face card)"
-      ]
+      ],
+      "strippedCostText": []
     },
     "Loxodon Warhammer": {
       "checkerReport": {
@@ -1614,7 +1728,8 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Loxodon Warhammer",
-      "residue": []
+      "residue": [],
+      "strippedCostText": []
     },
     "Magda, Brazen Outlaw": {
       "checkerReport": null,
@@ -1626,9 +1741,9 @@
       "residue": [
         "Other Dwarves you control get +1/+0.",
         "Whenever a Dwarf you control becomes tapped, create a Treasure token.",
-        "Sacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle.",
         "Sacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Magmaquake": {
       "checkerReport": null,
@@ -1638,9 +1753,9 @@
       "fullySupported": false,
       "name": "Magmaquake",
       "residue": [
-        "~ deals X damage to each creature without flying and each planeswalker.",
         "~ deals X damage to each creature without flying and each planeswalker."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Mask of Memory": {
       "checkerReport": null,
@@ -1651,8 +1766,10 @@
       "name": "Mask of Memory",
       "residue": [
         "Whenever equipped creature deals combat damage to a player, you may draw two cards.",
-        "If you do, discard a card.",
         "If you do, discard a card."
+      ],
+      "strippedCostText": [
+        "({1}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Masterwork of Ingenuity": {
@@ -1664,7 +1781,8 @@
       "name": "Masterwork of Ingenuity",
       "residue": [
         "You may have this Equipment enter as a copy of any Equipment on the battlefield."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Mirror Shield": {
       "checkerReport": null,
@@ -1675,6 +1793,9 @@
       "name": "Mirror Shield",
       "residue": [
         "Equipped creature gets +0/+2 and has hexproof and \"Whenever a creature with deathtouch blocks or becomes blocked by this creature, destroy that creature.\"."
+      ],
+      "strippedCostText": [
+        "({2}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Mithril Coat": {
@@ -1686,7 +1807,8 @@
       "name": "Mithril Coat",
       "residue": [
         "When ~ enters, attach it to target legendary creature you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Mossfire Valley": {
       "checkerReport": null,
@@ -1697,7 +1819,8 @@
       "name": "Mossfire Valley",
       "residue": [
         "{1}, {T}: Add {R}{G}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Mosswort Bridge": {
       "checkerReport": null,
@@ -1709,7 +1832,8 @@
       "residue": [
         "Hideaway 4.",
         "{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Mountain Stronghold": {
       "checkerReport": null,
@@ -1720,7 +1844,8 @@
       "name": "Mountain Stronghold",
       "residue": [
         "Red legendary creatures you control have \"bands with other legendary creatures.\"."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Mystic Forge": {
       "checkerReport": null,
@@ -1732,9 +1857,9 @@
       "residue": [
         "You may look at the top card of your library any time.",
         "You may cast artifact spells and colorless spells from the top of your library.",
-        "{T}, Pay 1 life: Exile the top card of your library.",
         "{T}, Pay 1 life: Exile the top card of your library."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Norn's Annex": {
       "checkerReport": null,
@@ -1745,7 +1870,8 @@
       "name": "Norn's Annex",
       "residue": [
         "Creatures can't attack you or planeswalkers you control unless their controller pays {W/P} for each of those creatures."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Open the Armory": {
       "checkerReport": null,
@@ -1755,9 +1881,9 @@
       "fullySupported": false,
       "name": "Open the Armory",
       "residue": [
-        "Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.",
         "Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Orcrist, Goblin-cleaver": {
       "checkerReport": null,
@@ -1769,7 +1895,8 @@
       "residue": [
         "Whenever equipped creature deals combat damage to a player, choose a creature type.",
         "Create a Treasure token for each creature you control of that type."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Ori, Plate Stacker": {
       "checkerReport": null,
@@ -1780,9 +1907,9 @@
       "name": "Ori, Plate Stacker",
       "residue": [
         "When ~ enters, destroy all artifacts and enchantments your opponents control.",
-        "You gain 1 life for each permanent destroyed this way.",
-        "When ~ enters, destroy all artifacts and enchantments your opponents control."
-      ]
+        "You gain 1 life for each permanent destroyed this way."
+      ],
+      "strippedCostText": []
     },
     "Ossification": {
       "checkerReport": null,
@@ -1793,9 +1920,9 @@
       "name": "Ossification",
       "residue": [
         "Enchant basic land you control.",
-        "When this Aura enters, exile target creature or planeswalker an opponent controls until this Aura leaves the battlefield.",
-        "Enchant basic land you control."
-      ]
+        "When this Aura enters, exile target creature or planeswalker an opponent controls until this Aura leaves the battlefield."
+      ],
+      "strippedCostText": []
     },
     "Outpost Siege": {
       "checkerReport": null,
@@ -1809,7 +1936,8 @@
         "Khans — At the beginning of your upkeep, exile the top card of your library.",
         "Until end of turn, you may play that card.",
         "Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Patchwork Banner": {
       "checkerReport": null,
@@ -1822,7 +1950,8 @@
         "As this artifact enters, choose a creature type.",
         "Creatures you control of the chosen type get +1/+1.",
         "{T}: Add one mana of any color."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Path of Ancestry": {
       "checkerReport": null,
@@ -1833,7 +1962,8 @@
       "name": "Path of Ancestry",
       "residue": [
         "When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Path of Mettle // Metzali, Tower of Triumph": {
       "checkerReport": null,
@@ -1844,7 +1974,8 @@
       "name": "Path of Mettle // Metzali, Tower of Triumph",
       "residue": [
         "layout 'transform' not implemented (multi-face card)"
-      ]
+      ],
+      "strippedCostText": []
     },
     "Path to Exile": {
       "checkerReport": null,
@@ -1855,7 +1986,8 @@
       "name": "Path to Exile",
       "residue": [
         "Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Pearl Medallion": {
       "checkerReport": null,
@@ -1866,26 +1998,22 @@
       "name": "Pearl Medallion",
       "residue": [
         "White spells you cast cost {1} less to cast."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Plateau": {
-      "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
-        "results": [
-          {
-            "card": "plateau",
-            "outcome": "pass",
-            "reason": "smoke scenario completed; state valid"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+      "checkerReport": null,
+      "checkerVerdict": null,
       "compilerReason": null,
-      "compilerVerdict": "supported",
-      "fullySupported": true,
+      "compilerVerdict": null,
+      "fullySupported": false,
       "name": "Plateau",
-      "residue": []
+      "residue": [
+        "needs intrinsic mana, CR 305.6"
+      ],
+      "strippedCostText": [
+        "({T}: Add {R} or {W}.)"
+      ]
     },
     "Prismatic Strands": {
       "checkerReport": null,
@@ -1897,7 +2025,8 @@
       "residue": [
         "Prevent all damage that sources of the color of your choice would deal this turn.",
         "Flashback—Tap an untapped white creature you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Quick-Draw Katana": {
       "checkerReport": null,
@@ -1908,26 +2037,24 @@
       "name": "Quick-Draw Katana",
       "residue": [
         "During your turn, equipped creature gets +2/+0 and has first strike."
+      ],
+      "strippedCostText": [
+        "({2}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Radiant Summit": {
-      "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
-        "results": [
-          {
-            "card": "radiant_summit",
-            "outcome": "pass",
-            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board)"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+      "checkerReport": null,
+      "checkerVerdict": null,
       "compilerReason": null,
-      "compilerVerdict": "supported",
-      "fullySupported": true,
+      "compilerVerdict": null,
+      "fullySupported": false,
       "name": "Radiant Summit",
-      "residue": []
+      "residue": [
+        "needs intrinsic mana, CR 305.6"
+      ],
+      "strippedCostText": [
+        "({T}: Add {R} or {W}.)"
+      ]
     },
     "Rampant Growth": {
       "checkerReport": null,
@@ -1937,9 +2064,9 @@
       "fullySupported": false,
       "name": "Rampant Growth",
       "residue": [
-        "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
         "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Reliquary Tower": {
       "checkerReport": null,
@@ -1950,7 +2077,8 @@
       "name": "Reliquary Tower",
       "residue": [
         "You have no maximum hand size."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Return to Nature": {
       "checkerReport": null,
@@ -1965,7 +2093,8 @@
         "Destroy target enchantment.",
         "Exile target card from a graveyard.",
         "Choose one — ..."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Reyav, Master Smith": {
       "checkerReport": null,
@@ -1976,7 +2105,8 @@
       "name": "Reyav, Master Smith",
       "residue": [
         "Whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Rhythm of the Wild": {
       "checkerReport": null,
@@ -1988,7 +2118,8 @@
       "residue": [
         "Creature spells you control can't be countered.",
         "Nontoken creatures you control have riot."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Rile": {
       "checkerReport": null,
@@ -2000,7 +2131,8 @@
       "residue": [
         "~ deals 1 damage to target creature you control.",
         "That creature gains trample until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Rishkar's Expertise": {
       "checkerReport": null,
@@ -2012,7 +2144,8 @@
       "residue": [
         "Draw cards equal to the greatest power among creatures you control.",
         "You may cast a spell with mana value 5 or less from your hand without paying its mana cost."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Rugged Prairie": {
       "checkerReport": null,
@@ -2023,7 +2156,8 @@
       "name": "Rugged Prairie",
       "residue": [
         "{R/W}, {T}: Add {R}{R}, {R}{W}, or {W}{W}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Savage Ventmaw": {
       "checkerReport": null,
@@ -2035,7 +2169,8 @@
       "residue": [
         "Whenever this creature attacks, add {R}{R}{R}{G}{G}{G}.",
         "Until end of turn, you don't lose this mana as steps and phases end."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Scourge of Valkas": {
       "checkerReport": null,
@@ -2046,9 +2181,9 @@
       "name": "Scourge of Valkas",
       "residue": [
         "Whenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.",
-        "{R}: This creature gets +1/+0 until end of turn.",
-        "Whenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control."
-      ]
+        "{R}: This creature gets +1/+0 until end of turn."
+      ],
+      "strippedCostText": []
     },
     "Seize the Spoils": {
       "checkerReport": null,
@@ -2059,8 +2194,10 @@
       "name": "Seize the Spoils",
       "residue": [
         "As an additional cost to cast this spell, discard a card.",
-        "Draw two cards and create a Treasure token.",
-        "As an additional cost to cast this spell, discard a card."
+        "Draw two cards and create a Treasure token."
+      ],
+      "strippedCostText": [
+        "(It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
       ]
     },
     "Shadowspear": {
@@ -2072,7 +2209,8 @@
       "name": "Shadowspear",
       "residue": [
         "{1}: Permanents your opponents control lose hexproof and indestructible until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Sigarda's Aid": {
       "checkerReport": null,
@@ -2084,7 +2222,8 @@
       "residue": [
         "You may cast Aura and Equipment spells as though they had flash.",
         "Whenever an Equipment you control enters, you may attach it to target creature you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Silence": {
       "checkerReport": null,
@@ -2095,7 +2234,8 @@
       "name": "Silence",
       "residue": [
         "Your opponents can't cast spells this turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Silver Shroud Costume": {
       "checkerReport": null,
@@ -2108,7 +2248,8 @@
         "When this Equipment enters, attach it to target creature you control.",
         "That creature gains shroud until end of turn.",
         "Equipped creature can't be blocked."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Skyship Stalker": {
       "checkerReport": null,
@@ -2121,7 +2262,8 @@
         "{R}: This creature gets +1/+0 until end of turn.",
         "{R}: This creature gains first strike until end of turn.",
         "{R}: This creature gains haste until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Sol Ring": {
       "checkerReport": {
@@ -2140,7 +2282,8 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Sol Ring",
-      "residue": []
+      "residue": [],
+      "strippedCostText": []
     },
     "Spectator Seating": {
       "checkerReport": null,
@@ -2152,7 +2295,8 @@
       "residue": [
         "This land enters tapped unless you have two or more opponents.",
         "{T}: Add {R} or {W}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Sphere of Safety": {
       "checkerReport": null,
@@ -2162,9 +2306,9 @@
       "fullySupported": false,
       "name": "Sphere of Safety",
       "residue": [
-        "Creatures can't attack you or planeswalkers you control unless their controller pays {X} for each of those creatures, where X is the number of enchantments you control.",
         "Creatures can't attack you or planeswalkers you control unless their controller pays {X} for each of those creatures, where X is the number of enchantments you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Spire Garden": {
       "checkerReport": null,
@@ -2176,7 +2320,8 @@
       "residue": [
         "This land enters tapped unless you have two or more opponents.",
         "{T}: Add {R} or {G}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Sram, Senior Edificer": {
       "checkerReport": null,
@@ -2187,7 +2332,8 @@
       "name": "Sram, Senior Edificer",
       "residue": [
         "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Steelshaper's Gift": {
       "checkerReport": null,
@@ -2197,9 +2343,9 @@
       "fullySupported": false,
       "name": "Steelshaper's Gift",
       "residue": [
-        "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle.",
         "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Storm-Kiln Artist": {
       "checkerReport": null,
@@ -2211,6 +2357,9 @@
       "residue": [
         "This creature gets +1/+0 for each artifact you control.",
         "Magecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token."
+      ],
+      "strippedCostText": [
+        "(It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
       ]
     },
     "Strength-Testing Hammer": {
@@ -2223,9 +2372,9 @@
       "residue": [
         "Whenever equipped creature attacks, roll a six-sided die.",
         "That creature gets +X/+0 until end of turn, where X is the result.",
-        "Then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card.",
-        "That creature gets +X/+0 until end of turn, where X is the result."
-      ]
+        "Then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card."
+      ],
+      "strippedCostText": []
     },
     "Strionic Resonator": {
       "checkerReport": null,
@@ -2237,7 +2386,8 @@
       "residue": [
         "{2}, {T}: Copy target triggered ability you control.",
         "You may choose new targets for the copy."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Sunbillow Verge": {
       "checkerReport": null,
@@ -2248,7 +2398,8 @@
       "name": "Sunbillow Verge",
       "residue": [
         "Activate only if you control a Mountain or a Plains."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Swiftfoot Boots": {
       "checkerReport": {
@@ -2267,7 +2418,10 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Swiftfoot Boots",
-      "residue": []
+      "residue": [],
+      "strippedCostText": [
+        "({1}: Attach to target creature you control. Equip only as a sorcery.)"
+      ]
     },
     "Sword of Hours": {
       "checkerReport": null,
@@ -2280,6 +2434,9 @@
         "Whenever equipped creature attacks, put a +1/+1 counter on it.",
         "Whenever equipped creature deals combat damage, roll a d12.",
         "If the result is greater than the damage dealt or the result is 12, double the number of +1/+1 counters on that creature."
+      ],
+      "strippedCostText": [
+        "({2}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Sword of Vengeance": {
@@ -2299,7 +2456,8 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Sword of Vengeance",
-      "residue": []
+      "residue": [],
+      "strippedCostText": []
     },
     "Sword of the Animist": {
       "checkerReport": null,
@@ -2309,9 +2467,9 @@
       "fullySupported": false,
       "name": "Sword of the Animist",
       "residue": [
-        "Whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
         "Whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Swords to Plowshares": {
       "checkerReport": null,
@@ -2322,7 +2480,8 @@
       "name": "Swords to Plowshares",
       "residue": [
         "Its controller gains life equal to its power."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Sylvan Tutor": {
       "checkerReport": null,
@@ -2332,9 +2491,9 @@
       "fullySupported": false,
       "name": "Sylvan Tutor",
       "residue": [
-        "Search your library for a creature card, reveal it, then shuffle and put that card on top.",
         "Search your library for a creature card, reveal it, then shuffle and put that card on top."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Tarrian's Soulcleaver": {
       "checkerReport": null,
@@ -2345,7 +2504,8 @@
       "name": "Tarrian's Soulcleaver",
       "residue": [
         "Whenever another artifact or creature is put into a graveyard from the battlefield, put a +1/+1 counter on equipped creature."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Taurean Mauler": {
       "checkerReport": null,
@@ -2357,7 +2517,8 @@
       "residue": [
         "Changeling.",
         "Whenever an opponent casts a spell, you may put a +1/+1 counter on this creature."
-      ]
+      ],
+      "strippedCostText": []
     },
     "The Autonomous Furnace": {
       "checkerReport": null,
@@ -2368,7 +2529,8 @@
       "name": "The Autonomous Furnace",
       "residue": [
         "{1}{R}, {T}, Sacrifice this land: Draw a card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "The Hunter Maze": {
       "checkerReport": null,
@@ -2379,7 +2541,8 @@
       "name": "The Hunter Maze",
       "residue": [
         "{1}{G}, {T}, Sacrifice this land: Draw a card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "The Lonely Mountain": {
       "checkerReport": null,
@@ -2392,7 +2555,11 @@
         "This land enters tapped unless you control an Equipment.",
         "{4}{R}, {T}: Create a 2/2 red Dwarf creature token.",
         "This ability costs {1} less to activate for each Equipment you control.",
-        "Activate only as a sorcery."
+        "Activate only as a sorcery.",
+        "needs intrinsic mana, CR 305.6"
+      ],
+      "strippedCostText": [
+        "({T}: Add {R}.)"
       ]
     },
     "The Reaver Cleaver": {
@@ -2404,7 +2571,8 @@
       "name": "The Reaver Cleaver",
       "residue": [
         "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\"."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Thorin Oakenshield": {
       "checkerReport": null,
@@ -2416,7 +2584,8 @@
       "residue": [
         "Storied.",
         "As long as you have an enduring story, artifacts and creatures you control have ward {1}."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Thorin, Company's Leader": {
       "checkerReport": null,
@@ -2428,6 +2597,9 @@
       "residue": [
         "Whenever a Dwarf you control deals combat damage to a player or battle, create two Treasure tokens.",
         "{10}: Creatures you control gain double strike until end of turn."
+      ],
+      "strippedCostText": [
+        "(They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
       ]
     },
     "Thorin, King of Durin's Folk": {
@@ -2440,7 +2612,8 @@
       "residue": [
         "Whenever ~ or another Dwarf you control enters, create a Treasure token.",
         "Other Dwarves you control get +1/+0 for each artifact token you control."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Thorin, Mountain-king": {
       "checkerReport": null,
@@ -2452,7 +2625,8 @@
       "residue": [
         "When ~ enters, attach any number of target Equipment you control to target creature you control.",
         "When one or more Equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Thran Power Suit": {
       "checkerReport": null,
@@ -2463,6 +2637,9 @@
       "name": "Thran Power Suit",
       "residue": [
         "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}."
+      ],
+      "strippedCostText": [
+        "({2}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Thrill of Possibility": {
@@ -2473,9 +2650,9 @@
       "fullySupported": false,
       "name": "Thrill of Possibility",
       "residue": [
-        "As an additional cost to cast this spell, discard a card.",
         "As an additional cost to cast this spell, discard a card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Thunderbreak Regent": {
       "checkerReport": null,
@@ -2486,7 +2663,8 @@
       "name": "Thunderbreak Regent",
       "residue": [
         "Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this creature deals 3 damage to that player."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Torbran, Thane of Red Fell": {
       "checkerReport": null,
@@ -2496,9 +2674,9 @@
       "fullySupported": false,
       "name": "Torbran, Thane of Red Fell",
       "residue": [
-        "If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.",
         "If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Tormenting Voice": {
       "checkerReport": null,
@@ -2508,9 +2686,9 @@
       "fullySupported": false,
       "name": "Tormenting Voice",
       "residue": [
-        "As an additional cost to cast this spell, discard a card.",
         "As an additional cost to cast this spell, discard a card."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Trailblazer's Boots": {
       "checkerReport": null,
@@ -2521,7 +2699,8 @@
       "name": "Trailblazer's Boots",
       "residue": [
         "Equipped creature has nonbasic landwalk."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Twinscroll Shaman": {
       "checkerReport": {
@@ -2540,7 +2719,8 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Twinscroll Shaman",
-      "residue": []
+      "residue": [],
+      "strippedCostText": []
     },
     "Tyvar's Stand": {
       "checkerReport": null,
@@ -2550,9 +2730,9 @@
       "fullySupported": false,
       "name": "Tyvar's Stand",
       "residue": [
-        "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn.",
         "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Umezawa's Jitte": {
       "checkerReport": null,
@@ -2566,7 +2746,8 @@
         "Remove a charge counter from ~: Choose one —.",
         "Equipped creature gets +2/+2 until end of turn.",
         "Target creature gets -1/-1 until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Underdark Rift": {
       "checkerReport": null,
@@ -2578,9 +2759,9 @@
       "residue": [
         "{5}, {T}, Exile this land: Roll a d10.",
         "Put target artifact, creature, or planeswalker into its owner's library just beneath the top X cards of that library, where X is the result.",
-        "Activate only as a sorcery.",
-        "Put target artifact, creature, or planeswalker into its owner's library just beneath the top X cards of that library, where X is the result."
-      ]
+        "Activate only as a sorcery."
+      ],
+      "strippedCostText": []
     },
     "Vexing Puzzlebox": {
       "checkerReport": null,
@@ -2593,9 +2774,9 @@
         "Whenever you roll one or more dice, put a number of charge counters on this artifact equal to the result.",
         "{T}: Add one mana of any color.",
         "Roll a d20.",
-        "{T}, Remove 100 charge counters from this artifact: Search your library for an artifact card, put that card onto the battlefield, then shuffle.",
         "{T}, Remove 100 charge counters from this artifact: Search your library for an artifact card, put that card onto the battlefield, then shuffle."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Vrondiss, Rage of Ancients": {
       "checkerReport": null,
@@ -2607,7 +2788,8 @@
       "residue": [
         "Enrage — Whenever ~ is dealt damage, you may create a 5/4 red and green Dragon Spirit creature token with \"When this token deals damage, sacrifice it.\".",
         "Whenever you roll one or more dice, you may have ~ deal 1 damage to itself."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Vulshok Morningstar": {
       "checkerReport": {
@@ -2626,7 +2808,10 @@
       "compilerVerdict": "supported",
       "fullySupported": true,
       "name": "Vulshok Morningstar",
-      "residue": []
+      "residue": [],
+      "strippedCostText": [
+        "({2}: Attach to target creature you control. Equip only as a sorcery.)"
+      ]
     },
     "Warchanter Skald": {
       "checkerReport": null,
@@ -2637,7 +2822,8 @@
       "name": "Warchanter Skald",
       "residue": [
         "Whenever this creature becomes tapped, if it's enchanted or equipped, create a 2/1 red Dwarf Berserker creature token."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Warstorm Surge": {
       "checkerReport": null,
@@ -2648,7 +2834,8 @@
       "name": "Warstorm Surge",
       "residue": [
         "Whenever a creature you control enters, it deals damage equal to its power to any target."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Whispersilk Cloak": {
       "checkerReport": null,
@@ -2659,7 +2846,8 @@
       "name": "Whispersilk Cloak",
       "residue": [
         "Equipped creature can't be blocked and has shroud."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Withstand Death": {
       "checkerReport": null,
@@ -2670,7 +2858,8 @@
       "name": "Withstand Death",
       "residue": [
         "Target creature gains indestructible until end of turn."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Worship": {
       "checkerReport": null,
@@ -2680,9 +2869,9 @@
       "fullySupported": false,
       "name": "Worship",
       "residue": [
-        "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead.",
         "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Wrathful Red Dragon": {
       "checkerReport": null,
@@ -2693,7 +2882,8 @@
       "name": "Wrathful Red Dragon",
       "residue": [
         "Whenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon."
-      ]
+      ],
+      "strippedCostText": []
     },
     "Wrench": {
       "checkerReport": null,
@@ -2704,9 +2894,9 @@
       "name": "Wrench",
       "residue": [
         "Equipped creature gets +1/+1 and has vigilance and \"{3}, {T}: Tap target creature.\".",
-        "{2}, Sacrifice this Equipment: Draw a card.",
-        "Equipped creature gets +1/+1 and has vigilance and \"{3}, {T}: Tap target creature.\"."
-      ]
+        "{2}, Sacrifice this Equipment: Draw a card."
+      ],
+      "strippedCostText": []
     },
     "Wyll's Reversal": {
       "checkerReport": null,
@@ -2722,7 +2912,8 @@
         "15+ | You may choose new targets for that spell or ability.",
         "Then copy it.",
         "You may choose new targets for the copy."
-      ]
+      ],
+      "strippedCostText": []
     },
     "You Look Upon the Tarrasque": {
       "checkerReport": null,
@@ -2737,13 +2928,14 @@
         "Gather Your Courage — Target creature gets +5/+5 and gains indestructible until end of turn.",
         "All creatures your opponents control able to block that creature this turn do so.",
         "Choose one — ..."
-      ]
+      ],
+      "strippedCostText": []
     }
   },
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 7,
+      "fullySupported": 5,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -2910,7 +3102,7 @@
       "total": 76
     },
     "vrondiss": {
-      "fullySupported": 5,
+      "fullySupported": 4,
       "names": [
         "Anger",
         "Arcane Signet",

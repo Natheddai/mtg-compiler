@@ -61,6 +61,34 @@ def strip_reminder_text(text: str) -> str:
     return out.strip()
 
 
+BASIC_LAND_TYPES = {"Plains", "Island", "Swamp", "Mountain", "Forest"}
+
+# Ruling 2026-11-27-a81c4fc item 0: a land with a basic land type gets its mana from the type (CR 305.6),
+# printed only as reminder text. The engine has no such behaviour and the manifest declares none, so the
+# card is unsupported until it does (C4). Never emit the reminder text as an explicit ability: CR 305.7
+# would make that wrong under type changes.
+INTRINSIC_MANA_REASON = "needs intrinsic mana, CR 305.6"
+
+_QUOTED_RE = re.compile(r'"[^"]*"')
+_ADD_ABILITY_RE = re.compile(r":\s*Add\b")
+_COST_TEXT_RE = re.compile(
+    r"\{T\}:|(?:\{[^}]+\}|\b(?:Sacrifice|Pay|Discard|Remove|Exile|Tap)\b)[^:()]*:\s*[A-Z]")
+
+
+def needs_intrinsic_mana(face: dict) -> bool:
+    """True for a normalised face that is a basic-typed land with no explicit mana ability of its own
+    (a quoted ability is one the card grants, not one it has)."""
+    if "Land" not in face.get("types", []) or not BASIC_LAND_TYPES & set(face.get("subtypes", [])):
+        return False
+    return not _ADD_ABILITY_RE.search(_QUOTED_RE.sub("", face.get("oracle_text", "")))
+
+
+def stripped_cost_text(raw_text: str) -> list[str]:
+    """Parenthesised chunks that strip_reminder_text() removes although they contain "{T}:" or a whole
+    "cost: effect" sentence -- worth a look, because removing them can lose an ability."""
+    return [chunk for chunk in REMINDER_RE.findall(raw_text or "") if _COST_TEXT_RE.search(chunk)]
+
+
 def split_sentences(text: str) -> list[str]:
     """Split oracle text into sentences on newlines and period boundaries.
 
