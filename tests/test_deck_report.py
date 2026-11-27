@@ -55,11 +55,13 @@ def test_a_vanilla_mana_land_compiles_with_zero_residue():
 
 
 def test_unrecognised_wording_leaves_real_residue():
-    # Sol Ring's "{T}: Add {C}{C}." (two colorless mana in one activation) is not yet recognised --
-    # a real compiler gap, not a tool bug (confirmed by running compile_card, not assumed).
-    card, residue = compile_card(BY_NAME["Sol Ring"], "0.12")
+    # Trailblazer's Boots' "Equipped creature has nonbasic landwalk." is not grantable (landwalk isn't
+    # in keywords.KEYWORD_PHRASES / the manifest's keyword list) -- a real compiler gap, not a tool bug
+    # (confirmed by running compile_card, not assumed). The card's "Equip {2}." sentence compiles fine
+    # on its own; it's the keyword grant that stays unrepresentable, so the whole card stays residue.
+    card, residue = compile_card(BY_NAME["Trailblazer's Boots"], "0.12")
     assert card is None
-    assert residue and "{T}: Add {C}{C}." in residue
+    assert residue and "Equipped creature has nonbasic landwalk." in residue
 
 
 def test_multi_face_card_is_not_silently_compiled_from_one_face():

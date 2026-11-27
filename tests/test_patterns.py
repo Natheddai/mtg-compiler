@@ -285,3 +285,113 @@ def test_P035_treasure_token():
     frag2 = build_from_match("P035_treasure_token", m2, s2, dsl="0.12")
     assert frag2["spell"]["effects"][0]["count"] == 2
     assert match_pattern(s, dsl="0.11")[0] is None
+
+
+# ------------------------------------------------------------- Equipment / Sol Ring (0.6-0.7, ruling 2026-11-27-4f99abb)
+
+def test_P036_equip():
+    s = "Equip {2}."
+    pat, m = match_pattern(s, dsl="0.6")
+    assert pat and pat["id"] == "P036_equip", pat
+    frag = build_from_match("P036_equip", m, s, dsl="0.6")
+    assert frag == {"ability": {"kind": "keyword", "keyword": "equip",
+                                 "costs": [{"cost": "mana", "amount": "{2}"}]}}
+    # A compound cost is carried through verbatim, same as the simple case.
+    s2 = "Equip {1}{R}."
+    pat2, m2 = match_pattern(s2, dsl="0.6")
+    frag2 = build_from_match("P036_equip", m2, s2, dsl="0.6")
+    assert frag2["ability"]["costs"] == [{"cost": "mana", "amount": "{1}{R}"}]
+    # Not reachable before 0.6 (equip/"equipped creature" statics load only from v0.6+ files).
+    assert match_pattern(s, dsl="0.5")[0] is None
+
+
+def test_P037_equipped_pt():
+    s = "Equipped creature gets +2/+2."
+    pat, m = match_pattern(s, dsl="0.6")
+    assert pat and pat["id"] == "P037_equipped_pt", pat
+    frag = build_from_match("P037_equipped_pt", m, s, dsl="0.6")
+    assert frag == {"ability": {
+        "kind": "static", "static": "modifyPT",
+        "affected": {"of": "permanent", "relation": "host"},
+        "duration": "indefinite", "power": 2, "toughness": 2}}
+    assert match_pattern(s, dsl="0.5")[0] is None
+
+
+def test_P038_equipped_keyword():
+    s = "Equipped creature has trample and lifelink."
+    pat, m = match_pattern(s, dsl="0.6")
+    assert pat and pat["id"] == "P038_equipped_keyword", pat
+    frag = build_from_match("P038_equipped_keyword", m, s, dsl="0.6")
+    assert frag == {"abilities": [
+        {"kind": "static", "static": "grantKeyword",
+         "affected": {"of": "permanent", "relation": "host"},
+         "duration": "indefinite", "keyword": "trample"},
+        {"kind": "static", "static": "grantKeyword",
+         "affected": {"of": "permanent", "relation": "host"},
+         "duration": "indefinite", "keyword": "lifelink"},
+    ]}
+
+
+def test_P038_equipped_keyword_single():
+    s = "Equipped creature has indestructible."
+    pat, m = match_pattern(s, dsl="0.6")
+    frag = build_from_match("P038_equipped_keyword", m, s, dsl="0.6")
+    assert frag == {"abilities": [
+        {"kind": "static", "static": "grantKeyword",
+         "affected": {"of": "permanent", "relation": "host"},
+         "duration": "indefinite", "keyword": "indestructible"}]}
+
+
+def test_P038_equipped_keyword_ungrantable_keyword_builds_nothing():
+    # Trailblazer's Boots: landwalk isn't in keywords.KEYWORD_PHRASES / the manifest's grantable
+    # keyword list. The sentence still matches P038's regex (it's a real "Equipped creature has
+    # ...." line) -- this is a build-time rejection, not a regex-level one, so it belongs here
+    # rather than in test_pattern_audit.py's NEGATIVE_CASES (which is strictly regex-overmatch).
+    # C4: never emit a partial/guessed grant -- build_from_match returns {}, and parse_sentences'
+    # existing residue fallback (neither "ability"/"abilities"/"spell" in frag) takes it from there.
+    s = "Equipped creature has nonbasic landwalk."
+    pat, m = match_pattern(s, dsl="0.6")
+    assert pat and pat["id"] == "P038_equipped_keyword", pat
+    assert build_from_match("P038_equipped_keyword", m, s, dsl="0.6") == {}
+
+
+def test_P039_equipped_pt_and_keyword():
+    s = "Equipped creature gets +2/+2 and has trample."
+    pat, m = match_pattern(s, dsl="0.6")
+    assert pat and pat["id"] == "P039_equipped_pt_and_keyword", pat
+    frag = build_from_match("P039_equipped_pt_and_keyword", m, s, dsl="0.6")
+    assert frag == {"abilities": [
+        {"kind": "static", "static": "modifyPT",
+         "affected": {"of": "permanent", "relation": "host"},
+         "duration": "indefinite", "power": 2, "toughness": 2},
+        {"kind": "static", "static": "grantKeyword",
+         "affected": {"of": "permanent", "relation": "host"},
+         "duration": "indefinite", "keyword": "trample"},
+    ]}
+
+
+def test_P039_two_keywords():
+    # Shadowspear's real text: both a PT bonus and two keywords in one sentence.
+    s = "Equipped creature gets +1/+1 and has trample and lifelink."
+    pat, m = match_pattern(s, dsl="0.6")
+    frag = build_from_match("P039_equipped_pt_and_keyword", m, s, dsl="0.6")
+    assert [a["keyword"] for a in frag["abilities"] if a["static"] == "grantKeyword"] == \
+        ["trample", "lifelink"]
+    assert frag["abilities"][0] == {
+        "kind": "static", "static": "modifyPT",
+        "affected": {"of": "permanent", "relation": "host"},
+        "duration": "indefinite", "power": 1, "toughness": 1}
+
+
+def test_P039_ungrantable_keyword_emits_neither_pt_nor_keyword():
+    # Commander's Plate's real text: matches P039's regex (a real "+N/+M and has ..." line), but
+    # "protection from ..." isn't grantable. C4 (never emit a partial ability set): the PT bonus
+    # must NOT be emitted on its own either -- build_from_match returns {} for the whole sentence,
+    # same build-time-vs-regex-level distinction as test_P038_equipped_keyword_ungrantable_keyword_builds_nothing.
+    s = ("Equipped creature gets +3/+3 and has protection from each color that's not in "
+         "your commander's color identity.")
+    pat, m = match_pattern(s, dsl="0.6")
+    assert pat and pat["id"] == "P039_equipped_pt_and_keyword", pat
+    assert build_from_match("P039_equipped_pt_and_keyword", m, s, dsl="0.6") == {}
+
+

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 
+from .keywords import KEYWORD_PHRASES
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -42,6 +43,27 @@ def subtype_to_perm_id(subtype_phrase: str) -> str:
     s = re.sub(r"^(a|an)\s+", "", s)
     s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")
     return s or "unknown"
+
+
+def grantable_keyword_tokens(text: str) -> list[str] | None:
+    """Split a comma/and-joined keyword list ('trample', 'trample and lifelink', 'flying, first"
+    strike, and double strike') into engine keyword tokens via keywords.KEYWORD_PHRASES -- the same
+    table extract_keywords() uses for plain keyword lines, so "grantable" here means exactly what a
+    bare keyword line would accept. Returns None if the list is empty or any phrase in it isn't in
+    that table (manifest-ungrantable, like protection or landwalk, or just not a keyword at all): the
+    caller then leaves the whole sentence as residue rather than emitting a partial grant (C4).
+    """
+    norm = text.strip().lower()
+    norm = norm.replace(", and ", ", ").replace(" and ", ", ")
+    phrases = [p.strip() for p in norm.split(",") if p.strip()]
+    if not phrases:
+        return None
+    tokens: list[str] = []
+    for p in phrases:
+        if p not in KEYWORD_PHRASES:
+            return None
+        tokens.append(KEYWORD_PHRASES[p])
+    return tokens
 
 
 PATTERNS: list[dict] = [
@@ -310,6 +332,50 @@ PATTERNS: list[dict] = [
         "samples": ["Gimli of the Glittering Caves (the combat-damage half is a different, X-less shape; "
                     "this covers a bare 'Create a Treasure token.' sentence)"],
         "since": "0.12",
+    },
+    {
+        "id": "P036_equip",
+        "description": "Equip {cost}. -> keyword equip, costs=[{cost:mana,amount:<cost>}] (0.6; engine 0.3.5"
+                       " slice AE, ruling f6ebf39). equipNeedsEquipmentSubtype is checked by the engine from the"
+                       " card's own subtypes, not emitted here. 'Equip legendary creature {N}', 'equip commander"
+                       " {N}', and non-default 'equip only as a sorcery' variants have no slot (C4) and stay residue.",
+        "regex": r"^Equip ((?:\{(?:[0-9]+|[WUBRGC])\})+)\.$",
+        "kind": "keyword",
+        "samples": ["Shadowspear", "Orcrist, Goblin-cleaver", "Trailblazer's Boots"],
+        "since": "0.6",
+    },
+    {
+        "id": "P037_equipped_pt",
+        "description": "Equipped creature gets +N/+M. -> static modifyPT, affected=host, duration=indefinite"
+                       " (0.6; engine 0.3.5 slice AE). Negative/variable deltas have no slot (C4) and stay residue.",
+        "regex": r"^Equipped creature gets \+(\d+)/\+(\d+)\.$",
+        "kind": "static",
+        "samples": ["Argentum Armor"],
+        "since": "0.6",
+    },
+    {
+        "id": "P038_equipped_keyword",
+        "description": "Equipped creature has <keyword>[, <keyword>]* [and <keyword>]. -> one grantKeyword static"
+                       " per listed keyword, affected=host, duration=indefinite (0.6; engine 0.3.5 slice AE)."
+                       " Only fires when every listed phrase is in keywords.KEYWORD_PHRASES (the same table"
+                       " extract_keywords() uses) -- a manifest-ungrantable or unrecognised phrase (e.g. 'protection"
+                       " from ...', 'nonbasic landwalk') leaves the whole sentence as residue (C4).",
+        "regex": r"^Equipped creature has (.+)\.$",
+        "kind": "static",
+        "samples": ["Trailblazer's Boots (negative case: 'nonbasic landwalk' isn't grantable, stays residue)"],
+        "since": "0.6",
+    },
+    {
+        "id": "P039_equipped_pt_and_keyword",
+        "description": "Equipped creature gets +N/+M and has <keyword list>. -> one modifyPT + one grantKeyword per"
+                       " listed keyword, all host-affected/indefinite, emitted atomically as a list of abilities"
+                       " (0.6; engine 0.3.5 slice AE). Same keyword-validity gate as P038_equipped_keyword; if any"
+                       " listed keyword isn't grantable, NEITHER the PT bonus nor any keyword is emitted (C4: never"
+                       " emit a partial ability set) and the sentence stays residue.",
+        "regex": r"^Equipped creature gets \+(\d+)/\+(\d+) and has (.+)\.$",
+        "kind": "static",
+        "samples": ["Orcrist, Goblin-cleaver", "Shadowspear (two keywords: trample and lifelink)"],
+        "since": "0.6",
     },
 ]
 
@@ -845,6 +911,64 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
                              "target": {"controller": "you", "of": "player"}, "count": count}],
             }
         }
+    if pid == "P036_equip":
+        return {
+            "ability": {
+                "kind": "keyword",
+                "keyword": "equip",
+                "costs": [{"cost": "mana", "amount": m.group(1)}],
+            }
+        }
+    if pid == "P037_equipped_pt":
+        return {
+            "ability": {
+                "kind": "static",
+                "static": "modifyPT",
+                "affected": {"of": "permanent", "relation": "host"},
+                "duration": "indefinite",
+                "power": int(m.group(1)),
+                "toughness": int(m.group(2)),
+            }
+        }
+    if pid == "P038_equipped_keyword":
+        tokens = grantable_keyword_tokens(m.group(1))
+        if tokens is None:
+            return {}
+        return {
+            "abilities": [
+                {
+                    "kind": "static",
+                    "static": "grantKeyword",
+                    "affected": {"of": "permanent", "relation": "host"},
+                    "duration": "indefinite",
+                    "keyword": kw,
+                }
+                for kw in tokens
+            ]
+        }
+    if pid == "P039_equipped_pt_and_keyword":
+        tokens = grantable_keyword_tokens(m.group(3))
+        if tokens is None:
+            return {}
+        pt_ability = {
+            "kind": "static",
+            "static": "modifyPT",
+            "affected": {"of": "permanent", "relation": "host"},
+            "duration": "indefinite",
+            "power": int(m.group(1)),
+            "toughness": int(m.group(2)),
+        }
+        keyword_abilities = [
+            {
+                "kind": "static",
+                "static": "grantKeyword",
+                "affected": {"of": "permanent", "relation": "host"},
+                "duration": "indefinite",
+                "keyword": kw,
+            }
+            for kw in tokens
+        ]
+        return {"abilities": [pt_ability] + keyword_abilities}
     if pid in ("P023_until_eot_team", "P024_anthem_yours"):
         duration = "untilEndOfTurn" if pid == "P023_until_eot_team" else "indefinite"
         return {
@@ -922,6 +1046,12 @@ def parse_sentences(
             continue
         if "ability" in frag:
             abilities.append(frag["ability"])
+        elif "abilities" in frag:
+            # A single sentence producing more than one ability atomically
+            # (e.g. "Equipped creature gets +N/+M and has <keyword>.") --
+            # build_from_match already returned {} instead when any part of
+            # the combination wasn't representable, so this is never partial.
+            abilities.extend(frag["abilities"])
         elif "spell" in frag:
             if spell is not None:
                 # Two spell bodies: only valid for multi-ability permanents

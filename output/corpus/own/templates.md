@@ -6,8 +6,8 @@ Template: card name -> CARDNAME, digits -> N, mana symbols -> {M} ({T}, {Q}, {X}
 
 | # | template | cards | only | decks | construct | class | example |
 |---|---|---|---|---|---|---|---|
-| 1 | `equip {M}` | 43 | 0 | 3 | keyword_equip | schema | Argentum Armor: Equip {6}. |
-| 2 | `equipped creature gets +N/+N` | 10 | 0 | 1 | keyword_equip | schema | Argentum Armor: Equipped creature gets +6/+6. |
+| 1 | `equip {M}` | 43 | 0 | 3 | unmatched_text | schema | Argentum Armor: Equip {6}. |
+| 2 | `equipped creature gets +N/+N` | 10 | 0 | 1 | unmatched_text | schema | Argentum Armor: Equipped creature gets +6/+6. |
 | 3 | `storied` | 6 | 0 | 1 | unmatched_text | ? | Balin, Loremaster: Storied. |
 | 4 | `this land enters tapped` | 5 | 0 | 1 | unmatched_text | schema | Gruul Turf: This land enters tapped. |
 | 5 | `{T}: add {M} or {M}` | 5 | 0 | 2 | unmatched_text | schema | Clifftop Retreat: {T}: Add {R} or {W}. |
@@ -15,25 +15,25 @@ Template: card name -> CARDNAME, digits -> N, mana symbols -> {M} ({T}, {Q}, {X}
 | 7 | `{T}: add one mana of any color` | 4 | 0 | 1 | unmatched_text | schema | Dragon's Hoard: {T}: Add one mana of any color. |
 | 8 | `{T}: add one mana of any color in your commander's color identity` | 4 | 2 | 2 | unmatched_text | schema | Arcane Signet: {T}: Add one mana of any color in your commander's color identity. |
 | 9 | `{T}: add {M}{M}` | 4 | 1 | 3 | unmatched_text | ? | Fíli and Kíli, Joyous: {T}: Add {R}{R}. |
-| 10 | `equip legendary creature {M}` | 3 | 0 | 2 | keyword_equip | schema | Blackblade Reforged: Equip legendary creature {3}. |
+| 10 | `equip legendary creature {M}` | 3 | 0 | 2 | unmatched_text | schema | Blackblade Reforged: Equip legendary creature {3}. |
 | 11 | `activate only as a sorcery` | 2 | 0 | 2 | unmatched_text | schema | The Lonely Mountain: Activate only as a sorcery. |
 | 12 | `choose one —` | 2 | 0 | 1 | modal_modes | parser | Return to Nature: Choose one —. |
 | 13 | `destroy target permanent` | 2 | 0 | 2 | unmatched_text | schema | Beast Within: Destroy target permanent. |
 | 14 | `dragon spells you cast cost {M} less to cast` | 2 | 2 | 1 | unmatched_text | schema | Dragonlord's Servant: Dragon spells you cast cost {1} less to cast. |
 | 15 | `enchant creature` | 2 | 0 | 1 | keyword_enchant | schema | Ethereal Armor: Enchant creature. |
-| 16 | `equipped creature gets +N/+N and has trample and lifelink` | 2 | 0 | 2 | keyword_equip | schema | Loxodon Warhammer: Equipped creature gets +3/+0 and has trample and lifelink. |
-| 17 | `equipped creature gets +N/+N and has vigilance` | 2 | 0 | 2 | keyword_equip | schema | Excalibur, Sword of Eden: Equipped creature gets +10/+0 and has vigilance. |
-| 18 | `equipped creature has double strike` | 2 | 0 | 2 | keyword_equip | schema | Fireshrieker: Equipped creature has double strike. |
-| 19 | `equipped creature has indestructible` | 2 | 0 | 3 | keyword_equip | schema | Darksteel Plate: Equipped creature has indestructible. |
+| 16 | `equipped creature gets +N/+N and has trample and lifelink` | 2 | 0 | 2 | unmatched_text | schema | Loxodon Warhammer: Equipped creature gets +3/+0 and has trample and lifelink. |
+| 17 | `equipped creature gets +N/+N and has vigilance` | 2 | 0 | 2 | unmatched_text | schema | Excalibur, Sword of Eden: Equipped creature gets +10/+0 and has vigilance. |
+| 18 | `equipped creature has double strike` | 2 | 0 | 2 | unmatched_text | schema | Fireshrieker: Equipped creature has double strike. |
+| 19 | `equipped creature has indestructible` | 2 | 0 | 3 | unmatched_text | schema | Darksteel Plate: Equipped creature has indestructible. |
 | 20 | `if you don't, this land enters tapped` | 2 | 0 | 2 | unmatched_text | schema | Furycalm Snarl: If you don't, this land enters tapped. |
 | 21 | `other dwarves you control get +N/+N` | 2 | 0 | 1 | variable_x | schema | Depala, Pilot Exemplar: Other Dwarves you control get +1/+1. |
 | 22 | `scry N` | 2 | 0 | 1 | keyword_protection | schema | Gods Willing: Scry 1. |
-| 23 | `that token gains haste` | 2 | 0 | 2 | keyword_equip | schema | Cadric, Soul Kindler: That token gains haste. |
+| 23 | `that token gains haste` | 2 | 0 | 2 | unmatched_text | schema | Cadric, Soul Kindler: That token gains haste. |
 | 24 | `this ability triggers only once each turn` | 2 | 0 | 1 | cost_sacrifice | schema | Glóin, Dwarf Emissary: This ability triggers only once each turn. |
 | 25 | `this land enters tapped unless you control two or more basic lands` | 2 | 2 | 2 | unmatched_text | schema | Cinder Glade: This land enters tapped unless you control two or more basic lands. |
 | 26 | `this land enters tapped unless you have two or more opponents` | 2 | 0 | 2 | unmatched_text | schema | Spectator Seating: This land enters tapped unless you have two or more opponents. |
 | 27 | `until end of turn, you don't lose this mana as steps and phases end` | 2 | 0 | 1 | unmatched_text | schema | Klauth, Unrivaled Ancient: Until end of turn, you don't lose this mana as steps and phases end. |
-| 28 | `when this equipment enters, attach it to target creature you control` | 2 | 0 | 1 | keyword_equip | schema | Celestial Armor: When this Equipment enters, attach it to target creature you control. |
+| 28 | `when this equipment enters, attach it to target creature you control` | 2 | 0 | 1 | unmatched_text | schema | Celestial Armor: When this Equipment enters, attach it to target creature you control. |
 | 29 | `you may choose new targets for the copy` | 2 | 0 | 2 | unmatched_text | ? | Strionic Resonator: You may choose new targets for the copy. |
 | 30 | `{M}: this creature gets +N/+N until end of turn` | 2 | 0 | 1 | unmatched_text | schema | Scourge of Valkas: {R}: This creature gets +1/+0 until end of turn. |
 | 31 | `{M}{M}, {T}, sacrifice this land: draw a card` | 2 | 0 | 1 | unmatched_text | schema | The Autonomous Furnace: {1}{R}, {T}, Sacrifice this land: Draw a card. |
