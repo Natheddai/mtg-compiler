@@ -446,6 +446,24 @@ PATTERNS: list[dict] = [
         "samples": ["Skyship Stalker"],
         "since": "0.12",
     },
+    {
+        "id": "P044_mana_either",
+        "description": "{T}: Add {A} or {B}. -> activated tap->addMana color=A orColors=[B] (0.12; manifest"
+                       " v06.effects.addMana.slots.orColors). A and B must differ.",
+        "regex": r"^\{T\}: Add \{([WUBRGC])\} or \{([WUBRGC])\}\.$",
+        "kind": "activated",
+        "samples": ["Clifftop Retreat"],
+        "since": "0.12",
+    },
+    {
+        "id": "P045_mana_pair",
+        "description": "<costs with mana and {T}>: Add {A}{B}. -> activated with two addMana effects (0.12;"
+                       " manifest v06.abilityKinds.activated.implementedEffectsMax). A and B must differ.",
+        "regex": rf"^{_COSTS}: Add \{{([WUBRGC])\}}\{{([WUBRGC])\}}\.$",
+        "kind": "activated",
+        "samples": ["Mossfire Valley"],
+        "since": "0.12",
+    },
 ]
 
 # Missing-construct detectors: schema has NO node for these -> unparseable.
@@ -1064,6 +1082,21 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         return _activated_fragment(m.group(1), [
             {"node": "grantKeyword", "target": _team_or_self(m.group(2)), "keyword": tokens[0],
              "duration": "untilEndOfTurn"}])
+    if pid == "P044_mana_either":
+        first, second = m.group(1).upper(), m.group(2).upper()
+        if first == second:
+            return {}
+        return _activated_fragment("{T}", [
+            {"node": "addMana", "color": first, "orColors": [second],
+             "target": {"controller": "you", "of": "player"}}])
+    if pid == "P045_mana_pair":
+        first, second = m.group(2).upper(), m.group(3).upper()
+        costs = parse_activation_costs(m.group(1))
+        if first == second or costs is None or sorted(c["cost"] for c in costs) != ["mana", "tap"]:
+            return {}
+        return _activated_fragment(m.group(1), [
+            {"node": "addMana", "color": color, "target": {"controller": "you", "of": "player"}}
+            for color in (first, second)])
     if pid in ("P023_until_eot_team", "P024_anthem_yours"):
         duration = "untilEndOfTurn" if pid == "P023_until_eot_team" else "indefinite"
         return {

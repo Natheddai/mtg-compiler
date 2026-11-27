@@ -1951,9 +1951,6 @@
   "{M}, {T}, sacrifice ~: search your library for an artifact card, reveal it, put it into your hand, then shuffle.": [
    "search-library"
   ],
-  "{M}, {T}: add {M}.": [
-   "mana-multi"
-  ],
   "{M}, {T}: copy target triggered ability you control.": [
    "activated-other-effects"
   ],
@@ -2013,9 +2010,6 @@
    "mana-restricted"
   ],
   "{T}: add one mana of any color.": [
-   "mana-choice"
-  ],
-  "{T}: add {M} or {M}.": [
    "mana-choice"
   ],
   "{T}: add {M}.": [

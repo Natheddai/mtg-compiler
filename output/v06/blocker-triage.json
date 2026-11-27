@@ -1,25 +1,6 @@
 {
-  "allBlockersCompilerOnly": [
-    {
-      "capabilities": [
-        "mana-choice"
-      ],
-      "card": "Clifftop Retreat",
-      "groups": [
-        "{T}: add {M} or {M}."
-      ]
-    },
-    {
-      "capabilities": [
-        "mana-multi"
-      ],
-      "card": "Mossfire Valley",
-      "groups": [
-        "{M}, {T}: add {M}."
-      ]
-    }
-  ],
-  "cardsNotFullySupported": 198,
+  "allBlockersCompilerOnly": [],
+  "cardsNotFullySupported": 196,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -4629,17 +4610,6 @@
     },
     {
       "capabilities": [
-        "mana-multi"
-      ],
-      "cards": [
-        "Mossfire Valley"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "{M}, {T}: add {M}."
-    },
-    {
-      "capabilities": [
         "activated-other-effects"
       ],
       "cards": [
@@ -4848,21 +4818,6 @@
     },
     {
       "capabilities": [
-        "mana-choice"
-      ],
-      "cards": [
-        "Clifftop Retreat",
-        "Furycalm Snarl",
-        "Game Trail",
-        "Spectator Seating",
-        "Spire Garden"
-      ],
-      "class": "compiler-only",
-      "count": 5,
-      "phrase": "{T}: add {M} or {M}."
-    },
-    {
-      "capabilities": [
         "mana-multi"
       ],
       "cards": [
@@ -5031,16 +4986,7 @@
       "phrase": "~ has lifelink as long as you control another dwarf."
     }
   ],
-  "oneCompilerOnlyGroupAway": [
-    {
-      "card": "Clifftop Retreat",
-      "group": "{T}: add {M} or {M}."
-    },
-    {
-      "card": "Mossfire Valley",
-      "group": "{M}, {T}: add {M}."
-    }
-  ],
+  "oneCompilerOnlyGroupAway": [],
   "oneEngineGapAway": [
     {
       "alsoNeedsCompilerWork": true,
@@ -5173,7 +5119,7 @@
       "gap": "trigger-attach"
     },
     {
-      "alsoNeedsCompilerWork": true,
+      "alsoNeedsCompilerWork": false,
       "card": "Furycalm Snarl",
       "gap": "entry-other"
     },
@@ -5183,7 +5129,7 @@
       "gap": "mana-restricted"
     },
     {
-      "alsoNeedsCompilerWork": true,
+      "alsoNeedsCompilerWork": false,
       "card": "Game Trail",
       "gap": "entry-other"
     },
@@ -5318,12 +5264,12 @@
       "gap": "rules-effects"
     },
     {
-      "alsoNeedsCompilerWork": true,
+      "alsoNeedsCompilerWork": false,
       "card": "Spectator Seating",
       "gap": "entry-other"
     },
     {
-      "alsoNeedsCompilerWork": true,
+      "alsoNeedsCompilerWork": false,
       "card": "Spire Garden",
       "gap": "entry-other"
     },

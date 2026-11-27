@@ -484,3 +484,30 @@ def test_P043_activated_keyword(sentence, cost, target, keyword):
 def test_P042_P043_unrepresentable_builds_nothing(sentence):
     pat, m = match_pattern(sentence, dsl="0.12")
     assert pat is None or build_from_match(pat["id"], m, sentence, dsl="0.12") == {}
+
+
+def test_P044_mana_either():
+    s = "{T}: Add {R} or {W}."
+    assert _activated(s, "P044_mana_either") == {"ability": {
+        "kind": "activated", "costs": [{"cost": "tap"}],
+        "effects": [{"node": "addMana", "color": "R", "orColors": ["W"],
+                     "target": {"controller": "you", "of": "player"}}]}}
+    assert match_pattern(s, dsl="0.11")[0] is None
+    assert build_from_match("P044_mana_either", match_pattern("{T}: Add {R} or {R}.", dsl="0.12")[1],
+                            "{T}: Add {R} or {R}.", dsl="0.12") == {}
+
+
+def test_P045_mana_pair():
+    s = "{1}, {T}: Add {R}{G}."
+    you = {"controller": "you", "of": "player"}
+    assert _activated(s, "P045_mana_pair") == {"ability": {
+        "kind": "activated", "costs": [{"cost": "mana", "amount": "{1}"}, {"cost": "tap"}],
+        "effects": [{"node": "addMana", "color": "R", "target": you},
+                    {"node": "addMana", "color": "G", "target": you}]}}
+    assert match_pattern(s, dsl="0.11")[0] is None
+    # two of one colour is an amount, not two colours: no handling here.
+    same = "{1}, {T}: Add {R}{R}."
+    assert build_from_match("P045_mana_pair", match_pattern(same, dsl="0.12")[1], same, dsl="0.12") == {}
+    # no {T} in the cost list: outside the witnessed shape.
+    free = "{1}: Add {R}{G}."
+    assert build_from_match("P045_mana_pair", match_pattern(free, dsl="0.12")[1], free, dsl="0.12") == {}

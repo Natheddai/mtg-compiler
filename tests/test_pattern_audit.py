@@ -243,6 +243,20 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         # A trigger is not an activated ability.
         "When this artifact enters: Draw a card.",
     ],
+    "P044_mana_either": [
+        # A spend restriction after the choice: the pattern is anchored at the second symbol.
+        "{T}: Add {R} or {W}. Spend this mana only to cast a Dwarf spell.",
+        # Three-way choice: no handling here.
+        "{T}: Add {R}, {W}, or {B}.",
+        # A combination, not a choice.
+        "{T}: Add {R} or {W} for each Dwarf you control.",
+    ],
+    "P045_mana_pair": [
+        # Three symbols.
+        "{1}, {T}: Add {R}{G}{W}.",
+        # A rider after the mana.
+        "{1}, {T}: Add {R}{G} and you gain 1 life.",
+    ],
     "P042_activated_pump": [
         # "Other creatures you control" excludes the source; the team target does not.
         "{1}{W}: Other creatures you control get +1/+1 until end of turn.",

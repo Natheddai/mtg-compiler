@@ -529,15 +529,23 @@
       ]
     },
     "Clifftop Retreat": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "clifftop_retreat",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Clifftop Retreat",
-      "residue": [
-        "{T}: Add {R} or {W}."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Cloudshift": {
@@ -1207,8 +1215,7 @@
       "name": "Furycalm Snarl",
       "residue": [
         "As this land enters, you may reveal a Mountain or Plains card from your hand.",
-        "If you don't, this land enters tapped.",
-        "{T}: Add {R} or {W}."
+        "If you don't, this land enters tapped."
       ],
       "strippedCostText": []
     },
@@ -1248,8 +1255,7 @@
       "name": "Game Trail",
       "residue": [
         "As this land enters, you may reveal a Mountain or Forest card from your hand.",
-        "If you don't, this land enters tapped.",
-        "{T}: Add {R} or {G}."
+        "If you don't, this land enters tapped."
       ],
       "strippedCostText": []
     },
@@ -1843,15 +1849,23 @@
       "strippedCostText": []
     },
     "Mossfire Valley": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "mossfire_valley",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Mossfire Valley",
-      "residue": [
-        "{1}, {T}: Add {R}{G}."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Mosswort Bridge": {
@@ -2330,8 +2344,7 @@
       "fullySupported": false,
       "name": "Spectator Seating",
       "residue": [
-        "This land enters tapped unless you have two or more opponents.",
-        "{T}: Add {R} or {W}."
+        "This land enters tapped unless you have two or more opponents."
       ],
       "strippedCostText": []
     },
@@ -2355,8 +2368,7 @@
       "fullySupported": false,
       "name": "Spire Garden",
       "residue": [
-        "This land enters tapped unless you have two or more opponents.",
-        "{T}: Add {R} or {G}."
+        "This land enters tapped unless you have two or more opponents."
       ],
       "strippedCostText": []
     },
@@ -2987,7 +2999,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 6,
+      "fullySupported": 7,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -3154,7 +3166,7 @@
       "total": 76
     },
     "vrondiss": {
-      "fullySupported": 8,
+      "fullySupported": 9,
       "names": [
         "Anger",
         "Arcane Signet",
