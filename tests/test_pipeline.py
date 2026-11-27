@@ -435,5 +435,5 @@ def test_basic_typed_land_with_only_reminder_mana_is_unsupported_in_the_live_pip
             "set": "tst", "set_type": "expansion", "games": ["paper"]}
     rec = compile_one(scry, schema, None)
     assert rec["status"] == "compiled-but-engine-unsupported"
-    assert rec["reasons"] == ["needs intrinsic mana, CR 305.6"]
+    assert rec["reasons"] == ["needs intrinsic mana, CR 305.6"]  # no manifest declares it here
     assert rec["card"] is None

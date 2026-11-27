@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 193,
+  "cardsNotFullySupported": 190,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -331,25 +331,6 @@
         "static": "grantAbility"
       },
       "title": "granting a quoted ability"
-    },
-    {
-      "cardsBlocked": [
-        "Cinder Glade",
-        "Dwarven Mine",
-        "Plateau",
-        "Radiant Summit",
-        "The Lonely Mountain"
-      ],
-      "cardsUnblocked": [
-        "Cinder Glade",
-        "Plateau",
-        "Radiant Summit"
-      ],
-      "id": "intrinsic-land-mana",
-      "proposedNodeShape": {
-        "manifest": "intrinsic land mana declared; no card change"
-      },
-      "title": "intrinsic mana from a basic land type (CR 305.6; engine G3)"
     },
     {
       "cardsBlocked": [
@@ -2609,21 +2590,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "myriad."
-    },
-    {
-      "capabilities": [
-        "intrinsic-land-mana"
-      ],
-      "cards": [
-        "Cinder Glade",
-        "Dwarven Mine",
-        "Plateau",
-        "Radiant Summit",
-        "The Lonely Mountain"
-      ],
-      "class": "engine-gap",
-      "count": 5,
-      "phrase": "needs intrinsic mana, CR 305.6"
     },
     {
       "capabilities": [
@@ -4988,11 +4954,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Cinder Glade",
-      "gap": "intrinsic-land-mana"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Cloudshift",
       "gap": "zone-return"
     },
@@ -5158,18 +5119,8 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Plateau",
-      "gap": "intrinsic-land-mana"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Quick-Draw Katana",
       "gap": "static-conditional"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Radiant Summit",
-      "gap": "intrinsic-land-mana"
     },
     {
       "alsoNeedsCompilerWork": false,

@@ -169,15 +169,6 @@
       "onlyBlockerFor": 1
     },
     {
-      "blocker": "engine: needs intrinsic mana, CR 305.6",
-      "cardsAffected": 1,
-      "decks": 1,
-      "examples": [
-        "Plateau"
-      ],
-      "onlyBlockerFor": 1
-    },
-    {
       "blocker": "missing: effect_destroy_all",
       "cardsAffected": 1,
       "decks": 1,
@@ -204,8 +195,8 @@
         "distinct": 2
       },
       "byStatus": {
-        "compiled": 2,
-        "compiled-but-engine-unsupported": 5,
+        "compiled": 3,
+        "compiled-but-engine-unsupported": 4,
         "compiler-error": 0,
         "excluded": 0,
         "failed-validation": 0,
@@ -215,7 +206,7 @@
       "copies": 100,
       "deck": "dain",
       "nonBasicDistinct": 79,
-      "playable": 2
+      "playable": 3
     },
     {
       "basics": {
@@ -265,8 +256,8 @@
     "source": "https://api.scryfall.com/bulk-data (type oracle_cards, file oracle-cards-20261113220158.jsonl.gz; built offline by the reviewer from the user-downloaded bulk file with tools/fetch_oracle.py's own matching and trim_card)"
   },
   "overall": {
-    "compiled": 2,
-    "compiled-but-engine-unsupported": 5,
+    "compiled": 3,
+    "compiled-but-engine-unsupported": 4,
     "compiler-error": 0,
     "excluded": 1,
     "failed-validation": 0,
@@ -285,7 +276,7 @@
       "Artifact": 0,
       "Enchantment": 0,
       "Planeswalker": 0,
-      "accepted-set": 2,
+      "accepted-set": 3,
       "other": 0
     },
     "label": "counted from type_line (front face), not engine-verified"

@@ -402,13 +402,6 @@
    },
    "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
   },
-  "intrinsic-land-mana": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "manifest": "intrinsic land mana declared; no card change"
-   },
-   "title": "intrinsic mana from a basic land type (CR 305.6; engine G3)"
-  },
   "keywords-new": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -1324,9 +1317,6 @@
   ],
   "myriad.": [
    "keywords-new"
-  ],
-  "needs intrinsic mana, CR 305.6": [
-   "intrinsic-land-mana"
   ],
   "no residue: compiler unsupported (Unimplemented)": [
    "multi-type"

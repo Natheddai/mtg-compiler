@@ -43,7 +43,7 @@ from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.engine_checkcard import EXIT_PASS, checker_available, run_checker  # noqa: E402
 from mtg_compiler.keywords import extract_keywords  # noqa: E402
 from mtg_compiler.normalize import (  # noqa: E402
-    INTRINSIC_MANA_REASON, needs_intrinsic_mana, normalize_card, split_sentences, stripped_cost_text)
+    land_mana_blocker, normalize_card, split_sentences, stripped_cost_text)
 from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts  # noqa: E402
 from mtg_compiler.patterns import parse_text, stray_spell_sentences  # noqa: E402
 from mtg_compiler.pipeline import build_card_dsl  # noqa: E402
@@ -109,8 +109,9 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
     oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
     abilities, spell, modes, residue, missing = parse_text(oracle_text, dsl)
     phrases = list(residue) + [m.get("oraclePhrase", "") for m in missing if m.get("oraclePhrase")]
-    if needs_intrinsic_mana(norm["faces"][0]):
-        phrases.append(INTRINSIC_MANA_REASON)
+    blocker = land_mana_blocker(norm["faces"][0], manifest)
+    if blocker:
+        phrases.append(blocker)
     if phrases or residue or missing:
         return None, list(dict.fromkeys(phrases))
     stray = stray_spell_sentences(norm["faces"][0].get("types", []) if norm["faces"] else [], spell,

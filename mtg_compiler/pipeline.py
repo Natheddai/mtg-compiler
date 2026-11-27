@@ -233,10 +233,11 @@ def compile_one(
     keywords, _ward_abs, _, _ = extract_keywords(split_sentences(oracle_text))
 
     if not residue and not missing:
-        from .normalize import INTRINSIC_MANA_REASON, needs_intrinsic_mana
-        if norm["faces"] and needs_intrinsic_mana(norm["faces"][0]):
+        from .normalize import land_mana_blocker
+        blocker = land_mana_blocker(norm["faces"][0], caps) if norm["faces"] else None
+        if blocker:
             return {"oracleId": oid, "name": name, "status": "compiled-but-engine-unsupported",
-                    "reasons": [INTRINSIC_MANA_REASON], "missing": [], "card": None, "via": "patterns"}
+                    "reasons": [blocker], "missing": [], "card": None, "via": "patterns"}
         card = build_card_dsl(norm, abilities, spell, modes, keywords)
         return _finalise(card, oid, name, norm, schema, caps, via="patterns", dsl=dsl)
 

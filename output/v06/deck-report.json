@@ -523,15 +523,23 @@
       "strippedCostText": []
     },
     "Cinder Glade": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.14",
+        "engine": "0.3.15",
+        "results": [
+          {
+            "card": "cinder_glade",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board); mana: {R}, {G}"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Cinder Glade",
-      "residue": [
-        "needs intrinsic mana, CR 305.6"
-      ],
+      "residue": [],
       "strippedCostText": [
         "({T}: Add {R} or {G}.)"
       ]
@@ -907,8 +915,7 @@
       "name": "Dwarven Mine",
       "residue": [
         "This land enters tapped unless you control three or more other Mountains.",
-        "When this land enters untapped, create a 1/1 red Dwarf creature token.",
-        "needs intrinsic mana, CR 305.6"
+        "When this land enters untapped, create a 1/1 red Dwarf creature token."
       ],
       "strippedCostText": [
         "({T}: Add {R}.)"
@@ -2064,15 +2071,23 @@
       "strippedCostText": []
     },
     "Plateau": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.14",
+        "engine": "0.3.15",
+        "results": [
+          {
+            "card": "plateau",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; mana: {W}, {R}"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Plateau",
-      "residue": [
-        "needs intrinsic mana, CR 305.6"
-      ],
+      "residue": [],
       "strippedCostText": [
         "({T}: Add {R} or {W}.)"
       ]
@@ -2105,15 +2120,23 @@
       ]
     },
     "Radiant Summit": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.14",
+        "engine": "0.3.15",
+        "results": [
+          {
+            "card": "radiant_summit",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board); mana: {W}, {R}"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Radiant Summit",
-      "residue": [
-        "needs intrinsic mana, CR 305.6"
-      ],
+      "residue": [],
       "strippedCostText": [
         "({T}: Add {R} or {W}.)"
       ]
@@ -2636,8 +2659,7 @@
         "This land enters tapped unless you control an Equipment.",
         "{4}{R}, {T}: Create a 2/2 red Dwarf creature token.",
         "This ability costs {1} less to activate for each Equipment you control.",
-        "Activate only as a sorcery.",
-        "needs intrinsic mana, CR 305.6"
+        "Activate only as a sorcery."
       ],
       "strippedCostText": [
         "({T}: Add {R}.)"
@@ -3014,7 +3036,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 9,
+      "fullySupported": 11,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -3181,7 +3203,7 @@
       "total": 76
     },
     "vrondiss": {
-      "fullySupported": 9,
+      "fullySupported": 10,
       "names": [
         "Anger",
         "Arcane Signet",
