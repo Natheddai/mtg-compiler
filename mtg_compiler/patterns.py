@@ -245,6 +245,72 @@ PATTERNS: list[dict] = [
         "kind": "spell_movezone",
         "samples": ["Path to Exile (first sentence only)"],
     },
+    {
+        "id": "P029_enters_tapped",
+        "description": "~/This land enters tapped (with or without 'the battlefield'). -> replacement"
+                       " entersBattlefield/self/enterTapped (0.11; unconditional only -- P030-P032 have an unless)",
+        "regex": r"^(?:~|This land) enters(?: the battlefield)? tapped\.$",
+        "kind": "replacement",
+        "samples": ["Gruul Turf", "Mosswort Bridge", "Path of Ancestry"],
+        "since": "0.11",
+    },
+    {
+        "id": "P030_battleland",
+        "description": "~/This land enters tapped unless you control two or more basic lands. -> replacement"
+                       " entersBattlefield/self/enterTapped, unless controls>=2 basic Land (0.11). Narrowest match:"
+                       " 'basic' is required -- 'two or more lands' (non-basic) is a different, unsupported shape.",
+        "regex": r"^(?:~|This land) enters(?: the battlefield)? tapped unless you control two or more basic lands\.$",
+        "kind": "replacement",
+        "samples": ["Cinder Glade", "Radiant Summit"],
+        "since": "0.11",
+    },
+    {
+        "id": "P031_checkland",
+        "description": "~/This land enters tapped unless you control a <Subtype> or a <Subtype>. -> replacement"
+                       " entersBattlefield/self/enterTapped, unless any(controls>=1 <Subtype> Land, ...) (0.11)",
+        "regex": r"^(?:~|This land) enters(?: the battlefield)? tapped unless you control an? ([A-Z][a-z]+) or an? ([A-Z][a-z]+)\.$",
+        "kind": "replacement",
+        "samples": ["Clifftop Retreat", "Cori Mountain Monastery"],
+        "since": "0.11",
+    },
+    {
+        "id": "P032_fastland",
+        "description": "~/This land enters tapped unless you control two or fewer other lands. -> replacement"
+                       " entersBattlefield/self/enterTapped, unless not(controls>=3 other Land) (0.11)",
+        "regex": r"^(?:~|This land) enters(?: the battlefield)? tapped unless you control two or fewer other lands\.$",
+        "kind": "replacement",
+        "samples": ["Darkslick Shores shape"],
+        "since": "0.11",
+    },
+    {
+        "id": "P033_enters_with_counters",
+        "description": "~ enters the battlefield with N +1/+1 counters on it. -> replacement entersBattlefield/"
+                       "self/enterWithCounters, fixed N>=1 (0.11; an X-based count has no DSL slot, C4)",
+        "regex": r"^~ enters(?: the battlefield)? with (a|an|one|two|three|four|five|six|seven|eight|nine|ten|\d+) "
+                 r"\+1/\+1 counters? on it\.$",
+        "kind": "replacement",
+        "samples": ["Spike Feeder shape"],
+        "since": "0.11",
+    },
+    {
+        "id": "P034_commander_mana",
+        "description": "{T}: Add one mana of any color in your commander's color identity. -> activated"
+                       " tap->addManaIdentity (0.12; v06-selector target, D1)",
+        "regex": r"^\{T\}: Add one mana of any color in your commander's color identity\.$",
+        "kind": "activated",
+        "samples": ["Command Tower", "Arcane Signet"],
+        "since": "0.12",
+    },
+    {
+        "id": "P035_treasure_token",
+        "description": "Create (a|N) Treasure token(s). -> spell createToken predefined=Treasure (0.12; v06-selector"
+                       " target, D2 -- other predefined tokens (Food, Clue, Blood, ...) are not in 0.12)",
+        "regex": r"^Create (a|an|one|two|three|\d+) Treasure tokens?\.$",
+        "kind": "spell_token",
+        "samples": ["Gimli of the Glittering Caves (the combat-damage half is a different, X-less shape; "
+                    "this covers a bare 'Create a Treasure token.' sentence)"],
+        "since": "0.12",
+    },
 ]
 
 # Missing-construct detectors: schema has NO node for these -> unparseable.
@@ -691,6 +757,92 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
                 "replaces": {"event": "dies", "scope": "self"},
                 "instead": {"node": "moveZone", "destination": "exile"},
                 "duration": "indefinite",
+            }
+        }
+    if pid == "P029_enters_tapped":
+        return {
+            "ability": {
+                "kind": "replacement",
+                "replaces": {"event": "entersBattlefield", "scope": "self"},
+                "instead": {"node": "enterTapped"},
+                "duration": "indefinite",
+            }
+        }
+    if pid == "P030_battleland":
+        return {
+            "ability": {
+                "kind": "replacement",
+                "replaces": {"event": "entersBattlefield", "scope": "self"},
+                "instead": {"node": "enterTapped"},
+                "duration": "indefinite",
+                "unless": {
+                    "condition": "controls",
+                    "selector": {"of": "permanent", "types": ["Land"], "supertypes": ["Basic"]},
+                    "atLeast": 2,
+                },
+            }
+        }
+    if pid == "P031_checkland":
+        sub1, sub2 = m.group(1), m.group(2)
+        return {
+            "ability": {
+                "kind": "replacement",
+                "replaces": {"event": "entersBattlefield", "scope": "self"},
+                "instead": {"node": "enterTapped"},
+                "duration": "indefinite",
+                "unless": {
+                    "condition": "any",
+                    "of": [
+                        {"condition": "controls",
+                         "selector": {"of": "permanent", "types": ["Land"], "subtypes": [sub1]}, "atLeast": 1},
+                        {"condition": "controls",
+                         "selector": {"of": "permanent", "types": ["Land"], "subtypes": [sub2]}, "atLeast": 1},
+                    ],
+                },
+            }
+        }
+    if pid == "P032_fastland":
+        return {
+            "ability": {
+                "kind": "replacement",
+                "replaces": {"event": "entersBattlefield", "scope": "self"},
+                "instead": {"node": "enterTapped"},
+                "duration": "indefinite",
+                "unless": {
+                    "condition": "not",
+                    "of": {
+                        "condition": "controls",
+                        "selector": {"of": "permanent", "types": ["Land"], "other": True},
+                        "atLeast": 3,
+                    },
+                },
+            }
+        }
+    if pid == "P033_enters_with_counters":
+        count = parse_count(m.group(1))
+        return {
+            "ability": {
+                "kind": "replacement",
+                "replaces": {"event": "entersBattlefield", "scope": "self"},
+                "instead": {"node": "enterWithCounters", "kind": "p1p1", "amount": count},
+                "duration": "indefinite",
+            }
+        }
+    if pid == "P034_commander_mana":
+        return {
+            "ability": {
+                "kind": "activated",
+                "costs": [{"cost": "tap"}],
+                "effects": [{"node": "addManaIdentity", "target": {"controller": "you", "of": "player"}}],
+            }
+        }
+    if pid == "P035_treasure_token":
+        count = parse_count(m.group(1))
+        return {
+            "spell": {
+                "targets": "none",
+                "effects": [{"node": "createToken", "predefined": "Treasure",
+                             "target": {"controller": "you", "of": "player"}, "count": count}],
             }
         }
     if pid in ("P023_until_eot_team", "P024_anthem_yours"):

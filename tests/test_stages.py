@@ -89,6 +89,18 @@ def test_semantic_rejects_bad_target_combo():
     assert any("targets:none" in e for e in errs)
 
 
+def test_semantic_checks_does_not_crash_on_v06_object_target():
+    # 0.3.11 (D1): addManaIdentity's target is a v06-selector object ({"controller": ...,
+    # "of": ...}), the first ever produced here -- semantic_checks' effect-target vocabulary
+    # check (a legacy bare-string-only set) must skip it rather than crash hashing a dict.
+    errs = semantic_checks({
+        "id": "x2", "oracleId": "x2", "name": "X2", "types": ["Artifact"],
+        "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}],
+                       "effects": [{"node": "addManaIdentity",
+                                    "target": {"controller": "you", "of": "player"}}]}]})
+    assert errs == []
+
+
 def test_engine_marks_damage_unsupported():
     caps = _caps()
     status, reasons = check_card({

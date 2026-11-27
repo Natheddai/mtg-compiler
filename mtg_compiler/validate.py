@@ -302,10 +302,14 @@ def semantic_checks(card: dict) -> list[str]:
             for c in ab.get("costs", []):
                 if c.get("cost") == "mana" and not MANA_AMOUNT_RE.match(str(c.get("amount", ""))):
                     errs.append(f"unpayable mana cost {c.get('amount')!r}")
-        # Targets referenced must be known vocabulary (0.2 adds targetAny).
+        # Targets referenced must be known vocabulary (0.2 adds targetAny). Since 0.12 (D1,
+        # addManaIdentity) a target can be a v06-selector object ({"controller":..., "of":...})
+        # instead of one of the legacy bare-string names this vocabulary set enumerates; the
+        # schema itself (Draft202012Validator, the normal path) already constrains that object's
+        # shape, so this legacy check only applies to (and only ever ran against) string targets.
         for e in ab.get("effects", []):
             t = e.get("target")
-            if t and t not in (VALID_PLAYER_TARGETS_02 | VALID_OBJECT_TARGETS_02 | {"targetSpell"}):
+            if isinstance(t, str) and t not in (VALID_PLAYER_TARGETS_02 | VALID_OBJECT_TARGETS_02 | {"targetSpell"}):
                 errs.append(f"unknown effect target {t!r}")
         ii = ab.get("interveningIf")
         if ii is not None and not ii.get("permanent") \

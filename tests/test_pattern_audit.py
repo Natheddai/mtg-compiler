@@ -1,5 +1,5 @@
 """C4/C8 audit: every branch a pattern regex accepts must be consumed by its builder."""
-from mtg_compiler.version import ENGINE_VERSION, schema_version_for
+from mtg_compiler.version import ENGINE_VERSION, schema_version_for, dsl_at_least
 import json
 from pathlib import Path
 
@@ -168,6 +168,46 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "Exile target creature to its owner's hand.",
         "Exile target creature with mana value 3 or less.",
     ],
+    "P029_enters_tapped": [
+        # Shockland shape (0.11 explicitly excludes "as this enters, you may pay/reveal"): the
+        # ruling's own example is "As ~ enters, you may pay 2 life. If you don't, it enters
+        # tapped." -- the second sentence ends the same way P029 does, but it is not a bare
+        # "~/This land enters tapped." sentence on its own.
+        "If you don't, it enters tapped.",
+        "If you don't, it enters the battlefield tapped.",
+    ],
+    "P030_battleland": [
+        # Narrowest match: "basic" is required -- the non-basic "two or more lands" shape is a
+        # different, unsupported condition (no selector supertype to anchor it).
+        "This land enters tapped unless you control two or more lands.",
+        # Real deck card, not a battle land: Abandoned Air Temple (dain.txt) names "a basic land"
+        # (singular, generic count 1), a different, unsupported shape from "two or more basic".
+        "This land enters tapped unless you control a basic land.",
+    ],
+    "P031_checkland": [
+        # Triome-style three-way choice: P031's `unless` is a two-way `any`, not an open list.
+        "This land enters tapped unless you control a Mountain, a Forest, or a Plains.",
+    ],
+    "P032_fastland": [
+        # Only "two or fewer" is a real fastland; a different threshold has no manifest witness.
+        "This land enters tapped unless you control three or fewer other lands.",
+    ],
+    "P033_enters_with_counters": [
+        # X-based count: no DSL slot for a variable amount (C4) -- stays unparseable, never guessed.
+        "~ enters with X +1/+1 counters on it.",
+        # Different counter kind: the manifest's entryReplacements counterKinds is p1p1 only.
+        "~ enters with two charge counters on it.",
+    ],
+    "P034_commander_mana": [
+        # Shares "{T}: Add" but names a fixed color, not the commander-identity shape.
+        "{T}: Add one mana of any color.",
+    ],
+    "P035_treasure_token": [
+        # Other predefined tokens (Food, Clue, Blood, ...) are not in 0.12 (D2): named by token type.
+        "Create a Food token.",
+        # An X-per-creature-type count, not a fixed one (Orcrist, Goblin-cleaver's trigger).
+        "Create a Treasure token for each creature you control of that type.",
+    ],
 }
 
 
@@ -184,14 +224,25 @@ def test_every_pattern_has_a_negative_case():
 
 
 _CASES = [(pid, text) for pid, texts in NEGATIVE_CASES.items() for text in texts]
+_PATTERN_SINCE = {p["id"]: p.get("since", "0.1") for p in patterns.PATTERNS}
+
+
+def _audit_dsl(pattern_id: str) -> str:
+    """The DSL to audit a pattern at: the live pipeline's stamp, or the
+    pattern's own `since` when that is later (a pattern gated past LIVE_DSL
+    is unreachable there, so testing at LIVE_DSL would pass vacuously --
+    _since_ok would already have excluded it before the regex ever ran)."""
+    since = _PATTERN_SINCE.get(pattern_id, "0.1")
+    return since if dsl_at_least(since, LIVE_DSL) else LIVE_DSL
 
 
 @pytest.mark.parametrize("pattern_id,text", _CASES, ids=[f"{pid}:{t[:40]!r}" for pid, t in _CASES])
 def test_negative_case_is_not_claimed_by_its_pattern(pattern_id, text):
     """Each near-miss sentence must not be matched by the pattern it is a
     near miss for: match_pattern() must return no pattern at all, or a
-    different pattern's id. Run at the live DSL stamp, same as the pipeline."""
-    pat, _m = match_pattern(text, dsl=LIVE_DSL)
+    different pattern's id. Run at the live DSL stamp (or the pattern's own
+    `since`, whichever is later -- see _audit_dsl)."""
+    pat, _m = match_pattern(text, dsl=_audit_dsl(pattern_id))
     got = pat["id"] if pat is not None else None
     assert got != pattern_id, (
         f"{pattern_id} over-matches its own negative case {text!r} "
