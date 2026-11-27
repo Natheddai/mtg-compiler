@@ -2,7 +2,7 @@
   "blockers": [
     {
       "blocker": "missing: unmatched_text",
-      "cardsAffected": 444,
+      "cardsAffected": 461,
       "decks": 11,
       "examples": [
         "Abyssal Persecutor",
@@ -14,7 +14,7 @@
         "Afterlife",
         "Agitator Ant"
       ],
-      "onlyBlockerFor": 444
+      "onlyBlockerFor": 461
     },
     {
       "blocker": "missing: variable_x",
@@ -30,7 +30,7 @@
         "Commune with Lava",
         "Crucible of the Spirit Dragon"
       ],
-      "onlyBlockerFor": 59
+      "onlyBlockerFor": 60
     },
     {
       "blocker": "missing: effect_tutor",
@@ -46,23 +46,7 @@
         "Farhaven Elf",
         "Farseek"
       ],
-      "onlyBlockerFor": 27
-    },
-    {
-      "blocker": "missing: keyword_equip",
-      "cardsAffected": 20,
-      "decks": 10,
-      "examples": [
-        "Argentum Armor",
-        "Assault Suit",
-        "Blackblade Reforged",
-        "Bonehoard",
-        "Fiendlash",
-        "Fireshrieker",
-        "Heirloom Blade",
-        "Lashwrithe"
-      ],
-      "onlyBlockerFor": 17
+      "onlyBlockerFor": 28
     },
     {
       "blocker": "missing: cost_sacrifice",
@@ -170,7 +154,7 @@
         "Ox of Agonas",
         "Trading Post"
       ],
-      "onlyBlockerFor": 4
+      "onlyBlockerFor": 5
     },
     {
       "blocker": "missing: effect_destroy_all",
