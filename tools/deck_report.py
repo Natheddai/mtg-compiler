@@ -45,7 +45,7 @@ from mtg_compiler.keywords import extract_keywords  # noqa: E402
 from mtg_compiler.normalize import (  # noqa: E402
     INTRINSIC_MANA_REASON, needs_intrinsic_mana, normalize_card, split_sentences, stripped_cost_text)
 from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts  # noqa: E402
-from mtg_compiler.patterns import parse_text  # noqa: E402
+from mtg_compiler.patterns import parse_text, stray_spell_sentences  # noqa: E402
 from mtg_compiler.pipeline import build_card_dsl  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION, dsl_at_least  # noqa: E402
 
@@ -113,6 +113,10 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
         phrases.append(INTRINSIC_MANA_REASON)
     if phrases or residue or missing:
         return None, list(dict.fromkeys(phrases))
+    stray = stray_spell_sentences(norm["faces"][0].get("types", []) if norm["faces"] else [], spell,
+                                  oracle_text, dsl)
+    if stray:
+        return None, stray
     keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(oracle_text))
     card = build_card_dsl(norm, abilities, spell, modes, keywords)
     _expand_targets(card, manifest)
@@ -152,8 +156,9 @@ def _compile_adventure(scry: dict, norm: dict, dsl: str, manifest: dict | None) 
     phrases += a_phrases
     if not main["types"] or NONPERMANENT_OR_LAND & set(main["types"]):
         phrases.append(f"adventure: the normal half is not a nonland permanent ({' '.join(main['types'])})")
-    if spell is not None or modes is not None:
-        phrases.append("adventure: the normal half has a spell or modes body")
+    phrases += stray_spell_sentences(main["types"], spell, main["oracle_text"], dsl)
+    if modes is not None:
+        phrases.append("adventure: the normal half has a modes body")
     if adventure["types"] not in (["Instant"], ["Sorcery"]) or adventure["subtypes"] != ["Adventure"]:
         phrases.append("adventure: the second half is not an Instant or Sorcery with subtype Adventure")
     if not a_phrases and (a_spell is None or a_abilities or a_modes is not None or a_keywords):

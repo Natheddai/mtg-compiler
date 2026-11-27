@@ -298,6 +298,18 @@ def _finalise(card: dict, oid: str, name: str, norm: dict,
     from .render import roundtrip_diff
     from .engine_check import check_card
 
+    from .patterns import stray_spell_sentences
+
+    oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
+    stray = stray_spell_sentences(card.get("types", []), card.get("spell"), oracle_text, dsl)
+    if stray:
+        return {"oracleId": oid, "name": name, "status": "unparseable",
+                "reasons": [f"spell sentence on a permanent card: {s[:120]}" for s in stray],
+                "missing": [{"construct": "spell_on_permanent", "oraclePhrase": s,
+                             "proposedNodeShape": {"note": "a permanent's sentence read as a one-shot spell; "
+                                                           "needs the ability it belongs to"}}
+                            for s in stray],
+                "card": None, "residue": stray}
     file_wrap = {"schemaVersion": dsl, "cards": [card]}
     schema_errs = validate_against_schema(file_wrap, schema)
     if schema_errs:
@@ -307,7 +319,6 @@ def _finalise(card: dict, oid: str, name: str, norm: dict,
     if sem:
         return {"oracleId": oid, "name": name, "status": "failed-validation",
                 "reasons": sem, "missing": [], "card": None, "via": via}
-    oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
     rt = roundtrip_diff(oracle_text, card)
     if rt["hard"]:
         return {"oracleId": oid, "name": name, "status": "failed-validation",

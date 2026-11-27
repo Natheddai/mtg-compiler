@@ -1328,6 +1328,25 @@ def build_modal(sentences: list[str], dsl: str = "0.1") -> dict | None:
     return {"choose": choose, "options": options}
 
 
+PERMANENT_TYPES = frozenset({"Artifact", "Creature", "Enchantment", "Land", "Planeswalker", "Battle"})
+
+
+def stray_spell_sentences(types: list[str], spell: dict | None, oracle_text: str, dsl: str) -> list[str]:
+    """The permanent guard (ruling 2026-11-27-1ae8518 item 5): a permanent card never carries a one-shot
+    top-level `spell`. -> [] when that holds; else the sentences that built the spell (the whole text when
+    no single sentence did, e.g. a proposal from the LLM stage)."""
+    from .normalize import split_sentences
+
+    if spell is None or not PERMANENT_TYPES & set(types):
+        return []
+    found = []
+    for sentence in split_sentences(oracle_text):
+        pat, m = match_pattern(sentence, dsl)
+        if pat is not None and "spell" in build_from_match(pat["id"], m, sentence, dsl):
+            found.append(sentence)
+    return found or [oracle_text]
+
+
 def _merge_bound_residue(marked: list[tuple[str, bool]], parsed: list[str]) -> list[str]:
     """The bound sentences and the parser's own residue as one list, in text order."""
     pending = Counter(parsed)
