@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 196,
+  "cardsNotFullySupported": 195,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -795,19 +795,6 @@
     },
     {
       "cardsBlocked": [
-        "Kor Halberd"
-      ],
-      "cardsUnblocked": [
-        "Kor Halberd"
-      ],
-      "id": "checker-equip-fixture",
-      "proposedNodeShape": {
-        "checker": "fund the test creature"
-      },
-      "title": "check-card harness cannot pay for its equip target (engine G2)"
-    },
-    {
-      "cardsBlocked": [
         "Ancient Den"
       ],
       "cardsUnblocked": [
@@ -1230,7 +1217,7 @@
       "title": "Class levels"
     }
   ],
-  "engineVersion": "0.3.11",
+  "engineVersion": "0.3.14",
   "groups": [
     {
       "capabilities": [
@@ -2654,17 +2641,6 @@
       "class": "engine-gap",
       "count": 5,
       "phrase": "needs intrinsic mana, CR 305.6"
-    },
-    {
-      "capabilities": [
-        "checker-equip-fixture"
-      ],
-      "cards": [
-        "Kor Halberd"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "no residue: checker fail"
     },
     {
       "capabilities": [
@@ -5177,11 +5153,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Knight's Pledge",
       "gap": "aura"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Kor Halberd",
-      "gap": "checker-equip-fixture"
     },
     {
       "alsoNeedsCompilerWork": false,

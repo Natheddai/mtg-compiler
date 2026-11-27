@@ -43,7 +43,8 @@ def _numbers(text: str) -> set[str]:
 # ------------------------------------------------------------------ selectors
 
 SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quantity", "other", "supertypes",
-                   "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone", "token")
+                   "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone", "token",
+                   "anyTypes")
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
 _QTY = {"one": "one", "all": "all", "upTo": "up to", "exactly": "exactly"}
@@ -114,8 +115,11 @@ def render_selector(s: dict, plural: bool = False) -> str:
     words += [f"non-{x}" for x in s.get("notSubtypes", [])]
     if not (plural and s.get("subtypes") and not s.get("types")):    # a lone subtype plural is the noun itself
         words += list(s.get("subtypes", []))
-    noun = _types_words(s["types"]) if s.get("types") else {"permanent": "permanent", "card": "card",
-                                                              "spell": "spell", "any": "object"}[of]
+    if s.get("anyTypes") and (s.get("types") or plural):
+        raise Unrenderable("anyTypes with types, or as a plural")
+    kinds = s.get("types") or s.get("anyTypes")        # anyTypes (0.14): at least one of them
+    noun = _types_words(kinds) if kinds else {"permanent": "permanent", "card": "card",
+                                               "spell": "spell", "any": "object"}[of]
     if plural:
         noun = _plural_noun(s, of)
     if s.get("types") and of in ("spell", "card"):
@@ -152,7 +156,7 @@ def selector_keys(s: dict) -> set[str]:
         keys.add("target")
         if of == "any":
             keys.add("anytarget")
-    for t in s.get("types", []):
+    for t in s.get("types", []) + s.get("anyTypes", []):
         keys.add(f"type:{t.lower()}")
     for t in s.get("subtypes", []):
         keys.add(f"sub:{t}")
@@ -267,7 +271,8 @@ EFFECTS = {
     # since 0.7 (engine 0.3.2): resolution-created effects; duration defaults to untilEndOfTurn
     "pump": lambda e: f"{render_selector(e['target'])} gets {_signed(e.get('power'))}/{_signed(e.get('toughness'))}"
                       + _effect_duration(e),
-    "grantKeyword": lambda e: f"{render_selector(e['target'])} gains {str(e.get('keyword', '')).replace('_', ' ')}"
+    "grantKeyword": lambda e: f"{render_selector(e['target'])} gains "
+                              + " and ".join(k.replace('_', ' ') for k in _granted(e))
                               + _effect_duration(e),
     "gainControl": lambda e: f"gain control of {render_selector(e['target'])}" + _effect_duration(e),
     # since 0.12 (engine 0.3.11, D1): commander-identity mana, activated abilities only.
@@ -275,6 +280,11 @@ EFFECTS = {
                                   f"in {'their' if e['target'].get('controller') == 'you' else 'its'} "
                                   f"commander's color identity",
 }
+
+
+def _granted(e: dict) -> list[str]:
+    """The keywords a resolution grantKeyword gives: `keywords` (0.14, spell position) or the one `keyword`."""
+    return list(e.get("keywords") or [str(e.get("keyword", ""))])
 
 
 def _render_create_token(e: dict) -> str:
@@ -335,7 +345,7 @@ _DURATION = {"untilEndOfTurn": " until end of turn", "indefinite": "", "whileSou
              "asLongAs": " for as long as"}
 _TRIGGERS = {"attacks": "attacks", "dealsDamage": "deals damage", "dies": "dies", "draw": "draws a card",
              "endStep": "end step", "entersBattlefield": "enters", "leavesBattlefield": "leaves the battlefield",
-             "upkeep": "upkeep"}
+             "upkeep": "upkeep", "firstMainPhase": "first main phase"}
 
 
 _ONE_OR_MORE_VERB = {"dies": "die", "entersBattlefield": "enter", "leavesBattlefield": "leave the battlefield",
@@ -377,6 +387,9 @@ def render_ability(a: dict) -> str:
         on = t.get("on")
         if on not in _TRIGGERS:
             raise Unrenderable(f"trigger {on!r}")
+        if on == "firstMainPhase":                 # 0.14: always "your" first main phase (source: you)
+            body = ", then ".join(render_effect(e) for e in a.get("effects", []))
+            return f"at the beginning of your {_TRIGGERS[on]}, {body}"
         if t.get("oneOrMore"):
             if on not in _ONE_OR_MORE_VERB or set(t.get("source", {})) & {"self", "relation", "ref", "definition"}:
                 raise Unrenderable(f"one or more with trigger {on!r}")
@@ -435,6 +448,8 @@ def _walk_keys(o, keys: set[str]) -> None:
             keys.update(f"kw:{k}" for k in o.get("keywords", []))
         if (o.get("static") in ("grantKeyword", "removeKeyword") or node == "grantKeyword") and o.get("keyword"):
             keys.add(f"kw:{o['keyword']}")
+        if node == "grantKeyword":
+            keys.update(f"kw:{k}" for k in o.get("keywords", []))
         if o.get("static") == "changeTypes":
             for f in ("addTypes", "removeTypes"):
                 keys.update(f"type:{t.lower()}" for t in o.get(f, []))

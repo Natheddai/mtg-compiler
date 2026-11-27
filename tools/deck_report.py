@@ -52,7 +52,7 @@ from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 # Live v0.6-path stamp (HANDOFF.md): the schema/manifest version this tool compiles and judges
 # every card at. Not ManifestOracle.ORACLE_DSL ("0.6", the oracle's own floor) -- the actual current
 # stamp, same as tests/oracle_gen.py's SCHEMA and the engine checker's own pin (see its README).
-ORACLE_STAMP = "0.12"
+ORACLE_STAMP = "0.14"
 
 
 def _oracle_by_name(oracle_paths: list[Path]) -> dict[str, dict]:

@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 
-STAMP = "0.12"
+STAMP = "0.14"
 COMPILER_ONLY, ENGINE_GAP = "compiler-only", "engine-gap"
 
 _SELF_RE = re.compile(r"\bthis (?:creature|land|artifact|enchantment|equipment|aura)\b", re.IGNORECASE)

@@ -232,7 +232,7 @@
       "onlyBlockerFor": 1
     },
     {
-      "blocker": "engine: layout 'adventure' defined but not implemented",
+      "blocker": "engine: layout 'adventure' not implemented",
       "cardsAffected": 1,
       "decks": 1,
       "examples": [
@@ -472,7 +472,7 @@
     }
   ],
   "distinctNonBasicCards": 647,
-  "engineVersion": "0.3.11",
+  "engineVersion": "0.3.14",
   "oracle": {
     "fetchedAt": "2026-11-13",
     "file": "precon-oracle.json",

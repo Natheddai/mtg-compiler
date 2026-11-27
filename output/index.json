@@ -68,7 +68,7 @@
       "name": "Brazen Borrower",
       "oracleId": "borrower-001",
       "reasons": [
-        "layout 'adventure' defined but not implemented"
+        "layout 'adventure' not implemented"
       ],
       "status": "compiled-but-engine-unsupported"
     },

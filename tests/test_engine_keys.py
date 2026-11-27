@@ -71,7 +71,7 @@ def test_layout_normal_passes():
     assert _check({**PLAIN, "layout": "normal"}) == ("pass", [])
 
 
-@pytest.mark.parametrize("layout", ["adventure", "dfc", "mdfc", "split"])
+@pytest.mark.parametrize("layout", ["dfc", "mdfc", "split"])
 def test_layout_defined_not_implemented(layout):
     card = {**PLAIN, "layout": layout, "faces": [FACE, FACE]}
     status, reasons = _check(card)

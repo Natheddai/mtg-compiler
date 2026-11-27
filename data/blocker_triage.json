@@ -237,13 +237,6 @@
    },
    "title": "Auras (enchant, enchanted creature)"
   },
-  "checker-equip-fixture": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "checker": "fund the test creature"
-   },
-   "title": "check-card harness cannot pay for its equip target (engine G2)"
-  },
   "choose-on-entry": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -1338,9 +1331,6 @@
   ],
   "needs intrinsic mana, CR 305.6": [
    "intrinsic-land-mana"
-  ],
-  "no residue: checker fail": [
-   "checker-equip-fixture"
   ],
   "no residue: compiler unsupported (Unimplemented)": [
    "multi-type"

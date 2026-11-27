@@ -324,12 +324,20 @@ class ManifestOracle:
                 self._bad("Structure")
             elif not _has(_get(M, "layouts"), lay):
                 self._bad("Unimplemented" if _has(_get(M, "layoutsDefinedNotImplemented"), lay) else "Vocabulary")
+            else:
+                # 0.3.13: the adventure layout is implemented from the adventure spec's `since`.
+                adv = _prop(self.V, "adventure")
+                if adv is not _MISSING and _str(adv, "layout") == lay and not self._in_version(adv):
+                    self._bad("Unimplemented")
         # C# line 102: unknown card keys after layout. The C# requires cardFields;
         # here a manifest without it (before 0.3.3) skips the check.
         fields = _prop(self.V, "cardFields")
         if fields is not _MISSING:
+            # 0.3.13: `cardFieldsSince` makes a field unknown in a file from before its MINOR.
+            since = _prop(self.V, "cardFieldsSince")
             for k in c:
-                if not _has(fields, k):
+                newer = since is not _MISSING and k in since and not dsl_at_least(self.dsl, str(since[k]))
+                if not _has(fields, k) or newer:
                     self._bad("Structure")
         for k in _get(M, "unsupportedCardKeys"):
             if _prop(c, k) is not _MISSING:
@@ -353,6 +361,52 @@ class ManifestOracle:
                 self._bad("Structure")
             else:
                 self._body(sp, "spell")
+        self._adventure(c, types or [])
+
+    def _adventure(self, c, types) -> None:
+        """0.3.13 (CR 716, C# Adventure): the card field and the layout go together; the card is a nonland
+        permanent card; the object has only `fields`, all of `required`, types one of `types`, subtypes
+        exactly `subtypes`, and a spell."""
+        spec = _prop(self.V, "adventure")
+        if spec is _MISSING or not self._in_version(spec):
+            return
+        layout_adventure = _str(c, "layout") == _str(spec, "layout")
+        a = _prop(c, "adventure")
+        if a is _MISSING:
+            if layout_adventure:
+                self._bad("Structure")
+            return
+        if not layout_adventure:
+            self._bad("Structure")
+        if any(_has(_get(spec, "types"), t) for t in types):
+            self._bad("Structure")
+        elif "Land" in types:
+            self._bad("Unimplemented")
+        if _kind(a) != "Object":
+            self._bad("Structure")
+            return
+        for key in a:
+            if not _has(_get(spec, "fields"), key):
+                self._bad("Structure")
+        for key in _get(spec, "required"):
+            if key not in a:
+                self._bad("Structure")
+        for key in ("name", "manaCost", "text"):
+            if key in a and not isinstance(a[key], str):
+                self._bad("Structure")
+        if "types" in a:
+            own = self._strings(a, "types", True)
+            if own is not None and not (len(own) == 1 and _has(_get(spec, "types"), own[0])):
+                self._bad("Structure")
+        if "subtypes" in a:
+            subtypes = self._strings(a, "subtypes", True)
+            if subtypes is not None and subtypes != _get(spec, "subtypes"):
+                self._bad("Structure")
+        if "spell" in a:
+            if _kind(a["spell"]) != "Object":
+                self._bad("Structure")
+            else:
+                self._body(a["spell"], "spell")
 
     def _strings(self, o, n, required):
         a = _prop(o, n)
@@ -610,7 +664,10 @@ class ManifestOracle:
             values = self._value_set(spec)
             if values is None:
                 raise OracleManifestError(f"enum spec for {name!r} has no values")
-            if v not in values:
+            # 0.3.14: `valuesSince` gates one value of an enum to a later schema MINOR.
+            first = _prop(spec, "valuesSince")
+            newer = first is not _MISSING and v in first and not dsl_at_least(self.dsl, str(first[v]))
+            if v not in values or newer:
                 self._bad("Vocabulary")
             elif isinstance(impl, list) and not _has(impl, v):
                 self._bad("Unimplemented")

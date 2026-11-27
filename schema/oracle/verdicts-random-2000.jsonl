@@ -558,7 +558,7 @@
 {"n":557,"verdict":{"supported":false,"cause":"Structure"}}
 {"n":558,"verdict":{"supported":false,"cause":"Constraint"}}
 {"n":559,"verdict":{"supported":true,"cause":null}}
-{"n":560,"verdict":{"supported":false,"cause":"Slot"}}
+{"n":560,"verdict":{"supported":false,"cause":"Constraint"}}
 {"n":561,"verdict":{"supported":false,"cause":"Structure"}}
 {"n":562,"verdict":{"supported":false,"cause":"Position"}}
 {"n":563,"verdict":{"supported":false,"cause":"Constraint"}}
@@ -829,7 +829,7 @@
 {"n":828,"verdict":{"supported":false,"cause":"Parameter"}}
 {"n":829,"verdict":{"supported":false,"cause":"Vocabulary"}}
 {"n":830,"verdict":{"supported":true,"cause":null}}
-{"n":831,"verdict":{"supported":false,"cause":"Slot"}}
+{"n":831,"verdict":{"supported":false,"cause":"Unimplemented"}}
 {"n":832,"verdict":{"supported":false,"cause":"Parameter"}}
 {"n":833,"verdict":{"supported":true,"cause":null}}
 {"n":834,"verdict":{"supported":false,"cause":"Slot"}}
