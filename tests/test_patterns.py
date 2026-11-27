@@ -511,3 +511,21 @@ def test_P045_mana_pair():
     # no {T} in the cost list: outside the witnessed shape.
     free = "{1}: Add {R}{G}."
     assert build_from_match("P045_mana_pair", match_pattern(free, dsl="0.12")[1], free, dsl="0.12") == {}
+
+
+# ------------------------------------------------------------------ O-13: "Sacrifice this Equipment" (ruling 1ae8518 item 6)
+
+def test_sacrifice_this_equipment_is_a_self_sacrifice_cost():
+    sentence = "{2}, Sacrifice this Equipment: Draw a card."   # Wrench
+    pat, m = match_pattern(sentence, dsl="0.14")
+    assert pat["id"] == "P041_activated_draw"
+    assert build_from_match(pat["id"], m, sentence, dsl="0.14")["ability"]["costs"] == [
+        {"cost": "mana", "amount": "{2}"}, {"cost": "sacrifice", "selector": {"self": True}}]
+
+
+@pytest.mark.parametrize("cost", ["Sacrifice an Equipment", "Sacrifice another Equipment",
+                                  "Sacrifice this Equipment or a creature", "Sacrifice equipped creature"])
+def test_other_equipment_sacrifices_are_not_self_sacrifice(cost):
+    sentence = f"{{2}}, {cost}: Draw a card."
+    pat, m = match_pattern(sentence, dsl="0.14")
+    assert pat is None or build_from_match(pat["id"], m, sentence, dsl="0.14") == {}

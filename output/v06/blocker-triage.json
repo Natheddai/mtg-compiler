@@ -4489,17 +4489,6 @@
     },
     {
       "capabilities": [
-        "activated-draw"
-      ],
-      "cards": [
-        "Wrench"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "{M}, sacrifice ~: draw a card."
-    },
-    {
-      "capabilities": [
         "activated-cost-kinds"
       ],
       "cards": [
@@ -5293,7 +5282,7 @@
       "gap": "replacement-damage-rules"
     },
     {
-      "alsoNeedsCompilerWork": true,
+      "alsoNeedsCompilerWork": false,
       "card": "Wrench",
       "gap": "granted-abilities"
     }

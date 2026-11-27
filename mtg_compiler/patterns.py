@@ -70,7 +70,7 @@ def grantable_keyword_tokens(text: str) -> list[str] | None:
 # Activation cost list "<cost>[, <cost>]*" for P041+ (0.12, ruling 2026-11-27-a81c4fc item 2): one mana
 # cost, {T}, and sacrificing the source itself, each at most once. Anything else -> None -> residue (C4).
 _MANA_COST_RE = re.compile(r"(?:\{(?:[0-9]+|[WUBRGC])\})+", re.IGNORECASE)
-_SACRIFICE_SELF_RE = re.compile(r"Sacrifice (?:~|this (?:artifact|creature|enchantment|land))", re.IGNORECASE)
+_SACRIFICE_SELF_RE = re.compile(r"Sacrifice (?:~|this (?:artifact|creature|enchantment|land|Equipment))", re.IGNORECASE)
 
 
 # The cost prefix a P041+ regex captures: only cost-shaped parts, so a trigger ("When ...: ") never matches.

@@ -2973,8 +2973,7 @@
       "fullySupported": false,
       "name": "Wrench",
       "residue": [
-        "Equipped creature gets +1/+1 and has vigilance and \"{3}, {T}: Tap target creature.\".",
-        "{2}, Sacrifice this Equipment: Draw a card."
+        "Equipped creature gets +1/+1 and has vigilance and \"{3}, {T}: Tap target creature.\"."
       ],
       "strippedCostText": []
     },

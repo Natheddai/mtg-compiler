@@ -206,7 +206,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Vulshok Morningstar |  | supported | pass |
 | Whispersilk Cloak | Equipped creature can't be blocked and has shroud. |  |  |
 | Worship | If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead. |  |  |
-| Wrench | Equipped creature gets +1/+1 and has vigilance and "{3}, {T}: Tap target creature.".; {2}, Sacrifice this Equipment: Draw a card. |  |  |
+| Wrench | Equipped creature gets +1/+1 and has vigilance and "{3}, {T}: Tap target creature.". |  |  |
 
 ## vrondiss
 
