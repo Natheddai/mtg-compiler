@@ -1,0 +1,92 @@
+"""tools/deck_report.py: real compiler + engine-checker numbers (R-5, ruling 2026-11-27-574f06c).
+
+Unlike tools/unlock_ranking.py's wording heuristic, this tool actually compiles each deck card
+(patterns.parse_text) and judges it with the compiler's own ManifestOracle, then -- only once the
+compiler itself believes the card is supported -- runs the real engine checker. These tests cover the
+parts that need no .NET runtime (compile/judge logic) unconditionally; the checker-dependent parts use
+require_checker_or_skip() (tests/conftest.py) so they fail loudly in CI (where the runtime is
+installed) instead of silently skipping there.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+
+from mtg_compiler.corpus import is_basic  # noqa: E402
+from mtg_compiler.decks import load_decks  # noqa: E402
+from mtg_compiler.oracle_v06 import ManifestOracle  # noqa: E402
+from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
+from deck_report import build_report, compile_card, judge_card  # noqa: E402
+from conftest import require_checker_or_skip  # noqa: E402
+
+MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.12.json").read_text(encoding="utf-8"))
+ORACLE_DOC = json.loads((ROOT / "data" / "oracle" / "corpus-oracle.json").read_text(encoding="utf-8"))
+BY_NAME = {c["name"]: c
+           for c in (ORACLE_DOC.get("data", ORACLE_DOC) if isinstance(ORACLE_DOC, dict) else ORACLE_DOC)}
+
+
+def test_a_vanilla_mana_land_compiles_with_zero_residue():
+    # Command Tower: no residue regardless of whether the compiler/engine call it supported.
+    card, residue = compile_card(BY_NAME["Command Tower"], "0.12")
+    assert residue == []
+    assert card is not None and card["name"] == "Command Tower"
+
+
+def test_unrecognised_wording_leaves_real_residue():
+    # Sol Ring's "{T}: Add {C}{C}." (two colorless mana in one activation) is not yet recognised --
+    # a real compiler gap, not a tool bug (confirmed by running compile_card, not assumed).
+    card, residue = compile_card(BY_NAME["Sol Ring"], "0.12")
+    assert card is None
+    assert residue and "{T}: Add {C}{C}." in residue
+
+
+def test_multi_face_card_is_not_silently_compiled_from_one_face():
+    # Regression: compile_card must not compile a split/dfc/adventure/mdfc card from face 0 alone --
+    # that would silently drop every other face (found by running this tool against the real decks).
+    scry = BY_NAME["Bofur, Reliable Guardian // Concerted Care"]
+    card, residue = compile_card(scry, "0.12")
+    assert card is None
+    assert any("multi-face" in r for r in residue)
+
+
+def test_judge_card_without_checker_never_counts_fully_supported():
+    oracle = ManifestOracle(MANIFEST)
+    rec = judge_card("Command Tower", BY_NAME["Command Tower"], oracle, SCHEMA, "0.12", use_checker=False)
+    assert rec["compilerVerdict"] == "supported"
+    assert rec["checkerVerdict"] == "skipped (dotnet unavailable)"
+    assert rec["fullySupported"] is False  # C4: no checker run means no guessed verdict
+
+
+def test_judge_card_reports_a_missing_oracle_entry_without_crashing():
+    oracle = ManifestOracle(MANIFEST)
+    rec = judge_card("Not A Real Card", None, oracle, SCHEMA, "0.12", use_checker=False)
+    assert rec["residue"] == ["oracle:missing"]
+    assert rec["fullySupported"] is False
+
+
+def test_build_report_denominators_match_unlock_ranking_s(tmp_path):
+    # Same denominators as tools/unlock_ranking.py: distinct non-basic names per deck.
+    decks = list(load_decks(ROOT / "data" / "decks"))
+    for d in decks:
+        want = sorted(n for n in d.names if not is_basic(n))
+        report = build_report(ROOT / "data" / "decks",
+                               [ROOT / "data" / "oracle" / "corpus-oracle.json"],
+                               MANIFEST, SCHEMA, use_checker=False)
+        assert report["decks"][d.slug]["names"] == want
+        break  # one deck is enough to pin the shape; full set is exercised by the committed report
+
+
+def test_a_card_the_compiler_believes_supported_gets_a_real_checker_verdict():
+    require_checker_or_skip()
+    oracle = ManifestOracle(MANIFEST)
+    rec = judge_card("Command Tower", BY_NAME["Command Tower"], oracle, SCHEMA, "0.12", use_checker=True)
+    assert rec["compilerVerdict"] == "supported"
+    assert rec["checkerVerdict"] in ("pass", "unsupported", "fail")  # a real verdict, never "skipped"
+    assert rec["fullySupported"] == (rec["checkerVerdict"] == "pass")

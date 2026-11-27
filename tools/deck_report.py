@@ -1,0 +1,200 @@
+"""Deck report: real compiler + engine-checker numbers for the user's decks (R-5, ruling
+2026-11-27-574f06c, item 3).
+
+``tools/unlock_ranking.py`` is a hand-maintained wording heuristic (``perchance_batch``'s own
+template/manifest-vocabulary matching) that never calls the compiler, so its numbers can diverge
+from what the compiler actually does. This tool runs the real thing: for each deck's distinct
+non-basic cards (same denominators as ``unlock_ranking.py``: ``data/decks/*.txt``, basic lands
+excluded), it takes the local oracle text, compiles it through the v0.6 path (``patterns.parse_text``
++ ``build_card_dsl``) at the live v0.6 stamp (``ORACLE_STAMP``, HANDOFF.md), judges the emitted card
+with the compiler's own schema-first ``ManifestOracle`` check, and -- only once the compiler itself
+believes the card is supported -- runs the engine's own vendored checker (``tools/engine-checkcard/``)
+on it.
+
+A card counts as **fully supported** only if it compiles with zero residue/missing AND the compiler
+check passes AND the engine checker exits 0 (pass). Any other outcome (residue, a compiler
+"unsupported" verdict, or a checker "unsupported"/"fail"/unavailable result) leaves it not fully
+supported; the per-card record says why.
+
+Needs the .NET runtime for the checker half (``mtg_compiler.engine_checkcard.checker_available()``).
+Without it, this tool still compiles and judges every card (so residue/compiler-verdict numbers are
+real), but never guesses a checker verdict (C4): the checker column reads "skipped (dotnet
+unavailable)" and no card is counted fully supported, since the ruling's own definition requires a
+real checker pass. CI installs the runtime (``.github/workflows/ci.yml``), so the report regenerated
+there reflects a real run; the "Byte-stable deck report (R-5)" CI step fails loudly if the committed
+file does not match that real run, rather than silently accepting an offline placeholder.
+
+    python tools/deck_report.py        # -> output/v06/deck-report.md + .json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from mtg_compiler.corpus import is_basic  # noqa: E402
+from mtg_compiler.decks import load_decks  # noqa: E402
+from mtg_compiler.engine_checkcard import EXIT_PASS, checker_available, run_checker  # noqa: E402
+from mtg_compiler.keywords import extract_keywords  # noqa: E402
+from mtg_compiler.normalize import normalize_card, split_sentences  # noqa: E402
+from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts  # noqa: E402
+from mtg_compiler.patterns import parse_text  # noqa: E402
+from mtg_compiler.pipeline import build_card_dsl  # noqa: E402
+from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
+
+# Live v0.6-path stamp (HANDOFF.md): the schema/manifest version this tool compiles and judges
+# every card at. Not ManifestOracle.ORACLE_DSL ("0.6", the oracle's own floor) -- the actual current
+# stamp, same as tests/oracle_gen.py's SCHEMA and the engine checker's own pin (see its README).
+ORACLE_STAMP = "0.12"
+
+
+def _oracle_by_name(oracle_paths: list[Path]) -> dict[str, dict]:
+    by_name: dict[str, dict] = {}
+    for p in oracle_paths:
+        doc = json.loads(Path(p).read_text(encoding="utf-8"))
+        for c in (doc.get("data", doc) if isinstance(doc, dict) else doc):
+            by_name.setdefault(c.get("name", ""), c)
+    return by_name
+
+
+def compile_card(scry: dict, dsl: str) -> tuple[dict | None, list[str]]:
+    """-> (card dict, residue phrases). card is None unless the card compiled with zero
+    residue/missing (parse_text's own "caller decides compiled vs unparseable" rule)."""
+    norm = normalize_card(scry)
+    # Multi-face cards (split/dfc/adventure/mdfc): mtg_compiler.pipeline.compile_one treats these as
+    # "layout not implemented" rather than compiling face 0 alone -- doing the latter here would
+    # silently drop every other face's text (and any ability that spans faces) and wrongly call the
+    # card compiled. Mirror that gate rather than guessing a one-face answer (C4).
+    if len(norm["faces"]) > 1:
+        return None, [f"layout '{norm.get('layout', '?')}' not implemented (multi-face card)"]
+    oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
+    abilities, spell, modes, residue, missing = parse_text(oracle_text, dsl)
+    phrases = list(residue) + [m.get("oraclePhrase", "") for m in missing if m.get("oraclePhrase")]
+    if residue or missing:
+        return None, phrases
+    keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(oracle_text))
+    return build_card_dsl(norm, abilities, spell, modes, keywords), []
+
+
+def judge_card(name: str, scry: dict | None, oracle: ManifestOracle, schema: dict, dsl: str,
+               use_checker: bool) -> dict:
+    """One card's full record for the report (also the unit R-5's cross-check test reads)."""
+    rec: dict = {"name": name, "residue": [], "compilerVerdict": None, "compilerReason": None,
+                 "checkerVerdict": None, "checkerReport": None, "fullySupported": False}
+    if scry is None:
+        rec["residue"] = ["oracle:missing"]
+        return rec
+    card, phrases = compile_card(scry, dsl)
+    if card is None:
+        rec["residue"] = phrases
+        return rec
+    doc = {"schemaVersion": dsl, "cards": [card]}
+    schema_valid, verdicts = schema_first_verdicts(oracle, doc, schema)
+    v = verdicts[0]
+    ok = schema_valid and v.supported
+    rec["compilerVerdict"] = "supported" if ok else "unsupported"
+    rec["compilerReason"] = None if ok else v.cause
+    if not ok:
+        return rec
+    if not use_checker:
+        rec["checkerVerdict"] = "skipped (dotnet unavailable)"
+        return rec
+    fd, path = tempfile.mkstemp(suffix=".json")
+    try:
+        with open(fd, "w", encoding="utf-8") as f:
+            json.dump(doc, f)
+        result = run_checker(path)
+    finally:
+        Path(path).unlink(missing_ok=True)
+    rec["checkerVerdict"] = result.status
+    rec["checkerReport"] = result.report if result.report is not None else result.stdout.strip()
+    rec["fullySupported"] = (result.exit_code == EXIT_PASS)
+    return rec
+
+
+def build_report(decks_dir: Path, oracle_paths: list[Path], manifest: dict, schema: dict,
+                  dsl: str = ORACLE_STAMP, use_checker: bool | None = None) -> dict:
+    if use_checker is None:
+        use_checker = checker_available()
+    oracle = ManifestOracle(manifest)
+    by_name = _oracle_by_name(oracle_paths)
+    cards: dict[str, dict] = {}
+    decks: dict[str, list[str]] = {}
+    for d in sorted(load_decks(decks_dir), key=lambda d: d.slug):
+        names = sorted(n for n in d.names if not is_basic(n))
+        decks[d.slug] = names
+        for n in names:
+            if n in cards:
+                continue
+            cards[n] = judge_card(n, by_name.get(n), oracle, schema, dsl, use_checker)
+    return {
+        "engineVersion": ENGINE_VERSION,
+        "dsl": dsl,
+        "checkerAvailable": use_checker,
+        "cards": cards,
+        "decks": {slug: {"names": names, "fullySupported": sum(cards[n]["fullySupported"] for n in names),
+                          "total": len(names)}
+                  for slug, names in decks.items()},
+    }
+
+
+def render_md(report: dict) -> str:
+    lines = ["# Deck report: compiler + engine checker (R-5)", "",
+             f"Manifest `capabilities-{report['engineVersion']}.json`, engine {report['engineVersion']}, "
+             f"dsl {report['dsl']}. Generated by `tools/deck_report.py`; do not edit. Unlike "
+             "`unlock-ranking.md` (a wording heuristic), every card here is compiled through the real "
+             "v0.6 path and judged by the compiler's own `ManifestOracle`; a card counts as fully "
+             "supported only once the engine's own vendored checker also passes it.", ""]
+    if not report["checkerAvailable"]:
+        lines += ["**The engine checker was not available when this was generated** "
+                   "(no .NET runtime): every checker verdict below reads \"skipped\", and no card is "
+                   "counted fully supported. Regenerate in CI, where the runtime is installed.", ""]
+    lines += ["## Deck split (fully supported / total, basic lands excluded)", "",
+              "| deck | fully supported | total |", "|---|---:|---:|"]
+    for slug, d in report["decks"].items():
+        lines.append(f"| {slug} | {d['fullySupported']} | {d['total']} |")
+    for slug, d in report["decks"].items():
+        lines += ["", f"## {slug}", "", "| card | residue | compiler | checker |", "|---|---|---|---|"]
+        for n in d["names"]:
+            r = report["cards"][n]
+            residue = "; ".join(r["residue"]) if r["residue"] else ""
+            compiler = r["compilerVerdict"] or ""
+            if r["compilerReason"]:
+                compiler += f" ({r['compilerReason']})"
+            checker = r["checkerVerdict"] or ""
+            lines.append(f"| {n} | {residue} | {compiler} | {checker} |")
+    return "\n".join(lines) + "\n"
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--decks", default="data/decks")
+    p.add_argument("--oracle", nargs="+", default=["data/oracle/corpus-oracle.json"])
+    p.add_argument("--capabilities", default=f"capabilities-{ENGINE_VERSION}.json")
+    p.add_argument("--schema", default=f"schema/card-dsl.v{ORACLE_STAMP}.json")
+    p.add_argument("--out", default="output/v06/deck-report.md")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_arg_parser().parse_args(argv)
+    manifest = json.loads(Path(args.capabilities).read_text(encoding="utf-8"))
+    schema = json.loads(Path(args.schema).read_text(encoding="utf-8"))
+    report = build_report(Path(args.decks), [Path(p) for p in args.oracle], manifest, schema)
+    out_md = Path(args.out)
+    out_md.parent.mkdir(parents=True, exist_ok=True)
+    out_md.write_text(render_md(report), encoding="utf-8")
+    out_json = out_md.with_suffix(".json")
+    out_json.write_text(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+                         encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
