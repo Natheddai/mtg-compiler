@@ -595,6 +595,14 @@ class ManifestOracle:
                 _kind(_prop(a, f)) == "Array" and len(a[f]) > 0
                 for f in allowed if _prop(a, f) is not _MISSING):
             self._bad("Slot")
+        # 0.3.15 slice H1 (COMPILER_README): removing a basic land type is CR 305.7's "set" form, not
+        # implemented. Only where the manifest declares intrinsic land mana (C3).
+        removed = _prop(a, "removeSubtypes")
+        intrinsic = _prop(self.V, "intrinsicLandMana")
+        if node == "changeTypes" and intrinsic is not _MISSING and _kind(removed) == "Array":
+            basics = _get(intrinsic, "basicLandTypes")
+            if any(isinstance(t, str) and t in basics for t in removed):
+                self._bad("Unimplemented")
         # AE (manifest staticNodes.<node>.hostAffected, written only when true): a `relation` in
         # `affected` is implemented only where the node says so.
         aff = _prop(a, "affected")
