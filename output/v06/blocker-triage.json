@@ -11,36 +11,15 @@
     },
     {
       "capabilities": [
-        "activated-pump"
-      ],
-      "card": "Dwarven Provisioner",
-      "groups": [
-        "{M}: creatures you control get +N/+N until end of turn."
-      ]
-    },
-    {
-      "capabilities": [
         "mana-multi"
       ],
       "card": "Mossfire Valley",
       "groups": [
         "{M}, {T}: add {M}."
       ]
-    },
-    {
-      "capabilities": [
-        "activated-keyword",
-        "activated-pump"
-      ],
-      "card": "Skyship Stalker",
-      "groups": [
-        "{M}: ~ gets +N/+N until end of turn.",
-        "{M}: ~ gains first strike until end of turn.",
-        "{M}: ~ gains haste until end of turn."
-      ]
     }
   ],
-  "cardsNotFullySupported": 200,
+  "cardsNotFullySupported": 198,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -4728,28 +4707,6 @@
     },
     {
       "capabilities": [
-        "activated-keyword"
-      ],
-      "cards": [
-        "Thorin, Company's Leader"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "{M}: creatures you control gain double strike until end of turn."
-    },
-    {
-      "capabilities": [
-        "activated-pump"
-      ],
-      "cards": [
-        "Dwarven Provisioner"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "{M}: creatures you control get +N/+N until end of turn."
-    },
-    {
-      "capabilities": [
         "activated-other-effects",
         "destroy-nonCreature"
       ],
@@ -4782,40 +4739,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{M}: permanents your opponents control lose hexproof and indestructible until end of turn."
-    },
-    {
-      "capabilities": [
-        "activated-keyword"
-      ],
-      "cards": [
-        "Skyship Stalker"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "{M}: ~ gains first strike until end of turn."
-    },
-    {
-      "capabilities": [
-        "activated-keyword"
-      ],
-      "cards": [
-        "Skyship Stalker"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "{M}: ~ gains haste until end of turn."
-    },
-    {
-      "capabilities": [
-        "activated-pump"
-      ],
-      "cards": [
-        "Scourge of Valkas",
-        "Skyship Stalker"
-      ],
-      "class": "compiler-only",
-      "count": 2,
-      "phrase": "{M}: ~ gets +N/+N until end of turn."
     },
     {
       "capabilities": [
@@ -5112,10 +5035,6 @@
     {
       "card": "Clifftop Retreat",
       "group": "{T}: add {M} or {M}."
-    },
-    {
-      "card": "Dwarven Provisioner",
-      "group": "{M}: creatures you control get +N/+N until end of turn."
     },
     {
       "card": "Mossfire Valley",
@@ -5439,7 +5358,7 @@
       "gap": "granted-abilities"
     },
     {
-      "alsoNeedsCompilerWork": true,
+      "alsoNeedsCompilerWork": false,
       "card": "Thorin, Company's Leader",
       "gap": "token-in-trigger"
     },

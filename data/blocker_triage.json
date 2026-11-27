@@ -1973,12 +1973,6 @@
   "{M}, {T}: you may play the exiled card without paying its mana cost if creatures you control have total power N or greater.": [
    "activated-other-effects"
   ],
-  "{M}: creatures you control gain double strike until end of turn.": [
-   "activated-keyword"
-  ],
-  "{M}: creatures you control get +N/+N until end of turn.": [
-   "activated-pump"
-  ],
   "{M}: destroy target artifact.": [
    "activated-other-effects",
    "destroy-nonCreature"
@@ -1989,15 +1983,6 @@
   ],
   "{M}: permanents your opponents control lose hexproof and indestructible until end of turn.": [
    "activated-other-effects"
-  ],
-  "{M}: ~ gains first strike until end of turn.": [
-   "activated-keyword"
-  ],
-  "{M}: ~ gains haste until end of turn.": [
-   "activated-keyword"
-  ],
-  "{M}: ~ gets +N/+N until end of turn.": [
-   "activated-pump"
   ],
   "{T}, pay N life, sacrifice ~: search your library for a mountain or plains card, put it onto the battlefield, then shuffle.": [
    "search-library"

@@ -243,6 +243,24 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         # A trigger is not an activated ability.
         "When this artifact enters: Draw a card.",
     ],
+    "P042_activated_pump": [
+        # "Other creatures you control" excludes the source; the team target does not.
+        "{1}{W}: Other creatures you control get +1/+1 until end of turn.",
+        # A targeted pump is not a self or team pump.
+        "{G}: Target creature gets +1/+1 until end of turn.",
+        # A scaling rider after the duration.
+        "{R}: This creature gets +1/+0 until end of turn for each Dwarf you control.",
+        # Negative delta.
+        "{B}: This creature gets -1/-1 until end of turn.",
+    ],
+    "P043_activated_keyword": [
+        # Targeted grant.
+        "{R}: Target creature gains haste until end of turn.",
+        # "Other creatures you control" excludes the source.
+        "{2}: Other creatures you control gain vigilance until end of turn.",
+        # No duration: not an until-end-of-turn grant.
+        "{R}: This creature gains haste.",
+    ],
 }
 
 

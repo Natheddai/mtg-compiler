@@ -425,6 +425,27 @@ PATTERNS: list[dict] = [
         "samples": ["Hedron Archive", "Commander's Sphere", "The Hunter Maze"],
         "since": "0.12",
     },
+    {
+        "id": "P042_activated_pump",
+        "description": "<costs>: (Creatures you control get|This creature gets|~ gets) +N/+M until end of turn."
+                       " -> activated pump (0.12; manifest v06.activatedTargets.pump).",
+        "regex": rf"^{_COSTS}: (?:(Creatures you control) get|(?:This creature|~) gets)"
+                 r" \+(\d+)/\+(\d+) until end of turn\.$",
+        "kind": "activated",
+        "samples": ["Dwarven Provisioner", "Skyship Stalker"],
+        "since": "0.12",
+    },
+    {
+        "id": "P043_activated_keyword",
+        "description": "<costs>: (Creatures you control gain|This creature gains|~ gains) <keyword> until end of"
+                       " turn. -> activated grantKeyword (0.12; manifest v06.activatedTargets.grantKeyword). One"
+                       " keyword from keywords.KEYWORD_PHRASES; anything else builds nothing.",
+        "regex": rf"^{_COSTS}: (?:(Creatures you control) gain|(?:This creature|~) gains)"
+                 r" ([a-z ,]+) until end of turn\.$",
+        "kind": "activated",
+        "samples": ["Skyship Stalker"],
+        "since": "0.12",
+    },
 ]
 
 # Missing-construct detectors: schema has NO node for these -> unparseable.
@@ -1032,6 +1053,17 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         return _activated_fragment(m.group(1), [
             {"node": "draw", "target": {"controller": "you", "of": "player"},
              "count": draw_count(m.group(2))}])
+    if pid == "P042_activated_pump":
+        return _activated_fragment(m.group(1), [
+            {"node": "pump", "target": _team_or_self(m.group(2)), "power": int(m.group(3)),
+             "toughness": int(m.group(4)), "duration": "untilEndOfTurn"}])
+    if pid == "P043_activated_keyword":
+        tokens = grantable_keyword_tokens(m.group(3))
+        if tokens is None or len(tokens) != 1:
+            return {}
+        return _activated_fragment(m.group(1), [
+            {"node": "grantKeyword", "target": _team_or_self(m.group(2)), "keyword": tokens[0],
+             "duration": "untilEndOfTurn"}])
     if pid in ("P023_until_eot_team", "P024_anthem_yours"):
         duration = "untilEndOfTurn" if pid == "P023_until_eot_team" else "indefinite"
         return {
@@ -1052,6 +1084,13 @@ def _activated_fragment(cost_text: str, effects: list[dict]) -> dict:
     if costs is None:
         return {}
     return {"ability": {"kind": "activated", "costs": costs, "effects": effects}}
+
+
+def _team_or_self(team_phrase: str | None) -> dict:
+    """P042/P043 subject: "Creatures you control" (captured) or the source itself."""
+    if team_phrase is None:
+        return {"self": True}
+    return {"controller": "you", "mode": "each", "of": "permanent", "types": ["Creature"]}
 
 
 def _since_ok(pat: dict, dsl: str) -> bool:

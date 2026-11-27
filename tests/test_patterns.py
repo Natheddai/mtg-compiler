@@ -445,3 +445,42 @@ def test_P041_activated_draw(sentence, costs, count):
 def test_P041_unrepresentable_cost_list_builds_nothing(sentence):
     pat, m = match_pattern(sentence, dsl="0.12")
     assert pat is None or build_from_match(pat["id"], m, sentence, dsl="0.12") == {}
+
+
+TEAM = {"controller": "you", "mode": "each", "of": "permanent", "types": ["Creature"]}
+
+
+@pytest.mark.parametrize("sentence,cost,target,power,toughness", [
+    ("{3}{W}: Creatures you control get +1/+1 until end of turn.", "{3}{W}", TEAM, 1, 1),
+    ("{R}: This creature gets +1/+0 until end of turn.", "{R}", {"self": True}, 1, 0),
+    ("{B}: ~ gets +0/+2 until end of turn.", "{B}", {"self": True}, 0, 2),
+])
+def test_P042_activated_pump(sentence, cost, target, power, toughness):
+    assert _activated(sentence, "P042_activated_pump") == {"ability": {
+        "kind": "activated", "costs": [{"cost": "mana", "amount": cost}],
+        "effects": [{"node": "pump", "target": target, "power": power, "toughness": toughness,
+                     "duration": "untilEndOfTurn"}]}}
+    assert match_pattern(sentence, dsl="0.11")[0] is None
+
+
+@pytest.mark.parametrize("sentence,cost,target,keyword", [
+    ("{R}: This creature gains first strike until end of turn.", "{R}", {"self": True}, "first_strike"),
+    ("{10}: Creatures you control gain double strike until end of turn.", "{10}", TEAM, "double_strike"),
+    ("{R}: ~ gains haste until end of turn.", "{R}", {"self": True}, "haste"),
+])
+def test_P043_activated_keyword(sentence, cost, target, keyword):
+    assert _activated(sentence, "P043_activated_keyword") == {"ability": {
+        "kind": "activated", "costs": [{"cost": "mana", "amount": cost}],
+        "effects": [{"node": "grantKeyword", "target": target, "keyword": keyword,
+                     "duration": "untilEndOfTurn"}]}}
+    assert match_pattern(sentence, dsl="0.11")[0] is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "{R}: This creature gains protection from white until end of turn.",   # not a grantable keyword
+    "{R}: This creature gains flying and haste until end of turn.",        # two keywords: no handling here
+    "{1}, Sacrifice a creature: This creature gets +2/+2 until end of turn.",
+])
+def test_P042_P043_unrepresentable_builds_nothing(sentence):
+    pat, m = match_pattern(sentence, dsl="0.12")
+    assert pat is None or build_from_match(pat["id"], m, sentence, dsl="0.12") == {}

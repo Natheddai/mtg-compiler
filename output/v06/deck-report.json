@@ -899,15 +899,23 @@
       ]
     },
     "Dwarven Provisioner": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "dwarven_provisioner",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dwarven Provisioner",
-      "residue": [
-        "{3}{W}: Creatures you control get +1/+1 until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dwarven Recruiter": {
@@ -2204,8 +2212,7 @@
       "fullySupported": false,
       "name": "Scourge of Valkas",
       "residue": [
-        "Whenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.",
-        "{R}: This creature gets +1/+0 until end of turn."
+        "Whenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control."
       ],
       "strippedCostText": []
     },
@@ -2276,17 +2283,23 @@
       "strippedCostText": []
     },
     "Skyship Stalker": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "skyship_stalker",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Skyship Stalker",
-      "residue": [
-        "{R}: This creature gets +1/+0 until end of turn.",
-        "{R}: This creature gains first strike until end of turn.",
-        "{R}: This creature gains haste until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Sol Ring": {
@@ -2635,8 +2648,7 @@
       "fullySupported": false,
       "name": "Thorin, Company's Leader",
       "residue": [
-        "Whenever a Dwarf you control deals combat damage to a player or battle, create two Treasure tokens.",
-        "{10}: Creatures you control gain double strike until end of turn."
+        "Whenever a Dwarf you control deals combat damage to a player or battle, create two Treasure tokens."
       ],
       "strippedCostText": [
         "(They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
@@ -2975,7 +2987,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 5,
+      "fullySupported": 6,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -3142,7 +3154,7 @@
       "total": 76
     },
     "vrondiss": {
-      "fullySupported": 7,
+      "fullySupported": 8,
       "names": [
         "Anger",
         "Arcane Signet",
