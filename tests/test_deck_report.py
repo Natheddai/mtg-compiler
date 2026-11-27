@@ -32,6 +32,21 @@ BY_NAME = {c["name"]: c
            for c in (ORACLE_DOC.get("data", ORACLE_DOC) if isinstance(ORACLE_DOC, dict) else ORACLE_DOC)}
 
 
+def test_legacy_string_target_is_rewritten_to_the_v06_object_shorthand():
+    # Regression: build_card_dsl (mtg_compiler.pipeline, the v0.5 pipeline's own builder) emits a
+    # plain string target ("you") -- correct for v0.1-v0.5, but at dsl=0.6+ there is no shorthand
+    # resolution at check time (found by running judge_card against Ancient Den's real P001-matched
+    # "{T}: Add {W}." and seeing a false "Structure" rejection, not assumed): the object form,
+    # {"controller":"you","of":"player"} -- the exact expansion the manifest's own
+    # v06.selector.shorthands.target["you"] names -- is required. Without the fix this card reports
+    # "Structure"; with it, the real (and correct) verdict is the Artifact Land multi-type rejection.
+    oracle = ManifestOracle(MANIFEST)
+    rec = judge_card("Ancient Den", BY_NAME["Ancient Den"], oracle, SCHEMA, "0.12", False, MANIFEST)
+    assert rec["residue"] == []
+    assert rec["compilerVerdict"] == "unsupported"
+    assert rec["compilerReason"] == "Unimplemented"  # Artifact Land: a documented multi-type rejection
+
+
 def test_a_vanilla_mana_land_compiles_with_zero_residue():
     # Command Tower: no residue regardless of whether the compiler/engine call it supported.
     card, residue = compile_card(BY_NAME["Command Tower"], "0.12")
