@@ -102,6 +102,21 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
     supertypes_ok = caps.get("supertypes")
     per_ability = caps.get("effectsPerAbility")
     act_shapes = caps.get("activatedShapes")
+    # R-5 (ruling 2026-11-27, O-6): activatedShapes/spellTriples are pre-0.6 loader tables
+    # (COMPILER_README 0.3.1 B1: activatedShapes covers only plain addMana). A file stamped 0.6 or
+    # later is judged by the v06.* checks (ManifestOracle) and the real engine checker instead;
+    # consulting these two narrow exact-match tables for it (below) would report a false
+    # "unsupported" for a v0.6+ shape they were never meant to cover (addManaIdentity, createToken
+    # predefined, ...). This flag gates only those two specific checks, not `spell_triples`/
+    # `act_shapes` themselves -- `need_effect_target`'s separate deprecated-key fallback still reads
+    # `spell_triples is None` to decide whether to consult `effectTargets`, and changing that value
+    # here would wrongly re-enable a pre-0.2.19 path this manifest has long since outgrown.
+    try:
+        is_v06_plus = dsl_at_least(dsl, "0.6")
+    except ValueError:
+        # A malformed stamp is reported below (the dslAccepted check); treat it as pre-0.6 here so
+        # this new gate never masks that report by raising first.
+        is_v06_plus = False
     ward_caps = caps.get("ward")
     bad_card_keys = caps.get("unsupportedCardKeys")
     self_scoped = caps.get("selfScopedTriggerEvents")
@@ -226,7 +241,7 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             effs = ab.get("effects", [])
             costs = ab.get("costs", [])
             too_many_effects("activated", len(effs), "activated ability")
-            if act_shapes is not None:
+            if act_shapes is not None and not is_v06_plus:
                 # A shape is one cost + one effect (node, target); the
                 # ability's cost kinds must be exactly that one cost.
                 have = {(tuple(c.get("cost") for c in costs), e.get("node"), _hashable_target(e.get("target")))
@@ -343,7 +358,7 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             need_node(e.get("node", "?"), "spell effect")
             need_effect_target(e.get("target"), "spell effect", e.get("node"))
             need_new_targets(e, "spell effect")
-        if triples_ok is not None:
+        if triples_ok is not None and not is_v06_plus:
             # spellTriples is authoritative: a (node, target, targets)
             # shape outside the list is unsupported even if each word is
             # individually known. An unimplemented node is reported by
@@ -355,8 +370,11 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
                     reasons.append(
                         f"spell shape (node={triple[0]}, target={tgt!r}, "
                         f"targets={triple[2]}) not in spellTriples")
-        else:
-            # Manifest predates spellTriples: independent node/target lists.
+        elif triples_ok is None:
+            # Manifest predates spellTriples: independent node/target lists. (This legacy fallback
+            # assumes bare-string targets throughout, same as spellTriples above -- it is reached
+            # only for a pre-0.2.19 manifest judging a pre-0.6 file, never for this slice's
+            # v06-selector-object targets, so it is deliberately left as-is rather than widened.)
             if spell.get("targets") not in spell_targets_ok:
                 reasons.append(f"spell target '{spell.get('targets')}' not implemented")
             # DSL 0.2+ loader rule (handoff rule 3): spell `targets` must
@@ -369,6 +387,9 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
                             f"spell targets '{spell.get('targets')}' disagree with "
                             f"effect target '{e.get('target')}' (0.2 loader rule: "
                             f"must agree)")
+        # else: triples_ok is not None but is_v06_plus -- a 0.6+ file with a manifest that does
+        # have spellTriples; R-5 says don't consult this pre-0.6 table for it (O-6), and it does
+        # not predate spellTriples either, so neither branch above applies.
 
     if reasons:
         # Dedupe preserving order.
