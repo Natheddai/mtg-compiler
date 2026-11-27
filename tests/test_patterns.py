@@ -395,3 +395,16 @@ def test_P039_ungrantable_keyword_emits_neither_pt_nor_keyword():
     assert build_from_match("P039_equipped_pt_and_keyword", m, s, dsl="0.6") == {}
 
 
+def test_P040_sol_ring_two_colorless():
+    s = "{T}: Add {C}{C}."
+    pat, m = match_pattern(s, dsl="0.7")
+    assert pat and pat["id"] == "P040_sol_ring_two_colorless", pat
+    frag = build_from_match("P040_sol_ring_two_colorless", m, s, dsl="0.7")
+    assert frag == {"ability": {
+        "kind": "activated", "costs": [{"cost": "tap"}],
+        "effects": [{"node": "addMana", "color": "C", "amount": 2,
+                     "target": {"controller": "you", "of": "player"}}]}}
+    # addMana amount/orColors has no manifest slot before 0.7.
+    assert match_pattern(s, dsl="0.6")[0] is None
+
+

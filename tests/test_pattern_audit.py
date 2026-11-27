@@ -230,6 +230,11 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         # the regex requires " and has" immediately after the fixed +M/+M, so this never matches.
         "Equipped creature gets +1/+0 for each artifact you control and has trample.",
     ],
+    "P040_sol_ring_two_colorless": [
+        # A third {C} symbol: the pattern is deliberately literal to Sol Ring's own two-colorless
+        # line (C4 -- not a manifest limit on addMana.amount, just this pattern's narrow scope).
+        "{T}: Add {C}{C}{C}.",
+    ],
 }
 
 

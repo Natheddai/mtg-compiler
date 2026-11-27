@@ -377,6 +377,16 @@ PATTERNS: list[dict] = [
         "samples": ["Orcrist, Goblin-cleaver", "Shadowspear (two keywords: trample and lifelink)"],
         "since": "0.6",
     },
+    {
+        "id": "P040_sol_ring_two_colorless",
+        "description": "{T}: Add {C}{C}. -> activated tap->addMana color=C amount=2 (0.7; addMana amount/orColors"
+                       " gains a manifest slot at DSL 0.7, ruling 2026-11-27-4f99abb item 2/O-8). Narrow and literal"
+                       " (C4): only this exact two-colorless sentence matches, not a general multi-symbol amount.",
+        "regex": r"^\{T\}: Add \{C\}\{C\}\.$",
+        "kind": "activated",
+        "samples": ["Sol Ring"],
+        "since": "0.7",
+    },
 ]
 
 # Missing-construct detectors: schema has NO node for these -> unparseable.
@@ -969,6 +979,17 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
             for kw in tokens
         ]
         return {"abilities": [pt_ability] + keyword_abilities}
+    if pid == "P040_sol_ring_two_colorless":
+        return {
+            "ability": {
+                "kind": "activated",
+                "costs": [{"cost": "tap"}],
+                "effects": [
+                    {"node": "addMana", "color": "C", "amount": 2,
+                     "target": {"controller": "you", "of": "player"}},
+                ],
+            }
+        }
     if pid in ("P023_until_eot_team", "P024_anthem_yours"):
         duration = "untilEndOfTurn" if pid == "P023_until_eot_team" else "indefinite"
         return {
