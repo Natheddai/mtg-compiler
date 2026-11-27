@@ -54,6 +54,24 @@ def test_a_vanilla_mana_land_compiles_with_zero_residue():
     assert card is not None and card["name"] == "Command Tower"
 
 
+def test_sol_ring_two_colorless_mana_now_compiles():
+    # Was the documented gap before P040_sol_ring_two_colorless (ruling 2026-11-27-4f99abb item 2/
+    # O-8): "{T}: Add {C}{C}." now compiles with zero residue (confirmed by running compile_card).
+    card, residue = compile_card(BY_NAME["Sol Ring"], "0.12")
+    assert residue == []
+    assert card is not None
+    assert card["abilities"] == [
+        {
+            "kind": "activated",
+            "costs": [{"cost": "tap"}],
+            "effects": [
+                {"node": "addMana", "color": "C", "amount": 2,
+                 "target": {"controller": "you", "of": "player"}},
+            ],
+        }
+    ]
+
+
 def test_unrecognised_wording_leaves_real_residue():
     # Trailblazer's Boots' "Equipped creature has nonbasic landwalk." is not grantable (landwalk isn't
     # in keywords.KEYWORD_PHRASES / the manifest's keyword list) -- a real compiler gap, not a tool bug
