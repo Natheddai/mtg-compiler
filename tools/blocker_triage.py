@@ -115,17 +115,6 @@ def _has_path(doc, dotted: str) -> bool:
     return True
 
 
-def _check_entry_condition(cid: str, cond: dict, table: dict) -> None:
-    if cond.get("condition") not in table["conditions"]:
-        raise TriageError(f"{cid}: entry condition {cond.get('condition')!r} is not in entryReplacements")
-    extra = sorted(set(cond.get("selector", {})) - set(table["selectorFields"]))
-    if extra:
-        raise TriageError(f"{cid}: entry selector fields {extra} are not in entryReplacements")
-    nested = cond.get("of", [])
-    for sub in nested if isinstance(nested, list) else [nested]:
-        _check_entry_condition(cid, sub, table)
-
-
 def check_capabilities(triage: dict, manifest: dict, schema: dict, readme: str) -> None:
     """Verify what can be verified about each capability; raise TriageError on the first failure."""
     oracle = ManifestOracle(manifest)
@@ -142,14 +131,11 @@ def check_capabilities(triage: dict, manifest: dict, schema: dict, readme: str) 
                 raise TriageError(f"{cid}: manifest has no {path!r}")
         if not any(h.startswith(cap.get("readme") or "\0") for h in headings):
             raise TriageError(f"{cid}: COMPILER_README.md has no section {cap.get('readme')!r}")
-        # ManifestOracle passes replacement bodies through, so their conditions are checked here.
-        for ability in cap["witness"].get("abilities", []):
-            if ability.get("kind") == "replacement" and "unless" in ability:
-                _check_entry_condition(cid, ability["unless"], manifest["entryReplacements"]["unless"])
         schema_valid, verdicts = schema_first_verdicts(
             oracle, {"schemaVersion": STAMP, "cards": [cap["witness"]]}, schema)
         if not (schema_valid and verdicts[0].supported):
-            raise TriageError(f"{cid}: witness card rejected ({verdicts[0].cause})")
+            why = "; ".join((verdicts[0].cause or "schema", *verdicts[0].details))
+            raise TriageError(f"{cid}: witness card rejected ({why})")
 
 
 def triage_json(out: dict) -> str:

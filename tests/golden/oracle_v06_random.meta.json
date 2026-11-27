@@ -7,7 +7,7 @@
   "note": "Compiler verdicts only (schema, then manifest oracle). The cross-check needs the engine loader's verdicts on these same files (engineVerdicts is null until then).",
   "order": "schema first: schemaValid=false gives Structure (engine 0.3.3 F3)",
   "schema": "card-dsl.v0.12.json",
-  "schemaInvalidOracleAloneSupported": 46,
+  "schemaInvalidOracleAloneSupported": 12,
   "schemaSha256": "2708e2570e50be341696d6f19d3408b997dca25c6fd690c23178b865f6fe6b72",
   "schemaVsOracle": {
     "schemaValid=False supported=False": 783,
