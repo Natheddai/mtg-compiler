@@ -227,7 +227,8 @@ SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "ta
 # Engine 0.3.5 (AE) entries the random corpus does not reach: the loseLife trigger shapes, the equip
 # keyword with each implemented keyword cost, and `attach` with each of its targets.
 SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
-                        "effects": [{"node": n, ("count" if n == "draw" else "amount"): 1, "target": sel("target", w)}]})
+                        "effects": [{"node": n, ("count" if n == "draw" else "amount"): 1,
+                                    **({"color": "R"} if n == "addMana" else {}), "target": sel("target", w)}]})
               for n, words in MANIFEST["v06"]["triggerShapes"].items() for w in words]
 # Engine 0.3.8 (E2): one witness per `damageRecipient` word, judged at the manifest's own DSL (0.10).
 SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "dealsDamage", "source": {"self": True}, "combat": True,
@@ -262,6 +263,11 @@ SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "target": sel("t
 _bad = [(c.get("name"), ORACLE.check(c, LATEST).cause) for c in SUPPORTED if not ORACLE.check(c, LATEST).supported]
 assert not _bad, _bad
 
+# Engine 0.3.13: the adventure layout is only supported on a card that carries the `adventure` object.
+SUPPORTED += [{**creature(), "layout": "adventure", "adventure": {
+    "name": "A", "manaCost": "{W}", "types": ["Instant"], "subtypes": ["Adventure"],
+    "spell": {"targets": "none", "effects": [{"node": "gainLife", "amount": 1,
+                                               "target": {"controller": "you", "of": "player"}}]}}}]
 # Entries the 0.3.3 oracle does not read, so no removal can flip a verdict: the
 # C# judges every activated node, addMana included, by activatedTargets only.
 NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]'}
@@ -547,7 +553,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.12"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.14"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

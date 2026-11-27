@@ -100,8 +100,13 @@ public sealed class ManifestOracle
             if (lay.ValueKind != JsonValueKind.String) Bad("Structure");
             else if (!Has(M.GetProperty("layouts"), lay.GetString()!))
                 Bad(Has(M.GetProperty("layoutsDefinedNotImplemented"), lay.GetString()!) ? "Unimplemented" : "Vocabulary");
+            else if (V.TryGetProperty("adventure", out var advSpec0) && Str(advSpec0, "layout") == lay.GetString() && !InVersion(advSpec0))
+                Bad("Unimplemented"); // 0.3.13: the adventure layout is implemented from the adventure spec's `since`
         }
-        foreach (var p in c.EnumerateObject()) if (!Has(V.GetProperty("cardFields"), p.Name)) Bad("Structure"); // unknown card key
+        foreach (var p in c.EnumerateObject())
+            if (!Has(V.GetProperty("cardFields"), p.Name)
+                || (V.TryGetProperty("cardFieldsSince", out var cfs) && cfs.TryGetProperty(p.Name, out var fsince) && int.Parse(fsince.GetString()!.Split('.')[1]) > minor))
+                Bad("Structure"); // unknown card key (0.3.13: or one from a later schema MINOR)
         foreach (var k in M.GetProperty("unsupportedCardKeys").EnumerateArray()) if (Prop(c, k.GetString()!, out _)) Bad("Unimplemented");
         Constraints("card", c);
         int wards = 0;
@@ -116,6 +121,31 @@ public sealed class ManifestOracle
         }
         if (wards > M.GetProperty("ward").GetProperty("maxPerCard").GetInt32()) Bad("Unimplemented");
         if (Prop(c, "spell", out var sp)) { if (sp.ValueKind != JsonValueKind.Object) Bad("Structure"); else Body(sp, "spell"); }
+        Adventure(c, types ?? new());
+    }
+
+    /// <summary>0.3.13 (CR 716): `v06.adventure`: the card field and the layout go together; the card is a nonland permanent
+    /// card; the object has only `fields`, all of `required`, types one of `types`, subtypes exactly `subtypes`, and a spell.</summary>
+    private void Adventure(JsonElement c, List<string> types)
+    {
+        if (!V.TryGetProperty("adventure", out var spec) || !InVersion(spec)) return;
+        bool layoutAdv = Str(c, "layout") == Str(spec, "layout");
+        if (!Prop(c, "adventure", out var a)) { if (layoutAdv) Bad("Structure"); return; }
+        if (!layoutAdv) Bad("Structure");
+        if (types.Any(t => Has(spec.GetProperty("types"), t))) Bad("Structure");
+        else if (types.Contains("Land")) Bad("Unimplemented");
+        if (a.ValueKind != JsonValueKind.Object) { Bad("Structure"); return; }
+        foreach (var p in a.EnumerateObject()) if (!Has(spec.GetProperty("fields"), p.Name)) Bad("Structure");
+        foreach (var r in spec.GetProperty("required").EnumerateArray()) if (!Prop(a, r.GetString()!, out _)) Bad("Structure");
+        foreach (var f in new[] { "name", "manaCost", "text" }) if (Prop(a, f, out var v) && v.ValueKind != JsonValueKind.String) Bad("Structure");
+        if (Prop(a, "types", out _)) { var at = Strings(a, "types", true); if (at != null && !(at.Count == 1 && Has(spec.GetProperty("types"), at[0]))) Bad("Structure"); }
+        if (Prop(a, "subtypes", out var stv))
+        {
+            var want = spec.GetProperty("subtypes").EnumerateArray().Select(x => x.GetString()).ToList();
+            var ast = Strings(a, "subtypes", true);
+            if (ast != null && !ast.SequenceEqual(want)) Bad("Structure");
+        }
+        if (Prop(a, "spell", out var sp)) { if (sp.ValueKind != JsonValueKind.Object) Bad("Structure"); else Body(sp, "spell"); }
     }
 
     private List<string>? Strings(JsonElement o, string n, bool required)
@@ -214,7 +244,9 @@ public sealed class ManifestOracle
         {
             case "enum":
                 if (v.ValueKind != JsonValueKind.String) { Bad("Structure"); break; }
-                if (!ValueSet(spec)!.Contains(v.GetString()!)) Bad("Vocabulary");
+                if (!ValueSet(spec)!.Contains(v.GetString()!)
+                    || (Prop(spec, "valuesSince", out var vsn) && vsn.TryGetProperty(v.GetString()!, out var vsv) && int.Parse(vsv.GetString()!.Split('.')[1]) > minor))
+                    Bad("Vocabulary"); // 0.3.14: valuesSince gates a value to a later schema MINOR
                 else if (impl.ValueKind == JsonValueKind.Array && !Has(impl, v.GetString()!)) Bad("Unimplemented");
                 break;
             case "int":

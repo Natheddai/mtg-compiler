@@ -24,7 +24,7 @@ from mtg_compiler.validate import load_schema  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = load_schema(ROOT / "schema" / "card-dsl.v0.12.json")
+SCHEMA = load_schema(ROOT / "schema" / "card-dsl.v0.14.json")
 BATCH_A = ROOT / "tests" / "fixtures" / "intake" / "batch-a"
 ORACLE = [str(ROOT / p) for p in iv.DEFAULT_ORACLE]
 INDEX = iv.load_oracle_index(ORACLE)
@@ -76,7 +76,7 @@ def test_fixture_batch_all_accepted(tmp_path):
     for p in store:
         e = json.loads(p.read_text(encoding="utf-8"))
         assert e["provisional"] is True and p.stem == e["oracleTextSha256"] == INDEX[e["oracleId"]]["sha"]
-        assert e["file"]["schemaVersion"] == "0.12"
+        assert e["file"]["schemaVersion"] == "0.14"
     sample = (out / "sample-t1.md").read_text(encoding="utf-8")
     assert "**PROVISIONAL**" in sample.splitlines()[2]
     report = json.loads((out / "batches" / "t1.json").read_text(encoding="utf-8"))
@@ -108,7 +108,7 @@ def test_cli_intake_matches_run_intake(tmp_path, capsys):
     out = tmp_path / "cli"
     rc = main(["intake", "--in", str(BATCH_A), "--batch", "t1", "--out", str(out), "--overrides", str(tmp_path / "none"),
                "--reviews", str(tmp_path / "none"), "--capabilities", str(ROOT / f"capabilities-{ENGINE_VERSION}.json"),
-               "--schema", str(ROOT / "schema" / "card-dsl.v0.12.json"), "--oracle", *ORACLE])
+               "--schema", str(ROOT / "schema" / "card-dsl.v0.14.json"), "--oracle", *ORACLE])
     assert rc == 0 and "'accepted': 8" in capsys.readouterr().out
     ref, _ = run(tmp_path / "ref", BATCH_A)
     assert tree_digest(out) == tree_digest(ref)
@@ -421,3 +421,19 @@ def test_queue_carries_power_and_toughness_as_printed():
     rows = {r["name"]: r for r in iv.build_queue(ORACLE, None, None)}
     assert (rows["Elvish Visionary"]["power"], rows["Elvish Visionary"]["toughness"]) == ("1", "1")
     assert (rows["Counterspell"]["power"], rows["Counterspell"]["toughness"]) == (None, None)
+
+
+# ------------------------------------------------------------------ render rows for engine 0.3.14 (slice G)
+
+def test_render_any_types_keyword_list_and_first_main_phase():
+    from mtg_compiler.roundtrip_v06 import render_ability, render_selector, selector_keys
+    sel = {"anyTypes": ["Artifact", "Creature"], "controller": "you", "mode": "target", "of": "permanent"}
+    assert render_selector(sel) == "target artifact or creature you control"
+    assert {"type:artifact", "type:creature"} <= selector_keys(sel)
+    spell = {"kind": "spell", "effects": [{"node": "grantKeyword", "keywords": ["hexproof", "indestructible"],
+                                           "duration": "untilEndOfTurn", "target": sel}]}
+    assert render_ability(spell) == ("target artifact or creature you control gains hexproof and "
+                                     "indestructible until end of turn")
+    trigger = {"kind": "triggered", "trigger": {"on": "firstMainPhase", "source": {"controller": "you", "of": "any"}},
+               "effects": [{"node": "addMana", "color": "R", "amount": 2, "target": {"controller": "you", "of": "player"}}]}
+    assert render_ability(trigger).startswith("at the beginning of your first main phase, ")

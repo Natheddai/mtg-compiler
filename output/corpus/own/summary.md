@@ -3,7 +3,7 @@
 > UPPER BOUND: until the engine publishes its real acceptance rules, `compiled` counts overstate what can be played. The engine rejects every card whose type set is not exactly Creature, Land, Instant or Sorcery, and the compiler does not check that. `typeLineCheck` below counts from `type_line` (front face) to show the size of the overcount; it does not change any status.
 
 Oracle: `corpus-oracle.json` sha256 `940c9f65e3ca2494e68e8f58a37c8b0b86bf6b2fe2899bb4522638fd5b586c0d`  
-Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.11
+Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.14
 
 ## Overall (217 distinct non-basic cards)
 
@@ -44,7 +44,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.11
 | missing: replacement_effect | 4 | 3 | 3 |
 | missing: cost_sacrifice | 3 | 2 | 3 |
 | missing: keyword_enchant | 3 | 3 | 1 |
-| engine: layout 'adventure' defined but not implemented | 2 | 2 | 1 |
+| engine: layout 'adventure' not implemented | 2 | 2 | 1 |
 | missing: cost_payLife | 2 | 2 | 2 |
 | missing: effect_tap | 2 | 2 | 2 |
 | missing: modal_modes | 2 | 2 | 1 |

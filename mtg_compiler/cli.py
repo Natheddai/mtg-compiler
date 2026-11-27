@@ -244,7 +244,7 @@ def build_parser() -> argparse.ArgumentParser:
     n.add_argument("--in", dest="in_dir", required=True, help="directory of <oracleId>.json translation files")
     n.add_argument("--batch", required=True, help="batch id; ids must sort in batch order")
     n.add_argument("--out", default="output/v06")
-    n.add_argument("--schema", default="schema/card-dsl.v0.12.json")
+    n.add_argument("--schema", default="schema/card-dsl.v0.14.json")
     n.add_argument("--capabilities", default=pinned)
     n.add_argument("--oracle", nargs="+", default=None, help="oracle data files (default: the vendored ones)")
     n.add_argument("--overrides", default="overrides")

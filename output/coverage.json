@@ -12,7 +12,7 @@
     "unparseable": 0
   },
   "duplicates": 0,
-  "engineVersion": "0.3.11",
+  "engineVersion": "0.3.14",
   "oracleVersion": "2026-11-11",
   "overall": {
     "compiled": 48,
@@ -56,7 +56,7 @@
       "name": "Brazen Borrower",
       "oracleId": "borrower-001",
       "reasons": [
-        "layout 'adventure' defined but not implemented"
+        "layout 'adventure' not implemented"
       ],
       "status": "compiled-but-engine-unsupported",
       "via": "faces"

@@ -15,8 +15,8 @@
     },
     "Aerial Responder": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "aerial_responder",
@@ -69,8 +69,8 @@
     },
     "Arcane Encyclopedia": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "arcane_encyclopedia",
@@ -89,8 +89,8 @@
     },
     "Arcane Signet": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "arcane_signet",
@@ -215,8 +215,8 @@
     },
     "Basilisk Collar": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "basilisk_collar",
@@ -530,8 +530,8 @@
     },
     "Clifftop Retreat": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "clifftop_retreat",
@@ -574,8 +574,8 @@
     },
     "Command Tower": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "command_tower",
@@ -607,8 +607,8 @@
     },
     "Commander's Sphere": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "commander_s_sphere",
@@ -681,8 +681,8 @@
     },
     "Darksteel Plate": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "darksteel_plate",
@@ -908,8 +908,8 @@
     },
     "Dwarven Provisioner": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "dwarven_provisioner",
@@ -1147,8 +1147,8 @@
     },
     "Fireshrieker": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "fireshrieker",
@@ -1512,8 +1512,8 @@
     },
     "Hedron Archive": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "hedron_archive",
@@ -1677,20 +1677,20 @@
     },
     "Kor Halberd": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "kor_halberd",
-            "outcome": "fail",
-            "reason": "Cast mana failed: Insufficient mana to pay {1}{G} (pool W5 U0 B0 R0 G0 C0). Activate mana abilities first."
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
           }
         ]
       },
-      "checkerVerdict": "fail",
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Kor Halberd",
       "residue": [],
       "strippedCostText": [
@@ -1751,8 +1751,8 @@
     },
     "Loxodon Warhammer": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "loxodon_warhammer",
@@ -1850,8 +1850,8 @@
     },
     "Mossfire Valley": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "mossfire_valley",
@@ -2298,8 +2298,8 @@
     },
     "Skyship Stalker": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "skyship_stalker",
@@ -2318,8 +2318,8 @@
     },
     "Sol Ring": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "sol_ring",
@@ -2452,8 +2452,8 @@
     },
     "Swiftfoot Boots": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "swiftfoot_boots",
@@ -2490,8 +2490,8 @@
     },
     "Sword of Vengeance": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "sword_of_vengeance",
@@ -2571,8 +2571,8 @@
     },
     "The Autonomous Furnace": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "the_autonomous_furnace",
@@ -2591,8 +2591,8 @@
     },
     "The Hunter Maze": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "the_hunter_maze",
@@ -2768,8 +2768,8 @@
     },
     "Twinscroll Shaman": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "twinscroll_shaman",
@@ -2857,8 +2857,8 @@
     },
     "Vulshok Morningstar": {
       "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
+        "dsl": "0.14",
+        "engine": "0.3.14",
         "results": [
           {
             "card": "vulshok_morningstar",
@@ -3084,7 +3084,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 9,
+      "fullySupported": 10,
       "names": [
         "Ancient Den",
         "Apostle's Blessing",
@@ -3249,6 +3249,6 @@
       "total": 77
     }
   },
-  "dsl": "0.12",
-  "engineVersion": "0.3.11"
+  "dsl": "0.14",
+  "engineVersion": "0.3.14"
 }

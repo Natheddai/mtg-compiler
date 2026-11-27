@@ -1,6 +1,6 @@
 # Coverage report
 
-Schema: 0.5  Oracle: 2026-11-11  Engine: 0.3.11
+Schema: 0.5  Oracle: 2026-11-11  Engine: 0.3.14
 Duplicates dropped: 0
 
 ## Overall
@@ -27,7 +27,7 @@ Duplicates dropped: 0
 - [compiled] Anthem Bearer
 - [compiled] Ashen Giant
 - [compiled] Blood Scribe
-- [compiled-but-engine-unsupported] Brazen Borrower — layout 'adventure' defined but not implemented
+- [compiled-but-engine-unsupported] Brazen Borrower — layout 'adventure' not implemented
 - [compiled] Cancel
 - [compiled] Colossal Dreadmaw
 - [compiled] Cruel Edict Shape

@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.11.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.14.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`, exactly one): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -77,10 +77,12 @@ Effect `target`:
 
 - `creaturesYouControl`: `{"controller": "you", "mode": "each", "of": "permanent", "types": ["Creature"]}`
 - `eachCreature`: `{"mode": "each", "of": "permanent", "types": ["Creature"]}`
+- `eachCreatureOpponentsControl`: `{"controller": "opponent", "mode": "each", "of": "permanent", "types": ["Creature"]}` (files stamped 0.6 or later only)
 - `eachOpponent`: `{"controller": "opponent", "mode": "each", "of": "player"}`
 - `eachPlayer`: `{"mode": "each", "of": "player"}`
 - `self`: `{"self": true}`
 - `targetAny`: `{"mode": "target", "of": "any"}`
+- `targetArtifactOrCreatureYouControl`: `{"anyTypes": ["Artifact", "Creature"], "controller": "you", "mode": "target", "of": "permanent"}` (files stamped 0.6 or later only)
 - `targetCreature`: `{"mode": "target", "of": "permanent", "types": ["Creature"]}`
 - `targetCreatureYouControl`: `{"controller": "you", "mode": "target", "of": "permanent", "types": ["Creature"]}` (files stamped 0.6 or later only)
 - `targetOpponent`: `{"controller": "opponent", "mode": "target", "of": "player"}`
@@ -127,7 +129,7 @@ Trigger `recipient`:
 - `draw`: `count`: whole number >= 1; `target`: a target word (see Target words)
 - `gainControl`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `target`: a target word (see Target words)
 - `gainLife`: `amount`: whole number >= 1; `target`: a target word (see Target words)
-- `grantKeyword`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `keyword`: one of `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`; `target`: a target word (see Target words)
+- `grantKeyword`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `keyword`: one of `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`; `keywords` (optional): list of `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`; `target`: a target word (see Target words)
 - `loseLife`: `amount`: whole number >= 1; `target`: a target word (see Target words)
 - `moveZone`: `destination`: one of `battlefield`, `exile`, `graveyard`, `hand`, `libraryBottom`, `libraryTop`; `target`: a target word (see Target words)
 - `pump`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `power`: whole number; `target`: a target word (see Target words); `toughness`: whole number
@@ -143,6 +145,7 @@ Exactly 1 effect. Allowed (node, target word, `spell.targets`):
 - `createToken` + `eachOpponent` + `"targets": "none"`
 - `createToken` + `eachPlayer` + `"targets": "none"`
 - `createToken` + `you` + `"targets": "none"`
+- `damage` + `eachCreatureOpponentsControl` + `"targets": "none"`
 - `damage` + `eachOpponent` + `"targets": "none"`
 - `damage` + `eachPlayer` + `"targets": "none"`
 - `damage` + `targetAny` + `"targets": "targetAny"`
@@ -154,6 +157,7 @@ Exactly 1 effect. Allowed (node, target word, `spell.targets`):
 - `destroyAll` + `eachCreature` + `"targets": "none"`
 - `draw` + `you` + `"targets": "none"`
 - `gainLife` + `you` + `"targets": "none"`
+- `grantKeyword` + `targetArtifactOrCreatureYouControl` + `"targets": "targetArtifactOrCreatureYouControl"`
 - `loseLife` + `eachOpponent` + `"targets": "none"`
 - `loseLife` + `eachPlayer` + `"targets": "none"`
 - `loseLife` + `targetOpponent` + `"targets": "targetOpponent"`
@@ -163,9 +167,10 @@ Exactly 1 effect. Allowed (node, target word, `spell.targets`):
 
 ### Triggered abilities (`"kind": "triggered"`)
 
-`trigger.on`: `attacks`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `leavesBattlefield`, `upkeep`. `trigger.source`: a trigger source word.
+`trigger.on`: `attacks`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `leavesBattlefield`, `upkeep`. `trigger.source`: a trigger source word.
 Exactly 1 effect. Allowed (node, target word):
 
+- `addMana`: `you`
 - `damage`: `eachOpponent`, `eachPlayer`, `you`
 - `draw`: `you`
 - `gainLife`: `you`
