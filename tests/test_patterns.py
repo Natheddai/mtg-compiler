@@ -165,3 +165,123 @@ def test_P027_replacement_dies_exile():
     assert _mm(s, dsl="0.2") is None
     # Not reachable on the frozen 0.1 contract.
     assert match_pattern(s)[0] is None
+
+
+# ------------------------------------------------------------------ entry replacements (0.11, ruling ed6c0e2)
+
+def test_P029_enters_tapped_plain():
+    # "This land enters tapped." (Cinder Glade, Clifftop Retreat's own corpus wording) and the
+    # longer "enters the battlefield tapped" (older template, still attested) both match.
+    for s in ("This land enters tapped.", "~ enters tapped.", "~ enters the battlefield tapped."):
+        pat, m = match_pattern(s, dsl="0.11")
+        assert pat and pat["id"] == "P029_enters_tapped", (s, pat)
+        frag = build_from_match("P029_enters_tapped", m, s, dsl="0.11")
+        assert frag == {"ability": {
+            "kind": "replacement",
+            "replaces": {"event": "entersBattlefield", "scope": "self"},
+            "instead": {"node": "enterTapped"},
+            "duration": "indefinite"}}
+    # Not reachable before 0.11 (no entersBattlefield replacement vocabulary).
+    assert match_pattern("This land enters tapped.", dsl="0.10")[0] is None
+
+
+def test_P030_battleland():
+    s = "This land enters tapped unless you control two or more basic lands."  # Cinder Glade
+    pat, m = match_pattern(s, dsl="0.11")
+    assert pat and pat["id"] == "P030_battleland", pat
+    frag = build_from_match("P030_battleland", m, s, dsl="0.11")
+    assert frag == {"ability": {
+        "kind": "replacement",
+        "replaces": {"event": "entersBattlefield", "scope": "self"},
+        "instead": {"node": "enterTapped"},
+        "duration": "indefinite",
+        "unless": {"condition": "controls",
+                   "selector": {"of": "permanent", "types": ["Land"], "supertypes": ["Basic"]},
+                   "atLeast": 2}}}
+    assert match_pattern("This land enters the battlefield tapped unless you control two or more basic lands.",
+                          dsl="0.11")[0]["id"] == "P030_battleland"
+    # Narrowest match: "basic" is required -- "two or more lands" is a different, unsupported shape.
+    assert match_pattern("This land enters tapped unless you control two or more lands.", dsl="0.11")[0] is None
+    assert match_pattern(s, dsl="0.10")[0] is None
+
+
+def test_P031_checkland():
+    s = "This land enters tapped unless you control a Mountain or a Forest."
+    pat, m = match_pattern(s, dsl="0.11")
+    assert pat and pat["id"] == "P031_checkland", pat
+    frag = build_from_match("P031_checkland", m, s, dsl="0.11")
+    assert frag == {"ability": {
+        "kind": "replacement",
+        "replaces": {"event": "entersBattlefield", "scope": "self"},
+        "instead": {"node": "enterTapped"},
+        "duration": "indefinite",
+        "unless": {"condition": "any", "of": [
+            {"condition": "controls", "selector": {"of": "permanent", "types": ["Land"], "subtypes": ["Mountain"]},
+             "atLeast": 1},
+            {"condition": "controls", "selector": {"of": "permanent", "types": ["Land"], "subtypes": ["Forest"]},
+             "atLeast": 1},
+        ]}}}
+    assert match_pattern(s, dsl="0.10")[0] is None
+
+
+def test_P032_fastland():
+    s = "This land enters tapped unless you control two or fewer other lands."
+    pat, m = match_pattern(s, dsl="0.11")
+    assert pat and pat["id"] == "P032_fastland", pat
+    frag = build_from_match("P032_fastland", m, s, dsl="0.11")
+    assert frag == {"ability": {
+        "kind": "replacement",
+        "replaces": {"event": "entersBattlefield", "scope": "self"},
+        "instead": {"node": "enterTapped"},
+        "duration": "indefinite",
+        "unless": {"condition": "not", "of": {
+            "condition": "controls", "selector": {"of": "permanent", "types": ["Land"], "other": True},
+            "atLeast": 3}}}}
+    assert match_pattern(s, dsl="0.10")[0] is None
+
+
+def test_P033_enters_with_counters():
+    s = "~ enters with two +1/+1 counters on it."
+    pat, m = match_pattern(s, dsl="0.11")
+    assert pat and pat["id"] == "P033_enters_with_counters", pat
+    frag = build_from_match("P033_enters_with_counters", m, s, dsl="0.11")
+    assert frag == {"ability": {
+        "kind": "replacement",
+        "replaces": {"event": "entersBattlefield", "scope": "self"},
+        "instead": {"node": "enterWithCounters", "kind": "p1p1", "amount": 2},
+        "duration": "indefinite"}}
+    assert match_pattern("~ enters the battlefield with two +1/+1 counters on it.",
+                          dsl="0.11")[0]["id"] == "P033_enters_with_counters"
+    # Fixed counts only: an X-based count has no DSL slot (C4) and stays unmatched, not guessed.
+    assert match_pattern("~ enters with X +1/+1 counters on it.", dsl="0.11")[0] is None
+    assert match_pattern(s, dsl="0.10")[0] is None
+
+
+# ------------------------------------------------------------------ commander mana / Treasure (0.12, ruling ed6c0e2)
+
+def test_P034_commander_mana():
+    s = "{T}: Add one mana of any color in your commander's color identity."
+    pat, m = match_pattern(s, dsl="0.12")
+    assert pat and pat["id"] == "P034_commander_mana", pat
+    frag = build_from_match("P034_commander_mana", m, s, dsl="0.12")
+    assert frag == {"ability": {
+        "kind": "activated",
+        "costs": [{"cost": "tap"}],
+        "effects": [{"node": "addManaIdentity", "target": {"controller": "you", "of": "player"}}]}}
+    # Not reachable before 0.12 (addManaIdentity has no slot in earlier contracts).
+    assert match_pattern(s, dsl="0.11")[0] is None
+
+
+def test_P035_treasure_token():
+    s = "Create a Treasure token."
+    pat, m = match_pattern(s, dsl="0.12")
+    assert pat and pat["id"] == "P035_treasure_token", pat
+    frag = build_from_match("P035_treasure_token", m, s, dsl="0.12")
+    assert frag == {"spell": {"targets": "none", "effects": [
+        {"node": "createToken", "predefined": "Treasure",
+         "target": {"controller": "you", "of": "player"}, "count": 1}]}}
+    s2 = "Create two Treasure tokens."
+    pat2, m2 = match_pattern(s2, dsl="0.12")
+    frag2 = build_from_match("P035_treasure_token", m2, s2, dsl="0.12")
+    assert frag2["spell"]["effects"][0]["count"] == 2
+    assert match_pattern(s, dsl="0.11")[0] is None

@@ -256,3 +256,28 @@ def test_older_manifest_skips_narrowing_keys():
     assert _check(PLAIN, dsl="0.5", caps=old) == ("pass", [])
     fog, stamp = _example("fog_shield")
     assert _check(fog, dsl=stamp, caps=old) == ("pass", [])
+
+
+def test_v06_object_target_does_not_crash_activated_shape_check():
+    # 0.3.11 re-pin (D1): addManaIdentity's target is the first v06-selector object shape
+    # ({"controller": ..., "of": ...}) ever produced by a pattern, not one of the legacy bare
+    # strings activatedShapes enumerates. Building the exact-shape comparison must not raise
+    # (it used to: TypeError, unhashable dict) -- it has no entry for addManaIdentity (by manifest
+    # design, see missing-nodes.md), so the correct, non-crashing verdict is "unsupported".
+    card = {"id": "g", "oracleId": "o-g", "name": "G", "types": ["Artifact"],
+            "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}],
+                           "effects": [{"node": "addManaIdentity",
+                                        "target": {"controller": "you", "of": "player"}}]}]}
+    ok, reasons = _unsupported_with(_check(card, dsl="0.12"), "activated ability shape not implemented")
+    assert ok, reasons
+
+
+def test_v06_object_target_does_not_crash_spell_triples_check():
+    # Same root cause as above (0.3.11, D2): createToken's predefined-token target is also a
+    # v06-selector object, and spellTriples' exact-shape membership test must not raise either.
+    card = {"id": "g2", "oracleId": "o-g2", "name": "G2", "types": ["Sorcery"],
+            "spell": {"targets": "none",
+                      "effects": [{"node": "createToken", "predefined": "Treasure",
+                                   "target": {"controller": "you", "of": "player"}, "count": 1}]}}
+    ok, reasons = _unsupported_with(_check(card, dsl="0.12"), "not in spellTriples")
+    assert ok, reasons

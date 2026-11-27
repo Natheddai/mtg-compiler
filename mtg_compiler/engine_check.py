@@ -56,6 +56,19 @@ def load_capabilities(path: str | Path) -> dict:
 SCHEMA_CONST_TARGETS = {("destroyAll", "eachCreature")}
 
 
+def _hashable_target(target):
+    """Since 0.12 (D1, addManaIdentity; D2, createToken predefined) a target can be a
+    v06-selector object ({"controller": ..., "of": ...}) instead of one of the legacy bare-string
+    names every exact-shape table here (activatedShapes, spellTriples) still enumerates as plain
+    strings. Those tables have no entry shaped like the object (by design -- see missing-nodes.md),
+    so the comparison must still come out "not implemented", not crash building the hashable
+    tuple/set. A dict is canonicalised to a sorted items tuple; it can never equal a legacy string,
+    so the comparison result is unchanged, only the crash is removed."""
+    if isinstance(target, dict):
+        return tuple(sorted(target.items()))
+    return target
+
+
 def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
     """Return (status, reasons): status in {'pass','unsupported'}.
 
@@ -216,7 +229,7 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             if act_shapes is not None:
                 # A shape is one cost + one effect (node, target); the
                 # ability's cost kinds must be exactly that one cost.
-                have = {(tuple(c.get("cost") for c in costs), e.get("node"), e.get("target"))
+                have = {(tuple(c.get("cost") for c in costs), e.get("node"), _hashable_target(e.get("target")))
                         for e in effs}
                 ok = {((s["cost"],), s["node"], s["target"]) for s in act_shapes}
                 if not effs or not have <= ok:
@@ -336,10 +349,11 @@ def check_card(card: dict, caps: dict, *, dsl: str) -> tuple[str, list[str]]:
             # individually known. An unimplemented node is reported by
             # need_node above, not twice.
             for e in effs:
-                triple = (e.get("node"), e.get("target"), spell.get("targets", "none"))
+                tgt = e.get("target")
+                triple = (e.get("node"), _hashable_target(tgt), spell.get("targets", "none"))
                 if e.get("node") in impl_nodes and triple not in triples_ok:
                     reasons.append(
-                        f"spell shape (node={triple[0]}, target={triple[1]}, "
+                        f"spell shape (node={triple[0]}, target={tgt!r}, "
                         f"targets={triple[2]}) not in spellTriples")
         else:
             # Manifest predates spellTriples: independent node/target lists.
