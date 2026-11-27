@@ -2,7 +2,7 @@
   "blockers": [
     {
       "blocker": "missing: unmatched_text",
-      "cardsAffected": 461,
+      "cardsAffected": 462,
       "decks": 11,
       "examples": [
         "Abyssal Persecutor",
@@ -14,7 +14,7 @@
         "Afterlife",
         "Agitator Ant"
       ],
-      "onlyBlockerFor": 461
+      "onlyBlockerFor": 462
     },
     {
       "blocker": "missing: variable_x",
@@ -286,18 +286,18 @@
         "distinct": 1
       },
       "byStatus": {
-        "compiled": 1,
+        "compiled": 0,
         "compiled-but-engine-unsupported": 2,
         "compiler-error": 0,
         "excluded": 0,
         "failed-validation": 0,
-        "unparseable": 68
+        "unparseable": 69
       },
       "commander": "Daretti, Scrap Savant",
       "copies": 100,
       "deck": "built-from-scratch",
       "nonBasicDistinct": 71,
-      "playable": 1
+      "playable": 0
     },
     {
       "basics": {
@@ -480,12 +480,12 @@
     "source": "https://api.scryfall.com/bulk-data (type oracle_cards, file oracle-cards-20261113220158.jsonl.gz; built offline by the reviewer from the user-downloaded bulk file with tools/fetch_oracle.py's own matching and trim_card)"
   },
   "overall": {
-    "compiled": 6,
+    "compiled": 5,
     "compiled-but-engine-unsupported": 4,
     "compiler-error": 0,
     "excluded": 0,
     "failed-validation": 0,
-    "unparseable": 637
+    "unparseable": 638
   },
   "schemaVersion": "0.5",
   "typeLineCheck": {
@@ -497,7 +497,7 @@
       "other": 0
     },
     "compiledCards": {
-      "Artifact": 1,
+      "Artifact": 0,
       "Enchantment": 0,
       "Planeswalker": 0,
       "accepted-set": 5,

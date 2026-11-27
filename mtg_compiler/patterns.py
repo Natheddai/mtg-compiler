@@ -10,6 +10,7 @@ record. Partial abilities are never emitted.
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 from .keywords import KEYWORD_PHRASES
 from .version import dsl_at_least
@@ -1264,6 +1265,20 @@ def build_modal(sentences: list[str], dsl: str = "0.1") -> dict | None:
     return {"choose": choose, "options": options}
 
 
+def _merge_bound_residue(marked: list[tuple[str, bool]], parsed: list[str]) -> list[str]:
+    """The bound sentences and the parser's own residue as one list, in text order."""
+    pending = Counter(parsed)
+    out: list[str] = []
+    for sentence, bound in marked:
+        if bound:
+            out.append(sentence)
+        elif pending[sentence]:
+            pending[sentence] -= 1
+            out.append(sentence)
+    assert not +pending, f"residue not found in the text: {list(+pending)}"      # never drop residue (C4)
+    return out
+
+
 def parse_text(
     oracle_text: str,
     dsl: str = "0.1",
@@ -1275,11 +1290,15 @@ def parse_text(
     `dsl` selects the target contract (see build_from_match).
     """
     from .keywords import extract_keywords
-    from .normalize import split_sentences
+    from .normalize import mark_after_activated
 
-    sentences = split_sentences(oracle_text)
-    keywords, ward_abilities, remaining, kw_missing = extract_keywords(sentences)
+    marked = mark_after_activated(oracle_text)
+    sentences = [s for s, _ in marked]
+    keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound])
     abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl)
+    # A sentence bound to an activated ability on its line is not parsed alone: no pattern joins it to
+    # that ability, so it is residue (C4).
+    residue = _merge_bound_residue(marked, residue)
     abilities = list(ward_abilities) + abilities
     missing = list(kw_missing) + list(pat_missing)
     # Re-check residue for missing constructs missed earlier.
