@@ -4,13 +4,13 @@
 
 | # | template | own | precon | total | construct | class | example |
 |---|---|---|---|---|---|---|---|
-| 1 | `equip {M}` | 43 | 18 | 51 | keyword_equip | schema | Argentum Armor: Equip {6}. |
+| 1 | `equip {M}` | 43 | 18 | 51 | unmatched_text | schema | Argentum Armor: Equip {6}. |
 | 2 | `this land enters tapped` | 5 | 37 | 39 | unmatched_text | schema | Gruul Turf: This land enters tapped. |
 | 3 | `{T}: add {M} or {M}` | 5 | 18 | 22 | unmatched_text | schema | Clifftop Retreat: {T}: Add {R} or {W}. |
 | 4 | `enchant creature` | 2 | 14 | 16 | keyword_enchant | schema | Ethereal Armor: Enchant creature. |
 | 5 | `{T}: add {M}{M}` | 4 | 15 | 16 | unmatched_text | ? | Fíli and Kíli, Joyous: {T}: Add {R}{R}. |
 | 6 | `cycling {M}` | 0 | 11 | 11 | unmatched_text | ? | Barren Moor: Cycling {B}. |
-| 7 | `equipped creature gets +N/+N` | 10 | 2 | 11 | keyword_equip | schema | Argentum Armor: Equipped creature gets +6/+6. |
+| 7 | `equipped creature gets +N/+N` | 10 | 2 | 11 | unmatched_text | schema | Argentum Armor: Equipped creature gets +6/+6. |
 | 8 | `{T}: add one mana of any color` | 4 | 8 | 10 | unmatched_text | schema | Dragon's Hoard: {T}: Add one mana of any color. |
 | 9 | `choose one —` | 2 | 8 | 9 | modal_modes | parser | Return to Nature: Choose one —. |
 | 10 | `this artifact enters tapped` | 0 | 7 | 7 | unmatched_text | ? | Charcoal Diamond: This artifact enters tapped. |
@@ -30,8 +30,8 @@
 | 24 | `when this land enters, return a land you control to its owner's hand` | 1 | 4 | 4 | unmatched_text | ? | Gruul Turf: When this land enters, return a land you control to its own… |
 | 25 | `you may choose new targets for the copy` | 2 | 2 | 4 | unmatched_text | ? | Strionic Resonator: You may choose new targets for the copy. |
 | 26 | `{T}: add one mana of any color in your commander's color identity` | 4 | 4 | 4 | unmatched_text | schema | Arcane Signet: {T}: Add one mana of any color in your commander's color id… |
-| 27 | `equip legendary creature {M}` | 3 | 1 | 3 | keyword_equip | schema | Blackblade Reforged: Equip legendary creature {3}. |
-| 28 | `equip {M}{M}` | 1 | 2 | 3 | keyword_equip | ? | Celestial Armor: Equip {3}{W}. |
+| 27 | `equip legendary creature {M}` | 3 | 1 | 3 | unmatched_text | schema | Blackblade Reforged: Equip legendary creature {3}. |
+| 28 | `equip {M}{M}` | 1 | 2 | 3 | unmatched_text | ? | Celestial Armor: Equip {3}{W}. |
 | 29 | `evoke {M}{M}` | 0 | 3 | 3 | unmatched_text | ? | Faultgrinder: Evoke {4}{R}. |
 | 30 | `kicker {M}` | 0 | 3 | 3 | additional_cost_kicker | ? | Kor Sanctifiers: Kicker {W}. |
 | 31 | `kicker {M}{M}` | 0 | 3 | 3 | additional_cost_kicker | ? | Inscription of Abundance: Kicker {2}{G}. |

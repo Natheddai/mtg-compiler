@@ -7,7 +7,7 @@ Template: card name -> CARDNAME, digits -> N, mana symbols -> {M} ({T}, {Q}, {X}
 | # | template | cards | only | decks | construct | class | example |
 |---|---|---|---|---|---|---|---|
 | 1 | `this land enters tapped` | 37 | 1 | 11 | unmatched_text | schema | Barren Moor: This land enters tapped. |
-| 2 | `equip {M}` | 18 | 0 | 9 | keyword_equip | schema | Argentum Armor: Equip {6}. |
+| 2 | `equip {M}` | 18 | 0 | 9 | unmatched_text | schema | Argentum Armor: Equip {6}. |
 | 3 | `{T}: add {M} or {M}` | 18 | 0 | 7 | unmatched_text | schema | Copperline Gorge: {T}: Add {R} or {G}. |
 | 4 | `{T}: add {M}{M}` | 15 | 3 | 11 | unmatched_text | ? | Coral Atoll: {T}: Add {C}{U}. |
 | 5 | `enchant creature` | 14 | 0 | 6 | keyword_enchant | schema | Bear Umbra: Enchant creature. |

@@ -44,17 +44,16 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.11
 
 | blocker | cards | only blocker for | decks |
 |---|---|---|---|
-| missing: unmatched_text | 444 | 444 | 11 |
-| missing: variable_x | 71 | 59 | 11 |
-| missing: effect_tutor | 31 | 27 | 10 |
-| missing: keyword_equip | 20 | 17 | 10 |
+| missing: unmatched_text | 461 | 461 | 11 |
+| missing: variable_x | 71 | 60 | 11 |
+| missing: effect_tutor | 31 | 28 | 10 |
 | missing: cost_sacrifice | 17 | 13 | 6 |
 | missing: keyword_enchant | 17 | 13 | 6 |
 | missing: replacement_effect | 11 | 8 | 9 |
 | missing: effect_tap | 10 | 10 | 6 |
 | missing: modal_modes | 8 | 6 | 6 |
 | missing: additional_cost_kicker | 6 | 3 | 5 |
-| missing: cost_discard | 6 | 4 | 6 |
+| missing: cost_discard | 6 | 5 | 6 |
 | missing: effect_destroy_all | 6 | 6 | 5 |
 | missing: keyword_protection | 3 | 2 | 3 |
 | engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Artifact, Creature, Enchantment, Instant, Land, Sorcery; single type only) | 2 | 2 | 1 |
