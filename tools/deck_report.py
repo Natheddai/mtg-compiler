@@ -63,7 +63,35 @@ def _oracle_by_name(oracle_paths: list[Path]) -> dict[str, dict]:
     return by_name
 
 
-def compile_card(scry: dict, dsl: str) -> tuple[dict | None, list[str]]:
+def _v06ify_targets(obj, target_shorthands: dict[str, dict]):
+    """Rewrite bare legacy string `target` values (build_card_dsl's v0.5 shape) into the v0.6
+    selector-object shorthand expansion, in place, recursively.
+
+    build_card_dsl (mtg_compiler.pipeline) predates this slice and is the v0.5 pipeline's own
+    builder: for v0.1-v0.5 schemas a plain string like "you" IS the valid, final `target` value. At
+    v0.6+ there is no shorthand resolution at check time -- found by running this tool, not assumed:
+    `{"...,"target":"you"}` schema-fails (Structure) at dsl=0.12, while the manifest's own
+    `v06.selector.shorthands.target["you"]` expansion, `{"controller":"you","of":"player"}`, passes.
+    Every word in that table is a plain human-readable alias for the one object it names (confirmed
+    by the engine's own test helper, tests/test_oracle_ae.py's `sel()`, doing exactly this expansion
+    before building a card) -- so this walks every ability's/spell's `target` (and `to`, the renamed
+    slot for `attach`) and expands any value that is still a bare string naming a table entry. A
+    string naming no table entry (not a legacy target word at all) is left alone; schema validation
+    then reports it accurately instead of this function guessing at it.
+    """
+    if isinstance(obj, dict):
+        for key in ("target", "to"):
+            v = obj.get(key)
+            if isinstance(v, str) and v in target_shorthands:
+                obj[key] = target_shorthands[v]
+        for v in obj.values():
+            _v06ify_targets(v, target_shorthands)
+    elif isinstance(obj, list):
+        for v in obj:
+            _v06ify_targets(v, target_shorthands)
+
+
+def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[dict | None, list[str]]:
     """-> (card dict, residue phrases). card is None unless the card compiled with zero
     residue/missing (parse_text's own "caller decides compiled vs unparseable" rule)."""
     norm = normalize_card(scry)
@@ -79,18 +107,24 @@ def compile_card(scry: dict, dsl: str) -> tuple[dict | None, list[str]]:
     if residue or missing:
         return None, phrases
     keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(oracle_text))
-    return build_card_dsl(norm, abilities, spell, modes, keywords), []
+    card = build_card_dsl(norm, abilities, spell, modes, keywords)
+    if manifest is not None:
+        shorthands = {word: json.loads(expansion) for word, expansion in
+                      manifest.get("v06", {}).get("selector", {}).get("shorthands", {})
+                      .get("target", {}).items()}
+        _v06ify_targets(card, shorthands)
+    return card, []
 
 
 def judge_card(name: str, scry: dict | None, oracle: ManifestOracle, schema: dict, dsl: str,
-               use_checker: bool) -> dict:
+               use_checker: bool, manifest: dict | None = None) -> dict:
     """One card's full record for the report (also the unit R-5's cross-check test reads)."""
     rec: dict = {"name": name, "residue": [], "compilerVerdict": None, "compilerReason": None,
                  "checkerVerdict": None, "checkerReport": None, "fullySupported": False}
     if scry is None:
         rec["residue"] = ["oracle:missing"]
         return rec
-    card, phrases = compile_card(scry, dsl)
+    card, phrases = compile_card(scry, dsl, manifest)
     if card is None:
         rec["residue"] = phrases
         return rec
@@ -132,7 +166,7 @@ def build_report(decks_dir: Path, oracle_paths: list[Path], manifest: dict, sche
         for n in names:
             if n in cards:
                 continue
-            cards[n] = judge_card(n, by_name.get(n), oracle, schema, dsl, use_checker)
+            cards[n] = judge_card(n, by_name.get(n), oracle, schema, dsl, use_checker, manifest)
     return {
         "engineVersion": ENGINE_VERSION,
         "dsl": dsl,
