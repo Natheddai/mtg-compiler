@@ -13,28 +13,18 @@
       ]
     },
     "Aerial Responder": {
-      "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
-        "results": [
-          {
-            "card": "aerial_responder",
-            "outcome": "pass",
-            "reason": "smoke scenario completed; state valid"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+      "checkerReport": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": true,
+      "fullySupported": false,
       "name": "Aerial Responder",
       "residue": []
     },
     "Ancient Den": {
       "checkerReport": null,
       "checkerVerdict": null,
-      "compilerReason": "Structure",
+      "compilerReason": "Unimplemented",
       "compilerVerdict": "unsupported",
       "fullySupported": false,
       "name": "Ancient Den",
@@ -75,21 +65,11 @@
       ]
     },
     "Arcane Signet": {
-      "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
-        "results": [
-          {
-            "card": "arcane_signet",
-            "outcome": "pass",
-            "reason": "smoke scenario completed (cast, activate); state valid"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+      "checkerReport": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": true,
+      "fullySupported": false,
       "name": "Arcane Signet",
       "residue": []
     },
@@ -114,10 +94,7 @@
       "fullySupported": false,
       "name": "Argentum Armor",
       "residue": [
-        "Equipped creature gets +6/+6.",
-        "Whenever equipped creature attacks, destroy target permanent.",
-        "Equip {6}.",
-        "Equip {6}."
+        "Whenever equipped creature attacks, destroy target permanent."
       ]
     },
     "Arid Mesa": {
@@ -201,16 +178,12 @@
     },
     "Basilisk Collar": {
       "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Basilisk Collar",
-      "residue": [
-        "Equipped creature has deathtouch and lifelink.",
-        "Equip {2}.",
-        "Equip {2}."
-      ]
+      "residue": []
     },
     "Beast Within": {
       "checkerReport": null,
@@ -260,10 +233,7 @@
       "residue": [
         "During your turn, equipped creature has hexproof and can't be blocked.",
         "Whenever equipped creature attacks alone, you draw a card and you lose 1 life.",
-        "Equip Halfling {1}.",
-        "Equip {4}.",
-        "Equip Halfling {1}.",
-        "Equip {4}."
+        "Equip Halfling {1}."
       ]
     },
     "Blackblade Reforged": {
@@ -275,10 +245,7 @@
       "name": "Blackblade Reforged",
       "residue": [
         "Equipped creature gets +1/+1 for each land you control.",
-        "Equip legendary creature {3}.",
-        "Equip {7}.",
-        "Equip legendary creature {3}.",
-        "Equip {7}."
+        "Equip legendary creature {3}."
       ]
     },
     "Blacksmith's Skill": {
@@ -301,9 +268,7 @@
       "fullySupported": false,
       "name": "Blade of Selves",
       "residue": [
-        "Equipped creature has myriad.",
-        "Equip {4}.",
-        "Equip {4}."
+        "Equipped creature has myriad."
       ]
     },
     "Bofur, Reliable Guardian // Concerted Care": {
@@ -350,10 +315,7 @@
       "name": "Brotherhood Regalia",
       "residue": [
         "Equipped creature has ward {2}, is an Assassin in addition to its other types, and can't be blocked.",
-        "Equip legendary creature {1}.",
-        "Equip {3}.",
-        "Equip legendary creature {1}.",
-        "Equip {3}."
+        "Equip legendary creature {1}."
       ]
     },
     "Bruenor Battlehammer": {
@@ -387,10 +349,7 @@
       "fullySupported": false,
       "name": "Buster Sword",
       "residue": [
-        "Equipped creature gets +3/+2.",
-        "Whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.",
-        "Equip {2}.",
-        "Equip {2}."
+        "Whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost."
       ]
     },
     "Cadric, Soul Kindler": {
@@ -439,10 +398,7 @@
       "name": "Celestial Armor",
       "residue": [
         "When this Equipment enters, attach it to target creature you control.",
-        "That creature gains hexproof and indestructible until end of turn.",
-        "Equipped creature gets +2/+0 and has flying.",
-        "Equip {3}{W}.",
-        "Equip {3}{W}."
+        "That creature gains hexproof and indestructible until end of turn."
       ]
     },
     "Chain Reaction": {
@@ -465,10 +421,7 @@
       "fullySupported": false,
       "name": "Champion's Helm",
       "residue": [
-        "Equipped creature gets +2/+2.",
-        "As long as equipped creature is legendary, it has hexproof.",
-        "Equip {1}.",
-        "Equip {1}."
+        "As long as equipped creature is legendary, it has hexproof."
       ]
     },
     "Chaos Dragon": {
@@ -485,21 +438,11 @@
       ]
     },
     "Cinder Glade": {
-      "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
-        "results": [
-          {
-            "card": "cinder_glade",
-            "outcome": "pass",
-            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board)"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+      "checkerReport": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": true,
+      "fullySupported": false,
       "name": "Cinder Glade",
       "residue": []
     },
@@ -537,21 +480,11 @@
       ]
     },
     "Command Tower": {
-      "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
-        "results": [
-          {
-            "card": "command_tower",
-            "outcome": "pass",
-            "reason": "smoke scenario completed; state valid"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+      "checkerReport": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": true,
+      "fullySupported": false,
       "name": "Command Tower",
       "residue": []
     },
@@ -565,10 +498,7 @@
       "residue": [
         "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.",
         "Equip commander {3}.",
-        "Equip {5}.",
-        "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.",
-        "Equip commander {3}.",
-        "Equip {5}."
+        "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity."
       ]
     },
     "Commander's Sphere": {
@@ -636,16 +566,12 @@
     },
     "Darksteel Plate": {
       "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Darksteel Plate",
-      "residue": [
-        "Equipped creature has indestructible.",
-        "Equip {2}.",
-        "Equip {2}."
-      ]
+      "residue": []
     },
     "Defense Grid": {
       "checkerReport": null,
@@ -824,7 +750,6 @@
       "fullySupported": false,
       "name": "Dwarven Mauler",
       "residue": [
-        "Equip abilities you activate that target this creature cost {2} less to activate.",
         "Equip abilities you activate that target this creature cost {2} less to activate."
       ]
     },
@@ -933,11 +858,7 @@
       "fullySupported": false,
       "name": "Dúnedain Blade",
       "residue": [
-        "Equipped creature gets +2/+1.",
-        "Equip Human {1}.",
-        "Equip {3}.",
-        "Equip Human {1}.",
-        "Equip {3}."
+        "Equip Human {1}."
       ]
     },
     "Earthquake Dragon": {
@@ -986,10 +907,7 @@
       "name": "Embercleave",
       "residue": [
         "This spell costs {1} less to cast for each attacking creature you control.",
-        "When ~ enters, attach it to target creature you control.",
-        "Equipped creature gets +1/+1 and has double strike and trample.",
-        "Equip {3}.",
-        "Equip {3}."
+        "When ~ enters, attach it to target creature you control."
       ]
     },
     "Erebor Flamesmith": {
@@ -1025,8 +943,6 @@
       "name": "Excalibur, Sword of Eden",
       "residue": [
         "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control.",
-        "Equipped creature gets +10/+0 and has vigilance.",
-        "Equip legendary creature {2}.",
         "Equip legendary creature {2}.",
         "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control."
       ]
@@ -1068,16 +984,12 @@
     },
     "Fireshrieker": {
       "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Fireshrieker",
-      "residue": [
-        "Equipped creature has double strike.",
-        "Equip {2}.",
-        "Equip {2}."
-      ]
+      "residue": []
     },
     "Forebear's Blade": {
       "checkerReport": null,
@@ -1087,10 +999,7 @@
       "fullySupported": false,
       "name": "Forebear's Blade",
       "residue": [
-        "Equipped creature gets +3/+0 and has vigilance and trample.",
-        "Whenever equipped creature dies, attach this Equipment to target creature you control.",
-        "Equip {3}.",
-        "Equip {3}."
+        "Whenever equipped creature dies, attach this Equipment to target creature you control."
       ]
     },
     "Forge Anew": {
@@ -1202,11 +1111,8 @@
       "fullySupported": false,
       "name": "Genji Glove",
       "residue": [
-        "Equipped creature has double strike.",
         "Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it.",
-        "After this phase, there is an additional combat phase.",
-        "Equip {3}.",
-        "Equip {3}."
+        "After this phase, there is an additional combat phase."
       ]
     },
     "Ghostly Prison": {
@@ -1313,10 +1219,7 @@
       "fullySupported": false,
       "name": "Gold Pan",
       "residue": [
-        "When this Equipment enters, create a Treasure token.",
-        "Equipped creature gets +1/+1.",
-        "Equip {1}.",
-        "Equip {1}."
+        "When this Equipment enters, create a Treasure token."
       ]
     },
     "Goldspan Dragon": {
@@ -1339,10 +1242,7 @@
       "fullySupported": false,
       "name": "Goldvein Pick",
       "residue": [
-        "Equipped creature gets +1/+1.",
-        "Whenever equipped creature deals combat damage to a player, create a Treasure token.",
-        "Equip {1}.",
-        "Equip {1}."
+        "Whenever equipped creature deals combat damage to a player, create a Treasure token."
       ]
     },
     "Green Sun's Twilight": {
@@ -1381,10 +1281,7 @@
       "fullySupported": false,
       "name": "Hammer of Nazahn",
       "residue": [
-        "Whenever ~ or another Equipment you control enters, you may attach that Equipment to target creature you control.",
-        "Equipped creature gets +2/+0 and has indestructible.",
-        "Equip {4}.",
-        "Equip {4}."
+        "Whenever ~ or another Equipment you control enters, you may attach that Equipment to target creature you control."
       ]
     },
     "Hammers of Moradin": {
@@ -1421,7 +1318,6 @@
       "fullySupported": false,
       "name": "Hedron Archive",
       "residue": [
-        "{T}: Add {C}{C}.",
         "{2}, {T}, Sacrifice this artifact: Draw two cards."
       ]
     },
@@ -1434,9 +1330,7 @@
       "name": "Helm of the Host",
       "residue": [
         "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary.",
-        "That token gains haste.",
-        "Equip {5}.",
-        "Equip {5}."
+        "That token gains haste."
       ]
     },
     "Hero's Blade": {
@@ -1447,10 +1341,7 @@
       "fullySupported": false,
       "name": "Hero's Blade",
       "residue": [
-        "Equipped creature gets +3/+2.",
-        "Whenever a legendary creature you control enters, you may attach this Equipment to it.",
-        "Equip {4}.",
-        "Equip {4}."
+        "Whenever a legendary creature you control enters, you may attach this Equipment to it."
       ]
     },
     "Hero's Heirloom": {
@@ -1461,10 +1352,7 @@
       "fullySupported": false,
       "name": "Hero's Heirloom",
       "residue": [
-        "Equipped creature gets +2/+1.",
-        "As long as equipped creature is legendary, it has trample and haste.",
-        "Equip {2}.",
-        "Equip {2}."
+        "As long as equipped creature is legendary, it has trample and haste."
       ]
     },
     "Heroic Intervention": {
@@ -1574,16 +1462,12 @@
     },
     "Kor Halberd": {
       "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Kor Halberd",
-      "residue": [
-        "Equipped creature gets +1/+1 and has vigilance.",
-        "Equip {1}.",
-        "Equip {1}."
-      ]
+      "residue": []
     },
     "Kíli the Resourceful": {
       "checkerReport": null,
@@ -1607,9 +1491,7 @@
       "fullySupported": false,
       "name": "Lightning Greaves",
       "residue": [
-        "Equipped creature has haste and shroud.",
-        "Equip {0}.",
-        "Equip {0}."
+        "Equipped creature has haste and shroud."
       ]
     },
     "Loran's Escape": {
@@ -1637,16 +1519,12 @@
     },
     "Loxodon Warhammer": {
       "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Loxodon Warhammer",
-      "residue": [
-        "Equipped creature gets +3/+0 and has trample and lifelink.",
-        "Equip {3}.",
-        "Equip {3}."
-      ]
+      "residue": []
     },
     "Magda, Brazen Outlaw": {
       "checkerReport": null,
@@ -1684,8 +1562,6 @@
       "residue": [
         "Whenever equipped creature deals combat damage to a player, you may draw two cards.",
         "If you do, discard a card.",
-        "Equip {1}.",
-        "Equip {1}.",
         "If you do, discard a card."
       ]
     },
@@ -1708,9 +1584,7 @@
       "fullySupported": false,
       "name": "Mirror Shield",
       "residue": [
-        "Equipped creature gets +0/+2 and has hexproof and \"Whenever a creature with deathtouch blocks or becomes blocked by this creature, destroy that creature.\".",
-        "Equip {2}.",
-        "Equip {2}."
+        "Equipped creature gets +0/+2 and has hexproof and \"Whenever a creature with deathtouch blocks or becomes blocked by this creature, destroy that creature.\"."
       ]
     },
     "Mithril Coat": {
@@ -1721,10 +1595,7 @@
       "fullySupported": false,
       "name": "Mithril Coat",
       "residue": [
-        "When ~ enters, attach it to target legendary creature you control.",
-        "Equipped creature has indestructible.",
-        "Equip {3}.",
-        "Equip {3}."
+        "When ~ enters, attach it to target legendary creature you control."
       ]
     },
     "Mossfire Valley": {
@@ -1806,11 +1677,8 @@
       "fullySupported": false,
       "name": "Orcrist, Goblin-cleaver",
       "residue": [
-        "Equipped creature gets +2/+2 and has trample.",
         "Whenever equipped creature deals combat damage to a player, choose a creature type.",
-        "Create a Treasure token for each creature you control of that type.",
-        "Equip {3}.",
-        "Equip {3}."
+        "Create a Treasure token for each creature you control of that type."
       ]
     },
     "Ori, Plate Stacker": {
@@ -1911,21 +1779,11 @@
       ]
     },
     "Plateau": {
-      "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
-        "results": [
-          {
-            "card": "plateau",
-            "outcome": "pass",
-            "reason": "smoke scenario completed; state valid"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+      "checkerReport": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": true,
+      "fullySupported": false,
       "name": "Plateau",
       "residue": []
     },
@@ -1949,27 +1807,15 @@
       "fullySupported": false,
       "name": "Quick-Draw Katana",
       "residue": [
-        "During your turn, equipped creature gets +2/+0 and has first strike.",
-        "Equip {2}.",
-        "Equip {2}."
+        "During your turn, equipped creature gets +2/+0 and has first strike."
       ]
     },
     "Radiant Summit": {
-      "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
-        "results": [
-          {
-            "card": "radiant_summit",
-            "outcome": "pass",
-            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board)"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+      "checkerReport": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": true,
+      "fullySupported": false,
       "name": "Radiant Summit",
       "residue": []
     },
@@ -2115,10 +1961,7 @@
       "fullySupported": false,
       "name": "Shadowspear",
       "residue": [
-        "Equipped creature gets +1/+1 and has trample and lifelink.",
-        "{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.",
-        "Equip {2}.",
-        "Equip {2}."
+        "{1}: Permanents your opponents control lose hexproof and indestructible until end of turn."
       ]
     },
     "Sigarda's Aid": {
@@ -2154,9 +1997,7 @@
       "residue": [
         "When this Equipment enters, attach it to target creature you control.",
         "That creature gains shroud until end of turn.",
-        "Equipped creature can't be blocked.",
-        "Equip {3}.",
-        "Equip {3}."
+        "Equipped creature can't be blocked."
       ]
     },
     "Skyship Stalker": {
@@ -2174,14 +2015,12 @@
     },
     "Sol Ring": {
       "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Sol Ring",
-      "residue": [
-        "{T}: Add {C}{C}."
-      ]
+      "residue": []
     },
     "Spectator Seating": {
       "checkerReport": null,
@@ -2265,8 +2104,6 @@
         "Whenever equipped creature attacks, roll a six-sided die.",
         "That creature gets +X/+0 until end of turn, where X is the result.",
         "Then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card.",
-        "Equip {3}.",
-        "Equip {3}.",
         "That creature gets +X/+0 until end of turn, where X is the result."
       ]
     },
@@ -2295,16 +2132,12 @@
     },
     "Swiftfoot Boots": {
       "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Swiftfoot Boots",
-      "residue": [
-        "Equipped creature has hexproof and haste.",
-        "Equip {1}.",
-        "Equip {1}."
-      ]
+      "residue": []
     },
     "Sword of Hours": {
       "checkerReport": null,
@@ -2316,23 +2149,17 @@
       "residue": [
         "Whenever equipped creature attacks, put a +1/+1 counter on it.",
         "Whenever equipped creature deals combat damage, roll a d12.",
-        "If the result is greater than the damage dealt or the result is 12, double the number of +1/+1 counters on that creature.",
-        "Equip {2}.",
-        "Equip {2}."
+        "If the result is greater than the damage dealt or the result is 12, double the number of +1/+1 counters on that creature."
       ]
     },
     "Sword of Vengeance": {
       "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Sword of Vengeance",
-      "residue": [
-        "Equipped creature gets +2/+0 and has first strike, vigilance, trample, and haste.",
-        "Equip {3}.",
-        "Equip {3}."
-      ]
+      "residue": []
     },
     "Sword of the Animist": {
       "checkerReport": null,
@@ -2342,10 +2169,7 @@
       "fullySupported": false,
       "name": "Sword of the Animist",
       "residue": [
-        "Equipped creature gets +1/+1.",
         "Whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
-        "Equip {2}.",
-        "Equip {2}.",
         "Whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
       ]
     },
@@ -2380,10 +2204,7 @@
       "fullySupported": false,
       "name": "Tarrian's Soulcleaver",
       "residue": [
-        "Equipped creature has vigilance.",
-        "Whenever another artifact or creature is put into a graveyard from the battlefield, put a +1/+1 counter on equipped creature.",
-        "Equip {2}.",
-        "Equip {2}."
+        "Whenever another artifact or creature is put into a graveyard from the battlefield, put a +1/+1 counter on equipped creature."
       ]
     },
     "Taurean Mauler": {
@@ -2442,9 +2263,7 @@
       "fullySupported": false,
       "name": "The Reaver Cleaver",
       "residue": [
-        "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\".",
-        "Equip {3}.",
-        "Equip {3}."
+        "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\"."
       ]
     },
     "Thorin Oakenshield": {
@@ -2503,9 +2322,7 @@
       "fullySupported": false,
       "name": "Thran Power Suit",
       "residue": [
-        "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}.",
-        "Equip {2}.",
-        "Equip {2}."
+        "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}."
       ]
     },
     "Thrill of Possibility": {
@@ -2563,27 +2380,15 @@
       "fullySupported": false,
       "name": "Trailblazer's Boots",
       "residue": [
-        "Equipped creature has nonbasic landwalk.",
-        "Equip {2}.",
-        "Equip {2}."
+        "Equipped creature has nonbasic landwalk."
       ]
     },
     "Twinscroll Shaman": {
-      "checkerReport": {
-        "dsl": "0.12",
-        "engine": "0.3.11",
-        "results": [
-          {
-            "card": "twinscroll_shaman",
-            "outcome": "pass",
-            "reason": "smoke scenario completed; state valid"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+      "checkerReport": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": true,
+      "fullySupported": false,
       "name": "Twinscroll Shaman",
       "residue": []
     },
@@ -2610,9 +2415,7 @@
         "Whenever equipped creature deals combat damage, put two charge counters on ~.",
         "Remove a charge counter from ~: Choose one —.",
         "Equipped creature gets +2/+2 until end of turn.",
-        "Target creature gets -1/-1 until end of turn.",
-        "Equip {2}.",
-        "Equip {2}."
+        "Target creature gets -1/-1 until end of turn."
       ]
     },
     "Underdark Rift": {
@@ -2658,16 +2461,12 @@
     },
     "Vulshok Morningstar": {
       "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerVerdict": "skipped (dotnet unavailable)",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Vulshok Morningstar",
-      "residue": [
-        "Equipped creature gets +2/+2.",
-        "Equip {2}.",
-        "Equip {2}."
-      ]
+      "residue": []
     },
     "Warchanter Skald": {
       "checkerReport": null,
@@ -2699,9 +2498,7 @@
       "fullySupported": false,
       "name": "Whispersilk Cloak",
       "residue": [
-        "Equipped creature can't be blocked and has shroud.",
-        "Equip {2}.",
-        "Equip {2}."
+        "Equipped creature can't be blocked and has shroud."
       ]
     },
     "Withstand Death": {
@@ -2748,8 +2545,6 @@
       "residue": [
         "Equipped creature gets +1/+1 and has vigilance and \"{3}, {T}: Tap target creature.\".",
         "{2}, Sacrifice this Equipment: Draw a card.",
-        "Equip {2}.",
-        "Equip {2}.",
         "Equipped creature gets +1/+1 and has vigilance and \"{3}, {T}: Tap target creature.\"."
       ]
     },
@@ -2785,10 +2580,10 @@
       ]
     }
   },
-  "checkerAvailable": true,
+  "checkerAvailable": false,
   "decks": {
     "dain": {
-      "fullySupported": 5,
+      "fullySupported": 0,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -2955,7 +2750,7 @@
       "total": 76
     },
     "vrondiss": {
-      "fullySupported": 3,
+      "fullySupported": 0,
       "names": [
         "Anger",
         "Arcane Signet",
