@@ -16,7 +16,7 @@
     "Aerial Responder": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "aerial_responder",
@@ -70,7 +70,7 @@
     "Arcane Encyclopedia": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "arcane_encyclopedia",
@@ -90,7 +90,7 @@
     "Arcane Signet": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "arcane_signet",
@@ -216,7 +216,7 @@
     "Basilisk Collar": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "basilisk_collar",
@@ -335,7 +335,7 @@
     "Bofur, Reliable Guardian // Concerted Care": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "bofur_reliable_guardian",
@@ -539,7 +539,7 @@
     "Clifftop Retreat": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "clifftop_retreat",
@@ -583,7 +583,7 @@
     "Command Tower": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "command_tower",
@@ -616,7 +616,7 @@
     "Commander's Sphere": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "commander_s_sphere",
@@ -690,7 +690,7 @@
     "Darksteel Plate": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "darksteel_plate",
@@ -917,7 +917,7 @@
     "Dwarven Provisioner": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "dwarven_provisioner",
@@ -1156,7 +1156,7 @@
     "Fireshrieker": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "fireshrieker",
@@ -1360,7 +1360,7 @@
     "Glóin the Mighty // Easy Pickings": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "gloin_the_mighty",
@@ -1529,7 +1529,7 @@
     "Hedron Archive": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "hedron_archive",
@@ -1694,7 +1694,7 @@
     "Kor Halberd": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "kor_halberd",
@@ -1768,7 +1768,7 @@
     "Loxodon Warhammer": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "loxodon_warhammer",
@@ -1867,7 +1867,7 @@
     "Mossfire Valley": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "mossfire_valley",
@@ -2315,7 +2315,7 @@
     "Skyship Stalker": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "skyship_stalker",
@@ -2335,7 +2335,7 @@
     "Sol Ring": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "sol_ring",
@@ -2469,7 +2469,7 @@
     "Swiftfoot Boots": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "swiftfoot_boots",
@@ -2507,7 +2507,7 @@
     "Sword of Vengeance": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "sword_of_vengeance",
@@ -2588,12 +2588,12 @@
     "The Autonomous Furnace": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "the_autonomous_furnace",
             "outcome": "pass",
-            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry)"
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry); mana: {R}"
           }
         ]
       },
@@ -2608,12 +2608,12 @@
     "The Hunter Maze": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "the_hunter_maze",
             "outcome": "pass",
-            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry)"
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry); mana: {G}"
           }
         ]
       },
@@ -2785,7 +2785,7 @@
     "Twinscroll Shaman": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "twinscroll_shaman",
@@ -2874,7 +2874,7 @@
     "Vulshok Morningstar": {
       "checkerReport": {
         "dsl": "0.14",
-        "engine": "0.3.14",
+        "engine": "0.3.15",
         "results": [
           {
             "card": "vulshok_morningstar",
@@ -3265,5 +3265,5 @@
     }
   },
   "dsl": "0.14",
-  "engineVersion": "0.3.14"
+  "engineVersion": "0.3.15"
 }
