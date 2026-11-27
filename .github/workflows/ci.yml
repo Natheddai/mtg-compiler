@@ -38,6 +38,13 @@ jobs:
             --capabilities capabilities-0.3.11.json --out output/corpus --overrides overrides
           git diff --exit-code output/
           test -z "$(git status --porcelain output/)" || { git status --porcelain output/; exit 1; }
+      - name: Byte-stable deck report (R-5)
+        shell: bash
+        run: |
+          python tools/deck_report.py
+          python tools/unlock_ranking.py
+          git diff --exit-code output/v06/deck-report.md output/v06/deck-report.json output/v06/unlock-ranking.md
+          test -z "$(git status --porcelain output/v06/)" || { git status --porcelain output/v06/; exit 1; }
       - name: Coverage summary
         if: always()
         shell: bash
