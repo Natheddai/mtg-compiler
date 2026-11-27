@@ -47,12 +47,14 @@ from mtg_compiler.normalize import (  # noqa: E402
 from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts  # noqa: E402
 from mtg_compiler.patterns import parse_text  # noqa: E402
 from mtg_compiler.pipeline import build_card_dsl  # noqa: E402
-from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
+from mtg_compiler.version import ENGINE_VERSION, dsl_at_least  # noqa: E402
 
 # Live v0.6-path stamp (HANDOFF.md): the schema/manifest version this tool compiles and judges
 # every card at. Not ManifestOracle.ORACLE_DSL ("0.6", the oracle's own floor) -- the actual current
 # stamp, same as tests/oracle_gen.py's SCHEMA and the engine checker's own pin (see its README).
 ORACLE_STAMP = "0.14"
+# The first DSL version with the adventurer card shape (engine 0.3.13).
+ADVENTURE_SINCE = "0.13"
 
 
 def _oracle_by_name(oracle_paths: list[Path]) -> dict[str, dict]:
@@ -96,6 +98,8 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
     """-> (card dict, residue phrases). card is None unless the card compiled with zero
     residue/missing (parse_text's own "caller decides compiled vs unparseable" rule)."""
     norm = normalize_card(scry)
+    if norm.get("layout") == "adventure" and len(norm["faces"]) == 2 and dsl_at_least(dsl, ADVENTURE_SINCE):
+        return _compile_adventure(scry, norm, dsl, manifest)
     # Multi-face cards (split/dfc/adventure/mdfc): mtg_compiler.pipeline.compile_one treats these as
     # "layout not implemented" rather than compiling face 0 alone -- doing the latter here would
     # silently drop every other face's text (and any ability that spans faces) and wrongly call the
@@ -111,11 +115,62 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
         return None, list(dict.fromkeys(phrases))
     keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(oracle_text))
     card = build_card_dsl(norm, abilities, spell, modes, keywords)
+    _expand_targets(card, manifest)
+    return card, []
+
+
+def _expand_targets(card: dict, manifest: dict | None) -> None:
     if manifest is not None:
         shorthands = {word: json.loads(expansion) for word, expansion in
                       manifest.get("v06", {}).get("selector", {}).get("shorthands", {})
                       .get("target", {}).items()}
         _v06ify_targets(card, shorthands)
+
+
+NONPERMANENT_OR_LAND = {"Instant", "Sorcery", "Land"}
+
+
+def _parse_half(face: dict, dsl: str):
+    """One face through the usual patterns -> (abilities, spell, modes, keywords, residue phrases)."""
+    text = face["oracle_text"]
+    abilities, spell, modes, residue, missing = parse_text(text, dsl)
+    phrases = list(residue) + [m.get("oraclePhrase", "") for m in missing if m.get("oraclePhrase")]
+    if missing and not phrases:
+        phrases = [text]
+    keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(text))
+    return abilities, spell, modes, keywords, phrases
+
+
+def _compile_adventure(scry: dict, norm: dict, dsl: str, manifest: dict | None) -> tuple[dict | None, list[str]]:
+    """An adventurer card (engine 0.3.13 slice F): the card's own fields are the normal half, plus the
+    `adventure` object. Either half short of fully parsed, or of the wrong kind, rejects the whole card
+    (C4: never half a card). The Adventure reminder sentence is parenthesised, so normalisation has
+    already stripped it."""
+    main, adventure = norm["faces"]
+    abilities, spell, modes, keywords, phrases = _parse_half(main, dsl)
+    a_abilities, a_spell, a_modes, a_keywords, a_phrases = _parse_half(adventure, dsl)
+    phrases += a_phrases
+    if not main["types"] or NONPERMANENT_OR_LAND & set(main["types"]):
+        phrases.append(f"adventure: the normal half is not a nonland permanent ({' '.join(main['types'])})")
+    if spell is not None or modes is not None:
+        phrases.append("adventure: the normal half has a spell or modes body")
+    if adventure["types"] not in (["Instant"], ["Sorcery"]) or adventure["subtypes"] != ["Adventure"]:
+        phrases.append("adventure: the second half is not an Instant or Sorcery with subtype Adventure")
+    if not a_phrases and (a_spell is None or a_abilities or a_modes is not None or a_keywords):
+        phrases.append(f"adventure: not exactly one spell body: {adventure['oracle_text']}")
+    if phrases:
+        return None, list(dict.fromkeys(phrases))
+    face0 = scry["card_faces"][0]
+    own = {**norm, "name": main["name"], "faces": [main],
+           "power": face0.get("power", norm.get("power")),
+           "toughness": face0.get("toughness", norm.get("toughness"))}
+    card = build_card_dsl(own, abilities, None, None, keywords)
+    card["layout"] = "adventure"
+    card["adventure"] = {
+        "name": adventure["name"], "manaCost": adventure["mana_cost"], "types": adventure["types"],
+        "subtypes": adventure["subtypes"], "text": adventure["oracle_text_raw"], "spell": a_spell,
+    }
+    _expand_targets(card, manifest)
     return card, []
 
 

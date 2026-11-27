@@ -84,9 +84,10 @@ def test_unrecognised_wording_leaves_real_residue():
 
 
 def test_multi_face_card_is_not_silently_compiled_from_one_face():
-    # Regression: compile_card must not compile a split/dfc/adventure/mdfc card from face 0 alone --
-    # that would silently drop every other face (found by running this tool against the real decks).
-    scry = BY_NAME["Bofur, Reliable Guardian // Concerted Care"]
+    # Regression: compile_card must not compile a multi-face card from face 0 alone -- that would
+    # silently drop every other face (found by running this tool against the real decks). Adventure
+    # cards compile both halves since engine 0.3.13 (tests/test_adventure.py); other layouts do not.
+    scry = BY_NAME["Path of Mettle // Metzali, Tower of Triumph"]
     card, residue = compile_card(scry, "0.14")
     assert card is None
     assert any("multi-face" in r for r in residue)

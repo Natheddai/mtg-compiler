@@ -333,15 +333,23 @@
       "strippedCostText": []
     },
     "Bofur, Reliable Guardian // Concerted Care": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.14",
+        "engine": "0.3.14",
+        "results": [
+          {
+            "card": "bofur_reliable_guardian",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; adventure: smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Bofur, Reliable Guardian // Concerted Care",
-      "residue": [
-        "layout 'adventure' not implemented (multi-face card)"
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Brainstone": {
@@ -1350,15 +1358,23 @@
       "strippedCostText": []
     },
     "Glóin the Mighty // Easy Pickings": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.14",
+        "engine": "0.3.14",
+        "results": [
+          {
+            "card": "gloin_the_mighty",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; adventure: smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Glóin the Mighty // Easy Pickings",
-      "residue": [
-        "layout 'adventure' not implemented (multi-face card)"
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Glóin, Dwarf Emissary": {
@@ -2999,7 +3015,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 7,
+      "fullySupported": 9,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",

@@ -275,6 +275,23 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         # No duration: not an until-end-of-turn grant.
         "{R}: This creature gains haste.",
     ],
+    "P046_spell_grant_artifact_or_creature": [
+        # Narrower, wider and different targets: only "artifact or creature you control" is declared.
+        "Target creature gains hexproof until end of turn.",
+        "Target creature you control gains hexproof until end of turn.",
+        "Target artifact or creature gains hexproof until end of turn.",
+        "Target artifact or creature you control gains hexproof.",
+    ],
+    "P047_spell_damage_each_opposing_creature": [
+        "~ deals 1 damage to each creature.",
+        "~ deals 1 damage to each creature and each planeswalker your opponents control.",
+        "{T}: ~ deals 1 damage to each creature your opponents control.",
+    ],
+    "P048_first_main_phase_mana": [
+        "At the beginning of each main phase, add {R}{R}.",
+        "At the beginning of your precombat main phase, add {R}{R}.",
+        "At the beginning of your first main phase, add {R}{R} for each Dwarf you control.",
+    ],
 }
 
 

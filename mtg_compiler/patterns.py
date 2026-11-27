@@ -465,6 +465,36 @@ PATTERNS: list[dict] = [
         "samples": ["Mossfire Valley"],
         "since": "0.12",
     },
+    {
+        "id": "P046_spell_grant_artifact_or_creature",
+        "description": "Target artifact or creature you control gains <keyword list> until end of turn. -> spell"
+                       " grantKeyword with `keywords` (0.14; engine slice G). That target is the only one"
+                       " spellTriples declares for a spell grantKeyword. An ungrantable or repeated keyword"
+                       " builds nothing.",
+        "regex": r"^Target artifact or creature you control gains ([a-z ,']+) until end of turn\.$",
+        "kind": "spell",
+        "samples": ["Concerted Care"],
+        "since": "0.14",
+    },
+    {
+        "id": "P047_spell_damage_each_opposing_creature",
+        "description": "~ deals N damage to each creature your opponents control. -> spell damage, targets none"
+                       " (0.14, the stamp engine slice G's adventurer cards need). Spell position only.",
+        "regex": r"^~ deals ([1-9]\d*) damage to each creature your opponents control\.$",
+        "kind": "spell",
+        "samples": ["Easy Pickings"],
+        "since": "0.14",
+    },
+    {
+        "id": "P048_first_main_phase_mana",
+        "description": "At the beginning of your first main phase, add {C}[{C}...]. -> triggered firstMainPhase"
+                       " addMana, one colour (0.14; engine slice G). Mixed colours build nothing. Only the"
+                       " 'your first main phase' wording the engine README gives is read.",
+        "regex": r"^At the beginning of your first main phase, add ((?:\{[WUBRGC]\})+)\.$",
+        "kind": "triggered",
+        "samples": ["Glóin the Mighty"],
+        "since": "0.14",
+    },
 ]
 
 # Missing-construct detectors: schema has NO node for these -> unparseable.
@@ -1098,6 +1128,39 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         return _activated_fragment(m.group(1), [
             {"node": "addMana", "color": color, "target": {"controller": "you", "of": "player"}}
             for color in (first, second)])
+    if pid == "P046_spell_grant_artifact_or_creature":
+        tokens = grantable_keyword_tokens(m.group(1))
+        if tokens is None or len(set(tokens)) != len(tokens):
+            return {}
+        return {
+            "spell": {
+                "targets": "targetArtifactOrCreatureYouControl",
+                "effects": [{"node": "grantKeyword", "keywords": tokens, "duration": "untilEndOfTurn",
+                             "target": {"anyTypes": ["Artifact", "Creature"], "controller": "you",
+                                        "mode": "target", "of": "permanent"}}],
+            }
+        }
+    if pid == "P047_spell_damage_each_opposing_creature":
+        return {
+            "spell": {
+                "targets": "none",
+                "effects": [{"node": "damage", "amount": int(m.group(1)),
+                             "target": {"controller": "opponent", "mode": "each", "of": "permanent",
+                                        "types": ["Creature"]}}],
+            }
+        }
+    if pid == "P048_first_main_phase_mana":
+        symbols = [c.upper() for c in re.findall(r"\{([WUBRGC])\}", m.group(1), re.IGNORECASE)]
+        if len(set(symbols)) != 1:
+            return {}
+        return {
+            "ability": {
+                "kind": "triggered",
+                "trigger": {"on": "firstMainPhase", "source": {"controller": "you", "of": "any"}},
+                "effects": [{"node": "addMana", "color": symbols[0], "amount": len(symbols),
+                             "target": {"controller": "you", "of": "player"}}],
+            }
+        }
     if pid in ("P023_until_eot_team", "P024_anthem_yours"):
         duration = "untilEndOfTurn" if pid == "P023_until_eot_team" else "indefinite"
         return {

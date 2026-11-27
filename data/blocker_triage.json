@@ -580,7 +580,6 @@
    "class": "engine-gap",
    "proposedNodeShape": {
     "layouts": [
-     "adventure",
      "transform",
      "prepare"
     ]
@@ -1312,9 +1311,6 @@
   "khans — at the beginning of your upkeep, exile the top card of your library.": [
    "library-top",
    "modal"
-  ],
-  "layout 'adventure' not implemented (multi-face card)": [
-   "multi-face"
   ],
   "layout 'prepare' not implemented (multi-face card)": [
    "multi-face"
