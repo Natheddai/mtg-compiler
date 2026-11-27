@@ -1,0 +1,1 @@
+Scryfall "Oracle Cards" bulk file, downloaded by the user 2026-11-27 (39,412 entries; 31,597 Commander-legal paper cards). Relayed unchanged for the compiler corpus line (C1: the user fetched it).

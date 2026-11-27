@@ -41,7 +41,7 @@ class TestPrepush:
         assert proc.returncode == 0, proc.stderr
         for step in ("mtg_compiler.cli compile", "corpus --name own", "corpus --name precon",
                      "corpus-combined", "tools/deck_report.py", "tools/unlock_ranking.py",
-                     "tools/blocker_triage.py", "tools/docs_lint.py", "-m pytest"):
+                     "tools/blocker_triage.py", "tools/corpus_line.py", "tools/docs_lint.py", "-m pytest"):
             assert step in calls, step
         assert "-m pytest CI=1" in calls  # a missing checker fails instead of skipping
         assert "git push" not in calls

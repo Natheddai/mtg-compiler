@@ -22,6 +22,7 @@ tools/fetch_oracle.py  the only network code; run by the user
 overrides/      hand-corrected DSL by oracleId (each has `_overrideReason`)
 output/         committed 66-card sample output (byte-stability check)
 reports/        one report per slice
+tools/corpus_line.py  the all-cards progress line -> output/v06/corpus-line.md/.json (needs .NET 8)
 tests/          pytest, offline; golden/golden_100.json
 ```
 
