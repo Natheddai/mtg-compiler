@@ -33,7 +33,7 @@ _HYBRID_RUN_RE = re.compile(r"(?:\{[^{}TQ]+\})*\{[^{}]*/[^{}]*\}(?:\{[^{}TQ]+\})
 _MANA_RUN_RE = re.compile(r"(?:\{(?:[0-9]+|[WUBRGCX])\})+")
 _NUMBER_RE = re.compile(r"(?<![\w{])(?:\d+|two|three|four|five|six|seven|eight|nine|ten)(?![\w}])")
 # Reasons the compiler writes itself, kept verbatim (they are not oracle text).
-_VERBATIM = ("needs intrinsic mana", "layout '", "no residue:", "oracle:")
+_VERBATIM = ("needs intrinsic mana", "stripped reminder text ", "layout '", "no residue:", "oracle:")
 
 
 class TriageError(ValueError):

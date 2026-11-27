@@ -7,8 +7,8 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.15
 
 ## Overall (217 distinct non-basic cards)
 
-- compiled: 2
-- compiled-but-engine-unsupported: 5
+- compiled: 3
+- compiled-but-engine-unsupported: 4
 - failed-validation: 0
 - unparseable: 209
 - excluded: 1
@@ -18,7 +18,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.15
 
 | type set | all cards | of which compiled |
 |---|---|---|
-| accepted-set | 135 | 2 |
+| accepted-set | 135 | 3 |
 | Artifact | 64 | 0 |
 | Enchantment | 18 | 0 |
 | Planeswalker | 0 | 0 |
@@ -28,7 +28,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.15
 
 | deck | commander | non-basic | playable | unsupported | invalid | unparseable | excluded | basics (copies) |
 |---|---|---|---|---|---|---|---|---|
-| dain | Dáin of the Ancient Halls | 79 | 2 | 5 | 0 | 72 | 0 | 21 |
+| dain | Dáin of the Ancient Halls | 79 | 3 | 4 | 0 | 72 | 0 | 21 |
 | frodo | Frodo, Determined Hero | 76 | 0 | 1 | 0 | 75 | 0 | 24 |
 | vrondiss | Vrondiss, Rage of Ancients | 77 | 0 | 0 | 0 | 76 | 1 | 23 |
 
@@ -50,6 +50,5 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.15
 | missing: modal_modes | 2 | 2 | 1 |
 | engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Artifact, Creature, Enchantment, Instant, Land, Sorcery; single type only) | 1 | 1 | 2 |
 | engine: layout 'dfc' defined but not implemented | 1 | 1 | 1 |
-| engine: needs intrinsic mana, CR 305.6 | 1 | 1 | 1 |
 | missing: effect_destroy_all | 1 | 1 | 1 |
 | missing: layout_prepare | 1 | 1 | 1 |

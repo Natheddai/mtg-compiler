@@ -28,6 +28,7 @@ from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.14.json").read_text(encoding="utf-8"))
+PRE_INTRINSIC = {**MANIFEST, "v06": {k: v for k, v in MANIFEST["v06"].items() if k != "intrinsicLandMana"}}
 ORACLE_DOC = json.loads((ROOT / "data" / "oracle" / "corpus-oracle.json").read_text(encoding="utf-8"))
 BY_NAME = {c["name"]: c
            for c in (ORACLE_DOC.get("data", ORACLE_DOC) if isinstance(ORACLE_DOC, dict) else ORACLE_DOC)}
@@ -130,11 +131,11 @@ def test_a_card_the_compiler_believes_supported_gets_a_real_checker_verdict():
 
 
 # Ruling 2026-11-27-a81c4fc item 0: a basic-typed land prints its mana only as reminder text (CR 305.6),
-# which normalisation removes, and the 0.3.11 manifest declares no intrinsic land mana. Real oracle text.
+# which normalisation removes; a manifest without `v06.intrinsicLandMana` (before 0.3.15) keeps it blocked.
 @pytest.mark.parametrize("name", ["Plateau", "Radiant Summit", "Cinder Glade", "Forest"])
 def test_basic_typed_land_without_explicit_mana_ability_is_not_compiled(name):
     assert BY_NAME[name]["oracle_text"].startswith("({T}: Add ")
-    card, residue = compile_card(BY_NAME[name], "0.14", MANIFEST)
+    card, residue = compile_card(BY_NAME[name], "0.14", PRE_INTRINSIC)
     assert card is None
     assert "needs intrinsic mana, CR 305.6" in residue
 
@@ -152,7 +153,7 @@ def test_a_land_without_a_basic_land_type_needs_no_intrinsic_mana():
 
 def test_a_quoted_mana_ability_is_not_the_lands_own():
     scry = dict(BY_NAME["Plateau"], oracle_text='Creatures you control have "{T}: Add {G}."')
-    _card, residue = compile_card(scry, "0.14", MANIFEST)
+    _card, residue = compile_card(scry, "0.14", PRE_INTRINSIC)
     assert "needs intrinsic mana, CR 305.6" in residue
 
 

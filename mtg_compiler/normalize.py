@@ -63,11 +63,13 @@ def strip_reminder_text(text: str) -> str:
 
 BASIC_LAND_TYPES = {"Plains", "Island", "Swamp", "Mountain", "Forest"}
 
-# Ruling 2026-11-27-a81c4fc item 0: a land with a basic land type gets its mana from the type (CR 305.6),
-# printed only as reminder text. The engine has no such behaviour and the manifest declares none, so the
-# card is unsupported until it does (C4). Never emit the reminder text as an explicit ability: CR 305.7
+# A land with a basic land type gets its mana from the type (CR 305.6), printed only as reminder text.
+# Such a land is supported only where the manifest declares `v06.intrinsicLandMana` for its types
+# (C3; ruling 2026-11-27-2b10b4d item 2). Never emit the reminder text as an explicit ability: CR 305.7
 # would make that wrong under type changes.
 INTRINSIC_MANA_REASON = "needs intrinsic mana, CR 305.6"
+# A land with no basic land type has nothing to derive a stripped "{T}:" ability from.
+LOST_REMINDER_MANA_REASON = "stripped reminder text has a {T}: ability and no basic land type gives it"
 
 _QUOTED_RE = re.compile(r'"[^"]*"')
 _ADD_ABILITY_RE = re.compile(r":\s*Add\b")
@@ -81,6 +83,19 @@ def needs_intrinsic_mana(face: dict) -> bool:
     if "Land" not in face.get("types", []) or not BASIC_LAND_TYPES & set(face.get("subtypes", [])):
         return False
     return not _ADD_ABILITY_RE.search(_QUOTED_RE.sub("", face.get("oracle_text", "")))
+
+
+def land_mana_blocker(face: dict, manifest: dict | None) -> str | None:
+    """Why a normalised face's land mana would be lost by compiling it, or None."""
+    if "Land" not in face.get("types", []):
+        return None
+    basics = BASIC_LAND_TYPES & set(face.get("subtypes", []))
+    if basics:
+        declared = (manifest or {}).get("v06", {}).get("intrinsicLandMana", {}).get("basicLandTypes", {})
+        return INTRINSIC_MANA_REASON if needs_intrinsic_mana(face) and not basics <= set(declared) else None
+    lost = any("{T}:" in _QUOTED_RE.sub("", chunk)
+               for chunk in stripped_cost_text(face.get("oracle_text_raw", "")))
+    return LOST_REMINDER_MANA_REASON if lost else None
 
 
 def stripped_cost_text(raw_text: str) -> list[str]:
