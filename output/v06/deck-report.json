@@ -68,15 +68,23 @@
       "strippedCostText": []
     },
     "Arcane Encyclopedia": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "arcane_encyclopedia",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Arcane Encyclopedia",
-      "residue": [
-        "{3}, {T}: Draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Arcane Signet": {
@@ -590,15 +598,23 @@
       "strippedCostText": []
     },
     "Commander's Sphere": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "commander_s_sphere",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Commander's Sphere",
-      "residue": [
-        "Sacrifice this artifact: Draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Component Pouch": {
@@ -1481,15 +1497,23 @@
       "strippedCostText": []
     },
     "Hedron Archive": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "hedron_archive",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Hedron Archive",
-      "residue": [
-        "{2}, {T}, Sacrifice this artifact: Draw two cards."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Helm of the Host": {
@@ -2521,27 +2545,43 @@
       "strippedCostText": []
     },
     "The Autonomous Furnace": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "the_autonomous_furnace",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "The Autonomous Furnace",
-      "residue": [
-        "{1}{R}, {T}, Sacrifice this land: Draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "The Hunter Maze": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "the_hunter_maze",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "The Hunter Maze",
-      "residue": [
-        "{1}{G}, {T}, Sacrifice this land: Draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "The Lonely Mountain": {
@@ -3020,7 +3060,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 7,
+      "fullySupported": 9,
       "names": [
         "Ancient Den",
         "Apostle's Blessing",
@@ -3102,7 +3142,7 @@
       "total": 76
     },
     "vrondiss": {
-      "fullySupported": 4,
+      "fullySupported": 7,
       "names": [
         "Anger",
         "Arcane Signet",

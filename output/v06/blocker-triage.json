@@ -2,15 +2,6 @@
   "allBlockersCompilerOnly": [
     {
       "capabilities": [
-        "activated-draw"
-      ],
-      "card": "Arcane Encyclopedia",
-      "groups": [
-        "{M}, {T}: draw a card."
-      ]
-    },
-    {
-      "capabilities": [
         "mana-choice"
       ],
       "card": "Clifftop Retreat",
@@ -20,29 +11,11 @@
     },
     {
       "capabilities": [
-        "activated-draw"
-      ],
-      "card": "Commander's Sphere",
-      "groups": [
-        "sacrifice ~: draw a card."
-      ]
-    },
-    {
-      "capabilities": [
         "activated-pump"
       ],
       "card": "Dwarven Provisioner",
       "groups": [
         "{M}: creatures you control get +N/+N until end of turn."
-      ]
-    },
-    {
-      "capabilities": [
-        "activated-draw"
-      ],
-      "card": "Hedron Archive",
-      "groups": [
-        "{M}, {T}, sacrifice ~: draw N cards."
       ]
     },
     {
@@ -65,27 +38,9 @@
         "{M}: ~ gains first strike until end of turn.",
         "{M}: ~ gains haste until end of turn."
       ]
-    },
-    {
-      "capabilities": [
-        "activated-draw"
-      ],
-      "card": "The Autonomous Furnace",
-      "groups": [
-        "{M}, {T}, sacrifice ~: draw a card."
-      ]
-    },
-    {
-      "capabilities": [
-        "activated-draw"
-      ],
-      "card": "The Hunter Maze",
-      "groups": [
-        "{M}, {T}, sacrifice ~: draw a card."
-      ]
     }
   ],
-  "cardsNotFullySupported": 205,
+  "cardsNotFullySupported": 200,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -2973,17 +2928,6 @@
     },
     {
       "capabilities": [
-        "activated-draw"
-      ],
-      "cards": [
-        "Commander's Sphere"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "sacrifice ~: draw a card."
-    },
-    {
-      "capabilities": [
         "scry-draw-discard"
       ],
       "cards": [
@@ -4671,29 +4615,6 @@
     },
     {
       "capabilities": [
-        "activated-draw"
-      ],
-      "cards": [
-        "Hedron Archive"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "{M}, {T}, sacrifice ~: draw N cards."
-    },
-    {
-      "capabilities": [
-        "activated-draw"
-      ],
-      "cards": [
-        "The Autonomous Furnace",
-        "The Hunter Maze"
-      ],
-      "class": "compiler-only",
-      "count": 2,
-      "phrase": "{M}, {T}, sacrifice ~: draw a card."
-    },
-    {
-      "capabilities": [
         "activated-other-effects",
         "zone-return"
       ],
@@ -4759,17 +4680,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{M}, {T}: create a N/N red dwarf creature token."
-    },
-    {
-      "capabilities": [
-        "activated-draw"
-      ],
-      "cards": [
-        "Arcane Encyclopedia"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "{M}, {T}: draw a card."
     },
     {
       "capabilities": [
@@ -5200,36 +5110,16 @@
   ],
   "oneCompilerOnlyGroupAway": [
     {
-      "card": "Arcane Encyclopedia",
-      "group": "{M}, {T}: draw a card."
-    },
-    {
       "card": "Clifftop Retreat",
       "group": "{T}: add {M} or {M}."
-    },
-    {
-      "card": "Commander's Sphere",
-      "group": "sacrifice ~: draw a card."
     },
     {
       "card": "Dwarven Provisioner",
       "group": "{M}: creatures you control get +N/+N until end of turn."
     },
     {
-      "card": "Hedron Archive",
-      "group": "{M}, {T}, sacrifice ~: draw N cards."
-    },
-    {
       "card": "Mossfire Valley",
       "group": "{M}, {T}: add {M}."
-    },
-    {
-      "card": "The Autonomous Furnace",
-      "group": "{M}, {T}, sacrifice ~: draw a card."
-    },
-    {
-      "card": "The Hunter Maze",
-      "group": "{M}, {T}, sacrifice ~: draw a card."
     }
   ],
   "oneEngineGapAway": [

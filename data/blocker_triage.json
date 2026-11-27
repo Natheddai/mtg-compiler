@@ -1409,9 +1409,6 @@
    "rules-effects",
    "zone-return"
   ],
-  "sacrifice ~: draw a card.": [
-   "activated-draw"
-  ],
   "scry N.": [
    "scry-draw-discard"
   ],
@@ -1943,12 +1940,6 @@
   "{M}, {T}, sacrifice ~: draw N cards, then put N cards from your hand on top of your library in any order.": [
    "scry-draw-discard"
   ],
-  "{M}, {T}, sacrifice ~: draw N cards.": [
-   "activated-draw"
-  ],
-  "{M}, {T}, sacrifice ~: draw a card.": [
-   "activated-draw"
-  ],
   "{M}, {T}, sacrifice ~: return target artifact card from your graveyard to your hand.": [
    "activated-other-effects",
    "zone-return"
@@ -1968,9 +1959,6 @@
   ],
   "{M}, {T}: create a N/N red dwarf creature token.": [
    "token-activated-or-spell"
-  ],
-  "{M}, {T}: draw a card.": [
-   "activated-draw"
   ],
   "{M}, {T}: exile the top card of your library.": [
    "activated-other-effects",

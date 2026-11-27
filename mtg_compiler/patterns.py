@@ -66,6 +66,34 @@ def grantable_keyword_tokens(text: str) -> list[str] | None:
     return tokens
 
 
+# Activation cost list "<cost>[, <cost>]*" for P041+ (0.12, ruling 2026-11-27-a81c4fc item 2): one mana
+# cost, {T}, and sacrificing the source itself, each at most once. Anything else -> None -> residue (C4).
+_MANA_COST_RE = re.compile(r"(?:\{(?:[0-9]+|[WUBRGC])\})+", re.IGNORECASE)
+_SACRIFICE_SELF_RE = re.compile(r"Sacrifice (?:~|this (?:artifact|creature|enchantment|land))", re.IGNORECASE)
+
+
+# The cost prefix a P041+ regex captures: only cost-shaped parts, so a trigger ("When ...: ") never matches.
+_COST_PART = r'(?:(?:\{(?:[0-9]+|[WUBRGCT])\})+|Sacrifice [^,:"]+)'
+_COSTS = rf"({_COST_PART}(?:, {_COST_PART})*)"
+
+
+def parse_activation_costs(text: str) -> list[dict] | None:
+    costs: list[dict] = []
+    for part in text.split(", "):
+        if part.upper() == "{T}":
+            cost = {"cost": "tap"}
+        elif _SACRIFICE_SELF_RE.fullmatch(part):
+            cost = {"cost": "sacrifice", "selector": {"self": True}}
+        elif _MANA_COST_RE.fullmatch(part):
+            cost = {"cost": "mana", "amount": part.upper()}
+        else:
+            return None
+        if any(c["cost"] == cost["cost"] for c in costs):
+            return None
+        costs.append(cost)
+    return costs
+
+
 PATTERNS: list[dict] = [
     {
         "id": "P001_land_mana",
@@ -386,6 +414,16 @@ PATTERNS: list[dict] = [
         "kind": "activated",
         "samples": ["Sol Ring"],
         "since": "0.7",
+    },
+    {
+        "id": "P041_activated_draw",
+        "description": "<costs>: Draw (a card|N cards). -> activated draw, target you (0.12; manifest"
+                       " v06.activatedTargets.draw). Costs are parse_activation_costs' list; anything else"
+                       " builds nothing.",
+        "regex": rf"^{_COSTS}: Draw (a card|two cards|three cards)\.$",
+        "kind": "activated",
+        "samples": ["Hedron Archive", "Commander's Sphere", "The Hunter Maze"],
+        "since": "0.12",
     },
 ]
 
@@ -990,6 +1028,10 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
                 ],
             }
         }
+    if pid == "P041_activated_draw":
+        return _activated_fragment(m.group(1), [
+            {"node": "draw", "target": {"controller": "you", "of": "player"},
+             "count": draw_count(m.group(2))}])
     if pid in ("P023_until_eot_team", "P024_anthem_yours"):
         duration = "untilEndOfTurn" if pid == "P023_until_eot_team" else "indefinite"
         return {
@@ -1003,6 +1045,13 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
             }
         }
     raise ValueError(f"unknown pattern {pid}")
+
+
+def _activated_fragment(cost_text: str, effects: list[dict]) -> dict:
+    costs = parse_activation_costs(cost_text)
+    if costs is None:
+        return {}
+    return {"ability": {"kind": "activated", "costs": costs, "effects": effects}}
 
 
 def _since_ok(pat: dict, dsl: str) -> bool:
