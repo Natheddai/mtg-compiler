@@ -13,11 +13,21 @@
       ]
     },
     "Aerial Responder": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "aerial_responder",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Aerial Responder",
       "residue": []
     },
@@ -65,11 +75,21 @@
       ]
     },
     "Arcane Signet": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "arcane_signet",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Arcane Signet",
       "residue": []
     },
@@ -177,11 +197,21 @@
       ]
     },
     "Basilisk Collar": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "basilisk_collar",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Basilisk Collar",
       "residue": []
     },
@@ -438,11 +468,21 @@
       ]
     },
     "Cinder Glade": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "cinder_glade",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Cinder Glade",
       "residue": []
     },
@@ -480,11 +520,21 @@
       ]
     },
     "Command Tower": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "command_tower",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Command Tower",
       "residue": []
     },
@@ -565,11 +615,21 @@
       ]
     },
     "Darksteel Plate": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "darksteel_plate",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Darksteel Plate",
       "residue": []
     },
@@ -983,11 +1043,21 @@
       ]
     },
     "Fireshrieker": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "fireshrieker",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Fireshrieker",
       "residue": []
     },
@@ -1461,8 +1531,18 @@
       ]
     },
     "Kor Halberd": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "kor_halberd",
+            "outcome": "fail",
+            "reason": "Cast mana failed: Insufficient mana to pay {1}{G} (pool W5 U0 B0 R0 G0 C0). Activate mana abilities first."
+          }
+        ]
+      },
+      "checkerVerdict": "fail",
       "compilerReason": null,
       "compilerVerdict": "supported",
       "fullySupported": false,
@@ -1518,11 +1598,21 @@
       ]
     },
     "Loxodon Warhammer": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "loxodon_warhammer",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Loxodon Warhammer",
       "residue": []
     },
@@ -1779,11 +1869,21 @@
       ]
     },
     "Plateau": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "plateau",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Plateau",
       "residue": []
     },
@@ -1811,11 +1911,21 @@
       ]
     },
     "Radiant Summit": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "radiant_summit",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Radiant Summit",
       "residue": []
     },
@@ -2014,11 +2124,21 @@
       ]
     },
     "Sol Ring": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "sol_ring",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Sol Ring",
       "residue": []
     },
@@ -2131,11 +2251,21 @@
       ]
     },
     "Swiftfoot Boots": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "swiftfoot_boots",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Swiftfoot Boots",
       "residue": []
     },
@@ -2153,11 +2283,21 @@
       ]
     },
     "Sword of Vengeance": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "sword_of_vengeance",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Sword of Vengeance",
       "residue": []
     },
@@ -2384,11 +2524,21 @@
       ]
     },
     "Twinscroll Shaman": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "twinscroll_shaman",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Twinscroll Shaman",
       "residue": []
     },
@@ -2460,11 +2610,21 @@
       ]
     },
     "Vulshok Morningstar": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "vulshok_morningstar",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Vulshok Morningstar",
       "residue": []
     },
@@ -2580,10 +2740,10 @@
       ]
     }
   },
-  "checkerAvailable": false,
+  "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 0,
+      "fullySupported": 7,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -2668,7 +2828,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 0,
+      "fullySupported": 7,
       "names": [
         "Ancient Den",
         "Apostle's Blessing",
@@ -2750,7 +2910,7 @@
       "total": 76
     },
     "vrondiss": {
-      "fullySupported": 0,
+      "fullySupported": 5,
       "names": [
         "Anger",
         "Arcane Signet",
