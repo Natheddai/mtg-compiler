@@ -55,6 +55,113 @@
    },
    "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
   },
+  "activated-draw": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.activatedTargets.draw",
+    "v06.abilityKinds.activated.costsImplemented"
+   ],
+   "readme": "Manifest keys added in 0.2.19",
+   "witness": {
+    "abilities": [
+     {
+      "costs": [
+       {
+        "amount": "{1}{R}",
+        "cost": "mana"
+       },
+       {
+        "cost": "tap"
+       },
+       {
+        "cost": "sacrifice",
+        "selector": {
+         "self": true
+        }
+       }
+      ],
+      "effects": [
+       {
+        "count": 1,
+        "node": "draw",
+        "target": {
+         "controller": "you",
+         "of": "player"
+        }
+       }
+      ],
+      "kind": "activated"
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "subtypes": [
+     "Sphere"
+    ],
+    "types": [
+     "Land"
+    ]
+   }
+  },
+  "activated-keyword": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.activatedTargets.grantKeyword",
+    "v06.effects.grantKeyword"
+   ],
+   "readme": "Manifest keys added in 0.2.19",
+   "witness": {
+    "abilities": [
+     {
+      "costs": [
+       {
+        "amount": "{10}",
+        "cost": "mana"
+       }
+      ],
+      "effects": [
+       {
+        "duration": "untilEndOfTurn",
+        "keyword": "double_strike",
+        "node": "grantKeyword",
+        "target": {
+         "controller": "you",
+         "mode": "each",
+         "of": "permanent",
+         "types": [
+          "Creature"
+         ]
+        }
+       }
+      ],
+      "kind": "activated"
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "power": 2,
+    "toughness": 2,
+    "types": [
+     "Creature"
+    ]
+   }
+  },
+  "activated-other-effects": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "node": "destroy|copyAbility|goad|removeKeyword"
+     }
+    ],
+    "kind": "activated"
+   },
+   "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
+  },
   "activated-pump": {
    "class": "compiler-only",
    "manifest": [
