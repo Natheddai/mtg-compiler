@@ -13,11 +13,21 @@
       ]
     },
     "Aerial Responder": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "aerial_responder",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Aerial Responder",
       "residue": []
     },
@@ -65,11 +75,21 @@
       ]
     },
     "Arcane Signet": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "arcane_signet",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Arcane Signet",
       "residue": []
     },
@@ -465,11 +485,21 @@
       ]
     },
     "Cinder Glade": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "cinder_glade",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Cinder Glade",
       "residue": []
     },
@@ -507,11 +537,21 @@
       ]
     },
     "Command Tower": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "command_tower",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Command Tower",
       "residue": []
     },
@@ -1871,11 +1911,21 @@
       ]
     },
     "Plateau": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "plateau",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Plateau",
       "residue": []
     },
@@ -1905,11 +1955,21 @@
       ]
     },
     "Radiant Summit": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "radiant_summit",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Radiant Summit",
       "residue": []
     },
@@ -2509,11 +2569,21 @@
       ]
     },
     "Twinscroll Shaman": {
-      "checkerReport": null,
-      "checkerVerdict": "skipped (dotnet unavailable)",
+      "checkerReport": {
+        "dsl": "0.12",
+        "engine": "0.3.11",
+        "results": [
+          {
+            "card": "twinscroll_shaman",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Twinscroll Shaman",
       "residue": []
     },
@@ -2715,10 +2785,10 @@
       ]
     }
   },
-  "checkerAvailable": false,
+  "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 0,
+      "fullySupported": 5,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -2885,7 +2955,7 @@
       "total": 76
     },
     "vrondiss": {
-      "fullySupported": 0,
+      "fullySupported": 3,
       "names": [
         "Anger",
         "Arcane Signet",
