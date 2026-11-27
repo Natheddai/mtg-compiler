@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 195,
+  "cardsNotFullySupported": 193,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -169,29 +169,6 @@
         "while": "<condition>"
       },
       "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
-    },
-    {
-      "cardsBlocked": [
-        "Bofur, Reliable Guardian // Concerted Care",
-        "Glóin the Mighty // Easy Pickings",
-        "Lorehold Archivist // Restore Relic",
-        "Path of Mettle // Metzali, Tower of Triumph"
-      ],
-      "cardsUnblocked": [
-        "Bofur, Reliable Guardian // Concerted Care",
-        "Glóin the Mighty // Easy Pickings",
-        "Lorehold Archivist // Restore Relic",
-        "Path of Mettle // Metzali, Tower of Triumph"
-      ],
-      "id": "multi-face",
-      "proposedNodeShape": {
-        "layouts": [
-          "adventure",
-          "transform",
-          "prepare"
-        ]
-      },
-      "title": "multi-face layouts"
     },
     {
       "cardsBlocked": [
@@ -505,6 +482,24 @@
         ]
       },
       "title": "additional or alternative casting costs"
+    },
+    {
+      "cardsBlocked": [
+        "Lorehold Archivist // Restore Relic",
+        "Path of Mettle // Metzali, Tower of Triumph"
+      ],
+      "cardsUnblocked": [
+        "Lorehold Archivist // Restore Relic",
+        "Path of Mettle // Metzali, Tower of Triumph"
+      ],
+      "id": "multi-face",
+      "proposedNodeShape": {
+        "layouts": [
+          "transform",
+          "prepare"
+        ]
+      },
+      "title": "multi-face layouts"
     },
     {
       "cardsBlocked": [
@@ -2569,18 +2564,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "khans — at the beginning of your upkeep, exile the top card of your library."
-    },
-    {
-      "capabilities": [
-        "multi-face"
-      ],
-      "cards": [
-        "Bofur, Reliable Guardian // Concerted Care",
-        "Glóin the Mighty // Easy Pickings"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "layout 'adventure' not implemented (multi-face card)"
     },
     {
       "capabilities": [
@@ -5006,11 +4989,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Bofur, Reliable Guardian // Concerted Care",
-      "gap": "multi-face"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Brainstone",
       "gap": "scry-draw-discard"
     },
@@ -5118,11 +5096,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Gimli, Counter of Kills",
       "gap": "trigger-targets"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Glóin the Mighty // Easy Pickings",
-      "gap": "multi-face"
     },
     {
       "alsoNeedsCompilerWork": false,
