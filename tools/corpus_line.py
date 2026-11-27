@@ -1,0 +1,205 @@
+"""The all-cards progress line: every Commander-legal paper card through the v0.6 path (ruling
+2026-11-27-4537aa8, item 1).
+
+Universe: entries of the vendored Scryfall "Oracle Cards" file (``data/oracle/``, the user's own fetch,
+C1) with ``legalities.commander == "legal"`` and ``"paper"`` in ``games``. Every card is judged by
+``deck_report.judge_card``: compiled, judged by ``ManifestOracle`` and, only when the compiler calls it
+supported, run through the vendored engine checker, one card per file. A card is fully supported only
+when the checker passes it.
+
+The two deck numbers are over the distinct cards of ``data/decks-precon`` and ``data/decks`` (basics
+included), judged from the same file. A deck card is looked up in the whole file, not only the
+universe: ``games`` describes the one printing Scryfall chose for the entry, so some paper cards
+(Plateau) are outside the universe filter.
+
+    python tools/corpus_line.py      # -> output/v06/corpus-line.md + .json
+
+The summary is byte-stable and committed. Per-card records go to ``output/v06/corpus-cards.jsonl``
+(gitignored). Needs the .NET runtime: without it the tool fails and writes nothing (C4).
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import os
+import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+
+from deck_report import ORACLE_STAMP, judge_card  # noqa: E402
+from mtg_compiler.corpus import nfc, template_of  # noqa: E402
+from mtg_compiler.decks import load_decks  # noqa: E402
+from mtg_compiler.engine_checkcard import checker_available  # noqa: E402
+from mtg_compiler.oracle_v06 import ManifestOracle  # noqa: E402
+from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
+
+ORACLE_FILE = ROOT / "data" / "oracle" / "oracle-cards-20261127.jsonl.gz"
+DECK_DIRS = {"precon": ROOT / "data" / "decks-precon", "own": ROOT / "data" / "decks"}
+STATUSES = ("residue", "compiler-unsupported", "checker-unsupported", "checker-fail", "fully-supported")
+TOP_RESIDUE = 25
+
+
+def read_oracle(path: Path) -> list[dict]:
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def universe_of(entries: list[dict]) -> list[dict]:
+    return [c for c in entries
+            if c.get("legalities", {}).get("commander") == "legal" and "paper" in c.get("games", [])]
+
+
+def deck_names(decks_dir: Path) -> list[str]:
+    return sorted({nfc(n) for d in load_decks(decks_dir) for n in d.names})
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def input_record(oracle_file: Path) -> dict:
+    """What the summary was built from; a test fails when the committed summary names anything else."""
+    paths = {"oracle": oracle_file, "manifest": ROOT / f"capabilities-{ENGINE_VERSION}.json",
+             "schema": ROOT / "schema" / f"card-dsl.v{ORACLE_STAMP}.json",
+             "checker": ROOT / "tools" / "engine-checkcard" / "MtgEngine.dll"}
+    return {"engineVersion": ENGINE_VERSION, "dsl": ORACLE_STAMP,
+            **{k: {"file": p.relative_to(ROOT).as_posix(), "sha256": _sha(p)} for k, p in paths.items()}}
+
+
+def load_context() -> dict:
+    manifest = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "schema" / f"card-dsl.v{ORACLE_STAMP}.json").read_text(encoding="utf-8"))
+    return {"manifest": manifest, "schema": schema, "oracle": ManifestOracle(manifest)}
+
+
+def judge_all(cards: list[dict], ctx: dict, jobs: int) -> dict[str, dict]:
+    """name -> deck_report record. Any exception ends the run: a compiler crash is never a count (C4)."""
+    def one(c: dict) -> dict:
+        return judge_card(c["name"], c, ctx["oracle"], ctx["schema"], ORACLE_STAMP, True, ctx["manifest"])
+    names = [nfc(c["name"]) for c in cards]
+    if len(set(names)) != len(names):
+        raise ValueError("two cards share a name: records would overwrite each other")
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        return dict(zip(names, pool.map(one, cards)))
+
+
+def status_of(name: str, rec: dict) -> str:
+    if rec["fullySupported"]:
+        return "fully-supported"
+    if rec["compilerVerdict"] is None:
+        return "residue"
+    if rec["compilerVerdict"] == "unsupported":
+        return "compiler-unsupported"
+    # A verdict needs the checker's own per-card report; a crash or a usage error has none.
+    if rec["checkerVerdict"] in ("fail", "unsupported") and isinstance(rec.get("checkerReport"), dict):
+        return f"checker-{rec['checkerVerdict']}"
+    raise RuntimeError(f"{name}: no checker verdict ({rec['checkerVerdict']}): {rec.get('checkerReport')!r}")
+
+
+def _rejection_reason(rec: dict) -> str:
+    """The checker's reason with the card-specific parts generalised, so like failures group."""
+    reason = rec["checkerReport"]["results"][0]["reason"]
+    if "Insufficient mana to pay" in reason:
+        return "Cast mana failed: the smoke scenario's mana pool cannot pay the cost"
+    if "Unknown mana symbol" in reason:
+        return "load: unknown mana symbol (hybrid or Phyrexian)"
+    return reason
+
+
+def summarise(records: dict[str, dict], universe: list[str], decks: dict[str, list[str]]) -> dict:
+    statuses = {n: status_of(n, records[n]) for n in universe}
+    residue: Counter = Counter()
+    rejections: Counter = Counter()
+    for n in universe:
+        lines = {ln.strip() for x in records[n]["residue"] for ln in x.split("\n") if ln.strip()}
+        residue.update({t for t in (template_of(ln, n) for ln in lines) if t})
+        if statuses[n].startswith("checker-"):
+            rejections[_rejection_reason(records[n])] += 1
+    counts = Counter(statuses.values())
+
+    def ranked(c: Counter) -> list[tuple[str, int]]:
+        return sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))
+
+    line = {"all": [counts["fully-supported"], len(universe)]}
+    for key, names in decks.items():
+        line[key] = [sum(records[n]["fullySupported"] for n in names), len(names)]
+    return {
+        "line": line,
+        "byStatus": {s: counts[s] for s in STATUSES},
+        "checkerRejections": [{"reason": r, "cards": c} for r, c in ranked(rejections)],
+        "topResidue": [{"phrase": p, "cards": c} for p, c in ranked(residue)[:TOP_RESIDUE]],
+    }
+
+
+def line_text(line: dict) -> str:
+    a, p, o = (f"{x}/{y}" for x, y in (line["all"], line["precon"], line["own"]))
+    return ("Corpus (distinct cards fully supported, compiler + engine checker): "
+            f"all Commander-legal {a}, precon {p}, own {o}")
+
+
+def render_md(s: dict) -> str:
+    i = s["inputs"]
+    out = ["# Corpus line", "",
+           "Generated by `tools/corpus_line.py`; do not edit.", "",
+           f"**{line_text(s['line'])}**", "",
+           f"Oracle `{i['oracle']['file']}` sha256 `{i['oracle']['sha256']}`; engine {i['engineVersion']}, "
+           f"dsl {i['dsl']}.", "",
+           "## All Commander-legal paper cards by status", "", "| status | cards |", "|---|---:|"]
+    out += [f"| {k} | {v} |" for k, v in s["byStatus"].items()]
+    out += ["", "## Compiler says supported, engine checker rejects", "", "| reason | cards |", "|---|---:|"]
+    out += [f"| {r['reason']} | {r['cards']} |" for r in s["checkerRejections"]]
+    out += ["", f"## Top {TOP_RESIDUE} residue phrases", "",
+            "Distinct cards per sentence template (card name -> CARDNAME, digits -> N, mana -> {M}).", "",
+            "| # | phrase | cards |", "|---:|---|---:|"]
+    out += [f"| {n} | `{r['phrase'].replace('|', chr(92) + '|')}` | {r['cards']} |"
+            for n, r in enumerate(s["topResidue"], 1)]
+    return "\n".join(out) + "\n"
+
+
+def build(jobs: int) -> tuple[dict, dict[str, dict]]:
+    if not checker_available():
+        raise SystemExit("corpus_line: engine checker unavailable (needs the .NET 8 runtime)")
+    entries = read_oracle(ORACLE_FILE)
+    universe = universe_of(entries)
+    decks = {k: deck_names(d) for k, d in DECK_DIRS.items()}
+    by_name = {nfc(c["name"]): c for c in universe}
+    wanted = {n for names in decks.values() for n in names} - set(by_name)
+    for c in entries:
+        if nfc(c["name"]) in wanted and c.get("legalities", {}).get("commander") == "legal":
+            by_name[nfc(c["name"])] = c
+    missing = sorted(wanted - set(by_name))
+    if missing:
+        raise SystemExit(f"corpus_line: deck cards not in the oracle file: {', '.join(missing)}")
+    records = judge_all(list(by_name.values()), load_context(), jobs)
+    summary = summarise(records, [nfc(c["name"]) for c in universe], decks)
+    return {"inputs": input_record(ORACLE_FILE), **summary}, records
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", default=str(ROOT / "output" / "v06" / "corpus-line.md"))
+    p.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    args = p.parse_args(argv)
+    summary, records = build(args.jobs)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_md(summary), encoding="utf-8")
+    out.with_suffix(".json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    with (out.parent / "corpus-cards.jsonl").open("w", encoding="utf-8") as f:
+        for n in sorted(records):
+            f.write(json.dumps(records[n], sort_keys=True, ensure_ascii=False) + "\n")
+    print(line_text(summary["line"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
