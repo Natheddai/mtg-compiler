@@ -43,7 +43,8 @@ jobs:
         run: |
           python tools/deck_report.py
           python tools/unlock_ranking.py
-          git diff --exit-code output/v06/deck-report.md output/v06/deck-report.json output/v06/unlock-ranking.md
+          python tools/blocker_triage.py
+          git diff --exit-code output/v06/deck-report.md output/v06/deck-report.json output/v06/unlock-ranking.md output/v06/blocker-triage.md output/v06/blocker-triage.json
           test -z "$(git status --porcelain output/v06/)" || { git status --porcelain output/v06/; exit 1; }
       - name: Coverage summary
         if: always()

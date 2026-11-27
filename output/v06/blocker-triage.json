@@ -1,0 +1,5602 @@
+{
+  "allBlockersCompilerOnly": [
+    {
+      "capabilities": [
+        "activated-draw"
+      ],
+      "card": "Arcane Encyclopedia",
+      "groups": [
+        "{M}, {T}: draw a card."
+      ]
+    },
+    {
+      "capabilities": [
+        "mana-choice"
+      ],
+      "card": "Clifftop Retreat",
+      "groups": [
+        "{T}: add {M} or {M}."
+      ]
+    },
+    {
+      "capabilities": [
+        "activated-draw"
+      ],
+      "card": "Commander's Sphere",
+      "groups": [
+        "sacrifice ~: draw a card."
+      ]
+    },
+    {
+      "capabilities": [
+        "activated-pump"
+      ],
+      "card": "Dwarven Provisioner",
+      "groups": [
+        "{M}: creatures you control get +N/+N until end of turn."
+      ]
+    },
+    {
+      "capabilities": [
+        "activated-draw"
+      ],
+      "card": "Hedron Archive",
+      "groups": [
+        "{M}, {T}, sacrifice ~: draw N cards."
+      ]
+    },
+    {
+      "capabilities": [
+        "mana-multi"
+      ],
+      "card": "Mossfire Valley",
+      "groups": [
+        "{M}, {T}: add {M}."
+      ]
+    },
+    {
+      "capabilities": [
+        "activated-keyword",
+        "activated-pump"
+      ],
+      "card": "Skyship Stalker",
+      "groups": [
+        "{M}: ~ gets +N/+N until end of turn.",
+        "{M}: ~ gains first strike until end of turn.",
+        "{M}: ~ gains haste until end of turn."
+      ]
+    },
+    {
+      "capabilities": [
+        "activated-draw"
+      ],
+      "card": "The Autonomous Furnace",
+      "groups": [
+        "{M}, {T}, sacrifice ~: draw a card."
+      ]
+    },
+    {
+      "capabilities": [
+        "activated-draw"
+      ],
+      "card": "The Hunter Maze",
+      "groups": [
+        "{M}, {T}, sacrifice ~: draw a card."
+      ]
+    }
+  ],
+  "cardsNotFullySupported": 205,
+  "engineGaps": [
+    {
+      "cardsBlocked": [
+        "Arid Mesa",
+        "Cultivate",
+        "Dwarven Recruiter",
+        "Inventors' Fair",
+        "Magda, Brazen Outlaw",
+        "Open the Armory",
+        "Path to Exile",
+        "Rampant Growth",
+        "Steelshaper's Gift",
+        "Sword of the Animist",
+        "Sylvan Tutor",
+        "Vexing Puzzlebox"
+      ],
+      "cardsUnblocked": [
+        "Arid Mesa",
+        "Cultivate",
+        "Dwarven Recruiter",
+        "Open the Armory",
+        "Rampant Growth",
+        "Steelshaper's Gift",
+        "Sylvan Tutor"
+      ],
+      "id": "search-library",
+      "proposedNodeShape": {
+        "destination": "hand|battlefield|libraryTop",
+        "filter": "<selector>",
+        "node": "searchLibrary",
+        "shuffle": true
+      },
+      "title": "search a library"
+    },
+    {
+      "cardsBlocked": [
+        "Bruenor Battlehammer",
+        "Buster Sword",
+        "Defense Grid",
+        "Dragonlord's Servant",
+        "Dragonspeaker Shaman",
+        "Dwarven Mauler",
+        "Earthquake Dragon",
+        "Embercleave",
+        "Excalibur, Sword of Eden",
+        "Forge Anew",
+        "Goblin Anarchomancer",
+        "Kíli the Resourceful",
+        "Pearl Medallion",
+        "Rishkar's Expertise",
+        "The Lonely Mountain"
+      ],
+      "cardsUnblocked": [
+        "Defense Grid",
+        "Dragonlord's Servant",
+        "Dragonspeaker Shaman",
+        "Dwarven Mauler",
+        "Goblin Anarchomancer",
+        "Pearl Medallion"
+      ],
+      "id": "cost-modifiers",
+      "proposedNodeShape": {
+        "amount": "-1",
+        "applies": "<selector>",
+        "static": "modifyCost"
+      },
+      "title": "cost reductions, taxes and alternative equip costs"
+    },
+    {
+      "cardsBlocked": [
+        "Authority of the Consuls",
+        "Furycalm Snarl",
+        "Game Trail",
+        "Masterwork of Ingenuity",
+        "Spectator Seating",
+        "Spire Garden"
+      ],
+      "cardsUnblocked": [
+        "Authority of the Consuls",
+        "Furycalm Snarl",
+        "Game Trail",
+        "Masterwork of Ingenuity",
+        "Spectator Seating",
+        "Spire Garden"
+      ],
+      "id": "entry-other",
+      "proposedNodeShape": {
+        "replaces": {
+          "affected": "<selector>",
+          "event": "entersBattlefield"
+        },
+        "unless": {
+          "condition": "reveal|opponents"
+        }
+      },
+      "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
+    },
+    {
+      "cardsBlocked": [
+        "Apostle's Blessing",
+        "Barbarian Class",
+        "Bilbo's Ring",
+        "Blade of Selves",
+        "Brave the Elements",
+        "Brotherhood Regalia",
+        "Commander's Plate",
+        "Feat of Resistance",
+        "Gods Willing",
+        "Hammers of Moradin",
+        "Lightning Greaves",
+        "Mosswort Bridge",
+        "Rhythm of the Wild",
+        "Silver Shroud Costume",
+        "Taurean Mauler",
+        "Thorin Oakenshield",
+        "Thran Power Suit",
+        "Trailblazer's Boots",
+        "Whispersilk Cloak"
+      ],
+      "cardsUnblocked": [
+        "Blade of Selves",
+        "Lightning Greaves",
+        "Trailblazer's Boots",
+        "Whispersilk Cloak"
+      ],
+      "id": "keywords-new",
+      "proposedNodeShape": {
+        "keywords": [
+          "shroud",
+          "unblockable",
+          "protection",
+          "myriad",
+          "changeling"
+        ]
+      },
+      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
+    },
+    {
+      "cardsBlocked": [
+        "Anger",
+        "Bifur, Melodic Rider",
+        "Bilbo's Ring",
+        "Champion's Helm",
+        "Depala, Pilot Exemplar",
+        "Dáin's Company",
+        "Dáin, Lord of the Iron Hills",
+        "Frodo, Determined Hero",
+        "Fíli the Pathfinder",
+        "Hero's Heirloom",
+        "Quick-Draw Katana",
+        "Thorin Oakenshield"
+      ],
+      "cardsUnblocked": [
+        "Anger",
+        "Champion's Helm",
+        "Hero's Heirloom",
+        "Quick-Draw Katana"
+      ],
+      "id": "static-conditional",
+      "proposedNodeShape": {
+        "affected": {
+          "self": true
+        },
+        "duration": "asLongAs",
+        "static": "grantKeyword",
+        "while": "<condition>"
+      },
+      "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
+    },
+    {
+      "cardsBlocked": [
+        "Bofur, Reliable Guardian // Concerted Care",
+        "Glóin the Mighty // Easy Pickings",
+        "Lorehold Archivist // Restore Relic",
+        "Path of Mettle // Metzali, Tower of Triumph"
+      ],
+      "cardsUnblocked": [
+        "Bofur, Reliable Guardian // Concerted Care",
+        "Glóin the Mighty // Easy Pickings",
+        "Lorehold Archivist // Restore Relic",
+        "Path of Mettle // Metzali, Tower of Triumph"
+      ],
+      "id": "multi-face",
+      "proposedNodeShape": {
+        "layouts": [
+          "adventure",
+          "transform",
+          "prepare"
+        ]
+      },
+      "title": "multi-face layouts"
+    },
+    {
+      "cardsBlocked": [
+        "Barbarian Class",
+        "Bifur, Melodic Rider",
+        "Bilbo's Ring",
+        "Chaos Dragon",
+        "Depala, Pilot Exemplar",
+        "Dragon's Hoard",
+        "Dragonborn Champion",
+        "Dwarven Mine",
+        "Electrostatic Infantry",
+        "Erebor Flamesmith",
+        "Glóin, Dwarf Emissary",
+        "Goldspan Dragon",
+        "Helm of the Host",
+        "Magda, Brazen Outlaw",
+        "Path of Ancestry",
+        "Sram, Senior Edificer",
+        "Storm-Kiln Artist",
+        "Strength-Testing Hammer",
+        "Tarrian's Soulcleaver",
+        "Taurean Mauler",
+        "Thorin, Mountain-king",
+        "Thunderbreak Regent",
+        "Vexing Puzzlebox",
+        "Vrondiss, Rage of Ancients",
+        "Warchanter Skald",
+        "Wrathful Red Dragon"
+      ],
+      "cardsUnblocked": [
+        "Erebor Flamesmith",
+        "Sram, Senior Edificer",
+        "Thunderbreak Regent"
+      ],
+      "id": "trigger-events",
+      "proposedNodeShape": {
+        "trigger": {
+          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
+          "source": "<selector>"
+        }
+      },
+      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
+    },
+    {
+      "cardsBlocked": [
+        "Dragonmaster Outcast",
+        "Dwarven Mine",
+        "Dáin Ironfoot",
+        "Fíli the Pathfinder",
+        "Gimli of the Glittering Caves",
+        "Glóin, Dwarf Emissary",
+        "Gold Pan",
+        "Goldspan Dragon",
+        "Goldvein Pick",
+        "Iron Hills Blacksmith",
+        "Magda, Brazen Outlaw",
+        "Storm-Kiln Artist",
+        "Thorin, Company's Leader",
+        "Thorin, King of Durin's Folk",
+        "Vrondiss, Rage of Ancients",
+        "Warchanter Skald"
+      ],
+      "cardsUnblocked": [
+        "Gold Pan",
+        "Goldvein Pick",
+        "Thorin, Company's Leader"
+      ],
+      "id": "token-in-trigger",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "createToken"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "createToken as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
+        "Cadric, Soul Kindler",
+        "Explore",
+        "Forge Anew",
+        "Genji Glove",
+        "Goldspan Dragon",
+        "Mystic Forge",
+        "Reliquary Tower",
+        "Rhythm of the Wild",
+        "Rishkar's Expertise",
+        "Sigarda's Aid",
+        "Silence",
+        "Strength-Testing Hammer",
+        "Strionic Resonator",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [
+        "Explore",
+        "Reliquary Tower",
+        "Silence"
+      ],
+      "id": "rules-effects",
+      "proposedNodeShape": {
+        "rule": "<id>",
+        "static": "ruleChange"
+      },
+      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
+    },
+    {
+      "cardsBlocked": [
+        "Apostle's Blessing",
+        "Blacksmith's Skill",
+        "Brave the Elements",
+        "Feat of Resistance",
+        "Gods Willing",
+        "Heroic Intervention",
+        "Loran's Escape",
+        "Rile",
+        "Tyvar's Stand",
+        "Umezawa's Jitte",
+        "Withstand Death",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [
+        "Blacksmith's Skill",
+        "Heroic Intervention",
+        "Withstand Death"
+      ],
+      "id": "spell-continuous",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword|pump"
+          }
+        ],
+        "kind": "spell"
+      },
+      "title": "spell effects that grant keywords or pump until end of turn"
+    },
+    {
+      "cardsBlocked": [
+        "Cathedral of Serra",
+        "Dáin Ironfoot",
+        "Goldspan Dragon",
+        "Iron Hills Blacksmith",
+        "Mirror Shield",
+        "Mountain Stronghold",
+        "The Reaver Cleaver",
+        "Wrench"
+      ],
+      "cardsUnblocked": [
+        "Mirror Shield",
+        "The Reaver Cleaver",
+        "Wrench"
+      ],
+      "id": "granted-abilities",
+      "proposedNodeShape": {
+        "ability": {},
+        "static": "grantAbility"
+      },
+      "title": "granting a quoted ability"
+    },
+    {
+      "cardsBlocked": [
+        "Cinder Glade",
+        "Dwarven Mine",
+        "Plateau",
+        "Radiant Summit",
+        "The Lonely Mountain"
+      ],
+      "cardsUnblocked": [
+        "Cinder Glade",
+        "Plateau",
+        "Radiant Summit"
+      ],
+      "id": "intrinsic-land-mana",
+      "proposedNodeShape": {
+        "manifest": "intrinsic land mana declared; no card change"
+      },
+      "title": "intrinsic mana from a basic land type (CR 305.6; engine G3)"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Light",
+        "Buried Ruin",
+        "Cadric, Soul Kindler",
+        "Cloudshift",
+        "Earthquake Dragon",
+        "Eerie Interlude",
+        "Forge Anew",
+        "Gruul Turf",
+        "Haven of the Spirit Dragon",
+        "Koll, the Forgemaster",
+        "Ossification",
+        "Underdark Rift"
+      ],
+      "cardsUnblocked": [
+        "Cloudshift",
+        "Eerie Interlude"
+      ],
+      "id": "zone-return",
+      "proposedNodeShape": {
+        "node": "moveZone",
+        "target": {
+          "of": "card",
+          "zone": "graveyard"
+        },
+        "until": "<event>"
+      },
+      "title": "return, flicker or exile-until across zones"
+    },
+    {
+      "cardsBlocked": [
+        "Celestial Armor",
+        "Dáin Ironfoot",
+        "Embercleave",
+        "Forebear's Blade",
+        "Frodo, Determined Hero",
+        "Hammer of Nazahn",
+        "Hero's Blade",
+        "Mithril Coat",
+        "Sigarda's Aid",
+        "Silver Shroud Costume",
+        "Thorin, Mountain-king"
+      ],
+      "cardsUnblocked": [
+        "Forebear's Blade",
+        "Mithril Coat"
+      ],
+      "id": "trigger-attach",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "attach"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "attach as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
+        "Arena of Glory",
+        "Carnelian Orb of Dragonkind",
+        "Crucible of the Spirit Dragon",
+        "Exotic Orchard",
+        "Fíli and Kíli, Joyous",
+        "Haven of the Spirit Dragon",
+        "Klauth, Unrivaled Ancient",
+        "Path of Ancestry",
+        "Savage Ventmaw"
+      ],
+      "cardsUnblocked": [
+        "Exotic Orchard",
+        "Fíli and Kíli, Joyous"
+      ],
+      "id": "mana-restricted",
+      "proposedNodeShape": {
+        "node": "addMana",
+        "persists": true,
+        "restriction": "<selector>"
+      },
+      "title": "mana with spend restrictions, riders, retention or foreign color sources"
+    },
+    {
+      "cardsBlocked": [
+        "Dragonborn Champion",
+        "Frodo, Determined Hero",
+        "Prismatic Strands",
+        "Torbran, Thane of Red Fell",
+        "Worship",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [
+        "Torbran, Thane of Red Fell",
+        "Worship"
+      ],
+      "id": "replacement-damage-rules",
+      "proposedNodeShape": {
+        "instead": {
+          "amount": 2,
+          "mode": "plus"
+        },
+        "replaces": {
+          "event": "damage",
+          "source": "<selector>"
+        }
+      },
+      "title": "damage prevention or modification with filters and rules-changing replacements"
+    },
+    {
+      "cardsBlocked": [
+        "Big Score",
+        "Prismatic Strands",
+        "Seize the Spoils",
+        "Thrill of Possibility",
+        "Tormenting Voice"
+      ],
+      "cardsUnblocked": [
+        "Thrill of Possibility",
+        "Tormenting Voice"
+      ],
+      "id": "additional-cost",
+      "proposedNodeShape": {
+        "additionalCosts": [
+          {
+            "cost": "discard",
+            "count": 1
+          }
+        ]
+      },
+      "title": "additional or alternative casting costs"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster",
+        "Chain Reaction",
+        "Crucible of the Spirit Dragon",
+        "Dragon Tempest",
+        "Dragonhawk, Fate's Tempest",
+        "Dáin of the Ancient Halls",
+        "Earthquake Dragon",
+        "Excalibur, Sword of Eden",
+        "Green Sun's Twilight",
+        "Hoard-Smelter Dragon",
+        "Klauth's Will",
+        "Klauth, Unrivaled Ancient",
+        "Magmaquake",
+        "Orcrist, Goblin-cleaver",
+        "Ori, Plate Stacker",
+        "Rishkar's Expertise",
+        "Scourge of Valkas",
+        "Sphere of Safety",
+        "Strength-Testing Hammer",
+        "Sword of Hours",
+        "Swords to Plowshares",
+        "Tyvar's Stand",
+        "Underdark Rift",
+        "Warstorm Surge",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [
+        "Swords to Plowshares"
+      ],
+      "id": "variable-amounts",
+      "proposedNodeShape": {
+        "amount": {
+          "kind": "count",
+          "of": "<selector>"
+        }
+      },
+      "title": "X and counted amounts"
+    },
+    {
+      "cardsBlocked": [
+        "Argentum Armor",
+        "Banishing Light",
+        "Bifur, Melodic Rider",
+        "Dragon Tempest",
+        "Duergar Hedge-Mage",
+        "Dwarven Vigilantes",
+        "Forge Anew",
+        "Gimli, Counter of Kills",
+        "Gruul Turf",
+        "Hammers of Moradin",
+        "Ori, Plate Stacker",
+        "Ossification",
+        "Scourge of Valkas",
+        "Sword of Hours",
+        "Thorin, Mountain-king",
+        "Warstorm Surge",
+        "Wrathful Red Dragon"
+      ],
+      "cardsUnblocked": [
+        "Gimli, Counter of Kills"
+      ],
+      "id": "trigger-targets",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "<effect>",
+            "target": {
+              "mode": "target"
+            }
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
+    },
+    {
+      "cardsBlocked": [
+        "Arena of Glory",
+        "Atarka, World Render",
+        "Barbarian Class",
+        "Cadric, Soul Kindler",
+        "Carnelian Orb of Dragonkind",
+        "Celestial Armor",
+        "Dragon Tempest",
+        "Dáin Ironfoot",
+        "Helm of the Host",
+        "Klauth, Unrivaled Ancient",
+        "Reyav, Master Smith",
+        "Savage Ventmaw",
+        "Silver Shroud Costume"
+      ],
+      "cardsUnblocked": [
+        "Atarka, World Render"
+      ],
+      "id": "trigger-grant",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "temporary keyword or pump granted by a trigger"
+    },
+    {
+      "cardsBlocked": [
+        "Barbarian Class",
+        "Buried Ruin",
+        "Cori Mountain Monastery",
+        "Glóin, Dwarf Emissary",
+        "Haven of the Spirit Dragon",
+        "Hoard-Smelter Dragon",
+        "Mosswort Bridge",
+        "Mystic Forge",
+        "Shadowspear",
+        "Strionic Resonator"
+      ],
+      "cardsUnblocked": [
+        "Shadowspear"
+      ],
+      "id": "activated-other-effects",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "destroy|copyAbility|goad|removeKeyword"
+          }
+        ],
+        "kind": "activated"
+      },
+      "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
+    },
+    {
+      "cardsBlocked": [
+        "Colossal Majesty",
+        "Dragonmaster Outcast",
+        "Duergar Hedge-Mage",
+        "Garruk's Uprising",
+        "Genji Glove",
+        "Inventors' Fair",
+        "Koll, the Forgemaster",
+        "Warchanter Skald"
+      ],
+      "cardsUnblocked": [
+        "Colossal Majesty"
+      ],
+      "id": "intervening-if",
+      "proposedNodeShape": {
+        "interveningIf": {
+          "atLeast": 3,
+          "condition": "controls"
+        }
+      },
+      "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
+    },
+    {
+      "cardsBlocked": [
+        "Chaos Dragon",
+        "Dwarven Vigilantes",
+        "Dáin, Lord of the Iron Hills",
+        "Ghostly Prison",
+        "Norn's Annex",
+        "Sphere of Safety",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [
+        "Ghostly Prison"
+      ],
+      "id": "attack-restrictions",
+      "proposedNodeShape": {
+        "amount": "{2}",
+        "static": "attackTax|mustAttack|mustBlock"
+      },
+      "title": "attack taxes, must-attack, blocking restrictions"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster",
+        "Brainstone",
+        "Giott, King of the Dwarves",
+        "Gods Willing",
+        "Loran's Escape",
+        "Mask of Memory",
+        "Path of Ancestry"
+      ],
+      "cardsUnblocked": [
+        "Brainstone"
+      ],
+      "id": "scry-draw-discard",
+      "proposedNodeShape": {
+        "count": 1,
+        "node": "scry|discard|putOnTop"
+      },
+      "title": "scry, discard, and putting cards back"
+    },
+    {
+      "cardsBlocked": [
+        "Bilbo's Ring",
+        "Blackblade Reforged",
+        "Brotherhood Regalia",
+        "Commander's Plate",
+        "Dúnedain Blade",
+        "Excalibur, Sword of Eden"
+      ],
+      "cardsUnblocked": [
+        "Dúnedain Blade"
+      ],
+      "id": "equip-restricted",
+      "proposedNodeShape": {
+        "keyword": "equip",
+        "kind": "keyword",
+        "restriction": "<selector>"
+      },
+      "title": "equip with a restriction (equip legendary creature, Human, commander)"
+    },
+    {
+      "cardsBlocked": [
+        "Desert",
+        "Inventors' Fair",
+        "Sunbillow Verge"
+      ],
+      "cardsUnblocked": [
+        "Sunbillow Verge"
+      ],
+      "id": "activate-if-any",
+      "proposedNodeShape": {
+        "activateIf": {
+          "condition": "any",
+          "of": []
+        }
+      },
+      "title": "activateIf beyond controls-a-named-definition (count, type or subtype filters, any) and combat-step timing"
+    },
+    {
+      "cardsBlocked": [
+        "Ethereal Armor",
+        "Knight's Pledge",
+        "Ossification"
+      ],
+      "cardsUnblocked": [
+        "Knight's Pledge"
+      ],
+      "id": "aura",
+      "proposedNodeShape": {
+        "keyword": "enchant",
+        "kind": "keyword",
+        "what": "<selector>"
+      },
+      "title": "Auras (enchant, enchanted creature)"
+    },
+    {
+      "cardsBlocked": [
+        "Abandoned Air Temple",
+        "Crucible of the Spirit Dragon",
+        "Feat of Resistance"
+      ],
+      "cardsUnblocked": [
+        "Abandoned Air Temple"
+      ],
+      "id": "counters-targets",
+      "proposedNodeShape": {
+        "node": "addCounters",
+        "target": {
+          "controller": "you",
+          "mode": "each|target"
+        }
+      },
+      "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
+    },
+    {
+      "cardsBlocked": [
+        "Duergar Mine-Captain",
+        "Norn's Annex",
+        "Rugged Prairie"
+      ],
+      "cardsUnblocked": [
+        "Rugged Prairie"
+      ],
+      "id": "hybrid-mana",
+      "proposedNodeShape": {
+        "manaPattern": "allow {R/W} {W/P}"
+      },
+      "title": "hybrid and Phyrexian mana symbols"
+    },
+    {
+      "cardsBlocked": [
+        "Kor Halberd"
+      ],
+      "cardsUnblocked": [
+        "Kor Halberd"
+      ],
+      "id": "checker-equip-fixture",
+      "proposedNodeShape": {
+        "checker": "fund the test creature"
+      },
+      "title": "check-card harness cannot pay for its equip target (engine G2)"
+    },
+    {
+      "cardsBlocked": [
+        "Ancient Den"
+      ],
+      "cardsUnblocked": [
+        "Ancient Den"
+      ],
+      "id": "multi-type",
+      "proposedNodeShape": {
+        "cardTypes": "allow multi-type"
+      },
+      "title": "multi-type cards (Artifact Land)"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster",
+        "Bifur, Melodic Rider",
+        "Bilbo's Ring",
+        "Dragon Tempest",
+        "Dragonhawk, Fate's Tempest",
+        "Dwalin, Weaponmaster",
+        "Dáin Ironfoot",
+        "Frodo, Determined Hero",
+        "Fíli the Pathfinder",
+        "Garruk's Uprising",
+        "Gimli of the Glittering Caves",
+        "Giott, King of the Dwarves",
+        "Hammer of Nazahn",
+        "Hero's Blade",
+        "Koll, the Forgemaster",
+        "Kíli the Resourceful",
+        "Reyav, Master Smith",
+        "Scourge of Valkas",
+        "Sigarda's Aid",
+        "Thorin, King of Durin's Folk"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-watcher-filters",
+      "proposedNodeShape": {
+        "trigger": {
+          "source": {
+            "any": [
+              "<selector>"
+            ],
+            "state": [],
+            "stats": []
+          }
+        }
+      },
+      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster",
+        "Buster Sword",
+        "Cadric, Soul Kindler",
+        "Depala, Pilot Exemplar",
+        "Duergar Hedge-Mage",
+        "Dwarven Vigilantes",
+        "Dáin's Company",
+        "Frodo, Determined Hero",
+        "Giott, King of the Dwarves",
+        "Hammer of Nazahn",
+        "Hero's Blade",
+        "Mask of Memory",
+        "Path to Exile",
+        "Sigarda's Aid",
+        "Sword of the Animist",
+        "Taurean Mauler",
+        "Vrondiss, Rage of Ancients"
+      ],
+      "cardsUnblocked": [],
+      "id": "may-and-if-you-do",
+      "proposedNodeShape": {
+        "effect": {
+          "optional": true,
+          "then": []
+        }
+      },
+      "title": "optional effects ('you may', 'if you do') and optional costs"
+    },
+    {
+      "cardsBlocked": [
+        "Arena of Glory",
+        "Component Pouch",
+        "Crucible of the Spirit Dragon",
+        "Dragon's Hoard",
+        "Duergar Mine-Captain",
+        "Earthquake Dragon",
+        "Glóin, Dwarf Emissary",
+        "Magda, Brazen Outlaw",
+        "Underdark Rift",
+        "Vexing Puzzlebox"
+      ],
+      "cardsUnblocked": [],
+      "id": "activated-cost-kinds",
+      "proposedNodeShape": {
+        "cost": "exert|exile|sacrificeOther|removeCounters"
+      },
+      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
+    },
+    {
+      "cardsBlocked": [
+        "Bruenor Battlehammer",
+        "Cathedral of Serra",
+        "Depala, Pilot Exemplar",
+        "Koll, the Forgemaster",
+        "Magda, Brazen Outlaw",
+        "Mountain Stronghold",
+        "Patchwork Banner",
+        "Rhythm of the Wild",
+        "Thorin Oakenshield",
+        "Thorin, King of Durin's Folk"
+      ],
+      "cardsUnblocked": [],
+      "id": "static-subtype-or-filter",
+      "proposedNodeShape": {
+        "affected": {
+          "mode": "each",
+          "subtypes": [
+            "Dwarf"
+          ]
+        },
+        "static": "modifyPT|grantKeyword"
+      },
+      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
+    },
+    {
+      "cardsBlocked": [
+        "Argentum Armor",
+        "Beast Within",
+        "Druid of Purification",
+        "Duergar Hedge-Mage",
+        "Generous Gift",
+        "Hoard-Smelter Dragon",
+        "Klauth's Will",
+        "Ori, Plate Stacker",
+        "Return to Nature"
+      ],
+      "cardsUnblocked": [],
+      "id": "destroy-nonCreature",
+      "proposedNodeShape": {
+        "node": "destroy",
+        "target": {
+          "mode": "target",
+          "of": "permanent",
+          "types": [
+            "Artifact"
+          ]
+        }
+      },
+      "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
+    },
+    {
+      "cardsBlocked": [
+        "Bifur, Melodic Rider",
+        "Dragon's Hoard",
+        "Dwalin, Weaponmaster",
+        "Electrostatic Infantry",
+        "Gimli of the Glittering Caves",
+        "Sword of Hours",
+        "Tarrian's Soulcleaver",
+        "Taurean Mauler",
+        "Umezawa's Jitte"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-counters",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "kind": "p1p1|charge|hone|gold",
+            "node": "addCounters",
+            "target": "<selector>"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "addCounters as a triggered effect, including on a group or other counter kinds"
+    },
+    {
+      "cardsBlocked": [
+        "Chain Reaction",
+        "Desert",
+        "Dragon Tempest",
+        "Dáin of the Ancient Halls",
+        "Klauth's Will",
+        "Magmaquake",
+        "Outpost Siege",
+        "Rile"
+      ],
+      "cardsUnblocked": [],
+      "id": "damage-targets",
+      "proposedNodeShape": {
+        "node": "damage",
+        "target": {
+          "mode": "each|target",
+          "state": [],
+          "stats": []
+        }
+      },
+      "title": "damage to filtered targets or groups"
+    },
+    {
+      "cardsBlocked": [
+        "Barbarian Class",
+        "Chaos Dragon",
+        "Component Pouch",
+        "Strength-Testing Hammer",
+        "Sword of Hours",
+        "Underdark Rift",
+        "Vexing Puzzlebox",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "dice",
+      "proposedNodeShape": {
+        "node": "rollDie",
+        "results": [],
+        "sides": 20
+      },
+      "title": "die rolls and result tables"
+    },
+    {
+      "cardsBlocked": [
+        "Beast Within",
+        "Big Score",
+        "Cadric, Soul Kindler",
+        "Generous Gift",
+        "Orcrist, Goblin-cleaver",
+        "Seize the Spoils",
+        "The Lonely Mountain",
+        "Vrondiss, Rage of Ancients"
+      ],
+      "cardsUnblocked": [],
+      "id": "token-activated-or-spell",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "createToken",
+            "target": "<player or its controller>"
+          }
+        ]
+      },
+      "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
+    },
+    {
+      "cardsBlocked": [
+        "Brave the Elements",
+        "Druid of Purification",
+        "Klauth's Will",
+        "Orcrist, Goblin-cleaver",
+        "Outpost Siege",
+        "Patchwork Banner",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "choose-on-entry",
+      "proposedNodeShape": {
+        "asEnters": {
+          "choose": "creatureType|color|mode"
+        }
+      },
+      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
+    },
+    {
+      "cardsBlocked": [
+        "Cori Mountain Monastery",
+        "Depala, Pilot Exemplar",
+        "Dragonhawk, Fate's Tempest",
+        "Dáin's Company",
+        "Green Sun's Twilight",
+        "Mystic Forge",
+        "Outpost Siege"
+      ],
+      "cardsUnblocked": [],
+      "id": "library-top",
+      "proposedNodeShape": {
+        "count": 4,
+        "node": "lookAtTop",
+        "rest": "bottomRandom",
+        "take": "<selector>"
+      },
+      "title": "look at, reveal, exile or play cards from the top of a library"
+    },
+    {
+      "cardsBlocked": [
+        "Blackblade Reforged",
+        "Bruenor Battlehammer",
+        "Ethereal Armor",
+        "Storm-Kiln Artist",
+        "Thorin, King of Durin's Folk",
+        "Thran Power Suit"
+      ],
+      "cardsUnblocked": [],
+      "id": "static-counted",
+      "proposedNodeShape": {
+        "power": {
+          "kind": "count",
+          "of": "<selector>"
+        },
+        "static": "modifyPT"
+      },
+      "title": "statics scaled by a count"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster",
+        "Bifur, Melodic Rider",
+        "Dáin, Lord of the Iron Hills",
+        "Fíli the Pathfinder",
+        "Kíli the Resourceful",
+        "Thorin Oakenshield"
+      ],
+      "cardsUnblocked": [],
+      "id": "storied",
+      "proposedNodeShape": {
+        "condition": "enduringStory",
+        "keyword": "storied"
+      },
+      "title": "storied / enduring story"
+    },
+    {
+      "cardsBlocked": [
+        "Klauth's Will",
+        "Outpost Siege",
+        "Return to Nature",
+        "Umezawa's Jitte",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [],
+      "id": "modal",
+      "proposedNodeShape": {
+        "modes": {
+          "choose": 1,
+          "options": []
+        }
+      },
+      "title": "modal spells and abilities"
+    },
+    {
+      "cardsBlocked": [
+        "Cadric, Soul Kindler",
+        "Dáin Ironfoot",
+        "Helm of the Host",
+        "Iron Hills Blacksmith",
+        "Vrondiss, Rage of Ancients"
+      ],
+      "cardsUnblocked": [],
+      "id": "token-rich",
+      "proposedNodeShape": {
+        "abilities": [],
+        "copyOf": "<selector>",
+        "node": "createToken"
+      },
+      "title": "tokens with granted text, copies of permanents, or other types"
+    },
+    {
+      "cardsBlocked": [
+        "Big Score",
+        "Bilbo's Ring",
+        "Buster Sword",
+        "Seize the Spoils"
+      ],
+      "cardsUnblocked": [],
+      "id": "multi-effect",
+      "proposedNodeShape": {
+        "abilityKinds": {
+          "spell": {
+            "implementedEffects": 2
+          },
+          "triggered": {
+            "implementedEffects": 2
+          }
+        }
+      },
+      "title": "two or more effects in one spell or trigger"
+    },
+    {
+      "cardsBlocked": [
+        "Klauth, Unrivaled Ancient",
+        "Savage Ventmaw"
+      ],
+      "cardsUnblocked": [],
+      "id": "mana-trigger",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "addMana"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "adding mana from a trigger"
+    },
+    {
+      "cardsBlocked": [
+        "Glóin, Dwarf Emissary",
+        "Kíli the Resourceful"
+      ],
+      "cardsUnblocked": [],
+      "id": "once-per-turn-trigger",
+      "proposedNodeShape": {
+        "kind": "triggered",
+        "limit": "oncePerTurn"
+      },
+      "title": "limit oncePerTurn on triggers"
+    },
+    {
+      "cardsBlocked": [
+        "Barbarian Class"
+      ],
+      "cardsUnblocked": [],
+      "id": "class-levels",
+      "proposedNodeShape": {
+        "levels": [
+          {
+            "abilities": [],
+            "cost": "{1}{R}"
+          }
+        ]
+      },
+      "title": "Class levels"
+    }
+  ],
+  "engineVersion": "0.3.11",
+  "groups": [
+    {
+      "capabilities": [
+        "dice"
+      ],
+      "cards": [
+        "Wyll's Reversal"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "N+ | you may choose new targets for that spell or ability."
+    },
+    {
+      "capabilities": [
+        "dice"
+      ],
+      "cards": [
+        "Component Pouch"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "N—N | put N component counters on ~."
+    },
+    {
+      "capabilities": [
+        "dice"
+      ],
+      "cards": [
+        "Component Pouch"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "N—N | put a component counter on ~."
+    },
+    {
+      "capabilities": [
+        "dice"
+      ],
+      "cards": [
+        "Wyll's Reversal"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "N—N | you may choose new targets for that spell or ability."
+    },
+    {
+      "capabilities": [
+        "activate-timing"
+      ],
+      "cards": [
+        "The Lonely Mountain",
+        "Underdark Rift"
+      ],
+      "class": "compiler-only",
+      "count": 2,
+      "phrase": "activate only as a sorcery."
+    },
+    {
+      "capabilities": [
+        "activate-if-any"
+      ],
+      "cards": [
+        "Desert"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "activate only during the end of combat step."
+    },
+    {
+      "capabilities": [
+        "activate-if-any"
+      ],
+      "cards": [
+        "Inventors' Fair"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "activate only if you control N or more artifacts."
+    },
+    {
+      "capabilities": [
+        "activate-if-any"
+      ],
+      "cards": [
+        "Sunbillow Verge"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "activate only if you control a mountain or a plains."
+    },
+    {
+      "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Genji Glove"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "after this phase, there is an additional combat phase."
+    },
+    {
+      "capabilities": [
+        "attack-restrictions"
+      ],
+      "cards": [
+        "You Look Upon the Tarrasque"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "all creatures your opponents control able to block that creature this turn do so."
+    },
+    {
+      "capabilities": [
+        "additional-cost"
+      ],
+      "cards": [
+        "Big Score",
+        "Seize the Spoils",
+        "Thrill of Possibility",
+        "Tormenting Voice"
+      ],
+      "class": "engine-gap",
+      "count": 4,
+      "phrase": "as an additional cost to cast this spell, discard a card."
+    },
+    {
+      "capabilities": [
+        "static-conditional"
+      ],
+      "cards": [
+        "Champion's Helm"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as long as equipped creature is legendary, it has hexproof."
+    },
+    {
+      "capabilities": [
+        "static-conditional"
+      ],
+      "cards": [
+        "Hero's Heirloom"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as long as equipped creature is legendary, it has trample and haste."
+    },
+    {
+      "capabilities": [
+        "static-conditional"
+      ],
+      "cards": [
+        "Anger"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as long as this card is in your graveyard and you control a mountain, creatures you control have haste."
+    },
+    {
+      "capabilities": [
+        "keywords-new",
+        "static-conditional",
+        "static-subtype-or-filter",
+        "storied"
+      ],
+      "cards": [
+        "Thorin Oakenshield"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as long as you have an enduring story, artifacts and creatures you control have ward {M}."
+    },
+    {
+      "capabilities": [
+        "attack-restrictions",
+        "static-conditional",
+        "storied"
+      ],
+      "cards": [
+        "Dáin, Lord of the Iron Hills"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as long as you have an enduring story, creatures can't attack you unless their controller pays {M} for each of those creatures."
+    },
+    {
+      "capabilities": [
+        "static-conditional",
+        "storied"
+      ],
+      "cards": [
+        "Fíli the Pathfinder"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as long as you have an enduring story, creatures you control get +N/+N."
+    },
+    {
+      "capabilities": [
+        "static-conditional",
+        "storied",
+        "trigger-events"
+      ],
+      "cards": [
+        "Bifur, Melodic Rider"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as long as you have an enduring story, if a triggered ability of a dwarf you control triggers, that ability triggers an additional time."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers",
+        "storied"
+      ],
+      "cards": [
+        "Kíli the Resourceful"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as long as you have an enduring story, you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn."
+    },
+    {
+      "capabilities": [
+        "choose-on-entry"
+      ],
+      "cards": [
+        "Patchwork Banner"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as ~ enters, choose a creature type."
+    },
+    {
+      "capabilities": [
+        "choose-on-entry",
+        "modal"
+      ],
+      "cards": [
+        "Outpost Siege"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as ~ enters, choose khans or dragons."
+    },
+    {
+      "capabilities": [
+        "entry-other"
+      ],
+      "cards": [
+        "Game Trail"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as ~ enters, you may reveal a mountain or forest card from your hand."
+    },
+    {
+      "capabilities": [
+        "entry-other"
+      ],
+      "cards": [
+        "Furycalm Snarl"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "as ~ enters, you may reveal a mountain or plains card from your hand."
+    },
+    {
+      "capabilities": [
+        "token-rich",
+        "trigger-events"
+      ],
+      "cards": [
+        "Helm of the Host"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "at the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary."
+    },
+    {
+      "capabilities": [
+        "dice",
+        "trigger-events"
+      ],
+      "cards": [
+        "Chaos Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "at the beginning of combat on your turn, each player rolls a d20."
+    },
+    {
+      "capabilities": [
+        "library-top",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Dragonhawk, Fate's Tempest"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "at the beginning of your next end step, ~ deals N damage to each opponent for each of those cards that are still exiled."
+    },
+    {
+      "capabilities": [
+        "intervening-if"
+      ],
+      "cards": [
+        "Inventors' Fair"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "at the beginning of your upkeep, if you control N or more artifacts, you gain N life."
+    },
+    {
+      "capabilities": [
+        "intervening-if",
+        "token-in-trigger"
+      ],
+      "cards": [
+        "Dragonmaster Outcast"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "at the beginning of your upkeep, if you control N or more lands, create a N/N red dragon creature token with flying."
+    },
+    {
+      "capabilities": [
+        "intervening-if"
+      ],
+      "cards": [
+        "Colossal Majesty"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "at the beginning of your upkeep, if you control a creature with power N or greater, draw a card."
+    },
+    {
+      "capabilities": [
+        "damage-targets",
+        "modal",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Klauth's Will"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "breathe flame — ~ deals x damage to each creature without flying."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Taurean Mauler"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "changeling."
+    },
+    {
+      "capabilities": [
+        "choose-on-entry",
+        "keywords-new"
+      ],
+      "cards": [
+        "Brave the Elements"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "choose a color."
+    },
+    {
+      "capabilities": [
+        "library-top"
+      ],
+      "cards": [
+        "Green Sun's Twilight"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "choose a creature card and/or a land card from among them."
+    },
+    {
+      "capabilities": [
+        "modal"
+      ],
+      "cards": [
+        "Return to Nature",
+        "You Look Upon the Tarrasque"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "choose one — ..."
+    },
+    {
+      "capabilities": [
+        "modal"
+      ],
+      "cards": [
+        "Return to Nature",
+        "You Look Upon the Tarrasque"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "choose one —."
+    },
+    {
+      "capabilities": [
+        "modal"
+      ],
+      "cards": [
+        "Klauth's Will"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "choose one."
+    },
+    {
+      "capabilities": [
+        "choose-on-entry"
+      ],
+      "cards": [
+        "Wyll's Reversal"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "choose target spell or ability with one or more targets."
+    },
+    {
+      "capabilities": [
+        "token-activated-or-spell",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Orcrist, Goblin-cleaver"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "create a treasure token for each creature you control of that type."
+    },
+    {
+      "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Rhythm of the Wild"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "creature spells you control can't be countered."
+    },
+    {
+      "capabilities": [
+        "static-subtype-or-filter"
+      ],
+      "cards": [
+        "Koll, the Forgemaster"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "creature tokens you control that are enchanted or equipped get +N/+N."
+    },
+    {
+      "capabilities": [
+        "attack-restrictions",
+        "hybrid-mana"
+      ],
+      "cards": [
+        "Norn's Annex"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "creatures can't attack you or planeswalkers you control unless their controller pays {H} for each of those creatures."
+    },
+    {
+      "capabilities": [
+        "attack-restrictions",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Sphere of Safety"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures, where x is the number of enchantments you control."
+    },
+    {
+      "capabilities": [
+        "attack-restrictions"
+      ],
+      "cards": [
+        "Ghostly Prison"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "creatures can't attack you unless their controller pays {M} for each creature they control that's attacking you."
+    },
+    {
+      "capabilities": [
+        "static-team-keyword"
+      ],
+      "cards": [
+        "Barbarian Class"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "creatures you control have haste."
+    },
+    {
+      "capabilities": [
+        "static-team-keyword"
+      ],
+      "cards": [
+        "Garruk's Uprising"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "creatures you control have trample."
+    },
+    {
+      "capabilities": [
+        "choose-on-entry",
+        "static-subtype-or-filter"
+      ],
+      "cards": [
+        "Patchwork Banner"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "creatures you control of the chosen type get +N/+N."
+    },
+    {
+      "capabilities": [
+        "entry-other"
+      ],
+      "cards": [
+        "Authority of the Consuls"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "creatures your opponents control enter tapped."
+    },
+    {
+      "capabilities": [
+        "destroy-nonCreature"
+      ],
+      "cards": [
+        "Druid of Purification"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "destroy each permanent chosen this way."
+    },
+    {
+      "capabilities": [
+        "destroy-nonCreature"
+      ],
+      "cards": [
+        "Return to Nature"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "destroy target artifact."
+    },
+    {
+      "capabilities": [
+        "destroy-nonCreature"
+      ],
+      "cards": [
+        "Return to Nature"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "destroy target enchantment."
+    },
+    {
+      "capabilities": [
+        "destroy-nonCreature"
+      ],
+      "cards": [
+        "Beast Within",
+        "Generous Gift"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "destroy target permanent."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers"
+      ],
+      "cards": [
+        "Dragonlord's Servant",
+        "Dragonspeaker Shaman"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "dragon spells you cast cost {M} less to cast."
+    },
+    {
+      "capabilities": [
+        "damage-targets",
+        "modal"
+      ],
+      "cards": [
+        "Outpost Siege"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "dragons — whenever a creature you control leaves the battlefield, ~ deals N damage to any target."
+    },
+    {
+      "capabilities": [
+        "multi-effect",
+        "token-activated-or-spell"
+      ],
+      "cards": [
+        "Big Score"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "draw N cards and create N treasure tokens."
+    },
+    {
+      "capabilities": [
+        "multi-effect",
+        "token-activated-or-spell"
+      ],
+      "cards": [
+        "Seize the Spoils"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "draw N cards and create a treasure token."
+    },
+    {
+      "capabilities": [
+        "variable-amounts"
+      ],
+      "cards": [
+        "Rishkar's Expertise"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "draw cards equal to the greatest power among creatures you control."
+    },
+    {
+      "capabilities": [
+        "scry-draw-discard",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Balin, Loremaster"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "draw x cards, where x is the number of cards discarded this way."
+    },
+    {
+      "capabilities": [
+        "static-conditional"
+      ],
+      "cards": [
+        "Quick-Draw Katana"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "during your turn, equipped creature gets +N/+N and has first strike."
+    },
+    {
+      "capabilities": [
+        "keywords-new",
+        "static-conditional"
+      ],
+      "cards": [
+        "Bilbo's Ring"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "during your turn, equipped creature has hexproof and can't be blocked."
+    },
+    {
+      "capabilities": [
+        "replacement-damage-rules",
+        "static-conditional"
+      ],
+      "cards": [
+        "Frodo, Determined Hero"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "during your turn, prevent all damage that would be dealt to ~."
+    },
+    {
+      "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Forge Anew"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "during your turn, you may activate equip abilities any time you could cast an instant."
+    },
+    {
+      "capabilities": [
+        "static-counted",
+        "static-subtype-or-filter"
+      ],
+      "cards": [
+        "Bruenor Battlehammer"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "each creature you control gets +N/+N for each equipment attached to it."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers"
+      ],
+      "cards": [
+        "Defense Grid"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "each spell costs {M} more to cast except during its controller's turn."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers"
+      ],
+      "cards": [
+        "Goblin Anarchomancer"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "each spell you cast that's red or green costs {M} less to cast."
+    },
+    {
+      "capabilities": [
+        "static-conditional",
+        "static-subtype-or-filter"
+      ],
+      "cards": [
+        "Depala, Pilot Exemplar"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "each vehicle you control gets +N/+N as long as it's a creature."
+    },
+    {
+      "capabilities": [
+        "aura"
+      ],
+      "cards": [
+        "Ossification"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "enchant basic land you control."
+    },
+    {
+      "capabilities": [
+        "aura"
+      ],
+      "cards": [
+        "Ethereal Armor",
+        "Knight's Pledge"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "enchant creature."
+    },
+    {
+      "capabilities": [
+        "aura",
+        "static-counted"
+      ],
+      "cards": [
+        "Ethereal Armor"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "enchanted creature gets +N/+N for each enchantment you control and has first strike."
+    },
+    {
+      "capabilities": [
+        "aura"
+      ],
+      "cards": [
+        "Knight's Pledge"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "enchanted creature gets +N/+N."
+    },
+    {
+      "capabilities": [
+        "token-activated-or-spell",
+        "token-in-trigger",
+        "token-rich",
+        "trigger-events"
+      ],
+      "cards": [
+        "Vrondiss, Rage of Ancients"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "enrage — whenever ~ is dealt damage, you may create a N/N red and green dragon spirit creature token with \"when this token deals damage, sacrifice it.\"."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers"
+      ],
+      "cards": [
+        "Dwarven Mauler"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equip abilities you activate that target ~ cost {M} less to activate."
+    },
+    {
+      "capabilities": [
+        "equip-restricted"
+      ],
+      "cards": [
+        "Commander's Plate"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equip commander {M}."
+    },
+    {
+      "capabilities": [
+        "equip-restricted"
+      ],
+      "cards": [
+        "Bilbo's Ring"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equip halfling {M}."
+    },
+    {
+      "capabilities": [
+        "equip-restricted"
+      ],
+      "cards": [
+        "Dúnedain Blade"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equip human {M}."
+    },
+    {
+      "capabilities": [
+        "equip-restricted"
+      ],
+      "cards": [
+        "Blackblade Reforged",
+        "Brotherhood Regalia",
+        "Excalibur, Sword of Eden"
+      ],
+      "class": "engine-gap",
+      "count": 3,
+      "phrase": "equip legendary creature {M}."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Whispersilk Cloak"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature can't be blocked and has shroud."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Silver Shroud Costume"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature can't be blocked."
+    },
+    {
+      "capabilities": [
+        "granted-abilities"
+      ],
+      "cards": [
+        "Mirror Shield"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature gets +N/+N and has hexproof and \"whenever a creature with deathtouch blocks or becomes blocked by ~, destroy that creature.\"."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Commander's Plate"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature gets +N/+N and has protection from each color that's not in your commander's color identity."
+    },
+    {
+      "capabilities": [
+        "granted-abilities"
+      ],
+      "cards": [
+        "The Reaver Cleaver"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature gets +N/+N and has trample and \"whenever ~ deals combat damage to a player or planeswalker, create that many treasure tokens.\"."
+    },
+    {
+      "capabilities": [
+        "granted-abilities"
+      ],
+      "cards": [
+        "Wrench"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature gets +N/+N and has vigilance and \"{M}, {T}: tap target creature.\"."
+    },
+    {
+      "capabilities": [
+        "keywords-new",
+        "static-counted"
+      ],
+      "cards": [
+        "Thran Power Suit"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature gets +N/+N for each aura and equipment attached to it and has ward {M}."
+    },
+    {
+      "capabilities": [
+        "static-counted"
+      ],
+      "cards": [
+        "Blackblade Reforged"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature gets +N/+N for each land you control."
+    },
+    {
+      "capabilities": [
+        "spell-continuous"
+      ],
+      "cards": [
+        "Umezawa's Jitte"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature gets +N/+N until end of turn."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Lightning Greaves"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature has haste and shroud."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Blade of Selves"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature has myriad."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Trailblazer's Boots"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature has nonbasic landwalk."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Brotherhood Regalia"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature has ward {M}, is an assassin in addition to its other types, and can't be blocked."
+    },
+    {
+      "capabilities": [
+        "zone-return"
+      ],
+      "cards": [
+        "Eerie Interlude"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "exile any number of target creatures you control."
+    },
+    {
+      "capabilities": [
+        "destroy-nonCreature"
+      ],
+      "cards": [
+        "Return to Nature"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "exile target card from a graveyard."
+    },
+    {
+      "capabilities": [
+        "zone-return"
+      ],
+      "cards": [
+        "Cloudshift"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "exile target creature you control, then return that card to the battlefield under your control."
+    },
+    {
+      "capabilities": [
+        "additional-cost"
+      ],
+      "cards": [
+        "Prismatic Strands"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "flashback—tap an untapped white creature you control."
+    },
+    {
+      "capabilities": [
+        "modal",
+        "spell-continuous"
+      ],
+      "cards": [
+        "You Look Upon the Tarrasque"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "gather your courage — target creature gets +N/+N and gains indestructible until end of turn."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Mosswort Bridge"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "hideaway N."
+    },
+    {
+      "capabilities": [
+        "replacement-damage-rules"
+      ],
+      "cards": [
+        "Torbran, Thane of Red Fell"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus N instead."
+    },
+    {
+      "capabilities": [
+        "mana-restricted",
+        "trigger-grant"
+      ],
+      "cards": [
+        "Arena of Glory"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if any of that mana is spent on a creature spell, it gains haste until end of turn."
+    },
+    {
+      "capabilities": [
+        "spell-continuous"
+      ],
+      "cards": [
+        "Blacksmith's Skill"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if it's an artifact creature, it gets +N/+N until end of turn."
+    },
+    {
+      "capabilities": [
+        "attack-restrictions",
+        "dice"
+      ],
+      "cards": [
+        "Chaos Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if one or more opponents had the highest result, ~ can't attack those players or planeswalkers they control this combat."
+    },
+    {
+      "capabilities": [
+        "mana-restricted",
+        "trigger-grant"
+      ],
+      "cards": [
+        "Carnelian Orb of Dragonkind"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if that mana is spent on a dragon creature spell, it gains haste until end of turn."
+    },
+    {
+      "capabilities": [
+        "dice",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Sword of Hours"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if the result is greater than the damage dealt or the result is N, double the number of +N/+N counters on that creature."
+    },
+    {
+      "capabilities": [
+        "library-top",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Green Sun's Twilight"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if x is N or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order."
+    },
+    {
+      "capabilities": [
+        "choose-on-entry",
+        "modal"
+      ],
+      "cards": [
+        "Klauth's Will"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if you control a commander as you cast this spell, you may choose both instead."
+    },
+    {
+      "capabilities": [
+        "replacement-damage-rules"
+      ],
+      "cards": [
+        "Worship"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if you control a creature, damage that would reduce your life total to less than N reduces it to N instead."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "token-activated-or-spell",
+        "token-rich"
+      ],
+      "cards": [
+        "Cadric, Soul Kindler"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if you do, create a token that's a copy of it."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "scry-draw-discard"
+      ],
+      "cards": [
+        "Mask of Memory"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if you do, discard a card."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "scry-draw-discard"
+      ],
+      "cards": [
+        "Giott, King of the Dwarves"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if you do, draw a card."
+    },
+    {
+      "capabilities": [
+        "library-top",
+        "may-and-if-you-do"
+      ],
+      "cards": [
+        "Depala, Pilot Exemplar"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if you do, reveal the top x cards of your library, put all dwarf and vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order."
+    },
+    {
+      "capabilities": [
+        "attack-restrictions",
+        "may-and-if-you-do"
+      ],
+      "cards": [
+        "Dwarven Vigilantes"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if you do, ~ assigns no combat damage this turn."
+    },
+    {
+      "capabilities": [
+        "entry-other"
+      ],
+      "cards": [
+        "Furycalm Snarl",
+        "Game Trail"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "if you don't, ~ enters tapped."
+    },
+    {
+      "capabilities": [
+        "storied",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Balin, Loremaster"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if you have an enduring story, ~ deals x damage to each opponent."
+    },
+    {
+      "capabilities": [
+        "class-levels",
+        "dice"
+      ],
+      "cards": [
+        "Barbarian Class"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll."
+    },
+    {
+      "capabilities": [
+        "keywords-new",
+        "spell-continuous"
+      ],
+      "cards": [
+        "Feat of Resistance"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "it gains protection from the color of your choice until end of turn."
+    },
+    {
+      "capabilities": [
+        "token-activated-or-spell"
+      ],
+      "cards": [
+        "Beast Within"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "its controller creates a N/N green beast creature token."
+    },
+    {
+      "capabilities": [
+        "token-activated-or-spell"
+      ],
+      "cards": [
+        "Generous Gift"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "its controller creates a N/N green elephant creature token."
+    },
+    {
+      "capabilities": [
+        "variable-amounts"
+      ],
+      "cards": [
+        "Swords to Plowshares"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "its controller gains life equal to its power."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "search-library"
+      ],
+      "cards": [
+        "Path to Exile"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+    },
+    {
+      "capabilities": [
+        "library-top",
+        "modal"
+      ],
+      "cards": [
+        "Outpost Siege"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "khans — at the beginning of your upkeep, exile the top card of your library."
+    },
+    {
+      "capabilities": [
+        "multi-face"
+      ],
+      "cards": [
+        "Bofur, Reliable Guardian // Concerted Care",
+        "Glóin the Mighty // Easy Pickings"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "layout 'adventure' not implemented (multi-face card)"
+    },
+    {
+      "capabilities": [
+        "multi-face"
+      ],
+      "cards": [
+        "Lorehold Archivist // Restore Relic"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "layout 'prepare' not implemented (multi-face card)"
+    },
+    {
+      "capabilities": [
+        "multi-face"
+      ],
+      "cards": [
+        "Path of Mettle // Metzali, Tower of Triumph"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "layout 'transform' not implemented (multi-face card)"
+    },
+    {
+      "capabilities": [
+        "token-in-trigger",
+        "trigger-events"
+      ],
+      "cards": [
+        "Storm-Kiln Artist"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "magecraft — whenever you cast or copy an instant or sorcery spell, create a treasure token."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Hammers of Moradin"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "myriad."
+    },
+    {
+      "capabilities": [
+        "intrinsic-land-mana"
+      ],
+      "cards": [
+        "Cinder Glade",
+        "Dwarven Mine",
+        "Plateau",
+        "Radiant Summit",
+        "The Lonely Mountain"
+      ],
+      "class": "engine-gap",
+      "count": 5,
+      "phrase": "needs intrinsic mana, CR 305.6"
+    },
+    {
+      "capabilities": [
+        "checker-equip-fixture"
+      ],
+      "cards": [
+        "Kor Halberd"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "no residue: checker fail"
+    },
+    {
+      "capabilities": [
+        "multi-type"
+      ],
+      "cards": [
+        "Ancient Den"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "no residue: compiler unsupported (Unimplemented)"
+    },
+    {
+      "capabilities": [
+        "keywords-new",
+        "static-subtype-or-filter"
+      ],
+      "cards": [
+        "Rhythm of the Wild"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "nontoken creatures you control have riot."
+    },
+    {
+      "capabilities": [
+        "static-counted",
+        "static-subtype-or-filter"
+      ],
+      "cards": [
+        "Thorin, King of Durin's Folk"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "other dwarves you control get +N/+N for each artifact token you control."
+    },
+    {
+      "capabilities": [
+        "static-subtype-or-filter"
+      ],
+      "cards": [
+        "Depala, Pilot Exemplar",
+        "Magda, Brazen Outlaw"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "other dwarves you control get +N/+N."
+    },
+    {
+      "capabilities": [
+        "spell-continuous"
+      ],
+      "cards": [
+        "Heroic Intervention"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "permanents you control gain hexproof and indestructible until end of turn."
+    },
+    {
+      "capabilities": [
+        "replacement-damage-rules"
+      ],
+      "cards": [
+        "Prismatic Strands"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "prevent all damage that sources of the color of your choice would deal this turn."
+    },
+    {
+      "capabilities": [
+        "counters-targets"
+      ],
+      "cards": [
+        "Feat of Resistance"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "put a +N/+N counter on target creature you control."
+    },
+    {
+      "capabilities": [
+        "dice",
+        "variable-amounts",
+        "zone-return"
+      ],
+      "cards": [
+        "Underdark Rift"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "put target artifact, creature, or planeswalker into its owner's library just beneath the top x cards of that library, where x is the result."
+    },
+    {
+      "capabilities": [
+        "library-top"
+      ],
+      "cards": [
+        "Dáin's Company"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "put the rest on the bottom of your library in a random order."
+    },
+    {
+      "capabilities": [
+        "library-top"
+      ],
+      "cards": [
+        "Green Sun's Twilight"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "put those cards into your hand and the rest on the bottom of your library in a random order."
+    },
+    {
+      "capabilities": [
+        "granted-abilities",
+        "static-subtype-or-filter"
+      ],
+      "cards": [
+        "Mountain Stronghold"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "red legendary creatures you control have \"bands with other legendary creatures.\"."
+    },
+    {
+      "capabilities": [
+        "modal"
+      ],
+      "cards": [
+        "Umezawa's Jitte"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "remove a charge counter from ~: choose one —."
+    },
+    {
+      "capabilities": [
+        "zone-return"
+      ],
+      "cards": [
+        "Eerie Interlude"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "return those cards to the battlefield under their owner's control at the beginning of the next end step."
+    },
+    {
+      "capabilities": [
+        "library-top",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Green Sun's Twilight"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "reveal the top x plus one cards of your library."
+    },
+    {
+      "capabilities": [
+        "dice",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Wyll's Reversal"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "roll a d20 and add the greatest power among creatures you control."
+    },
+    {
+      "capabilities": [
+        "dice"
+      ],
+      "cards": [
+        "Vexing Puzzlebox"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "roll a d20."
+    },
+    {
+      "capabilities": [
+        "modal",
+        "replacement-damage-rules"
+      ],
+      "cards": [
+        "You Look Upon the Tarrasque"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "run and hide — prevent all combat damage that would be dealt to you and creatures you control this turn."
+    },
+    {
+      "capabilities": [
+        "activated-cost-kinds",
+        "search-library"
+      ],
+      "cards": [
+        "Magda, Brazen Outlaw"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "sacrifice N treasures: search your library for an artifact or dragon card, put that card onto the battlefield, then shuffle."
+    },
+    {
+      "capabilities": [
+        "rules-effects",
+        "zone-return"
+      ],
+      "cards": [
+        "Cadric, Soul Kindler"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "sacrifice it at the beginning of the next end step."
+    },
+    {
+      "capabilities": [
+        "activated-draw"
+      ],
+      "cards": [
+        "Commander's Sphere"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "sacrifice ~: draw a card."
+    },
+    {
+      "capabilities": [
+        "scry-draw-discard"
+      ],
+      "cards": [
+        "Gods Willing",
+        "Loran's Escape"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "scry N."
+    },
+    {
+      "capabilities": [
+        "search-library"
+      ],
+      "cards": [
+        "Rampant Growth"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+    },
+    {
+      "capabilities": [
+        "search-library"
+      ],
+      "cards": [
+        "Sylvan Tutor"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "search your library for a creature card, reveal it, then shuffle and put that card on top."
+    },
+    {
+      "capabilities": [
+        "search-library"
+      ],
+      "cards": [
+        "Open the Armory"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "search your library for an aura or equipment card, reveal it, put it into your hand, then shuffle."
+    },
+    {
+      "capabilities": [
+        "search-library"
+      ],
+      "cards": [
+        "Steelshaper's Gift"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "search your library for an equipment card, reveal that card, put it into your hand, then shuffle."
+    },
+    {
+      "capabilities": [
+        "search-library"
+      ],
+      "cards": [
+        "Cultivate"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "search your library for up to N basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+    },
+    {
+      "capabilities": [
+        "destroy-nonCreature",
+        "modal",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Klauth's Will"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "smash relics — destroy up to x target artifacts and/or enchantments."
+    },
+    {
+      "capabilities": [
+        "mana-restricted"
+      ],
+      "cards": [
+        "Haven of the Spirit Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "spend this mana only to cast a dragon creature spell."
+    },
+    {
+      "capabilities": [
+        "mana-restricted"
+      ],
+      "cards": [
+        "Crucible of the Spirit Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "spend this mana only to cast dragon spells or activate abilities of dragons."
+    },
+    {
+      "capabilities": [
+        "mana-restricted"
+      ],
+      "cards": [
+        "Fíli and Kíli, Joyous"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "spend this mana only to cast dwarf, equipment, and saga spells."
+    },
+    {
+      "capabilities": [
+        "mana-restricted"
+      ],
+      "cards": [
+        "Klauth, Unrivaled Ancient"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "spend this mana only to cast spells."
+    },
+    {
+      "capabilities": [
+        "storied"
+      ],
+      "cards": [
+        "Balin, Loremaster",
+        "Bifur, Melodic Rider",
+        "Dáin, Lord of the Iron Hills",
+        "Fíli the Pathfinder",
+        "Kíli the Resourceful",
+        "Thorin Oakenshield"
+      ],
+      "class": "engine-gap",
+      "count": 6,
+      "phrase": "storied."
+    },
+    {
+      "capabilities": [
+        "spell-continuous"
+      ],
+      "cards": [
+        "Loran's Escape"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "target artifact or creature gains hexproof and indestructible until end of turn."
+    },
+    {
+      "capabilities": [
+        "keywords-new",
+        "spell-continuous"
+      ],
+      "cards": [
+        "Apostle's Blessing"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn."
+    },
+    {
+      "capabilities": [
+        "spell-continuous"
+      ],
+      "cards": [
+        "Withstand Death"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "target creature gains indestructible until end of turn."
+    },
+    {
+      "capabilities": [
+        "spell-continuous"
+      ],
+      "cards": [
+        "Umezawa's Jitte"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "target creature gets -N/-N until end of turn."
+    },
+    {
+      "capabilities": [
+        "keywords-new",
+        "spell-continuous"
+      ],
+      "cards": [
+        "Gods Willing"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "target creature you control gains protection from the color of your choice until end of turn."
+    },
+    {
+      "capabilities": [
+        "spell-continuous",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Tyvar's Stand"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "target creature you control gets +x/+x and gains hexproof and indestructible until end of turn."
+    },
+    {
+      "capabilities": [
+        "spell-continuous"
+      ],
+      "cards": [
+        "Blacksmith's Skill"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "target permanent gains hexproof and indestructible until end of turn."
+    },
+    {
+      "capabilities": [
+        "trigger-grant"
+      ],
+      "cards": [
+        "Celestial Armor"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "that creature gains hexproof and indestructible until end of turn."
+    },
+    {
+      "capabilities": [
+        "keywords-new",
+        "trigger-grant"
+      ],
+      "cards": [
+        "Silver Shroud Costume"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "that creature gains shroud until end of turn."
+    },
+    {
+      "capabilities": [
+        "spell-continuous"
+      ],
+      "cards": [
+        "Rile"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "that creature gains trample until end of turn."
+    },
+    {
+      "capabilities": [
+        "dice",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Strength-Testing Hammer"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "that creature gets +x/+N until end of turn, where x is the result."
+    },
+    {
+      "capabilities": [
+        "trigger-grant"
+      ],
+      "cards": [
+        "Cadric, Soul Kindler",
+        "Helm of the Host"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "that token gains haste."
+    },
+    {
+      "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Cadric, Soul Kindler"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "the \"legend rule\" doesn't apply to tokens you control."
+    },
+    {
+      "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Wyll's Reversal"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "then copy it."
+    },
+    {
+      "capabilities": [
+        "dice",
+        "rules-effects"
+      ],
+      "cards": [
+        "Strength-Testing Hammer"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers"
+      ],
+      "cards": [
+        "The Lonely Mountain"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "this ability costs {M} less to activate for each equipment you control."
+    },
+    {
+      "capabilities": [
+        "once-per-turn-trigger"
+      ],
+      "cards": [
+        "Glóin, Dwarf Emissary",
+        "Kíli the Resourceful"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "this ability triggers only once each turn."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers"
+      ],
+      "cards": [
+        "Embercleave"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "this spell costs {M} less to cast for each attacking creature you control."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Earthquake Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "this spell costs {M} less to cast, where x is the total mana value of dragons you control."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Excalibur, Sword of Eden"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "this spell costs {M} less to cast, where x is the total mana value of historic permanents you control."
+    },
+    {
+      "capabilities": [
+        "granted-abilities",
+        "rules-effects"
+      ],
+      "cards": [
+        "Goldspan Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "treasures you control have \"{T}, sacrifice ~: add N mana of any one color.\"."
+    },
+    {
+      "capabilities": [
+        "mana-restricted",
+        "trigger-grant"
+      ],
+      "cards": [
+        "Klauth, Unrivaled Ancient",
+        "Savage Ventmaw"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "until end of turn, you don't lose this mana as steps and phases end."
+    },
+    {
+      "capabilities": [
+        "library-top"
+      ],
+      "cards": [
+        "Outpost Siege"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "until end of turn, you may play that card."
+    },
+    {
+      "capabilities": [
+        "library-top"
+      ],
+      "cards": [
+        "Cori Mountain Monastery"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "until the end of your next turn, you may play that card."
+    },
+    {
+      "capabilities": [
+        "granted-abilities",
+        "token-in-trigger",
+        "token-rich"
+      ],
+      "cards": [
+        "Dáin Ironfoot"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when dáin enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}."
+    },
+    {
+      "capabilities": [
+        "trigger-events",
+        "trigger-targets"
+      ],
+      "cards": [
+        "Thorin, Mountain-king"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when one or more equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature."
+    },
+    {
+      "capabilities": [
+        "mana-restricted",
+        "scry-draw-discard",
+        "trigger-events"
+      ],
+      "cards": [
+        "Path of Ancestry"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when that mana is spent to cast a creature spell that shares a creature type with your commander, scry N."
+    },
+    {
+      "capabilities": [
+        "trigger-attach"
+      ],
+      "cards": [
+        "Dáin Ironfoot"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when you do, attach it to target creature you control."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger",
+        "trigger-events"
+      ],
+      "cards": [
+        "Dwarven Mine"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters untapped, create a N/N red dwarf creature token."
+    },
+    {
+      "capabilities": [
+        "trigger-attach",
+        "trigger-targets"
+      ],
+      "cards": [
+        "Thorin, Mountain-king"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, attach any number of target equipment you control to target creature you control."
+    },
+    {
+      "capabilities": [
+        "trigger-attach"
+      ],
+      "cards": [
+        "Celestial Armor",
+        "Embercleave",
+        "Silver Shroud Costume"
+      ],
+      "class": "engine-gap",
+      "count": 3,
+      "phrase": "when ~ enters, attach it to target creature you control."
+    },
+    {
+      "capabilities": [
+        "trigger-attach"
+      ],
+      "cards": [
+        "Mithril Coat"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, attach it to target legendary creature you control."
+    },
+    {
+      "capabilities": [
+        "granted-abilities",
+        "token-in-trigger",
+        "token-rich"
+      ],
+      "cards": [
+        "Iron Hills Blacksmith"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger"
+      ],
+      "cards": [
+        "Gold Pan"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, create a treasure token."
+    },
+    {
+      "capabilities": [
+        "destroy-nonCreature",
+        "trigger-targets"
+      ],
+      "cards": [
+        "Ori, Plate Stacker"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, destroy all artifacts and enchantments your opponents control."
+    },
+    {
+      "capabilities": [
+        "trigger-targets",
+        "zone-return"
+      ],
+      "cards": [
+        "Ossification"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, exile target creature or planeswalker an opponent controls until ~ leaves the battlefield."
+    },
+    {
+      "capabilities": [
+        "trigger-targets",
+        "zone-return"
+      ],
+      "cards": [
+        "Banishing Light"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, exile target nonland permanent an opponent controls until ~ leaves the battlefield."
+    },
+    {
+      "capabilities": [
+        "destroy-nonCreature",
+        "intervening-if",
+        "may-and-if-you-do",
+        "trigger-targets"
+      ],
+      "cards": [
+        "Duergar Hedge-Mage"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, if you control N or more mountains, you may destroy target artifact."
+    },
+    {
+      "capabilities": [
+        "destroy-nonCreature",
+        "intervening-if",
+        "may-and-if-you-do",
+        "trigger-targets"
+      ],
+      "cards": [
+        "Duergar Hedge-Mage"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, if you control N or more plains, you may destroy target enchantment."
+    },
+    {
+      "capabilities": [
+        "intervening-if"
+      ],
+      "cards": [
+        "Garruk's Uprising"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, if you control a creature with power N or greater, draw a card."
+    },
+    {
+      "capabilities": [
+        "library-top"
+      ],
+      "cards": [
+        "Dáin's Company"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, look at the top N cards of your library."
+    },
+    {
+      "capabilities": [
+        "trigger-targets",
+        "zone-return"
+      ],
+      "cards": [
+        "Gruul Turf"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, return a land you control to its owner's hand."
+    },
+    {
+      "capabilities": [
+        "trigger-targets",
+        "zone-return"
+      ],
+      "cards": [
+        "Forge Anew"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, return target equipment card from your graveyard to the battlefield."
+    },
+    {
+      "capabilities": [
+        "search-library"
+      ],
+      "cards": [
+        "Dwarven Recruiter"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, search your library for any number of dwarf cards, reveal them, then shuffle and put those cards on top in any order."
+    },
+    {
+      "capabilities": [
+        "choose-on-entry"
+      ],
+      "cards": [
+        "Druid of Purification"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control."
+    },
+    {
+      "capabilities": [
+        "trigger-targets"
+      ],
+      "cards": [
+        "Gimli, Counter of Kills"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a creature an opponent controls dies, ~ deals N damage to that creature's controller."
+    },
+    {
+      "capabilities": [
+        "watcher-trigger-gain"
+      ],
+      "cards": [
+        "Authority of the Consuls"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "whenever a creature an opponent controls enters, you gain N life."
+    },
+    {
+      "capabilities": [
+        "trigger-targets",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Warstorm Surge"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a creature you control enters, it deals damage equal to its power to any target."
+    },
+    {
+      "capabilities": [
+        "trigger-grant",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Reyav, Master Smith"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn."
+    },
+    {
+      "capabilities": [
+        "trigger-grant",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Dragon Tempest"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a creature you control with flying enters, it gains haste until end of turn."
+    },
+    {
+      "capabilities": [
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Garruk's Uprising"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a creature you control with power N or greater enters, draw a card."
+    },
+    {
+      "capabilities": [
+        "trigger-grant"
+      ],
+      "cards": [
+        "Atarka, World Render"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a dragon you control attacks, it gains double strike until end of turn."
+    },
+    {
+      "capabilities": [
+        "trigger-events"
+      ],
+      "cards": [
+        "Thunderbreak Regent"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a dragon you control becomes the target of a spell or ability an opponent controls, ~ deals N damage to that player."
+    },
+    {
+      "capabilities": [
+        "damage-targets",
+        "trigger-targets",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Dragon Tempest"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a dragon you control enters, it deals x damage to any target, where x is the number of dragons you control."
+    },
+    {
+      "capabilities": [
+        "trigger-counters",
+        "trigger-events"
+      ],
+      "cards": [
+        "Dragon's Hoard"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a dragon you control enters, put a gold counter on ~."
+    },
+    {
+      "capabilities": [
+        "trigger-events",
+        "trigger-targets"
+      ],
+      "cards": [
+        "Wrathful Red Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a dragon you control is dealt damage, it deals that much damage to any target that isn't a dragon."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger",
+        "trigger-events"
+      ],
+      "cards": [
+        "Magda, Brazen Outlaw"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a dwarf you control becomes tapped, create a treasure token."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger"
+      ],
+      "cards": [
+        "Thorin, Company's Leader"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a dwarf you control deals combat damage to a player or battle, create N treasure tokens."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "trigger-attach",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Hero's Blade"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a legendary creature you control enters, you may attach ~ to it."
+    },
+    {
+      "capabilities": [
+        "replacement-damage-rules",
+        "trigger-events"
+      ],
+      "cards": [
+        "Dragonborn Champion"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever a source you control deals N or more damage to a player, draw a card."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "trigger-attach",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Sigarda's Aid"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever an equipment you control enters, you may attach it to target creature you control."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "trigger-counters",
+        "trigger-events"
+      ],
+      "cards": [
+        "Taurean Mauler"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever an opponent casts a spell, you may put a +N/+N counter on ~."
+    },
+    {
+      "capabilities": [
+        "trigger-counters",
+        "trigger-events"
+      ],
+      "cards": [
+        "Tarrian's Soulcleaver"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever another artifact or creature is put into a graveyard from the battlefield, put a +N/+N counter on equipped creature."
+    },
+    {
+      "capabilities": [
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Kíli the Resourceful"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever another dwarf or equipment you control enters, draw a card."
+    },
+    {
+      "capabilities": [
+        "trigger-counters",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Gimli of the Glittering Caves"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever another legendary creature you control enters, put a +N/+N counter on gimli."
+    },
+    {
+      "capabilities": [
+        "intervening-if",
+        "trigger-watcher-filters",
+        "zone-return"
+      ],
+      "cards": [
+        "Koll, the Forgemaster"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever another nontoken creature you control dies, if it was enchanted or equipped, return it to its owner's hand."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do"
+      ],
+      "cards": [
+        "Cadric, Soul Kindler"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever another nontoken legendary permanent you control enters, you may pay {M}."
+    },
+    {
+      "capabilities": [
+        "trigger-grant",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Dáin Ironfoot"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever dáin attacks, each equipped attacking creature gains double strike until end of turn."
+    },
+    {
+      "capabilities": [
+        "damage-targets",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Dáin of the Ancient Halls"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever dáin attacks, he deals damage equal to the number of dwarves you control to each opponent."
+    },
+    {
+      "capabilities": [
+        "multi-effect",
+        "trigger-events",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Bilbo's Ring"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature attacks alone, you draw a card and you lose N life."
+    },
+    {
+      "capabilities": [
+        "destroy-nonCreature",
+        "trigger-targets"
+      ],
+      "cards": [
+        "Argentum Armor"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature attacks, destroy target permanent."
+    },
+    {
+      "capabilities": [
+        "intervening-if",
+        "rules-effects"
+      ],
+      "cards": [
+        "Genji Glove"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature attacks, if it's the first combat phase of the turn, untap it."
+    },
+    {
+      "capabilities": [
+        "trigger-counters",
+        "trigger-targets"
+      ],
+      "cards": [
+        "Sword of Hours"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature attacks, put a +N/+N counter on it."
+    },
+    {
+      "capabilities": [
+        "dice",
+        "trigger-events"
+      ],
+      "cards": [
+        "Strength-Testing Hammer"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature attacks, roll a N-sided die."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "search-library"
+      ],
+      "cards": [
+        "Sword of the Animist"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+    },
+    {
+      "capabilities": [
+        "choose-on-entry"
+      ],
+      "cards": [
+        "Orcrist, Goblin-cleaver"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature deals combat damage to a player, choose a creature type."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger"
+      ],
+      "cards": [
+        "Goldvein Pick"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature deals combat damage to a player, create a treasure token."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers",
+        "may-and-if-you-do",
+        "multi-effect"
+      ],
+      "cards": [
+        "Buster Sword"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "scry-draw-discard"
+      ],
+      "cards": [
+        "Mask of Memory"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature deals combat damage to a player, you may draw N cards."
+    },
+    {
+      "capabilities": [
+        "trigger-counters"
+      ],
+      "cards": [
+        "Umezawa's Jitte"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature deals combat damage, put N charge counters on ~."
+    },
+    {
+      "capabilities": [
+        "dice"
+      ],
+      "cards": [
+        "Sword of Hours"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature deals combat damage, roll a d12."
+    },
+    {
+      "capabilities": [
+        "trigger-attach"
+      ],
+      "cards": [
+        "Forebear's Blade"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature dies, attach ~ to target creature you control."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Fíli the Pathfinder"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever fíli or another nontoken dwarf you control enters, create a N/N red dwarf creature token."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger"
+      ],
+      "cards": [
+        "Gimli of the Glittering Caves"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever gimli deals combat damage to a player, create a treasure token."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger",
+        "trigger-events"
+      ],
+      "cards": [
+        "Glóin, Dwarf Emissary"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever you cast a historic spell, create a treasure token."
+    },
+    {
+      "capabilities": [
+        "trigger-events"
+      ],
+      "cards": [
+        "Sram, Senior Edificer"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever you cast an aura, equipment, or vehicle spell, draw a card."
+    },
+    {
+      "capabilities": [
+        "trigger-counters",
+        "trigger-events"
+      ],
+      "cards": [
+        "Electrostatic Infantry"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever you cast an instant or sorcery spell, put a +N/+N counter on ~."
+    },
+    {
+      "capabilities": [
+        "trigger-events"
+      ],
+      "cards": [
+        "Erebor Flamesmith"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever you cast an instant or sorcery spell, ~ deals N damage to each opponent."
+    },
+    {
+      "capabilities": [
+        "dice",
+        "trigger-events"
+      ],
+      "cards": [
+        "Vexing Puzzlebox"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever you roll one or more dice, put a number of charge counters on ~ equal to the result."
+    },
+    {
+      "capabilities": [
+        "class-levels",
+        "keywords-new",
+        "trigger-events",
+        "trigger-grant"
+      ],
+      "cards": [
+        "Barbarian Class"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever you roll one or more dice, target creature you control gets +N/+N and gains menace until end of turn."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "trigger-events"
+      ],
+      "cards": [
+        "Vrondiss, Rage of Ancients"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever you roll one or more dice, you may have ~ deal N damage to itself."
+    },
+    {
+      "capabilities": [
+        "attack-restrictions",
+        "may-and-if-you-do",
+        "trigger-targets"
+      ],
+      "cards": [
+        "Dwarven Vigilantes"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ attacks and isn't blocked, you may have it deal damage equal to its power to target creature."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger",
+        "trigger-events"
+      ],
+      "cards": [
+        "Goldspan Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ attacks or becomes the target of a spell, create a treasure token."
+    },
+    {
+      "capabilities": [
+        "mana-trigger",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Klauth, Unrivaled Ancient"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ attacks, add x mana in any combination of colors, where x is the total power of attacking creatures."
+    },
+    {
+      "capabilities": [
+        "mana-trigger"
+      ],
+      "cards": [
+        "Savage Ventmaw"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ attacks, add {M}."
+    },
+    {
+      "capabilities": [
+        "trigger-targets"
+      ],
+      "cards": [
+        "Hammers of Moradin"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ attacks, for each opponent, tap up to one target creature that player controls."
+    },
+    {
+      "capabilities": [
+        "intervening-if",
+        "token-in-trigger",
+        "trigger-events"
+      ],
+      "cards": [
+        "Warchanter Skald"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ becomes tapped, if it's enchanted or equipped, create a N/N red dwarf berserker creature token."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "trigger-events"
+      ],
+      "cards": [
+        "Depala, Pilot Exemplar"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ becomes tapped, you may pay {M}."
+    },
+    {
+      "capabilities": [
+        "library-top",
+        "trigger-watcher-filters",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Dragonhawk, Fate's Tempest"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ enters or attacks, exile the top x cards of your library, where x is the number of creatures you control with power N or greater."
+    },
+    {
+      "capabilities": [
+        "trigger-counters",
+        "trigger-targets",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Bifur, Melodic Rider"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ enters or attacks, put a +N/+N counter on target creature."
+    },
+    {
+      "capabilities": [
+        "trigger-counters",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Dwalin, Weaponmaster"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ enters or attacks, put a hone counter on each equipment you control."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "trigger-attach",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Frodo, Determined Hero"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ enters or attacks, you may attach target equipment you control with mana value N or N to ~."
+    },
+    {
+      "capabilities": [
+        "trigger-targets",
+        "trigger-watcher-filters",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Scourge of Valkas"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ or another dragon you control enters, it deals x damage to any target, where x is the number of dragons you control."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "scry-draw-discard",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Giott, King of the Dwarves"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ or another dwarf you control enters and whenever an equipment you control enters, you may discard a card."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Thorin, King of Durin's Folk"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ or another dwarf you control enters, create a treasure token."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "scry-draw-discard",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Balin, Loremaster"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ or another dwarf you control enters, you may discard your hand."
+    },
+    {
+      "capabilities": [
+        "may-and-if-you-do",
+        "trigger-attach",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Hammer of Nazahn"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ or another equipment you control enters, you may attach that equipment to target creature you control."
+    },
+    {
+      "capabilities": [
+        "keywords-new",
+        "spell-continuous"
+      ],
+      "cards": [
+        "Brave the Elements"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "white creatures you control gain protection from the chosen color until end of turn."
+    },
+    {
+      "capabilities": [
+        "granted-abilities",
+        "static-subtype-or-filter"
+      ],
+      "cards": [
+        "Cathedral of Serra"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "white legendary creatures you control have \"bands with other legendary creatures.\"."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers"
+      ],
+      "cards": [
+        "Pearl Medallion"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "white spells you cast cost {M} less to cast."
+    },
+    {
+      "capabilities": [
+        "variable-amounts"
+      ],
+      "cards": [
+        "Ori, Plate Stacker"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you gain N life for each permanent destroyed this way."
+    },
+    {
+      "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Reliquary Tower"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you have no maximum hand size."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers",
+        "rules-effects"
+      ],
+      "cards": [
+        "Rishkar's Expertise"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you may cast a spell with mana value N or less from your hand without paying its mana cost."
+    },
+    {
+      "capabilities": [
+        "library-top",
+        "rules-effects"
+      ],
+      "cards": [
+        "Mystic Forge"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you may cast artifact spells and colorless spells from the top of your library."
+    },
+    {
+      "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Sigarda's Aid"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you may cast aura and equipment spells as though they had flash."
+    },
+    {
+      "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Strionic Resonator",
+        "Wyll's Reversal"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "you may choose new targets for the copy."
+    },
+    {
+      "capabilities": [
+        "entry-other"
+      ],
+      "cards": [
+        "Masterwork of Ingenuity"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you may have ~ enter as a copy of any equipment on the battlefield."
+    },
+    {
+      "capabilities": [
+        "library-top"
+      ],
+      "cards": [
+        "Mystic Forge"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you may look at the top card of your library any time."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers"
+      ],
+      "cards": [
+        "Forge Anew"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you may pay {M} rather than pay the equip cost of the first equip ability you activate during each of your turns."
+    },
+    {
+      "capabilities": [
+        "cost-modifiers"
+      ],
+      "cards": [
+        "Bruenor Battlehammer"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn."
+    },
+    {
+      "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Explore"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you may play an additional land this turn."
+    },
+    {
+      "capabilities": [
+        "library-top"
+      ],
+      "cards": [
+        "Dragonhawk, Fate's Tempest"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you may play those cards until your next end step."
+    },
+    {
+      "capabilities": [
+        "library-top",
+        "may-and-if-you-do"
+      ],
+      "cards": [
+        "Dáin's Company"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you may reveal a dwarf or equipment card from among them and put it into your hand."
+    },
+    {
+      "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Silence"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "your opponents can't cast spells this turn."
+    },
+    {
+      "capabilities": [
+        "activated-cost-kinds",
+        "hybrid-mana"
+      ],
+      "cards": [
+        "Duergar Mine-Captain"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{H}, {Q}: attacking creatures get +N/+N until end of turn."
+    },
+    {
+      "capabilities": [
+        "hybrid-mana"
+      ],
+      "cards": [
+        "Rugged Prairie"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{H}, {T}: add {M}, {M}, or {M}."
+    },
+    {
+      "capabilities": [
+        "activated-cost-kinds",
+        "zone-return"
+      ],
+      "cards": [
+        "Earthquake Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, sacrifice a land: return this card from your graveyard to your hand."
+    },
+    {
+      "capabilities": [
+        "activated-draw"
+      ],
+      "cards": [
+        "Wrench"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "{M}, sacrifice ~: draw a card."
+    },
+    {
+      "capabilities": [
+        "activated-cost-kinds"
+      ],
+      "cards": [
+        "Arena of Glory"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}, exert ~: add {M}."
+    },
+    {
+      "capabilities": [
+        "activated-cost-kinds",
+        "dice"
+      ],
+      "cards": [
+        "Underdark Rift"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}, exile ~: roll a d10."
+    },
+    {
+      "capabilities": [
+        "scry-draw-discard"
+      ],
+      "cards": [
+        "Brainstone"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}, sacrifice ~: draw N cards, then put N cards from your hand on top of your library in any order."
+    },
+    {
+      "capabilities": [
+        "activated-draw"
+      ],
+      "cards": [
+        "Hedron Archive"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "{M}, {T}, sacrifice ~: draw N cards."
+    },
+    {
+      "capabilities": [
+        "activated-draw"
+      ],
+      "cards": [
+        "The Autonomous Furnace",
+        "The Hunter Maze"
+      ],
+      "class": "compiler-only",
+      "count": 2,
+      "phrase": "{M}, {T}, sacrifice ~: draw a card."
+    },
+    {
+      "capabilities": [
+        "activated-other-effects",
+        "zone-return"
+      ],
+      "cards": [
+        "Buried Ruin"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}, sacrifice ~: return target artifact card from your graveyard to your hand."
+    },
+    {
+      "capabilities": [
+        "activated-other-effects",
+        "zone-return"
+      ],
+      "cards": [
+        "Haven of the Spirit Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}, sacrifice ~: return target dragon creature card or ugin planeswalker card from your graveyard to your hand."
+    },
+    {
+      "capabilities": [
+        "search-library"
+      ],
+      "cards": [
+        "Inventors' Fair"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}, sacrifice ~: search your library for an artifact card, reveal it, put it into your hand, then shuffle."
+    },
+    {
+      "capabilities": [
+        "mana-multi"
+      ],
+      "cards": [
+        "Mossfire Valley"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "{M}, {T}: add {M}."
+    },
+    {
+      "capabilities": [
+        "activated-other-effects"
+      ],
+      "cards": [
+        "Strionic Resonator"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}: copy target triggered ability you control."
+    },
+    {
+      "capabilities": [
+        "token-activated-or-spell"
+      ],
+      "cards": [
+        "The Lonely Mountain"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}: create a N/N red dwarf creature token."
+    },
+    {
+      "capabilities": [
+        "activated-draw"
+      ],
+      "cards": [
+        "Arcane Encyclopedia"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "{M}, {T}: draw a card."
+    },
+    {
+      "capabilities": [
+        "activated-other-effects",
+        "library-top"
+      ],
+      "cards": [
+        "Cori Mountain Monastery"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}: exile the top card of your library."
+    },
+    {
+      "capabilities": [
+        "counters-targets"
+      ],
+      "cards": [
+        "Abandoned Air Temple"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}: put a +N/+N counter on each creature you control."
+    },
+    {
+      "capabilities": [
+        "counters-targets"
+      ],
+      "cards": [
+        "Crucible of the Spirit Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}: put a storage counter on ~."
+    },
+    {
+      "capabilities": [
+        "activated-other-effects"
+      ],
+      "cards": [
+        "Mosswort Bridge"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}, {T}: you may play the exiled card without paying its mana cost if creatures you control have total power N or greater."
+    },
+    {
+      "capabilities": [
+        "activated-keyword"
+      ],
+      "cards": [
+        "Thorin, Company's Leader"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "{M}: creatures you control gain double strike until end of turn."
+    },
+    {
+      "capabilities": [
+        "activated-pump"
+      ],
+      "cards": [
+        "Dwarven Provisioner"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "{M}: creatures you control get +N/+N until end of turn."
+    },
+    {
+      "capabilities": [
+        "activated-other-effects",
+        "destroy-nonCreature"
+      ],
+      "cards": [
+        "Hoard-Smelter Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}: destroy target artifact."
+    },
+    {
+      "capabilities": [
+        "activated-other-effects",
+        "class-levels"
+      ],
+      "cards": [
+        "Barbarian Class"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}: level N."
+    },
+    {
+      "capabilities": [
+        "activated-other-effects"
+      ],
+      "cards": [
+        "Shadowspear"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{M}: permanents your opponents control lose hexproof and indestructible until end of turn."
+    },
+    {
+      "capabilities": [
+        "activated-keyword"
+      ],
+      "cards": [
+        "Skyship Stalker"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "{M}: ~ gains first strike until end of turn."
+    },
+    {
+      "capabilities": [
+        "activated-keyword"
+      ],
+      "cards": [
+        "Skyship Stalker"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "{M}: ~ gains haste until end of turn."
+    },
+    {
+      "capabilities": [
+        "activated-pump"
+      ],
+      "cards": [
+        "Scourge of Valkas",
+        "Skyship Stalker"
+      ],
+      "class": "compiler-only",
+      "count": 2,
+      "phrase": "{M}: ~ gets +N/+N until end of turn."
+    },
+    {
+      "capabilities": [
+        "search-library"
+      ],
+      "cards": [
+        "Arid Mesa"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{T}, pay N life, sacrifice ~: search your library for a mountain or plains card, put it onto the battlefield, then shuffle."
+    },
+    {
+      "capabilities": [
+        "activated-other-effects",
+        "library-top"
+      ],
+      "cards": [
+        "Mystic Forge"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{T}, pay N life: exile the top card of your library."
+    },
+    {
+      "capabilities": [
+        "activated-cost-kinds",
+        "search-library"
+      ],
+      "cards": [
+        "Vexing Puzzlebox"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{T}, remove N charge counters from ~: search your library for an artifact card, put that card onto the battlefield, then shuffle."
+    },
+    {
+      "capabilities": [
+        "activated-cost-kinds"
+      ],
+      "cards": [
+        "Component Pouch"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{T}, remove a component counter from ~: add N mana of different colors."
+    },
+    {
+      "capabilities": [
+        "activated-cost-kinds"
+      ],
+      "cards": [
+        "Dragon's Hoard"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{T}, remove a gold counter from ~: draw a card."
+    },
+    {
+      "capabilities": [
+        "activated-cost-kinds",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Crucible of the Spirit Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{T}, remove x storage counters from ~: add x mana in any combination of colors."
+    },
+    {
+      "capabilities": [
+        "activated-cost-kinds",
+        "activated-other-effects"
+      ],
+      "cards": [
+        "Glóin, Dwarf Emissary"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{T}, sacrifice a treasure: goad target creature."
+    },
+    {
+      "capabilities": [
+        "mana-restricted"
+      ],
+      "cards": [
+        "Exotic Orchard"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{T}: add one mana of any color that a land an opponent controls could produce."
+    },
+    {
+      "capabilities": [
+        "mana-choice"
+      ],
+      "cards": [
+        "Dragon's Hoard",
+        "Haven of the Spirit Dragon",
+        "Patchwork Banner",
+        "Vexing Puzzlebox"
+      ],
+      "class": "compiler-only",
+      "count": 4,
+      "phrase": "{T}: add one mana of any color."
+    },
+    {
+      "capabilities": [
+        "mana-choice"
+      ],
+      "cards": [
+        "Clifftop Retreat",
+        "Furycalm Snarl",
+        "Game Trail",
+        "Spectator Seating",
+        "Spire Garden"
+      ],
+      "class": "compiler-only",
+      "count": 5,
+      "phrase": "{T}: add {M} or {M}."
+    },
+    {
+      "capabilities": [
+        "mana-multi"
+      ],
+      "cards": [
+        "Fíli and Kíli, Joyous",
+        "Gruul Turf"
+      ],
+      "class": "compiler-only",
+      "count": 2,
+      "phrase": "{T}: add {M}."
+    },
+    {
+      "capabilities": [
+        "dice"
+      ],
+      "cards": [
+        "Component Pouch"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{T}: roll a d20."
+    },
+    {
+      "capabilities": [
+        "damage-targets"
+      ],
+      "cards": [
+        "Desert"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "{T}: ~ deals N damage to target attacking creature."
+    },
+    {
+      "capabilities": [
+        "attack-restrictions"
+      ],
+      "cards": [
+        "Chaos Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "~ attacks each combat if able."
+    },
+    {
+      "capabilities": [
+        "damage-targets"
+      ],
+      "cards": [
+        "Rile"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "~ deals N damage to target creature you control."
+    },
+    {
+      "capabilities": [
+        "damage-targets",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Magmaquake"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "~ deals x damage to each creature without flying and each planeswalker."
+    },
+    {
+      "capabilities": [
+        "damage-targets",
+        "variable-amounts"
+      ],
+      "cards": [
+        "Chain Reaction"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "~ deals x damage to each creature, where x is the number of creatures on the battlefield."
+    },
+    {
+      "capabilities": [
+        "entry-unless-controls"
+      ],
+      "cards": [
+        "Dwarven Mine"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "~ enters tapped unless you control N or more other mountains."
+    },
+    {
+      "capabilities": [
+        "entry-unless-controls"
+      ],
+      "cards": [
+        "Abandoned Air Temple"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "~ enters tapped unless you control a basic land."
+    },
+    {
+      "capabilities": [
+        "entry-unless-controls"
+      ],
+      "cards": [
+        "Arena of Glory"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "~ enters tapped unless you control a mountain."
+    },
+    {
+      "capabilities": [
+        "entry-unless-controls"
+      ],
+      "cards": [
+        "The Lonely Mountain"
+      ],
+      "class": "compiler-only",
+      "count": 1,
+      "phrase": "~ enters tapped unless you control an equipment."
+    },
+    {
+      "capabilities": [
+        "entry-other"
+      ],
+      "cards": [
+        "Spectator Seating",
+        "Spire Garden"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "~ enters tapped unless you have N or more opponents."
+    },
+    {
+      "capabilities": [
+        "static-counted"
+      ],
+      "cards": [
+        "Storm-Kiln Artist"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "~ gets +N/+N for each artifact you control."
+    },
+    {
+      "capabilities": [
+        "variable-amounts"
+      ],
+      "cards": [
+        "Hoard-Smelter Dragon"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "~ gets +x/+N until end of turn, where x is that artifact's mana value."
+    },
+    {
+      "capabilities": [
+        "static-conditional"
+      ],
+      "cards": [
+        "Dáin's Company"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "~ has lifelink as long as you control another dwarf."
+    }
+  ],
+  "oneCompilerOnlyGroupAway": [
+    {
+      "card": "Arcane Encyclopedia",
+      "group": "{M}, {T}: draw a card."
+    },
+    {
+      "card": "Clifftop Retreat",
+      "group": "{T}: add {M} or {M}."
+    },
+    {
+      "card": "Commander's Sphere",
+      "group": "sacrifice ~: draw a card."
+    },
+    {
+      "card": "Dwarven Provisioner",
+      "group": "{M}: creatures you control get +N/+N until end of turn."
+    },
+    {
+      "card": "Hedron Archive",
+      "group": "{M}, {T}, sacrifice ~: draw N cards."
+    },
+    {
+      "card": "Mossfire Valley",
+      "group": "{M}, {T}: add {M}."
+    },
+    {
+      "card": "The Autonomous Furnace",
+      "group": "{M}, {T}, sacrifice ~: draw a card."
+    },
+    {
+      "card": "The Hunter Maze",
+      "group": "{M}, {T}, sacrifice ~: draw a card."
+    }
+  ],
+  "oneEngineGapAway": [
+    {
+      "alsoNeedsCompilerWork": true,
+      "card": "Abandoned Air Temple",
+      "gap": "counters-targets"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Ancient Den",
+      "gap": "multi-type"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Anger",
+      "gap": "static-conditional"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Arid Mesa",
+      "gap": "search-library"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Atarka, World Render",
+      "gap": "trigger-grant"
+    },
+    {
+      "alsoNeedsCompilerWork": true,
+      "card": "Authority of the Consuls",
+      "gap": "entry-other"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Blacksmith's Skill",
+      "gap": "spell-continuous"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Blade of Selves",
+      "gap": "keywords-new"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Bofur, Reliable Guardian // Concerted Care",
+      "gap": "multi-face"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Brainstone",
+      "gap": "scry-draw-discard"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Champion's Helm",
+      "gap": "static-conditional"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Cinder Glade",
+      "gap": "intrinsic-land-mana"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Cloudshift",
+      "gap": "zone-return"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Colossal Majesty",
+      "gap": "intervening-if"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Cultivate",
+      "gap": "search-library"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Defense Grid",
+      "gap": "cost-modifiers"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Dragonlord's Servant",
+      "gap": "cost-modifiers"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Dragonspeaker Shaman",
+      "gap": "cost-modifiers"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Dwarven Mauler",
+      "gap": "cost-modifiers"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Dwarven Recruiter",
+      "gap": "search-library"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Dúnedain Blade",
+      "gap": "equip-restricted"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Eerie Interlude",
+      "gap": "zone-return"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Erebor Flamesmith",
+      "gap": "trigger-events"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Exotic Orchard",
+      "gap": "mana-restricted"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Explore",
+      "gap": "rules-effects"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Forebear's Blade",
+      "gap": "trigger-attach"
+    },
+    {
+      "alsoNeedsCompilerWork": true,
+      "card": "Furycalm Snarl",
+      "gap": "entry-other"
+    },
+    {
+      "alsoNeedsCompilerWork": true,
+      "card": "Fíli and Kíli, Joyous",
+      "gap": "mana-restricted"
+    },
+    {
+      "alsoNeedsCompilerWork": true,
+      "card": "Game Trail",
+      "gap": "entry-other"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Ghostly Prison",
+      "gap": "attack-restrictions"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Gimli, Counter of Kills",
+      "gap": "trigger-targets"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Glóin the Mighty // Easy Pickings",
+      "gap": "multi-face"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Goblin Anarchomancer",
+      "gap": "cost-modifiers"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Gold Pan",
+      "gap": "token-in-trigger"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Goldvein Pick",
+      "gap": "token-in-trigger"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Hero's Heirloom",
+      "gap": "static-conditional"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Heroic Intervention",
+      "gap": "spell-continuous"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Knight's Pledge",
+      "gap": "aura"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Kor Halberd",
+      "gap": "checker-equip-fixture"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Lightning Greaves",
+      "gap": "keywords-new"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Lorehold Archivist // Restore Relic",
+      "gap": "multi-face"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Masterwork of Ingenuity",
+      "gap": "entry-other"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Mirror Shield",
+      "gap": "granted-abilities"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Mithril Coat",
+      "gap": "trigger-attach"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Open the Armory",
+      "gap": "search-library"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Path of Mettle // Metzali, Tower of Triumph",
+      "gap": "multi-face"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Pearl Medallion",
+      "gap": "cost-modifiers"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Plateau",
+      "gap": "intrinsic-land-mana"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Quick-Draw Katana",
+      "gap": "static-conditional"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Radiant Summit",
+      "gap": "intrinsic-land-mana"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Rampant Growth",
+      "gap": "search-library"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Reliquary Tower",
+      "gap": "rules-effects"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Rugged Prairie",
+      "gap": "hybrid-mana"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Shadowspear",
+      "gap": "activated-other-effects"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Silence",
+      "gap": "rules-effects"
+    },
+    {
+      "alsoNeedsCompilerWork": true,
+      "card": "Spectator Seating",
+      "gap": "entry-other"
+    },
+    {
+      "alsoNeedsCompilerWork": true,
+      "card": "Spire Garden",
+      "gap": "entry-other"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Sram, Senior Edificer",
+      "gap": "trigger-events"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Steelshaper's Gift",
+      "gap": "search-library"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Sunbillow Verge",
+      "gap": "activate-if-any"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Swords to Plowshares",
+      "gap": "variable-amounts"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Sylvan Tutor",
+      "gap": "search-library"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "The Reaver Cleaver",
+      "gap": "granted-abilities"
+    },
+    {
+      "alsoNeedsCompilerWork": true,
+      "card": "Thorin, Company's Leader",
+      "gap": "token-in-trigger"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Thrill of Possibility",
+      "gap": "additional-cost"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Thunderbreak Regent",
+      "gap": "trigger-events"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Torbran, Thane of Red Fell",
+      "gap": "replacement-damage-rules"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Tormenting Voice",
+      "gap": "additional-cost"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Trailblazer's Boots",
+      "gap": "keywords-new"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Whispersilk Cloak",
+      "gap": "keywords-new"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Withstand Death",
+      "gap": "spell-continuous"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Worship",
+      "gap": "replacement-damage-rules"
+    },
+    {
+      "alsoNeedsCompilerWork": true,
+      "card": "Wrench",
+      "gap": "granted-abilities"
+    }
+  ]
+}

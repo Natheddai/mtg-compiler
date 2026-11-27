@@ -1,0 +1,124 @@
+"""tools/blocker_triage.py (ruling 2026-11-27-a81c4fc item 1): every blocker of every deck card that is not
+fully supported, split into compiler-only (the manifest already declares the shape) and engine gap.
+
+The split is hand-classified data (data/blocker_triage.json), so these tests pin what keeps it honest: no
+blocker goes unclassified, no stale entry stays, every compiler-only claim has a witness card the manifest
+oracle accepts, and its manifest and readme citations exist.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+
+from blocker_triage import (TriageError, build_triage, check_capabilities, load_inputs,  # noqa: E402
+                            normalize_phrase, render_md, triage_json)
+
+REPORT, TRIAGE, MANIFEST, SCHEMA, README = load_inputs(ROOT)
+
+
+def _report(cards: dict) -> dict:
+    return {"cards": {n: {"fullySupported": False, "compilerVerdict": None, "compilerReason": None,
+                          "checkerVerdict": None, **c} for n, c in cards.items()},
+            "decks": {"d": {"names": sorted(cards)}}}
+
+
+CAPS = {"only": {"class": "compiler-only"},
+        "gapA": {"class": "engine-gap", "title": "A", "proposedNodeShape": {"node": "a"}},
+        "gapB": {"class": "engine-gap", "title": "B", "proposedNodeShape": {"node": "b"}}}
+
+
+@pytest.mark.parametrize("raw,want", [
+    ("{T}: Add {R} or {W}.", "{T}: add {M} or {M}."),
+    ("{T}: Add {R}{G}.", "{T}: add {M}."),
+    ("{1}{R/W}, {Q}: Attacking creatures get +1/+0 until end of turn.",
+     "{H}, {Q}: attacking creatures get +N/+N until end of turn."),
+    ("{2}, {T}, Sacrifice this artifact: Draw two cards.", "{M}, {T}, sacrifice ~: draw N cards."),
+    ("needs intrinsic mana, CR 305.6", "needs intrinsic mana, CR 305.6"),
+])
+def test_normalize_phrase(raw, want):
+    assert normalize_phrase(raw) == want
+
+
+def test_groups_count_cards_and_split_one_away_lists():
+    triage = {"capabilities": CAPS,
+              "phrases": {"draw N cards.": ["only"], "x.": ["gapA"], "y.": ["gapB"]}}
+    report = _report({"One": {"residue": ["Draw two cards."]},
+                      "Two": {"residue": ["Draw three cards.", "X."]},
+                      "Three": {"residue": ["X.", "Y."]}})
+    out = build_triage(report, triage)
+    draw = next(g for g in out["groups"] if g["phrase"] == "draw N cards.")
+    assert (draw["count"], draw["cards"], draw["class"]) == (2, ["One", "Two"], "compiler-only")
+    assert out["oneCompilerOnlyGroupAway"] == [{"card": "One", "group": "draw N cards."}]
+    # "Two" needs one engine gap plus compiler-only work; "Three" needs two gaps.
+    assert out["oneEngineGapAway"] == [{"card": "Two", "gap": "gapA", "alsoNeedsCompilerWork": True}]
+    gap_a = next(g for g in out["engineGaps"] if g["id"] == "gapA")
+    assert (gap_a["cardsBlocked"], gap_a["cardsUnblocked"]) == (["Three", "Two"], ["Two"])
+
+
+def test_a_card_with_no_residue_is_still_triaged():
+    triage = {"capabilities": CAPS, "phrases": {"no residue: checker fail": ["gapA"]}}
+    report = _report({"Halberd": {"residue": [], "compilerVerdict": "supported", "checkerVerdict": "fail"}})
+    assert build_triage(report, triage)["oneEngineGapAway"][0]["card"] == "Halberd"
+
+
+def test_an_unclassified_blocker_fails_loudly():
+    with pytest.raises(TriageError, match="unclassified.*mystery"):
+        build_triage(_report({"M": {"residue": ["Mystery."]}}), {"capabilities": CAPS, "phrases": {}})
+
+
+def test_a_stale_entry_fails_loudly():
+    triage = {"capabilities": CAPS, "phrases": {"x.": ["gapA"], "gone.": ["gapB"]}}
+    with pytest.raises(TriageError, match="stale.*gone"):
+        build_triage(_report({"M": {"residue": ["X."]}}), triage)
+
+
+def test_an_engine_gap_without_a_proposed_shape_fails():
+    bad = {"capabilities": {"g": {"class": "engine-gap", "title": "G"}}, "phrases": {}}
+    with pytest.raises(TriageError, match="proposedNodeShape"):
+        check_capabilities(bad, MANIFEST, SCHEMA, README)
+
+
+def test_a_compiler_only_claim_the_manifest_rejects_fails():
+    # A token-creating trigger is not implemented by 0.3.11: claiming it compiler-only must not pass.
+    witness = {"id": "w", "oracleId": "w", "name": "W", "types": ["Artifact"], "abilities": [
+        {"kind": "triggered", "trigger": {"on": "entersBattlefield", "source": {"self": True}},
+         "effects": [{"node": "createToken", "predefined": "Treasure",
+                      "target": {"controller": "you", "of": "player"}}]}]}
+    bad = {"capabilities": {"c": {"class": "compiler-only", "manifest": ["v06.effects.createToken"],
+                                  "readme": "Manifest keys added in 0.2.19", "witness": witness}},
+           "phrases": {}}
+    with pytest.raises(TriageError, match="rejected"):
+        check_capabilities(bad, MANIFEST, SCHEMA, README)
+
+
+def test_committed_classification_is_sound():
+    check_capabilities(TRIAGE, MANIFEST, SCHEMA, README)
+    used = {c for ids in TRIAGE["phrases"].values() for c in ids}
+    compiler_only = {k for k, v in TRIAGE["capabilities"].items() if v["class"] == "compiler-only"}
+    assert set(TRIAGE["capabilities"]) - compiler_only <= used, "unused engine-gap capability"
+
+
+def test_committed_outputs_match_a_fresh_run():
+    out = build_triage(REPORT, TRIAGE)
+    assert (ROOT / "output/v06/blocker-triage.json").read_text(encoding="utf-8") == triage_json(out)
+    assert (ROOT / "output/v06/blocker-triage.md").read_text(encoding="utf-8") == render_md(out, TRIAGE)
+
+
+def test_an_unimplemented_entry_condition_is_not_accepted_as_compiler_only():
+    # ManifestOracle passes `replacement` bodies through unchecked, so it alone would accept this. The
+    # manifest's entryReplacements table does not list `opponents` (and the real checker rejects it).
+    witness = {"id": "w", "oracleId": "w", "name": "W", "types": ["Land"], "abilities": [
+        {"kind": "replacement", "replaces": {"event": "entersBattlefield", "scope": "self"},
+         "instead": {"node": "enterTapped"}, "duration": "indefinite",
+         "unless": {"condition": "opponents", "atLeast": 2}}]}
+    bad = {"capabilities": {"c": {"class": "compiler-only", "manifest": ["entryReplacements.unless"],
+                                  "readme": "Engine 0.3.10 slice C1", "witness": witness}},
+           "phrases": {}}
+    with pytest.raises(TriageError, match="entry condition 'opponents'"):
+        check_capabilities(bad, MANIFEST, SCHEMA, README)

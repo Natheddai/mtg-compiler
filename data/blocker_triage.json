@@ -1,0 +1,2096 @@
+{
+ "capabilities": {
+  "activate-if-any": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "activateIf": {
+     "condition": "any",
+     "of": []
+    }
+   },
+   "title": "activateIf beyond controls-a-named-definition (count, type or subtype filters, any) and combat-step timing"
+  },
+  "activate-timing": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.abilityKinds.activated.fields.timing"
+   ],
+   "readme": "Manifest keys added in 0.2.19",
+   "witness": {
+    "abilities": [
+     {
+      "costs": [
+       {
+        "amount": "{1}",
+        "cost": "mana"
+       }
+      ],
+      "effects": [
+       {
+        "count": 1,
+        "node": "draw",
+        "target": {
+         "controller": "you",
+         "of": "player"
+        }
+       }
+      ],
+      "kind": "activated",
+      "timing": "sorcery"
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "types": [
+     "Artifact"
+    ]
+   }
+  },
+  "activated-cost-kinds": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "cost": "exert|exile|sacrificeOther|removeCounters"
+   },
+   "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
+  },
+  "activated-draw": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.activatedTargets.draw",
+    "v06.abilityKinds.activated.costsImplemented"
+   ],
+   "readme": "Manifest keys added in 0.2.19",
+   "witness": {
+    "abilities": [
+     {
+      "costs": [
+       {
+        "amount": "{1}{R}",
+        "cost": "mana"
+       },
+       {
+        "cost": "tap"
+       },
+       {
+        "cost": "sacrifice",
+        "selector": {
+         "self": true
+        }
+       }
+      ],
+      "effects": [
+       {
+        "count": 1,
+        "node": "draw",
+        "target": {
+         "controller": "you",
+         "of": "player"
+        }
+       }
+      ],
+      "kind": "activated"
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "subtypes": [
+     "Sphere"
+    ],
+    "types": [
+     "Land"
+    ]
+   }
+  },
+  "activated-keyword": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.activatedTargets.grantKeyword",
+    "v06.effects.grantKeyword"
+   ],
+   "readme": "Manifest keys added in 0.2.19",
+   "witness": {
+    "abilities": [
+     {
+      "costs": [
+       {
+        "amount": "{10}",
+        "cost": "mana"
+       }
+      ],
+      "effects": [
+       {
+        "duration": "untilEndOfTurn",
+        "keyword": "double_strike",
+        "node": "grantKeyword",
+        "target": {
+         "controller": "you",
+         "mode": "each",
+         "of": "permanent",
+         "types": [
+          "Creature"
+         ]
+        }
+       }
+      ],
+      "kind": "activated"
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "power": 2,
+    "toughness": 2,
+    "types": [
+     "Creature"
+    ]
+   }
+  },
+  "activated-other-effects": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "node": "destroy|copyAbility|goad|removeKeyword"
+     }
+    ],
+    "kind": "activated"
+   },
+   "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
+  },
+  "activated-pump": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.activatedTargets.pump",
+    "v06.effects.pump"
+   ],
+   "readme": "Manifest keys added in 0.2.19",
+   "witness": {
+    "abilities": [
+     {
+      "costs": [
+       {
+        "amount": "{3}{W}",
+        "cost": "mana"
+       }
+      ],
+      "effects": [
+       {
+        "duration": "untilEndOfTurn",
+        "node": "pump",
+        "power": 1,
+        "target": {
+         "controller": "you",
+         "mode": "each",
+         "of": "permanent",
+         "types": [
+          "Creature"
+         ]
+        },
+        "toughness": 1
+       }
+      ],
+      "kind": "activated"
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "power": 2,
+    "toughness": 2,
+    "types": [
+     "Creature"
+    ]
+   }
+  },
+  "additional-cost": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "additionalCosts": [
+     {
+      "cost": "discard",
+      "count": 1
+     }
+    ]
+   },
+   "title": "additional or alternative casting costs"
+  },
+  "attack-restrictions": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "amount": "{2}",
+    "static": "attackTax|mustAttack|mustBlock"
+   },
+   "title": "attack taxes, must-attack, blocking restrictions"
+  },
+  "aura": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "keyword": "enchant",
+    "kind": "keyword",
+    "what": "<selector>"
+   },
+   "title": "Auras (enchant, enchanted creature)"
+  },
+  "checker-equip-fixture": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "checker": "fund the test creature"
+   },
+   "title": "check-card harness cannot pay for its equip target (engine G2)"
+  },
+  "choose-on-entry": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "asEnters": {
+     "choose": "creatureType|color|mode"
+    }
+   },
+   "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
+  },
+  "class-levels": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "levels": [
+     {
+      "abilities": [],
+      "cost": "{1}{R}"
+     }
+    ]
+   },
+   "title": "Class levels"
+  },
+  "cost-modifiers": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "amount": "-1",
+    "applies": "<selector>",
+    "static": "modifyCost"
+   },
+   "title": "cost reductions, taxes and alternative equip costs"
+  },
+  "counters-targets": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "node": "addCounters",
+    "target": {
+     "controller": "you",
+     "mode": "each|target"
+    }
+   },
+   "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
+  },
+  "damage-targets": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "node": "damage",
+    "target": {
+     "mode": "each|target",
+     "state": [],
+     "stats": []
+    }
+   },
+   "title": "damage to filtered targets or groups"
+  },
+  "destroy-nonCreature": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "node": "destroy",
+    "target": {
+     "mode": "target",
+     "of": "permanent",
+     "types": [
+      "Artifact"
+     ]
+    }
+   },
+   "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
+  },
+  "dice": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "node": "rollDie",
+    "results": [],
+    "sides": 20
+   },
+   "title": "die rolls and result tables"
+  },
+  "entry-other": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "replaces": {
+     "affected": "<selector>",
+     "event": "entersBattlefield"
+    },
+    "unless": {
+     "condition": "reveal|opponents"
+    }
+   },
+   "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
+  },
+  "entry-unless-controls": {
+   "class": "compiler-only",
+   "manifest": [
+    "entryReplacements.unless"
+   ],
+   "readme": "Engine 0.3.10 slice C1",
+   "witness": {
+    "abilities": [
+     {
+      "duration": "indefinite",
+      "instead": {
+       "node": "enterTapped"
+      },
+      "kind": "replacement",
+      "replaces": {
+       "event": "entersBattlefield",
+       "scope": "self"
+      },
+      "unless": {
+       "atLeast": 1,
+       "condition": "controls",
+       "selector": {
+        "of": "permanent",
+        "supertypes": [
+         "Basic"
+        ],
+        "types": [
+         "Land"
+        ]
+       }
+      }
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "types": [
+     "Land"
+    ]
+   }
+  },
+  "equip-restricted": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "keyword": "equip",
+    "kind": "keyword",
+    "restriction": "<selector>"
+   },
+   "title": "equip with a restriction (equip legendary creature, Human, commander)"
+  },
+  "granted-abilities": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "ability": {},
+    "static": "grantAbility"
+   },
+   "title": "granting a quoted ability"
+  },
+  "hybrid-mana": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "manaPattern": "allow {R/W} {W/P}"
+   },
+   "title": "hybrid and Phyrexian mana symbols"
+  },
+  "intervening-if": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "interveningIf": {
+     "atLeast": 3,
+     "condition": "controls"
+    }
+   },
+   "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
+  },
+  "intrinsic-land-mana": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "manifest": "intrinsic land mana declared; no card change"
+   },
+   "title": "intrinsic mana from a basic land type (CR 305.6; engine G3)"
+  },
+  "keywords-new": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "keywords": [
+     "shroud",
+     "unblockable",
+     "protection",
+     "myriad",
+     "changeling"
+    ]
+   },
+   "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
+  },
+  "library-top": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "count": 4,
+    "node": "lookAtTop",
+    "rest": "bottomRandom",
+    "take": "<selector>"
+   },
+   "title": "look at, reveal, exile or play cards from the top of a library"
+  },
+  "mana-choice": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.effects.addMana.slots.orColors",
+    "v06.activatedTargets.addMana"
+   ],
+   "readme": "Manifest keys added in 0.2.19",
+   "witness": {
+    "abilities": [
+     {
+      "costs": [
+       {
+        "cost": "tap"
+       }
+      ],
+      "effects": [
+       {
+        "color": "R",
+        "node": "addMana",
+        "orColors": [
+         "W"
+        ],
+        "target": {
+         "controller": "you",
+         "of": "player"
+        }
+       }
+      ],
+      "kind": "activated"
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "types": [
+     "Land"
+    ]
+   }
+  },
+  "mana-multi": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.effects.addMana.slots.amount",
+    "v06.abilityKinds.activated.implementedEffectsMax"
+   ],
+   "readme": "Manifest keys added in 0.2.19",
+   "witness": {
+    "abilities": [
+     {
+      "costs": [
+       {
+        "amount": "{1}",
+        "cost": "mana"
+       },
+       {
+        "cost": "tap"
+       }
+      ],
+      "effects": [
+       {
+        "color": "R",
+        "node": "addMana",
+        "target": {
+         "controller": "you",
+         "of": "player"
+        }
+       },
+       {
+        "color": "G",
+        "node": "addMana",
+        "target": {
+         "controller": "you",
+         "of": "player"
+        }
+       }
+      ],
+      "kind": "activated"
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "types": [
+     "Land"
+    ]
+   }
+  },
+  "mana-restricted": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "node": "addMana",
+    "persists": true,
+    "restriction": "<selector>"
+   },
+   "title": "mana with spend restrictions, riders, retention or foreign color sources"
+  },
+  "mana-trigger": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "node": "addMana"
+     }
+    ],
+    "kind": "triggered"
+   },
+   "title": "adding mana from a trigger"
+  },
+  "may-and-if-you-do": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effect": {
+     "optional": true,
+     "then": []
+    }
+   },
+   "title": "optional effects ('you may', 'if you do') and optional costs"
+  },
+  "modal": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "modes": {
+     "choose": 1,
+     "options": []
+    }
+   },
+   "title": "modal spells and abilities"
+  },
+  "multi-effect": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "abilityKinds": {
+     "spell": {
+      "implementedEffects": 2
+     },
+     "triggered": {
+      "implementedEffects": 2
+     }
+    }
+   },
+   "title": "two or more effects in one spell or trigger"
+  },
+  "multi-face": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "layouts": [
+     "adventure",
+     "transform",
+     "prepare"
+    ]
+   },
+   "title": "multi-face layouts"
+  },
+  "multi-type": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "cardTypes": "allow multi-type"
+   },
+   "title": "multi-type cards (Artifact Land)"
+  },
+  "once-per-turn-trigger": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "kind": "triggered",
+    "limit": "oncePerTurn"
+   },
+   "title": "limit oncePerTurn on triggers"
+  },
+  "replacement-damage-rules": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "instead": {
+     "amount": 2,
+     "mode": "plus"
+    },
+    "replaces": {
+     "event": "damage",
+     "source": "<selector>"
+    }
+   },
+   "title": "damage prevention or modification with filters and rules-changing replacements"
+  },
+  "rules-effects": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "rule": "<id>",
+    "static": "ruleChange"
+   },
+   "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
+  },
+  "scry-draw-discard": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "count": 1,
+    "node": "scry|discard|putOnTop"
+   },
+   "title": "scry, discard, and putting cards back"
+  },
+  "search-library": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "destination": "hand|battlefield|libraryTop",
+    "filter": "<selector>",
+    "node": "searchLibrary",
+    "shuffle": true
+   },
+   "title": "search a library"
+  },
+  "spell-continuous": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "duration": "untilEndOfTurn",
+      "node": "grantKeyword|pump"
+     }
+    ],
+    "kind": "spell"
+   },
+   "title": "spell effects that grant keywords or pump until end of turn"
+  },
+  "static-conditional": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "affected": {
+     "self": true
+    },
+    "duration": "asLongAs",
+    "static": "grantKeyword",
+    "while": "<condition>"
+   },
+   "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
+  },
+  "static-counted": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "power": {
+     "kind": "count",
+     "of": "<selector>"
+    },
+    "static": "modifyPT"
+   },
+   "title": "statics scaled by a count"
+  },
+  "static-subtype-or-filter": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "affected": {
+     "mode": "each",
+     "subtypes": [
+      "Dwarf"
+     ]
+    },
+    "static": "modifyPT|grantKeyword"
+   },
+   "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
+  },
+  "static-team-keyword": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.staticNodes.grantKeyword",
+    "v06.selector.shorthands.staticAffected.creaturesYouControl"
+   ],
+   "readme": "Rules the compiler must obey",
+   "witness": {
+    "abilities": [
+     {
+      "affected": {
+       "controller": "you",
+       "mode": "each",
+       "of": "permanent",
+       "types": [
+        "Creature"
+       ]
+      },
+      "duration": "indefinite",
+      "keyword": "trample",
+      "kind": "static",
+      "static": "grantKeyword"
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "types": [
+     "Enchantment"
+    ]
+   }
+  },
+  "storied": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "condition": "enduringStory",
+    "keyword": "storied"
+   },
+   "title": "storied / enduring story"
+  },
+  "token-activated-or-spell": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "node": "createToken",
+      "target": "<player or its controller>"
+     }
+    ]
+   },
+   "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
+  },
+  "token-in-trigger": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "node": "createToken"
+     }
+    ],
+    "kind": "triggered"
+   },
+   "title": "createToken as a triggered effect"
+  },
+  "token-rich": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "abilities": [],
+    "copyOf": "<selector>",
+    "node": "createToken"
+   },
+   "title": "tokens with granted text, copies of permanents, or other types"
+  },
+  "trigger-attach": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "node": "attach"
+     }
+    ],
+    "kind": "triggered"
+   },
+   "title": "attach as a triggered effect"
+  },
+  "trigger-counters": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "kind": "p1p1|charge|hone|gold",
+      "node": "addCounters",
+      "target": "<selector>"
+     }
+    ],
+    "kind": "triggered"
+   },
+   "title": "addCounters as a triggered effect, including on a group or other counter kinds"
+  },
+  "trigger-events": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "trigger": {
+     "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
+     "source": "<selector>"
+    }
+   },
+   "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
+  },
+  "trigger-grant": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "duration": "untilEndOfTurn",
+      "node": "grantKeyword"
+     }
+    ],
+    "kind": "triggered"
+   },
+   "title": "temporary keyword or pump granted by a trigger"
+  },
+  "trigger-targets": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "node": "<effect>",
+      "target": {
+       "mode": "target"
+      }
+     }
+    ],
+    "kind": "triggered"
+   },
+   "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
+  },
+  "trigger-watcher-filters": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "trigger": {
+     "source": {
+      "any": [
+       "<selector>"
+      ],
+      "state": [],
+      "stats": []
+     }
+    }
+   },
+   "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
+  },
+  "variable-amounts": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "amount": {
+     "kind": "count",
+     "of": "<selector>"
+    }
+   },
+   "title": "X and counted amounts"
+  },
+  "watcher-trigger-gain": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.watcherSource",
+    "v06.abilityKinds.triggered.effectsImplemented"
+   ],
+   "readme": "Engine 0.3.5 slice AE",
+   "witness": {
+    "abilities": [
+     {
+      "effects": [
+       {
+        "amount": 1,
+        "node": "gainLife",
+        "target": {
+         "controller": "you",
+         "of": "player"
+        }
+       }
+      ],
+      "kind": "triggered",
+      "trigger": {
+       "on": "entersBattlefield",
+       "source": {
+        "controller": "opponent",
+        "of": "permanent",
+        "types": [
+         "Creature"
+        ]
+       }
+      }
+     }
+    ],
+    "id": "p",
+    "manaCost": "{2}",
+    "name": "P",
+    "oracleId": "p",
+    "types": [
+     "Enchantment"
+    ]
+   }
+  },
+  "zone-return": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "node": "moveZone",
+    "target": {
+     "of": "card",
+     "zone": "graveyard"
+    },
+    "until": "<event>"
+   },
+   "title": "return, flicker or exile-until across zones"
+  }
+ },
+ "phrases": {
+  "N+ | you may choose new targets for that spell or ability.": [
+   "dice"
+  ],
+  "N—N | put N component counters on ~.": [
+   "dice"
+  ],
+  "N—N | put a component counter on ~.": [
+   "dice"
+  ],
+  "N—N | you may choose new targets for that spell or ability.": [
+   "dice"
+  ],
+  "activate only as a sorcery.": [
+   "activate-timing"
+  ],
+  "activate only during the end of combat step.": [
+   "activate-if-any"
+  ],
+  "activate only if you control N or more artifacts.": [
+   "activate-if-any"
+  ],
+  "activate only if you control a mountain or a plains.": [
+   "activate-if-any"
+  ],
+  "after this phase, there is an additional combat phase.": [
+   "rules-effects"
+  ],
+  "all creatures your opponents control able to block that creature this turn do so.": [
+   "attack-restrictions"
+  ],
+  "as an additional cost to cast this spell, discard a card.": [
+   "additional-cost"
+  ],
+  "as long as equipped creature is legendary, it has hexproof.": [
+   "static-conditional"
+  ],
+  "as long as equipped creature is legendary, it has trample and haste.": [
+   "static-conditional"
+  ],
+  "as long as this card is in your graveyard and you control a mountain, creatures you control have haste.": [
+   "static-conditional"
+  ],
+  "as long as you have an enduring story, artifacts and creatures you control have ward {M}.": [
+   "keywords-new",
+   "static-conditional",
+   "static-subtype-or-filter",
+   "storied"
+  ],
+  "as long as you have an enduring story, creatures can't attack you unless their controller pays {M} for each of those creatures.": [
+   "attack-restrictions",
+   "static-conditional",
+   "storied"
+  ],
+  "as long as you have an enduring story, creatures you control get +N/+N.": [
+   "static-conditional",
+   "storied"
+  ],
+  "as long as you have an enduring story, if a triggered ability of a dwarf you control triggers, that ability triggers an additional time.": [
+   "static-conditional",
+   "storied",
+   "trigger-events"
+  ],
+  "as long as you have an enduring story, you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn.": [
+   "cost-modifiers",
+   "storied"
+  ],
+  "as ~ enters, choose a creature type.": [
+   "choose-on-entry"
+  ],
+  "as ~ enters, choose khans or dragons.": [
+   "choose-on-entry",
+   "modal"
+  ],
+  "as ~ enters, you may reveal a mountain or forest card from your hand.": [
+   "entry-other"
+  ],
+  "as ~ enters, you may reveal a mountain or plains card from your hand.": [
+   "entry-other"
+  ],
+  "at the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary.": [
+   "token-rich",
+   "trigger-events"
+  ],
+  "at the beginning of combat on your turn, each player rolls a d20.": [
+   "dice",
+   "trigger-events"
+  ],
+  "at the beginning of your next end step, ~ deals N damage to each opponent for each of those cards that are still exiled.": [
+   "library-top",
+   "variable-amounts"
+  ],
+  "at the beginning of your upkeep, if you control N or more artifacts, you gain N life.": [
+   "intervening-if"
+  ],
+  "at the beginning of your upkeep, if you control N or more lands, create a N/N red dragon creature token with flying.": [
+   "intervening-if",
+   "token-in-trigger"
+  ],
+  "at the beginning of your upkeep, if you control a creature with power N or greater, draw a card.": [
+   "intervening-if"
+  ],
+  "breathe flame — ~ deals x damage to each creature without flying.": [
+   "damage-targets",
+   "modal",
+   "variable-amounts"
+  ],
+  "changeling.": [
+   "keywords-new"
+  ],
+  "choose a color.": [
+   "choose-on-entry",
+   "keywords-new"
+  ],
+  "choose a creature card and/or a land card from among them.": [
+   "library-top"
+  ],
+  "choose one — ...": [
+   "modal"
+  ],
+  "choose one —.": [
+   "modal"
+  ],
+  "choose one.": [
+   "modal"
+  ],
+  "choose target spell or ability with one or more targets.": [
+   "choose-on-entry"
+  ],
+  "create a treasure token for each creature you control of that type.": [
+   "token-activated-or-spell",
+   "variable-amounts"
+  ],
+  "creature spells you control can't be countered.": [
+   "rules-effects"
+  ],
+  "creature tokens you control that are enchanted or equipped get +N/+N.": [
+   "static-subtype-or-filter"
+  ],
+  "creatures can't attack you or planeswalkers you control unless their controller pays {H} for each of those creatures.": [
+   "attack-restrictions",
+   "hybrid-mana"
+  ],
+  "creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures, where x is the number of enchantments you control.": [
+   "attack-restrictions",
+   "variable-amounts"
+  ],
+  "creatures can't attack you unless their controller pays {M} for each creature they control that's attacking you.": [
+   "attack-restrictions"
+  ],
+  "creatures you control have haste.": [
+   "static-team-keyword"
+  ],
+  "creatures you control have trample.": [
+   "static-team-keyword"
+  ],
+  "creatures you control of the chosen type get +N/+N.": [
+   "choose-on-entry",
+   "static-subtype-or-filter"
+  ],
+  "creatures your opponents control enter tapped.": [
+   "entry-other"
+  ],
+  "destroy each permanent chosen this way.": [
+   "destroy-nonCreature"
+  ],
+  "destroy target artifact.": [
+   "destroy-nonCreature"
+  ],
+  "destroy target enchantment.": [
+   "destroy-nonCreature"
+  ],
+  "destroy target permanent.": [
+   "destroy-nonCreature"
+  ],
+  "dragon spells you cast cost {M} less to cast.": [
+   "cost-modifiers"
+  ],
+  "dragons — whenever a creature you control leaves the battlefield, ~ deals N damage to any target.": [
+   "damage-targets",
+   "modal"
+  ],
+  "draw N cards and create N treasure tokens.": [
+   "multi-effect",
+   "token-activated-or-spell"
+  ],
+  "draw N cards and create a treasure token.": [
+   "multi-effect",
+   "token-activated-or-spell"
+  ],
+  "draw cards equal to the greatest power among creatures you control.": [
+   "variable-amounts"
+  ],
+  "draw x cards, where x is the number of cards discarded this way.": [
+   "scry-draw-discard",
+   "variable-amounts"
+  ],
+  "during your turn, equipped creature gets +N/+N and has first strike.": [
+   "static-conditional"
+  ],
+  "during your turn, equipped creature has hexproof and can't be blocked.": [
+   "keywords-new",
+   "static-conditional"
+  ],
+  "during your turn, prevent all damage that would be dealt to ~.": [
+   "replacement-damage-rules",
+   "static-conditional"
+  ],
+  "during your turn, you may activate equip abilities any time you could cast an instant.": [
+   "rules-effects"
+  ],
+  "each creature you control gets +N/+N for each equipment attached to it.": [
+   "static-counted",
+   "static-subtype-or-filter"
+  ],
+  "each spell costs {M} more to cast except during its controller's turn.": [
+   "cost-modifiers"
+  ],
+  "each spell you cast that's red or green costs {M} less to cast.": [
+   "cost-modifiers"
+  ],
+  "each vehicle you control gets +N/+N as long as it's a creature.": [
+   "static-conditional",
+   "static-subtype-or-filter"
+  ],
+  "enchant basic land you control.": [
+   "aura"
+  ],
+  "enchant creature.": [
+   "aura"
+  ],
+  "enchanted creature gets +N/+N for each enchantment you control and has first strike.": [
+   "aura",
+   "static-counted"
+  ],
+  "enchanted creature gets +N/+N.": [
+   "aura"
+  ],
+  "enrage — whenever ~ is dealt damage, you may create a N/N red and green dragon spirit creature token with \"when this token deals damage, sacrifice it.\".": [
+   "token-activated-or-spell",
+   "token-in-trigger",
+   "token-rich",
+   "trigger-events"
+  ],
+  "equip abilities you activate that target ~ cost {M} less to activate.": [
+   "cost-modifiers"
+  ],
+  "equip commander {M}.": [
+   "equip-restricted"
+  ],
+  "equip halfling {M}.": [
+   "equip-restricted"
+  ],
+  "equip human {M}.": [
+   "equip-restricted"
+  ],
+  "equip legendary creature {M}.": [
+   "equip-restricted"
+  ],
+  "equipped creature can't be blocked and has shroud.": [
+   "keywords-new"
+  ],
+  "equipped creature can't be blocked.": [
+   "keywords-new"
+  ],
+  "equipped creature gets +N/+N and has hexproof and \"whenever a creature with deathtouch blocks or becomes blocked by ~, destroy that creature.\".": [
+   "granted-abilities"
+  ],
+  "equipped creature gets +N/+N and has protection from each color that's not in your commander's color identity.": [
+   "keywords-new"
+  ],
+  "equipped creature gets +N/+N and has trample and \"whenever ~ deals combat damage to a player or planeswalker, create that many treasure tokens.\".": [
+   "granted-abilities"
+  ],
+  "equipped creature gets +N/+N and has vigilance and \"{M}, {T}: tap target creature.\".": [
+   "granted-abilities"
+  ],
+  "equipped creature gets +N/+N for each aura and equipment attached to it and has ward {M}.": [
+   "keywords-new",
+   "static-counted"
+  ],
+  "equipped creature gets +N/+N for each land you control.": [
+   "static-counted"
+  ],
+  "equipped creature gets +N/+N until end of turn.": [
+   "spell-continuous"
+  ],
+  "equipped creature has haste and shroud.": [
+   "keywords-new"
+  ],
+  "equipped creature has myriad.": [
+   "keywords-new"
+  ],
+  "equipped creature has nonbasic landwalk.": [
+   "keywords-new"
+  ],
+  "equipped creature has ward {M}, is an assassin in addition to its other types, and can't be blocked.": [
+   "keywords-new"
+  ],
+  "exile any number of target creatures you control.": [
+   "zone-return"
+  ],
+  "exile target card from a graveyard.": [
+   "destroy-nonCreature"
+  ],
+  "exile target creature you control, then return that card to the battlefield under your control.": [
+   "zone-return"
+  ],
+  "flashback—tap an untapped white creature you control.": [
+   "additional-cost"
+  ],
+  "gather your courage — target creature gets +N/+N and gains indestructible until end of turn.": [
+   "modal",
+   "spell-continuous"
+  ],
+  "hideaway N.": [
+   "keywords-new"
+  ],
+  "if a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus N instead.": [
+   "replacement-damage-rules"
+  ],
+  "if any of that mana is spent on a creature spell, it gains haste until end of turn.": [
+   "mana-restricted",
+   "trigger-grant"
+  ],
+  "if it's an artifact creature, it gets +N/+N until end of turn.": [
+   "spell-continuous"
+  ],
+  "if one or more opponents had the highest result, ~ can't attack those players or planeswalkers they control this combat.": [
+   "attack-restrictions",
+   "dice"
+  ],
+  "if that mana is spent on a dragon creature spell, it gains haste until end of turn.": [
+   "mana-restricted",
+   "trigger-grant"
+  ],
+  "if the result is greater than the damage dealt or the result is N, double the number of +N/+N counters on that creature.": [
+   "dice",
+   "variable-amounts"
+  ],
+  "if x is N or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.": [
+   "library-top",
+   "variable-amounts"
+  ],
+  "if you control a commander as you cast this spell, you may choose both instead.": [
+   "choose-on-entry",
+   "modal"
+  ],
+  "if you control a creature, damage that would reduce your life total to less than N reduces it to N instead.": [
+   "replacement-damage-rules"
+  ],
+  "if you do, create a token that's a copy of it.": [
+   "may-and-if-you-do",
+   "token-activated-or-spell",
+   "token-rich"
+  ],
+  "if you do, discard a card.": [
+   "may-and-if-you-do",
+   "scry-draw-discard"
+  ],
+  "if you do, draw a card.": [
+   "may-and-if-you-do",
+   "scry-draw-discard"
+  ],
+  "if you do, reveal the top x cards of your library, put all dwarf and vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order.": [
+   "library-top",
+   "may-and-if-you-do"
+  ],
+  "if you do, ~ assigns no combat damage this turn.": [
+   "attack-restrictions",
+   "may-and-if-you-do"
+  ],
+  "if you don't, ~ enters tapped.": [
+   "entry-other"
+  ],
+  "if you have an enduring story, ~ deals x damage to each opponent.": [
+   "storied",
+   "variable-amounts"
+  ],
+  "if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.": [
+   "class-levels",
+   "dice"
+  ],
+  "it gains protection from the color of your choice until end of turn.": [
+   "keywords-new",
+   "spell-continuous"
+  ],
+  "its controller creates a N/N green beast creature token.": [
+   "token-activated-or-spell"
+  ],
+  "its controller creates a N/N green elephant creature token.": [
+   "token-activated-or-spell"
+  ],
+  "its controller gains life equal to its power.": [
+   "variable-amounts"
+  ],
+  "its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.": [
+   "may-and-if-you-do",
+   "search-library"
+  ],
+  "khans — at the beginning of your upkeep, exile the top card of your library.": [
+   "library-top",
+   "modal"
+  ],
+  "layout 'adventure' not implemented (multi-face card)": [
+   "multi-face"
+  ],
+  "layout 'prepare' not implemented (multi-face card)": [
+   "multi-face"
+  ],
+  "layout 'transform' not implemented (multi-face card)": [
+   "multi-face"
+  ],
+  "magecraft — whenever you cast or copy an instant or sorcery spell, create a treasure token.": [
+   "token-in-trigger",
+   "trigger-events"
+  ],
+  "myriad.": [
+   "keywords-new"
+  ],
+  "needs intrinsic mana, CR 305.6": [
+   "intrinsic-land-mana"
+  ],
+  "no residue: checker fail": [
+   "checker-equip-fixture"
+  ],
+  "no residue: compiler unsupported (Unimplemented)": [
+   "multi-type"
+  ],
+  "nontoken creatures you control have riot.": [
+   "keywords-new",
+   "static-subtype-or-filter"
+  ],
+  "other dwarves you control get +N/+N for each artifact token you control.": [
+   "static-counted",
+   "static-subtype-or-filter"
+  ],
+  "other dwarves you control get +N/+N.": [
+   "static-subtype-or-filter"
+  ],
+  "permanents you control gain hexproof and indestructible until end of turn.": [
+   "spell-continuous"
+  ],
+  "prevent all damage that sources of the color of your choice would deal this turn.": [
+   "replacement-damage-rules"
+  ],
+  "put a +N/+N counter on target creature you control.": [
+   "counters-targets"
+  ],
+  "put target artifact, creature, or planeswalker into its owner's library just beneath the top x cards of that library, where x is the result.": [
+   "dice",
+   "variable-amounts",
+   "zone-return"
+  ],
+  "put the rest on the bottom of your library in a random order.": [
+   "library-top"
+  ],
+  "put those cards into your hand and the rest on the bottom of your library in a random order.": [
+   "library-top"
+  ],
+  "red legendary creatures you control have \"bands with other legendary creatures.\".": [
+   "granted-abilities",
+   "static-subtype-or-filter"
+  ],
+  "remove a charge counter from ~: choose one —.": [
+   "modal"
+  ],
+  "return those cards to the battlefield under their owner's control at the beginning of the next end step.": [
+   "zone-return"
+  ],
+  "reveal the top x plus one cards of your library.": [
+   "library-top",
+   "variable-amounts"
+  ],
+  "roll a d20 and add the greatest power among creatures you control.": [
+   "dice",
+   "variable-amounts"
+  ],
+  "roll a d20.": [
+   "dice"
+  ],
+  "run and hide — prevent all combat damage that would be dealt to you and creatures you control this turn.": [
+   "modal",
+   "replacement-damage-rules"
+  ],
+  "sacrifice N treasures: search your library for an artifact or dragon card, put that card onto the battlefield, then shuffle.": [
+   "activated-cost-kinds",
+   "search-library"
+  ],
+  "sacrifice it at the beginning of the next end step.": [
+   "rules-effects",
+   "zone-return"
+  ],
+  "sacrifice ~: draw a card.": [
+   "activated-draw"
+  ],
+  "scry N.": [
+   "scry-draw-discard"
+  ],
+  "search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.": [
+   "search-library"
+  ],
+  "search your library for a creature card, reveal it, then shuffle and put that card on top.": [
+   "search-library"
+  ],
+  "search your library for an aura or equipment card, reveal it, put it into your hand, then shuffle.": [
+   "search-library"
+  ],
+  "search your library for an equipment card, reveal that card, put it into your hand, then shuffle.": [
+   "search-library"
+  ],
+  "search your library for up to N basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.": [
+   "search-library"
+  ],
+  "smash relics — destroy up to x target artifacts and/or enchantments.": [
+   "destroy-nonCreature",
+   "modal",
+   "variable-amounts"
+  ],
+  "spend this mana only to cast a dragon creature spell.": [
+   "mana-restricted"
+  ],
+  "spend this mana only to cast dragon spells or activate abilities of dragons.": [
+   "mana-restricted"
+  ],
+  "spend this mana only to cast dwarf, equipment, and saga spells.": [
+   "mana-restricted"
+  ],
+  "spend this mana only to cast spells.": [
+   "mana-restricted"
+  ],
+  "storied.": [
+   "storied"
+  ],
+  "target artifact or creature gains hexproof and indestructible until end of turn.": [
+   "spell-continuous"
+  ],
+  "target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.": [
+   "keywords-new",
+   "spell-continuous"
+  ],
+  "target creature gains indestructible until end of turn.": [
+   "spell-continuous"
+  ],
+  "target creature gets -N/-N until end of turn.": [
+   "spell-continuous"
+  ],
+  "target creature you control gains protection from the color of your choice until end of turn.": [
+   "keywords-new",
+   "spell-continuous"
+  ],
+  "target creature you control gets +x/+x and gains hexproof and indestructible until end of turn.": [
+   "spell-continuous",
+   "variable-amounts"
+  ],
+  "target permanent gains hexproof and indestructible until end of turn.": [
+   "spell-continuous"
+  ],
+  "that creature gains hexproof and indestructible until end of turn.": [
+   "trigger-grant"
+  ],
+  "that creature gains shroud until end of turn.": [
+   "keywords-new",
+   "trigger-grant"
+  ],
+  "that creature gains trample until end of turn.": [
+   "spell-continuous"
+  ],
+  "that creature gets +x/+N until end of turn, where x is the result.": [
+   "dice",
+   "variable-amounts"
+  ],
+  "that token gains haste.": [
+   "trigger-grant"
+  ],
+  "the \"legend rule\" doesn't apply to tokens you control.": [
+   "rules-effects"
+  ],
+  "then copy it.": [
+   "rules-effects"
+  ],
+  "then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card.": [
+   "dice",
+   "rules-effects"
+  ],
+  "this ability costs {M} less to activate for each equipment you control.": [
+   "cost-modifiers"
+  ],
+  "this ability triggers only once each turn.": [
+   "once-per-turn-trigger"
+  ],
+  "this spell costs {M} less to cast for each attacking creature you control.": [
+   "cost-modifiers"
+  ],
+  "this spell costs {M} less to cast, where x is the total mana value of dragons you control.": [
+   "cost-modifiers",
+   "variable-amounts"
+  ],
+  "this spell costs {M} less to cast, where x is the total mana value of historic permanents you control.": [
+   "cost-modifiers",
+   "variable-amounts"
+  ],
+  "treasures you control have \"{T}, sacrifice ~: add N mana of any one color.\".": [
+   "granted-abilities",
+   "rules-effects"
+  ],
+  "until end of turn, you don't lose this mana as steps and phases end.": [
+   "mana-restricted",
+   "trigger-grant"
+  ],
+  "until end of turn, you may play that card.": [
+   "library-top"
+  ],
+  "until the end of your next turn, you may play that card.": [
+   "library-top"
+  ],
+  "when dáin enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}.": [
+   "granted-abilities",
+   "token-in-trigger",
+   "token-rich"
+  ],
+  "when one or more equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature.": [
+   "trigger-events",
+   "trigger-targets"
+  ],
+  "when that mana is spent to cast a creature spell that shares a creature type with your commander, scry N.": [
+   "mana-restricted",
+   "scry-draw-discard",
+   "trigger-events"
+  ],
+  "when you do, attach it to target creature you control.": [
+   "trigger-attach"
+  ],
+  "when ~ enters untapped, create a N/N red dwarf creature token.": [
+   "token-in-trigger",
+   "trigger-events"
+  ],
+  "when ~ enters, attach any number of target equipment you control to target creature you control.": [
+   "trigger-attach",
+   "trigger-targets"
+  ],
+  "when ~ enters, attach it to target creature you control.": [
+   "trigger-attach"
+  ],
+  "when ~ enters, attach it to target legendary creature you control.": [
+   "trigger-attach"
+  ],
+  "when ~ enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}.": [
+   "granted-abilities",
+   "token-in-trigger",
+   "token-rich"
+  ],
+  "when ~ enters, create a treasure token.": [
+   "token-in-trigger"
+  ],
+  "when ~ enters, destroy all artifacts and enchantments your opponents control.": [
+   "destroy-nonCreature",
+   "trigger-targets"
+  ],
+  "when ~ enters, exile target creature or planeswalker an opponent controls until ~ leaves the battlefield.": [
+   "trigger-targets",
+   "zone-return"
+  ],
+  "when ~ enters, exile target nonland permanent an opponent controls until ~ leaves the battlefield.": [
+   "trigger-targets",
+   "zone-return"
+  ],
+  "when ~ enters, if you control N or more mountains, you may destroy target artifact.": [
+   "destroy-nonCreature",
+   "intervening-if",
+   "may-and-if-you-do",
+   "trigger-targets"
+  ],
+  "when ~ enters, if you control N or more plains, you may destroy target enchantment.": [
+   "destroy-nonCreature",
+   "intervening-if",
+   "may-and-if-you-do",
+   "trigger-targets"
+  ],
+  "when ~ enters, if you control a creature with power N or greater, draw a card.": [
+   "intervening-if"
+  ],
+  "when ~ enters, look at the top N cards of your library.": [
+   "library-top"
+  ],
+  "when ~ enters, return a land you control to its owner's hand.": [
+   "trigger-targets",
+   "zone-return"
+  ],
+  "when ~ enters, return target equipment card from your graveyard to the battlefield.": [
+   "trigger-targets",
+   "zone-return"
+  ],
+  "when ~ enters, search your library for any number of dwarf cards, reveal them, then shuffle and put those cards on top in any order.": [
+   "search-library"
+  ],
+  "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control.": [
+   "choose-on-entry"
+  ],
+  "whenever a creature an opponent controls dies, ~ deals N damage to that creature's controller.": [
+   "trigger-targets"
+  ],
+  "whenever a creature an opponent controls enters, you gain N life.": [
+   "watcher-trigger-gain"
+  ],
+  "whenever a creature you control enters, it deals damage equal to its power to any target.": [
+   "trigger-targets",
+   "variable-amounts"
+  ],
+  "whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn.": [
+   "trigger-grant",
+   "trigger-watcher-filters"
+  ],
+  "whenever a creature you control with flying enters, it gains haste until end of turn.": [
+   "trigger-grant",
+   "trigger-watcher-filters"
+  ],
+  "whenever a creature you control with power N or greater enters, draw a card.": [
+   "trigger-watcher-filters"
+  ],
+  "whenever a dragon you control attacks, it gains double strike until end of turn.": [
+   "trigger-grant"
+  ],
+  "whenever a dragon you control becomes the target of a spell or ability an opponent controls, ~ deals N damage to that player.": [
+   "trigger-events"
+  ],
+  "whenever a dragon you control enters, it deals x damage to any target, where x is the number of dragons you control.": [
+   "damage-targets",
+   "trigger-targets",
+   "variable-amounts"
+  ],
+  "whenever a dragon you control enters, put a gold counter on ~.": [
+   "trigger-counters",
+   "trigger-events"
+  ],
+  "whenever a dragon you control is dealt damage, it deals that much damage to any target that isn't a dragon.": [
+   "trigger-events",
+   "trigger-targets"
+  ],
+  "whenever a dwarf you control becomes tapped, create a treasure token.": [
+   "token-in-trigger",
+   "trigger-events"
+  ],
+  "whenever a dwarf you control deals combat damage to a player or battle, create N treasure tokens.": [
+   "token-in-trigger"
+  ],
+  "whenever a legendary creature you control enters, you may attach ~ to it.": [
+   "may-and-if-you-do",
+   "trigger-attach",
+   "trigger-watcher-filters"
+  ],
+  "whenever a source you control deals N or more damage to a player, draw a card.": [
+   "replacement-damage-rules",
+   "trigger-events"
+  ],
+  "whenever an equipment you control enters, you may attach it to target creature you control.": [
+   "may-and-if-you-do",
+   "trigger-attach",
+   "trigger-watcher-filters"
+  ],
+  "whenever an opponent casts a spell, you may put a +N/+N counter on ~.": [
+   "may-and-if-you-do",
+   "trigger-counters",
+   "trigger-events"
+  ],
+  "whenever another artifact or creature is put into a graveyard from the battlefield, put a +N/+N counter on equipped creature.": [
+   "trigger-counters",
+   "trigger-events"
+  ],
+  "whenever another dwarf or equipment you control enters, draw a card.": [
+   "trigger-watcher-filters"
+  ],
+  "whenever another legendary creature you control enters, put a +N/+N counter on gimli.": [
+   "trigger-counters",
+   "trigger-watcher-filters"
+  ],
+  "whenever another nontoken creature you control dies, if it was enchanted or equipped, return it to its owner's hand.": [
+   "intervening-if",
+   "trigger-watcher-filters",
+   "zone-return"
+  ],
+  "whenever another nontoken legendary permanent you control enters, you may pay {M}.": [
+   "may-and-if-you-do"
+  ],
+  "whenever dáin attacks, each equipped attacking creature gains double strike until end of turn.": [
+   "trigger-grant",
+   "trigger-watcher-filters"
+  ],
+  "whenever dáin attacks, he deals damage equal to the number of dwarves you control to each opponent.": [
+   "damage-targets",
+   "variable-amounts"
+  ],
+  "whenever equipped creature attacks alone, you draw a card and you lose N life.": [
+   "multi-effect",
+   "trigger-events",
+   "trigger-watcher-filters"
+  ],
+  "whenever equipped creature attacks, destroy target permanent.": [
+   "destroy-nonCreature",
+   "trigger-targets"
+  ],
+  "whenever equipped creature attacks, if it's the first combat phase of the turn, untap it.": [
+   "intervening-if",
+   "rules-effects"
+  ],
+  "whenever equipped creature attacks, put a +N/+N counter on it.": [
+   "trigger-counters",
+   "trigger-targets"
+  ],
+  "whenever equipped creature attacks, roll a N-sided die.": [
+   "dice",
+   "trigger-events"
+  ],
+  "whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.": [
+   "may-and-if-you-do",
+   "search-library"
+  ],
+  "whenever equipped creature deals combat damage to a player, choose a creature type.": [
+   "choose-on-entry"
+  ],
+  "whenever equipped creature deals combat damage to a player, create a treasure token.": [
+   "token-in-trigger"
+  ],
+  "whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.": [
+   "cost-modifiers",
+   "may-and-if-you-do",
+   "multi-effect"
+  ],
+  "whenever equipped creature deals combat damage to a player, you may draw N cards.": [
+   "may-and-if-you-do",
+   "scry-draw-discard"
+  ],
+  "whenever equipped creature deals combat damage, put N charge counters on ~.": [
+   "trigger-counters"
+  ],
+  "whenever equipped creature deals combat damage, roll a d12.": [
+   "dice"
+  ],
+  "whenever equipped creature dies, attach ~ to target creature you control.": [
+   "trigger-attach"
+  ],
+  "whenever fíli or another nontoken dwarf you control enters, create a N/N red dwarf creature token.": [
+   "token-in-trigger",
+   "trigger-watcher-filters"
+  ],
+  "whenever gimli deals combat damage to a player, create a treasure token.": [
+   "token-in-trigger"
+  ],
+  "whenever you cast a historic spell, create a treasure token.": [
+   "token-in-trigger",
+   "trigger-events"
+  ],
+  "whenever you cast an aura, equipment, or vehicle spell, draw a card.": [
+   "trigger-events"
+  ],
+  "whenever you cast an instant or sorcery spell, put a +N/+N counter on ~.": [
+   "trigger-counters",
+   "trigger-events"
+  ],
+  "whenever you cast an instant or sorcery spell, ~ deals N damage to each opponent.": [
+   "trigger-events"
+  ],
+  "whenever you roll one or more dice, put a number of charge counters on ~ equal to the result.": [
+   "dice",
+   "trigger-events"
+  ],
+  "whenever you roll one or more dice, target creature you control gets +N/+N and gains menace until end of turn.": [
+   "class-levels",
+   "keywords-new",
+   "trigger-events",
+   "trigger-grant"
+  ],
+  "whenever you roll one or more dice, you may have ~ deal N damage to itself.": [
+   "may-and-if-you-do",
+   "trigger-events"
+  ],
+  "whenever ~ attacks and isn't blocked, you may have it deal damage equal to its power to target creature.": [
+   "attack-restrictions",
+   "may-and-if-you-do",
+   "trigger-targets"
+  ],
+  "whenever ~ attacks or becomes the target of a spell, create a treasure token.": [
+   "token-in-trigger",
+   "trigger-events"
+  ],
+  "whenever ~ attacks, add x mana in any combination of colors, where x is the total power of attacking creatures.": [
+   "mana-trigger",
+   "variable-amounts"
+  ],
+  "whenever ~ attacks, add {M}.": [
+   "mana-trigger"
+  ],
+  "whenever ~ attacks, for each opponent, tap up to one target creature that player controls.": [
+   "trigger-targets"
+  ],
+  "whenever ~ becomes tapped, if it's enchanted or equipped, create a N/N red dwarf berserker creature token.": [
+   "intervening-if",
+   "token-in-trigger",
+   "trigger-events"
+  ],
+  "whenever ~ becomes tapped, you may pay {M}.": [
+   "may-and-if-you-do",
+   "trigger-events"
+  ],
+  "whenever ~ enters or attacks, exile the top x cards of your library, where x is the number of creatures you control with power N or greater.": [
+   "library-top",
+   "trigger-watcher-filters",
+   "variable-amounts"
+  ],
+  "whenever ~ enters or attacks, put a +N/+N counter on target creature.": [
+   "trigger-counters",
+   "trigger-targets",
+   "trigger-watcher-filters"
+  ],
+  "whenever ~ enters or attacks, put a hone counter on each equipment you control.": [
+   "trigger-counters",
+   "trigger-watcher-filters"
+  ],
+  "whenever ~ enters or attacks, you may attach target equipment you control with mana value N or N to ~.": [
+   "may-and-if-you-do",
+   "trigger-attach",
+   "trigger-watcher-filters"
+  ],
+  "whenever ~ or another dragon you control enters, it deals x damage to any target, where x is the number of dragons you control.": [
+   "trigger-targets",
+   "trigger-watcher-filters",
+   "variable-amounts"
+  ],
+  "whenever ~ or another dwarf you control enters and whenever an equipment you control enters, you may discard a card.": [
+   "may-and-if-you-do",
+   "scry-draw-discard",
+   "trigger-watcher-filters"
+  ],
+  "whenever ~ or another dwarf you control enters, create a treasure token.": [
+   "token-in-trigger",
+   "trigger-watcher-filters"
+  ],
+  "whenever ~ or another dwarf you control enters, you may discard your hand.": [
+   "may-and-if-you-do",
+   "scry-draw-discard",
+   "trigger-watcher-filters"
+  ],
+  "whenever ~ or another equipment you control enters, you may attach that equipment to target creature you control.": [
+   "may-and-if-you-do",
+   "trigger-attach",
+   "trigger-watcher-filters"
+  ],
+  "white creatures you control gain protection from the chosen color until end of turn.": [
+   "keywords-new",
+   "spell-continuous"
+  ],
+  "white legendary creatures you control have \"bands with other legendary creatures.\".": [
+   "granted-abilities",
+   "static-subtype-or-filter"
+  ],
+  "white spells you cast cost {M} less to cast.": [
+   "cost-modifiers"
+  ],
+  "you gain N life for each permanent destroyed this way.": [
+   "variable-amounts"
+  ],
+  "you have no maximum hand size.": [
+   "rules-effects"
+  ],
+  "you may cast a spell with mana value N or less from your hand without paying its mana cost.": [
+   "cost-modifiers",
+   "rules-effects"
+  ],
+  "you may cast artifact spells and colorless spells from the top of your library.": [
+   "library-top",
+   "rules-effects"
+  ],
+  "you may cast aura and equipment spells as though they had flash.": [
+   "rules-effects"
+  ],
+  "you may choose new targets for the copy.": [
+   "rules-effects"
+  ],
+  "you may have ~ enter as a copy of any equipment on the battlefield.": [
+   "entry-other"
+  ],
+  "you may look at the top card of your library any time.": [
+   "library-top"
+  ],
+  "you may pay {M} rather than pay the equip cost of the first equip ability you activate during each of your turns.": [
+   "cost-modifiers"
+  ],
+  "you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn.": [
+   "cost-modifiers"
+  ],
+  "you may play an additional land this turn.": [
+   "rules-effects"
+  ],
+  "you may play those cards until your next end step.": [
+   "library-top"
+  ],
+  "you may reveal a dwarf or equipment card from among them and put it into your hand.": [
+   "library-top",
+   "may-and-if-you-do"
+  ],
+  "your opponents can't cast spells this turn.": [
+   "rules-effects"
+  ],
+  "{H}, {Q}: attacking creatures get +N/+N until end of turn.": [
+   "activated-cost-kinds",
+   "hybrid-mana"
+  ],
+  "{H}, {T}: add {M}, {M}, or {M}.": [
+   "hybrid-mana"
+  ],
+  "{M}, sacrifice a land: return this card from your graveyard to your hand.": [
+   "activated-cost-kinds",
+   "zone-return"
+  ],
+  "{M}, sacrifice ~: draw a card.": [
+   "activated-draw"
+  ],
+  "{M}, {T}, exert ~: add {M}.": [
+   "activated-cost-kinds"
+  ],
+  "{M}, {T}, exile ~: roll a d10.": [
+   "activated-cost-kinds",
+   "dice"
+  ],
+  "{M}, {T}, sacrifice ~: draw N cards, then put N cards from your hand on top of your library in any order.": [
+   "scry-draw-discard"
+  ],
+  "{M}, {T}, sacrifice ~: draw N cards.": [
+   "activated-draw"
+  ],
+  "{M}, {T}, sacrifice ~: draw a card.": [
+   "activated-draw"
+  ],
+  "{M}, {T}, sacrifice ~: return target artifact card from your graveyard to your hand.": [
+   "activated-other-effects",
+   "zone-return"
+  ],
+  "{M}, {T}, sacrifice ~: return target dragon creature card or ugin planeswalker card from your graveyard to your hand.": [
+   "activated-other-effects",
+   "zone-return"
+  ],
+  "{M}, {T}, sacrifice ~: search your library for an artifact card, reveal it, put it into your hand, then shuffle.": [
+   "search-library"
+  ],
+  "{M}, {T}: add {M}.": [
+   "mana-multi"
+  ],
+  "{M}, {T}: copy target triggered ability you control.": [
+   "activated-other-effects"
+  ],
+  "{M}, {T}: create a N/N red dwarf creature token.": [
+   "token-activated-or-spell"
+  ],
+  "{M}, {T}: draw a card.": [
+   "activated-draw"
+  ],
+  "{M}, {T}: exile the top card of your library.": [
+   "activated-other-effects",
+   "library-top"
+  ],
+  "{M}, {T}: put a +N/+N counter on each creature you control.": [
+   "counters-targets"
+  ],
+  "{M}, {T}: put a storage counter on ~.": [
+   "counters-targets"
+  ],
+  "{M}, {T}: you may play the exiled card without paying its mana cost if creatures you control have total power N or greater.": [
+   "activated-other-effects"
+  ],
+  "{M}: creatures you control gain double strike until end of turn.": [
+   "activated-keyword"
+  ],
+  "{M}: creatures you control get +N/+N until end of turn.": [
+   "activated-pump"
+  ],
+  "{M}: destroy target artifact.": [
+   "activated-other-effects",
+   "destroy-nonCreature"
+  ],
+  "{M}: level N.": [
+   "activated-other-effects",
+   "class-levels"
+  ],
+  "{M}: permanents your opponents control lose hexproof and indestructible until end of turn.": [
+   "activated-other-effects"
+  ],
+  "{M}: ~ gains first strike until end of turn.": [
+   "activated-keyword"
+  ],
+  "{M}: ~ gains haste until end of turn.": [
+   "activated-keyword"
+  ],
+  "{M}: ~ gets +N/+N until end of turn.": [
+   "activated-pump"
+  ],
+  "{T}, pay N life, sacrifice ~: search your library for a mountain or plains card, put it onto the battlefield, then shuffle.": [
+   "search-library"
+  ],
+  "{T}, pay N life: exile the top card of your library.": [
+   "activated-other-effects",
+   "library-top"
+  ],
+  "{T}, remove N charge counters from ~: search your library for an artifact card, put that card onto the battlefield, then shuffle.": [
+   "activated-cost-kinds",
+   "search-library"
+  ],
+  "{T}, remove a component counter from ~: add N mana of different colors.": [
+   "activated-cost-kinds"
+  ],
+  "{T}, remove a gold counter from ~: draw a card.": [
+   "activated-cost-kinds"
+  ],
+  "{T}, remove x storage counters from ~: add x mana in any combination of colors.": [
+   "activated-cost-kinds",
+   "variable-amounts"
+  ],
+  "{T}, sacrifice a treasure: goad target creature.": [
+   "activated-cost-kinds",
+   "activated-other-effects"
+  ],
+  "{T}: add one mana of any color that a land an opponent controls could produce.": [
+   "mana-restricted"
+  ],
+  "{T}: add one mana of any color.": [
+   "mana-choice"
+  ],
+  "{T}: add {M} or {M}.": [
+   "mana-choice"
+  ],
+  "{T}: add {M}.": [
+   "mana-multi"
+  ],
+  "{T}: roll a d20.": [
+   "dice"
+  ],
+  "{T}: ~ deals N damage to target attacking creature.": [
+   "damage-targets"
+  ],
+  "~ attacks each combat if able.": [
+   "attack-restrictions"
+  ],
+  "~ deals N damage to target creature you control.": [
+   "damage-targets"
+  ],
+  "~ deals x damage to each creature without flying and each planeswalker.": [
+   "damage-targets",
+   "variable-amounts"
+  ],
+  "~ deals x damage to each creature, where x is the number of creatures on the battlefield.": [
+   "damage-targets",
+   "variable-amounts"
+  ],
+  "~ enters tapped unless you control N or more other mountains.": [
+   "entry-unless-controls"
+  ],
+  "~ enters tapped unless you control a basic land.": [
+   "entry-unless-controls"
+  ],
+  "~ enters tapped unless you control a mountain.": [
+   "entry-unless-controls"
+  ],
+  "~ enters tapped unless you control an equipment.": [
+   "entry-unless-controls"
+  ],
+  "~ enters tapped unless you have N or more opponents.": [
+   "entry-other"
+  ],
+  "~ gets +N/+N for each artifact you control.": [
+   "static-counted"
+  ],
+  "~ gets +x/+N until end of turn, where x is that artifact's mana value.": [
+   "variable-amounts"
+  ],
+  "~ has lifelink as long as you control another dwarf.": [
+   "static-conditional"
+  ]
+ }
+}
