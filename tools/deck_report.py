@@ -42,7 +42,8 @@ from mtg_compiler.corpus import is_basic  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.engine_checkcard import EXIT_PASS, checker_available, run_checker  # noqa: E402
 from mtg_compiler.keywords import extract_keywords  # noqa: E402
-from mtg_compiler.normalize import normalize_card, split_sentences  # noqa: E402
+from mtg_compiler.normalize import (  # noqa: E402
+    INTRINSIC_MANA_REASON, needs_intrinsic_mana, normalize_card, split_sentences, stripped_cost_text)
 from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts  # noqa: E402
 from mtg_compiler.patterns import parse_text  # noqa: E402
 from mtg_compiler.pipeline import build_card_dsl  # noqa: E402
@@ -104,8 +105,10 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
     oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
     abilities, spell, modes, residue, missing = parse_text(oracle_text, dsl)
     phrases = list(residue) + [m.get("oraclePhrase", "") for m in missing if m.get("oraclePhrase")]
-    if residue or missing:
-        return None, phrases
+    if needs_intrinsic_mana(norm["faces"][0]):
+        phrases.append(INTRINSIC_MANA_REASON)
+    if phrases or residue or missing:
+        return None, list(dict.fromkeys(phrases))
     keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(oracle_text))
     card = build_card_dsl(norm, abilities, spell, modes, keywords)
     if manifest is not None:
@@ -120,10 +123,13 @@ def judge_card(name: str, scry: dict | None, oracle: ManifestOracle, schema: dic
                use_checker: bool, manifest: dict | None = None) -> dict:
     """One card's full record for the report (also the unit R-5's cross-check test reads)."""
     rec: dict = {"name": name, "residue": [], "compilerVerdict": None, "compilerReason": None,
-                 "checkerVerdict": None, "checkerReport": None, "fullySupported": False}
+                 "checkerVerdict": None, "checkerReport": None, "fullySupported": False,
+                 "strippedCostText": []}
     if scry is None:
         rec["residue"] = ["oracle:missing"]
         return rec
+    rec["strippedCostText"] = [t for f in normalize_card(scry)["faces"]
+                               for t in stripped_cost_text(f["oracle_text_raw"])]
     card, phrases = compile_card(scry, dsl, manifest)
     if card is None:
         rec["residue"] = phrases
@@ -193,6 +199,13 @@ def render_md(report: dict) -> str:
               "| deck | fully supported | total |", "|---|---:|---:|"]
     for slug, d in report["decks"].items():
         lines.append(f"| {slug} | {d['fullySupported']} | {d['total']} |")
+    flagged = {n: r["strippedCostText"] for n, r in sorted(report["cards"].items()) if r["strippedCostText"]}
+    lines += ["", "## Reminder stripping removed cost text", "",
+              "Check these: the removed parentheses contain `{T}:` or a whole cost sentence.", "",
+              "| card | removed text | fully supported |", "|---|---|---|"]
+    for n, texts in flagged.items():
+        removed = "; ".join(t.replace("\n", " ") for t in texts)
+        lines.append(f"| {n} | {removed} | {'yes' if report['cards'][n]['fullySupported'] else 'no'} |")
     for slug, d in report["decks"].items():
         lines += ["", f"## {slug}", "", "| card | residue | compiler | checker |", "|---|---|---|---|"]
         for n in d["names"]:
