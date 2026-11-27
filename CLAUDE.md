@@ -52,6 +52,7 @@ A CI workflow (`docs-lint`, `tools/docs_lint.py`) checks two things on every pus
 
 ## How work is done here
 - One change per commit set, then stop for external review. The reviewer is a separate chat and reads GitHub only: the repo, CI and `reports/`. Never print full logs; use `| tail -n 5` (`| tail -n 1` for pytest, whose addopts already has `-q`).
+- Before every push, commit, then run `bash tools/prepush.sh && git push origin HEAD:main`. Never push after it fails.
 - Push before reporting. Never force-push `main`; never rewrite pushed history. The last commit of a slice adds its `reports/<date>-<head>.md`. One slice per session.
 - After a slice, tell the user: `pushed <SHA>, CI green, report in reports/`.
 - When re-pinning to a new engine version: vendor only what code or tests read (manifest, schemas, `COMPILER_README.md`, examples, hash list), each file unchanged, bump `ENGINE_VERSION`, regenerate `output/`, and report the coverage delta (before → after per status) plus any card that changed status and why.
