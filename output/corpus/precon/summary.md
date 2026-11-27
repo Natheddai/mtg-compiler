@@ -7,10 +7,10 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.11
 
 ## Overall (647 distinct non-basic cards)
 
-- compiled: 6
+- compiled: 5
 - compiled-but-engine-unsupported: 4
 - failed-validation: 0
-- unparseable: 637
+- unparseable: 638
 - excluded: 0
 - compiler-error: 0
 
@@ -19,7 +19,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.11
 | type set | all cards | of which compiled |
 |---|---|---|
 | accepted-set | 488 | 5 |
-| Artifact | 101 | 1 |
+| Artifact | 101 | 0 |
 | Enchantment | 52 | 0 |
 | Planeswalker | 6 | 0 |
 | other | 0 | 0 |
@@ -29,7 +29,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.11
 | deck | commander | non-basic | playable | unsupported | invalid | unparseable | excluded | basics (copies) |
 |---|---|---|---|---|---|---|---|---|
 | animated-army | Bello, Bard of the Brambles | 82 | 1 | 1 | 0 | 80 | 0 | 18 |
-| built-from-scratch | Daretti, Scrap Savant | 71 | 1 | 2 | 0 | 68 | 0 | 29 |
+| built-from-scratch | Daretti, Scrap Savant | 71 | 0 | 2 | 0 | 69 | 0 | 29 |
 | chishiro | Chishiro, the Shattered Blade | 73 | 0 | 0 | 0 | 73 | 0 | 27 |
 | draconic-rage | Vrondiss, Rage of Ancients | 73 | 0 | 0 | 0 | 73 | 0 | 27 |
 | elven-council | Galadriel, Elven-Queen | 74 | 1 | 0 | 0 | 73 | 0 | 26 |
@@ -44,7 +44,7 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.11
 
 | blocker | cards | only blocker for | decks |
 |---|---|---|---|
-| missing: unmatched_text | 461 | 461 | 11 |
+| missing: unmatched_text | 462 | 462 | 11 |
 | missing: variable_x | 71 | 60 | 11 |
 | missing: effect_tutor | 31 | 28 | 10 |
 | missing: cost_sacrifice | 17 | 13 | 6 |

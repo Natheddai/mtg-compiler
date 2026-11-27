@@ -122,6 +122,20 @@ def split_sentences(text: str) -> list[str]:
     return out
 
 
+def mark_after_activated(text: str) -> list[tuple[str, bool]]:
+    """``split_sentences``, each sentence paired with True when an earlier sentence on the same oracle
+    line (or bullet) is an activated ability, i.e. has a colon outside double quotes (O-12, ruling
+    2026-11-27-9665132 item 2). Such a sentence belongs to that ability; it is never parsed on its own."""
+    out: list[tuple[str, bool]] = []
+    for chunk in (text or "").replace("\r\n", "\n").replace("\r", "\n").split("•"):
+        for line in chunk.split("\n"):
+            bound = False
+            for sentence in split_sentences(line):
+                out.append((sentence, bound))
+                bound = bound or ":" in re.sub(r'"[^"]*"', "", sentence)
+    return out
+
+
 def parse_type_line(type_line: str) -> tuple[list[str], list[str], list[str]]:
     """Parse 'Legendary Creature — Bear' into (supertypes, types, subtypes)."""
     if not type_line:
