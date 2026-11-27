@@ -235,6 +235,14 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         # line (C4 -- not a manifest limit on addMana.amount, just this pattern's narrow scope).
         "{T}: Add {C}{C}{C}.",
     ],
+    "P041_activated_draw": [
+        # Loot rider after the draw: the pattern is anchored at "Draw N cards." and has no discard slot.
+        "{1}, {T}: Draw a card, then discard a card.",
+        # "Target player draws" is not "you draw".
+        "{2}, {T}: Target player draws a card.",
+        # A trigger is not an activated ability.
+        "When this artifact enters: Draw a card.",
+    ],
 }
 
 

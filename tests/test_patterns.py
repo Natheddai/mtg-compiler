@@ -1,6 +1,8 @@
 """Per-pattern tests: every pattern ID has at least one test + sample cards."""
 
 import sys
+import pytest
+
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -408,3 +410,38 @@ def test_P040_sol_ring_two_colorless():
     assert match_pattern(s, dsl="0.6")[0] is None
 
 
+
+
+def _activated(sentence, pid, dsl="0.12"):
+    pat, m = match_pattern(sentence, dsl=dsl)
+    assert pat and pat["id"] == pid, pat
+    return build_from_match(pid, m, sentence, dsl=dsl)
+
+
+@pytest.mark.parametrize("sentence,costs,count", [
+    ("{3}, {T}: Draw a card.", [{"cost": "mana", "amount": "{3}"}, {"cost": "tap"}], 1),
+    ("Sacrifice this artifact: Draw a card.", [{"cost": "sacrifice", "selector": {"self": True}}], 1),
+    ("{2}, {T}, Sacrifice this artifact: Draw two cards.",
+     [{"cost": "mana", "amount": "{2}"}, {"cost": "tap"},
+      {"cost": "sacrifice", "selector": {"self": True}}], 2),
+    ("{1}{R}, {T}, Sacrifice this land: Draw a card.",
+     [{"cost": "mana", "amount": "{1}{R}"}, {"cost": "tap"},
+      {"cost": "sacrifice", "selector": {"self": True}}], 1),
+])
+def test_P041_activated_draw(sentence, costs, count):
+    assert _activated(sentence, "P041_activated_draw") == {"ability": {
+        "kind": "activated", "costs": costs,
+        "effects": [{"node": "draw", "target": {"controller": "you", "of": "player"}, "count": count}]}}
+    # gated: live and earlier stamps are unchanged.
+    assert match_pattern(sentence, dsl="0.11")[0] is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "{T}, Sacrifice a creature: Draw a card.",       # sacrifices something else
+    "{T}, Discard a card: Draw a card.",             # cost kind with no handling here
+    "{T}, {T}: Draw a card.",                        # repeated cost
+    "{1}, {2}: Draw a card.",                        # two mana costs
+])
+def test_P041_unrepresentable_cost_list_builds_nothing(sentence):
+    pat, m = match_pattern(sentence, dsl="0.12")
+    assert pat is None or build_from_match(pat["id"], m, sentence, dsl="0.12") == {}
