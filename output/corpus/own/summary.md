@@ -36,18 +36,17 @@ Fetched: 2026-11-13  Schema: 0.5  Engine: 0.3.11
 
 | blocker | cards | only blocker for | decks |
 |---|---|---|---|
-| missing: unmatched_text | 115 | 115 | 3 |
-| missing: keyword_equip | 46 | 41 | 3 |
-| missing: variable_x | 17 | 13 | 3 |
-| missing: effect_tutor | 9 | 8 | 3 |
-| missing: cost_discard | 7 | 5 | 3 |
-| missing: keyword_protection | 5 | 4 | 2 |
+| missing: unmatched_text | 156 | 156 | 3 |
+| missing: variable_x | 17 | 14 | 3 |
+| missing: effect_tutor | 9 | 9 | 3 |
+| missing: cost_discard | 7 | 6 | 3 |
+| missing: keyword_protection | 5 | 5 | 2 |
 | missing: replacement_effect | 4 | 3 | 3 |
 | missing: cost_sacrifice | 3 | 2 | 3 |
 | missing: keyword_enchant | 3 | 3 | 1 |
 | engine: layout 'adventure' defined but not implemented | 2 | 2 | 1 |
 | missing: cost_payLife | 2 | 2 | 2 |
-| missing: effect_tap | 2 | 1 | 2 |
+| missing: effect_tap | 2 | 2 | 2 |
 | missing: modal_modes | 2 | 2 | 1 |
 | engine: card type set ['Artifact', 'Land'] not implemented (cardTypes: Artifact, Creature, Enchantment, Instant, Land, Sorcery; single type only) | 1 | 1 | 2 |
 | engine: layout 'dfc' defined but not implemented | 1 | 1 | 1 |

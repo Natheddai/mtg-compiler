@@ -74,18 +74,14 @@ MISSING_KEYWORD_PATTERNS: list[tuple[str, str, dict]] = [
             "proposedNodeShape": {"keyword": "enchant", "params": {"what": "<quality>"}},
         },
     ),
-    (
-        "equip",
-        r"^equip\b",
-        {
-            "construct": "keyword_equip",
-            "proposedNodeShape": {
-                "ability": "activated",
-                "costs": [{"cost": "mana", "amount": "{...}"}],
-                "effects": [{"node": "attach"}],
-            },
-        },
-    ),
+    # "equip" was here (keyword_equip) before patterns.py's P036_equip recogniser
+    # existed: now that a real recogniser emits the manifest-declared
+    # {"kind": "keyword", "keyword": "equip", ...} shape, flagging every "Equip ..."
+    # sentence missing here too would permanently keep equip cards unparseable
+    # (parse_text ORs kw_missing with pat_missing unconditionally). An equip variant
+    # the recogniser's regex doesn't match (e.g. "Equip legendary creature {3}.") now
+    # falls through as plain residue instead -- still unparseable, just not
+    # double-recorded as a missing-construct.
 ]
 
 

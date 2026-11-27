@@ -208,6 +208,28 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         # An X-per-creature-type count, not a fixed one (Orcrist, Goblin-cleaver's trigger).
         "Create a Treasure token for each creature you control of that type.",
     ],
+    "P036_equip": [
+        # Blackblade Reforged-style: "Equip" is followed by a creature-type restriction, not
+        # straight into a mana-cost group, so the cost pattern never gets to start matching.
+        "Equip legendary creature {3}.",
+        # Commander's Plate's second equip cost: a different reduced-group keyword, same issue.
+        "Equip commander {3}.",
+    ],
+    "P037_equipped_pt": [
+        # Variable/per-creature-type bonus: no DSL slot for a variable amount (C4), and the regex
+        # requires the period to follow the fixed +M/+M directly.
+        "Equipped creature gets +1/+0 for each artifact you control.",
+    ],
+    "P038_equipped_keyword": [
+        # Shares the "Equipped creature " subject but a different predicate (a restriction, not a
+        # keyword grant) -- "has" never appears, so the regex's literal "has" never matches.
+        "Equipped creature can't be blocked except by creatures with flying or reach.",
+    ],
+    "P039_equipped_pt_and_keyword": [
+        # Depala, Pilot Exemplar-style per-type bonus wedged between the PT delta and "and has":
+        # the regex requires " and has" immediately after the fixed +M/+M, so this never matches.
+        "Equipped creature gets +1/+0 for each artifact you control and has trample.",
+    ],
 }
 
 
