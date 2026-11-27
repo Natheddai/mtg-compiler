@@ -28,7 +28,25 @@ SCHEMA = json.loads((ROOT / "schema" / f"card-dsl.v{ORACLE_STAMP}.json").read_te
 # Named, temporary disagreements the compiler side believes are right and the engine disagrees with
 # (ruling item 4: "if you believe the engine is wrong, list the card ... as a finding for the engine" --
 # never allowlisted silently). Empty unless a specific card is added here with a comment explaining why.
-KNOWN_ENGINE_DISAGREEMENTS: dict[str, str] = {}
+KNOWN_ENGINE_DISAGREEMENTS: dict[str, str] = {
+    # Finding for the engine (ruling 2026-11-27-4f99abb item 4; reported in reports/):
+    # Kor Halberd is the first real-deck Equipment card whose ONLY sentences are Equipment
+    # sentences (P036/P037/P039 fully cover "Equipped creature gets +1/+1 and has vigilance." and
+    # "Equip {1}."), so it's the first time any Equipment card reaches compiler=supported. The
+    # compiled shape is independently verified correct against the vendored ManifestOracle (the
+    # static schema+constraint checker: (True, None), same host-affected modifyPT/grantKeyword +
+    # equip shapes test_oracle_ae.py itself exercises) -- this is not a compiler-shape disagreement.
+    # The LIVE check-card run instead fails with "Cast mana failed: Insufficient mana to pay
+    # {1}{G} (pool W5 U0 B0 R0 G0 C0)": Kor Halberd's own cost is {W} and its equip cost is the
+    # generic {1}, so neither names green: the {1}{G} spend belongs to some OTHER creature the
+    # check-card harness itself casts to have something on the battlefield to equip, while the
+    # pool it provisions is sized to the card UNDER TEST's own color identity (W only). That
+    # combination can never pay a green cost for any Equipment card outside white/green color
+    # identity -- an engine-side check-card fixture gap, not a compiler defect.
+    "Kor Halberd": "engine check-card fixture: casts a presumed {1}{G} test creature to equip onto, "
+                   "but only provisions mana matching the card under test's own color identity "
+                   "(W here) -- see the comment above and reports/ for the full writeup.",
+}
 
 
 def test_compiler_supported_cards_all_pass_the_real_engine_checker():
