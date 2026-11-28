@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.15.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.16.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`, exactly one): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -133,6 +133,7 @@ Trigger `recipient`:
 - `loseLife`: `amount`: whole number >= 1; `target`: a target word (see Target words)
 - `moveZone`: `destination`: one of `battlefield`, `exile`, `graveyard`, `hand`, `libraryBottom`, `libraryTop`; `target`: a target word (see Target words)
 - `pump`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `power`: whole number; `target`: a target word (see Target words); `toughness`: whole number
+- `search`: `anyNumber` (optional): bool; `count` (optional): whole number; `destination` (optional): one of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `destinations` (optional): list of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `filter`: a target word (see Target words); `library` (optional): one of `you`; `reveal` (optional): bool; `shuffle`: one of `after`, `beforePlacing`, `none`; `upTo` (optional): bool
 
 ### Instants and sorceries (`spell`)
 

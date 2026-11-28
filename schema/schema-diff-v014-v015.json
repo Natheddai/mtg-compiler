@@ -1,0 +1,25 @@
+{
+  "oldVersion": "0.14",
+  "newVersion": "0.15",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/effectV06/properties/library/enum: \u002Byou",
+    "enum #/$defs/effectV06/properties/node/enum: \u002Bsearch",
+    "enum #/$defs/effectV06/properties/shuffle/enum: \u002Bafter",
+    "enum #/$defs/effectV06/properties/shuffle/enum: \u002BbeforePlacing",
+    "enum #/$defs/effectV06/properties/shuffle/enum: \u002Bnone",
+    "property #/$defs/effectV06: \u002BanyNumber",
+    "property #/$defs/effectV06: \u002Bdestinations",
+    "property #/$defs/effectV06: \u002Bfilter",
+    "property #/$defs/effectV06: \u002Blibrary",
+    "property #/$defs/effectV06: \u002Breveal",
+    "property #/$defs/effectV06: \u002Bshuffle",
+    "property #/$defs/effectV06: \u002BupTo",
+    "property #/$defs/selector: \u002BanySubtypes",
+    "property #/$defs/selector: \u002Bname"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

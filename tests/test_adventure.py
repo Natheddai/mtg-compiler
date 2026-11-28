@@ -143,4 +143,4 @@ def test_slice_g_shapes_do_not_over_match(text):
 ])
 def test_slice_g_shapes_need_a_0_14_stamp(text):
     assert parse_text(text, "0.13")[3] == [text]
-    assert parse_text(text, "0.14")[3] == []
+    assert parse_text(text, "0.15")[3] == []
