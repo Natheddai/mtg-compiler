@@ -1573,9 +1573,6 @@
   "whenever a creature an opponent controls dies, ~ deals N damage to that creature's controller.": [
    "trigger-targets"
   ],
-  "whenever a creature an opponent controls enters, you gain N life.": [
-   "watcher-trigger-gain"
-  ],
   "whenever a creature you control enters, it deals damage equal to its power to any target.": [
    "trigger-targets",
    "variable-amounts"

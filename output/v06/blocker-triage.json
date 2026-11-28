@@ -3413,17 +3413,6 @@
     },
     {
       "capabilities": [
-        "watcher-trigger-gain"
-      ],
-      "cards": [
-        "Authority of the Consuls"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "whenever a creature an opponent controls enters, you gain N life."
-    },
-    {
-      "capabilities": [
         "trigger-targets",
         "variable-amounts"
       ],
@@ -4831,7 +4820,7 @@
       "gap": "trigger-grant"
     },
     {
-      "alsoNeedsCompilerWork": true,
+      "alsoNeedsCompilerWork": false,
       "card": "Authority of the Consuls",
       "gap": "entry-other"
     },

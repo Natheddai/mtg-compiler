@@ -135,7 +135,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Apostle's Blessing | Target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn. |  |  |
 | Arcane Encyclopedia |  | supported | pass |
 | Argentum Armor | Whenever equipped creature attacks, destroy target permanent. |  |  |
-| Authority of the Consuls | Creatures your opponents control enter tapped.; Whenever a creature an opponent controls enters, you gain 1 life. |  |  |
+| Authority of the Consuls | Creatures your opponents control enter tapped. |  |  |
 | Banishing Light | When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield. |  |  |
 | Basilisk Collar |  | supported | pass |
 | Bilbo's Ring | During your turn, equipped creature has hexproof and can't be blocked.; Whenever equipped creature attacks alone, you draw a card and you lose 1 life.; Equip Halfling {1}. |  |  |

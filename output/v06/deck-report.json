@@ -173,8 +173,7 @@
       "fullySupported": false,
       "name": "Authority of the Consuls",
       "residue": [
-        "Creatures your opponents control enter tapped.",
-        "Whenever a creature an opponent controls enters, you gain 1 life."
+        "Creatures your opponents control enter tapped."
       ],
       "strippedCostText": []
     },
