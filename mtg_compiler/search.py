@@ -13,9 +13,10 @@ Words that name something are read from the vendored manifest (C3): the card typ
 subtype table. Anything else in the filter ("with mana value ...", "named ...", "another player's library")
 builds nothing (C4); the sentence stays residue.
 
-Refused with a reason, not residue-by-accident: a search that can put more than one card onto the battlefield
-(`count` > 1 or "any number" to the battlefield, or two battlefield destinations). The engine has a reproduced
-bug there (simultaneous entrants count each other); the card stays unsupported until the engine fixes it.
+Refused with a reason, not residue-by-accident, only where the pinned manifest says so (C3): when it declares
+`v06.searchLimits.maxBattlefieldCards`, a search that can put more cards onto the battlefield than that (`count`
+> limit, "any number" to the battlefield, or two battlefield destinations) is not emitted. A manifest with no
+such limit (0.3.18: simultaneous entry works) refuses nothing; the same code refuses again if a pin declares it.
 """
 
 from __future__ import annotations
@@ -67,6 +68,18 @@ def _vocabulary() -> tuple[dict[str, str], dict[str, str], frozenset[str]]:
     return ({t.lower(): t for t in fields["types"]["values"]},
             {t.lower(): t for t in fields["supertypes"]["values"]},
             frozenset(v06["subtypes"]))
+
+
+def battlefield_limit() -> int | None:
+    """`v06.searchLimits.maxBattlefieldCards` of the pinned manifest, or None when it declares no limit."""
+    v06 = json.loads((_ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))["v06"]
+    return (v06.get("searchLimits") or {}).get("maxBattlefieldCards")
+
+
+def _over_limit(cards: int | None) -> bool:
+    """Can a search put `cards` cards (None = any number) onto the battlefield past the manifest's limit?"""
+    limit = battlefield_limit()
+    return limit is not None and (cards is None or cards > limit)
 
 
 def parse_filter(text: str | None) -> dict | None:
@@ -167,16 +180,16 @@ def build_search(m: re.Match) -> dict | Refused | None:
         if put != "one" or not many or n != 2 or "anyNumber" in effect:
             return None
         dests = [_DESTINATION[d1], _DESTINATION[d2]]
-        if all(d.startswith("battlefield") for d in dests):
+        if all(d.startswith("battlefield") for d in dests) and _over_limit(2):
             return Refused("search_multiple_battlefield",
-                           "two cards onto the battlefield: the engine counts simultaneous entrants against each other")
+                           "two cards onto the battlefield: the pinned manifest limits a search to fewer")
         effect["destinations"] = dests
         return effect
     if put == "one" or not agrees(put):
         return None
     dest = _DESTINATION[d1]
-    if dest.startswith("battlefield") and many:
+    if dest.startswith("battlefield") and many and _over_limit(None if "anyNumber" in effect else n):
         return Refused("search_multiple_battlefield",
-                       "more than one card onto the battlefield: the engine counts simultaneous entrants against each other")
+                       "more cards onto the battlefield than the pinned manifest allows a search")
     effect["destination"] = dest
     return effect

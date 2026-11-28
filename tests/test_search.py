@@ -195,24 +195,48 @@ def test_the_split_names_each_card_in_written_order():
 
 # ------------------------------------------------------------------ more than one card onto the battlefield
 
-@pytest.mark.parametrize("clause", [
+MANY = [
     "up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
     "two basic land cards, reveal them, put them onto the battlefield, then shuffle.",
     "any number of Elf cards, put them onto the battlefield, then shuffle.",
     "up to two basic land cards, put one onto the battlefield and the other onto the battlefield tapped, then shuffle.",
-])
-def test_a_search_that_can_put_several_cards_onto_the_battlefield_is_refused_with_a_reason(clause):
+]
+
+
+def test_the_pinned_manifest_declares_no_search_limit():
+    from mtg_compiler.search import battlefield_limit
+    assert battlefield_limit() is None
+
+
+@pytest.mark.parametrize("clause", MANY)
+def test_a_search_for_several_cards_onto_the_battlefield_is_emitted_when_the_manifest_has_no_limit(clause):
+    got = _effect(clause)
+    assert isinstance(got, dict) and got["node"] == "search"
+    assert (got.get("destination") or got["destinations"][0]).startswith("battlefield")
+    _a, spell, _m, residue, missing = parse_text("Search your library for " + clause, DSL)
+    assert spell is not None and residue == [] and missing == []
+
+
+@pytest.mark.parametrize("clause", MANY)
+def test_a_manifest_that_declares_a_limit_makes_the_same_searches_refused_with_a_reason(clause, monkeypatch):
+    monkeypatch.setattr("mtg_compiler.search.battlefield_limit", lambda: 1)
     got = _effect(clause)
     assert isinstance(got, Refused) and got.construct == "search_multiple_battlefield"
-    _abilities, spell, _modes, residue, missing = parse_text("Search your library for " + clause, DSL)
+    _a, spell, _m, residue, missing = parse_text("Search your library for " + clause, DSL)
     assert spell is None and residue == ["Search your library for " + clause]
     assert [m["construct"] for m in missing] == ["search_multiple_battlefield"]
 
 
-def test_the_refused_card_is_unsupported_end_to_end():
+def test_a_limit_of_two_refuses_three_cards_but_not_two(monkeypatch):
+    monkeypatch.setattr("mtg_compiler.search.battlefield_limit", lambda: 2)
+    assert not isinstance(_effect("two basic land cards, reveal them, put them onto the battlefield, then shuffle."), Refused)
+    assert isinstance(_effect("three basic land cards, put them onto the battlefield, then shuffle."), Refused)
+
+
+def test_the_several_card_search_is_supported_end_to_end():
     text = "Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle."
     card, residue = compile_card(_card(text), DSL, MANIFEST)
-    assert card is None and residue == [text]
+    assert card is not None and residue == []
 
 
 def test_one_card_to_the_battlefield_and_one_elsewhere_is_fine():
