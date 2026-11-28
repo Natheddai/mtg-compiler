@@ -309,6 +309,13 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         # A trigger on another permanent entering is not the source's own.
         "Whenever a creature enters under your control, search your library for a Forest card, put it into your hand, then shuffle.",
     ],
+    "P052_watcher_enters": [
+        # The card itself entering is a self trigger, not a watcher; "enters under your control" is not the wording.
+        "Whenever ~ enters, you gain 1 life.",
+        "Whenever a creature enters under your control, you gain 1 life.",
+        # A trigger on another permanent dying is not this pattern's event.
+        "Whenever another creature you control dies, you gain 1 life.",
+    ],
 }
 
 

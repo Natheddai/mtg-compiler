@@ -14,6 +14,7 @@ from collections import Counter
 
 from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
+from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -532,6 +533,17 @@ PATTERNS: list[dict] = [
         "kind": "triggered",
         "samples": ["Dwarven Recruiter"],
         "since": "0.15",
+    },
+    {
+        "id": "P052_watcher_enters",
+        "description": "Whenever another|a|an <noun phrase> enters / one or more [other] <plural> enter, <one effect>."
+                       " -> triggered entersBattlefield with a watcher `source` selector (+ oneOrMore) (0.9; engine"
+                       " 0.3.7 E1, ruling 726f174, O-19). Grammar and named refusals in `watchers.py`; the source"
+                       " fields are gated on v06.watcherSource, the effect's player word on v06.triggerShapes.",
+        "regex": WATCHER_REGEX,
+        "kind": "triggered",
+        "samples": ["Soul Warden", "Corpse Knight", "Impact Tremors"],
+        "since": "0.9",
     },
 ]
 
@@ -1217,6 +1229,14 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         return {"ability": {"kind": "triggered",
                             "trigger": {"on": "entersBattlefield", "source": {"self": True}},
                             "effects": [effect]}}
+    if pid == "P052_watcher_enters":
+        built = build_watcher_enters(m)
+        if built is None:
+            return {}
+        if isinstance(built, Refused):
+            return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
+                                "proposedNodeShape": {"note": built.reason}}}
+        return {"ability": built}
     if pid == "P023_until_eot_team":
         # A one-turn team pump is what a spell DOES (a `pump` effect), not a static ability: the sentence stands
         # alone on an instant or sorcery. A permanent card with a top-level spell is refused downstream.
