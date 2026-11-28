@@ -29,9 +29,10 @@ reference. Each is read from a manifest key and is a no-op when the key is absen
 - ``layout`` is matched exactly (``"NORMAL"`` is Vocabulary); before 0.3.3 the
   reference compared it case-insensitively.
 
-Known, deliberate divergences from the C# text (none reachable through the
-manifest's tables with ordinary JSON; listed so a cross-check mismatch can
-be traced):
+Known, deliberate divergences from the C# text (listed so a cross-check
+mismatch can be traced). One is reachable with ordinary JSON, on purpose: a card's own
+``manaCost`` must match ``v06.manaPattern`` (the loader checks it; the C# does not, O-14).
+The rest are not reachable through the manifest's tables with ordinary JSON:
 - Strings and numbers are compared by decoded value, as the engine does since
   0.3.3 (``"\\u0070layer"`` is ``"player"``; ``1``, ``1.0`` and ``1E0`` are one
   number). Python parses a non-integer literal to a float first, so a literal
@@ -361,7 +362,21 @@ class ManifestOracle:
                 self._bad("Structure")
             else:
                 self._body(sp, "spell")
+        self._mana_cost(c)
         self._adventure(c, types or [])
+
+    def _mana_cost(self, obj) -> None:
+        """Divergence from the C# reference, ruling COMPILER-2026-11-27-b0e43da item 3b (O-14): the reference
+        applies `manaPattern` only to mana-typed slots, but the engine's loader applies it to a card's own
+        `manaCost` ("Unknown mana symbol": hybrid and Phyrexian symbols). The manifest declares the pattern
+        (`v06.manaPattern`, "the regex a mana cost string must match"), so the oracle reads it here too (C3).
+        An absent or empty cost (a land) is not a cost string and is left alone."""
+        pattern = _prop(self.V, "manaPattern")
+        cost = _prop(obj, "manaCost")
+        if pattern is _MISSING or not isinstance(cost, str) or cost == "":
+            return
+        if not re.search(pattern, cost):
+            self._bad("Parameter")
 
     def _adventure(self, c, types) -> None:
         """0.3.13 (CR 716, C# Adventure): the card field and the layout go together; the card is a nonland
@@ -394,6 +409,7 @@ class ManifestOracle:
         for key in ("name", "manaCost", "text"):
             if key in a and not isinstance(a[key], str):
                 self._bad("Structure")
+        self._mana_cost(a)
         if "types" in a:
             own = self._strings(a, "types", True)
             if own is not None and not (len(own) == 1 and _has(_get(spec, "types"), own[0])):
