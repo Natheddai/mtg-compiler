@@ -13,6 +13,7 @@ import re
 from collections import Counter
 
 from .keywords import KEYWORD_PHRASES
+from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -68,13 +69,14 @@ def grantable_keyword_tokens(text: str) -> list[str] | None:
 
 
 # Activation cost list "<cost>[, <cost>]*" for P041+ (0.12, ruling 2026-11-27-a81c4fc item 2): one mana
-# cost, {T}, and sacrificing the source itself, each at most once. Anything else -> None -> residue (C4).
+# cost, {T}, paying life (0.15 search fetch lands) and sacrificing the source itself, each at most once. Anything else -> None -> residue (C4).
 _MANA_COST_RE = re.compile(r"(?:\{(?:[0-9]+|[WUBRGC])\})+", re.IGNORECASE)
 _SACRIFICE_SELF_RE = re.compile(r"Sacrifice (?:~|this (?:artifact|creature|enchantment|land|Equipment))", re.IGNORECASE)
+_PAY_LIFE_RE = re.compile(r"Pay ([1-9][0-9]*) life", re.IGNORECASE)
 
 
 # The cost prefix a P041+ regex captures: only cost-shaped parts, so a trigger ("When ...: ") never matches.
-_COST_PART = r'(?:(?:\{(?:[0-9]+|[WUBRGCT])\})+|Sacrifice [^,:"]+)'
+_COST_PART = r'(?:(?:\{(?:[0-9]+|[WUBRGCT])\})+|Sacrifice [^,:"]+|Pay [1-9][0-9]* life)'
 _COSTS = rf"({_COST_PART}(?:, {_COST_PART})*)"
 
 
@@ -85,6 +87,8 @@ def parse_activation_costs(text: str) -> list[dict] | None:
             cost = {"cost": "tap"}
         elif _SACRIFICE_SELF_RE.fullmatch(part):
             cost = {"cost": "sacrifice", "selector": {"self": True}}
+        elif _PAY_LIFE_RE.fullmatch(part):
+            cost = {"cost": "payLife", "amount": int(_PAY_LIFE_RE.fullmatch(part).group(1))}
         elif _MANA_COST_RE.fullmatch(part):
             cost = {"cost": "mana", "amount": part.upper()}
         else:
@@ -495,6 +499,39 @@ PATTERNS: list[dict] = [
         "samples": ["Glóin the Mighty"],
         "since": "0.14",
     },
+    {
+        "id": "P049_search_spell",
+        "description": "Search your library for <quantity> <filter> card[s], <reveal/put/shuffle clauses>. -> spell"
+                       " search (0.15; engine slice search, manifest v06.effects.search). One grammar, search.CLAUSE:"
+                       " a/an/one..six, up to N, any number of; a filter of card types, supertypes, subtypes; each"
+                       " destination, the 'one ... and the other ...' split, reveal and both shuffle orders. A filter"
+                       " word the manifest does not name, or a search that can put more than one card onto the"
+                       " battlefield, builds nothing.",
+        "regex": rf"^Search your library for {_SEARCH_CLAUSE}\.$",
+        "kind": "spell",
+        "samples": ["Rampant Growth", "Cultivate", "Open the Armory", "Steelshaper's Gift", "Sylvan Tutor"],
+        "since": "0.15",
+    },
+    {
+        "id": "P050_search_activated",
+        "description": "<costs>: Search your library for ... -> activated search (0.15). Same grammar as P049; the"
+                       " costs are parse_activation_costs' (mana, {T}, pay N life, sacrifice the source).",
+        "regex": rf"^{_COSTS}: Search your library for {_SEARCH_CLAUSE}\.$",
+        "kind": "activated",
+        "samples": ["Arid Mesa", "Evolving Wilds"],
+        "since": "0.15",
+    },
+    {
+        "id": "P051_search_enters",
+        "description": "When ~/this <permanent> enters[ the battlefield], search your library for ... -> triggered"
+                       " entersBattlefield (self) search (0.15). Same grammar as P049. 'you may' is not read: the"
+                       " manifest has no optional slot.",
+        "regex": rf"^(?:When|Whenever) (?:~|this (?:creature|artifact|enchantment|land|permanent)) enters"
+                 rf"(?: the battlefield)?, search your library for {_SEARCH_CLAUSE}\.$",
+        "kind": "triggered",
+        "samples": ["Dwarven Recruiter"],
+        "since": "0.15",
+    },
 ]
 
 # Missing-construct detectors: schema has NO node for these -> unparseable.
@@ -574,6 +611,7 @@ MISSING_PATTERNS: list[dict] = [
         "id": "M09_paylife_cost",
         "regex": r"[Pp]ay (\d+|X) life",
         "construct": "cost_payLife",
+        "until": "0.15",     # parse_activation_costs reads "Pay N life" from 0.15 (P050); other sentences stay residue
         "proposedNodeShape": {"cost": "payLife", "params": {"amount": 0}},
     },
     {
@@ -599,6 +637,7 @@ MISSING_PATTERNS: list[dict] = [
         "id": "M12_search_library",
         "regex": r"[Ss]earch your library",
         "construct": "effect_tutor",
+        "until": "0.15",     # the manifest declares `search` from 0.15 (P049-P051): not a missing node any more
         "proposedNodeShape": {
             "node": "searchLibrary",
             "params": {"destination": "hand|battlefield|...", "shuffle": True},
@@ -658,6 +697,8 @@ def draw_count(token: str) -> int:
 
 def match_missing(sentence: str, dsl: str = "0.1") -> dict | None:
     for pat in MISSING_PATTERNS:
+        if "until" in pat and dsl_at_least(dsl, pat["until"]):
+            continue                     # the engine has the node from this DSL minor on
         rx = pat["regex02"] if "regex02" in pat and dsl_at_least(dsl, "0.2") else pat["regex"]
         if re.search(rx, sentence, re.IGNORECASE):
             return {
@@ -1161,6 +1202,20 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
                              "target": {"controller": "you", "of": "player"}}],
             }
         }
+    if pid in ("P049_search_spell", "P050_search_activated", "P051_search_enters"):
+        effect = build_search(m)
+        if effect is None:
+            return {}
+        if isinstance(effect, Refused):
+            return {"missing": {"construct": effect.construct, "oraclePhrase": sentence.strip(),
+                                "proposedNodeShape": {"note": effect.reason}}}
+        if pid == "P049_search_spell":
+            return {"spell": {"targets": "none", "effects": [effect]}}
+        if pid == "P050_search_activated":
+            return _activated_fragment(m.group(1), [effect])
+        return {"ability": {"kind": "triggered",
+                            "trigger": {"on": "entersBattlefield", "source": {"self": True}},
+                            "effects": [effect]}}
     if pid in ("P023_until_eot_team", "P024_anthem_yours"):
         duration = "untilEndOfTurn" if pid == "P023_until_eot_team" else "indefinite"
         return {
@@ -1246,6 +1301,10 @@ def parse_sentences(
             continue
         assert m is not None
         frag = build_from_match(pat["id"], m, s, dsl)
+        if "missing" in frag:                    # read in full and refused with a named reason (P049-P051)
+            missing.append(frag["missing"])
+            residue.append(s)
+            continue
         if pat["id"] == "P022_modal":
             modal_hit = True
             residue.append(s)

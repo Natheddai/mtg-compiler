@@ -1206,8 +1206,7 @@
         "paper"
       ]
     },
-    "expected_status": "unparseable",
-    "expected_missing": "effect_tutor"
+    "expected_status": "compiled"
   },
   {
     "oracle_id": "frost-001",

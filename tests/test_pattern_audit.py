@@ -290,6 +290,25 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "At the beginning of your precombat main phase, add {R}{R}.",
         "At the beginning of your first main phase, add {R}{R} for each Dwarf you control.",
     ],
+    "P049_search_spell": [
+        # "you may": the manifest's `search` has no optional slot.
+        "You may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+        # Another player's library, and a filter the search position has no field for (mana value).
+        "Search target opponent's library for a card, put it into your hand, then shuffle.",
+        "Search your library for a creature card with mana value 3 or less, put it onto the battlefield, then shuffle.",
+        # A second zone: the grammar is the library only.
+        "Search your library and/or graveyard for a card named Gideon, put it into your hand, then shuffle.",
+    ],
+    "P050_search_activated": [
+        # A cost the cost list does not read (discard), and a filter word it does not read ("named").
+        "{2}, Discard a card: Search your library for a basic land card, put it into your hand, then shuffle.",
+        "{T}: Search your library for a card named Sol Ring, put it into your hand, then shuffle.",
+    ],
+    "P051_search_enters": [
+        "When this creature enters, you may search your library for a basic land card, put it into your hand, then shuffle.",
+        # A trigger on another permanent entering is not the source's own.
+        "Whenever a creature enters under your control, search your library for a Forest card, put it into your hand, then shuffle.",
+    ],
 }
 
 

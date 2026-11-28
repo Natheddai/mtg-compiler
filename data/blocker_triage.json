@@ -1388,21 +1388,6 @@
   "scry N.": [
    "scry-draw-discard"
   ],
-  "search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.": [
-   "search-library"
-  ],
-  "search your library for a creature card, reveal it, then shuffle and put that card on top.": [
-   "search-library"
-  ],
-  "search your library for an aura or equipment card, reveal it, put it into your hand, then shuffle.": [
-   "search-library"
-  ],
-  "search your library for an equipment card, reveal that card, put it into your hand, then shuffle.": [
-   "search-library"
-  ],
-  "search your library for up to N basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.": [
-   "search-library"
-  ],
   "smash relics — destroy up to x target artifacts and/or enchantments.": [
    "destroy-nonCreature",
    "modal",
@@ -1581,9 +1566,6 @@
   "when ~ enters, return target equipment card from your graveyard to the battlefield.": [
    "trigger-targets",
    "zone-return"
-  ],
-  "when ~ enters, search your library for any number of dwarf cards, reveal them, then shuffle and put those cards on top in any order.": [
-   "search-library"
   ],
   "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control.": [
    "choose-on-entry"
@@ -1953,9 +1935,6 @@
   ],
   "{M}: permanents your opponents control lose hexproof and indestructible until end of turn.": [
    "activated-other-effects"
-  ],
-  "{T}, pay N life, sacrifice ~: search your library for a mountain or plains card, put it onto the battlefield, then shuffle.": [
-   "search-library"
   ],
   "{T}, pay N life: exile the top card of your library.": [
    "activated-other-effects",

@@ -1,23 +1,31 @@
 {
   "byStatus": {
-    "checker-fail": 290,
+    "checker-fail": 298,
     "checker-unsupported": 0,
-    "compiler-unsupported": 170,
-    "fully-supported": 934,
-    "residue": 30203
+    "compiler-unsupported": 172,
+    "fully-supported": 1016,
+    "residue": 30111
   },
   "checkerRejections": [
     {
-      "cards": 263,
+      "cards": 268,
       "reason": "Cast mana failed: the smoke scenario's mana pool cannot pay the cost"
     },
     {
-      "cards": 26,
+      "cards": 27,
       "reason": "load: unknown mana symbol (hybrid or Phyrexian)"
     },
     {
       "cards": 1,
       "reason": "SetupCreature: force_of_savagery did not enter."
+    },
+    {
+      "cards": 1,
+      "reason": "could not assemble {W}{G} for player 0"
+    },
+    {
+      "cards": 1,
+      "reason": "could not assemble {W}{G}{G} for player 0"
     }
   ],
   "inputs": {
@@ -42,15 +50,15 @@
   },
   "line": {
     "all": [
-      934,
+      1016,
       31597
     ],
     "own": [
-      30,
+      37,
       220
     ],
     "precon": [
-      39,
+      48,
       652
     ]
   },

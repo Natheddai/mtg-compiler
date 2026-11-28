@@ -2495,10 +2495,33 @@
       "residue": []
     },
     "tutor-001": {
-      "card": null,
-      "residue": [
-        "Search your library for a card, put that card into your hand, then shuffle."
-      ]
+      "card": {
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "demonic_tutor",
+        "manaCost": "{1}{B}",
+        "name": "Demonic Tutor",
+        "oracleId": "tutor-001",
+        "spell": {
+          "effects": [
+            {
+              "destination": "hand",
+              "filter": {
+                "of": "card"
+              },
+              "node": "search",
+              "shuffle": "after"
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Search your library for a card, put that card into your hand, then shuffle.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "residue": []
     },
     "twin-axe-test-001": {
       "card": {
