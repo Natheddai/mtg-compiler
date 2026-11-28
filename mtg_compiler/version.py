@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
-SCHEMA_VERSION = "0.5"
-PROMPT_VERSION = "v2"
-LLM_MODEL = "offline-stub-v0"
 ENGINE_VERSION = "0.3.15"
-SCHEMA_ID = "https://perchance.org/mtg-engine/schema/card-dsl.v0.5.json"
 
 
 _DSL_RE = re.compile(r"^(\d+)\.(\d+)(?:\.\d+)?$")
+
+
+def manifest_dsl() -> str:
+    """The DSL stamp the pinned manifest declares (C3): the one stamp every card is compiled and judged at."""
+    path = Path(__file__).resolve().parents[1] / f"capabilities-{ENGINE_VERSION}.json"
+    return json.loads(path.read_text(encoding="utf-8"))["dsl"]
 
 
 def dsl_tuple(version: str) -> tuple[int, int]:

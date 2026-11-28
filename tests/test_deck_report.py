@@ -35,7 +35,7 @@ BY_NAME = {c["name"]: c
 
 
 def test_legacy_string_target_is_rewritten_to_the_v06_object_shorthand():
-    # Regression: build_card_dsl (mtg_compiler.pipeline, the v0.5 pipeline's own builder) emits a
+    # Regression: build_card_dsl (mtg_compiler.pipeline) emits a
     # plain string target ("you") -- correct for v0.1-v0.5, but at dsl=0.6+ there is no shorthand
     # resolution at check time (found by running judge_card against Ancient Den's real P001-matched
     # "{T}: Add {W}." and seeing a false "Structure" rejection, not assumed): the object form,

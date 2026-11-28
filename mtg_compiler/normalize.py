@@ -1,4 +1,4 @@
-"""Normalisation: dedupe, tilde substitution, reminder stripping, face splitting,
+"""Normalisation: tilde substitution, reminder stripping, face splitting,
 playability filtering. Deterministic; no network."""
 
 from __future__ import annotations
@@ -200,34 +200,6 @@ def is_playable(scry: dict) -> tuple[bool, str]:
     if games is not None and not games:
         return False, "excluded non-playable (no games)"
     return True, ""
-
-
-def dedupe_by_oracle_id(cards: list[dict]) -> tuple[list[dict], int, list[str]]:
-    """Dedupe Scryfall objects by oracle_id, keeping the first occurrence.
-
-    Returns (deduped, duplicate_count, warnings). Reprints with changed
-    oracle text are keyed by oracle_id; a text mismatch across duplicates is
-    recorded as a warning (oracle version drift).
-    """
-    seen: dict[str, dict] = {}
-    warnings: list[str] = []
-    dupes = 0
-    for c in cards:
-        oid = c.get("oracle_id") or c.get("oracleId") or c.get("id") or ""
-        if not oid:
-            continue
-        if oid in seen:
-            dupes += 1
-            prev = (seen[oid].get("oracle_text") or "")[:120]
-            cur = (c.get("oracle_text") or "")[:120]
-            if prev != cur:
-                warnings.append(
-                    f"oracle text drift for oracle_id {oid}: "
-                    f"keeping first, ignoring reprint variant"
-                )
-            continue
-        seen[oid] = c
-    return list(seen.values()), dupes, warnings
 
 
 def normalize_faces(scry: dict) -> list[dict]:

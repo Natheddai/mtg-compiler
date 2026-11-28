@@ -12,7 +12,13 @@
         {
           "destination": "exile",
           "node": "moveZone",
-          "target": "targetCreature"
+          "target": {
+            "mode": "target",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
         }
       ],
       "targets": "targetCreature"
@@ -22,6 +28,5 @@
       "Instant"
     ]
   },
-  "reasons": [],
-  "status": "compiled"
+  "residue": []
 }

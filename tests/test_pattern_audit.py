@@ -1,23 +1,21 @@
 """C4/C8 audit: every branch a pattern regex accepts must be consumed by its builder."""
-from mtg_compiler.version import ENGINE_VERSION, schema_version_for, dsl_at_least
 import json
+import sys
 from pathlib import Path
 
 import pytest
 
 from mtg_compiler import patterns
-from mtg_compiler.pipeline import compile_one
 from mtg_compiler.patterns import match_pattern
-from mtg_compiler.render import roundtrip_diff
+from mtg_compiler.version import ENGINE_VERSION, dsl_at_least
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
+sys.path.insert(0, str(ROOT / "tools"))
+
+from deck_report import ORACLE_STAMP, compile_card  # noqa: E402
+
 CAPS = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 MV = "Exile target creature with mana value 3 or less."
-
-# The DSL stamp the live pipeline actually compiles against (derived from the
-# same schema file compile_one() below uses), not a hardcoded guess.
-LIVE_DSL = schema_version_for(SCHEMA)
 
 
 def _card(text, type_line="Instant", name="Audit Probe"):
@@ -26,8 +24,8 @@ def _card(text, type_line="Instant", name="Audit Probe"):
             "set": "tst", "set_type": "expansion", "games": ["paper"]}
 
 
-def _status(text, **kw):
-    return compile_one(_card(text, **kw), SCHEMA, CAPS)
+def _compiled(text, **kw):
+    return compile_card(_card(text, **kw), ORACLE_STAMP, CAPS)[0]
 
 
 # Deeper, compile-level tests for the two patterns that had them before this
@@ -35,22 +33,22 @@ def _status(text, **kw):
 @pytest.mark.parametrize("text", [MV, "Return target creature with mana value 3 or less.",
                                   "Exile target creature to its owner's hand."])
 def test_p021_rejects_clauses_it_cannot_carry(text):
-    assert _status(text)["status"] == "unparseable"
+    assert _compiled(text) is None
 
 
 def test_p021_still_matches_bounce():
-    assert _status("Return target creature to its owner's hand.")["card"]["spell"]["effects"][0]["destination"] == "hand"
+    assert _compiled("Return target creature to its owner's hand.")["spell"]["effects"][0]["destination"] == "hand"
 
 
 @pytest.mark.parametrize("text", ["Create a 1/1 Goblin creature token with haste.",
                                   "Create a 1/1 Goblin creature token with flying and haste.",
                                   "Create a 1/1 Goblin creature token with vigilance."])
 def test_p019_rejects_unconsumed_keywords(text):
-    assert _status(text, type_line="Sorcery")["status"] == "unparseable"
+    assert _compiled(text, type_line="Sorcery") is None
 
 
 def test_p019_flying_still_compiles():
-    c = _status("Create a 1/1 Goblin creature token with flying.", type_line="Sorcery")["card"]
+    c = _compiled("Create a 1/1 Goblin creature token with flying.", type_line="Sorcery")
     assert c["spell"]["effects"][0]["keywords"] == ["flying"]
 
 
@@ -312,19 +310,19 @@ _PATTERN_SINCE = {p["id"]: p.get("since", "0.1") for p in patterns.PATTERNS}
 
 
 def _audit_dsl(pattern_id: str) -> str:
-    """The DSL to audit a pattern at: the live pipeline's stamp, or the
-    pattern's own `since` when that is later (a pattern gated past LIVE_DSL
-    is unreachable there, so testing at LIVE_DSL would pass vacuously --
+    """The DSL to audit a pattern at: the compiler's stamp, or the
+    pattern's own `since` when that is later (a pattern gated past ORACLE_STAMP
+    is unreachable there, so testing at ORACLE_STAMP would pass vacuously --
     _since_ok would already have excluded it before the regex ever ran)."""
     since = _PATTERN_SINCE.get(pattern_id, "0.1")
-    return since if dsl_at_least(since, LIVE_DSL) else LIVE_DSL
+    return since if dsl_at_least(since, ORACLE_STAMP) else ORACLE_STAMP
 
 
 @pytest.mark.parametrize("pattern_id,text", _CASES, ids=[f"{pid}:{t[:40]!r}" for pid, t in _CASES])
 def test_negative_case_is_not_claimed_by_its_pattern(pattern_id, text):
     """Each near-miss sentence must not be matched by the pattern it is a
     near miss for: match_pattern() must return no pattern at all, or a
-    different pattern's id. Run at the live DSL stamp (or the pattern's own
+    different pattern's id. Run at the compiler's stamp (or the pattern's own
     `since`, whichever is later -- see _audit_dsl)."""
     pat, _m = match_pattern(text, dsl=_audit_dsl(pattern_id))
     got = pat["id"] if pat is not None else None

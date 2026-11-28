@@ -1,6 +1,5 @@
-"""A permanent card never carries a one-shot top-level `spell` body (ruling 2026-11-27-1ae8518 item 5), on
-both the live path (pipeline.compile_one) and the v0.6 path (deck_report.compile_card). An adventurer's
-`spell` lives inside `adventure`, so the guard does not catch it."""
+"""A permanent card never carries a one-shot top-level `spell` body (ruling 2026-11-27-1ae8518 item 5).
+An adventurer's `spell` lives inside `adventure`, so the guard does not catch it."""
 
 import json
 import sys
@@ -12,12 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from mtg_compiler.patterns import parse_text  # noqa: E402
-from mtg_compiler.pipeline import compile_one  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 from deck_report import ORACLE_STAMP, compile_card  # noqa: E402
 
 CAPS = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-LIVE_SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
 _DOC = json.loads((ROOT / "data" / "oracle" / "corpus-oracle.json").read_text(encoding="utf-8"))
 BY_NAME = {c["name"]: c for c in (_DOC.get("data", _DOC) if isinstance(_DOC, dict) else _DOC)}
 STRAY = "You gain 1 life."
@@ -38,28 +35,18 @@ PERMANENTS = ["Artifact", "Creature — Dwarf", "Enchantment", "Land", "Legendar
 
 def test_the_shape_alone_parses_with_a_spell_and_no_residue():
     # Without this the guard tests below would pass vacuously.
-    for dsl in ("0.5", ORACLE_STAMP):
-        _abilities, spell, _modes, residue, missing = parse_text(SHAPE, dsl)
-        assert spell is not None and residue == [] and missing == []
+    _abilities, spell, _modes, residue, missing = parse_text(SHAPE, ORACLE_STAMP)
+    assert spell is not None and residue == [] and missing == []
 
 
 @pytest.mark.parametrize("type_line", PERMANENTS)
-def test_live_path_rejects_a_spell_on_a_permanent(type_line):
-    result = compile_one(_card(type_line), LIVE_SCHEMA, CAPS)
-    assert (result["status"], result["card"], result["residue"]) == ("unparseable", None, [STRAY])
-    assert any(STRAY in r for r in result["reasons"])
-    assert [m["oraclePhrase"] for m in result["missing"]] == [STRAY]
-
-
-@pytest.mark.parametrize("type_line", PERMANENTS)
-def test_v06_path_rejects_a_spell_on_a_permanent(type_line):
+def test_the_compiler_rejects_a_spell_on_a_permanent(type_line):
     assert compile_card(_card(type_line), ORACLE_STAMP, CAPS) == (None, [STRAY])
 
 
 @pytest.mark.parametrize("type_line", ["Instant", "Sorcery"])
 def test_a_spell_card_keeps_its_spell(type_line):
     scry = _card(type_line, STRAY)
-    assert compile_one(scry, LIVE_SCHEMA, CAPS)["card"]["spell"]["effects"][0]["node"] == "gainLife"
     assert compile_card(scry, ORACLE_STAMP, CAPS)[0]["spell"]["effects"][0]["node"] == "gainLife"
 
 

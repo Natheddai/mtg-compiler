@@ -111,17 +111,16 @@ def _as_full_scryfall(card: dict) -> dict:
 
 
 def test_trimmed_cards_compile_identically():
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "tools"))
+    from deck_report import ORACLE_STAMP, compile_card
     from mtg_compiler.oracle_fields import trim_card
-    from mtg_compiler.pipeline import run_compiler
     bulk = json.loads((ROOT / "data" / "sample_bulk.json").read_text(encoding="utf-8"))["data"]
     golden = json.loads((ROOT / "tests" / "golden" / "golden_100.json").read_text(encoding="utf-8"))
     cards = [_as_full_scryfall(c) for c in bulk + [g["scry"] for g in golden]]
-    schema = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
-    caps = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-    full = run_compiler(cards, schema, caps)
-    trimmed = run_compiler([trim_card(c) for c in cards], schema, caps)
-    assert trimmed["results"] == full["results"]
-    assert trimmed["coverage"]["overall"] == full["coverage"]["overall"]
+    manifest = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
+    full = [compile_card(c, ORACLE_STAMP, manifest) for c in cards]
+    assert [compile_card(trim_card(c), ORACLE_STAMP, manifest) for c in cards] == full
     # The trim really removes something on these inputs (else the test is empty).
     assert any(trim_card(c) != c for c in cards)
 

@@ -39,8 +39,7 @@ class TestPrepush:
     def test_a_clean_run_runs_every_step_and_exits_zero(self, tmp_path):
         proc, calls = _run(tmp_path)
         assert proc.returncode == 0, proc.stderr
-        for step in ("mtg_compiler.cli compile", "corpus --name own", "corpus --name precon",
-                     "corpus-combined", "tools/deck_report.py", "tools/unlock_ranking.py",
+        for step in ("tools/deck_report.py", "tools/unlock_ranking.py",
                      "tools/blocker_triage.py", "tools/corpus_line.py", "tools/docs_lint.py", "-m pytest"):
             assert step in calls, step
         assert "-m pytest CI=1" in calls  # a missing checker fails instead of skipping
@@ -52,7 +51,7 @@ class TestPrepush:
         assert "-m pytest" not in calls
 
     def test_uncommitted_or_stale_files_fail_the_run(self, tmp_path):
-        proc, calls = _run(tmp_path, dirty=" M output/report.md")
+        proc, calls = _run(tmp_path, dirty=" M output/v06/deck-report.md")
         assert proc.returncode != 0
         assert "-m pytest" not in calls
 

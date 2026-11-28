@@ -1,4 +1,4 @@
-"""Draft patterns for v0.2 — NOT wired into the pipeline.
+"""Draft patterns — NOT wired into the pipeline.
 
 The v0.1 schema is frozen, so these patterns are staged here as data +
 builders for the schema/engine work ahead. They resolve today's top
@@ -6,15 +6,14 @@ missing-node constructs (tap, fight, kicker, variable X, protection) and
 each one names the exact vocabulary the schema MINOR bump must add.
 
 Rules for this file:
-- Nothing here is imported by `pipeline.py`, `validate.py` or
-  `engine_check.py`. Emitting any of these shapes today would be
+- Nothing else in the compiler or its tools imports this file. Emitting any of these shapes today would be
   guessing outside the frozen contract.
 - Every draft has an `id`, the `missingConstruct` key it resolves
-  (matching `missing-nodes.json` `construct` values), a `regex` for the
+  (matching the parser's missing-record `construct` values), a `regex` for the
   normalised oracle sentence, `samples`, a `proposedNodeShape` (candidate
   v0.2 JSON), and `openQuestions` for the schema review.
 - Activating a draft = schema MINOR bump + engine implementation +
-  moving its tests into `test_patterns.py` / `test_golden.py`.
+  moving its tests into `test_patterns.py` / `test_golden_v06.py`.
 """
 
 from __future__ import annotations

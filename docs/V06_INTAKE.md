@@ -87,7 +87,7 @@ file plus the vendored oracle data, schema and manifest.
 |---|------|----------|-------|
 | 0 | **Input**: file parses (strict JSON: no NaN/Infinity, no duplicate keys), `format` known, `oracleId` in the oracle data, file named `<oracleId>.json`, ids agree, hash matches | `failed-validation` (`input` / `stale`) | Stale files go back to the queue. A wrong hash next to the *current* `oracleText` is a copy error (`input`), not `stale`. |
 | 1 | **v0.8 schema** (`schema/card-dsl.v0.8.json`, draft 2020-12) | `failed-validation` (`schema`) | Shape and closed enums. The oracle does not check card-level keys (`bogusField`, a missing `name`), so this step must run first. See finding F1 below. |
-| 2 | **Semantic checks** (`validate.semantic_checks`, extended to v0.6 fields) | `failed-validation` (`semantic`) | Creature P/T present, mana cost parses, and similar. |
+| 2 | **Semantic checks** (`intake_v06.semantic_v06`) | `failed-validation` (`semantic`) | Creature P/T present, mana cost parses, and similar. |
 | 3 | **Oracle support** (`mtg_compiler/oracle_v06.py`) | `unsupported(<cause>)` | `cause` is the manifest's rank (Structure … Unimplemented). `causes` is recorded in full. |
 | 4 | **Round-trip** (render back to text, compare with the oracle text; §4) | `round-trip-mismatch` | Hard mismatches only. Soft divergences become review notes. |
 | 5 | **Status** | `accepted` | The card is written to `output/v06/cards/`. |
@@ -114,8 +114,8 @@ finding in the report.
 
 ## 4. Round-trip for v0.6
 
-The current check (`render.roundtrip_diff`) renders v0.5 string targets and
-blocks on a dropped number or a phrase from `RESTRICTION_PHRASES`. In v0.6 the
+At design time the compiler's older check rendered bare string targets and
+blocked on a dropped number or a phrase from `RESTRICTION_PHRASES`. In v0.6 the
 qualifiers live in selector fields, so the check becomes a comparison of
 qualifier inventories, in both directions:
 
@@ -134,9 +134,8 @@ qualifier inventories, in both directions:
    "up to", "each", "target", "any target". Reminder text is ignored.
 3. **Hard mismatch** if a qualifier appears on one side only: "another target
    creature" with no `other: true` fails, and so does `other: true` on "target
-   creature". The existing hard rule (a dropped number or restriction) is
-   kept, and "another" and "other than" join `RESTRICTION_PHRASES` for the v0.5
-   path too.
+   creature". A dropped number or restriction is a hard
+   mismatch, as are "another" and "other than".
 4. **Soft divergence** (review note only): content words missing from the render,
    as today.
 
@@ -258,27 +257,13 @@ hand-written for:
   prompt versions is a candidate for a hand override or a missing-node entry,
   not a third run.
 
-## 9. Relation to the existing LLM stage
+## 9. Relation to the compile pipeline
 
-`mtg_compiler/llm.py` is the in-pipeline residue stage: an offline stub behind
-an `api_fn` that defaults to none, with a content-hash cache and failures never
-cached. The intake fills the same slot without a call. Accepted translations are
-the cache, and the model runs outside the repo.
-
-- **Phase 1 (this design):** a separate lane. The intake writes
-  `output/v06/` only. `output/` (v0.5, C5 byte-stable) is untouched, and CI adds
-  the intake output to the byte-stability step.
-- **Phase 2 (when the live target moves to v0.6):** stage 4 of the pipeline
-  reads the accepted store by `oracleTextSha256` in place of the stub. The order
-  becomes overrides → patterns → accepted translation → unparseable. The stub's
-  `api_fn` path is retired rather than wired to Perchance, so the
-  compiler never gains a network path. The patterns must emit v0.6 first; that is a
-  separate ruling.
-
-Alternative considered: feed Perchance output through `translate_with_llm` as a
-file-backed `api_fn`. Rejected, because it would make an external file look like a
-model call and blur the C1 boundary. It would also make the cache key depend on
-prompt version and model, which re-queues cards whose text never changed.
+The intake is a separate lane beside the pattern pipeline. It writes the intake
+store under `output/v06/`. Accepted translations are not read by
+`tools/deck_report.py::compile_card`; making them a pipeline stage would be a
+separate ruling. The compiler has no model call, so it never gains a network path
+(C1).
 
 ## 10. Open questions for the reviewer
 

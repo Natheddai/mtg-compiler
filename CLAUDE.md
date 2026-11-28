@@ -9,7 +9,7 @@ Run this at session start, and again after any resume, before reading anything p
 1. **Attach and fetch:** `add_repo` `Natheddai/mtg-compiler` (push) + `Natheddai/mtg-reviewer` (read). `git fetch`. Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
 2. **State freshness:** run `git fetch --depth=50 origin main` first. The anchor is the last commit that touched `HANDOFF.md`: `git log -1 --format=%H origin/main -- HANDOFF.md`. Every commit after it must be docs-only (every file in `git diff --name-only <anchor>..origin/main` is a `*.md` file or under `reports/` or `rulings/`). If the anchor has no parent in the clone (`git rev-parse <anchor>^` fails), fetch deeper before you judge: in a shallow clone the boundary commit looks like it touched every file. Anything else → say State is stale.
 3. **Push check:** a dry-run push to the branch you'll actually push to — `git push --dry-run origin HEAD:main`.
-4. **CI:** check-runs are created once per `git push`, against that push's final SHA — not against every commit the push contains. If a push lands several commits at once, only the last one gets check-runs; the others show none, which is normal and not evidence CI didn't run on them. `ci.yml` has no path filter, so the `test` job runs on every push, docs-only included — expect `test (<each matrix entry>)` success on that SHA, never "skipped". Check: the `test` job completed with success on every matrix entry, and no run on that commit failed. A green `lint` job is not CI evidence on its own, and a red `lint` job is a failure to report. Valid results: success, "not run yet", or the failure — never a bare "ok".
+4. **CI:** check-runs are created once per `git push`, against that push's final SHA — not against every commit the push contains. If a push lands several commits at once, only the last one gets check-runs; the others show none, which is normal and not evidence CI didn't run on them. `ci.yml` has no path filter, so the `test` job runs on every push, docs-only included — expect `test (<each matrix entry>)` success on that SHA, never "skipped". Check: the `test` job completed with success on every matrix entry, the `corpus-line` job succeeded, and no run on that commit failed. A green `lint` job is not CI evidence on its own, and a red `lint` job is a failure to report. Valid results: success, "not run yet", or the failure — never a bare "ok".
 5. **Fallback, only if step 1 or step 3 fails:** the GitHub plugin tools (`mcp__github__*`). Plugin present but erroring = "failed"; absent = "unavailable". Writing through the plugin is a declared fallback only, with `push_files` as **one commit for the whole slice**, never per-file commits. Afterwards, fetch and confirm the remote head equals the commit the plugin returned, **and** `git diff <local commit> origin/main` is empty, so the tested tree is the pushed tree.
 6. **First line of the first reply:** the evidence, not "ok" — e.g. `access: anchor <sha> (last HANDOFF.md commit), N docs-only commits since, head <sha>, push dry-run ok to main, CI success on <sha> (M runs), plugin not needed`.
 
@@ -27,17 +27,14 @@ Each line below is the exact heading of its entry in `docs/INVARIANTS.md` — re
 ## Commands
 ```bash
 python -m pytest | tail -n 1            # all tests, offline; addopts has -q, a second -q hides the summary
-python -m mtg_compiler.cli compile --bulk data/sample_bulk.json \
-  --schema schema/card-dsl.v<schema>.json --capabilities capabilities-<engine>.json \
-  --out output --decklist data/sample_decklist.txt --overrides overrides
-# <schema> and <engine> are the versions named in HANDOFF.md. --overrides is
-# required for the committed output/ to reproduce byte-identically.
-python -m mtg_compiler.cli check-card output/cards/<id>.json \
-  --schema schema/card-dsl.v<schema>.json --capabilities capabilities-<engine>.json
+python tools/deck_report.py             # the decks: compiler + engine checker -> output/v06/deck-report.*
+python tools/unlock_ranking.py && python tools/blocker_triage.py
+python tools/corpus_line.py             # every Commander-legal card -> output/v06/corpus-line.* (a few minutes)
+python -m mtg_compiler.cli --help       # intake of external translations
 ```
-CI runs `pytest` plus the byte-stability check (C5) in the `test` job on every push; a red run blocks review. A separate `docs-lint` job also runs on every push, but only checks this file and `docs/INVARIANTS.md` (see "Docs lint" below) — it never blocks `test`, and `test` never blocks it. When you re-pin, update the `--capabilities` file named in `.github/workflows/ci.yml` in the same commit.
+There is one compile pipeline. The engine pin is `ENGINE_VERSION` in `mtg_compiler/version.py`; it names the manifest `capabilities-<engine>.json`, and the manifest's `dsl` is the stamp. The checker half needs the .NET 8 runtime. CI runs `pytest` and the byte-stability check (C5) of the deck reports in the `test` job, and the byte-stability check of the corpus line in the `corpus-line` job, on every push; a red run blocks review. A separate `docs-lint` job also runs on every push, but only checks this file and `docs/INVARIANTS.md` (see "Docs lint" below) — it never blocks the other two, and they never block it.
 
-Always pass `--capabilities` explicitly with a versioned file. There is no unversioned `capabilities.json`. The oldest vendored copy is kept only for its matching frozen-version tests — see `HANDOFF.md` for which.
+If you pass `--capabilities` to a tool, name a versioned file. There is no unversioned `capabilities.json`.
 
 ## Docs lint
 A CI workflow (`docs-lint`, `tools/docs_lint.py`) checks two things on every push: this file has no version number and no commit hash outside a line marked `<!-- lint-ok -->` (for the rare legitimate case), and every "Hard rules" one-liner above exactly matches a non-retired heading in `docs/INVARIANTS.md`.
@@ -48,15 +45,15 @@ A CI workflow (`docs-lint`, `tools/docs_lint.py`) checks two things on every pus
 - `README.md`, `DESIGN_NOTE.md` — only when the slice touches the pipeline. `DESIGN_NOTE.md` "Recogniser rules": read before changing any recogniser, ranking or oracle code.
 - `rulings/` — every ruling this repo has received, committed verbatim. History; never read unless a ruling or `HANDOFF.md` names one.
 - `reports/` — one file per finished slice (`<date>-<head>.md`); where finished `HANDOFF.md` items move to. History; never read unless you need a specific one.
-- Never read `output/cards/` or `schema/` unless the slice needs a specific file.
+- Never read `schema/` or `output/v06/corpus-cards.jsonl` (large, not in git) unless the slice needs a specific part.
 
 ## How work is done here
 - One change per commit set, then stop for external review. The reviewer is a separate chat and reads GitHub only: the repo, CI and `reports/`. Never print full logs; use `| tail -n 5` (`| tail -n 1` for pytest, whose addopts already has `-q`).
 - Before every push, commit, then run `bash tools/prepush.sh && git push origin HEAD:main`. Never push after it fails.
 - Push before reporting. Never force-push `main`; never rewrite pushed history. The last commit of a slice adds its `reports/<date>-<head>.md`. One slice per session.
 - After a slice, tell the user: `pushed <SHA>, CI green, report in reports/`.
-- When re-pinning to a new engine version: vendor only what code or tests read (manifest, schemas, `COMPILER_README.md`, examples, hash list), each file unchanged, bump `ENGINE_VERSION`, regenerate `output/`, and report the coverage delta (before → after per status) plus any card that changed status and why.
+- When re-pinning to a new engine version: vendor only what code or tests read (manifest, schemas, `COMPILER_README.md`, examples, hash list), each file unchanged, bump `ENGINE_VERSION`, regenerate `output/v06/`, and report the coverage delta (before → after per status) plus any card that changed status and why.
 - Run the code before claiming a fix works. Silent Python bugs (e.g. missing commas in adjacent string literals) have slipped past prose review before.
 - Rulings live in `Natheddai/mtg-reviewer` under `rulings/compiler/` (read-only for builders). When the user says "new ruling `<file>`", attach that repo read-only, fetch the file from `main`, and commit it verbatim to `rulings/` here as the slice's first commit. Never write to `mtg-reviewer`.
-- Never read or edit the engine repo. If the engine contract is wrong or missing something, write it up in `missing-nodes.md` / the report for the user to relay.
+- Never read or edit the engine repo. If the engine contract is wrong or missing something, write it up in the report for the user to relay.
 - Commit messages: `compiler <version>: <change>`.

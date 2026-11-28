@@ -5,11 +5,11 @@ what it writes to data/oracle/; tests import it to prove the trim loses
 nothing the pipeline reads. (Tests never import the fetch script: C1.)
 
 The list is what the pipeline reads (normalize.py, pipeline.py,
-keywords.py, patterns.py). Prices, image links and other per-day churn are
+keywords.py, patterns.py and tools/deck_report.py). Prices, image links and other per-day churn are
 dropped. Face-level power/toughness/loyalty are kept as well: the same
 fields the pipeline already reads at card level, for double-faced cards.
-cmc, edhrec_rank, game_changer and legalities are carried into per-card
-metadata (pipeline.bracket_fields), never into the DSL.
+cmc, edhrec_rank, game_changer and legalities are Commander-bracket inputs:
+kept in the fetched data, never written into the DSL.
 """
 
 from __future__ import annotations

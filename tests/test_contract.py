@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from mtg_compiler.validate import semantic_checks, validate_against_schema
+from mtg_compiler.validate import validate_against_schema
 from mtg_compiler.version import ENGINE_VERSION, dsl_tuple
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,10 +53,7 @@ def test_examples_are_vendored():
 
 @pytest.mark.parametrize("path", EXAMPLES, ids=lambda p: p.stem)
 def test_example_valid_against_its_own_schema(path):
-    # Shape only. The pack does not publish per-example engine verdicts, and
-    # the compiler's engine check is coarser than the engine loader (it does
-    # not model instead.mode or newTargets), so a check-card verdict here
-    # would pin the compiler's opinion, not the engine's.
+    # Shape only. The pack does not publish per-example engine verdicts.
     data = json.loads(path.read_text(encoding="utf-8"))
     stamp = data["schemaVersion"]
     major, minor = dsl_tuple(stamp)
@@ -64,8 +61,6 @@ def test_example_valid_against_its_own_schema(path):
                         .read_text(encoding="utf-8"))
     cards = data.get("cards") or [{k: v for k, v in data.items() if k != "schemaVersion"}]
     assert validate_against_schema({"schemaVersion": stamp, "cards": cards}, schema) == []
-    for card in cards:
-        assert semantic_checks(card) == []
 
 
 # --- C3: no engine version literal in the package -----------------------------
@@ -102,30 +97,6 @@ def test_no_engine_version_literal_in_package():
     for path in sorted((ROOT / "mtg_compiler").glob("*.py")):
         hits += _engine_literals(path.read_text(encoding="utf-8"), str(path.relative_to(ROOT)))
     assert hits == [], "C3: engine version comes only from the manifest:\n" + "\n".join(hits)
-
-
-def test_no_manifest_means_no_engine_version(tmp_path):
-    from mtg_compiler.pipeline import run_compiler, write_outputs
-    bulk = json.loads((ROOT / "data" / "sample_bulk.json").read_text(encoding="utf-8"))["data"]
-    schema = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
-    run = run_compiler(bulk[:3], schema, None)
-    assert run["coverage"]["engineVersion"] is None
-    write_outputs(run, tmp_path)
-    cov = json.loads((tmp_path / "coverage.json").read_text(encoding="utf-8"))
-    assert "engineVersion" in cov and cov["engineVersion"] is None
-    report = (tmp_path / "report.md").read_text(encoding="utf-8")
-    assert "Engine: none (no capabilities manifest; engine support not checked)" in report
-    assert "0.2.0" not in report
-
-
-def test_manifest_without_engine_field_is_an_error():
-    from mtg_compiler.pipeline import run_compiler
-    bulk = json.loads((ROOT / "data" / "sample_bulk.json").read_text(encoding="utf-8"))["data"]
-    schema = json.loads((ROOT / "schema" / "card-dsl.v0.5.json").read_text(encoding="utf-8"))
-    caps = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-    del caps["engine"]
-    with pytest.raises(ValueError, match="no 'engine' field"):
-        run_compiler(bulk[:3], schema, caps)
 
 
 def test_pyproject_version_matches_engine_pin():

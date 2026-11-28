@@ -172,7 +172,7 @@ class Judge:
         errs = validate_against_schema(file_doc, self.schema)
         if errs:
             return fail("schema", *[f"{e} ({F1_NOTE})" if F1_MARK in e else e for e in errs])
-        # 2. semantic (v0.6-shaped; the v0.5 semantic_checks reads string targets)
+        # 2. semantic (beyond the schema)
         sem = semantic_v06(card)
         if sem:
             return fail("semantic", *sem)
