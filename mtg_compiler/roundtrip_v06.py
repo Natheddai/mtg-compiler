@@ -44,7 +44,7 @@ def _numbers(text: str) -> set[str]:
 
 SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quantity", "other", "supertypes",
                    "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone", "token",
-                   "anyTypes")
+                   "anyTypes", "anySubtypes", "name")
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
 _QTY = {"one": "one", "all": "all", "upTo": "up to", "exactly": "exactly"}
@@ -115,6 +115,10 @@ def render_selector(s: dict, plural: bool = False) -> str:
     words += [f"non-{x}" for x in s.get("notSubtypes", [])]
     if not (plural and s.get("subtypes") and not s.get("types")):    # a lone subtype plural is the noun itself
         words += list(s.get("subtypes", []))
+    if s.get("anySubtypes"):                                         # 0.15, search position: "a Mountain or Plains card"
+        if plural or s.get("subtypes"):
+            raise Unrenderable("anySubtypes with subtypes, or as a plural")
+        words.append(" or ".join(s["anySubtypes"]))
     if s.get("anyTypes") and (s.get("types") or plural):
         raise Unrenderable("anyTypes with types, or as a plural")
     kinds = s.get("types") or s.get("anyTypes")        # anyTypes (0.14): at least one of them
@@ -134,6 +138,8 @@ def render_selector(s: dict, plural: bool = False) -> str:
         words.append(f"with {_STAT_WORD[st['stat']]} {st['value']} {_OP_WORD[st['op']]}".rstrip())
     if "zone" in s:
         words.append(f"in a {s['zone']}")
+    if "name" in s:                                                  # 0.15, search position: "a card named X"
+        words.append(f"named {s['name']}")
     return " ".join(words)
 
 
@@ -158,7 +164,7 @@ def selector_keys(s: dict) -> set[str]:
             keys.add("anytarget")
     for t in s.get("types", []) + s.get("anyTypes", []):
         keys.add(f"type:{t.lower()}")
-    for t in s.get("subtypes", []):
+    for t in s.get("subtypes", []) + s.get("anySubtypes", []):
         keys.add(f"sub:{t}")
     for t in s.get("notTypes", []) + s.get("notSubtypes", []):
         keys.add(f"non:{t.lower()}")
@@ -279,7 +285,38 @@ EFFECTS = {
     "addManaIdentity": lambda e: f"{render_selector(e['target'])} adds one mana of any color "
                                   f"in {'their' if e['target'].get('controller') == 'you' else 'its'} "
                                   f"commander's color identity",
+    # since 0.15 (engine 0.3.16): a library search
+    "search": lambda e: _render_search(e),
 }
+
+_SEARCH_DEST = {"battlefield": "onto the battlefield", "battlefieldTapped": "onto the battlefield tapped",
+                "hand": "into your hand", "graveyard": "into your graveyard", "exile": "exile",
+                "libraryTop": "on top of your library"}
+
+
+def _render_search(e: dict) -> str:
+    """"search your library for up to two basic land cards, reveal them, put one onto the battlefield tapped and
+    the other into your hand, then shuffle". Only the engine's own slots are read; an unknown destination or a
+    library other than yours is unrenderable, never guessed."""
+    f = e.get("filter")
+    if not isinstance(f, dict) or e.get("library", "you") != "you":
+        raise Unrenderable("search without a filter, or of another library")
+    n = render_amount(e.get("count", 1))
+    many = bool(e.get("anyNumber")) or n != "1"
+    qty = "any number of" if e.get("anyNumber") else (f"up to {n}" if e.get("upTo") else ("a" if n == "1" else n))
+    what = render_selector(f)
+    what = re.sub(r"\bcard\b", "cards", what, count=1) if many else what
+    dests = e.get("destinations") or [e.get("destination")]
+    if not all(d in _SEARCH_DEST for d in dests):
+        raise Unrenderable(f"search destination {dests!r}")
+    put = " and ".join(_SEARCH_DEST[d] for d in dests)
+    shuffle = e.get("shuffle")
+    if shuffle not in ("after", "beforePlacing", "none"):
+        raise Unrenderable(f"search shuffle {shuffle!r}")
+    text = f"search your library for {qty} {what}" + (", reveal them" if e.get("reveal") else "")
+    if shuffle == "beforePlacing":
+        return text + f", then shuffle and put them {put}"
+    return text + f", put them {put}" + (", then shuffle" if shuffle == "after" else "")
 
 
 def _granted(e: dict) -> list[str]:
