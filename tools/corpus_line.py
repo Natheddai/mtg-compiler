@@ -1,16 +1,17 @@
-"""The all-cards progress line: every Commander-legal paper card through the v0.6 path (ruling
-2026-11-27-4537aa8, item 1).
+"""The all-cards progress line: every Commander-legal card through the v0.6 path (ruling
+2026-11-27-4537aa8, item 1; universe corrected by ruling COMPILER-2026-11-27-b0e43da item 3a).
 
 Universe: entries of the vendored Scryfall "Oracle Cards" file (``data/oracle/``, the user's own fetch,
-C1) with ``legalities.commander == "legal"`` and ``"paper"`` in ``games``. Every card is judged by
+C1) with ``legalities.commander == "legal"``. There is no ``games`` filter: ``games`` describes the one
+printing Scryfall chose for the entry, so a paper card whose chosen printing is digital-only (Plateau,
+Sylvan Tutor) would be dropped. Every card is judged by
 ``deck_report.judge_card``: compiled, judged by ``ManifestOracle`` and, only when the compiler calls it
 supported, run through the vendored engine checker, one card per file. A card is fully supported only
 when the checker passes it.
 
 The two deck numbers are over the distinct cards of ``data/decks-precon`` and ``data/decks`` (basics
-included), judged from the same file. A deck card is looked up in the whole file, not only the
-universe: ``games`` describes the one printing Scryfall chose for the entry, so some paper cards
-(Plateau) are outside the universe filter.
+included), judged from the same file. A deck card is looked up in the whole file, so a deck card the
+universe does not hold is still judged.
 
     python tools/corpus_line.py      # -> output/v06/corpus-line.md + .json
 
@@ -34,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from deck_report import ORACLE_STAMP, judge_card  # noqa: E402
+from deck_report import ORACLE_STAMP, compile_card, judge_card  # noqa: E402
 from mtg_compiler.corpus import nfc, template_of  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.engine_checkcard import checker_available  # noqa: E402
@@ -53,8 +54,7 @@ def read_oracle(path: Path) -> list[dict]:
 
 
 def universe_of(entries: list[dict]) -> list[dict]:
-    return [c for c in entries
-            if c.get("legalities", {}).get("commander") == "legal" and "paper" in c.get("games", [])]
+    return [c for c in entries if c.get("legalities", {}).get("commander") == "legal"]
 
 
 def deck_names(decks_dir: Path) -> list[str]:
@@ -89,6 +89,22 @@ def judge_all(cards: list[dict], ctx: dict, jobs: int) -> dict[str, dict]:
         raise ValueError("two cards share a name: records would overwrite each other")
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         return dict(zip(names, pool.map(one, cards)))
+
+
+def duplicate_ids(ids_by_name: dict[str, str]) -> dict[str, list[str]]:
+    """id -> the card names that compile to it, for every id two or more cards share (ruling b0e43da 3c).
+    The engine keys a card by `id`; two supported cards with one id would load as one."""
+    by_id: dict[str, list[str]] = {}
+    for name, cid in sorted(ids_by_name.items()):
+        by_id.setdefault(cid, []).append(name)
+    return {cid: names for cid, names in by_id.items() if len(names) > 1}
+
+
+def supported_ids(cards: dict[str, dict], records: dict[str, dict], ctx: dict) -> dict[str, str]:
+    """name -> compiled `id` for every card the compiler calls supported (the checker may still reject it:
+    a collision matters for any card the engine could be asked to load)."""
+    return {n: compile_card(cards[n], ORACLE_STAMP, ctx["manifest"])[0]["id"]
+            for n in sorted(cards) if records[n]["compilerVerdict"] == "supported"}
 
 
 def status_of(name: str, rec: dict) -> str:
@@ -152,7 +168,7 @@ def render_md(s: dict) -> str:
            f"**{line_text(s['line'])}**", "",
            f"Oracle `{i['oracle']['file']}` sha256 `{i['oracle']['sha256']}`; engine {i['engineVersion']}, "
            f"dsl {i['dsl']}.", "",
-           "## All Commander-legal paper cards by status", "", "| status | cards |", "|---|---:|"]
+           "## All Commander-legal cards by status", "", "| status | cards |", "|---|---:|"]
     out += [f"| {k} | {v} |" for k, v in s["byStatus"].items()]
     out += ["", "## Compiler says supported, engine checker rejects", "", "| reason | cards |", "|---|---:|"]
     out += [f"| {r['reason']} | {r['cards']} |" for r in s["checkerRejections"]]
@@ -178,7 +194,12 @@ def build(jobs: int) -> tuple[dict, dict[str, dict]]:
     missing = sorted(wanted - set(by_name))
     if missing:
         raise SystemExit(f"corpus_line: deck cards not in the oracle file: {', '.join(missing)}")
-    records = judge_all(list(by_name.values()), load_context(), jobs)
+    ctx = load_context()
+    records = judge_all(list(by_name.values()), ctx, jobs)
+    clashes = duplicate_ids(supported_ids(by_name, records, ctx))
+    if clashes:
+        raise SystemExit("corpus_line: supported cards share an id: "
+                         + "; ".join(f"{cid}: {', '.join(names)}" for cid, names in sorted(clashes.items())))
     summary = summarise(records, [nfc(c["name"]) for c in universe], decks)
     return {"inputs": input_record(ORACLE_FILE), **summary}, records
 

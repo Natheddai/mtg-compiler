@@ -31,10 +31,29 @@ def test_vendored_oracle_file_matches_the_relayed_hash():
     assert hashlib.sha256(ORACLE.read_bytes()).hexdigest() == want
 
 
-def test_universe_is_commander_legal_paper_cards(entries):
+def test_universe_is_every_commander_legal_entry(entries):
+    """Ruling b0e43da 3a: no `games` filter. `games` describes one printing, so it dropped 1,046 entries."""
     universe = cl.universe_of(entries)
-    assert len(universe) == len({c["name"] for c in universe}) == 31597
-    assert all(c["legalities"]["commander"] == "legal" and "paper" in c["games"] for c in universe)
+    assert len(universe) == len({c["name"] for c in universe}) == 32643
+    assert all(c["legalities"]["commander"] == "legal" for c in universe)
+    assert sum("paper" not in c["games"] for c in universe) == 1046     # kept now
+    assert {"Plateau", "Sylvan Tutor"} <= {c["name"] for c in universe}
+
+
+def test_two_supported_cards_with_one_id_are_reported_with_their_names():
+    assert cl.duplicate_ids({"Aether Vial": "aether_vial", "Æther Vial": "aether_vial", "Sol Ring": "sol_ring"}) \
+        == {"aether_vial": ["Aether Vial", "Æther Vial"]}
+    assert cl.duplicate_ids({"A": "a", "B": "b"}) == {}
+
+
+def test_the_real_ids_of_supported_cards_are_slugs_of_their_names(entries):
+    ctx = cl.load_context()
+    cards = {c["name"]: c for c in _pick(entries, "Rampant Growth", "Cultivate", "Sol Ring")}
+    recs = {n: {"compilerVerdict": "supported"} for n in cards}
+    assert cl.supported_ids(cards, recs, ctx) == {"Rampant Growth": "rampant_growth", "Cultivate": "cultivate",
+                                                  "Sol Ring": "sol_ring"}
+    recs["Cultivate"] = {"compilerVerdict": None}              # not supported: not asked for an id
+    assert "Cultivate" not in cl.supported_ids(cards, recs, ctx)
 
 
 def test_deck_denominators_are_distinct_cards_basics_included():
@@ -88,4 +107,4 @@ def test_real_cards_end_to_end(entries):
 def test_committed_summary_was_built_from_the_committed_inputs():
     s = json.loads(SUMMARY.read_text(encoding="utf-8"))
     assert s["inputs"] == cl.input_record(ORACLE)
-    assert sum(s["byStatus"].values()) == s["line"]["all"][1] == 31597
+    assert sum(s["byStatus"].values()) == s["line"]["all"][1] == 32643
