@@ -1,13 +1,17 @@
 """Draft-pattern tests (v0.2 staging). These cover proposed shapes only;
-the frozen v0.1 pipeline must not import draft_patterns (see test below)."""
+the compiler must not import draft_patterns (see test below)."""
 
 import sys
+import json
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from mtg_compiler.draft_patterns import (
     DRAFTS, get_draft, match_draft, build_draft, declared_x_variables)
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def check(sentence, draft_id):
@@ -173,33 +177,21 @@ def test_draft_library_covers_five_constructs():
 
 
 def test_tap_cost_vs_effect_disjoint():
-    """Cost-tap and effect-tap can never be conflated.
-
-    The v0.1 tap cost dispatches on the `cost` field, the drafted tap
-    effect on the `node` field — disjoint discriminators. Each shape is
-    rejected by the other's validator, and the draft shape is still
-    rejected by v0.1 effect validation (isolation holds at shape level).
-    """
-    from mtg_compiler.validate import _validate_cost, _validate_effect
-    cost_tap = {"cost": "tap"}
+    """Cost-tap and effect-tap can never be conflated: a cost dispatches on the `cost` field, the
+    drafted effect on the `node` field, and the frozen v0.1 schema rejects the drafted effect."""
+    from mtg_compiler.validate import validate_against_schema
     m = check("Tap target creature.", "D05_tap")
     effect_tap = build_draft("D05_tap", m)["spell"]["effects"][0]
-    assert set(cost_tap) == {"cost"} and set(effect_tap) >= {"node"}
-    assert "node" not in cost_tap and "cost" not in effect_tap
-    assert _validate_cost(cost_tap, "c") == []
-    assert _validate_cost(effect_tap, "c") != []
-    assert _validate_effect(cost_tap, "e") != []
-    assert _validate_effect(effect_tap, "e") != []  # unknown node in v0.1
+    assert "node" in effect_tap and "cost" not in effect_tap
+    schema = json.loads((ROOT / "schema" / "card-dsl.v0.1.json").read_text(encoding="utf-8"))
+    card = {"id": "x", "oracleId": "x", "name": "X", "types": ["Sorcery"],
+            "spell": {"targets": "targetCreature", "effects": [effect_tap]}}
+    assert validate_against_schema({"schemaVersion": "0.1", "cards": [card]}, schema) != []
 
 
-def test_pipeline_does_not_import_drafts():
-    """The frozen v0.1 pipeline must stay independent of v0.2 drafts."""
-    import mtg_compiler.pipeline as p
-    import mtg_compiler.validate as v
-    import mtg_compiler.engine_check as e
-    src = (
-        Path(p.__file__).read_text(encoding="utf-8")
-        + Path(v.__file__).read_text(encoding="utf-8")
-        + Path(e.__file__).read_text(encoding="utf-8")
-    )
-    assert "draft_patterns" not in src
+def test_the_compiler_does_not_import_drafts():
+    """C7: no module on the compile path mentions the parked drafts."""
+    paths = [ROOT / "mtg_compiler" / f"{m}.py" for m in
+             ("patterns", "pipeline", "validate", "normalize", "keywords", "oracle_v06", "intake_v06")]
+    paths += [ROOT / "tools" / f"{m}.py" for m in ("deck_report", "corpus_line")]
+    assert [p.name for p in paths if "draft_patterns" in p.read_text(encoding="utf-8")] == []

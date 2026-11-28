@@ -6,7 +6,7 @@ template/manifest-vocabulary matching) that never calls the compiler, so its num
 from what the compiler actually does. This tool runs the real thing: for each deck's distinct
 non-basic cards (same denominators as ``unlock_ranking.py``: ``data/decks/*.txt``, basic lands
 excluded), it takes the local oracle text, compiles it through the v0.6 path (``patterns.parse_text``
-+ ``build_card_dsl``) at the live v0.6 stamp (``ORACLE_STAMP``, HANDOFF.md), judges the emitted card
++ ``build_card_dsl``) at the stamp the manifest declares (``ORACLE_STAMP``), judges the emitted card
 with the compiler's own schema-first ``ManifestOracle`` check, and -- only once the compiler itself
 believes the card is supported -- runs the engine's own vendored checker (``tools/engine-checkcard/``)
 on it.
@@ -47,12 +47,11 @@ from mtg_compiler.normalize import (  # noqa: E402
 from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts  # noqa: E402
 from mtg_compiler.patterns import parse_text, stray_spell_sentences  # noqa: E402
 from mtg_compiler.pipeline import build_card_dsl  # noqa: E402
-from mtg_compiler.version import ENGINE_VERSION, dsl_at_least  # noqa: E402
+from mtg_compiler.version import ENGINE_VERSION, dsl_at_least, manifest_dsl  # noqa: E402
 
-# Live v0.6-path stamp (HANDOFF.md): the schema/manifest version this tool compiles and judges
-# every card at. Not ManifestOracle.ORACLE_DSL ("0.6", the oracle's own floor) -- the actual current
-# stamp, same as tests/oracle_gen.py's SCHEMA and the engine checker's own pin (see its README).
-ORACLE_STAMP = "0.14"
+# The stamp every card is compiled and judged at: the one the pinned manifest declares. Not
+# ManifestOracle.ORACLE_DSL ("0.6", the oracle's own floor).
+ORACLE_STAMP = manifest_dsl()
 # The first DSL version with the adventurer card shape (engine 0.3.13).
 ADVENTURE_SINCE = "0.13"
 
@@ -67,11 +66,10 @@ def _oracle_by_name(oracle_paths: list[Path]) -> dict[str, dict]:
 
 
 def _v06ify_targets(obj, target_shorthands: dict[str, dict]):
-    """Rewrite bare legacy string `target` values (build_card_dsl's v0.5 shape) into the v0.6
+    """Rewrite bare legacy string `target` values (build_card_dsl's bare-word shape) into the v0.6
     selector-object shorthand expansion, in place, recursively.
 
-    build_card_dsl (mtg_compiler.pipeline) predates this slice and is the v0.5 pipeline's own
-    builder: for v0.1-v0.5 schemas a plain string like "you" IS the valid, final `target` value. At
+    build_card_dsl (mtg_compiler.pipeline) writes some targets as a plain word like "you". At DSL
     v0.6+ there is no shorthand resolution at check time -- found by running this tool, not assumed:
     `{"...,"target":"you"}` schema-fails (Structure) at dsl=0.12, while the manifest's own
     `v06.selector.shorthands.target["you"]` expansion, `{"controller":"you","of":"player"}`, passes.
@@ -100,10 +98,9 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
     norm = normalize_card(scry)
     if norm.get("layout") == "adventure" and len(norm["faces"]) == 2 and dsl_at_least(dsl, ADVENTURE_SINCE):
         return _compile_adventure(scry, norm, dsl, manifest)
-    # Multi-face cards (split/dfc/adventure/mdfc): mtg_compiler.pipeline.compile_one treats these as
-    # "layout not implemented" rather than compiling face 0 alone -- doing the latter here would
+    # Multi-face cards (split/dfc/adventure/mdfc): compiling face 0 alone would
     # silently drop every other face's text (and any ability that spans faces) and wrongly call the
-    # card compiled. Mirror that gate rather than guessing a one-face answer (C4).
+    # card compiled. Name the layout rather than guessing a one-face answer (C4).
     if len(norm["faces"]) > 1:
         return None, [f"layout '{norm.get('layout', '?')}' not implemented (multi-face card)"]
     oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
@@ -114,6 +111,12 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
         phrases.append(blocker)
     if phrases or residue or missing:
         return None, list(dict.fromkeys(phrases))
+    layout = str(norm.get("layout") or "normal")
+    if layout not in SINGLE_FACE_LAYOUTS:
+        # C2/C4: a layout with rules the parsed text does not carry (or one never seen) is named,
+        # never compiled as "normal". Asked only of a card that would otherwise compile, so a
+        # blocked card still reports its own sentences.
+        return None, [f"layout '{layout}' not implemented"]
     stray = stray_spell_sentences(norm["faces"][0].get("types", []) if norm["faces"] else [], spell,
                                   oracle_text, dsl)
     if stray:
@@ -132,6 +135,8 @@ def _expand_targets(card: dict, manifest: dict | None) -> None:
         _v06ify_targets(card, shorthands)
 
 
+# One-face layouts whose whole behaviour is in the face's text.
+SINGLE_FACE_LAYOUTS = frozenset({"normal", "leveler", "saga", "class"})
 NONPERMANENT_OR_LAND = {"Instant", "Sorcery", "Land"}
 
 

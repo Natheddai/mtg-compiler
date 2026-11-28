@@ -11,7 +11,6 @@ import pytest
 
 from conftest import require_checker_or_skip
 from mtg_compiler.oracle_v06 import ManifestOracle
-from mtg_compiler.pipeline import compile_one
 from mtg_compiler.version import ENGINE_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +25,6 @@ def _load(path: str):
 
 MANIFEST = _load(f"capabilities-{ENGINE_VERSION}.json")
 SCHEMA = _load("schema/card-dsl.v0.14.json")
-LIVE_SCHEMA = _load("schema/card-dsl.v0.5.json")
 _DOC = _load("data/oracle/corpus-oracle.json")
 BY_NAME = {c["name"]: c for c in (_DOC.get("data", _DOC) if isinstance(_DOC, dict) else _DOC)}
 
@@ -56,14 +54,6 @@ def test_the_checker_passes_it_and_taps_for_mana(name):
     assert "mana: " in rec["checkerReport"]["results"][0]["reason"]
 
 
-# Radiant Summit and Cinder Glade also need the enters-tapped replacement, which only the v0.6 path reads.
-@pytest.mark.parametrize("name", ["Plateau", "Mountain"])
-def test_the_live_pipeline_compiles_it_without_a_mana_ability(name):
-    rec = compile_one(dict(BY_NAME[name]), LIVE_SCHEMA, MANIFEST)
-    assert rec["status"] == "compiled", rec
-    assert _no_mana_ability(rec["card"])
-
-
 @pytest.mark.parametrize("manifest", [OLDER, None], ids=["older-manifest", "no-manifest"])
 def test_without_the_manifest_declaration_the_land_stays_blocked(manifest):
     card, residue = compile_card(BY_NAME["Plateau"], "0.14", manifest)
@@ -86,8 +76,6 @@ NO_TYPE = {"oracle_id": "t-notype", "name": "Typeless Land", "mana_cost": "", "t
 def test_reminder_mana_on_a_land_without_a_basic_type_stays_unsupported():
     card, residue = compile_card(NO_TYPE, "0.14", MANIFEST)
     assert card is None and LOST in residue
-    rec = compile_one(dict(NO_TYPE), LIVE_SCHEMA, MANIFEST)
-    assert (rec["status"], rec["reasons"], rec["card"]) == ("compiled-but-engine-unsupported", [LOST], None)
 
 
 def test_a_quoted_ability_inside_reminder_text_is_not_a_loss():

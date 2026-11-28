@@ -1,0 +1,2834 @@
+{
+  "cards": {
+    "adamant-golem-test-001": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "adamant_golem",
+        "keywords": [
+          "indestructible"
+        ],
+        "manaCost": "{3}{W}",
+        "name": "Adamant Golem",
+        "oracleId": "adamant-golem-test-001",
+        "power": 3,
+        "subtypes": [
+          "Golem"
+        ],
+        "text": "Indestructible.",
+        "toughness": 3,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "alarm-001": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "raise_the_alarm",
+        "manaCost": "{1}{W}",
+        "name": "Raise the Alarm",
+        "oracleId": "alarm-001",
+        "spell": {
+          "effects": [
+            {
+              "count": 2,
+              "keywords": [],
+              "name": "Soldier Token",
+              "node": "createToken",
+              "power": 1,
+              "subtypes": [
+                "Soldier"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "toughness": 1,
+              "types": [
+                "Creature"
+              ]
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Create two 1/1 Soldier creature tokens.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "anthem-001": {
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "kind": "static",
+            "power": 1,
+            "static": "pump",
+            "target": {
+              "controller": "you",
+              "mode": "each",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "toughness": 1
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "glorious_anthem",
+        "manaCost": "{1}{W}{W}",
+        "name": "Glorious Anthem",
+        "oracleId": "anthem-001",
+        "text": "Creatures you control get +1/+1.",
+        "types": [
+          "Enchantment"
+        ]
+      },
+      "residue": []
+    },
+    "anthem-bearer-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "kind": "static",
+            "power": 1,
+            "static": "pump",
+            "target": "otherCreaturesYouControl",
+            "toughness": 1
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "anthem_bearer",
+        "manaCost": "{2}{W}",
+        "name": "Anthem Bearer",
+        "oracleId": "anthem-bearer-test-001",
+        "power": 2,
+        "subtypes": [
+          "Soldier"
+        ],
+        "text": "Other creatures you control get +1/+1.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "art-001": {
+      "card": null,
+      "residue": [
+        "layout 'art_series' not implemented"
+      ]
+    },
+    "ashen-giant-test-001": {
+      "card": {
+        "colorIdentity": [
+          "R"
+        ],
+        "id": "ashen_giant",
+        "manaCost": "{3}{R}",
+        "name": "Ashen Giant",
+        "oracleId": "ashen-giant-test-001",
+        "power": 4,
+        "subtypes": [
+          "Giant"
+        ],
+        "supertypes": [
+          "Legendary"
+        ],
+        "toughness": 4,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "blood-scribe-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "dealsDamage",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "blood_scribe",
+        "manaCost": "{2}{B}",
+        "name": "Blood Scribe",
+        "oracleId": "blood-scribe-test-001",
+        "power": 2,
+        "subtypes": [
+          "Vampire"
+        ],
+        "text": "Whenever Blood Scribe deals damage, draw a card.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "bolt-001": {
+      "card": {
+        "colorIdentity": [
+          "R"
+        ],
+        "id": "lightning_bolt",
+        "manaCost": "{R}",
+        "name": "Lightning Bolt",
+        "oracleId": "bolt-001",
+        "spell": {
+          "effects": [
+            {
+              "amount": 3,
+              "node": "damage",
+              "target": {
+                "mode": "target",
+                "of": "any"
+              }
+            }
+          ],
+          "targets": "targetAny"
+        },
+        "text": "Lightning Bolt deals 3 damage to any target.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "borrower-001": {
+      "card": {
+        "adventure": {
+          "manaCost": "{1}{U}",
+          "name": "Petty Theft",
+          "spell": {
+            "effects": [
+              {
+                "destination": "hand",
+                "node": "moveZone",
+                "target": {
+                  "mode": "target",
+                  "of": "permanent",
+                  "types": [
+                    "Creature"
+                  ]
+                }
+              }
+            ],
+            "targets": "targetCreature"
+          },
+          "subtypes": [
+            "Adventure"
+          ],
+          "text": "Return target creature to its owner's hand.",
+          "types": [
+            "Instant"
+          ]
+        },
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "brazen_borrower",
+        "keywords": [
+          "flash",
+          "flying"
+        ],
+        "layout": "adventure",
+        "manaCost": "{1}{U}{U}",
+        "name": "Brazen Borrower",
+        "oracleId": "borrower-001",
+        "power": 3,
+        "subtypes": [
+          "Faerie",
+          "Rogue"
+        ],
+        "text": "Flash. Flying.",
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "cancel-test-001": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "cancel",
+        "manaCost": "{1}{U}{U}",
+        "name": "Cancel",
+        "oracleId": "cancel-test-001",
+        "spell": {
+          "effects": [
+            {
+              "node": "counter",
+              "target": {
+                "mode": "target",
+                "of": "spell"
+              }
+            }
+          ],
+          "targets": "targetSpell"
+        },
+        "text": "Counter target spell.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "cruel-001": {
+      "card": {
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "cruel_edict_shape",
+        "manaCost": "{1}{B}",
+        "name": "Cruel Edict Shape",
+        "oracleId": "cruel-001",
+        "spell": {
+          "effects": [
+            {
+              "amount": 2,
+              "node": "loseLife",
+              "target": {
+                "controller": "opponent",
+                "mode": "each",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Each opponent loses 2 life.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "residue": []
+    },
+    "dawn-priest-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "amount": 1,
+                "node": "gainLife",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "upkeep",
+              "scope": "each"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "dawn_priest",
+        "manaCost": "{1}{W}",
+        "name": "Dawn Priest",
+        "oracleId": "dawn-priest-test-001",
+        "power": 1,
+        "subtypes": [
+          "Cleric"
+        ],
+        "text": "At the beginning of each upkeep, you gain 1 life.",
+        "toughness": 3,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "delver-001": {
+      "card": null,
+      "residue": [
+        "layout 'transform' not implemented (multi-face card)"
+      ]
+    },
+    "divination-test-001": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "divination",
+        "manaCost": "{2}{U}",
+        "name": "Divination",
+        "oracleId": "divination-test-001",
+        "spell": {
+          "effects": [
+            {
+              "count": 2,
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Draw two cards.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "residue": []
+    },
+    "dusk-rogue-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "delayUntil": "endStep",
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "attacks",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "dusk_rogue",
+        "manaCost": "{2}{B}",
+        "name": "Dusk Rogue",
+        "oracleId": "dusk-rogue-test-001",
+        "power": 2,
+        "subtypes": [
+          "Rogue"
+        ],
+        "text": "Whenever Dusk Rogue attacks, draw a card at end of turn.",
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "fireball-001": {
+      "card": null,
+      "residue": [
+        "~ deals X damage to any target."
+      ]
+    },
+    "fireice-001": {
+      "card": null,
+      "residue": [
+        "layout 'split' not implemented (multi-face card)"
+      ]
+    },
+    "first-blade-test-001": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "first_blade",
+        "keywords": [
+          "first_strike"
+        ],
+        "manaCost": "{1}{W}",
+        "name": "First Blade",
+        "oracleId": "first-blade-test-001",
+        "power": 2,
+        "subtypes": [
+          "Soldier"
+        ],
+        "text": "First strike.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "flash-spirit-test-001": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "flash_spirit",
+        "keywords": [
+          "flash"
+        ],
+        "manaCost": "{1}{U}",
+        "name": "Flash Spirit",
+        "oracleId": "flash-spirit-test-001",
+        "power": 2,
+        "subtypes": [
+          "Spirit"
+        ],
+        "text": "Flash.",
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "fleeing-scout-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "leavesBattlefield",
+              "scope": "self"
+            }
+          }
+        ],
+        "id": "fleeing_scout",
+        "manaCost": "{2}",
+        "name": "Fleeing Scout",
+        "oracleId": "fleeing-scout-test-001",
+        "power": 2,
+        "subtypes": [
+          "Scout"
+        ],
+        "text": "When Fleeing Scout leaves the battlefield, draw a card.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "forest-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "G",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "forest",
+        "name": "Forest",
+        "oracleId": "forest-test-001",
+        "subtypes": [
+          "Forest"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {G}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "frail-mite-test-001": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "frail_mite",
+        "manaCost": "{G}",
+        "name": "Frail Mite",
+        "oracleId": "frail-mite-test-001",
+        "power": 1,
+        "subtypes": [
+          "Insect"
+        ],
+        "toughness": 0,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "frost-001": {
+      "card": null,
+      "residue": [
+        "Tap up to two target creatures."
+      ]
+    },
+    "giant-spider-test-001": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "giant_spider",
+        "keywords": [
+          "reach"
+        ],
+        "manaCost": "{3}{G}",
+        "name": "Giant Spider",
+        "oracleId": "giant-spider-test-001",
+        "power": 2,
+        "subtypes": [
+          "Spider"
+        ],
+        "text": "Reach.",
+        "toughness": 4,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "goyf-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "entersBattlefield",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "morphic_goyf",
+        "manaCost": "{1}{G}",
+        "name": "Morphic Goyf",
+        "oracleId": "goyf-001",
+        "subtypes": [
+          "Lhurgoyf"
+        ],
+        "text": "When Morphic Goyf enters the battlefield, draw a card.",
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "grizzly-test-001": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "grizzly_bears",
+        "manaCost": "{1}{G}",
+        "name": "Grizzly Bears",
+        "oracleId": "grizzly-test-001",
+        "power": 2,
+        "subtypes": [
+          "Bear"
+        ],
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "growth-001": {
+      "card": null,
+      "residue": [
+        "Target creature gets +3/+3 until end of turn."
+      ]
+    },
+    "guardian-001": {
+      "card": null,
+      "residue": [
+        "If you control a commander, counter target spell."
+      ]
+    },
+    "howl-001": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "howlpack_hunger",
+        "manaCost": "{1}{G}",
+        "name": "Howlpack Hunger",
+        "oracleId": "howl-001",
+        "spell": {
+          "effects": [
+            {
+              "count": 1,
+              "kind": "p1p1",
+              "node": "addCounters",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "targets": "targetCreature"
+        },
+        "text": "Put a +1/+1 counter on target creature.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "island-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "U",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "island",
+        "name": "Island",
+        "oracleId": "island-test-001",
+        "subtypes": [
+          "Island"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {U}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "kicker-001": {
+      "card": null,
+      "residue": [
+        "Kicker {2}{G}."
+      ]
+    },
+    "loyal-squire-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "interveningIf": {
+              "condition": "controls",
+              "permanent": "bear"
+            },
+            "kind": "triggered",
+            "trigger": {
+              "on": "entersBattlefield",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "loyal_squire",
+        "manaCost": "{1}{W}",
+        "name": "Loyal Squire",
+        "oracleId": "loyal-squire-test-001",
+        "power": 2,
+        "subtypes": [
+          "Human"
+        ],
+        "text": "When Loyal Squire enters the battlefield, if you control a Bear, draw a card.",
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "memoricide-dummy-test-001": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "colossal_dreadmaw",
+        "manaCost": "{4}{G}{G}",
+        "name": "Colossal Dreadmaw",
+        "oracleId": "memoricide-dummy-test-001",
+        "power": 6,
+        "subtypes": [
+          "Dinosaur"
+        ],
+        "toughness": 6,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "mire-imp-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "dies",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "mire_imp",
+        "manaCost": "{1}{B}",
+        "name": "Mire Imp",
+        "oracleId": "mire-imp-test-001",
+        "power": 1,
+        "subtypes": [
+          "Imp"
+        ],
+        "text": "When Mire Imp dies, draw a card.",
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "mountain-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "R",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "id": "mountain",
+        "name": "Mountain",
+        "oracleId": "mountain-test-001",
+        "subtypes": [
+          "Mountain"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {R}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "murder-test-001": {
+      "card": {
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "murder",
+        "manaCost": "{1}{B}{B}",
+        "name": "Murder",
+        "oracleId": "murder-test-001",
+        "spell": {
+          "effects": [
+            {
+              "node": "destroy",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "targets": "targetCreature"
+        },
+        "text": "Destroy target creature.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "omen-heron-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "endStep",
+              "scope": "each"
+            }
+          },
+          {
+            "effects": [
+              {
+                "amount": 1,
+                "node": "gainLife",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "draw",
+              "scope": "you"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "omen_heron",
+        "manaCost": "{2}{U}",
+        "name": "Omen Heron",
+        "oracleId": "omen-heron-test-001",
+        "power": 1,
+        "subtypes": [
+          "Bird"
+        ],
+        "text": "At the beginning of each end step, draw a card. Whenever you draw a card, you gain 1 life.",
+        "toughness": 3,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "pacifist-wall-test-001": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "pacifist_wall",
+        "keywords": [
+          "defender"
+        ],
+        "manaCost": "{1}{U}",
+        "name": "Pacifist Wall",
+        "oracleId": "pacifist-wall-test-001",
+        "power": 0,
+        "subtypes": [
+          "Wall"
+        ],
+        "text": "Defender.",
+        "toughness": 4,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "plains-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "W",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "plains",
+        "name": "Plains",
+        "oracleId": "plains-test-001",
+        "subtypes": [
+          "Plains"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {W}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "prey-001": {
+      "card": null,
+      "residue": [
+        "Target creature you control fights target creature you don't control."
+      ]
+    },
+    "regen-001": {
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "instead": {
+              "destination": "exile",
+              "node": "moveZone"
+            },
+            "kind": "replacement",
+            "replaces": {
+              "event": "dies",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "regenerate_shape",
+        "manaCost": "{1}{G}",
+        "name": "Regenerate Shape",
+        "oracleId": "regen-001",
+        "text": "If ~ would die, exile it instead.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "rune-mare-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "entersBattlefield",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "rune_mare",
+        "manaCost": "{2}{W}",
+        "name": "Rune Mare",
+        "oracleId": "rune-mare-test-001",
+        "power": 2,
+        "subtypes": [
+          "Horse"
+        ],
+        "text": "When Rune Mare enters the battlefield, draw a card.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "sac-001": {
+      "card": null,
+      "residue": [
+        "Sacrifice a creature: You gain 1 life."
+      ]
+    },
+    "sage-owl-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "entersBattlefield",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "sage_owl",
+        "keywords": [
+          "flying"
+        ],
+        "manaCost": "{1}{U}",
+        "name": "Sage Owl",
+        "oracleId": "sage-owl-test-001",
+        "power": 1,
+        "subtypes": [
+          "Bird"
+        ],
+        "text": "Flying. When Sage Owl enters the battlefield, draw a card.",
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "salve-001": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "healing_salve",
+        "manaCost": "{W}",
+        "modes": {
+          "choose": 1,
+          "options": [
+            {
+              "effects": [
+                {
+                  "amount": 3,
+                  "node": "gainLife",
+                  "target": {
+                    "controller": "you",
+                    "of": "player"
+                  }
+                }
+              ],
+              "label": "You gain 3 life.",
+              "targets": "none"
+            },
+            {
+              "effects": [
+                {
+                  "node": "destroy",
+                  "target": {
+                    "mode": "target",
+                    "of": "permanent",
+                    "types": [
+                      "Creature"
+                    ]
+                  }
+                }
+              ],
+              "label": "Destroy target creature.",
+              "targets": "targetCreature"
+            }
+          ]
+        },
+        "name": "Healing Salve",
+        "oracleId": "salve-001",
+        "text": "Choose one — • You gain 3 life. • Destroy target creature.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "shroud-elf-test-001": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "shroud_elf",
+        "keywords": [
+          "hexproof"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Shroud Elf",
+        "oracleId": "shroud-elf-test-001",
+        "power": 2,
+        "subtypes": [
+          "Elf"
+        ],
+        "text": "Hexproof.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "sky-drake-test-001": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "sky_drake",
+        "keywords": [
+          "flying"
+        ],
+        "manaCost": "{2}{U}",
+        "name": "Sky Drake",
+        "oracleId": "sky-drake-test-001",
+        "power": 2,
+        "subtypes": [
+          "Drake"
+        ],
+        "text": "Flying.",
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "sneak-thief-test-001": {
+      "card": {
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "sneak_thief",
+        "keywords": [
+          "menace"
+        ],
+        "manaCost": "{2}{B}",
+        "name": "Sneak Thief",
+        "oracleId": "sneak-thief-test-001",
+        "power": 3,
+        "subtypes": [
+          "Rogue"
+        ],
+        "text": "Menace.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "soul-warden-test-001": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "soul_warden",
+        "keywords": [
+          "lifelink"
+        ],
+        "manaCost": "{1}{W}",
+        "name": "Soul Warden",
+        "oracleId": "soul-warden-test-001",
+        "power": 2,
+        "subtypes": [
+          "Cleric"
+        ],
+        "text": "Lifelink.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "stroke-001": {
+      "card": null,
+      "residue": [
+        "Target player draws X cards."
+      ]
+    },
+    "swamp-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "B",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "swamp",
+        "name": "Swamp",
+        "oracleId": "swamp-test-001",
+        "subtypes": [
+          "Swamp"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {B}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "swift-goblin-test-001": {
+      "card": {
+        "colorIdentity": [
+          "R"
+        ],
+        "id": "swift_goblin",
+        "keywords": [
+          "haste"
+        ],
+        "manaCost": "{2}{R}",
+        "name": "Swift Goblin",
+        "oracleId": "swift-goblin-test-001",
+        "power": 3,
+        "subtypes": [
+          "Goblin"
+        ],
+        "text": "Haste.",
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-dies2": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 2,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "dies",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_dies_two",
+        "manaCost": "{2}{U}",
+        "name": "Syn Dies Two",
+        "oracleId": "syn-dies2",
+        "power": 2,
+        "subtypes": [
+          "Wizard"
+        ],
+        "text": "When Syn Dies Two dies, draw two cards.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-draw-1": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_draw_1",
+        "manaCost": "{1}{U}",
+        "name": "Syn Draw 1",
+        "oracleId": "syn-draw-1",
+        "spell": {
+          "effects": [
+            {
+              "count": 1,
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Draw a card.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "residue": []
+    },
+    "syn-draw-2": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_draw_2",
+        "manaCost": "{2}{U}",
+        "name": "Syn Draw 2",
+        "oracleId": "syn-draw-2",
+        "spell": {
+          "effects": [
+            {
+              "count": 2,
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Draw 2 cards.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "residue": []
+    },
+    "syn-draw-3": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_draw_3",
+        "manaCost": "{3}{U}",
+        "name": "Syn Draw 3",
+        "oracleId": "syn-draw-3",
+        "spell": {
+          "effects": [
+            {
+              "count": 3,
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Draw 3 cards.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "residue": []
+    },
+    "syn-draw-4": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_draw_4",
+        "manaCost": "{4}{U}",
+        "name": "Syn Draw 4",
+        "oracleId": "syn-draw-4",
+        "spell": {
+          "effects": [
+            {
+              "count": 4,
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Draw 4 cards.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "residue": []
+    },
+    "syn-draw-5": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_draw_5",
+        "manaCost": "{5}{U}",
+        "name": "Syn Draw 5",
+        "oracleId": "syn-draw-5",
+        "spell": {
+          "effects": [
+            {
+              "count": 5,
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Draw 5 cards.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "residue": []
+    },
+    "syn-draw-6": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_draw_6",
+        "manaCost": "{6}{U}",
+        "name": "Syn Draw 6",
+        "oracleId": "syn-draw-6",
+        "spell": {
+          "effects": [
+            {
+              "count": 6,
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Draw 6 cards.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "residue": []
+    },
+    "syn-endstep-you": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "endStep",
+              "scope": "you"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_end_you",
+        "manaCost": "{2}{U}",
+        "name": "Syn End You",
+        "oracleId": "syn-endstep-you",
+        "power": 2,
+        "subtypes": [
+          "Wizard"
+        ],
+        "text": "At the beginning of your end step, draw a card.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-etb2": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 2,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "entersBattlefield",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_etb_two",
+        "manaCost": "{2}{U}",
+        "name": "Syn ETB Two",
+        "oracleId": "syn-etb2",
+        "power": 2,
+        "subtypes": [
+          "Wizard"
+        ],
+        "text": "When Syn ETB Two enters the battlefield, draw two cards.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-extra-1": {
+      "card": {
+        "abilities": [
+          {
+            "duration": "indefinite",
+            "kind": "static",
+            "power": 2,
+            "static": "pump",
+            "target": "otherCreaturesYouControl",
+            "toughness": 2
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "syn_extra_one",
+        "manaCost": "{2}{W}",
+        "name": "Syn Extra One",
+        "oracleId": "syn-extra-1",
+        "power": 2,
+        "subtypes": [
+          "Soldier"
+        ],
+        "text": "Other creatures you control get +2/+2.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-gain-3": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "syn_gain_3",
+        "manaCost": "{W}",
+        "name": "Syn Gain 3",
+        "oracleId": "syn-gain-3",
+        "spell": {
+          "effects": [
+            {
+              "amount": 3,
+              "node": "gainLife",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "You gain 3 life.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "syn-gain-4": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "syn_gain_4",
+        "manaCost": "{W}",
+        "name": "Syn Gain 4",
+        "oracleId": "syn-gain-4",
+        "spell": {
+          "effects": [
+            {
+              "amount": 4,
+              "node": "gainLife",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "You gain 4 life.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "syn-gain-5": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "syn_gain_5",
+        "manaCost": "{W}",
+        "name": "Syn Gain 5",
+        "oracleId": "syn-gain-5",
+        "spell": {
+          "effects": [
+            {
+              "amount": 5,
+              "node": "gainLife",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "You gain 5 life.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "syn-gain-7": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "syn_gain_7",
+        "manaCost": "{W}",
+        "name": "Syn Gain 7",
+        "oracleId": "syn-gain-7",
+        "spell": {
+          "effects": [
+            {
+              "amount": 7,
+              "node": "gainLife",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "You gain 7 life.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-0": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_0",
+        "keywords": [
+          "flying"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 0",
+        "oracleId": "syn-kw-0",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Flying.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-1": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_1",
+        "keywords": [
+          "first_strike"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 1",
+        "oracleId": "syn-kw-1",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "First strike.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-10": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_10",
+        "keywords": [
+          "menace"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 10",
+        "oracleId": "syn-kw-10",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Menace.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-11": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_11",
+        "keywords": [
+          "reach"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 11",
+        "oracleId": "syn-kw-11",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Reach.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-12": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_12",
+        "keywords": [
+          "trample"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 12",
+        "oracleId": "syn-kw-12",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Trample.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-13": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_13",
+        "keywords": [
+          "vigilance"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 13",
+        "oracleId": "syn-kw-13",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Vigilance.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-2": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_2",
+        "keywords": [
+          "double_strike"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 2",
+        "oracleId": "syn-kw-2",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Double strike.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-3": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_3",
+        "keywords": [
+          "deathtouch"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 3",
+        "oracleId": "syn-kw-3",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Deathtouch.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-4": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_4",
+        "keywords": [
+          "defender"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 4",
+        "oracleId": "syn-kw-4",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Defender.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-5": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_5",
+        "keywords": [
+          "flash"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 5",
+        "oracleId": "syn-kw-5",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Flash.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-6": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_6",
+        "keywords": [
+          "haste"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 6",
+        "oracleId": "syn-kw-6",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Haste.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-7": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_7",
+        "keywords": [
+          "hexproof"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 7",
+        "oracleId": "syn-kw-7",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Hexproof.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-8": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_8",
+        "keywords": [
+          "indestructible"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 8",
+        "oracleId": "syn-kw-8",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Indestructible.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-kw-9": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_kw_9",
+        "keywords": [
+          "lifelink"
+        ],
+        "manaCost": "{1}{G}",
+        "name": "Syn Kw 9",
+        "oracleId": "syn-kw-9",
+        "power": 2,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Lifelink.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "syn-land-B": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "B",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "syn_land_b",
+        "name": "Syn Land B",
+        "oracleId": "syn-land-B",
+        "subtypes": [
+          "Plains"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {B}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "syn-land-G": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "G",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "syn_land_g",
+        "name": "Syn Land G",
+        "oracleId": "syn-land-G",
+        "subtypes": [
+          "Plains"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {G}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "syn-land-R": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "R",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "id": "syn_land_r",
+        "name": "Syn Land R",
+        "oracleId": "syn-land-R",
+        "subtypes": [
+          "Plains"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {R}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "syn-land-U": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "U",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_land_u",
+        "name": "Syn Land U",
+        "oracleId": "syn-land-U",
+        "subtypes": [
+          "Plains"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {U}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "syn-land-W": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "W",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "syn_land_w",
+        "name": "Syn Land W",
+        "oracleId": "syn-land-W",
+        "subtypes": [
+          "Plains"
+        ],
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {W}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "syn-upkeep-you": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "amount": 2,
+                "node": "gainLife",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "upkeep",
+              "scope": "you"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "syn_upkeep_you",
+        "manaCost": "{2}{U}",
+        "name": "Syn Upkeep You",
+        "oracleId": "syn-upkeep-you",
+        "power": 2,
+        "subtypes": [
+          "Wizard"
+        ],
+        "text": "At the beginning of your upkeep, you gain 2 life.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "token-001": {
+      "card": null,
+      "residue": [
+        "layout 'token' not implemented"
+      ]
+    },
+    "trample-beast-test-001": {
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "trample_beast",
+        "keywords": [
+          "trample"
+        ],
+        "manaCost": "{4}{G}",
+        "name": "Trample Beast",
+        "oracleId": "trample-beast-test-001",
+        "power": 4,
+        "subtypes": [
+          "Beast"
+        ],
+        "text": "Trample.",
+        "toughness": 4,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "tutor-001": {
+      "card": null,
+      "residue": [
+        "Search your library for a card, put that card into your hand, then shuffle."
+      ]
+    },
+    "twin-axe-test-001": {
+      "card": {
+        "colorIdentity": [
+          "R"
+        ],
+        "id": "twin_axe",
+        "keywords": [
+          "double_strike"
+        ],
+        "manaCost": "{2}{R}",
+        "name": "Twin Axe",
+        "oracleId": "twin-axe-test-001",
+        "power": 2,
+        "subtypes": [
+          "Warrior"
+        ],
+        "text": "Double strike.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "twin-seer-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "entersBattlefield",
+              "scope": "self"
+            }
+          },
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "entersBattlefield",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "twin_seer",
+        "manaCost": "{2}{U}",
+        "name": "Twin Seer",
+        "oracleId": "twin-seer-test-001",
+        "power": 2,
+        "subtypes": [
+          "Wizard"
+        ],
+        "text": "When Twin Seer enters the battlefield, draw a card. When Twin Seer enters the battlefield, draw a card.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "unset-001": {
+      "card": {
+        "id": "silly_squirrel",
+        "keywords": [
+          "haste"
+        ],
+        "manaCost": "{G}",
+        "name": "Silly Squirrel",
+        "oracleId": "unset-001",
+        "subtypes": [
+          "Squirrel"
+        ],
+        "text": "Haste.",
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "unsummon-001": {
+      "card": {
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "unsummon",
+        "manaCost": "{U}",
+        "name": "Unsummon",
+        "oracleId": "unsummon-001",
+        "spell": {
+          "effects": [
+            {
+              "destination": "hand",
+              "node": "moveZone",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "targets": "targetCreature"
+        },
+        "text": "Return target creature to its owner's hand.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
+    },
+    "venom-snake-test-001": {
+      "card": {
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "venom_snake",
+        "keywords": [
+          "deathtouch"
+        ],
+        "manaCost": "{1}{B}",
+        "name": "Venom Snake",
+        "oracleId": "venom-snake-test-001",
+        "power": 1,
+        "subtypes": [
+          "Snake"
+        ],
+        "text": "Deathtouch.",
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "vigilant-guard-test-001": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "vigilant_guard",
+        "keywords": [
+          "vigilance"
+        ],
+        "manaCost": "{2}{W}",
+        "name": "Vigilant Guard",
+        "oracleId": "vigilant-guard-test-001",
+        "power": 2,
+        "subtypes": [
+          "Soldier"
+        ],
+        "text": "Vigilance.",
+        "toughness": 3,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "war-herald-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "effects": [
+              {
+                "count": 1,
+                "node": "draw",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "triggered",
+            "trigger": {
+              "on": "attacks",
+              "scope": "self"
+            }
+          }
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "id": "war_herald",
+        "manaCost": "{2}{R}",
+        "name": "War Herald",
+        "oracleId": "war-herald-test-001",
+        "power": 2,
+        "subtypes": [
+          "Human"
+        ],
+        "text": "Whenever War Herald attacks, draw a card.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "ward-mage-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "amount": "{2}",
+                "cost": "mana"
+              }
+            ],
+            "kind": "ward"
+          }
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "id": "ward_mage",
+        "keywords": [
+          "ward"
+        ],
+        "manaCost": "{1}{U}",
+        "name": "Ward Mage",
+        "oracleId": "ward-mage-test-001",
+        "power": 2,
+        "subtypes": [
+          "Wizard"
+        ],
+        "text": "Ward {2}.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
+    },
+    "wastes-test-001": {
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "tap"
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "color": "C",
+                "node": "addMana",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "id": "wastes",
+        "name": "Wastes",
+        "oracleId": "wastes-test-001",
+        "supertypes": [
+          "Basic"
+        ],
+        "text": "{T}: Add {C}.",
+        "types": [
+          "Land"
+        ]
+      },
+      "residue": []
+    },
+    "wknight-001": {
+      "card": null,
+      "residue": [
+        "Protection from black."
+      ]
+    },
+    "wrath-001": {
+      "card": {
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "wrath_of_god",
+        "manaCost": "{2}{W}{W}",
+        "name": "Wrath of God",
+        "oracleId": "wrath-001",
+        "spell": {
+          "effects": [
+            {
+              "node": "destroyAll",
+              "target": {
+                "mode": "each",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        "text": "Destroy all creatures.",
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "residue": []
+    }
+  },
+  "dsl": "0.14",
+  "engine": "0.3.15"
+}

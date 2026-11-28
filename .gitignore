@@ -1,11 +1,4 @@
 __pycache__/
 .pytest_cache/
-# corpus outputs: only per-corpus summary.json / summary.md / templates.md and the combined ranking are committed
-output/corpus/*
-!output/corpus/*/
-!output/corpus/templates-combined.md
-output/corpus/*/*
-!output/corpus/*/summary.json
-!output/corpus/*/summary.md
-!output/corpus/*/templates.md
+# per-card verdicts of the corpus line; only its summary is committed
 output/v06/corpus-cards.jsonl
