@@ -159,7 +159,7 @@ def test_a_quoted_mana_ability_is_not_the_lands_own():
 
 def test_residue_phrases_are_not_repeated():
     # parse_text reports a sentence in both `residue` and `missing[].oraclePhrase`.
-    for name in ("Lightning Greaves", "Blade of Selves", "Rampant Growth", "Chain Reaction"):
+    for name in ("Lightning Greaves", "Blade of Selves", "Chain Reaction"):
         _card, residue = compile_card(BY_NAME[name], "0.15", MANIFEST)
         assert residue and len(residue) == len(set(residue)), (name, residue)
 

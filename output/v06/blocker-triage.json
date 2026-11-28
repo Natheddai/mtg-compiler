@@ -1,40 +1,7 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 190,
+  "cardsNotFullySupported": 183,
   "engineGaps": [
-    {
-      "cardsBlocked": [
-        "Arid Mesa",
-        "Cultivate",
-        "Dwarven Recruiter",
-        "Inventors' Fair",
-        "Magda, Brazen Outlaw",
-        "Open the Armory",
-        "Path to Exile",
-        "Rampant Growth",
-        "Steelshaper's Gift",
-        "Sword of the Animist",
-        "Sylvan Tutor",
-        "Vexing Puzzlebox"
-      ],
-      "cardsUnblocked": [
-        "Arid Mesa",
-        "Cultivate",
-        "Dwarven Recruiter",
-        "Open the Armory",
-        "Rampant Growth",
-        "Steelshaper's Gift",
-        "Sylvan Tutor"
-      ],
-      "id": "search-library",
-      "proposedNodeShape": {
-        "destination": "hand|battlefield|libraryTop",
-        "filter": "<selector>",
-        "node": "searchLibrary",
-        "shuffle": true
-      },
-      "title": "search a library"
-    },
     {
       "cardsBlocked": [
         "Bruenor Battlehammer",
@@ -1107,6 +1074,24 @@
         }
       },
       "title": "modal spells and abilities"
+    },
+    {
+      "cardsBlocked": [
+        "Inventors' Fair",
+        "Magda, Brazen Outlaw",
+        "Path to Exile",
+        "Sword of the Animist",
+        "Vexing Puzzlebox"
+      ],
+      "cardsUnblocked": [],
+      "id": "search-library",
+      "proposedNodeShape": {
+        "destination": "hand|battlefield|libraryTop",
+        "filter": "<selector>",
+        "node": "searchLibrary",
+        "shuffle": true
+      },
+      "title": "search a library"
     },
     {
       "cardsBlocked": [
@@ -2825,61 +2810,6 @@
     },
     {
       "capabilities": [
-        "search-library"
-      ],
-      "cards": [
-        "Rampant Growth"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
-    },
-    {
-      "capabilities": [
-        "search-library"
-      ],
-      "cards": [
-        "Sylvan Tutor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "search your library for a creature card, reveal it, then shuffle and put that card on top."
-    },
-    {
-      "capabilities": [
-        "search-library"
-      ],
-      "cards": [
-        "Open the Armory"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "search your library for an aura or equipment card, reveal it, put it into your hand, then shuffle."
-    },
-    {
-      "capabilities": [
-        "search-library"
-      ],
-      "cards": [
-        "Steelshaper's Gift"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "search your library for an equipment card, reveal that card, put it into your hand, then shuffle."
-    },
-    {
-      "capabilities": [
-        "search-library"
-      ],
-      "cards": [
-        "Cultivate"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "search your library for up to N basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
-    },
-    {
-      "capabilities": [
         "destroy-nonCreature",
         "modal",
         "variable-amounts"
@@ -3458,17 +3388,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "when ~ enters, return target equipment card from your graveyard to the battlefield."
-    },
-    {
-      "capabilities": [
-        "search-library"
-      ],
-      "cards": [
-        "Dwarven Recruiter"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, search your library for any number of dwarf cards, reveal them, then shuffle and put those cards on top in any order."
     },
     {
       "capabilities": [
@@ -4626,17 +4545,6 @@
     },
     {
       "capabilities": [
-        "search-library"
-      ],
-      "cards": [
-        "Arid Mesa"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}, pay N life, sacrifice ~: search your library for a mountain or plains card, put it onto the battlefield, then shuffle."
-    },
-    {
-      "capabilities": [
         "activated-other-effects",
         "library-top"
       ],
@@ -4919,11 +4827,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Arid Mesa",
-      "gap": "search-library"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Atarka, World Render",
       "gap": "trigger-grant"
     },
@@ -4964,11 +4867,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Cultivate",
-      "gap": "search-library"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Defense Grid",
       "gap": "cost-modifiers"
     },
@@ -4986,11 +4884,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Dwarven Mauler",
       "gap": "cost-modifiers"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Dwarven Recruiter",
-      "gap": "search-library"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -5104,11 +4997,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Open the Armory",
-      "gap": "search-library"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Path of Mettle // Metzali, Tower of Triumph",
       "gap": "multi-face"
     },
@@ -5121,11 +5009,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Quick-Draw Katana",
       "gap": "static-conditional"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Rampant Growth",
-      "gap": "search-library"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -5164,11 +5047,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Steelshaper's Gift",
-      "gap": "search-library"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Sunbillow Verge",
       "gap": "activate-if-any"
     },
@@ -5176,11 +5054,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Swords to Plowshares",
       "gap": "variable-amounts"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Sylvan Tutor",
-      "gap": "search-library"
     },
     {
       "alsoNeedsCompilerWork": false,

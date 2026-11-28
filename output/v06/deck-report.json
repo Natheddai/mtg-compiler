@@ -134,15 +134,23 @@
       "strippedCostText": []
     },
     "Arid Mesa": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.15",
+        "engine": "0.3.16",
+        "results": [
+          {
+            "card": "arid_mesa",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Arid Mesa",
-      "residue": [
-        "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Plains card, put it onto the battlefield, then shuffle."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Atarka, World Render": {
@@ -684,15 +692,23 @@
       "strippedCostText": []
     },
     "Cultivate": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.15",
+        "engine": "0.3.16",
+        "results": [
+          {
+            "card": "cultivate",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Cultivate",
-      "residue": [
-        "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Darksteel Plate": {
@@ -942,15 +958,23 @@
       "strippedCostText": []
     },
     "Dwarven Recruiter": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.15",
+        "engine": "0.3.16",
+        "results": [
+          {
+            "card": "dwarven_recruiter",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dwarven Recruiter",
-      "residue": [
-        "When this creature enters, search your library for any number of Dwarf cards, reveal them, then shuffle and put those cards on top in any order."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dwarven Vigilantes": {
@@ -1943,15 +1967,23 @@
       "strippedCostText": []
     },
     "Open the Armory": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.15",
+        "engine": "0.3.16",
+        "results": [
+          {
+            "card": "open_the_armory",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Open the Armory",
-      "residue": [
-        "Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Orcrist, Goblin-cleaver": {
@@ -2142,15 +2174,23 @@
       ]
     },
     "Rampant Growth": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.15",
+        "engine": "0.3.16",
+        "results": [
+          {
+            "card": "rampant_growth",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Rampant Growth",
-      "residue": [
-        "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Reliquary Tower": {
@@ -2424,15 +2464,23 @@
       "strippedCostText": []
     },
     "Steelshaper's Gift": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.15",
+        "engine": "0.3.16",
+        "results": [
+          {
+            "card": "steelshaper_s_gift",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Steelshaper's Gift",
-      "residue": [
-        "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Storm-Kiln Artist": {
@@ -2572,15 +2620,23 @@
       "strippedCostText": []
     },
     "Sylvan Tutor": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.15",
+        "engine": "0.3.16",
+        "results": [
+          {
+            "card": "sylvan_tutor",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Sylvan Tutor",
-      "residue": [
-        "Search your library for a creature card, reveal it, then shuffle and put that card on top."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Tarrian's Soulcleaver": {
@@ -3036,7 +3092,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 11,
+      "fullySupported": 13,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -3121,7 +3177,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 10,
+      "fullySupported": 12,
       "names": [
         "Ancient Den",
         "Apostle's Blessing",
@@ -3203,7 +3259,7 @@
       "total": 76
     },
     "vrondiss": {
-      "fullySupported": 10,
+      "fullySupported": 13,
       "names": [
         "Anger",
         "Arcane Signet",
