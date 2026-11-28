@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-ENGINE_VERSION = "0.3.18"
+ENGINE_VERSION = "0.3.19"
 
 
 _DSL_RE = re.compile(r"^(\d+)\.(\d+)(?:\.\d+)?$")

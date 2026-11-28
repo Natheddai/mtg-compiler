@@ -1,16 +1,12 @@
 {
   "byStatus": {
-    "checker-fail": 3,
+    "checker-fail": 2,
     "checker-unsupported": 0,
     "compiler-unsupported": 197,
-    "fully-supported": 1384,
+    "fully-supported": 1385,
     "residue": 31059
   },
   "checkerRejections": [
-    {
-      "cards": 1,
-      "reason": "Cast mana failed: the smoke scenario's mana pool cannot pay the cost"
-    },
     {
       "cards": 1,
       "reason": "force_of_savagery did not enter."
@@ -23,13 +19,13 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "ab1f48c3ed7da5a12abe2e4ca8f1f927ab29b6c946c34b86126854adabda831a"
+      "sha256": "8a62a3fb163539c343d5c3fe19a07853b11bd6d3fbfec7838bae5d86dc341ff8"
     },
     "dsl": "0.15",
-    "engineVersion": "0.3.18",
+    "engineVersion": "0.3.19",
     "manifest": {
-      "file": "capabilities-0.3.18.json",
-      "sha256": "8ede3b68291b83d352fd849288d980cf2dbfaa0887f6d0115a8f480f2667e21b"
+      "file": "capabilities-0.3.19.json",
+      "sha256": "bf6defccb1a25140a9096b47e701ebd26e362799332123d398fe265edec8a79f"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
@@ -42,7 +38,7 @@
   },
   "line": {
     "all": [
-      1384,
+      1385,
       32643
     ],
     "own": [

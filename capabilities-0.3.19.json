@@ -1,0 +1,4512 @@
+{
+  "engine": "0.3.19",
+  "dsl": "0.15",
+  "dslAccepted": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6",
+    "0.7",
+    "0.8",
+    "0.9",
+    "0.10",
+    "0.11",
+    "0.12",
+    "0.13",
+    "0.14",
+    "0.15"
+  ],
+  "comprehensiveRules": "2026-11-06",
+  "effectNodes": [
+    "addCounters",
+    "addMana",
+    "addManaIdentity",
+    "attach",
+    "copyPermanent",
+    "copySpell",
+    "counter",
+    "createToken",
+    "damage",
+    "destroy",
+    "destroyAll",
+    "draw",
+    "gainControl",
+    "gainLife",
+    "grantKeyword",
+    "loseLife",
+    "moveZone",
+    "pump"
+  ],
+  "effectNodesDefinedNotImplemented": [
+    "preventDamage",
+    "skip"
+  ],
+  "triggerEvents": [
+    "attacks",
+    "dealsDamage",
+    "dies",
+    "draw",
+    "endStep",
+    "entersBattlefield",
+    "firstMainPhase",
+    "leavesBattlefield",
+    "upkeep"
+  ],
+  "keywords": [
+    "cant_attack",
+    "cant_block",
+    "deathtouch",
+    "defender",
+    "double_strike",
+    "first_strike",
+    "flash",
+    "flying",
+    "haste",
+    "hexproof",
+    "indestructible",
+    "lifelink",
+    "menace",
+    "reach",
+    "trample",
+    "vigilance",
+    "ward"
+  ],
+  "costs": [
+    "mana",
+    "tap"
+  ],
+  "conditions": [
+    "controls",
+    "controlsCommander"
+  ],
+  "steps": [
+    "endStep",
+    "upkeep"
+  ],
+  "stepsDefinedNotImplemented": [],
+  "durations": [
+    "indefinite",
+    "untilEndOfTurn",
+    "whileSourceRemains",
+    "asLongAs"
+  ],
+  "durationsDefinedNotImplemented": [],
+  "staticEffects": [
+    "setController",
+    "changeTypes",
+    "changeColors",
+    "grantKeyword",
+    "removeKeyword",
+    "removeAllAbilities",
+    "definePT",
+    "setPT",
+    "modifyPT"
+  ],
+  "staticEffectsDefinedNotImplemented": [],
+  "staticTargets": [
+    "otherCreaturesYouControl",
+    "creaturesYouControl",
+    "eachCreature"
+  ],
+  "insteadNodes": [
+    "skip",
+    "moveZone",
+    "preventDamage",
+    "draw",
+    "gainLife",
+    "createToken",
+    "enterTapped",
+    "enterUntapped",
+    "enterWithCounters"
+  ],
+  "insteadNodesDefinedNotImplemented": [],
+  "replacesEvents": [
+    "draw",
+    "damage",
+    "dies",
+    "zoneChange",
+    "lifeGain",
+    "lifeLoss",
+    "entersBattlefield"
+  ],
+  "damageScopes": [
+    "all",
+    "combat"
+  ],
+  "insteadPairings": {
+    "skip": {
+      "draw": [],
+      "damage": [],
+      "dies": [],
+      "zoneChange": [],
+      "lifeGain": [],
+      "lifeLoss": []
+    },
+    "moveZone": {
+      "dies": [],
+      "zoneChange": []
+    },
+    "preventDamage": {
+      "damage": []
+    },
+    "draw": {
+      "draw": [],
+      "damage": []
+    },
+    "gainLife": {
+      "damage": [],
+      "lifeGain": [
+        "double"
+      ]
+    },
+    "createToken": {
+      "draw": [],
+      "damage": []
+    },
+    "enterTapped": {
+      "entersBattlefield": []
+    },
+    "enterUntapped": {
+      "entersBattlefield": []
+    },
+    "enterWithCounters": {
+      "entersBattlefield": []
+    }
+  },
+  "insteadTargets": [
+    "you",
+    "self",
+    "eachCreature",
+    "eachOpponent",
+    "eachPlayer"
+  ],
+  "copyNewTargets": [
+    "same",
+    "choose"
+  ],
+  "replacementOrdering": "interactive-616.1",
+  "entryReplacements": {
+    "since": "0.11",
+    "event": "entersBattlefield",
+    "scopes": [
+      "self"
+    ],
+    "nodes": [
+      "enterTapped",
+      "enterUntapped",
+      "enterWithCounters"
+    ],
+    "durations": [
+      "indefinite"
+    ],
+    "counterKinds": [
+      "p1p1"
+    ],
+    "amountKinds": [
+      "fixed"
+    ],
+    "unless": {
+      "conditions": [
+        "controls",
+        "any",
+        "not"
+      ],
+      "selectorOf": [
+        "permanent"
+      ],
+      "selectorFields": [
+        "of",
+        "types",
+        "notTypes",
+        "subtypes",
+        "notSubtypes",
+        "supertypes",
+        "other"
+      ],
+      "evaluatedOn": "stateBeforeTheMove"
+    },
+    "tokens": "ignored"
+  },
+  "triggerScopes": [
+    "each",
+    "self",
+    "you"
+  ],
+  "effectTargets": [
+    "eachCreature",
+    "eachCreatureOpponentsControl",
+    "eachOpponent",
+    "eachPlayer",
+    "targetAny",
+    "targetArtifactOrCreatureYouControl",
+    "targetCreature",
+    "targetOpponent",
+    "targetPlayer",
+    "targetSpell",
+    "you"
+  ],
+  "spellTargets": [
+    "none",
+    "targetCreature",
+    "targetSpell",
+    "targetAny",
+    "targetPlayer",
+    "targetOpponent",
+    "targetArtifactOrCreatureYouControl"
+  ],
+  "spellTriples": [
+    {
+      "node": "addCounters",
+      "target": "targetCreature",
+      "targets": "targetCreature"
+    },
+    {
+      "node": "copyPermanent",
+      "target": "targetCreature",
+      "targets": "targetCreature"
+    },
+    {
+      "node": "copySpell",
+      "target": "targetSpell",
+      "targets": "targetSpell"
+    },
+    {
+      "node": "counter",
+      "target": "targetSpell",
+      "targets": "targetSpell"
+    },
+    {
+      "node": "createToken",
+      "target": "eachOpponent",
+      "targets": "none"
+    },
+    {
+      "node": "createToken",
+      "target": "eachPlayer",
+      "targets": "none"
+    },
+    {
+      "node": "createToken",
+      "target": "you",
+      "targets": "none"
+    },
+    {
+      "node": "damage",
+      "target": "eachCreatureOpponentsControl",
+      "targets": "none"
+    },
+    {
+      "node": "damage",
+      "target": "eachOpponent",
+      "targets": "none"
+    },
+    {
+      "node": "damage",
+      "target": "eachPlayer",
+      "targets": "none"
+    },
+    {
+      "node": "damage",
+      "target": "targetAny",
+      "targets": "targetAny"
+    },
+    {
+      "node": "damage",
+      "target": "targetCreature",
+      "targets": "targetCreature"
+    },
+    {
+      "node": "damage",
+      "target": "targetOpponent",
+      "targets": "targetOpponent"
+    },
+    {
+      "node": "damage",
+      "target": "targetPlayer",
+      "targets": "targetPlayer"
+    },
+    {
+      "node": "damage",
+      "target": "you",
+      "targets": "none"
+    },
+    {
+      "node": "destroy",
+      "target": "targetCreature",
+      "targets": "targetCreature"
+    },
+    {
+      "node": "destroyAll",
+      "target": "eachCreature",
+      "targets": "none"
+    },
+    {
+      "node": "draw",
+      "target": "you",
+      "targets": "none"
+    },
+    {
+      "node": "gainLife",
+      "target": "you",
+      "targets": "none"
+    },
+    {
+      "node": "grantKeyword",
+      "target": "targetArtifactOrCreatureYouControl",
+      "targets": "targetArtifactOrCreatureYouControl"
+    },
+    {
+      "node": "loseLife",
+      "target": "eachOpponent",
+      "targets": "none"
+    },
+    {
+      "node": "loseLife",
+      "target": "eachPlayer",
+      "targets": "none"
+    },
+    {
+      "node": "loseLife",
+      "target": "targetOpponent",
+      "targets": "targetOpponent"
+    },
+    {
+      "node": "loseLife",
+      "target": "targetPlayer",
+      "targets": "targetPlayer"
+    },
+    {
+      "node": "loseLife",
+      "target": "you",
+      "targets": "none"
+    },
+    {
+      "node": "moveZone",
+      "target": "targetCreature",
+      "targets": "targetCreature"
+    }
+  ],
+  "selfScopedTriggerEvents": [
+    "attacks",
+    "dealsDamage",
+    "dies",
+    "entersBattlefield",
+    "leavesBattlefield"
+  ],
+  "effectsPerAbility": {
+    "activated": 2,
+    "spell": 1,
+    "trigger": 1
+  },
+  "activatedShapes": [
+    {
+      "cost": "tap",
+      "node": "addMana",
+      "target": "you"
+    }
+  ],
+  "ward": {
+    "costKinds": [
+      "mana"
+    ],
+    "maxPerCard": 1
+  },
+  "unsupportedCardKeys": [
+    "faces",
+    "modes"
+  ],
+  "cardTypes": [
+    "Artifact",
+    "Creature",
+    "Enchantment",
+    "Instant",
+    "Land",
+    "Sorcery"
+  ],
+  "supertypes": [
+    "Basic",
+    "Legendary"
+  ],
+  "layouts": [
+    "normal",
+    "adventure"
+  ],
+  "layoutsDefinedNotImplemented": [
+    "dfc",
+    "mdfc",
+    "split"
+  ],
+  "rejectionCauses": [
+    "Structure",
+    "Vocabulary",
+    "Position",
+    "Slot",
+    "Parameter",
+    "Constraint",
+    "Unimplemented"
+  ],
+  "triggerShapes": {
+    "addMana": [
+      "you"
+    ],
+    "damage": [
+      "eachOpponent",
+      "eachPlayer",
+      "you"
+    ],
+    "draw": [
+      "you"
+    ],
+    "gainLife": [
+      "you"
+    ],
+    "loseLife": [
+      "eachOpponent",
+      "eachPlayer",
+      "you"
+    ]
+  },
+  "v06": {
+    "positions": [
+      "target",
+      "effectCount",
+      "staticCount",
+      "staticAffected",
+      "resolutionAffected",
+      "triggerSource",
+      "costObject",
+      "attachment",
+      "conditionObject",
+      "damageRecipient",
+      "search"
+    ],
+    "cardFields": [
+      "abilities",
+      "colorIdentity",
+      "entersTapped",
+      "faces",
+      "id",
+      "keywords",
+      "layout",
+      "loyalty",
+      "manaCost",
+      "modes",
+      "name",
+      "oracleId",
+      "power",
+      "spell",
+      "subtypes",
+      "supertypes",
+      "text",
+      "toughness",
+      "types",
+      "adventure"
+    ],
+    "cardFieldsSince": {
+      "adventure": "0.13"
+    },
+    "adventure": {
+      "since": "0.13",
+      "layout": "adventure",
+      "fields": [
+        "manaCost",
+        "name",
+        "spell",
+        "subtypes",
+        "text",
+        "types"
+      ],
+      "required": [
+        "manaCost",
+        "name",
+        "spell",
+        "subtypes",
+        "types"
+      ],
+      "types": [
+        "Instant",
+        "Sorcery"
+      ],
+      "subtypes": [
+        "Adventure"
+      ]
+    },
+    "causes": [
+      "Structure",
+      "Vocabulary",
+      "Position",
+      "Slot",
+      "Parameter",
+      "Constraint",
+      "Unimplemented"
+    ],
+    "subtypes": [
+      "Adventure",
+      "Advisor",
+      "Aenar",
+      "Aetherborn",
+      "Ajani",
+      "Alara",
+      "Alfava Metraxis",
+      "Alien",
+      "Ally",
+      "Aminatou",
+      "Amonkhet",
+      "Andorian",
+      "Android",
+      "Androzani Minor",
+      "Angel",
+      "Angrath",
+      "Antausia",
+      "Antelope",
+      "Apalapucia",
+      "Ape",
+      "Arcane",
+      "Arcavios",
+      "Archer",
+      "Archon",
+      "Arkhos",
+      "Arlinn",
+      "Armadillo",
+      "Army",
+      "Artificer",
+      "Arzakon",
+      "Ashiok",
+      "Assassin",
+      "Assembly-Worker",
+      "Astartes",
+      "Atog",
+      "Attraction",
+      "Aura",
+      "Aurochs",
+      "Avatar",
+      "Avishkar",
+      "Azgol",
+      "Azra",
+      "Background",
+      "Badger",
+      "Bahamut",
+      "Bajoran",
+      "Balloon",
+      "Barbarian",
+      "Bard",
+      "Basilisk",
+      "Basri",
+      "Bat",
+      "Bear",
+      "Beast",
+      "Beaver",
+      "Beeble",
+      "Beholder",
+      "Belenon",
+      "Berserker",
+      "Betazoid",
+      "Bird",
+      "Bison",
+      "Blinkmoth",
+      "Blood",
+      "Boar",
+      "Bobblehead",
+      "Bolas",
+      "Bolas\u0027s Meditation Realm",
+      "Bolian",
+      "Book",
+      "Borg",
+      "Brikar",
+      "Bringer",
+      "Brushwagg",
+      "C\u0027tan",
+      "Caitian",
+      "Calix",
+      "Camarid",
+      "Camel",
+      "Capenna",
+      "Capybara",
+      "Cardassian",
+      "Caribou",
+      "Carrier",
+      "Cartouche",
+      "Case",
+      "Cat",
+      "Cave",
+      "Centaur",
+      "Chandra",
+      "Child",
+      "Chimera",
+      "Citizen",
+      "Class",
+      "Cleric",
+      "Clown",
+      "Clue",
+      "Cockatrice",
+      "Comet",
+      "Communicator",
+      "Construct",
+      "Contraption",
+      "Coward",
+      "Coyote",
+      "Crab",
+      "Cridhe",
+      "Crocodile",
+      "Curse",
+      "Custodes",
+      "Cyberman",
+      "Cyclops",
+      "Dack",
+      "Dakkon",
+      "Dalek",
+      "Daretti",
+      "Darillium",
+      "Dauthi",
+      "Davriel",
+      "Dellian",
+      "Demigod",
+      "Demon",
+      "Denobulan",
+      "Desert",
+      "Deserter",
+      "Detective",
+      "Devil",
+      "Dihada",
+      "Dinosaur",
+      "Djinn",
+      "Doctor",
+      "Dog",
+      "Dominaria",
+      "Domri",
+      "Dovin",
+      "Dragon",
+      "Drake",
+      "Dreadnought",
+      "Drix",
+      "Drone",
+      "Druid",
+      "Dryad",
+      "Dwarf",
+      "Dyfed",
+      "Earth",
+      "Echidna",
+      "Echoir",
+      "Edosian",
+      "Efreet",
+      "Egg",
+      "El-Aurian",
+      "Elder",
+      "Eldraine",
+      "Eldrazi",
+      "Elemental",
+      "Elephant",
+      "Elf",
+      "Elk",
+      "Ellywick",
+      "Elminster",
+      "Elspeth",
+      "Employee",
+      "Equilor",
+      "Equipment",
+      "Ergamon",
+      "Estrid",
+      "Eternal",
+      "Excalbian",
+      "Eye",
+      "Fabacin",
+      "Faerie",
+      "Ferengi",
+      "Feroz",
+      "Ferret",
+      "Fiora",
+      "Fish",
+      "Flagbearer",
+      "Food",
+      "Forest",
+      "Fortification",
+      "Fox",
+      "Fractal",
+      "Freyalise",
+      "Frog",
+      "Fungus",
+      "Gallifrey",
+      "Gamer",
+      "Gamma",
+      "Gargantikar",
+      "Gargoyle",
+      "Garruk",
+      "Gate",
+      "Germ",
+      "Giant",
+      "Gideon",
+      "Giraffe",
+      "Gith",
+      "Glimmer",
+      "Gnoll",
+      "Gnome",
+      "Goat",
+      "Gobakhan",
+      "Goblin",
+      "God",
+      "Gold",
+      "Golem",
+      "Gorgon",
+      "Gorn",
+      "Graveborn",
+      "Greensleeves",
+      "Gremlin",
+      "Griffin",
+      "Grist",
+      "Guest",
+      "Guff",
+      "Hag",
+      "Halfling",
+      "Hamster",
+      "Harpy",
+      "Heartwood",
+      "Hedgehog",
+      "Hellion",
+      "Hero",
+      "Hippo",
+      "Hippogriff",
+      "Hirogen",
+      "Homarid",
+      "Homunculus",
+      "Horror",
+      "Horse",
+      "Horsehead Nebula",
+      "Huatli",
+      "Human",
+      "Hydra",
+      "Hyena",
+      "Ikoria",
+      "Illusion",
+      "Illyrian",
+      "Imp",
+      "Incarnation",
+      "Incubator",
+      "Infinity",
+      "Inhuman",
+      "Inkling",
+      "Innistrad",
+      "Inquisitor",
+      "Insect",
+      "Iquatana",
+      "Ir",
+      "Island",
+      "Ixalan",
+      "Jace",
+      "Jackal",
+      "Jared",
+      "Jaya",
+      "Jellyfish",
+      "Jem\u0027Hadar",
+      "Jeska",
+      "Juggernaut",
+      "Junk",
+      "Kaito",
+      "Kaldheim",
+      "Kamigawa",
+      "Kandoka",
+      "Kangaroo",
+      "Karn",
+      "Karsus",
+      "Kasmina",
+      "Kavu",
+      "Kaya",
+      "Kelpien",
+      "Kephalai",
+      "Kinshala",
+      "Kiora",
+      "Kirin",
+      "Kithkin",
+      "Klingon",
+      "Knight",
+      "Kobold",
+      "Kolbahan",
+      "Kor",
+      "Koth",
+      "Kraken",
+      "Kree",
+      "Kwejian",
+      "Kylem",
+      "Kyneth",
+      "Lair",
+      "Lamia",
+      "Lammasu",
+      "Lander",
+      "Lanthanite",
+      "Leech",
+      "Lemur",
+      "Lesson",
+      "Leviathan",
+      "Lhurgoyf",
+      "Licid",
+      "Liliana",
+      "Lizard",
+      "Llama",
+      "Lobster",
+      "Locus",
+      "Lolth",
+      "Lorwyn",
+      "Lukka",
+      "Luvion",
+      "Manticore",
+      "Map",
+      "Mars",
+      "Masticore",
+      "Medusan",
+      "Melkotian",
+      "Mercadia",
+      "Mercenary",
+      "Merfolk",
+      "Metathran",
+      "Mine",
+      "Minion",
+      "Minotaur",
+      "Minsc",
+      "Mirrodin",
+      "Mite",
+      "Moag",
+      "Mole",
+      "Monger",
+      "Mongoose",
+      "Mongseng",
+      "Monk",
+      "Monkey",
+      "Moogle",
+      "Moon",
+      "Moonfolk",
+      "Mordenkainen",
+      "Mount",
+      "Mountain",
+      "Mouse",
+      "Muraganda",
+      "Mutagen",
+      "Mutant",
+      "Myr",
+      "Mystic",
+      "Na\u0027kuhl",
+      "Nahiri",
+      "Narset",
+      "Nautilus",
+      "Necron",
+      "Necros",
+      "Nephilim",
+      "New Earth",
+      "New Phyrexia",
+      "Nightmare",
+      "Nightstalker",
+      "Niko",
+      "Ninja",
+      "Nissa",
+      "Nixilis",
+      "Noble",
+      "Noggle",
+      "Nomad",
+      "Nymph",
+      "Ocampa",
+      "Octopus",
+      "Officer",
+      "Ogre",
+      "Oko",
+      "Omen",
+      "Ooze",
+      "Orb",
+      "Orc",
+      "Orgg",
+      "Orion",
+      "Otter",
+      "Ouphe",
+      "Outside Mutter\u0027s Spiral",
+      "Ox",
+      "Oyster",
+      "Pangolin",
+      "Peasant",
+      "Pegasus",
+      "Pentavite",
+      "Performer",
+      "Pest",
+      "Phelddagrif",
+      "Phoenix",
+      "Phyrexia",
+      "Phyrexian",
+      "Pilot",
+      "Pincher",
+      "Pirate",
+      "Plains",
+      "Plan",
+      "Planet",
+      "Plant",
+      "Platypus",
+      "Porcupine",
+      "Possum",
+      "Power-Plant",
+      "Powerstone",
+      "Praetor",
+      "Primarch",
+      "Prism",
+      "Processor",
+      "Pyrulea",
+      "Q",
+      "Qu",
+      "Quintorius",
+      "Rabbit",
+      "Rabiah",
+      "Raccoon",
+      "Ral",
+      "Ranger",
+      "Rat",
+      "Rath",
+      "Ravnica",
+      "Rebel",
+      "Reflection",
+      "Regatha",
+      "Rhino",
+      "Rigger",
+      "Robot",
+      "Rogue",
+      "Role",
+      "Romulan",
+      "Room",
+      "Rowan",
+      "Rune",
+      "Sable",
+      "Saga",
+      "Saheeli",
+      "Salamander",
+      "Samurai",
+      "Samut",
+      "Sand",
+      "Saproling",
+      "Sarkhan",
+      "Satyr",
+      "Scarecrow",
+      "Scientist",
+      "Scion",
+      "Scorpion",
+      "Scout",
+      "Sculpture",
+      "Seal",
+      "Segovia",
+      "Serf",
+      "Serpent",
+      "Serra",
+      "Serra\u0027s Realm",
+      "Servo",
+      "Shade",
+      "Shadowmoor",
+      "Shaman",
+      "Shandalar",
+      "Shapeshifter",
+      "Shard",
+      "Shark",
+      "Sheep",
+      "Shenmeng",
+      "Shi\u0027ar",
+      "Shrine",
+      "Siege",
+      "Sifa",
+      "Siren",
+      "Sivitri",
+      "Skaro",
+      "Skeleton",
+      "Skrull",
+      "Skunk",
+      "Slith",
+      "Sliver",
+      "Sloth",
+      "Slug",
+      "Snail",
+      "Snake",
+      "Soldier",
+      "Soltari",
+      "Sorcerer",
+      "Sorin",
+      "Spacecraft",
+      "Spawn",
+      "Specter",
+      "Spellshaper",
+      "Sphere",
+      "Sphinx",
+      "Spider",
+      "Spike",
+      "Spirit",
+      "Splinter",
+      "Sponge",
+      "Spy",
+      "Squid",
+      "Squirrel",
+      "Starfish",
+      "Stone",
+      "Surrakar",
+      "Survivor",
+      "Swamp",
+      "Symbiote",
+      "Synth",
+      "Szat",
+      "Talaxian",
+      "Talosian",
+      "Tamarian",
+      "Tamiyo",
+      "Tarkir",
+      "Tasha",
+      "Teferi",
+      "Tellarite",
+      "Tentacle",
+      "Tetravite",
+      "Teyo",
+      "Tezzeret",
+      "Thalakos",
+      "The Abyss",
+      "The Dalek Asylum",
+      "The Library",
+      "Theros",
+      "Tholian",
+      "Thomil",
+      "Thopter",
+      "Thrull",
+      "Tibalt",
+      "Tiefling",
+      "Time",
+      "Time Lord",
+      "Tosk",
+      "Tower",
+      "Town",
+      "Toy",
+      "Trap",
+      "Treasure",
+      "Treefolk",
+      "Trenzalore",
+      "Tribble",
+      "Trill",
+      "Trilobite",
+      "Triskelavite",
+      "Troll",
+      "Turtle",
+      "Tyranid",
+      "Tyvar",
+      "Ugin",
+      "Ulgrotha",
+      "Unicorn",
+      "Unknown Planet",
+      "Urza",
+      "Urza\u0027s",
+      "Utrom",
+      "Valla",
+      "Vampire",
+      "Varmint",
+      "Vau-N\u0027Akat",
+      "Vedalken",
+      "Vehicle",
+      "Venser",
+      "Vibranium",
+      "Villain",
+      "Vivien",
+      "Volver",
+      "Vorta",
+      "Vraska",
+      "Vronos",
+      "Vryn",
+      "Vulcan",
+      "Wall",
+      "Walrus",
+      "Warlock",
+      "Warrior",
+      "Weasel",
+      "Weird",
+      "Werewolf",
+      "Whale",
+      "Wildfire",
+      "Will",
+      "Windgrace",
+      "Wizard",
+      "Wolf",
+      "Wolverine",
+      "Wombat",
+      "Worm",
+      "Worzel",
+      "Wraith",
+      "Wrenn",
+      "Wurm",
+      "Xenagos",
+      "Xerex",
+      "Xindi",
+      "Yanggu",
+      "Yanling",
+      "Yeti",
+      "Zariel",
+      "Zendikar",
+      "Zhalfir",
+      "Zombie",
+      "Zubera"
+    ],
+    "subtypeProvenance": "CR 205.3, Comprehensive Rules 2026-11-06 (cr-205.3-subtypes-20261106.json); apostrophes normalized U\u002B2019 -\u003E U\u002B0027",
+    "subtypeNormalize": {
+      "\u2019": "\u0027"
+    },
+    "manaPattern": "^(\\{([0-9]\u002B|[WUBRGC])\\})\u002B$",
+    "selector": {
+      "fields": {
+        "anySubtypes": {
+          "type": "enumlist",
+          "values": [
+            "Adventure",
+            "Advisor",
+            "Aenar",
+            "Aetherborn",
+            "Ajani",
+            "Alara",
+            "Alfava Metraxis",
+            "Alien",
+            "Ally",
+            "Aminatou",
+            "Amonkhet",
+            "Andorian",
+            "Android",
+            "Androzani Minor",
+            "Angel",
+            "Angrath",
+            "Antausia",
+            "Antelope",
+            "Apalapucia",
+            "Ape",
+            "Arcane",
+            "Arcavios",
+            "Archer",
+            "Archon",
+            "Arkhos",
+            "Arlinn",
+            "Armadillo",
+            "Army",
+            "Artificer",
+            "Arzakon",
+            "Ashiok",
+            "Assassin",
+            "Assembly-Worker",
+            "Astartes",
+            "Atog",
+            "Attraction",
+            "Aura",
+            "Aurochs",
+            "Avatar",
+            "Avishkar",
+            "Azgol",
+            "Azra",
+            "Background",
+            "Badger",
+            "Bahamut",
+            "Bajoran",
+            "Balloon",
+            "Barbarian",
+            "Bard",
+            "Basilisk",
+            "Basri",
+            "Bat",
+            "Bear",
+            "Beast",
+            "Beaver",
+            "Beeble",
+            "Beholder",
+            "Belenon",
+            "Berserker",
+            "Betazoid",
+            "Bird",
+            "Bison",
+            "Blinkmoth",
+            "Blood",
+            "Boar",
+            "Bobblehead",
+            "Bolas",
+            "Bolas\u0027s Meditation Realm",
+            "Bolian",
+            "Book",
+            "Borg",
+            "Brikar",
+            "Bringer",
+            "Brushwagg",
+            "C\u0027tan",
+            "Caitian",
+            "Calix",
+            "Camarid",
+            "Camel",
+            "Capenna",
+            "Capybara",
+            "Cardassian",
+            "Caribou",
+            "Carrier",
+            "Cartouche",
+            "Case",
+            "Cat",
+            "Cave",
+            "Centaur",
+            "Chandra",
+            "Child",
+            "Chimera",
+            "Citizen",
+            "Class",
+            "Cleric",
+            "Clown",
+            "Clue",
+            "Cockatrice",
+            "Comet",
+            "Communicator",
+            "Construct",
+            "Contraption",
+            "Coward",
+            "Coyote",
+            "Crab",
+            "Cridhe",
+            "Crocodile",
+            "Curse",
+            "Custodes",
+            "Cyberman",
+            "Cyclops",
+            "Dack",
+            "Dakkon",
+            "Dalek",
+            "Daretti",
+            "Darillium",
+            "Dauthi",
+            "Davriel",
+            "Dellian",
+            "Demigod",
+            "Demon",
+            "Denobulan",
+            "Desert",
+            "Deserter",
+            "Detective",
+            "Devil",
+            "Dihada",
+            "Dinosaur",
+            "Djinn",
+            "Doctor",
+            "Dog",
+            "Dominaria",
+            "Domri",
+            "Dovin",
+            "Dragon",
+            "Drake",
+            "Dreadnought",
+            "Drix",
+            "Drone",
+            "Druid",
+            "Dryad",
+            "Dwarf",
+            "Dyfed",
+            "Earth",
+            "Echidna",
+            "Echoir",
+            "Edosian",
+            "Efreet",
+            "Egg",
+            "El-Aurian",
+            "Elder",
+            "Eldraine",
+            "Eldrazi",
+            "Elemental",
+            "Elephant",
+            "Elf",
+            "Elk",
+            "Ellywick",
+            "Elminster",
+            "Elspeth",
+            "Employee",
+            "Equilor",
+            "Equipment",
+            "Ergamon",
+            "Estrid",
+            "Eternal",
+            "Excalbian",
+            "Eye",
+            "Fabacin",
+            "Faerie",
+            "Ferengi",
+            "Feroz",
+            "Ferret",
+            "Fiora",
+            "Fish",
+            "Flagbearer",
+            "Food",
+            "Forest",
+            "Fortification",
+            "Fox",
+            "Fractal",
+            "Freyalise",
+            "Frog",
+            "Fungus",
+            "Gallifrey",
+            "Gamer",
+            "Gamma",
+            "Gargantikar",
+            "Gargoyle",
+            "Garruk",
+            "Gate",
+            "Germ",
+            "Giant",
+            "Gideon",
+            "Giraffe",
+            "Gith",
+            "Glimmer",
+            "Gnoll",
+            "Gnome",
+            "Goat",
+            "Gobakhan",
+            "Goblin",
+            "God",
+            "Gold",
+            "Golem",
+            "Gorgon",
+            "Gorn",
+            "Graveborn",
+            "Greensleeves",
+            "Gremlin",
+            "Griffin",
+            "Grist",
+            "Guest",
+            "Guff",
+            "Hag",
+            "Halfling",
+            "Hamster",
+            "Harpy",
+            "Heartwood",
+            "Hedgehog",
+            "Hellion",
+            "Hero",
+            "Hippo",
+            "Hippogriff",
+            "Hirogen",
+            "Homarid",
+            "Homunculus",
+            "Horror",
+            "Horse",
+            "Horsehead Nebula",
+            "Huatli",
+            "Human",
+            "Hydra",
+            "Hyena",
+            "Ikoria",
+            "Illusion",
+            "Illyrian",
+            "Imp",
+            "Incarnation",
+            "Incubator",
+            "Infinity",
+            "Inhuman",
+            "Inkling",
+            "Innistrad",
+            "Inquisitor",
+            "Insect",
+            "Iquatana",
+            "Ir",
+            "Island",
+            "Ixalan",
+            "Jace",
+            "Jackal",
+            "Jared",
+            "Jaya",
+            "Jellyfish",
+            "Jem\u0027Hadar",
+            "Jeska",
+            "Juggernaut",
+            "Junk",
+            "Kaito",
+            "Kaldheim",
+            "Kamigawa",
+            "Kandoka",
+            "Kangaroo",
+            "Karn",
+            "Karsus",
+            "Kasmina",
+            "Kavu",
+            "Kaya",
+            "Kelpien",
+            "Kephalai",
+            "Kinshala",
+            "Kiora",
+            "Kirin",
+            "Kithkin",
+            "Klingon",
+            "Knight",
+            "Kobold",
+            "Kolbahan",
+            "Kor",
+            "Koth",
+            "Kraken",
+            "Kree",
+            "Kwejian",
+            "Kylem",
+            "Kyneth",
+            "Lair",
+            "Lamia",
+            "Lammasu",
+            "Lander",
+            "Lanthanite",
+            "Leech",
+            "Lemur",
+            "Lesson",
+            "Leviathan",
+            "Lhurgoyf",
+            "Licid",
+            "Liliana",
+            "Lizard",
+            "Llama",
+            "Lobster",
+            "Locus",
+            "Lolth",
+            "Lorwyn",
+            "Lukka",
+            "Luvion",
+            "Manticore",
+            "Map",
+            "Mars",
+            "Masticore",
+            "Medusan",
+            "Melkotian",
+            "Mercadia",
+            "Mercenary",
+            "Merfolk",
+            "Metathran",
+            "Mine",
+            "Minion",
+            "Minotaur",
+            "Minsc",
+            "Mirrodin",
+            "Mite",
+            "Moag",
+            "Mole",
+            "Monger",
+            "Mongoose",
+            "Mongseng",
+            "Monk",
+            "Monkey",
+            "Moogle",
+            "Moon",
+            "Moonfolk",
+            "Mordenkainen",
+            "Mount",
+            "Mountain",
+            "Mouse",
+            "Muraganda",
+            "Mutagen",
+            "Mutant",
+            "Myr",
+            "Mystic",
+            "Na\u0027kuhl",
+            "Nahiri",
+            "Narset",
+            "Nautilus",
+            "Necron",
+            "Necros",
+            "Nephilim",
+            "New Earth",
+            "New Phyrexia",
+            "Nightmare",
+            "Nightstalker",
+            "Niko",
+            "Ninja",
+            "Nissa",
+            "Nixilis",
+            "Noble",
+            "Noggle",
+            "Nomad",
+            "Nymph",
+            "Ocampa",
+            "Octopus",
+            "Officer",
+            "Ogre",
+            "Oko",
+            "Omen",
+            "Ooze",
+            "Orb",
+            "Orc",
+            "Orgg",
+            "Orion",
+            "Otter",
+            "Ouphe",
+            "Outside Mutter\u0027s Spiral",
+            "Ox",
+            "Oyster",
+            "Pangolin",
+            "Peasant",
+            "Pegasus",
+            "Pentavite",
+            "Performer",
+            "Pest",
+            "Phelddagrif",
+            "Phoenix",
+            "Phyrexia",
+            "Phyrexian",
+            "Pilot",
+            "Pincher",
+            "Pirate",
+            "Plains",
+            "Plan",
+            "Planet",
+            "Plant",
+            "Platypus",
+            "Porcupine",
+            "Possum",
+            "Power-Plant",
+            "Powerstone",
+            "Praetor",
+            "Primarch",
+            "Prism",
+            "Processor",
+            "Pyrulea",
+            "Q",
+            "Qu",
+            "Quintorius",
+            "Rabbit",
+            "Rabiah",
+            "Raccoon",
+            "Ral",
+            "Ranger",
+            "Rat",
+            "Rath",
+            "Ravnica",
+            "Rebel",
+            "Reflection",
+            "Regatha",
+            "Rhino",
+            "Rigger",
+            "Robot",
+            "Rogue",
+            "Role",
+            "Romulan",
+            "Room",
+            "Rowan",
+            "Rune",
+            "Sable",
+            "Saga",
+            "Saheeli",
+            "Salamander",
+            "Samurai",
+            "Samut",
+            "Sand",
+            "Saproling",
+            "Sarkhan",
+            "Satyr",
+            "Scarecrow",
+            "Scientist",
+            "Scion",
+            "Scorpion",
+            "Scout",
+            "Sculpture",
+            "Seal",
+            "Segovia",
+            "Serf",
+            "Serpent",
+            "Serra",
+            "Serra\u0027s Realm",
+            "Servo",
+            "Shade",
+            "Shadowmoor",
+            "Shaman",
+            "Shandalar",
+            "Shapeshifter",
+            "Shard",
+            "Shark",
+            "Sheep",
+            "Shenmeng",
+            "Shi\u0027ar",
+            "Shrine",
+            "Siege",
+            "Sifa",
+            "Siren",
+            "Sivitri",
+            "Skaro",
+            "Skeleton",
+            "Skrull",
+            "Skunk",
+            "Slith",
+            "Sliver",
+            "Sloth",
+            "Slug",
+            "Snail",
+            "Snake",
+            "Soldier",
+            "Soltari",
+            "Sorcerer",
+            "Sorin",
+            "Spacecraft",
+            "Spawn",
+            "Specter",
+            "Spellshaper",
+            "Sphere",
+            "Sphinx",
+            "Spider",
+            "Spike",
+            "Spirit",
+            "Splinter",
+            "Sponge",
+            "Spy",
+            "Squid",
+            "Squirrel",
+            "Starfish",
+            "Stone",
+            "Surrakar",
+            "Survivor",
+            "Swamp",
+            "Symbiote",
+            "Synth",
+            "Szat",
+            "Talaxian",
+            "Talosian",
+            "Tamarian",
+            "Tamiyo",
+            "Tarkir",
+            "Tasha",
+            "Teferi",
+            "Tellarite",
+            "Tentacle",
+            "Tetravite",
+            "Teyo",
+            "Tezzeret",
+            "Thalakos",
+            "The Abyss",
+            "The Dalek Asylum",
+            "The Library",
+            "Theros",
+            "Tholian",
+            "Thomil",
+            "Thopter",
+            "Thrull",
+            "Tibalt",
+            "Tiefling",
+            "Time",
+            "Time Lord",
+            "Tosk",
+            "Tower",
+            "Town",
+            "Toy",
+            "Trap",
+            "Treasure",
+            "Treefolk",
+            "Trenzalore",
+            "Tribble",
+            "Trill",
+            "Trilobite",
+            "Triskelavite",
+            "Troll",
+            "Turtle",
+            "Tyranid",
+            "Tyvar",
+            "Ugin",
+            "Ulgrotha",
+            "Unicorn",
+            "Unknown Planet",
+            "Urza",
+            "Urza\u0027s",
+            "Utrom",
+            "Valla",
+            "Vampire",
+            "Varmint",
+            "Vau-N\u0027Akat",
+            "Vedalken",
+            "Vehicle",
+            "Venser",
+            "Vibranium",
+            "Villain",
+            "Vivien",
+            "Volver",
+            "Vorta",
+            "Vraska",
+            "Vronos",
+            "Vryn",
+            "Vulcan",
+            "Wall",
+            "Walrus",
+            "Warlock",
+            "Warrior",
+            "Weasel",
+            "Weird",
+            "Werewolf",
+            "Whale",
+            "Wildfire",
+            "Will",
+            "Windgrace",
+            "Wizard",
+            "Wolf",
+            "Wolverine",
+            "Wombat",
+            "Worm",
+            "Worzel",
+            "Wraith",
+            "Wrenn",
+            "Wurm",
+            "Xenagos",
+            "Xerex",
+            "Xindi",
+            "Yanggu",
+            "Yanling",
+            "Yeti",
+            "Zariel",
+            "Zendikar",
+            "Zhalfir",
+            "Zombie",
+            "Zubera"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "search"
+          ],
+          "sub": null,
+          "since": "0.15"
+        },
+        "anyTypes": {
+          "type": "enumlist",
+          "values": [
+            "Artifact",
+            "Creature",
+            "Enchantment",
+            "Instant",
+            "Land",
+            "Sorcery"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "target",
+            "search"
+          ],
+          "sub": null,
+          "since": "0.14"
+        },
+        "controller": {
+          "type": "enum",
+          "values": [
+            "any",
+            "opponent",
+            "you"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "target",
+            "effectCount",
+            "staticCount",
+            "staticAffected",
+            "resolutionAffected",
+            "triggerSource",
+            "costObject",
+            "attachment",
+            "conditionObject",
+            "damageRecipient"
+          ],
+          "sub": null
+        },
+        "definition": {
+          "type": "string",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "conditionObject"
+          ],
+          "sub": null
+        },
+        "mode": {
+          "type": "enum",
+          "values": [
+            "chosen",
+            "each",
+            "target"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "resolutionAffected",
+            "staticAffected",
+            "target"
+          ],
+          "sub": null
+        },
+        "name": {
+          "type": "string",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "search"
+          ],
+          "sub": null,
+          "since": "0.15"
+        },
+        "notSubtypes": {
+          "type": "enumlist",
+          "values": null,
+          "valuesFrom": "subtypes",
+          "positions": [
+            "target",
+            "effectCount",
+            "staticCount",
+            "staticAffected",
+            "resolutionAffected",
+            "triggerSource",
+            "costObject",
+            "attachment",
+            "conditionObject",
+            "damageRecipient",
+            "search"
+          ],
+          "sub": null
+        },
+        "notTypes": {
+          "type": "enumlist",
+          "values": [
+            "Artifact",
+            "Creature",
+            "Enchantment",
+            "Instant",
+            "Land",
+            "Sorcery"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "target",
+            "effectCount",
+            "staticCount",
+            "staticAffected",
+            "resolutionAffected",
+            "triggerSource",
+            "costObject",
+            "attachment",
+            "conditionObject",
+            "damageRecipient",
+            "search"
+          ],
+          "sub": null
+        },
+        "of": {
+          "type": "enum",
+          "values": [
+            "any",
+            "card",
+            "permanent",
+            "player",
+            "spell"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "target",
+            "effectCount",
+            "staticCount",
+            "staticAffected",
+            "resolutionAffected",
+            "triggerSource",
+            "costObject",
+            "attachment",
+            "conditionObject",
+            "damageRecipient",
+            "search"
+          ],
+          "sub": null
+        },
+        "other": {
+          "type": "bool",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "target",
+            "effectCount",
+            "staticCount",
+            "staticAffected",
+            "resolutionAffected",
+            "triggerSource",
+            "costObject",
+            "attachment",
+            "conditionObject",
+            "damageRecipient"
+          ],
+          "sub": null
+        },
+        "quantity": {
+          "type": "quantity",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "resolutionAffected",
+            "target"
+          ],
+          "sub": {
+            "kind": [
+              "all",
+              "exactly",
+              "one",
+              "upTo"
+            ]
+          }
+        },
+        "ref": {
+          "type": "enum",
+          "values": [
+            "createdByPreviousEffect",
+            "movedByPreviousEffect"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "target"
+          ],
+          "sub": null
+        },
+        "relation": {
+          "type": "enum",
+          "values": [
+            "host"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "staticAffected",
+            "target",
+            "triggerSource"
+          ],
+          "sub": null
+        },
+        "self": {
+          "type": "bool",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "attachment",
+            "costObject",
+            "target",
+            "triggerSource"
+          ],
+          "sub": null
+        },
+        "state": {
+          "type": "enumlist",
+          "values": [
+            "attached",
+            "tapped",
+            "unattached",
+            "untapped"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "target",
+            "effectCount",
+            "staticAffected",
+            "resolutionAffected",
+            "triggerSource",
+            "costObject",
+            "attachment",
+            "conditionObject",
+            "damageRecipient"
+          ],
+          "sub": null
+        },
+        "stats": {
+          "type": "stats",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "conditionObject",
+            "effectCount",
+            "target"
+          ],
+          "sub": {
+            "stat": [
+              "manaValue",
+              "power",
+              "toughness"
+            ],
+            "op": [
+              "\u003C=",
+              "=",
+              "\u003E="
+            ]
+          }
+        },
+        "subtypes": {
+          "type": "enumlist",
+          "values": null,
+          "valuesFrom": "subtypes",
+          "positions": [
+            "target",
+            "effectCount",
+            "staticCount",
+            "staticAffected",
+            "resolutionAffected",
+            "triggerSource",
+            "costObject",
+            "attachment",
+            "conditionObject",
+            "damageRecipient",
+            "search"
+          ],
+          "sub": null
+        },
+        "supertypes": {
+          "type": "enumlist",
+          "values": [
+            "Basic",
+            "Legendary"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "target",
+            "effectCount",
+            "staticCount",
+            "staticAffected",
+            "resolutionAffected",
+            "triggerSource",
+            "costObject",
+            "attachment",
+            "conditionObject",
+            "damageRecipient",
+            "search"
+          ],
+          "sub": null
+        },
+        "token": {
+          "type": "bool",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "triggerSource"
+          ],
+          "sub": null,
+          "since": "0.9"
+        },
+        "types": {
+          "type": "enumlist",
+          "values": [
+            "Artifact",
+            "Creature",
+            "Enchantment",
+            "Instant",
+            "Land",
+            "Sorcery"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "target",
+            "effectCount",
+            "staticCount",
+            "staticAffected",
+            "resolutionAffected",
+            "triggerSource",
+            "costObject",
+            "attachment",
+            "conditionObject",
+            "damageRecipient",
+            "search"
+          ],
+          "sub": null
+        },
+        "zone": {
+          "type": "enum",
+          "values": [
+            "battlefield",
+            "exile",
+            "graveyard",
+            "hand",
+            "library",
+            "stack"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "conditionObject",
+            "effectCount",
+            "target"
+          ],
+          "sub": null
+        }
+      },
+      "shorthands": {
+        "target": {
+          "targetCreature": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
+          "targetSpell": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022spell\u0022}",
+          "targetAny": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022any\u0022}",
+          "targetPlayer": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022player\u0022}",
+          "targetOpponent": "{\u0022controller\u0022:\u0022opponent\u0022,\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022player\u0022}",
+          "you": "{\u0022controller\u0022:\u0022you\u0022,\u0022of\u0022:\u0022player\u0022}",
+          "eachOpponent": "{\u0022controller\u0022:\u0022opponent\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022player\u0022}",
+          "eachPlayer": "{\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022player\u0022}",
+          "eachCreature": "{\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
+          "self": "{\u0022self\u0022:true}",
+          "creaturesYouControl": "{\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
+          "targetCreatureYouControl": "{\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
+          "targetArtifactOrCreatureYouControl": "{\u0022anyTypes\u0022:[\u0022Artifact\u0022,\u0022Creature\u0022],\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
+          "eachCreatureOpponentsControl": "{\u0022controller\u0022:\u0022opponent\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}"
+        },
+        "attachment": {
+          "self": "{\u0022self\u0022:true}"
+        },
+        "staticAffected": {
+          "equippedCreature": "{\u0022of\u0022:\u0022permanent\u0022,\u0022relation\u0022:\u0022host\u0022}",
+          "eachCreature": "{\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
+          "creaturesYouControl": "{\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
+          "otherCreaturesYouControl": "{\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022other\u0022:true,\u0022types\u0022:[\u0022Creature\u0022]}"
+        },
+        "damageRecipient": {
+          "player": "{\u0022of\u0022:\u0022player\u0022}",
+          "opponent": "{\u0022controller\u0022:\u0022opponent\u0022,\u0022of\u0022:\u0022player\u0022}",
+          "you": "{\u0022controller\u0022:\u0022you\u0022,\u0022of\u0022:\u0022player\u0022}"
+        },
+        "triggerSource": {
+          "each": "{\u0022of\u0022:\u0022any\u0022}",
+          "self": "{\u0022self\u0022:true}",
+          "you": "{\u0022controller\u0022:\u0022you\u0022,\u0022of\u0022:\u0022any\u0022}"
+        }
+      },
+      "v06OnlyShorthands": {
+        "attachment": [
+          "self"
+        ],
+        "damageRecipient": [
+          "opponent",
+          "player",
+          "you"
+        ],
+        "staticAffected": [
+          "equippedCreature"
+        ],
+        "target": [
+          "eachCreatureOpponentsControl",
+          "targetArtifactOrCreatureYouControl",
+          "targetCreatureYouControl"
+        ]
+      }
+    },
+    "amount": {
+      "kinds": {
+        "fixed": {
+          "evaluatedAt": "parse",
+          "positions": [
+            "effect",
+            "static",
+            "trigger"
+          ],
+          "supported": true,
+          "params": {
+            "n": {
+              "type": "int",
+              "required": true,
+              "nonEmpty": false
+            }
+          }
+        },
+        "x": {
+          "evaluatedAt": "announce",
+          "positions": [
+            "effect"
+          ],
+          "supported": false
+        },
+        "count": {
+          "evaluatedAt": "resolve",
+          "positions": [
+            "effect",
+            "static",
+            "trigger"
+          ],
+          "supported": false,
+          "params": {
+            "of": {
+              "type": "selector",
+              "required": true,
+              "position": "effectCount",
+              "nonEmpty": false
+            },
+            "times": {
+              "type": "int",
+              "required": false,
+              "min": 1,
+              "nonEmpty": false
+            }
+          }
+        },
+        "statOf": {
+          "evaluatedAt": "resolve",
+          "positions": [
+            "effect",
+            "trigger"
+          ],
+          "supported": false,
+          "params": {
+            "stat": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "manaValue",
+                "power",
+                "toughness"
+              ],
+              "nonEmpty": false
+            },
+            "of": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "source",
+                "target",
+                "triggerObject"
+              ],
+              "nonEmpty": false
+            }
+          }
+        }
+      }
+    },
+    "costs": {
+      "kinds": {
+        "mana": {
+          "params": {
+            "amount": {
+              "type": "mana",
+              "required": true,
+              "nonEmpty": false
+            }
+          },
+          "objectScope": [],
+          "positions": [
+            "activated",
+            "ward"
+          ]
+        },
+        "tap": {
+          "params": {},
+          "objectScope": [],
+          "positions": [
+            "activated"
+          ]
+        },
+        "untap": {
+          "params": {},
+          "objectScope": [],
+          "positions": [
+            "activated"
+          ]
+        },
+        "sacrifice": {
+          "params": {
+            "selector": {
+              "type": "selector",
+              "required": true,
+              "position": "costObject",
+              "nonEmpty": false
+            }
+          },
+          "objectScope": [
+            "self"
+          ],
+          "positions": [
+            "activated"
+          ]
+        },
+        "discard": {
+          "params": {
+            "count": {
+              "type": "int",
+              "required": false,
+              "min": 1,
+              "nonEmpty": false
+            },
+            "selector": {
+              "type": "selector",
+              "required": false,
+              "position": "costObject",
+              "nonEmpty": false
+            }
+          },
+          "objectScope": [
+            "self"
+          ],
+          "positions": [
+            "activated"
+          ]
+        },
+        "payLife": {
+          "params": {
+            "amount": {
+              "type": "int",
+              "required": true,
+              "min": 1,
+              "nonEmpty": false
+            }
+          },
+          "objectScope": [],
+          "positions": [
+            "activated"
+          ]
+        },
+        "removeCounters": {
+          "params": {
+            "kind": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "p1p1"
+              ],
+              "nonEmpty": false
+            },
+            "count": {
+              "type": "int",
+              "required": true,
+              "min": 1,
+              "nonEmpty": false
+            }
+          },
+          "objectScope": [],
+          "positions": [
+            "activated"
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "kinds": {
+        "controls": {
+          "params": {
+            "selector": {
+              "type": "selector",
+              "required": true,
+              "position": "conditionObject",
+              "nonEmpty": false
+            },
+            "atLeast": {
+              "type": "int",
+              "required": false,
+              "min": 1,
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "activateIf",
+            "interveningIf",
+            "unless",
+            "while"
+          ],
+          "supported": true
+        },
+        "controlsCommander": {
+          "params": {},
+          "positions": [
+            "activateIf",
+            "interveningIf",
+            "unless",
+            "while"
+          ],
+          "supported": true
+        },
+        "opponents": {
+          "params": {
+            "atLeast": {
+              "type": "int",
+              "required": true,
+              "min": 1,
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "activateIf",
+            "interveningIf",
+            "unless",
+            "while"
+          ],
+          "supported": false
+        },
+        "selfState": {
+          "params": {
+            "state": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "attached",
+                "tapped",
+                "unattached",
+                "untapped"
+              ],
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "activateIf",
+            "interveningIf",
+            "while"
+          ],
+          "supported": false
+        },
+        "turn": {
+          "params": {
+            "whose": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "opponent",
+                "you"
+              ],
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "activateIf",
+            "interveningIf"
+          ],
+          "supported": false
+        },
+        "not": {
+          "params": {
+            "of": {
+              "type": "condition",
+              "required": true,
+              "position": "nested",
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "activateIf",
+            "interveningIf",
+            "unless",
+            "while"
+          ],
+          "supported": false
+        },
+        "all": {
+          "params": {
+            "of": {
+              "type": "conditions",
+              "required": true,
+              "position": "nested",
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "activateIf",
+            "interveningIf",
+            "unless",
+            "while"
+          ],
+          "supported": false
+        },
+        "any": {
+          "params": {
+            "of": {
+              "type": "conditions",
+              "required": true,
+              "position": "nested",
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "activateIf",
+            "interveningIf",
+            "unless",
+            "while"
+          ],
+          "supported": false
+        }
+      }
+    },
+    "abilityKinds": {
+      "spell": {
+        "supported": true,
+        "passthrough": false,
+        "fields": {
+          "effects": {
+            "type": "effects",
+            "required": true,
+            "nonEmpty": false
+          },
+          "targets": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "none",
+              "targetAny",
+              "targetArtifactOrCreatureYouControl",
+              "targetCreature",
+              "targetOpponent",
+              "targetPlayer",
+              "targetSpell"
+            ],
+            "nonEmpty": false,
+            "valuesSince": {
+              "targetArtifactOrCreatureYouControl": "0.14"
+            }
+          }
+        },
+        "effects": [
+          "addCounters",
+          "attach",
+          "copyPermanent",
+          "copySpell",
+          "counter",
+          "createToken",
+          "damage",
+          "destroy",
+          "destroyAll",
+          "draw",
+          "gainLife",
+          "grantKeyword",
+          "loseLife",
+          "moveZone",
+          "search",
+          "unattach"
+        ],
+        "effectsImplemented": [
+          "addCounters",
+          "counter",
+          "copyPermanent",
+          "copySpell",
+          "createToken",
+          "damage",
+          "destroy",
+          "destroyAll",
+          "draw",
+          "gainLife",
+          "grantKeyword",
+          "loseLife",
+          "moveZone",
+          "search"
+        ],
+        "maxEffects": 1,
+        "implementedEffects": 1,
+        "costs": [],
+        "costsImplemented": [],
+        "implementedCosts": 0
+      },
+      "triggered": {
+        "supported": true,
+        "passthrough": false,
+        "fields": {
+          "delayUntil": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "endStep",
+              "upkeep"
+            ],
+            "implemented": [
+              "endStep",
+              "upkeep"
+            ],
+            "nonEmpty": false
+          },
+          "effects": {
+            "type": "effects",
+            "required": true,
+            "nonEmpty": false
+          },
+          "interveningIf": {
+            "type": "condition",
+            "required": false,
+            "position": "interveningIf",
+            "nonEmpty": false
+          },
+          "limit": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "oncePerTurn"
+            ],
+            "implemented": [],
+            "nonEmpty": false
+          },
+          "trigger": {
+            "type": "object",
+            "required": true,
+            "nonEmpty": false,
+            "fields": {
+              "on": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "attacks",
+                  "dealsDamage",
+                  "dies",
+                  "draw",
+                  "endStep",
+                  "entersBattlefield",
+                  "firstMainPhase",
+                  "leavesBattlefield",
+                  "upkeep"
+                ],
+                "nonEmpty": false,
+                "valuesSince": {
+                  "firstMainPhase": "0.14"
+                }
+              },
+              "source": {
+                "type": "selector",
+                "required": true,
+                "position": "triggerSource",
+                "nonEmpty": false
+              },
+              "oneOrMore": {
+                "type": "bool",
+                "required": false,
+                "nonEmpty": false,
+                "since": "0.9"
+              },
+              "combat": {
+                "type": "bool",
+                "required": false,
+                "nonEmpty": false,
+                "since": "0.10"
+              },
+              "recipient": {
+                "type": "selector",
+                "required": false,
+                "position": "damageRecipient",
+                "nonEmpty": false,
+                "since": "0.10"
+              }
+            }
+          }
+        },
+        "effects": [
+          "addCounters",
+          "addMana",
+          "attach",
+          "createToken",
+          "damage",
+          "draw",
+          "gainLife",
+          "loseLife",
+          "search",
+          "unattach"
+        ],
+        "effectsImplemented": [
+          "addMana",
+          "damage",
+          "draw",
+          "gainLife",
+          "loseLife",
+          "search"
+        ],
+        "maxEffects": 2,
+        "implementedEffects": 1,
+        "costs": [],
+        "costsImplemented": [],
+        "implementedCosts": 0
+      },
+      "activated": {
+        "supported": true,
+        "passthrough": false,
+        "fields": {
+          "activateIf": {
+            "type": "condition",
+            "required": false,
+            "position": "activateIf",
+            "nonEmpty": false
+          },
+          "costs": {
+            "type": "costs",
+            "required": true,
+            "nonEmpty": false
+          },
+          "effects": {
+            "type": "effects",
+            "required": true,
+            "nonEmpty": false
+          },
+          "limit": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "oncePerTurn"
+            ],
+            "implemented": [
+              "oncePerTurn"
+            ],
+            "nonEmpty": false
+          },
+          "timing": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "instant",
+              "sorcery"
+            ],
+            "implemented": [
+              "instant",
+              "sorcery"
+            ],
+            "nonEmpty": false
+          },
+          "zone": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "battlefield",
+              "hand"
+            ],
+            "implemented": [
+              "battlefield",
+              "hand"
+            ],
+            "nonEmpty": false
+          }
+        },
+        "effects": [
+          "addCounters",
+          "addMana",
+          "addManaIdentity",
+          "attach",
+          "damage",
+          "draw",
+          "gainControl",
+          "gainLife",
+          "grantKeyword",
+          "loseLife",
+          "pump",
+          "search",
+          "unattach"
+        ],
+        "effectsImplemented": [
+          "addCounters",
+          "addMana",
+          "addManaIdentity",
+          "attach",
+          "damage",
+          "draw",
+          "gainControl",
+          "gainLife",
+          "grantKeyword",
+          "loseLife",
+          "pump",
+          "search"
+        ],
+        "maxEffects": 2,
+        "implementedEffects": 1,
+        "costs": [
+          "discard",
+          "mana",
+          "payLife",
+          "removeCounters",
+          "sacrifice",
+          "tap",
+          "untap"
+        ],
+        "costsImplemented": [
+          "discard",
+          "mana",
+          "payLife",
+          "removeCounters",
+          "sacrifice",
+          "tap",
+          "untap"
+        ],
+        "implementedCosts": 1,
+        "implementedCostsMax": 7,
+        "implementedEffectsMax": 2,
+        "maxTargetedEffects": 1
+      },
+      "static": {
+        "supported": true,
+        "passthrough": false,
+        "fields": {
+          "addSubtypes": {
+            "type": "strlist",
+            "required": false,
+            "nonEmpty": false,
+            "valuesFrom": "subtypes"
+          },
+          "addTypes": {
+            "type": "strlist",
+            "required": false,
+            "values": [
+              "Artifact",
+              "Creature",
+              "Enchantment",
+              "Instant",
+              "Land",
+              "Sorcery"
+            ],
+            "nonEmpty": false
+          },
+          "affected": {
+            "type": "selector",
+            "required": true,
+            "position": "staticAffected",
+            "nonEmpty": false
+          },
+          "colors": {
+            "type": "strlist",
+            "required": false,
+            "values": [
+              "B",
+              "C",
+              "G",
+              "R",
+              "U",
+              "W"
+            ],
+            "nonEmpty": false
+          },
+          "duration": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "asLongAs",
+              "indefinite",
+              "untilEndOfTurn",
+              "whileSourceRemains"
+            ],
+            "implemented": [
+              "indefinite",
+              "untilEndOfTurn",
+              "whileSourceRemains",
+              "asLongAs"
+            ],
+            "nonEmpty": false
+          },
+          "keyword": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "cant_attack",
+              "cant_block",
+              "deathtouch",
+              "defender",
+              "double_strike",
+              "first_strike",
+              "flash",
+              "flying",
+              "haste",
+              "hexproof",
+              "indestructible",
+              "lifelink",
+              "menace",
+              "reach",
+              "trample",
+              "vigilance",
+              "ward"
+            ],
+            "nonEmpty": false
+          },
+          "player": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "opponent",
+              "you"
+            ],
+            "nonEmpty": false
+          },
+          "power": {
+            "type": "int",
+            "required": false,
+            "nonEmpty": false
+          },
+          "removeSubtypes": {
+            "type": "strlist",
+            "required": false,
+            "nonEmpty": false,
+            "valuesFrom": "subtypes"
+          },
+          "removeTypes": {
+            "type": "strlist",
+            "required": false,
+            "values": [
+              "Artifact",
+              "Creature",
+              "Enchantment",
+              "Instant",
+              "Land",
+              "Sorcery"
+            ],
+            "nonEmpty": false
+          },
+          "static": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "changeColors",
+              "changeTypes",
+              "definePT",
+              "grantKeyword",
+              "modifyPT",
+              "removeAllAbilities",
+              "removeKeyword",
+              "setController",
+              "setPT"
+            ],
+            "implemented": [
+              "setController",
+              "changeTypes",
+              "changeColors",
+              "grantKeyword",
+              "removeKeyword",
+              "removeAllAbilities",
+              "definePT",
+              "setPT",
+              "modifyPT"
+            ],
+            "nonEmpty": false
+          },
+          "toughness": {
+            "type": "int",
+            "required": false,
+            "nonEmpty": false
+          },
+          "while": {
+            "type": "condition",
+            "required": false,
+            "position": "while",
+            "nonEmpty": false
+          }
+        },
+        "effects": [],
+        "effectsImplemented": [],
+        "maxEffects": 0,
+        "implementedEffects": 0,
+        "costs": [],
+        "costsImplemented": [],
+        "implementedCosts": 0
+      },
+      "ward": {
+        "supported": true,
+        "passthrough": false,
+        "fields": {
+          "costs": {
+            "type": "costs",
+            "required": true,
+            "nonEmpty": false
+          }
+        },
+        "effects": [],
+        "effectsImplemented": [],
+        "maxEffects": 0,
+        "implementedEffects": 0,
+        "costs": [
+          "mana"
+        ],
+        "costsImplemented": [
+          "mana"
+        ],
+        "implementedCosts": 1
+      },
+      "replacement": {
+        "supported": true,
+        "passthrough": true,
+        "fields": {},
+        "effects": [],
+        "effectsImplemented": [],
+        "maxEffects": 0,
+        "implementedEffects": 0,
+        "costs": [],
+        "costsImplemented": [],
+        "implementedCosts": 0
+      },
+      "keyword": {
+        "supported": true,
+        "passthrough": false,
+        "fields": {
+          "costs": {
+            "type": "costs",
+            "required": false,
+            "nonEmpty": false
+          },
+          "keyword": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "enchant",
+              "equip",
+              "livingWeapon",
+              "reconfigure"
+            ],
+            "implemented": [
+              "equip"
+            ],
+            "nonEmpty": false
+          }
+        },
+        "effects": [],
+        "effectsImplemented": [],
+        "maxEffects": 0,
+        "implementedEffects": 0,
+        "costs": [
+          "discard",
+          "mana",
+          "payLife",
+          "removeCounters",
+          "sacrifice",
+          "tap",
+          "untap"
+        ],
+        "costsImplemented": [
+          "discard",
+          "mana",
+          "payLife",
+          "removeCounters",
+          "sacrifice",
+          "tap",
+          "untap"
+        ],
+        "implementedCosts": 1,
+        "implementedCostsMax": 7
+      }
+    },
+    "effects": {
+      "addCounters": {
+        "slots": {
+          "count": {
+            "type": "amount",
+            "required": true,
+            "position": "effect",
+            "min": 1,
+            "nonEmpty": false
+          },
+          "kind": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "p1p1",
+              "poison"
+            ],
+            "implemented": [
+              "p1p1"
+            ],
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "addMana": {
+        "slots": {
+          "color": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "B",
+              "C",
+              "G",
+              "R",
+              "U",
+              "W"
+            ],
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "amount": {
+            "type": "int",
+            "required": false,
+            "min": 1,
+            "nonEmpty": false,
+            "since": "0.7"
+          },
+          "orColors": {
+            "type": "strlist",
+            "required": false,
+            "values": [
+              "B",
+              "C",
+              "G",
+              "R",
+              "U",
+              "W"
+            ],
+            "nonEmpty": true,
+            "since": "0.7"
+          }
+        }
+      },
+      "addManaIdentity": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        },
+        "since": "0.12"
+      },
+      "attach": {
+        "slots": {
+          "attachment": {
+            "type": "selector",
+            "required": true,
+            "position": "attachment",
+            "nonEmpty": false
+          },
+          "to": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "copyPermanent": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "except": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "keywords": {
+                "type": "strlist",
+                "required": false,
+                "values": [
+                  "cant_attack",
+                  "cant_block",
+                  "deathtouch",
+                  "defender",
+                  "double_strike",
+                  "first_strike",
+                  "flash",
+                  "flying",
+                  "haste",
+                  "hexproof",
+                  "indestructible",
+                  "lifelink",
+                  "menace",
+                  "reach",
+                  "trample",
+                  "vigilance",
+                  "ward"
+                ],
+                "nonEmpty": false
+              },
+              "types": {
+                "type": "strlist",
+                "required": false,
+                "values": [
+                  "Artifact",
+                  "Creature",
+                  "Enchantment",
+                  "Instant",
+                  "Land",
+                  "Sorcery"
+                ],
+                "nonEmpty": false
+              }
+            }
+          },
+          "plusCounters": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "kind": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "p1p1"
+                ],
+                "nonEmpty": false
+              },
+              "count": {
+                "type": "int",
+                "required": true,
+                "min": 1,
+                "nonEmpty": false
+              }
+            }
+          }
+        }
+      },
+      "copySpell": {
+        "slots": {
+          "newTargets": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "choose",
+              "same"
+            ],
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "counter": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "createToken": {
+        "slots": {
+          "colors": {
+            "type": "strlist",
+            "required": false,
+            "values": [
+              "B",
+              "G",
+              "R",
+              "U",
+              "W"
+            ],
+            "nonEmpty": false,
+            "since": "0.12"
+          },
+          "count": {
+            "type": "amount",
+            "required": false,
+            "position": "effect",
+            "min": 1,
+            "nonEmpty": false
+          },
+          "keywords": {
+            "type": "strlist",
+            "required": false,
+            "values": [
+              "cant_attack",
+              "cant_block",
+              "deathtouch",
+              "defender",
+              "double_strike",
+              "first_strike",
+              "flash",
+              "flying",
+              "haste",
+              "hexproof",
+              "indestructible",
+              "lifelink",
+              "menace",
+              "reach",
+              "trample",
+              "vigilance",
+              "ward"
+            ],
+            "nonEmpty": false
+          },
+          "name": {
+            "type": "string",
+            "required": true,
+            "nonEmpty": false,
+            "requiredUnless": "predefined"
+          },
+          "power": {
+            "type": "int",
+            "required": true,
+            "nonEmpty": false,
+            "requiredUnless": "predefined"
+          },
+          "predefined": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "Treasure"
+            ],
+            "nonEmpty": false,
+            "since": "0.12"
+          },
+          "subtypes": {
+            "type": "strlist",
+            "required": false,
+            "nonEmpty": false,
+            "valuesFrom": "subtypes"
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "toughness": {
+            "type": "int",
+            "required": true,
+            "nonEmpty": false,
+            "requiredUnless": "predefined"
+          },
+          "types": {
+            "type": "strlist",
+            "required": true,
+            "values": [
+              "Artifact",
+              "Creature",
+              "Enchantment",
+              "Instant",
+              "Land",
+              "Sorcery"
+            ],
+            "implemented": [
+              "Creature"
+            ],
+            "nonEmpty": true,
+            "implLen": 1,
+            "requiredUnless": "predefined"
+          }
+        }
+      },
+      "damage": {
+        "slots": {
+          "amount": {
+            "type": "amount",
+            "required": true,
+            "position": "effect",
+            "min": 1,
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "destroy": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "destroyAll": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "draw": {
+        "slots": {
+          "count": {
+            "type": "amount",
+            "required": true,
+            "position": "effect",
+            "min": 1,
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "enterTapped": {
+        "slots": {}
+      },
+      "enterWithCounters": {
+        "slots": {
+          "count": {
+            "type": "amount",
+            "required": true,
+            "position": "effect",
+            "min": 1,
+            "nonEmpty": false
+          },
+          "kind": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "p1p1"
+            ],
+            "nonEmpty": false
+          }
+        }
+      },
+      "gainLife": {
+        "slots": {
+          "amount": {
+            "type": "amount",
+            "required": true,
+            "position": "effect",
+            "min": 1,
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "loseLife": {
+        "slots": {
+          "amount": {
+            "type": "amount",
+            "required": true,
+            "position": "effect",
+            "min": 1,
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "moveZone": {
+        "slots": {
+          "destination": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "battlefield",
+              "exile",
+              "graveyard",
+              "hand",
+              "libraryBottom",
+              "libraryTop"
+            ],
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "preventDamage": {
+        "slots": {
+          "amount": {
+            "type": "amount",
+            "required": true,
+            "position": "effect",
+            "min": 1,
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        }
+      },
+      "skip": {
+        "slots": {}
+      },
+      "gainControl": {
+        "slots": {
+          "duration": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "indefinite",
+              "untilEndOfTurn"
+            ],
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        },
+        "since": "0.7"
+      },
+      "grantKeyword": {
+        "slots": {
+          "duration": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "indefinite",
+              "untilEndOfTurn"
+            ],
+            "nonEmpty": false
+          },
+          "keyword": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "cant_attack",
+              "cant_block",
+              "deathtouch",
+              "defender",
+              "double_strike",
+              "first_strike",
+              "flash",
+              "flying",
+              "haste",
+              "hexproof",
+              "indestructible",
+              "lifelink",
+              "menace",
+              "reach",
+              "trample",
+              "vigilance",
+              "ward"
+            ],
+            "nonEmpty": false,
+            "requiredUnless": "keywords"
+          },
+          "keywords": {
+            "type": "strlist",
+            "required": false,
+            "values": [
+              "cant_attack",
+              "cant_block",
+              "deathtouch",
+              "defender",
+              "double_strike",
+              "first_strike",
+              "flash",
+              "flying",
+              "haste",
+              "hexproof",
+              "indestructible",
+              "lifelink",
+              "menace",
+              "reach",
+              "trample",
+              "vigilance",
+              "ward"
+            ],
+            "nonEmpty": true,
+            "since": "0.14"
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        },
+        "since": "0.7"
+      },
+      "pump": {
+        "slots": {
+          "duration": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "indefinite",
+              "untilEndOfTurn"
+            ],
+            "nonEmpty": false
+          },
+          "power": {
+            "type": "int",
+            "required": true,
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "toughness": {
+            "type": "int",
+            "required": true,
+            "nonEmpty": false
+          }
+        },
+        "since": "0.7"
+      },
+      "unattach": {
+        "slots": {
+          "attachment": {
+            "type": "selector",
+            "required": true,
+            "position": "attachment",
+            "nonEmpty": false
+          }
+        }
+      },
+      "search": {
+        "slots": {
+          "anyNumber": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false
+          },
+          "count": {
+            "type": "int",
+            "required": false,
+            "min": 1,
+            "nonEmpty": false
+          },
+          "destination": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "battlefield",
+              "battlefieldTapped",
+              "exile",
+              "graveyard",
+              "hand",
+              "libraryTop"
+            ],
+            "nonEmpty": false
+          },
+          "destinations": {
+            "type": "strlist",
+            "required": false,
+            "values": [
+              "battlefield",
+              "battlefieldTapped",
+              "exile",
+              "graveyard",
+              "hand",
+              "libraryTop"
+            ],
+            "nonEmpty": true
+          },
+          "filter": {
+            "type": "selector",
+            "required": true,
+            "position": "search",
+            "nonEmpty": false
+          },
+          "library": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "you"
+            ],
+            "nonEmpty": false
+          },
+          "reveal": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false
+          },
+          "shuffle": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "after",
+              "beforePlacing",
+              "none"
+            ],
+            "nonEmpty": false
+          },
+          "upTo": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false
+          }
+        },
+        "since": "0.15"
+      }
+    },
+    "staticNodes": {
+      "changeColors": {
+        "allowed": [
+          "colors"
+        ],
+        "required": [
+          "colors"
+        ],
+        "anyOf": false
+      },
+      "changeTypes": {
+        "allowed": [
+          "addSubtypes",
+          "addTypes",
+          "removeSubtypes",
+          "removeTypes"
+        ],
+        "required": [],
+        "anyOf": true
+      },
+      "definePT": {
+        "allowed": [
+          "power",
+          "toughness"
+        ],
+        "required": [
+          "power",
+          "toughness"
+        ],
+        "anyOf": false
+      },
+      "grantKeyword": {
+        "allowed": [
+          "keyword"
+        ],
+        "required": [
+          "keyword"
+        ],
+        "anyOf": false,
+        "hostAffected": true
+      },
+      "modifyPT": {
+        "allowed": [
+          "power",
+          "toughness"
+        ],
+        "required": [
+          "power",
+          "toughness"
+        ],
+        "anyOf": false,
+        "hostAffected": true
+      },
+      "removeAllAbilities": {
+        "allowed": [],
+        "required": [],
+        "anyOf": false
+      },
+      "removeKeyword": {
+        "allowed": [
+          "keyword"
+        ],
+        "required": [
+          "keyword"
+        ],
+        "anyOf": false
+      },
+      "setController": {
+        "allowed": [
+          "player"
+        ],
+        "required": [
+          "player"
+        ],
+        "anyOf": false
+      },
+      "setPT": {
+        "allowed": [
+          "power",
+          "toughness"
+        ],
+        "required": [
+          "power",
+          "toughness"
+        ],
+        "anyOf": false
+      }
+    },
+    "triggerShapes": {
+      "damage": [
+        "eachOpponent",
+        "eachPlayer",
+        "you"
+      ],
+      "draw": [
+        "you"
+      ],
+      "gainLife": [
+        "you"
+      ],
+      "loseLife": [
+        "eachOpponent",
+        "eachPlayer",
+        "you"
+      ],
+      "addMana": [
+        "you"
+      ]
+    },
+    "activatedTargets": {
+      "addCounters": [
+        "targetCreature"
+      ],
+      "addMana": [
+        "you"
+      ],
+      "addManaIdentity": [
+        "you"
+      ],
+      "attach": [
+        "targetCreatureYouControl"
+      ],
+      "damage": [
+        "eachOpponent",
+        "eachPlayer",
+        "targetAny",
+        "targetCreature",
+        "targetOpponent",
+        "targetPlayer",
+        "you"
+      ],
+      "draw": [
+        "you"
+      ],
+      "gainControl": [
+        "targetCreature"
+      ],
+      "gainLife": [
+        "you"
+      ],
+      "grantKeyword": [
+        "creaturesYouControl",
+        "self",
+        "targetCreature"
+      ],
+      "loseLife": [
+        "eachOpponent",
+        "eachPlayer",
+        "targetOpponent",
+        "targetPlayer",
+        "you"
+      ],
+      "pump": [
+        "creaturesYouControl",
+        "self",
+        "targetCreature"
+      ]
+    },
+    "keywordExpansions": {
+      "equip": "[{\u0022kind\u0022:\u0022activated\u0022,\u0022costs\u0022:\u0022$costs\u0022,\u0022timing\u0022:\u0022sorcery\u0022,\u0022effects\u0022:[{\u0022node\u0022:\u0022attach\u0022,\u0022attachment\u0022:{\u0022self\u0022:true},\u0022to\u0022:{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022],\u0022controller\u0022:\u0022you\u0022}}]}]",
+      "enchant": "[]",
+      "livingWeapon": "[{\u0022kind\u0022:\u0022triggered\u0022,\u0022trigger\u0022:{\u0022on\u0022:\u0022entersBattlefield\u0022,\u0022source\u0022:{\u0022self\u0022:true}},\u0022effects\u0022:[{\u0022node\u0022:\u0022createToken\u0022,\u0022name\u0022:\u0022Phyrexian Germ\u0022,\u0022types\u0022:[\u0022Creature\u0022],\u0022power\u0022:0,\u0022toughness\u0022:0,\u0022target\u0022:{\u0022controller\u0022:\u0022you\u0022,\u0022of\u0022:\u0022player\u0022}},{\u0022node\u0022:\u0022attach\u0022,\u0022attachment\u0022:{\u0022self\u0022:true},\u0022to\u0022:{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022ref\u0022:\u0022createdByPreviousEffect\u0022}}]}]",
+      "reconfigure": "[{\u0022kind\u0022:\u0022activated\u0022,\u0022costs\u0022:\u0022$costs\u0022,\u0022timing\u0022:\u0022sorcery\u0022,\u0022effects\u0022:[{\u0022node\u0022:\u0022attach\u0022,\u0022attachment\u0022:{\u0022self\u0022:true},\u0022to\u0022:{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022],\u0022controller\u0022:\u0022you\u0022}}]},{\u0022kind\u0022:\u0022activated\u0022,\u0022costs\u0022:\u0022$costs\u0022,\u0022timing\u0022:\u0022sorcery\u0022,\u0022activateIf\u0022:{\u0022condition\u0022:\u0022selfState\u0022,\u0022state\u0022:\u0022attached\u0022},\u0022effects\u0022:[{\u0022node\u0022:\u0022unattach\u0022,\u0022attachment\u0022:{\u0022self\u0022:true}}]}]"
+    },
+    "constraints": [
+      {
+        "id": "spellBodyNotOnLand",
+        "scope": "card",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "spell",
+            "op": "present"
+          },
+          {
+            "path": "types[*]",
+            "op": "eq",
+            "value": "Land"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "creatureSpellBodyIsCloneShape",
+        "scope": "card",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "spell",
+            "op": "present"
+          },
+          {
+            "path": "types[*]",
+            "op": "eq",
+            "value": "Creature"
+          }
+        ],
+        "then": [
+          {
+            "path": "spell.effects[0].node",
+            "op": "eq",
+            "value": "copyPermanent"
+          }
+        ]
+      },
+      {
+        "id": "spellBodyNotOnArtifact",
+        "scope": "card",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "spell",
+            "op": "present"
+          },
+          {
+            "path": "types[*]",
+            "op": "eq",
+            "value": "Artifact"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "spellBodyNotOnEnchantment",
+        "scope": "card",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "spell",
+            "op": "present"
+          },
+          {
+            "path": "types[*]",
+            "op": "eq",
+            "value": "Enchantment"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "equipNeedsEquipmentSubtype",
+        "scope": "card",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "abilities[*].keyword",
+            "op": "eq",
+            "value": "equip"
+          }
+        ],
+        "then": [
+          {
+            "path": "subtypes[*]",
+            "op": "eq",
+            "value": "Equipment"
+          }
+        ]
+      },
+      {
+        "id": "damageWatcherNeedsCombat",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "trigger.on",
+            "op": "eq",
+            "value": "dealsDamage"
+          },
+          {
+            "path": "trigger.source.of",
+            "op": "eq",
+            "value": "permanent"
+          }
+        ],
+        "then": [
+          {
+            "path": "trigger.combat",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "combatNeedsDealsDamage",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.combat",
+            "op": "present"
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "dealsDamage"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "recipientNeedsDealsDamage",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.recipient",
+            "op": "present"
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "dealsDamage"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "watcherEventSourceIsPermanent",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.on",
+            "op": "in",
+            "value": [
+              "attacks",
+              "dealsDamage",
+              "dies",
+              "entersBattlefield",
+              "leavesBattlefield"
+            ]
+          },
+          {
+            "path": "trigger.source.of",
+            "op": "in",
+            "value": [
+              "any",
+              "card",
+              "player",
+              "spell"
+            ]
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "watcherSourceNeedsWatcherEvent",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.source.of",
+            "op": "eq",
+            "value": "permanent"
+          },
+          {
+            "path": "trigger.on",
+            "op": "in",
+            "value": [
+              "draw",
+              "endStep",
+              "upkeep"
+            ]
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "oneOrMoreNeedsWatcherSource",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "trigger.oneOrMore",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "then": [
+          {
+            "path": "trigger.source.of",
+            "op": "eq",
+            "value": "permanent"
+          }
+        ]
+      },
+      {
+        "id": "asLongAsNeedsWhile",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "duration",
+            "op": "eq",
+            "value": "asLongAs"
+          }
+        ],
+        "then": [
+          {
+            "path": "while",
+            "op": "present"
+          }
+        ]
+      },
+      {
+        "id": "whileNeedsAsLongAs",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "duration",
+            "op": "ne",
+            "value": "asLongAs"
+          }
+        ],
+        "then": [
+          {
+            "path": "while",
+            "op": "absent"
+          }
+        ]
+      },
+      {
+        "id": "sorceryTimingNotFromHand",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "timing",
+            "op": "eq",
+            "value": "sorcery"
+          },
+          {
+            "path": "zone",
+            "op": "eq",
+            "value": "hand"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "grantKeywordsNotActivated",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "kind",
+            "op": "eq",
+            "value": "activated"
+          },
+          {
+            "path": "effects[*].node",
+            "op": "eq",
+            "value": "grantKeyword"
+          },
+          {
+            "path": "effects[*].keywords",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "triggeredAddManaOneColor",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "kind",
+            "op": "eq",
+            "value": "triggered"
+          },
+          {
+            "path": "effects[*].node",
+            "op": "eq",
+            "value": "addMana"
+          },
+          {
+            "path": "effects[*].orColors",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "targetModeNotOnCard",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "mode",
+            "op": "eq",
+            "value": "target"
+          },
+          {
+            "path": "of",
+            "op": "eq",
+            "value": "card"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_anyTypes",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "anyTypes",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_controller",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "controller",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_notSubtypes",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "notSubtypes",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_notTypes",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "notTypes",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_of",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "of",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_other",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "other",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_quantity",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "quantity",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_ref",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "ref",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_relation",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "relation",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_state",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "state",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_stats",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "stats",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_subtypes",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "subtypes",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_supertypes",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "supertypes",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_token",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "token",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_types",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "types",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_zone",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "zone",
+            "op": "present"
+          }
+        ],
+        "then": []
+      }
+    ],
+    "unimplementedSubtypes": [
+      "Aura",
+      "Background",
+      "Case",
+      "Class",
+      "Role",
+      "Room",
+      "Saga"
+    ],
+    "watcherSource": {
+      "events": [
+        "attacks",
+        "dealsDamage",
+        "dies",
+        "entersBattlefield",
+        "leavesBattlefield"
+      ],
+      "of": "permanent",
+      "fields": [
+        "controller",
+        "notSubtypes",
+        "notTypes",
+        "of",
+        "other",
+        "relation",
+        "subtypes",
+        "supertypes",
+        "token",
+        "types"
+      ]
+    },
+    "intrinsicLandMana": {
+      "rule": "305.6",
+      "basicLandTypes": {
+        "Plains": "W",
+        "Island": "U",
+        "Swamp": "B",
+        "Mountain": "R",
+        "Forest": "G"
+      },
+      "abilitiesPerType": 1,
+      "foldsSpelledOut": true
+    }
+  }
+}
