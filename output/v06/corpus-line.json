@@ -1,14 +1,14 @@
 {
   "byStatus": {
-    "checker-fail": 298,
+    "checker-fail": 327,
     "checker-unsupported": 0,
-    "compiler-unsupported": 172,
-    "fully-supported": 1016,
-    "residue": 30111
+    "compiler-unsupported": 183,
+    "fully-supported": 1068,
+    "residue": 31065
   },
   "checkerRejections": [
     {
-      "cards": 268,
+      "cards": 297,
       "reason": "Cast mana failed: the smoke scenario's mana pool cannot pay the cost"
     },
     {
@@ -50,8 +50,8 @@
   },
   "line": {
     "all": [
-      1016,
-      31597
+      1068,
+      32643
     ],
     "own": [
       37,
@@ -64,11 +64,11 @@
   },
   "topResidue": [
     {
-      "cards": 842,
+      "cards": 877,
       "phrase": "enchant creature"
     },
     {
-      "cards": 390,
+      "cards": 393,
       "phrase": "activate only as a sorcery"
     },
     {
@@ -76,11 +76,11 @@
       "phrase": "layout 'transform' not implemented"
     },
     {
-      "cards": 339,
+      "cards": 342,
       "phrase": "choose one —"
     },
     {
-      "cards": 215,
+      "cards": 220,
       "phrase": "cycling {M}"
     },
     {
@@ -88,7 +88,7 @@
       "phrase": "crew N"
     },
     {
-      "cards": 172,
+      "cards": 174,
       "phrase": "{T}: add one mana of any color"
     },
     {
@@ -96,7 +96,7 @@
       "phrase": "put the rest on the bottom of your library in a random order"
     },
     {
-      "cards": 149,
+      "cards": 152,
       "phrase": "target creature gets +N/+N until end of turn"
     },
     {
@@ -104,15 +104,19 @@
       "phrase": "devoid"
     },
     {
+      "cards": 129,
+      "phrase": "enchanted creature gets +N/+N"
+    },
+    {
       "cards": 123,
       "phrase": "layout 'split' not implemented"
     },
     {
-      "cards": 119,
+      "cards": 121,
       "phrase": "if you do, draw a card"
     },
     {
-      "cards": 119,
+      "cards": 120,
       "phrase": "target creature gets -N/-N until end of turn"
     },
     {
@@ -120,12 +124,8 @@
       "phrase": "this ability triggers only once each turn"
     },
     {
-      "cards": 118,
+      "cards": 119,
       "phrase": "you may choose new targets for the copy"
-    },
-    {
-      "cards": 115,
-      "phrase": "enchanted creature gets +N/+N"
     },
     {
       "cards": 102,
@@ -136,6 +136,10 @@
       "phrase": "flashback {M}{M}"
     },
     {
+      "cards": 99,
+      "phrase": "activate only once each turn"
+    },
+    {
       "cards": 98,
       "phrase": "layout 'modal_dfc' not implemented"
     },
@@ -144,15 +148,11 @@
       "phrase": "kicker {M}{M}"
     },
     {
-      "cards": 95,
-      "phrase": "activate only once each turn"
-    },
-    {
-      "cards": 91,
+      "cards": 93,
       "phrase": "exile CARDNAME"
     },
     {
-      "cards": 89,
+      "cards": 91,
       "phrase": "it's still a land"
     },
     {
