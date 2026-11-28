@@ -129,10 +129,41 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
 
 def _expand_targets(card: dict, manifest: dict | None) -> None:
     if manifest is not None:
-        shorthands = {word: json.loads(expansion) for word, expansion in
-                      manifest.get("v06", {}).get("selector", {}).get("shorthands", {})
-                      .get("target", {}).items()}
+        table = manifest.get("v06", {}).get("selector", {}).get("shorthands", {})
+        shorthands = {word: json.loads(expansion) for word, expansion in table.get("target", {}).items()}
+        # Shapes first: a static's `target` word is a staticAffected word, not an effect-target word.
+        _v06ify_shapes(card, {pos: {w: json.loads(x) for w, x in words.items()} for pos, words in table.items()})
         _v06ify_targets(card, shorthands)
+
+
+# The pre-0.6 static `pump` rewrite applies only to these keys (COMPILER_README, "pre-0.6 rewrite", rule 4).
+_PUMP_KEYS = frozenset({"kind", "static", "target", "power", "toughness", "duration"})
+
+
+def _v06ify_shapes(obj, tables: dict[str, dict[str, dict]]) -> None:
+    """The v0.6+ spelling of the two pre-0.6 shapes the pattern builders still write (O-18), in place.
+
+    The engine's own rewrite of a pre-0.6 file (COMPILER_README, rules 1 and 4) is what a v0.6+ writer must emit:
+      * a static `target` WORD becomes `affected`, expanded from `v06.selector.shorthands.staticAffected`;
+      * a trigger `scope` WORD becomes `trigger.source`, expanded from `...shorthands.triggerSource`;
+      * a static `pump` becomes `modifyPT`, only when it carries nothing but power/toughness/duration.
+    Both tables come from the pinned manifest (C3). A word the table lacks is left unchanged, so the card stays
+    unsupported with a named reason rather than guessed at (C4)."""
+    if isinstance(obj, dict):
+        if obj.get("kind") == "static" and isinstance(obj.get("target"), str) \
+                and obj["target"] in tables.get("staticAffected", {}):
+            obj["affected"] = tables["staticAffected"][obj.pop("target")]
+            if obj.get("static") == "pump" and set(obj) <= (_PUMP_KEYS - {"target"}) | {"affected"}:
+                obj["static"] = "modifyPT"
+        trig = obj.get("trigger")
+        if obj.get("kind") == "triggered" and isinstance(trig, dict) and isinstance(trig.get("scope"), str) \
+                and "source" not in trig and trig["scope"] in tables.get("triggerSource", {}):
+            trig["source"] = tables["triggerSource"][trig.pop("scope")]
+        for v in obj.values():
+            _v06ify_shapes(v, tables)
+    elif isinstance(obj, list):
+        for v in obj:
+            _v06ify_shapes(v, tables)
 
 
 # One-face layouts whose whole behaviour is in the face's text.

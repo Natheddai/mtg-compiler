@@ -257,16 +257,17 @@ PATTERNS: list[dict] = [
     },
     {
         "id": "P023_until_eot_team",
-        "description": "Creatures you control get +P/+T until end of turn. (engine-unsupported per Phase-2)",
+        "description": "Creatures you control get +P/+T until end of turn. -> spell effect `pump` on creaturesYouControl, untilEndOfTurn"
+                       " (O-18: it was a static `pump`, a pre-0.6 shape).",
         "regex": r"^Creatures you control get \+(\d+)/\+(\d+) until end of turn\.$",
-        "kind": "static_eot",
-        "samples": ["Glorious Anthem variant"],
+        "kind": "spell",
+        "samples": ["Glorious Charge"],
     },
     {
         "id": "P024_anthem_yours",
         "description": "Creatures you control get +P/+T. (enchantment anthem)",
         "regex": r"^Creatures you control get \+(\d+)/\+(\d+)\.$",
-        "kind": "static_eot",
+        "kind": "static",
         "samples": ["Glorious Anthem (true text)"],
     },
     {
@@ -1216,8 +1217,13 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         return {"ability": {"kind": "triggered",
                             "trigger": {"on": "entersBattlefield", "source": {"self": True}},
                             "effects": [effect]}}
-    if pid in ("P023_until_eot_team", "P024_anthem_yours"):
-        duration = "untilEndOfTurn" if pid == "P023_until_eot_team" else "indefinite"
+    if pid == "P023_until_eot_team":
+        # A one-turn team pump is what a spell DOES (a `pump` effect), not a static ability: the sentence stands
+        # alone on an instant or sorcery. A permanent card with a top-level spell is refused downstream.
+        return {"spell": {"targets": "none", "effects": [
+            {"node": "pump", "target": "creaturesYouControl", "power": int(m.group(1)),
+             "toughness": int(m.group(2)), "duration": "untilEndOfTurn"}]}}
+    if pid == "P024_anthem_yours":
         return {
             "ability": {
                 "kind": "static",
@@ -1225,7 +1231,7 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
                 "target": "creaturesYouControl",
                 "power": int(m.group(1)),
                 "toughness": int(m.group(2)),
-                "duration": duration,
+                "duration": "indefinite",
             }
         }
     raise ValueError(f"unknown pattern {pid}")

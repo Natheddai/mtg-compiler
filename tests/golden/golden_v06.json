@@ -67,11 +67,7 @@
       "card": {
         "abilities": [
           {
-            "duration": "indefinite",
-            "kind": "static",
-            "power": 1,
-            "static": "pump",
-            "target": {
+            "affected": {
               "controller": "you",
               "mode": "each",
               "of": "permanent",
@@ -79,6 +75,10 @@
                 "Creature"
               ]
             },
+            "duration": "indefinite",
+            "kind": "static",
+            "power": 1,
+            "static": "modifyPT",
             "toughness": 1
           }
         ],
@@ -100,11 +100,19 @@
       "card": {
         "abilities": [
           {
+            "affected": {
+              "controller": "you",
+              "mode": "each",
+              "of": "permanent",
+              "other": true,
+              "types": [
+                "Creature"
+              ]
+            },
             "duration": "indefinite",
             "kind": "static",
             "power": 1,
-            "static": "pump",
-            "target": "otherCreaturesYouControl",
+            "static": "modifyPT",
             "toughness": 1
           }
         ],
@@ -173,7 +181,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "dealsDamage",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -354,7 +364,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "upkeep",
-              "scope": "each"
+              "source": {
+                "of": "any"
+              }
             }
           }
         ],
@@ -430,7 +442,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "attacks",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -530,7 +544,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "leavesBattlefield",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -659,7 +675,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "entersBattlefield",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -814,7 +832,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "entersBattlefield",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -874,7 +894,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "dies",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -987,7 +1009,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "endStep",
-              "scope": "each"
+              "source": {
+                "of": "any"
+              }
             }
           },
           {
@@ -1004,7 +1028,10 @@
             "kind": "triggered",
             "trigger": {
               "on": "draw",
-              "scope": "you"
+              "source": {
+                "controller": "you",
+                "of": "any"
+              }
             }
           }
         ],
@@ -1146,7 +1173,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "entersBattlefield",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -1192,7 +1221,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "entersBattlefield",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -1454,7 +1485,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "dies",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -1668,7 +1701,10 @@
             "kind": "triggered",
             "trigger": {
               "on": "endStep",
-              "scope": "you"
+              "source": {
+                "controller": "you",
+                "of": "any"
+              }
             }
           }
         ],
@@ -1708,7 +1744,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "entersBattlefield",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -1735,11 +1773,19 @@
       "card": {
         "abilities": [
           {
+            "affected": {
+              "controller": "you",
+              "mode": "each",
+              "of": "permanent",
+              "other": true,
+              "types": [
+                "Creature"
+              ]
+            },
             "duration": "indefinite",
             "kind": "static",
             "power": 2,
-            "static": "pump",
-            "target": "otherCreaturesYouControl",
+            "static": "modifyPT",
             "toughness": 2
           }
         ],
@@ -2441,7 +2487,10 @@
             "kind": "triggered",
             "trigger": {
               "on": "upkeep",
-              "scope": "you"
+              "source": {
+                "controller": "you",
+                "of": "any"
+              }
             }
           }
         ],
@@ -2564,7 +2613,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "entersBattlefield",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           },
           {
@@ -2581,7 +2632,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "entersBattlefield",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],
@@ -2720,7 +2773,9 @@
             "kind": "triggered",
             "trigger": {
               "on": "attacks",
-              "scope": "self"
+              "source": {
+                "self": true
+              }
             }
           }
         ],

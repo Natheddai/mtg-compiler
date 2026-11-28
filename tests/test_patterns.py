@@ -60,7 +60,7 @@ def test_P018(): check("~ deals 3 damage to any target.", "P018_damage_spell", "
 def test_P019(): check("Create a 1/1 Goblin creature token.", "P019_token", "spell")
 def test_P020(): check("Put a +1/+1 counter on target creature.", "P020_counters", "spell")
 def test_P021(): check("Return target creature to its owner's hand.", "P021_movezone", "spell")
-def test_P023(): check("Creatures you control get +1/+1 until end of turn.", "P023_until_eot_team", "ability")
+def test_P023(): check("Creatures you control get +1/+1 until end of turn.", "P023_until_eot_team", "spell")
 def test_P024(): check("Creatures you control get +1/+1.", "P024_anthem_yours", "ability")
 
 
