@@ -11,9 +11,9 @@ Oracle `data/oracle/oracle-cards-20261127.jsonl.gz` sha256 `f641b253b3cdfd294af4
 | status | cards |
 |---|---:|
 | residue | 31065 |
-| compiler-unsupported | 183 |
+| compiler-unsupported | 210 |
 | checker-unsupported | 0 |
-| checker-fail | 327 |
+| checker-fail | 300 |
 | fully-supported | 1068 |
 
 ## Compiler says supported, engine checker rejects
@@ -21,7 +21,6 @@ Oracle `data/oracle/oracle-cards-20261127.jsonl.gz` sha256 `f641b253b3cdfd294af4
 | reason | cards |
 |---|---:|
 | Cast mana failed: the smoke scenario's mana pool cannot pay the cost | 297 |
-| load: unknown mana symbol (hybrid or Phyrexian) | 27 |
 | SetupCreature: force_of_savagery did not enter. | 1 |
 | could not assemble {W}{G} for player 0 | 1 |
 | could not assemble {W}{G}{G} for player 0 | 1 |

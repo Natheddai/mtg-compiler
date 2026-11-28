@@ -1,8 +1,8 @@
 {
   "byStatus": {
-    "checker-fail": 327,
+    "checker-fail": 300,
     "checker-unsupported": 0,
-    "compiler-unsupported": 183,
+    "compiler-unsupported": 210,
     "fully-supported": 1068,
     "residue": 31065
   },
@@ -10,10 +10,6 @@
     {
       "cards": 297,
       "reason": "Cast mana failed: the smoke scenario's mana pool cannot pay the cost"
-    },
-    {
-      "cards": 27,
-      "reason": "load: unknown mana symbol (hybrid or Phyrexian)"
     },
     {
       "cards": 1,

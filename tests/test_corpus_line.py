@@ -101,7 +101,8 @@ def test_real_cards_end_to_end(entries):
     cards = _pick(cl.universe_of(entries), "Storm Crow", "Boros Recruit", "Lightning Bolt")
     records = cl.judge_all(cards, cl.load_context(), jobs=2)
     assert cl.status_of("Storm Crow", records["Storm Crow"]) == "fully-supported"
-    assert cl.status_of("Boros Recruit", records["Boros Recruit"]) == "checker-fail"
+    # A hybrid cost is the oracle's to reject now (O-14); the engine loader would refuse it too.
+    assert cl.status_of("Boros Recruit", records["Boros Recruit"]) == "compiler-unsupported"
 
 
 def test_committed_summary_was_built_from_the_committed_inputs():
