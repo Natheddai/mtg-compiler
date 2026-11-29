@@ -44,7 +44,8 @@ def _numbers(text: str) -> set[str]:
 
 SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quantity", "other", "supertypes",
                    "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone", "token",
-                   "anyTypes", "anySubtypes", "name")
+                   "anyTypes", "anySubtypes", "name", "colors", "anyColors")
+_COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
 _QTY = {"one": "one", "all": "all", "upTo": "up to", "exactly": "exactly"}
@@ -113,6 +114,11 @@ def render_selector(s: dict, plural: bool = False) -> str:
     words += [x for x in s.get("state", [])]
     words += [f"non{x.lower()}" for x in s.get("notTypes", [])]
     words += [f"non-{x}" for x in s.get("notSubtypes", [])]
+    if s.get("colors") or s.get("anyColors"):                        # 0.16, costAffected position: "white spells"
+        if s.get("colors") and s.get("anyColors"):
+            raise Unrenderable("colors with anyColors")
+        words.append(" and ".join(_COLOR_WORD[c] for c in s["colors"]) if s.get("colors")
+                     else " or ".join(_COLOR_WORD[c] for c in s["anyColors"]))
     if not (plural and s.get("subtypes") and not s.get("types")):    # a lone subtype plural is the noun itself
         words += list(s.get("subtypes", []))
     if s.get("anySubtypes"):                                         # 0.15, search position: "a Mountain or Plains card"

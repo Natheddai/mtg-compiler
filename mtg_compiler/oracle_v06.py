@@ -343,6 +343,16 @@ class ManifestOracle:
         for k in _get(M, "unsupportedCardKeys"):
             if _prop(c, k) is not _MISSING:
                 self._bad("Unimplemented")
+        self._mana_cost_symbols(c)
+        # 0.3.21: the card's self cost modifier (manifest `v06.selfCostModifier`), from its `since`.
+        scs = _prop(self.V, "selfCostModifier")
+        scm = _prop(c, "costModifier")
+        if scs is not _MISSING and self._in_version(scs) and scm is not _MISSING:
+            if _kind(scm) != "Object":
+                self._bad("Structure")
+            else:
+                self._fields(scm, _get(scs, "fields"), "costModifier", None, scm, None)
+                self._cost_modifier_rules(scm)
         self._constraints("card", c)
         wards = 0
         abs_ = _prop(c, "abilities")
@@ -400,6 +410,7 @@ class ManifestOracle:
         if _kind(a) != "Object":
             self._bad("Structure")
             return
+        self._mana_cost_symbols(a)
         for key in a:
             if not _has(_get(spec, "fields"), key):
                 self._bad("Structure")
@@ -451,7 +462,7 @@ class ManifestOracle:
             self._bad("Structure")
             return
         spec = _prop(_get(self.V, "abilityKinds"), kind)
-        if spec is _MISSING:
+        if spec is _MISSING or not self._in_version(spec):  # 0.3.21: a kind's `since`
             self._bad("Vocabulary")
             return
         if not _flag(spec, "supported"):
@@ -589,6 +600,35 @@ class ManifestOracle:
         self._constraints("ability", obj)
         if kind == "static":
             self._static_rules(obj)
+        if kind == "costModifier":
+            self._cost_modifier_rules(obj)
+
+    def _cost_modifier_rules(self, a) -> None:
+        """0.3.21 (C# CostModifierRules, manifest `v06.costModifier.reductionGenericOnly`): a reduction whose
+        mana amount has a coloured or colorless symbol is Unimplemented. Only for a well-formed amount
+        (the pattern `v06.manaPattern`)."""
+        spec = _prop(self.V, "costModifier")
+        if spec is _MISSING or not _flag(spec, "reductionGenericOnly"):
+            return
+        am = _prop(a, "amount")
+        if _str(a, "direction") != "reduce" or _kind(am) != "Object":
+            return
+        m = _str(am, "mana")
+        if m is None or not re.search(_get(self.V, "manaPattern"), m):
+            return
+        if re.search(r"\{[WUBRGC]\}", m):
+            self._bad("Unimplemented")
+
+    def _mana_cost_symbols(self, o) -> None:
+        """0.3.21 (C# ManaCostSymbols, manifest `v06.manaCostUnimplementedSymbols`, 107.3a): a mana cost
+        holding one of these symbols is Unimplemented."""
+        syms = _prop(self.V, "manaCostUnimplementedSymbols")
+        mc = _str(o, "manaCost")
+        if syms is _MISSING or mc is None:
+            return
+        for sym in syms:
+            if "{" + str(sym) + "}" in mc:
+                self._bad("Unimplemented")
 
     def _static_rules(self, a) -> None:
         node = _str(a, "static")
@@ -746,6 +786,11 @@ class ManifestOracle:
         elif typ == "selector":
             pos = _str(spec, "position")
             w, ok = self._selector(v, pos)
+            # 0.3.21: a selector slot whose `implemented` list is empty is defined but not implemented
+            # (cost modifier amounts, part 2).
+            if ok and isinstance(impl, list) and len(impl) == 0:
+                self._bad("Unimplemented")
+                return
             if ok and w is None and not self._watcher(v, pos) and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient"):
                 self._bad("Unimplemented")
             # 0.3.6 (C# T1): the chosen target is the slot at selector POSITION `target`, not the field
