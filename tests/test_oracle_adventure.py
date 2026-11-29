@@ -28,7 +28,7 @@ def knight(**over):
     return card
 
 
-def causes(card, dsl="0.15"):
+def causes(card, dsl="0.16"):
     return ORACLE.check(card, dsl).causes
 
 
@@ -38,7 +38,7 @@ def adv(**over):
     return knight(adventure=a)
 
 
-@pytest.mark.parametrize("dsl", ["0.13", "0.15"])
+@pytest.mark.parametrize("dsl", ["0.13", "0.16"])
 def test_readme_adventurer_card_is_supported(dsl):
     assert causes(knight(), dsl) == ()
 

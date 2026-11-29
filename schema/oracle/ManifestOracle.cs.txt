@@ -108,6 +108,13 @@ public sealed class ManifestOracle
                 || (V.TryGetProperty("cardFieldsSince", out var cfs) && cfs.TryGetProperty(p.Name, out var fsince) && int.Parse(fsince.GetString()!.Split('.')[1]) > minor))
                 Bad("Structure"); // unknown card key (0.3.13: or one from a later schema MINOR)
         foreach (var k in M.GetProperty("unsupportedCardKeys").EnumerateArray()) if (Prop(c, k.GetString()!, out _)) Bad("Unimplemented");
+        ManaCostSymbols(c);
+        // 0.3.21: the card's self cost modifier (manifest `v06.selfCostModifier`), from its `since`.
+        if (V.TryGetProperty("selfCostModifier", out var scs) && InVersion(scs) && Prop(c, "costModifier", out var scm))
+        {
+            if (scm.ValueKind != JsonValueKind.Object) Bad("Structure");
+            else { Fields(scm, scs.GetProperty("fields"), "costModifier", null, scm, null); CostModifierRules(scm); }
+        }
         Constraints("card", c);
         int wards = 0;
         if (Prop(c, "abilities", out var abs))
@@ -135,6 +142,7 @@ public sealed class ManifestOracle
         if (types.Any(t => Has(spec.GetProperty("types"), t))) Bad("Structure");
         else if (types.Contains("Land")) Bad("Unimplemented");
         if (a.ValueKind != JsonValueKind.Object) { Bad("Structure"); return; }
+        ManaCostSymbols(a);
         foreach (var p in a.EnumerateObject()) if (!Has(spec.GetProperty("fields"), p.Name)) Bad("Structure");
         foreach (var r in spec.GetProperty("required").EnumerateArray()) if (!Prop(a, r.GetString()!, out _)) Bad("Structure");
         foreach (var f in new[] { "name", "manaCost", "text" }) if (Prop(a, f, out var v) && v.ValueKind != JsonValueKind.String) Bad("Structure");
@@ -163,7 +171,7 @@ public sealed class ManifestOracle
         if (a.ValueKind != JsonValueKind.Object) { Bad("Structure"); return; }
         var kind = Str(a, "kind");
         if (kind == null) { Bad("Structure"); return; }
-        if (!V.GetProperty("abilityKinds").TryGetProperty(kind, out var spec)) { Bad("Vocabulary"); return; }
+        if (!V.GetProperty("abilityKinds").TryGetProperty(kind, out var spec) || !InVersion(spec)) { Bad("Vocabulary"); return; } // 0.3.21: a kind's `since`
         if (!Flag(spec, "supported")) { Bad("Unimplemented"); return; }
         if (Flag(spec, "passthrough")) return;
         Body(a, kind);
@@ -176,6 +184,27 @@ public sealed class ManifestOracle
         Fields(obj, spec.GetProperty("fields"), kind, null, obj, "kind");
         Constraints("ability", obj);
         if (kind == "static") StaticRules(obj);
+        if (kind == "costModifier") CostModifierRules(obj);
+    }
+
+    /// <summary>0.3.21 (manifest `v06.costModifier.reductionGenericOnly`): a reduction whose mana amount has a coloured or colorless
+    /// symbol is Unimplemented. Only for a well-formed amount (the pattern `v06.manaPattern`).</summary>
+    private void CostModifierRules(JsonElement a)
+    {
+        if (!V.TryGetProperty("costModifier", out var spec) || !Flag(spec, "reductionGenericOnly")) return;
+        if (Str(a, "direction") != "reduce" || !Prop(a, "amount", out var am) || am.ValueKind != JsonValueKind.Object) return;
+        var m = Str(am, "mana");
+        if (m == null || !System.Text.RegularExpressions.Regex.IsMatch(m, V.GetProperty("manaPattern").GetString()!)) return;
+        if (System.Text.RegularExpressions.Regex.IsMatch(m, "\\{[WUBRGC]\\}")) Bad("Unimplemented");
+    }
+
+    /// <summary>0.3.21 (manifest `v06.manaCostUnimplementedSymbols`, 107.3a): a mana cost holding one of these symbols.</summary>
+    private void ManaCostSymbols(JsonElement o)
+    {
+        if (!V.TryGetProperty("manaCostUnimplementedSymbols", out var syms)) return;
+        var mc = Str(o, "manaCost");
+        if (mc == null) return;
+        foreach (var sym in syms.EnumerateArray()) if (mc.Contains("{" + sym.GetString() + "}", StringComparison.Ordinal)) Bad("Unimplemented");
     }
 
     private void StaticRules(JsonElement a)
@@ -285,6 +314,8 @@ public sealed class ManifestOracle
                 {
                     string pos = Str(spec, "position")!;
                     var w = Selector(v, pos, out bool ok);
+                    // 0.3.21: a selector slot whose `implemented` list is empty is defined but not implemented (cost modifier amounts, part 2).
+                    if (ok && spec.TryGetProperty("implemented", out var simp) && simp.ValueKind == JsonValueKind.Array && simp.GetArrayLength() == 0) { Bad("Unimplemented"); break; }
                     // E1: v06.watcherSource: at triggerSource, a selector with of "permanent" and only the listed fields needs no word.
                     bool watcher = pos == "triggerSource" && Prop(v, "of", out var wof) && wof.ValueKind == JsonValueKind.String
                         && wof.GetString() == V.GetProperty("watcherSource").GetProperty("of").GetString()
