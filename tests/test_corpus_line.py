@@ -105,6 +105,23 @@ def test_real_cards_end_to_end(entries):
     assert cl.status_of("Boros Recruit", records["Boros Recruit"]) == "compiler-unsupported"
 
 
+def test_each_worker_thread_judges_with_its_own_oracle(entries, monkeypatch):
+    # ManifestOracle.check keeps its findings on the instance: a shared one lets two threads mix verdicts (C5).
+    import threading
+    seen: dict[int, set[int]] = {}
+
+    def fake(name, card, oracle, *_args):
+        seen.setdefault(id(oracle), set()).add(threading.get_ident())
+        return {"name": name}
+
+    monkeypatch.setattr(cl, "judge_card", fake)
+    cards = cl.universe_of(entries)[:200]
+    ctx = cl.load_context()
+    cl.judge_all(cards, ctx, jobs=4)
+    assert id(ctx["oracle"]) not in seen
+    assert all(len(threads) == 1 for threads in seen.values())
+
+
 def test_committed_summary_was_built_from_the_committed_inputs():
     s = json.loads(SUMMARY.read_text(encoding="utf-8"))
     assert s["inputs"] == cl.input_record(ORACLE)

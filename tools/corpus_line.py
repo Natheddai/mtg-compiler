@@ -27,6 +27,7 @@ import hashlib
 import json
 import os
 import sys
+import threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -81,9 +82,16 @@ def load_context() -> dict:
 
 
 def judge_all(cards: list[dict], ctx: dict, jobs: int) -> dict[str, dict]:
-    """name -> deck_report record. Any exception ends the run: a compiler crash is never a count (C4)."""
+    """name -> deck_report record. Any exception ends the run: a compiler crash is never a count (C4).
+
+    `ManifestOracle.check` keeps its findings on the instance, so one oracle shared by the worker threads can
+    give a card another card's verdict (C5). Each thread builds its own from the manifest."""
+    local = threading.local()
+
     def one(c: dict) -> dict:
-        return judge_card(c["name"], c, ctx["oracle"], ctx["schema"], ORACLE_STAMP, True, ctx["manifest"])
+        if not hasattr(local, "oracle"):
+            local.oracle = ManifestOracle(ctx["manifest"])
+        return judge_card(c["name"], c, local.oracle, ctx["schema"], ORACLE_STAMP, True, ctx["manifest"])
     names = [nfc(c["name"]) for c in cards]
     if len(set(names)) != len(names):
         raise ValueError("two cards share a name: records would overwrite each other")
