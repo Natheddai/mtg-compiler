@@ -1417,7 +1417,7 @@
         },
         "token": {
           "type": "boolean",
-          "description": "v0.9: true matches tokens only, false nontoken objects only (CR 111.1). Legal at position triggerSource."
+          "description": "v0.9: true matches tokens only, false nontoken objects only (CR 111.1). Legal at positions triggerSource and effectCount (engine 0.3.23: a cost modifier's counted amount)."
         },
         "anySubtypes": {
           "type": "array",
