@@ -123,8 +123,19 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
         return None, stray
     keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(oracle_text))
     card = build_card_dsl(norm, abilities, spell, modes, keywords)
+    _printed_colors(card, scry, dsl, manifest)
     _expand_targets(card, manifest)
     return card, []
+
+
+def _printed_colors(card: dict, scry: dict, dsl: str, manifest: dict | None) -> None:
+    """The card field `colors` is Scryfall's colour indicator (CR 204) and nothing else, never `colors` or
+    `color_identity`; only where the manifest declares `v06.printedColors`. Single-face cards only: the
+    caller has refused every multi-face one."""
+    since = (manifest or {}).get("v06", {}).get("printedColors", {}).get("colorsSince")
+    indicator = scry.get("color_indicator")
+    if since and indicator and dsl_at_least(dsl, since):
+        card["colors"] = list(indicator)
 
 
 def _expand_targets(card: dict, manifest: dict | None) -> None:

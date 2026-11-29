@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 178,
+  "cardsNotFullySupported": 177,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -244,6 +244,36 @@
     },
     {
       "cardsBlocked": [
+        "Celestial Armor",
+        "Dáin Ironfoot",
+        "Embercleave",
+        "Forebear's Blade",
+        "Frodo, Determined Hero",
+        "Hammer of Nazahn",
+        "Hero's Blade",
+        "Mithril Coat",
+        "Sigarda's Aid",
+        "Silver Shroud Costume",
+        "Thorin, Mountain-king"
+      ],
+      "cardsUnblocked": [
+        "Embercleave",
+        "Forebear's Blade",
+        "Mithril Coat"
+      ],
+      "id": "trigger-attach",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "attach"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "attach as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
         "Cathedral of Serra",
         "Dáin Ironfoot",
         "Goldspan Dragon",
@@ -294,35 +324,6 @@
         "until": "<event>"
       },
       "title": "return, flicker or exile-until across zones"
-    },
-    {
-      "cardsBlocked": [
-        "Celestial Armor",
-        "Dáin Ironfoot",
-        "Embercleave",
-        "Forebear's Blade",
-        "Frodo, Determined Hero",
-        "Hammer of Nazahn",
-        "Hero's Blade",
-        "Mithril Coat",
-        "Sigarda's Aid",
-        "Silver Shroud Costume",
-        "Thorin, Mountain-king"
-      ],
-      "cardsUnblocked": [
-        "Forebear's Blade",
-        "Mithril Coat"
-      ],
-      "id": "trigger-attach",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "attach"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "attach as a triggered effect"
     },
     {
       "cardsBlocked": [
@@ -423,7 +424,6 @@
         "Dragon Tempest",
         "Dragonhawk, Fate's Tempest",
         "Dáin of the Ancient Halls",
-        "Earthquake Dragon",
         "Excalibur, Sword of Eden",
         "Green Sun's Twilight",
         "Hoard-Smelter Dragon",
@@ -552,30 +552,6 @@
     },
     {
       "cardsBlocked": [
-        "Bruenor Battlehammer",
-        "Buster Sword",
-        "Dwarven Mauler",
-        "Earthquake Dragon",
-        "Embercleave",
-        "Excalibur, Sword of Eden",
-        "Forge Anew",
-        "Kíli the Resourceful",
-        "Rishkar's Expertise",
-        "The Lonely Mountain"
-      ],
-      "cardsUnblocked": [
-        "Dwarven Mauler"
-      ],
-      "id": "cost-modifiers",
-      "proposedNodeShape": {
-        "amount": "-1",
-        "applies": "<selector>",
-        "static": "modifyCost"
-      },
-      "title": "cost reductions, taxes and alternative equip costs"
-    },
-    {
-      "cardsBlocked": [
         "Colossal Majesty",
         "Dragonmaster Outcast",
         "Duergar Hedge-Mage",
@@ -596,6 +572,31 @@
         }
       },
       "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
+    },
+    {
+      "cardsBlocked": [
+        "Beast Within",
+        "Big Score",
+        "Cadric, Soul Kindler",
+        "Generous Gift",
+        "Orcrist, Goblin-cleaver",
+        "Seize the Spoils",
+        "The Lonely Mountain",
+        "Vrondiss, Rage of Ancients"
+      ],
+      "cardsUnblocked": [
+        "The Lonely Mountain"
+      ],
+      "id": "token-activated-or-spell",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "createToken",
+            "target": "<player or its controller>"
+          }
+        ]
+      },
+      "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
     },
     {
       "cardsBlocked": [
@@ -950,29 +951,6 @@
     },
     {
       "cardsBlocked": [
-        "Beast Within",
-        "Big Score",
-        "Cadric, Soul Kindler",
-        "Generous Gift",
-        "Orcrist, Goblin-cleaver",
-        "Seize the Spoils",
-        "The Lonely Mountain",
-        "Vrondiss, Rage of Ancients"
-      ],
-      "cardsUnblocked": [],
-      "id": "token-activated-or-spell",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "createToken",
-            "target": "<player or its controller>"
-          }
-        ]
-      },
-      "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
-    },
-    {
-      "cardsBlocked": [
         "Brave the Elements",
         "Druid of Purification",
         "Klauth's Will",
@@ -1009,6 +987,24 @@
         "take": "<selector>"
       },
       "title": "look at, reveal, exile or play cards from the top of a library"
+    },
+    {
+      "cardsBlocked": [
+        "Bruenor Battlehammer",
+        "Buster Sword",
+        "Excalibur, Sword of Eden",
+        "Forge Anew",
+        "Kíli the Resourceful",
+        "Rishkar's Expertise"
+      ],
+      "cardsUnblocked": [],
+      "id": "cost-modifiers",
+      "proposedNodeShape": {
+        "amount": "-1",
+        "applies": "<selector>",
+        "static": "modifyCost"
+      },
+      "title": "cost reductions, taxes and alternative equip costs"
     },
     {
       "cardsBlocked": [
@@ -1947,17 +1943,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "enrage — whenever ~ is dealt damage, you may create a N/N red and green dragon spirit creature token with \"when this token deals damage, sacrifice it.\"."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers"
-      ],
-      "cards": [
-        "Dwarven Mauler"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equip abilities you activate that target ~ cost {M} less to activate."
     },
     {
       "capabilities": [
@@ -3011,17 +2996,6 @@
     },
     {
       "capabilities": [
-        "cost-modifiers"
-      ],
-      "cards": [
-        "The Lonely Mountain"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "this ability costs {M} less to activate for each equipment you control."
-    },
-    {
-      "capabilities": [
         "once-per-turn-trigger"
       ],
       "cards": [
@@ -3031,29 +3005,6 @@
       "class": "engine-gap",
       "count": 2,
       "phrase": "this ability triggers only once each turn."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers"
-      ],
-      "cards": [
-        "Embercleave"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "this spell costs {M} less to cast for each attacking creature you control."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Earthquake Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "this spell costs {M} less to cast, where x is the total mana value of dragons you control."
     },
     {
       "capabilities": [
@@ -4801,11 +4752,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Dwarven Mauler",
-      "gap": "cost-modifiers"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Dúnedain Blade",
       "gap": "equip-restricted"
     },
@@ -4813,6 +4759,11 @@
       "alsoNeedsCompilerWork": false,
       "card": "Eerie Interlude",
       "gap": "zone-return"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Embercleave",
+      "gap": "trigger-attach"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -4963,6 +4914,11 @@
       "alsoNeedsCompilerWork": false,
       "card": "Swords to Plowshares",
       "gap": "variable-amounts"
+    },
+    {
+      "alsoNeedsCompilerWork": true,
+      "card": "The Lonely Mountain",
+      "gap": "token-activated-or-spell"
     },
     {
       "alsoNeedsCompilerWork": false,

@@ -1136,9 +1136,6 @@
    "token-rich",
    "trigger-events"
   ],
-  "equip abilities you activate that target ~ cost {M} less to activate.": [
-   "cost-modifiers"
-  ],
   "equip commander {M}.": [
    "equip-restricted"
   ],
@@ -1450,18 +1447,8 @@
    "dice",
    "rules-effects"
   ],
-  "this ability costs {M} less to activate for each equipment you control.": [
-   "cost-modifiers"
-  ],
   "this ability triggers only once each turn.": [
    "once-per-turn-trigger"
-  ],
-  "this spell costs {M} less to cast for each attacking creature you control.": [
-   "cost-modifiers"
-  ],
-  "this spell costs {M} less to cast, where x is the total mana value of dragons you control.": [
-   "cost-modifiers",
-   "variable-amounts"
   ],
   "this spell costs {M} less to cast, where x is the total mana value of historic permanents you control.": [
    "cost-modifiers",

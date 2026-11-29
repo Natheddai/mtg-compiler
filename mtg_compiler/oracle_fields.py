@@ -15,7 +15,7 @@ kept in the fetched data, never written into the DSL.
 from __future__ import annotations
 
 CARD_FIELDS: tuple[str, ...] = (
-    "card_faces", "cmc", "color_identity", "edhrec_rank", "game_changer", "games", "id", "keywords", "layout",
+    "card_faces", "cmc", "color_identity", "color_indicator", "edhrec_rank", "game_changer", "games", "id", "keywords", "layout",
     "legalities", "loyalty", "mana_cost", "name", "object", "oracle_id", "oracle_text",
     "power", "set", "set_type", "toughness", "type_line",
 )

@@ -186,10 +186,10 @@ def test_two_self_modifiers_are_never_merged():
 # ------------------------------------------------------------------ named refusals (read in full, manifest can't say it)
 
 @pytest.mark.parametrize("text,construct", [
-    ("This spell costs {1} less to cast for each artifact you control.", "cost_modifier_counted"),
+    ("This spell costs {1} less to cast for each creature in your party.", "cost_modifier_counted"),
     ("Strive — This spell costs {2}{G} more to cast for each target beyond the first.", "cost_modifier_counted"),
-    ("This ability costs {1} less to activate for each legendary creature you control.", "cost_modifier_activated"),
-    ("Equip abilities you activate cost {1} less to activate.", "cost_modifier_activated"),
+    ("This ability costs {1} less to activate if you control a Wizard.", "cost_modifier_activated"),
+    ("Boast abilities you activate cost {1} less to activate.", "cost_modifier_activated"),
     ("Activated abilities of creatures you control cost {2} less to activate.", "cost_modifier_activated"),
     ("This effect can't reduce the mana in that cost to less than one mana.", "cost_modifier_floor"),
     ("This effect can't reduce the amount of mana this spell costs by more than {5}.", "cost_modifier_floor"),
