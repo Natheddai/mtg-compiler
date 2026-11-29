@@ -21,7 +21,7 @@ IRREGULAR: dict[str, str] = {
     "Fish": "Fish", "Jellyfish": "Jellyfish", "Starfish": "Starfish", "Aurochs": "Aurochs", "Elk": "Elk",
     "Sheep": "Sheep", "Merfolk": "Merfolk", "Treefolk": "Treefolk", "Moonfolk": "Moonfolk", "Kithkin": "Kithkin",
     "Eldrazi": "Eldrazi", "Thalakos": "Thalakos", "Astartes": "Astartes", "Custodes": "Custodes",
-    "Caribou": "Caribou", "Bison": "Bison",
+    "Caribou": "Caribou", "Bison": "Bison", "Equipment": "Equipment",
     # regular, but the ending is one the "+s" rule does not trust
     "Nymph": "Nymphs", "Wraith": "Wraiths", "Slith": "Sliths", "Serf": "Serfs",
     "Lhurgoyf": "Lhurgoyfs", "Hippo": "Hippos", "Armadillo": "Armadillos", "Kangaroo": "Kangaroos",

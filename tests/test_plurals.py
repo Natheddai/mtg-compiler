@@ -102,3 +102,10 @@ def test_removing_a_subtype_from_the_manifest_removes_its_plural():
     m = copy.deepcopy(MANIFEST)
     m["v06"]["subtypes"].remove("Dwarf")
     assert pb._watcher("whenever one or more dwarves you control attack, draw a card", m) is None
+
+
+def test_equipment_is_its_own_plural():                      # finding 2 of 563b1c0
+    assert plurals.plural_of("Equipment") == "Equipment"
+    table = plurals.build_table(SUBTYPES)
+    assert plurals.singular_of("Equipment", table) == "Equipment"
+    assert plurals.singular_of("Equipments", table) is None
