@@ -1076,9 +1076,6 @@
   "destroy target permanent.": [
    "destroy-nonCreature"
   ],
-  "dragon spells you cast cost {M} less to cast.": [
-   "cost-modifiers"
-  ],
   "dragons — whenever a creature you control leaves the battlefield, ~ deals N damage to any target.": [
    "damage-targets",
    "modal"
@@ -1115,12 +1112,6 @@
   "each creature you control gets +N/+N for each equipment attached to it.": [
    "static-counted",
    "static-subtype-or-filter"
-  ],
-  "each spell costs {M} more to cast except during its controller's turn.": [
-   "cost-modifiers"
-  ],
-  "each spell you cast that's red or green costs {M} less to cast.": [
-   "cost-modifiers"
   ],
   "each vehicle you control gets +N/+N as long as it's a creature.": [
    "static-conditional",
@@ -1822,9 +1813,6 @@
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"
-  ],
-  "white spells you cast cost {M} less to cast.": [
-   "cost-modifiers"
   ],
   "you gain N life for each permanent destroyed this way.": [
    "variable-amounts"

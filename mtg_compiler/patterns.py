@@ -15,6 +15,7 @@ from collections import Counter
 from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
+from .cost_modifiers import REGEX as COST_MODIFIER_REGEX, build_cost_modifier
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -545,7 +546,22 @@ PATTERNS: list[dict] = [
         "samples": ["Soul Warden", "Corpse Knight", "Impact Tremors"],
         "since": "0.9",
     },
+    {
+        "id": "P053_cost_modifier",
+        "description": "<spells> cost {M} more|less to cast[ except during its controller's turn] -> a costModifier"
+                       " ability; This spell costs {M} more|less to cast -> the card field costModifier (0.16; engine"
+                       " 0.3.21, ruling fb9e670). Grammar and named refusals in `cost_modifiers.py`; everything is"
+                       " gated on the manifest's costModifiers, the selector fields on position costAffected.",
+        "regex": COST_MODIFIER_REGEX,
+        "kind": "static",
+        "samples": ["Pearl Medallion", "Defense Grid", "Thalia, Guardian of Thraben"],
+        "since": "0.16",
+    },
 ]
+
+# The marker a P053 self modifier ("This spell costs ...") travels under in the abilities list; the card
+# assembly (`pipeline.build_card_dsl`) moves it to the card field `costModifier`.
+SELF_COST_MODIFIER = "_selfCostModifier"
 
 # Missing-construct detectors: schema has NO node for these -> unparseable.
 MISSING_PATTERNS: list[dict] = [
@@ -1229,6 +1245,16 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         return {"ability": {"kind": "triggered",
                             "trigger": {"on": "entersBattlefield", "source": {"self": True}},
                             "effects": [effect]}}
+    if pid == "P053_cost_modifier":
+        built = build_cost_modifier(m)
+        if built is None:
+            return {}
+        if isinstance(built, Refused):
+            return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
+                                "proposedNodeShape": {"note": built.reason}}}
+        if "self" in built:
+            return {"ability": {SELF_COST_MODIFIER: built["self"]}}
+        return {"ability": built["ability"]}
     if pid == "P052_watcher_enters":
         built = build_watcher_enters(m)
         if built is None:
@@ -1336,6 +1362,9 @@ def parse_sentences(
             residue.append(s)
             continue
         if "ability" in frag:
+            if SELF_COST_MODIFIER in frag["ability"] and any(SELF_COST_MODIFIER in a for a in abilities):
+                residue.append(s)                  # a card has one self cost modifier field: never merge two (C4)
+                continue
             abilities.append(frag["ability"])
         elif "abilities" in frag:
             # A single sentence producing more than one ability atomically

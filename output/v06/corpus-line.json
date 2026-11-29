@@ -2,9 +2,9 @@
   "byStatus": {
     "checker-fail": 2,
     "checker-unsupported": 0,
-    "compiler-unsupported": 197,
-    "fully-supported": 1404,
-    "residue": 31040
+    "compiler-unsupported": 207,
+    "fully-supported": 1444,
+    "residue": 30990
   },
   "checkerRejections": [
     {
@@ -38,15 +38,15 @@
   },
   "line": {
     "all": [
-      1404,
+      1444,
       32643
     ],
     "own": [
-      37,
+      42,
       220
     ],
     "precon": [
-      50,
+      56,
       652
     ]
   },

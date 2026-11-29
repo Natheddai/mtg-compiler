@@ -49,6 +49,8 @@ Working rules a future slice must obey when touching any recogniser, ranking or 
 
 **Subtype plurals (ruling 2026-11-25).** `mtg_compiler/plurals.py`: "+s" where the ending is safe, an explicit `IRREGULAR` list (every key a manifest subtype, each tested), nothing else. The round-trip renders only the table's plural and the batch parser accepts only it ("Dwarfs" is not recognised). A subtype with no plural is the named blocker `trigger:watcher subtypes plural`; add it to `IRREGULAR` with a test, never guess.
 
+**Cost modifiers (0.3.21, ruling fb9e670).** `mtg_compiler/cost_modifiers.py` (P053) reads "<spells> cost {M} more/less to cast" as a `costModifier` ability and "This spell costs {M} more/less to cast" as the card field `costModifier`; the self modifier travels through the abilities list under the marker `_selfCostModifier` and `pipeline.build_card_dsl` moves it to the card (a second one on a card stays residue). Everything is gated on the manifest's `costModifiers` and the `costAffected` positions. "your turn" is the modifier's controller's turn and the manifest's `turn` is the caster's, so it is read only for "spells you cast" and for the card's own spell. Refused by name: counted amounts, abilities, the "can't reduce ... to less than" floor, "costs N mana", a coloured reduction, any other condition, a field that is not a `costAffected` field. A sentence with a bare X is claimed first by M01 (`variable_x`).
+
 ### Module notes (moved from README)
 
 - `patterns.py`: each pattern is data with tests (C8); a pattern carries the

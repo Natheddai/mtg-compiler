@@ -1,41 +1,7 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 183,
+  "cardsNotFullySupported": 178,
   "engineGaps": [
-    {
-      "cardsBlocked": [
-        "Bruenor Battlehammer",
-        "Buster Sword",
-        "Defense Grid",
-        "Dragonlord's Servant",
-        "Dragonspeaker Shaman",
-        "Dwarven Mauler",
-        "Earthquake Dragon",
-        "Embercleave",
-        "Excalibur, Sword of Eden",
-        "Forge Anew",
-        "Goblin Anarchomancer",
-        "Kíli the Resourceful",
-        "Pearl Medallion",
-        "Rishkar's Expertise",
-        "The Lonely Mountain"
-      ],
-      "cardsUnblocked": [
-        "Defense Grid",
-        "Dragonlord's Servant",
-        "Dragonspeaker Shaman",
-        "Dwarven Mauler",
-        "Goblin Anarchomancer",
-        "Pearl Medallion"
-      ],
-      "id": "cost-modifiers",
-      "proposedNodeShape": {
-        "amount": "-1",
-        "applies": "<selector>",
-        "static": "modifyCost"
-      },
-      "title": "cost reductions, taxes and alternative equip costs"
-    },
     {
       "cardsBlocked": [
         "Authority of the Consuls",
@@ -583,6 +549,30 @@
         "kind": "activated"
       },
       "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
+    },
+    {
+      "cardsBlocked": [
+        "Bruenor Battlehammer",
+        "Buster Sword",
+        "Dwarven Mauler",
+        "Earthquake Dragon",
+        "Embercleave",
+        "Excalibur, Sword of Eden",
+        "Forge Anew",
+        "Kíli the Resourceful",
+        "Rishkar's Expertise",
+        "The Lonely Mountain"
+      ],
+      "cardsUnblocked": [
+        "Dwarven Mauler"
+      ],
+      "id": "cost-modifiers",
+      "proposedNodeShape": {
+        "amount": "-1",
+        "applies": "<selector>",
+        "static": "modifyCost"
+      },
+      "title": "cost reductions, taxes and alternative equip costs"
     },
     {
       "cardsBlocked": [
@@ -1771,18 +1761,6 @@
     },
     {
       "capabilities": [
-        "cost-modifiers"
-      ],
-      "cards": [
-        "Dragonlord's Servant",
-        "Dragonspeaker Shaman"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "dragon spells you cast cost {M} less to cast."
-    },
-    {
-      "capabilities": [
         "damage-targets",
         "modal"
       ],
@@ -1897,28 +1875,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "each creature you control gets +N/+N for each equipment attached to it."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers"
-      ],
-      "cards": [
-        "Defense Grid"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "each spell costs {M} more to cast except during its controller's turn."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers"
-      ],
-      "cards": [
-        "Goblin Anarchomancer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "each spell you cast that's red or green costs {M} less to cast."
     },
     {
       "capabilities": [
@@ -4159,17 +4115,6 @@
     },
     {
       "capabilities": [
-        "cost-modifiers"
-      ],
-      "cards": [
-        "Pearl Medallion"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "white spells you cast cost {M} less to cast."
-    },
-    {
-      "capabilities": [
         "variable-amounts"
       ],
       "cards": [
@@ -4856,21 +4801,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Defense Grid",
-      "gap": "cost-modifiers"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Dragonlord's Servant",
-      "gap": "cost-modifiers"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Dragonspeaker Shaman",
-      "gap": "cost-modifiers"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Dwarven Mauler",
       "gap": "cost-modifiers"
     },
@@ -4931,11 +4861,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Goblin Anarchomancer",
-      "gap": "cost-modifiers"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Gold Pan",
       "gap": "token-in-trigger"
     },
@@ -4988,11 +4913,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Path of Mettle // Metzali, Tower of Triumph",
       "gap": "multi-face"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Pearl Medallion",
-      "gap": "cost-modifiers"
     },
     {
       "alsoNeedsCompilerWork": false,
