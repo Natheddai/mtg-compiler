@@ -415,6 +415,8 @@ def _signed(n):
 
 def render_ability(a: dict) -> str:
     k = a.get("kind")
+    if k == "costModifier":
+        return _render_cost_ability(a)
     if k == "keyword":
         return str(a.get("keyword", "")).replace("_", " ")
     if k == "ward":
@@ -465,10 +467,106 @@ def render_ability(a: dict) -> str:
         if "activateIf" in a:
             tail.append(f"activate only if {render_condition(a['activateIf'])}")
         text = ", ".join(costs) + ": " + ", then ".join(render_effect(e) for e in a.get("effects", []))
+        if "costModifier" in a:
+            tail.insert(0, render_cost_modifier("this ability", a["costModifier"], "activate"))
         return text + ("" if not tail else ". " + ". ".join(tail))
     if k == "spell":
         return render_spell(a)
     raise Unrenderable(f"ability kind {k!r}")
+
+
+_TURN_WORDS = {None: "", "any": "", "casterTurn": " during the caster's turn",
+               "notCasterTurn": " except during the caster's turn"}
+
+
+def render_cost_modifier(subject: str, m: dict, what: str, verb: str = "costs") -> str:
+    """One row for all three places a cost modifier lives: the ability kind, the card field `costModifier`
+    and an activated ability's own field."""
+    for f in m:
+        if f not in ("kind", "appliesTo", "direction", "amount", "turn", "affected", "keywordAbility", "targeting"):
+            raise Unrenderable(f"cost modifier field {f!r}")
+    amount, direction, turn = m.get("amount", {}), m.get("direction"), m.get("turn")
+    if direction not in ("increase", "reduce") or turn not in _TURN_WORDS:
+        raise Unrenderable(f"cost modifier {direction!r} {turn!r}")
+    word = "more" if direction == "increase" else "less"
+    if "totalManaValue" in amount:
+        mana, count = "{X}", f", where X is the total mana value of {render_selector(amount['totalManaValue'])}"
+    else:
+        mana = amount.get("mana", "")
+        count = f" for each {render_selector(amount['per'])}" if "per" in amount else ""
+    return f"{subject} {verb} {mana} {word} to {what}{_TURN_WORDS[turn]}{count}"
+
+
+def _render_cost_ability(a: dict) -> str:
+    affected = dict(a.get("affected", {}))
+    who = affected.pop("controller", None)
+    if a.get("appliesTo") == "activated":
+        if affected != {"of": "permanent"} or who != "you":
+            raise Unrenderable("activated cost modifier on another source")
+        subject = (f"{a['keywordAbility']} " if "keywordAbility" in a else "") + "abilities you activate"
+        if "targeting" in a:
+            subject += f" that target {render_selector(a['targeting'])}"
+        return render_cost_modifier(subject, a, "activate", "cost")
+    if a.get("appliesTo") != "spell" or "targeting" in a or "keywordAbility" in a:
+        raise Unrenderable("cost modifier appliesTo")
+    words = render_selector(affected)
+    if who:
+        words += " you cast" if who == "you" else " your opponents cast"
+    return render_cost_modifier(words, a, "cast", "cost")
+
+
+def _cost_keys(m: dict) -> set[str]:
+    """What a modifier says that the general selector inventory cannot: direction, mana, count, colours,
+    turn, whose spells or abilities."""
+    amount = m.get("amount", {})
+    keys = {f"cost:{m.get('direction')}"}
+    keys.add("cost:total" if "totalManaValue" in amount else f"cost:{amount.get('mana')}")
+    if "per" in amount:
+        keys.add("cost:per")
+    if m.get("turn") in ("casterTurn", "notCasterTurn"):
+        keys.add(f"cost:{m['turn']}")
+    affected = m.get("affected") or {}
+    keys |= {f"cost:colour:{c}" for c in affected.get("colors", []) + affected.get("anyColors", [])}
+    if "affected" in m and affected.get("controller"):
+        keys.add(f"cost:by:{affected['controller']}")
+    if "keywordAbility" in m:
+        keys.add(f"kw:{m['keywordAbility']}")
+    if "targeting" in m:
+        keys.add("target")
+    return keys
+
+
+_COST_SENTENCE = re.compile(r"[^.:]*?\bcosts? ((?:\{[^}]+\})+) (more|less) to (?:cast|activate)\b[^.]*")
+
+
+def _oracle_cost_keys(low: str) -> tuple[set[str], str]:
+    """(cost keys, the text with "you cast" / "you activate" / "your opponents cast" of cost sentences taken
+    out, so the general inventory does not read them again)."""
+    keys: set[str] = set()
+    out = low
+    for m in _COST_SENTENCE.finditer(low):
+        sentence = m.group(0)
+        mana, word = m.group(1).upper(), m.group(2)
+        keys.add(f"cost:{'increase' if word == 'more' else 'reduce'}")
+        keys.add("cost:total" if "total mana value of" in sentence else f"cost:{mana}")
+        if " for each " in sentence:
+            keys.add("cost:per")
+        if re.search(r"except during (?:its controller|the caster)'s turn|during (?:turns other than yours|"
+                     r"an opponent's turn)", sentence):
+            keys.add("cost:notCasterTurn")
+        elif re.search(r"during (?:your|the caster's) turn", sentence):
+            keys.add("cost:casterTurn")
+        subject = sentence[:m.start(1) - m.start()]
+        keys |= {f"cost:colour:{c}" for c, w in _COLOR_WORD.items() if re.search(rf"\b{w}\b", subject)}
+        if re.search(r"\bequip abilities\b", subject):
+            keys.add("kw:equip")                  # `keywordAbility`; "equip" is not in the manifest's keywords
+        cleaned = sentence
+        for phrase, who in ((" your opponents cast", "opponent"), (" you cast", "you"), (" you activate", "you")):
+            if phrase in subject:
+                keys.add(f"cost:by:{who}")
+                cleaned = cleaned.replace(phrase, " ")
+        out = out.replace(sentence, cleaned)
+    return keys, out
 
 
 def render_spell(sp: dict) -> str:
@@ -480,6 +578,17 @@ def render_spell(sp: dict) -> str:
 def _walk_keys(o, keys: set[str]) -> None:
     """Qualifiers carried anywhere in an ability/spell body."""
     if isinstance(o, dict):
+        if "direction" in o and isinstance(o.get("amount"), dict):
+            keys.update(_cost_keys(o))
+            # `affected.controller` is "you cast" / "you activate", not "you control": keyed by _cost_keys
+            for name in ("affected", "targeting"):
+                sel = o.get(name)
+                if isinstance(sel, dict):
+                    keys.update(selector_keys({k: v for k, v in sel.items() if k != "controller" or name == "targeting"}))
+            for sel in (o["amount"].get("per"), o["amount"].get("totalManaValue")):
+                if isinstance(sel, dict):
+                    keys.update(selector_keys(sel))
+            return
         node = o.get("node")
         if o.get("oneOrMore") is True:
             keys.add("oneormore")
@@ -572,8 +681,8 @@ _STAT_EQ_RE = re.compile(r"\bwith (power|toughness|mana value) (\d+)\b(?! or)")
 
 def oracle_keys(text: str, vocab: Vocabulary) -> set[str]:
     """Qualifier inventory of already-cleaned oracle text (one line or the whole card)."""
-    keys: set[str] = set()
     low = text.lower()
+    keys, low = _oracle_cost_keys(low)
     if re.search(r"\b(another|other)\b", low):
         keys.add("another")
     if re.search(r"\byou control\b", low):
@@ -627,6 +736,8 @@ def oracle_keys(text: str, vocab: Vocabulary) -> set[str]:
 
 
 def _is_keyword_line(line: str, vocab: Vocabulary) -> bool:
+    if re.search(r"\babilities\b", line.lower()):              # "Equip abilities you activate cost ..."
+        return False
     parts = [p.strip().lower() for p in line.split(",") if p.strip()]
     words = [k.replace("cant_", "can't ").replace("_", " ") for k in vocab.keywords]
     return bool(parts) and all(any(p == w or p.startswith(w + " ") for w in words) for p in parts)
@@ -684,6 +795,15 @@ def roundtrip(card: dict, oracle_text: str, vocab: Vocabulary, type_line: str = 
     kw_render_nums = _numbers(", ".join(keyword_units))
     for n in sorted(kw_nums - kw_render_nums):
         hard.append(f"number {n}: keyword line only")
+
+    if isinstance(card.get("costModifier"), dict):
+        try:
+            own = render_cost_modifier("this spell", card["costModifier"], "cast")
+        except Unrenderable as e:
+            return {"rendered": rendered, "hard": [f"unrenderable {e}"], "soft": [], "perCardFallback": False}
+        at = next((i for i, ln in enumerate(body_lines) if "this spell cost" in ln.lower()), len(units))
+        units.insert(min(at, len(units)), (own, card["costModifier"], "card costModifier"))
+        rendered = "\n".join(([", ".join(keyword_units)] if keyword_units else []) + [r for r, _, _ in units])
 
     grouped = _group_units(body_lines, units)
     fallback = grouped is None or bool(card.get("spell") and card.get("abilities") and len(units) > 1)

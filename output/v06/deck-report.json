@@ -934,15 +934,23 @@
       "strippedCostText": []
     },
     "Dwarven Mauler": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.17",
+        "engine": "0.3.22",
+        "results": [
+          {
+            "card": "dwarven_mauler",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dwarven Mauler",
-      "residue": [
-        "Equip abilities you activate that target this creature cost {2} less to activate."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dwarven Mine": {
@@ -1089,7 +1097,6 @@
       "fullySupported": false,
       "name": "Earthquake Dragon",
       "residue": [
-        "This spell costs {X} less to cast, where X is the total mana value of Dragons you control.",
         "{2}{G}, Sacrifice a land: Return this card from your graveyard to your hand."
       ],
       "strippedCostText": []
@@ -1127,7 +1134,6 @@
       "fullySupported": false,
       "name": "Embercleave",
       "residue": [
-        "This spell costs {1} less to cast for each attacking creature you control.",
         "When ~ enters, attach it to target creature you control."
       ],
       "strippedCostText": []
@@ -2753,7 +2759,6 @@
       "residue": [
         "This land enters tapped unless you control an Equipment.",
         "{4}{R}, {T}: Create a 2/2 red Dwarf creature token.",
-        "This ability costs {1} less to activate for each Equipment you control.",
         "Activate only as a sorcery."
       ],
       "strippedCostText": [
@@ -3131,7 +3136,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 13,
+      "fullySupported": 14,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",

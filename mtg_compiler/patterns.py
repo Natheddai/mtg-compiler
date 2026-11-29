@@ -551,7 +551,8 @@ PATTERNS: list[dict] = [
         "description": "<spells> cost {M} more|less to cast[ except during its controller's turn] -> a costModifier"
                        " ability; This spell costs {M} more|less to cast -> the card field costModifier (0.16; engine"
                        " 0.3.21, ruling fb9e670). Grammar and named refusals in `cost_modifiers.py`; everything is"
-                       " gated on the manifest's costModifiers, the selector fields on position costAffected.",
+                       " gated on the manifest's costModifiers, the selector fields on position costAffected. 0.17 adds"
+                       " counted amounts, the activated ability's own costModifier and appliesTo activated.",
         "regex": COST_MODIFIER_REGEX,
         "kind": "static",
         "samples": ["Pearl Medallion", "Defense Grid", "Thalia, Guardian of Thraben"],
@@ -569,6 +570,10 @@ MISSING_PATTERNS: list[dict] = [
         "id": "M01_x_cost",
         "regex": r"\bX\b",
         "construct": "variable_x",
+        # From 0.17 this one form goes on to P053 (ruling f2076dc item 3); every other bare X stays here.
+        "except": r"\A(?:(?!\bX\b)[^.])*?\bcosts? \{X\} less to cast, where X is the total mana value of "
+                  r"(?:(?!\bX\b)[^.,])+\.\Z",
+        "exceptSince": "0.17",
         "proposedNodeShape": {
             "param": "xAmount",
             "params": {"x": "integer-or-variable"},
@@ -729,6 +734,9 @@ def match_missing(sentence: str, dsl: str = "0.1") -> dict | None:
         if "until" in pat and dsl_at_least(dsl, pat["until"]):
             continue                     # the engine has the node from this DSL minor on
         rx = pat["regex02"] if "regex02" in pat and dsl_at_least(dsl, "0.2") else pat["regex"]
+        if "except" in pat and dsl_at_least(dsl, pat["exceptSince"]) \
+                and re.search(pat["except"], sentence.strip(), re.IGNORECASE):
+            continue
         if re.search(rx, sentence, re.IGNORECASE):
             return {
                 "construct": pat["construct"],
@@ -1246,12 +1254,14 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
                             "trigger": {"on": "entersBattlefield", "source": {"self": True}},
                             "effects": [effect]}}
     if pid == "P053_cost_modifier":
-        built = build_cost_modifier(m)
+        built = build_cost_modifier(m, dsl=dsl)
         if built is None:
             return {}
         if isinstance(built, Refused):
             return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
                                 "proposedNodeShape": {"note": built.reason}}}
+        if "abilityCost" in built:               # belongs to the activated ability before it on its line
+            return {"abilityCost": built["abilityCost"]}
         if "self" in built:
             return {"ability": {SELF_COST_MODIFIER: built["self"]}}
         return {"ability": built["ability"]}
@@ -1325,6 +1335,7 @@ def match_pattern(sentence: str, dsl: str = "0.1") -> tuple[dict | None, dict | 
 def parse_sentences(
     sentences: list[str],
     dsl: str = "0.1",
+    ability_costs: dict[str, list[dict | None]] | None = None,
 ) -> tuple[list[dict], dict | None, list[str], list[dict]]:
     """Parse normalised sentences into DSL fragments.
 
@@ -1340,8 +1351,10 @@ def parse_sentences(
     residue: list[str] = []
     missing: list[dict] = []
     modal_hit = False
+    queued = {k: list(v) for k, v in (ability_costs or {}).items()}
 
     for s in sentences:
+        own_cost = queued[s].pop(0) if queued.get(s) else None
         miss = match_missing(s, dsl)
         if miss:
             missing.append(miss)
@@ -1365,7 +1378,13 @@ def parse_sentences(
             if SELF_COST_MODIFIER in frag["ability"] and any(SELF_COST_MODIFIER in a for a in abilities):
                 residue.append(s)                  # a card has one self cost modifier field: never merge two (C4)
                 continue
+            if own_cost is not None:
+                frag["ability"]["costModifier"] = own_cost
             abilities.append(frag["ability"])
+        elif "abilityCost" in frag:                # no activated ability before it on its line
+            missing.append({"construct": "cost_modifier_activated", "oraclePhrase": s.strip(),
+                            "proposedNodeShape": {"note": "no activated ability on its line to belong to"}})
+            residue.append(s)
         elif "abilities" in frag:
             # A single sentence producing more than one ability atomically
             # (e.g. "Equipped creature gets +N/+M and has <keyword>.") --
@@ -1475,6 +1494,41 @@ def _merge_bound_residue(marked: list[tuple[str, bool]], parsed: list[str]) -> l
     return out
 
 
+def _bind_ability_costs(marked: list[tuple[str, bool]], dsl: str) \
+        -> tuple[list[tuple[str, bool]], dict[str, list[dict | None]]]:
+    """"This ability costs {1} less to activate ..." belongs to the activated ability before it on its line
+    (P053). -> (the sentences with each consumed cost sentence removed, {host sentence: its modifier per
+    occurrence}). It is consumed when the host parses to one activated ability (the modifier goes on it) or
+    when the host is residue, which keeps the card out whole (C4). Any other host leaves it as residue; so
+    does a second one."""
+    consumed: set[int] = set()
+    hosts: dict[str, list[dict | None]] = {}
+    host: int | None = None
+    done = False
+    for i, (sentence, bound) in enumerate(marked):
+        if not bound:
+            host, done = i, False
+            hosts.setdefault(sentence, []).append(None)
+            continue
+        if host is None or done or match_missing(sentence, dsl):
+            continue
+        pat, m = match_pattern(sentence, dsl)
+        if pat is None or pat["id"] != "P053_cost_modifier":
+            continue
+        cost = build_from_match(pat["id"], m, sentence, dsl).get("abilityCost")
+        text = marked[host][0]
+        if cost is None or ":" not in re.sub(r'"[^"]*"', "", text):
+            continue
+        abilities, spell, residue, _missing = parse_sentences([text], dsl)
+        if residue == [text]:
+            consumed.add(i)
+        elif not residue and spell is None and len(abilities) == 1 and abilities[0].get("kind") == "activated":
+            consumed.add(i)
+            hosts[text][-1] = cost
+        done = i in consumed
+    return [x for i, x in enumerate(marked) if i not in consumed], hosts
+
+
 def parse_text(
     oracle_text: str,
     dsl: str = "0.1",
@@ -1490,8 +1544,9 @@ def parse_text(
 
     marked = mark_after_activated(oracle_text)
     sentences = [s for s, _ in marked]
+    marked, ability_costs = _bind_ability_costs(marked, dsl)
     keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound])
-    abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl)
+    abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs)
     # A sentence bound to an activated ability on its line is not parsed alone: no pattern joins it to
     # that ability, so it is residue (C4).
     residue = _merge_bound_residue(marked, residue)
