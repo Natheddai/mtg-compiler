@@ -59,6 +59,13 @@ def build_card_dsl(
         card["text"] = face0["oracle_text_raw"] or face0["oracle_text"]
     if keywords:
         card["keywords"] = keywords
+    # P053's self cost modifier ("This spell costs {2} less to cast") is a card field, not an ability.
+    own = [a["_selfCostModifier"] for a in abilities if "_selfCostModifier" in a]
+    abilities = [a for a in abilities if "_selfCostModifier" not in a]
+    if len(own) > 1:
+        raise ValueError("more than one self cost modifier: parse_sentences keeps at most one")
+    if own:
+        card["costModifier"] = own[0]
     if abilities:
         card["abilities"] = abilities
     if spell is not None:

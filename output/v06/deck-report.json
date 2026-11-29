@@ -731,15 +731,23 @@
       "strippedCostText": []
     },
     "Defense Grid": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.16",
+        "engine": "0.3.21",
+        "results": [
+          {
+            "card": "defense_grid",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Defense Grid",
-      "residue": [
-        "Each spell costs {3} more to cast except during its controller's turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Depala, Pilot Exemplar": {
@@ -824,15 +832,23 @@
       "strippedCostText": []
     },
     "Dragonlord's Servant": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.16",
+        "engine": "0.3.21",
+        "results": [
+          {
+            "card": "dragonlord_s_servant",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dragonlord's Servant",
-      "residue": [
-        "Dragon spells you cast cost {1} less to cast."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dragonmaster Outcast": {
@@ -848,15 +864,23 @@
       "strippedCostText": []
     },
     "Dragonspeaker Shaman": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.16",
+        "engine": "0.3.21",
+        "results": [
+          {
+            "card": "dragonspeaker_shaman",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dragonspeaker Shaman",
-      "residue": [
-        "Dragon spells you cast cost {2} less to cast."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Druid of Purification": {
@@ -1422,15 +1446,23 @@
       "strippedCostText": []
     },
     "Goblin Anarchomancer": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.16",
+        "engine": "0.3.21",
+        "results": [
+          {
+            "card": "goblin_anarchomancer",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Goblin Anarchomancer",
-      "residue": [
-        "Each spell you cast that's red or green costs {1} less to cast."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Gods Willing": {
@@ -2090,15 +2122,23 @@
       "strippedCostText": []
     },
     "Pearl Medallion": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.16",
+        "engine": "0.3.21",
+        "results": [
+          {
+            "card": "pearl_medallion",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Pearl Medallion",
-      "residue": [
-        "White spells you cast cost {1} less to cast."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Plateau": {
@@ -3176,7 +3216,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 12,
+      "fullySupported": 14,
       "names": [
         "Ancient Den",
         "Apostle's Blessing",
@@ -3258,7 +3298,7 @@
       "total": 76
     },
     "vrondiss": {
-      "fullySupported": 13,
+      "fullySupported": 16,
       "names": [
         "Anger",
         "Arcane Signet",

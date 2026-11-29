@@ -316,6 +316,16 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         # A trigger on another permanent dying is not this pattern's event.
         "Whenever another creature you control dies, you gain 1 life.",
     ],
+    "P053_cost_modifier": [
+        # A cost that is paid, not changed: no "more/less to cast".
+        "As an additional cost to cast this spell, sacrifice a creature.",
+        "You may pay {2} rather than pay this spell's mana cost.",
+        # A spell the card makes uncounterable or gives a keyword; no cost word at all.
+        "Creature spells you cast can't be countered.",
+        "Each instant and sorcery spell you cast has convoke.",
+        # "less than three mana" with no fixed cost it becomes.
+        "Counter target spell with mana value 3 or less.",
+    ],
 }
 
 
