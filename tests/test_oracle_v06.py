@@ -226,6 +226,10 @@ SUPPORTED += [
     {"id": "w5", "oracleId": "o-w5", "name": "W5", "types": ["Sorcery"],
      "spell": {"targets": "none", "effects": [{"node": "damage", "amount": 1,
                                                 "target": sel("target", "you")}]}},
+    # spellTriples[loseLife/eachPlayer/none]: the random corpus regenerated at 0.3.22 no longer draws it.
+    {"id": "w6", "oracleId": "o-w6", "name": "W6", "types": ["Sorcery"],
+     "spell": {"targets": "none", "effects": [{"node": "loseLife", "amount": 1,
+                                                "target": sel("target", "eachPlayer")}]}},
     creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
               "effects": [{"node": "loseLife", "amount": 1, "target": sel("target", "eachPlayer")}]}),
     creature(activated([{"cost": "tap"}], {"node": "loseLife", "amount": 1, "target": sel("target", "eachOpponent")})),
@@ -561,7 +565,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.16"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.17"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

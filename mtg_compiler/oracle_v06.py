@@ -344,6 +344,7 @@ class ManifestOracle:
             if _prop(c, k) is not _MISSING:
                 self._bad("Unimplemented")
         self._mana_cost_symbols(c)
+        self._printed_colors(c)
         # 0.3.21: the card's self cost modifier (manifest `v06.selfCostModifier`), from its `since`.
         scs = _prop(self.V, "selfCostModifier")
         scm = _prop(c, "costModifier")
@@ -374,6 +375,27 @@ class ManifestOracle:
                 self._body(sp, "spell")
         self._mana_cost(c)
         self._adventure(c, types or [])
+
+    def _printed_colors(self, c) -> None:
+        """0.3.22 (C# Card, manifest `v06.printedColors.colorsSince`): the colour indicator `colors` is an array
+        of strings (Structure), non-empty with no colour twice (Parameter), each a colour (Vocabulary)."""
+        spec = _prop(self.V, "printedColors")
+        if spec is _MISSING:
+            return
+        since = _prop(spec, "colorsSince")
+        ci = _prop(c, "colors")
+        if since is _MISSING or ci is _MISSING or not dsl_at_least(self.dsl, str(since)):
+            return
+        if _kind(ci) != "Array" or any(not isinstance(x, str) for x in ci):
+            self._bad("Structure")
+            return
+        if len(ci) == 0:
+            self._bad("Parameter")
+        for x in ci:
+            if x not in ("B", "G", "R", "U", "W"):
+                self._bad("Vocabulary")
+        if len(set(ci)) != len(ci):
+            self._bad("Parameter")
 
     def _mana_cost(self, obj) -> None:
         """Divergence from the C# reference, ruling COMPILER-2026-11-27-b0e43da item 3b (O-14): the reference
@@ -602,15 +624,46 @@ class ManifestOracle:
             self._static_rules(obj)
         if kind == "costModifier":
             self._cost_modifier_rules(obj)
+        # 0.3.22 (manifest `v06.costModifier.abilitySelfSince`): an activated ability's own cost modifier
+        # follows the same rules.
+        own = _prop(obj, "costModifier")
+        if kind == "activated" and _kind(own) == "Object":
+            spec = _prop(self.V, "costModifier")
+            since = _prop(spec, "abilitySelfSince") if spec is not _MISSING else _MISSING
+            if since is not _MISSING and dsl_at_least(self.dsl, str(since)):
+                self._cost_modifier_rules(own)
+
+    def _counted_amount_rules(self, amount, spec) -> None:
+        """0.3.22 (C# CostModifierRules, manifest `countFields`, `countOf`): a counted amount is {mana, per} or
+        {totalManaValue} (else Parameter); its selector's `of` must be `countOf` and its fields among
+        `countFields` (any other known selector field is Unimplemented)."""
+        count_fields = _prop(spec, "countFields")
+        if _kind(amount) != "Object" or count_fields is _MISSING:
+            return
+        per, total = _prop(amount, "per"), _prop(amount, "totalManaValue")
+        if total is not _MISSING and (per is not _MISSING or _prop(amount, "mana") is not _MISSING):
+            self._bad("Parameter")
+        known = _get(_get(self.V, "selector"), "fields")
+        for sel in (per, total):
+            if _kind(sel) != "Object":
+                continue
+            if _str(sel, "of") != _str(spec, "countOf"):
+                self._bad("Unimplemented")
+            for name in sel:
+                if not _has(count_fields, name) and name in known:
+                    self._bad("Unimplemented")
 
     def _cost_modifier_rules(self, a) -> None:
         """0.3.21 (C# CostModifierRules, manifest `v06.costModifier.reductionGenericOnly`): a reduction whose
         mana amount has a coloured or colorless symbol is Unimplemented. Only for a well-formed amount
         (the pattern `v06.manaPattern`)."""
         spec = _prop(self.V, "costModifier")
-        if spec is _MISSING or not _flag(spec, "reductionGenericOnly"):
+        if spec is _MISSING:
             return
         am = _prop(a, "amount")
+        self._counted_amount_rules(am, spec)
+        if not _flag(spec, "reductionGenericOnly"):
+            return
         if _str(a, "direction") != "reduce" or _kind(am) != "Object":
             return
         m = _str(am, "mana")
