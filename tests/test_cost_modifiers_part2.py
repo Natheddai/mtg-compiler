@@ -375,3 +375,10 @@ def test_a_translation_with_the_wrong_modifier_is_still_a_hard_mismatch(text, wr
     card, _ = compile_card(scry, DSL, MANIFEST)
     wrong(card)
     assert roundtrip(card, text, Vocabulary(MANIFEST), scry["type_line"])["hard"]
+
+
+def test_a_total_mana_value_of_equipment():                   # the plural "Equipment" (ruling 563b1c0 item 3)
+    got = _build("This spell costs {X} less to cast, where X is the total mana value of Equipment you control.")
+    assert isinstance(got, dict), got
+    assert got["self"]["amount"] == {"totalManaValue": {"of": "permanent", "controller": "you",
+                                                        "subtypes": ["Equipment"]}}
