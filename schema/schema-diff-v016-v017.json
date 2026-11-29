@@ -1,0 +1,22 @@
+{
+  "oldVersion": "0.16",
+  "newVersion": "0.17",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/abilityV06/oneOf/4/properties/keywordAbility/enum: \u002Bequip",
+    "enum #/$defs/card/properties/colors/items/enum: \u002BB",
+    "enum #/$defs/card/properties/colors/items/enum: \u002BG",
+    "enum #/$defs/card/properties/colors/items/enum: \u002BR",
+    "enum #/$defs/card/properties/colors/items/enum: \u002BU",
+    "enum #/$defs/card/properties/colors/items/enum: \u002BW",
+    "property #/$defs/abilityV06/oneOf/1: \u002BcostModifier",
+    "property #/$defs/abilityV06/oneOf/4: \u002BkeywordAbility",
+    "property #/$defs/abilityV06/oneOf/4: \u002Btargeting",
+    "property #/$defs/card: \u002Bcolors",
+    "property #/$defs/selector: \u002Battacking"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

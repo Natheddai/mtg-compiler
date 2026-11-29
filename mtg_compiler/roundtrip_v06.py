@@ -44,7 +44,7 @@ def _numbers(text: str) -> set[str]:
 
 SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quantity", "other", "supertypes",
                    "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone", "token",
-                   "anyTypes", "anySubtypes", "name", "colors", "anyColors")
+                   "anyTypes", "anySubtypes", "name", "colors", "anyColors", "attacking")
 _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
@@ -112,6 +112,8 @@ def render_selector(s: dict, plural: bool = False) -> str:
         words.append("token" if s["token"] else "nontoken")
     words += [x.lower() for x in s.get("supertypes", [])]
     words += [x for x in s.get("state", [])]
+    if s.get("attacking"):                                           # 0.17, effectCount position
+        words.append("attacking")
     words += [f"non{x.lower()}" for x in s.get("notTypes", [])]
     words += [f"non-{x}" for x in s.get("notSubtypes", [])]
     if s.get("colors") or s.get("anyColors"):                        # 0.16, costAffected position: "white spells"
@@ -179,6 +181,8 @@ def selector_keys(s: dict) -> set[str]:
     for st in s.get("state", []):
         if st in ("tapped", "untapped"):
             keys.add(st)
+    if s.get("attacking"):
+        keys.add("attacking")
     if (s.get("quantity") or {}).get("kind") == "upTo":
         keys.add("upto")
     for st in s.get("stats", []):
@@ -597,6 +601,8 @@ def oracle_keys(text: str, vocab: Vocabulary) -> set[str]:
     for st in ("tapped", "untapped"):
         if re.search(rf"\b{st}\b", low):
             keys.add(st)
+    if re.search(r"\battacking\b", low):
+        keys.add("attacking")
     if "up to" in low:
         keys.add("upto")
     if re.search(r"\bwhenever one or more\b", low):

@@ -115,6 +115,18 @@ public sealed class ManifestOracle
             if (scm.ValueKind != JsonValueKind.Object) Bad("Structure");
             else { Fields(scm, scs.GetProperty("fields"), "costModifier", null, scm, null); CostModifierRules(scm); }
         }
+        // 0.3.22 (manifest `v06.printedColors.colorsSince`): the colour indicator `colors`: an array of strings (Structure), non-empty
+        // and no colour twice (Parameter), each a colour (Vocabulary).
+        if (V.TryGetProperty("printedColors", out var pcs) && Prop(pcs, "colorsSince", out var pcv) && int.Parse(pcv.GetString()!.Split('.')[1]) <= minor && Prop(c, "colors", out var ci))
+        {
+            if (ci.ValueKind != JsonValueKind.Array || ci.EnumerateArray().Any(x => x.ValueKind != JsonValueKind.String)) Bad("Structure");
+            else
+            {
+                if (ci.GetArrayLength() == 0) Bad("Parameter");
+                foreach (var x in ci.EnumerateArray()) if (!new[] { "B", "G", "R", "U", "W" }.Contains(x.GetString()!)) Bad("Vocabulary");
+                if (ci.EnumerateArray().Select(x => x.ToString()).Distinct().Count() != ci.GetArrayLength()) Bad("Parameter");
+            }
+        }
         Constraints("card", c);
         int wards = 0;
         if (Prop(c, "abilities", out var abs))
@@ -185,13 +197,32 @@ public sealed class ManifestOracle
         Constraints("ability", obj);
         if (kind == "static") StaticRules(obj);
         if (kind == "costModifier") CostModifierRules(obj);
+        // 0.3.22 (manifest `v06.costModifier.abilitySelfSince`): an activated ability's own cost modifier follows the same rules.
+        if (kind == "activated" && Prop(obj, "costModifier", out var acm) && acm.ValueKind == JsonValueKind.Object
+            && V.TryGetProperty("costModifier", out var cms) && Prop(cms, "abilitySelfSince", out var asn) && int.Parse(asn.GetString()!.Split('.')[1]) <= minor)
+            CostModifierRules(acm);
     }
 
     /// <summary>0.3.21 (manifest `v06.costModifier.reductionGenericOnly`): a reduction whose mana amount has a coloured or colorless
     /// symbol is Unimplemented. Only for a well-formed amount (the pattern `v06.manaPattern`).</summary>
     private void CostModifierRules(JsonElement a)
     {
-        if (!V.TryGetProperty("costModifier", out var spec) || !Flag(spec, "reductionGenericOnly")) return;
+        if (!V.TryGetProperty("costModifier", out var spec)) return;
+        // 0.3.22 (manifest `countFields`, `countOf`): a counted amount is {mana, per} or {totalManaValue} (else Parameter); its
+        // selector's `of` must be `countOf` and its fields among `countFields` (other known selector fields Unimplemented).
+        if (Prop(a, "amount", out var amt) && amt.ValueKind == JsonValueKind.Object && Prop(spec, "countFields", out var cf))
+        {
+            bool per = Prop(amt, "per", out var pe), tmv = Prop(amt, "totalManaValue", out var te);
+            if (tmv && (per || Prop(amt, "mana", out _))) Bad("Parameter");
+            var known = V.GetProperty("selector").GetProperty("fields");
+            foreach (var (on, sel) in new[] { (per, pe), (tmv, te) })
+            {
+                if (!on || sel.ValueKind != JsonValueKind.Object) continue;
+                if (Str(sel, "of") != Str(spec, "countOf")) Bad("Unimplemented");
+                foreach (var p in sel.EnumerateObject()) if (!Has(cf, p.Name) && known.TryGetProperty(p.Name, out _)) Bad("Unimplemented");
+            }
+        }
+        if (!Flag(spec, "reductionGenericOnly")) return;
         if (Str(a, "direction") != "reduce" || !Prop(a, "amount", out var am) || am.ValueKind != JsonValueKind.Object) return;
         var m = Str(am, "mana");
         if (m == null || !System.Text.RegularExpressions.Regex.IsMatch(m, V.GetProperty("manaPattern").GetString()!)) return;
