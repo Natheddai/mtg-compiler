@@ -26,6 +26,7 @@ Part two (ruling f2076dc, engine 0.3.22, DSL 0.17):
     counted:   ... cost[s] <mana> (more|less) to cast for each <permanent>.          amount {mana, per}
                ... cost[s] {X} less to cast, where X is the total mana value of <permanents>.  {totalManaValue}
     <permanent>: [other] [attacking | non<type> | non-<subtype> | supertype | type | subtype]... <noun>
+               (<noun>: a type, a subtype, "permanent", or "token" -- the `token` field, ruling 563b1c0)
                ( you control | your opponents control | an opponent controls | on the battlefield ); the ending
                may be left off only for attackers. Fields: the manifest's `countFields` at `effectCount`.
     This ability costs <mana> less to activate[ for each <permanent>].     the ability's own `costModifier`
@@ -180,6 +181,12 @@ def parse_permanents(phrase: str, manifest: dict, *, plural: bool) -> tuple[dict
         sel["other"], words = True, words[1:]
     if not words:
         return None
+    if words[-1].lower() == ("tokens" if plural else "token"):  # "creature token": the noun is the `token` field
+        sel["token"], noun = True, ()
+    else:
+        noun = _noun(words[-1], types, subs, plural)
+    if noun is None:
+        return None
     for w in words[:-1]:
         if w.lower() == "attacking":
             read = ("attacking", True)
@@ -198,9 +205,6 @@ def parse_permanents(phrase: str, manifest: dict, *, plural: bool) -> tuple[dict
             return None
         else:
             sel.setdefault(field, []).append(value)
-    noun = _noun(words[-1], types, subs, plural)
-    if noun is None:
-        return None
     if noun:
         if noun[1] in sel.get(noun[0], []):
             return None

@@ -128,6 +128,48 @@ def test_a_counted_static_modifier():
     assert got["ability"]["affected"] == {"of": "spell", "controller": "you", "types": ["Creature"]}
 
 
+# ------------------------------------------------------------------ "token" as the counted noun (ruling 563b1c0 item 2)
+
+@pytest.mark.parametrize("phrase,per", [
+    ("creature token you control", {"controller": "you", "types": ["Creature"], "token": True}),
+    ("token you control", {"controller": "you", "token": True}),
+    ("Treasure token you control", {"controller": "you", "subtypes": ["Treasure"], "token": True}),
+    ("other creature token you control", {"controller": "you", "other": True, "types": ["Creature"], "token": True}),
+    ("creature token on the battlefield", {"types": ["Creature"], "token": True}),
+])
+def test_a_count_of_tokens(phrase, per):
+    got = _build(f"This spell costs {{1}} less to cast for each {phrase}.")
+    assert got == {"self": {"direction": "reduce", "amount": {"mana": "{1}", "per": {"of": "permanent", **per}}}}, got
+
+
+def test_a_total_mana_value_of_tokens():
+    got = _build("This spell costs {X} less to cast, where X is the total mana value of creature tokens you control.")
+    assert got["self"]["amount"] == {"totalManaValue": {"of": "permanent", "controller": "you",
+                                                        "types": ["Creature"], "token": True}}
+
+
+def test_a_token_count_card_compiles_and_the_engine_loads_it():
+    scry = _probe("This spell costs {1} less to cast for each creature token you control.", "Creature — Bird",
+                  "{5}{W}", power="2", toughness="2")
+    card, residue = compile_card(scry, DSL, MANIFEST)
+    assert residue == [] and card["costModifier"]["amount"]["per"]["token"] is True
+    _supported(scry)
+
+
+def test_a_manifest_without_the_token_count_position_refuses_it():
+    man = json.loads(json.dumps(MANIFEST))
+    man["v06"]["selector"]["fields"]["token"]["positions"].remove("effectCount")
+    text = "This spell costs {1} less to cast for each creature token you control."
+    got = build_cost_modifier(re.match(REGEX, text, re.IGNORECASE), man, DSL)
+    assert isinstance(got, Refused) and got.construct == "cost_modifier_counted", got
+
+
+def test_a_target_that_is_a_token_is_still_refused():
+    # `token` has no `costTargets` position: reading the noun must not let it through there.
+    got = _build("Equip abilities you activate that target a creature token cost {1} less to activate.")
+    assert isinstance(got, Refused) and got.construct == "cost_modifier_activated", got
+
+
 @pytest.mark.parametrize("text", [
     "This spell costs {1} less to cast for each creature card in your graveyard.",
     "This spell costs {1} less to cast for each creature in your party.",
@@ -135,7 +177,9 @@ def test_a_counted_static_modifier():
     "This spell costs {1} less to cast for each creature you control with a +1/+1 counter on it.",
     "This spell costs {1} less to cast for each artifact and enchantment you control.",
     "This spell costs {1} less to cast for each red permanent you control.",
-    "This spell costs {1} less to cast for each creature token you control.",
+    "This spell costs {1} less to cast for each token token you control.",
+    "This spell costs {1} less to cast for each nontoken creature token you control.",
+    "This spell costs {1} less to cast for each creature token.",
     "This spell costs {1} less to cast for each creature.",
     "This spell costs {1} less to cast for each Dragons you control.",
     "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control.",
