@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import perchance_batch as pb  # noqa: E402
-import unlock_ranking as ur  # noqa: E402
+import ranking_blockers as ur  # noqa: E402
 from mtg_compiler import plurals  # noqa: E402
 from mtg_compiler.roundtrip_v06 import Unrenderable, render_ability, render_selector  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402

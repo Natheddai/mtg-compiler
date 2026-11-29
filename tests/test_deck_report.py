@@ -1,6 +1,6 @@
 """tools/deck_report.py: real compiler + engine-checker numbers (R-5, ruling 2026-11-27-574f06c).
 
-Unlike tools/unlock_ranking.py's wording heuristic, this tool actually compiles each deck card
+Unlike a wording heuristic, this tool actually compiles each deck card
 (patterns.parse_text) and judges it with the compiler's own ManifestOracle, then -- only once the
 compiler itself believes the card is supported -- runs the real engine checker. These tests cover the
 parts that need no .NET runtime (compile/judge logic) unconditionally; the checker-dependent parts use
@@ -109,8 +109,8 @@ def test_judge_card_reports_a_missing_oracle_entry_without_crashing():
     assert rec["fullySupported"] is False
 
 
-def test_build_report_denominators_match_unlock_ranking_s(tmp_path):
-    # Same denominators as tools/unlock_ranking.py: distinct non-basic names per deck.
+def test_build_report_denominators_are_the_distinct_non_basic_names(tmp_path):
+    # The deck denominators: distinct non-basic names per deck.
     decks = list(load_decks(ROOT / "data" / "decks"))
     for d in decks:
         want = sorted(n for n in d.names if not is_basic(n))

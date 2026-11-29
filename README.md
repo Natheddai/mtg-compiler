@@ -25,7 +25,7 @@ data/           sample_bulk.json, decks/ and decks-precon/ (deck lists), oracle/
                 translations/ (intake input)
 overrides/      hand-corrected DSL by oracleId, read by intake
 tools/          deck_report.py (the compile path + engine checker on the decks),
-                corpus_line.py (every Commander-legal card), unlock_ranking.py,
+                corpus_line.py (every Commander-legal card),
                 blocker_triage.py, perchance_*.py, fetch_oracle.py (the only network
                 code; run by the user), engine-checkcard/ (vendored), prepush.sh
 output/v06/     committed reports (byte-stability, C5) and the intake store
@@ -38,7 +38,6 @@ tests/          pytest, offline
 ```bash
 python -m pytest | tail -n 1
 python tools/deck_report.py       # -> output/v06/deck-report.md + .json
-python tools/unlock_ranking.py    # -> output/v06/unlock-ranking.md
 python tools/blocker_triage.py    # -> output/v06/blocker-triage.md + .json
 python tools/corpus_line.py       # -> output/v06/corpus-line.md + .json (a few minutes)
 python -m mtg_compiler.cli --help # intake of external translations (docs/V06_INTAKE.md)
