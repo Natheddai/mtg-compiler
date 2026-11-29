@@ -140,8 +140,8 @@ def test_the_since_of_a_selector_field_is_read_from_the_manifest():
     assert verdict(card("dies", {**ANOTHER_YOURS, "token": False}), m, dsl="0.8") == (True, None)
 
 
-def test_token_is_only_a_triggerSource_field():
-    assert V["selector"]["fields"]["token"]["positions"] == ["triggerSource"]
+def test_token_is_a_triggerSource_and_effectCount_field():
+    assert V["selector"]["fields"]["token"]["positions"] == ["triggerSource", "effectCount"]
     target = {"of": "permanent", "token": False}
     c = {"id": "t", "oracleId": "o-t", "name": "T", "types": ["Sorcery"],
          "spell": {"effects": [{"node": "destroy", "target": target}]}}
