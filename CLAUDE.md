@@ -31,7 +31,7 @@ apt-get update -qq && apt-get install -y -qq dotnet-sdk-8.0 >/dev/null
 # if package restore is blocked: dotnet restore --source <empty dir>
 python -m pytest | tail -n 1            # all tests, offline; addopts has -q, a second -q hides the summary
 python tools/deck_report.py             # the decks: compiler + engine checker -> output/v06/deck-report.*
-python tools/unlock_ranking.py && python tools/blocker_triage.py
+python tools/blocker_triage.py
 python tools/corpus_line.py             # every Commander-legal card -> output/v06/corpus-line.* (a few minutes)
 python -m mtg_compiler.cli --help       # intake of external translations
 ```

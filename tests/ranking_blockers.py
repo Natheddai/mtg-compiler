@@ -1,19 +1,9 @@
-"""HEURISTIC, for picking what to build next -- not ground truth (R-5, ruling 2026-11-27-574f06c,
-item 5). Which missing engine concepts block the most cards of the user's decks.
+"""Test helper: names what the wording recognisers of ``tools/perchance_batch.py`` cannot say about one card.
 
-    python tools/unlock_ranking.py        # -> output/v06/unlock-ranking.md
-
-This tool never calls the compiler: it matches oracle wording against the pinned manifest's own
-vocabulary (``perchance_batch``'s template matching), so its "covered" count can disagree with what
-the compiler actually does, in either direction. For the real deck numbers -- each card compiled
-through the v0.6 path and judged by the compiler's own ``ManifestOracle`` plus the engine's own
-vendored checker -- see ``tools/deck_report.py`` / ``output/v06/deck-report.md``. Use this tool only
-to decide which missing concept to build next; don't spend effort teaching it new shapes.
-
-For every non-basic card of the decks the tool derives its *blockers*: machine keys for
-everything in the card that the pinned manifest (``capabilities-<engine>.json``, C3) cannot
-express. A card with no blockers is fully covered, by the same rules as
-``tools/perchance_batch.py`` (``test_blockers_agree_with_the_batch_coverage`` pins that).
+This was ``tools/unlock_ranking.py``. Its report was retired (ruling 563b1c0 item 4): it never called the
+compiler, so it could disagree with ``output/v06/deck-report.md``; ``output/v06/blocker-triage.md`` is built from
+that report and replaces it. ``blockers`` stays here only because it pins the ``perchance_batch`` recognisers
+(``test_blockers_agree_with_the_batch_coverage``). No tool or committed output reads it.
 
 Keys:
     type:<Word>          card type or supertype the manifest does not list
@@ -32,29 +22,14 @@ Keys:
     cost:<kind>          cost kind the manifest does not list ("tap", "mana") or the template of one
     unparsed:<template>  a sentence no pattern recognises: card name -> ~, numbers -> N,
                          mana symbols -> {M}, lower-cased
-
-The greedy curve repeatedly adds the blocker that fully unlocks the most still-blocked cards
-(ties: more cards still needing it, then the key), so a step can unlock 0 cards when it only
-brings the next one closer. Offline (C1).
 """
 
 from __future__ import annotations
 
-import argparse
-import json
 import re
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-import perchance_batch as pb  # noqa: E402
-from mtg_compiler.corpus import is_basic  # noqa: E402
-from mtg_compiler.decks import load_decks  # noqa: E402
-from mtg_compiler.roundtrip_v06 import Vocabulary  # noqa: E402
-from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
+import perchance_batch as pb  # the importing test puts tools/ on sys.path
+from mtg_compiler.roundtrip_v06 import Vocabulary
 
 _NUMBER_WORDS = "two|three|four|five|six|seven|eight|nine|ten"
 
@@ -233,151 +208,3 @@ def blockers(text: str, name: str, type_line: str, manifest: dict, keywords=()) 
         else:
             out |= _effect_blockers(spell_sentences, "spell", manifest, name) or {"unparsed:" + template(" ".join(spell_sentences), name)}
     return frozenset(out)
-
-
-# ------------------------------------------------------------------ the curve
-
-def greedy(cards: dict[str, frozenset], steps: int = 30) -> list[dict]:
-    """``cards``: card -> blockers (only blocked cards). Each step adds the blocker that fully
-    unlocks the most remaining cards; returns {blocker, unlocked: [cards], cumulative}."""
-    remaining = {n: set(b) for n, b in cards.items() if b}
-    chosen: set[str] = set()
-    out: list[dict] = []
-    total = 0
-    for _ in range(steps):
-        if not remaining:
-            break
-        counts: dict[str, int] = {}
-        for b in remaining.values():
-            for k in b:
-                counts[k] = counts.get(k, 0) + 1
-
-        def gain(k):
-            return sum(1 for b in remaining.values() if b - chosen <= {k})
-
-        best = min(counts, key=lambda k: (-gain(k), -counts[k], k))
-        chosen.add(best)
-        unlocked = sorted(n for n, b in remaining.items() if b <= chosen)
-        for n in unlocked:
-            del remaining[n]
-        total += len(unlocked)
-        out.append({"blocker": best, "unlocked": unlocked, "cumulative": total})
-    return out
-
-
-def raw_counts(cards: dict[str, frozenset]) -> list[tuple[str, list[str]]]:
-    by: dict[str, list[str]] = {}
-    for n, b in sorted(cards.items()):
-        for k in b:
-            by.setdefault(k, []).append(n)
-    return sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0]))
-
-
-def one_away(cards: dict[str, frozenset]) -> list[tuple[str, list[str]]]:
-    """Cards with exactly one blocker, grouped by that blocker: [(blocker, sorted card names)], biggest group first,
-    ties by blocker key. Covered cards and cards with two or more blockers are not listed."""
-    by: dict[str, list[str]] = {}
-    for n, b in cards.items():
-        if len(b) == 1:
-            by.setdefault(next(iter(b)), []).append(n)
-    return sorted(((k, sorted(v)) for k, v in by.items()), key=lambda kv: (-len(kv[1]), kv[0]))
-
-
-# ------------------------------------------------------------------ the decks
-
-def deck_cards(decks_dir, oracle_paths, manifest: dict) -> tuple[dict[str, frozenset], dict[str, list[str]]]:
-    """({card name: blockers} for every non-basic card, {deck slug: [card names]})."""
-    by_name: dict[str, dict] = {}
-    for p in oracle_paths:
-        doc = json.loads(Path(p).read_text(encoding="utf-8"))
-        for c in (doc.get("data", doc) if isinstance(doc, dict) else doc):
-            by_name.setdefault(c.get("name", ""), c)
-    cards: dict[str, frozenset] = {}
-    decks: dict[str, list[str]] = {}
-    for d in sorted(load_decks(decks_dir), key=lambda d: d.slug):
-        names = sorted(n for n in d.names if not is_basic(n))
-        decks[d.slug] = names
-        for n in names:
-            if n in cards:
-                continue
-            c = by_name.get(n)
-            if c is None:
-                cards[n] = frozenset({"oracle:missing"})
-                continue
-            faces = c.get("card_faces")
-            text = c.get("oracle_text") if c.get("oracle_text") is not None else "\n".join(f.get("oracle_text", "") for f in faces or [])
-            type_line = c.get("type_line") or " // ".join(f.get("type_line", "") for f in faces or [])
-            if faces and " // " not in type_line:
-                type_line += " // "
-            cards[n] = blockers(text, n, type_line, manifest, c.get("keywords", []))
-    return cards, decks
-
-
-def render(cards, decks, manifest_name: str, top: int = 10, raw_top: int = 20) -> str:
-    blocked = {n: b for n, b in cards.items() if b}
-    curve = greedy(blocked, top)
-    lines = [f"# Unlock ranking: which missing concepts block the most deck cards",
-             "",
-             "**Heuristic, for picking what to build next -- not ground truth (R-5).** This tool "
-             "matches oracle wording against the manifest's vocabulary; it never calls the compiler, "
-             "so its numbers can disagree with what the compiler actually does. For the real deck "
-             "numbers (compiler + engine checker), see `output/v06/deck-report.md`.",
-             "",
-             f"Manifest `{manifest_name}` (engine {ENGINE_VERSION}). Generated by `tools/unlock_ranking.py`; "
-             "do not edit. Basic lands are left out.",
-             "",
-             f"{len(cards) - len(blocked)} of {len(cards)} distinct cards are fully covered; {len(blocked)} are blocked.",
-             "",
-             "## Deck split (covered / total, basic lands excluded)",
-             "",
-             "| deck | covered | total |", "|---|---:|---:|"]
-    for slug, names in decks.items():
-        lines.append(f"| {slug} | {sum(not cards[n] for n in names)} | {len(names)} |")
-    covered = sorted(n for n, b in cards.items() if not b)
-    lines += ["", f"## Fully covered cards ({len(covered)})", "",
-              ", ".join(covered) if covered else "none"]
-    lines += ["", f"## Greedy unlock curve (top {top})", "",
-              "Each step adds the blocker that fully unlocks the most still-blocked cards. A step that "
-              "unlocks 0 only brings later cards closer.", "",
-              "| rank | blocker | unlocked | cumulative | examples |", "|---:|---|---:|---:|---|"]
-    for i, s in enumerate(curve, 1):
-        lines.append(f"| {i} | `{s['blocker']}` | {len(s['unlocked'])} | {s['cumulative']} | "
-                     f"{', '.join(s['unlocked'][:3])} |")
-    left = len(blocked) - (curve[-1]["cumulative"] if curve else 0)
-    lines += ["", f"After {len(curve)} steps {left} blocked cards are still blocked.", "",
-              f"## Top {raw_top} blockers by raw count (cards needing each)", "",
-              "| rank | blocker | cards | examples |", "|---:|---|---:|---|"]
-    for i, (k, ns) in enumerate(raw_counts(blocked)[:raw_top], 1):
-        lines.append(f"| {i} | `{k}` | {len(ns)} | {', '.join(ns[:3])} |")
-    near = one_away(cards)
-    lines += ["", f"## One blocker away ({sum(len(v) for _, v in near)} cards)", "",
-              "Cards with exactly one blocker, grouped by it: fixing that one thing makes the card fully covered.", "",
-              "| blocker | cards | names |", "|---|---:|---|"]
-    for k, ns in near:
-        lines.append(f"| `{k}` | {len(ns)} | {', '.join(ns)} |")
-    return "\n".join(lines) + "\n"
-
-
-def build_arg_parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--decks", default="data/decks")
-    ap.add_argument("--oracle", nargs="+", default=["data/oracle/corpus-oracle.json"])
-    ap.add_argument("--capabilities", default=f"capabilities-{ENGINE_VERSION}.json")
-    ap.add_argument("--top", type=int, default=10, help="steps of the greedy curve to show")
-    ap.add_argument("--out", default="output/v06/unlock-ranking.md")
-    return ap
-
-
-def main(argv=None) -> int:
-    args = build_arg_parser().parse_args(argv)
-    manifest = json.loads(Path(args.capabilities).read_text(encoding="utf-8"))
-    cards, decks = deck_cards(args.decks, args.oracle, manifest)
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render(cards, decks, Path(args.capabilities).name, args.top), encoding="utf-8")
-    print(f"{len(cards)} cards, {sum(not b for b in cards.values())} covered -> {out}")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

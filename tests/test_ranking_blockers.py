@@ -1,7 +1,6 @@
-"""tools/unlock_ranking.py: blocker keys, the greedy unlock curve and the committed report."""
+"""tests/ranking_blockers.py: blocker keys, which pin the perchance_batch recognisers."""
 
 import copy
-import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -10,10 +9,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-_spec = importlib.util.spec_from_file_location("unlock_ranking", ROOT / "tools" / "unlock_ranking.py")
-ur = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(ur)
 import perchance_batch as pb  # noqa: E402
+import ranking_blockers as ur  # noqa: E402
+from mtg_compiler.corpus import is_basic  # noqa: E402
+from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
@@ -102,16 +101,25 @@ def test_template_replaces_name_numbers_and_mana_symbols():
 # ------------------------------------------------------------------ agreement with the batch selector
 
 def _deck_rows():
+    """({card name: blockers} for every distinct non-basic card of the decks, {name: oracle entry})."""
     doc = json.loads(Path(ORACLE[0]).read_text(encoding="utf-8"))
     by = {}
     for c in (doc.get("data", doc) if isinstance(doc, dict) else doc):
         by.setdefault(c["name"], c)
-    cards, decks = ur.deck_cards(DECKS, ORACLE, MANIFEST)
-    return cards, decks, by
+    cards = {}
+    for name in sorted({n for d in load_decks(DECKS) for n in d.names if not is_basic(n)}):
+        c = by[name]
+        faces = c.get("card_faces")
+        text = c.get("oracle_text") if c.get("oracle_text") is not None else "\n".join(f.get("oracle_text", "") for f in faces or [])
+        type_line = c.get("type_line") or " // ".join(f.get("type_line", "") for f in faces or [])
+        if faces and " // " not in type_line:
+            type_line += " // "
+        cards[name] = ur.blockers(text, name, type_line, MANIFEST, c.get("keywords", []))
+    return cards, by
 
 
 def test_blockers_agree_with_the_batch_coverage_on_every_single_face_deck_card():
-    cards, _, by = _deck_rows()
+    cards, by = _deck_rows()
     checked = 0
     for name, blk in cards.items():
         c = by[name]
@@ -121,72 +129,6 @@ def test_blockers_agree_with_the_batch_coverage_on_every_single_face_deck_card()
         assert (cv == n and pb.types_ok(c["type_line"], MANIFEST)) == (not blk), (name, sorted(blk))
         checked += 1
     assert checked > 150
-
-
-# ------------------------------------------------------------------ the greedy curve
-
-def test_greedy_picks_the_blocker_that_fully_unlocks_the_most_cards_each_step():
-    cards = {"A": frozenset({"x"}), "B": frozenset({"x"}), "C": frozenset({"y"}),
-             "D": frozenset({"x", "y"}), "E": frozenset({"z", "w"})}
-    steps = ur.greedy(cards)
-    assert [s["blocker"] for s in steps] == ["x", "y", "w", "z"]
-    assert [s["unlocked"] for s in steps] == [["A", "B"], ["C", "D"], [], ["E"]]
-    assert [s["cumulative"] for s in steps] == [2, 4, 4, 5]
-
-
-def test_greedy_prefers_fully_unlocking_over_the_most_common_blocker_and_stops_at_the_limit():
-    cards = {"A": frozenset({"common", "p"}), "B": frozenset({"common", "q"}), "C": frozenset({"common", "r"}),
-             "D": frozenset({"solo"})}
-    assert [s["blocker"] for s in ur.greedy(cards, 1)] == ["solo"]          # unlocks 1; "common" alone unlocks 0
-    assert len(ur.greedy(cards, 2)) == 2
-
-
-def test_raw_counts_orders_by_number_of_cards_then_key():
-    cards = {"A": frozenset({"x", "y"}), "B": frozenset({"x"}), "C": frozenset({"z"})}
-    assert [(k, len(v)) for k, v in ur.raw_counts(cards)] == [("x", 2), ("y", 1), ("z", 1)]
-
-
-def test_one_away_groups_the_cards_with_exactly_one_blocker_by_that_blocker():
-    cards = {"A": frozenset({"x"}), "B": frozenset({"x"}), "C": frozenset({"x", "y"}), "D": frozenset(),
-             "E": frozenset({"y"}), "F": frozenset({"z"})}
-    assert ur.one_away(cards) == [("x", ["A", "B"]), ("y", ["E"]), ("z", ["F"])]
-    assert ur.one_away({"C": frozenset({"x", "y"}), "D": frozenset()}) == []          # two blockers and covered: neither
-    assert ur.one_away({"b": frozenset({"k"}), "a": frozenset({"k"}), "c": frozenset({"j"}), "d": frozenset({"j"})}) == \
-        [("j", ["c", "d"]), ("k", ["a", "b"])]                                         # equal sizes: by key, names sorted
-
-
-def test_the_report_lists_one_blocker_away_cards_by_blocker():
-    cards = {"A": frozenset({"x"}), "B": frozenset({"x"}), "C": frozenset({"x", "y"}), "D": frozenset()}
-    text = ur.render(cards, {"deck": ["A", "B", "C", "D"]}, "x.json")
-    sec = text.split("## One blocker away")[1]
-    assert "2 cards" in sec.splitlines()[0] and "| `x` | 2 | A, B |" in sec
-    assert "C" not in sec.split("| `x` | 2 | A, B |")[1]
-
-
-# ------------------------------------------------------------------ the committed report
-
-def test_the_committed_report_is_what_the_tool_writes_now(tmp_path):
-    out = tmp_path / "r.md"
-    assert ur.main(["--decks", DECKS, "--oracle", *ORACLE, "--capabilities", str(ROOT / f"capabilities-{ENGINE_VERSION}.json"),
-                    "--out", str(out)]) == 0
-    assert out.read_text(encoding="utf-8") == (ROOT / "output" / "v06" / "unlock-ranking.md").read_text(encoding="utf-8")
-
-
-def test_the_report_has_the_curve_the_raw_table_and_the_deck_split():
-    text = (ROOT / "output" / "v06" / "unlock-ranking.md").read_text(encoding="utf-8")
-    assert text.count("\n| ") and "## Greedy unlock curve (top 10)" in text
-    curve = text.split("## Greedy unlock curve")[1].split("## Top 20")[0]
-    assert sum(1 for ln in curve.splitlines() if ln.startswith("| ") and ln.split("|")[1].strip().isdigit()) == 10
-    raw = text.split("## Top 20")[1].split("## One blocker away")[0]
-    assert sum(1 for ln in raw.splitlines() if ln.startswith("| ") and ln.split("|")[1].strip().isdigit()) == 20
-    for slug in ("dain", "frodo", "vrondiss"):
-        assert f"| {slug} |" in text
-
-
-def test_the_report_is_deterministic():
-    cards, decks, _ = _deck_rows()
-    a = ur.render(cards, decks, "x.json")
-    assert a == ur.render(dict(reversed(list(cards.items()))), decks, "x.json")
 
 
 # ------------------------------------------------------------------ engine 0.3.5 (AE): equip and host statics
@@ -271,12 +213,6 @@ def test_host_static_negatives_stay_blocked(line):
 
 def test_a_host_static_is_not_a_blocker_on_a_card_with_an_unlisted_type():
     assert b("Equipped creature gets +2/+2.", "Planeswalker") == {"type:Planeswalker"}
-
-
-def test_the_report_names_every_fully_covered_card():
-    cards = {"A": frozenset(), "B": frozenset({"x"}), "C": frozenset()}
-    text = ur.render(cards, {"d": ["A", "B", "C"]}, "m.json")
-    assert "## Fully covered cards (2)\n\nA, C\n" in text
 
 
 # ------------------------------------------------------------------ sacrifice-self cost and "any color"

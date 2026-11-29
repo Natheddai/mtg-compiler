@@ -37,7 +37,7 @@ Any stage that cannot read or support a card leaves it not fully supported, with
 ## C5 — Deterministic, byte-stable output.
 Sorted keys, indent 2, trailing newline. Re-running on the same inputs gives an empty `git diff output/`.
 
-**Tests:** `tests/test_invariants.py::test_two_deck_report_runs_are_byte_identical` and `::test_corpus_summary_does_not_depend_on_record_order`; `tests/test_golden_v06.py::test_golden_has_no_delta`; the committed-matches-fresh tests (`tests/test_blocker_triage.py::test_committed_outputs_match_a_fresh_run`, `tests/test_unlock_ranking.py::test_the_committed_report_is_what_the_tool_writes_now`, `tests/test_corpus_line.py::test_committed_summary_was_built_from_the_committed_inputs`); `tests/test_hardening.py::test_ci_fails_on_untracked_or_modified_output`. Enforced again by CI: the `test` and `corpus-line` jobs regenerate the committed `output/v06/` reports and fail on any difference.
+**Tests:** `tests/test_invariants.py::test_two_deck_report_runs_are_byte_identical` and `::test_corpus_summary_does_not_depend_on_record_order`; `tests/test_golden_v06.py::test_golden_has_no_delta`; the committed-matches-fresh tests (`tests/test_blocker_triage.py::test_committed_outputs_match_a_fresh_run`, `tests/test_corpus_line.py::test_committed_summary_was_built_from_the_committed_inputs`); `tests/test_hardening.py::test_ci_fails_on_untracked_or_modified_output`. Enforced again by CI: the `test` and `corpus-line` jobs regenerate the committed `output/v06/` reports and fail on any difference.
 
 ## C6 — Stamp matches the schema validated against.
 `schema_version_for()` derives the stamp from the loaded schema.

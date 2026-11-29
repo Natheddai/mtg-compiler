@@ -39,7 +39,7 @@ class TestPrepush:
     def test_a_clean_run_runs_every_step_and_exits_zero(self, tmp_path):
         proc, calls = _run(tmp_path)
         assert proc.returncode == 0, proc.stderr
-        for step in ("tools/deck_report.py", "tools/unlock_ranking.py",
+        for step in ("tools/deck_report.py",
                      "tools/blocker_triage.py", "tools/corpus_line.py", "tools/docs_lint.py", "-m pytest"):
             assert step in calls, step
         assert "-m pytest CI=1" in calls  # a missing checker fails instead of skipping

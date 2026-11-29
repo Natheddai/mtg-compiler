@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
-import unlock_ranking as ur  # noqa: E402
+import ranking_blockers as ur  # noqa: E402
 from mtg_compiler.normalize import normalize_card, substitute_tilde  # noqa: E402
 from mtg_compiler.roundtrip_v06 import Vocabulary, oracle_clean, roundtrip  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
