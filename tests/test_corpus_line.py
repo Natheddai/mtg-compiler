@@ -57,7 +57,7 @@ def test_the_real_ids_of_supported_cards_are_slugs_of_their_names(entries):
 
 
 def test_deck_denominators_are_distinct_cards_basics_included():
-    assert len(cl.deck_names(ROOT / "data" / "decks")) == 220
+    assert len(cl.deck_names(ROOT / "data" / "decks")) == 280
     assert len(cl.deck_names(ROOT / "data" / "decks-precon")) == 652
 
 

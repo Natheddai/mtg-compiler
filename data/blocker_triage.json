@@ -1,4 +1,5 @@
 {
+ "decks": ["dain", "frodo", "vrondiss"],
  "capabilities": {
   "activate-if-any": {
    "class": "engine-gap",

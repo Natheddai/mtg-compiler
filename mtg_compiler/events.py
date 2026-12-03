@@ -10,7 +10,7 @@ Three patterns read them (`patterns.py`); this module holds their grammar and ev
   P059  Whenever a|another|an <noun phrase> blocks | becomes blocked | is dealt damage, <one effect>.
                                                     -> a triggered ability with a watcher `source` selector
 
-  event: attacks | enters [the battlefield] | dies | leaves the battlefield | blocks | becomes blocked | is dealt damage
+  event: attacks | enters [the battlefield] | dies | leaves the battlefield | blocks | becomes blocked | is dealt damage | deals damage
          (a single attacks / enters / dies / leaves event is read only with the pump: other patterns own the rest)
   effect: a fixed-amount clause of `watchers` (gain/lose life, draw, damage), a computed-amount clause of `amounts`
           (self triggers only: "its" there means the card itself, which a watched creature is not),
@@ -34,7 +34,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from . import amounts, watchers
+from . import amounts, tokens, watchers
 from .search import Refused
 from .version import ENGINE_VERSION
 
@@ -44,15 +44,18 @@ _ROOT = Path(__file__).resolve().parents[1]
 EVENTS: dict[str, str] = {
     "enters the battlefield": "entersBattlefield", "enters": "entersBattlefield",
     "leaves the battlefield": "leavesBattlefield", "becomes blocked": "becomesBlocked",
-    "is dealt damage": "isDealtDamage", "attacks": "attacks", "blocks": "blocks", "dies": "dies",
+    "is dealt damage": "isDealtDamage", "deals damage": "dealsDamage", "attacks": "attacks", "blocks": "blocks", "dies": "dies",
 }
 OLD_EVENTS = frozenset({"attacks", "entersBattlefield", "dies", "leavesBattlefield"})
 _EV = "(?:" + "|".join(sorted(map(re.escape, EVENTS), key=len, reverse=True)) + ")"
 
 BUSHIDO_REGEX = r"^Bushido (\d+)\.?$"
-SELF_REGEX = rf"^(?:When|Whenever) ~ (?P<ev>{_EV}(?: or {_EV})*), (?P<body>[^.]+)\.$"
+# A clause body has no period of its own except inside a quoted token ability, which the sentence splitter leaves
+# as `..."` followed by the period it adds.
+_BODY = r'(?P<body>(?:[^."]|"[^"]*")+?)\.?'
+SELF_REGEX = rf"^(?:When|Whenever) ~ (?P<ev>{_EV}(?: or {_EV})*), {_BODY}$"
 WATCHER_REGEX = (r"^Whenever (?P<head>another|an?) (?P<np>[A-Za-z][A-Za-z0-9' -]*?)"
-                 r" (?P<verb>blocks|becomes blocked|is dealt damage), (?P<body>[^.]+)\.$")
+                 r" (?P<verb>blocks|becomes blocked|is dealt damage), " + _BODY + "$")
 PUMP_REGEX = re.compile(r"~ gets \+(\d+)/\+(\d+) until end of turn", re.IGNORECASE)
 
 
@@ -93,13 +96,22 @@ def build_pump(body: str, manifest: dict) -> dict | Refused | None:
             "duration": "untilEndOfTurn"}
 
 
-def _effect(body: str, manifest: dict, dsl: str, computed: bool) -> dict | Refused | None:
+NEW_CLAUSE_NODES = frozenset({"pump", "createToken", "sacrifice"})
+
+
+def _effect(body: str, manifest: dict, dsl: str, computed: bool, *, self_trigger: bool = False) -> dict | Refused | None:
     eff = watchers.build_effect(body, manifest)
     if eff is not None:
         return eff
     eff = build_pump(body, manifest)
     if eff is not None:
         return eff
+    eff = tokens.sacrifice_self(body, manifest, dsl, it_ok=self_trigger)
+    if eff is not None:
+        return eff
+    if tokens.mentions_token(body):
+        built = tokens.build_token(body, "triggered", manifest, dsl)
+        return built if built is None or isinstance(built, Refused) else built[0]
     if not computed:
         return None
     built = amounts.build_effect(body, "triggered", manifest, dsl)
@@ -127,6 +139,8 @@ def parse_events(ev: str) -> list[str] | None:
 
 def events_refusal(events: list[str], manifest: dict) -> Refused | None:
     fields = _trigger_fields(manifest)
+    if "dealsDamage" in events and "isDealtDamage" in events:      # isDealtAndDealsDamage / orOnDealsAndIsDealtDamage
+        return Refused("trigger_orOn", "`dealsDamage` and `isDealtDamage` cannot share one trigger in the manifest")
     if events[0] not in fields["on"]["values"]:
         return Refused("trigger_event", f"{events[0]!r} is not a value of trigger.on in the pinned manifest")
     if len(events) > 1:
@@ -145,12 +159,13 @@ def build_self(m: re.Match, manifest: dict | None = None, dsl: str | None = None
     events = parse_events(m.group("ev").lower())
     if events is None:
         return None
-    effect = _effect(m.group("body"), man, dsl, computed=True)
+    effect = _effect(m.group("body"), man, dsl, computed=True, self_trigger=True)
     if effect is None or isinstance(effect, Refused):
         return effect
-    # One of the four events other patterns already read ("When ~ enters, draw a card.") is this slice's only for a
-    # pump: the fixed and computed clauses on those events are other rulings' (O-19), not widened here.
-    if len(events) == 1 and events[0] in OLD_EVENTS and effect.get("node") != "pump":
+    # One of the four events other patterns already read ("When ~ enters, draw a card.") is read here only for the
+    # clauses this and the last ruling add (a pump, a token, a sacrifice): the fixed and computed clauses on those
+    # events are other rulings' (O-19), not widened here.
+    if len(events) == 1 and events[0] in OLD_EVENTS and effect.get("node") not in NEW_CLAUSE_NODES:
         return None
     refusal = events_refusal(events, man)
     if refusal is not None:

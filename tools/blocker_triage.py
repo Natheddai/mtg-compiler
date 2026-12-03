@@ -63,8 +63,10 @@ def blockers(rec: dict) -> list[str]:
 
 def build_triage(report: dict, triage: dict) -> dict:
     caps, classified = triage["capabilities"], triage["phrases"]
+    # `decks` (optional): the decks this classification was written for; a later deck is triaged by its own ruling
+    scope = None if "decks" not in triage else {n for d in triage["decks"] for n in report["decks"][d]["names"]}
     cards = {n: list(dict.fromkeys(normalize_phrase(p) for p in blockers(r)))
-             for n, r in sorted(report["cards"].items()) if not r["fullySupported"]}
+             for n, r in sorted(report["cards"].items()) if not r["fullySupported"] and (scope is None or n in scope)}
     seen = {p for phrases in cards.values() for p in phrases}
     missing = sorted(seen - set(classified))
     if missing:

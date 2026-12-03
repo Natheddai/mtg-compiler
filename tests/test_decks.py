@@ -23,6 +23,7 @@ def _parse(text):
     ("dain", 81, 79, 21, "Dáin of the Ancient Halls"),
     ("frodo", 77, 76, 24, "Frodo, Determined Hero"),
     ("vrondiss", 79, 77, 23, "Vrondiss, Rage of Ancients"),
+    ("slow_samurai", 74, 73, 27, "Konda, Lord of Eiganjo"),     # an Archidekt export: section headers, see below
 ])
 def test_real_decks_parse(slug, lines, unique_nonbasic, basics, commander):
     deck = load_deck(DECKS / f"{slug}.txt")
@@ -37,12 +38,20 @@ def test_real_decks_parse(slug, lines, unique_nonbasic, basics, commander):
 
 def test_load_decks_sorted_and_counts_match_reviewer():
     decks = load_decks(DECKS)
-    assert [d.slug for d in decks] == ["dain", "frodo", "vrondiss"]
-    sets = {d.slug: {n for n in d.names if n not in BASIC_NAMES} for d in decks}
+    assert [d.slug for d in decks] == ["dain", "frodo", "slow_samurai", "vrondiss"]
+    sets = {d.slug: {n for n in d.names if n not in BASIC_NAMES} for d in decks}   # the first three reviewer decks
     assert len(sets["dain"] | sets["frodo"] | sets["vrondiss"]) == 217
     assert len(sets["dain"] & sets["frodo"]) == 12
     assert len(sets["dain"] & sets["vrondiss"]) == 2
     assert len(sets["frodo"] & sets["vrondiss"]) == 2
+
+
+def test_archidekt_section_headers_are_ignored_and_nothing_else_is():
+    deck = _parse("Commander\n1x Boss (afc) 4 [Commander{top}]\n\nMainboard\n1x Card (cmr) 1 [Ramp]\n")
+    assert [l.name for l in deck.lines] == ["Boss", "Card"] and deck.commander.name == "Boss"
+    for header in ("mainboard", "Sideboard", "Maybeboard"):
+        with pytest.raises(DeckError, match=r"not a deck line"):
+            _parse(f"1x Boss (afc) 4 [Commander]\n{header}\n1x Card (cmr) 1\n")
 
 
 def test_both_commander_tag_forms():

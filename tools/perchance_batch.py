@@ -570,7 +570,7 @@ def write(rows: list[dict], out) -> None:
 def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--decks", default="data/decks", help="the decks whose cards are listed")
-    ap.add_argument("--oracle", nargs="+", default=["data/oracle/corpus-oracle.json"])
+    ap.add_argument("--oracle", nargs="+", default=["data/oracle/corpus-oracle.json", "data/oracle/slow-samurai-oracle.json"])
     ap.add_argument("--capabilities", default=f"capabilities-{ENGINE_VERSION}.json")
     ap.add_argument("--store", default="output/v06/store")
     ap.add_argument("--overrides", default="overrides")

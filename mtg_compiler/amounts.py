@@ -31,6 +31,7 @@ from __future__ import annotations
 import re
 
 from .cost_modifiers import _field_ok, _manifest, parse_permanents
+from . import tokens
 from .search import Refused
 from .version import dsl_at_least
 
@@ -87,7 +88,7 @@ _CLAUSES: list[tuple[str, str, re.Pattern]] = [
     ("draw", "each", re.compile(r"draw (?P<n>a card|one card|two cards|three cards|four cards|five cards|\d+ cards)"
                                 r" for each (?P<np>.+)", re.I)),
 ]
-_SLOT = {"damage": "amount", "gainLife": "amount", "loseLife": "amount", "draw": "count"}
+_SLOT = {"damage": "amount", "gainLife": "amount", "loseLife": "amount", "draw": "count", "createToken": "count"}
 
 # One regex per owner. Each only claims a sentence that names a computed amount ("equal to", "for each",
 # ", where X is"), so it never shadows a pattern earlier in the list or hides a sentence it cannot read.
@@ -226,6 +227,8 @@ def _targets(node: str, owner: str, word: str, manifest: dict) -> tuple[str, str
 
 def build_effect(body: str, owner: str, manifest: dict, dsl: str) -> tuple[dict, str] | Refused | None:
     """One effect clause -> (effect node, spell `targets` envelope), a `Refused`, or None when unread."""
+    if " for each " in body and tokens.mentions_token(body):      # 0.3.27: a token count, `createToken.count`
+        return tokens.build_token(body, owner, manifest, dsl)
     for node, shape, rx in _CLAUSES:
         m = rx.fullmatch(body)
         if not m:
