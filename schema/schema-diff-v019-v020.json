@@ -1,0 +1,13 @@
+{
+  "oldVersion": "0.19",
+  "newVersion": "0.20",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/effectV06/properties/node/enum: \u002Bsacrifice",
+    "property #/$defs/effectV06: \u002Babilities"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

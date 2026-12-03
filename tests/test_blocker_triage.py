@@ -85,12 +85,13 @@ def test_an_engine_gap_without_a_proposed_shape_fails():
 
 
 def test_a_compiler_only_claim_the_manifest_rejects_fails():
-    # A token-creating trigger is not implemented by 0.3.11: claiming it compiler-only must not pass.
-    witness = {"id": "w", "oracleId": "w", "name": "W", "types": ["Artifact"], "abilities": [
-        {"kind": "triggered", "trigger": {"on": "entersBattlefield", "source": {"self": True}},
-         "effects": [{"node": "createToken", "predefined": "Treasure",
-                      "target": {"controller": "you", "of": "player"}}]}]}
-    bad = {"capabilities": {"c": {"class": "compiler-only", "manifest": ["v06.effects.createToken"],
+    # A triggered counter-adding effect is not implemented by 0.3.27 (it was a token-creating trigger until 0.3.27):
+    # claiming it compiler-only must not pass.
+    witness = {"id": "w", "oracleId": "w", "name": "W", "types": ["Creature"], "power": 1, "toughness": 1,
+               "abilities": [{"kind": "triggered", "trigger": {"on": "entersBattlefield", "source": {"self": True}},
+                              "effects": [{"node": "addCounters", "kind": "p1p1", "count": 1,
+                                           "target": {"self": True}}]}]}
+    bad = {"capabilities": {"c": {"class": "compiler-only", "manifest": ["v06.effects.addCounters"],
                                   "readme": "Manifest keys added in 0.2.19", "witness": witness}},
            "phrases": {}}
     with pytest.raises(TriageError, match="rejected"):

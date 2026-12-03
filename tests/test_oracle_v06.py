@@ -160,6 +160,23 @@ README_RULES = [
 ]
 
 
+# A constraint of a later DSL, judged at the stamp it exists in (the random corpus regenerated at 0.3.27 no longer
+# draws isDealtAndDealsDamage).
+LATE_WITNESSES = [
+    ({"id": "s", "oracleId": "o-s", "name": "S", "types": ["Creature"], "power": 1, "toughness": 1,
+      "abilities": [{"kind": "triggered", "trigger": {"on": "isDealtDamage", "orOn": ["dealsDamage"],
+                                                      "source": {"self": True}},
+                     "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
+     "0.20", (False, "Constraint")),
+]
+
+
+@pytest.mark.parametrize("card,dsl,want", LATE_WITNESSES, ids=["isDealtAndDealsDamage"])
+def test_late_constraint_witness(card, dsl, want):
+    r = ORACLE.check(card, dsl)
+    assert (r.supported, r.cause) == want
+
+
 @pytest.mark.parametrize("name,card,want", README_RULES, ids=[r[0] for r in README_RULES])
 def test_readme_v06_rule(name, card, want):
     assert verdict(card) == want
@@ -229,6 +246,9 @@ SUPPORTED += [
     {"id": "w4", "oracleId": "o-w4", "name": "W4", "types": ["Sorcery"],
      "spell": {"targets": "targetOpponent", "effects": [{"node": "damage", "amount": 1,
                                                           "target": sel("target", "targetOpponent")}]}},
+    {"id": "w10", "oracleId": "o-w10", "name": "W10", "types": ["Sorcery"],
+     "spell": {"targets": "targetOpponent", "effects": [{"node": "loseLife", "amount": 1,
+                                                          "target": sel("target", "targetOpponent")}]}},
     {"id": "w5", "oracleId": "o-w5", "name": "W5", "types": ["Sorcery"],
      "spell": {"targets": "none", "effects": [{"node": "damage", "amount": 1,
                                                 "target": sel("target", "you")}]}},
@@ -259,7 +279,10 @@ SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "ta
 # keyword with each implemented keyword cost, and `attach` with each of its targets.
 SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
                         "effects": [{"node": n, **({"power": 1, "toughness": 1} if n == "pump" else
-                                                   {("count" if n == "draw" else "amount"): 1}),
+                                                   {"name": "T", "power": 1, "toughness": 1, "types": ["Creature"]}
+                                                   if n == "createToken" else
+                                                   {} if n == "sacrifice" else
+                                                   {("count" if n in ("draw",) else "amount"): 1}),
                                     **({"color": "R"} if n == "addMana" else {}), "target": sel("target", w)}]})
               for n, words in MANIFEST["v06"]["triggerShapes"].items() for w in words]
 # Engine 0.3.8 (E2): one witness per `damageRecipient` word, judged at the manifest's own DSL (0.10).
@@ -379,7 +402,8 @@ E2_WITNESSES = [
 
 def test_removing_any_reachable_constraint_changes_a_verdict():
     cards = [(r["file"]["cards"][0], r["file"]["schemaVersion"]) for r in ROWS] \
-        + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES] + [(c, "0.10") for c in E2_WITNESSES]
+        + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES] + [(c, "0.10") for c in E2_WITNESSES] \
+        + [(c, v) for c, v, _ in LATE_WITNESSES]
     base = [ORACLE.check(c, v) for c, v in cards]
     dead, unwitnessed = [], []
     for i, c in enumerate(MANIFEST["v06"]["constraints"]):
@@ -585,7 +609,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.19"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.20"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

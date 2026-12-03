@@ -28,7 +28,7 @@ from deck_report import compile_card, judge_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.19.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.20.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 
@@ -102,7 +102,7 @@ def test_p054_spell_forms_compile_and_the_oracle_supports_them(text, type_line, 
 
 def test_p054_the_card_is_stamped_at_the_manifest_dsl():
     card, _ = compiled("You gain life equal to the number of creatures you control.", "Sorcery")
-    assert DSL == "0.19" and card["spell"]["effects"][0]["amount"]["kind"] == "count"
+    assert DSL == "0.20" and card["spell"]["effects"][0]["amount"]["kind"] == "count"
 
 
 TRIGGER_FORMS = [
@@ -158,12 +158,13 @@ def test_the_engine_checker_passes_triggered_and_activated_amounts(text):
     assert rec["fullySupported"] is True
 
 
-def test_the_engine_checker_does_not_yet_evaluate_a_computed_amount_in_a_spell():
-    """Engine finding for the report: the spell smoke stage expects the fixed amount 1, so a spell that the compiler's
-    oracle calls supported fails at the checker. Pinned, so a checker that learns computed spell amounts shows here."""
+def test_the_engine_checker_passes_a_computed_amount_in_a_spell():
+    """0.3.27 fixed the checker's spell smoke stage (it failed every computed spell amount at 0.3.26 and earlier).
+    This test pinned the failure; it now pins the fix, so a regression shows here."""
     require_checker_or_skip()
     rec = judged("~ deals damage equal to the number of creatures you control to any target.", "Instant", True)
-    assert rec["compilerVerdict"] == "supported" and rec["checkerVerdict"] == "fail"
+    assert rec["compilerVerdict"] == "supported" and rec["checkerVerdict"] == "pass", rec["checkerReport"]
+    assert rec["fullySupported"] is True
 
 
 # ------------------------------------------------------------------------------------------------- Dáin, end to end
@@ -335,7 +336,7 @@ def test_ablation_the_amount_kind_gates_its_phrase(body, owner, kind):
     assert _builds(body, owner, MANIFEST)
     assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"].pop(kind)))
     # a kind not yet supported at this DSL is refused by name, not emitted
-    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.20")))
+    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.21")))
     assert not _builds(body, owner, _ablated(
         lambda m: m["v06"]["amount"]["kinds"][kind].update(implementedPositions=[])))
 
