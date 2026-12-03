@@ -131,6 +131,12 @@ README_RULES = [
     ("L238 of:any in target mode is targetAny",
      {"id": "s", "oracleId": "o-s", "name": "S", "types": ["Instant"],
       "spell": {"targets": "targetAny", "effects": [{"node": "damage", "amount": 2, "target": TA}]}}, (True, None)),
+    # targetModeNotOnCard: the random corpus regenerated at 0.3.26 no longer draws it
+    ("targetModeNotOnCard: a target-mode card selector",
+     {"id": "s", "oracleId": "o-s", "name": "S", "types": ["Instant"],
+      "spell": {"targets": "targetAny", "effects": [{"node": "damage", "amount": 2,
+                                                       "target": {"of": "card", "mode": "target"}}]}},
+     (False, "Constraint")),
     # L265-266: x, count, statOf are well-formed but Unimplemented
     ("L265 fixed amount object", creature(activated([{"cost": "tap"}], {**DRAW, "count": {"kind": "fixed", "n": 2}})),
      (True, None)),
@@ -234,6 +240,15 @@ SUPPORTED += [
     {"id": "w7", "oracleId": "o-w7", "name": "W7", "types": ["Creature"], "power": 1, "toughness": 1,
      "abilities": [{"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "you")},
                     "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
+    # triggered `search` (effectsImplemented) and staticAffected.equippedCreature: the random corpus regenerated at
+    # 0.3.26 no longer draws them.
+    {"id": "w8", "oracleId": "o-w8", "name": "W8", "types": ["Creature"], "power": 1, "toughness": 1,
+     "abilities": [{"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "you")},
+                    "effects": [{"node": "search", "filter": {"of": "card", "types": ["Land"]},
+                                 "destination": "hand", "shuffle": "after"}]}]},
+    {"id": "w9", "oracleId": "o-w9", "name": "W9", "types": ["Artifact"], "subtypes": ["Equipment"],
+     "abilities": [{"kind": "static", "static": "modifyPT", "power": 1, "toughness": 1, "duration": "indefinite",
+                    "affected": sel("staticAffected", "equippedCreature")}]},
     creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
               "effects": [{"node": "loseLife", "amount": 1, "target": sel("target", "eachPlayer")}]}),
     creature(activated([{"cost": "tap"}], {"node": "loseLife", "amount": 1, "target": sel("target", "eachOpponent")})),
@@ -243,7 +258,8 @@ SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "ta
 # Engine 0.3.5 (AE) entries the random corpus does not reach: the loseLife trigger shapes, the equip
 # keyword with each implemented keyword cost, and `attach` with each of its targets.
 SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
-                        "effects": [{"node": n, ("count" if n == "draw" else "amount"): 1,
+                        "effects": [{"node": n, **({"power": 1, "toughness": 1} if n == "pump" else
+                                                   {("count" if n == "draw" else "amount"): 1}),
                                     **({"color": "R"} if n == "addMana" else {}), "target": sel("target", w)}]})
               for n, words in MANIFEST["v06"]["triggerShapes"].items() for w in words]
 # Engine 0.3.8 (E2): one witness per `damageRecipient` word, judged at the manifest's own DSL (0.10).
@@ -569,7 +585,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.18"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.19"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

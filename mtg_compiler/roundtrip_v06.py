@@ -402,7 +402,8 @@ _DURATION = {"untilEndOfTurn": " until end of turn", "indefinite": "", "whileSou
              "asLongAs": " for as long as"}
 _TRIGGERS = {"attacks": "attacks", "dealsDamage": "deals damage", "dies": "dies", "draw": "draws a card",
              "endStep": "end step", "entersBattlefield": "enters", "leavesBattlefield": "leaves the battlefield",
-             "upkeep": "upkeep", "firstMainPhase": "first main phase"}
+             "upkeep": "upkeep", "firstMainPhase": "first main phase",
+             "blocks": "blocks", "becomesBlocked": "becomes blocked", "isDealtDamage": "is dealt damage"}
 
 
 _ONE_OR_MORE_VERB = {"dies": "die", "entersBattlefield": "enter", "leavesBattlefield": "leave the battlefield",
@@ -416,7 +417,11 @@ def _event_phrase(t: dict, plural: bool) -> str:
         phrase = ("deal" if plural else "deals") + (" combat damage" if t.get("combat") else " damage")
         rec = t.get("recipient")
         return phrase + (f" to {render_selector(rec)}" if isinstance(rec, dict) else "")
-    return _ONE_OR_MORE_VERB[on] if plural else _TRIGGERS[on]
+    if plural:
+        return _ONE_OR_MORE_VERB[on]
+    # 0.3.26 (v0.19): `orOn` is the other events of one "X or Y" trigger, in order ("enters or attacks").
+    others = [x for x in (t.get("orOn") or []) if x in _TRIGGERS]
+    return " or ".join([_TRIGGERS[on]] + [_TRIGGERS[x] for x in others])
 
 
 def _signed(n):
@@ -428,7 +433,8 @@ def render_ability(a: dict) -> str:
     if k == "costModifier":
         return _render_cost_ability(a)
     if k == "keyword":
-        return str(a.get("keyword", "")).replace("_", " ")
+        kw = str(a.get("keyword", "")).replace("_", " ")
+        return f"{kw} {a['n']}" if isinstance(a.get("n"), int) and not isinstance(a.get("n"), bool) else kw
     if k == "ward":
         return "ward " + ", ".join(COSTS[c["cost"]](c) if c.get("cost") in COSTS else "?" for c in a.get("costs", []))
     if k == "replacement":

@@ -2,27 +2,27 @@
   "count": 2000,
   "engineVerdicts": null,
   "generator": "tests/oracle_gen.py",
-  "manifest": "capabilities-0.3.25.json",
-  "manifestSha256": "ff8d0aea6a2b5d53300529da117bea9625ea5087c9e1b58f8e9457871fb778b8",
+  "manifest": "capabilities-0.3.26.json",
+  "manifestSha256": "8b67fe873c53c8306dbc50a1bd8046103096c9f4422c537c3d63d735ebad1785",
   "note": "Compiler verdicts only (schema, then manifest oracle). The cross-check needs the engine loader's verdicts on these same files (engineVerdicts is null until then).",
   "order": "schema first: schemaValid=false gives Structure (engine 0.3.3 F3)",
-  "schema": "card-dsl.v0.18.json",
-  "schemaInvalidOracleAloneSupported": 18,
-  "schemaSha256": "ec7f7222ece3cae397240cb41263086212bab1aa018f12474d1ccb7050fc153b",
+  "schema": "card-dsl.v0.19.json",
+  "schemaInvalidOracleAloneSupported": 16,
+  "schemaSha256": "48cdc419e52dc2254a067bf12a94c27c97e68ed21be3715f0387977fa1aea15b",
   "schemaVsOracle": {
-    "schemaValid=False supported=False": 846,
-    "schemaValid=True supported=False": 889,
-    "schemaValid=True supported=True": 265
+    "schemaValid=False supported=False": 855,
+    "schemaValid=True supported=False": 897,
+    "schemaValid=True supported=True": 248
   },
   "seed": 20261115,
   "verdicts": {
-    "Constraint": 301,
-    "Parameter": 68,
-    "Position": 37,
-    "Slot": 43,
-    "Structure": 998,
-    "Unimplemented": 184,
-    "Vocabulary": 104,
-    "supported": 265
+    "Constraint": 333,
+    "Parameter": 66,
+    "Position": 30,
+    "Slot": 70,
+    "Structure": 973,
+    "Unimplemented": 167,
+    "Vocabulary": 113,
+    "supported": 248
   }
 }

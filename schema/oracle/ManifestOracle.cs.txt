@@ -262,8 +262,13 @@ public sealed class ManifestOracle
     {
         var k = Str(kw, "keyword");
         if (k == null || !V.GetProperty("keywordExpansions").TryGetProperty(k, out var t)) return;
+        // 0.3.26: a keyword value from a later MINOR (abilityKinds.keyword.fields.keyword.valuesSince) is not expanded in an older file.
+        if (Prop(V.GetProperty("abilityKinds").GetProperty("keyword").GetProperty("fields").GetProperty("keyword"), "valuesSince", out var kvs)
+            && Prop(kvs, k, out var kv) && int.Parse(kv.GetString()!.Split('.')[1]) > minor) return;
         string costs = Prop(kw, "costs", out var c) ? c.GetRawText() : "[]";
-        using var d = JsonDocument.Parse(t.GetString()!.Replace("\"$costs\"", costs));
+        // 0.3.26: $n is the keyword's number (bushido N; 0 when absent).
+        string n = Prop(kw, "n", out var nv) && nv.ValueKind == JsonValueKind.Number ? nv.GetRawText() : "0";
+        using var d = JsonDocument.Parse(t.GetString()!.Replace("\"$costs\"", costs).Replace("\"$n\"", n));
         foreach (var a in d.RootElement.EnumerateArray()) Ability(a.Clone(), 1);
     }
 
@@ -565,7 +570,9 @@ public sealed class ManifestOracle
             var node = Str(e, "node");
             if (node == null) { Bad("Structure"); continue; }
             if (!V.GetProperty("effects").TryGetProperty(node, out var en) || !InVersion(en)) { Bad("Vocabulary"); continue; }
-            if (!Has(ak.GetProperty("effects"), node)) { Bad("Slot"); continue; }
+            // 0.3.26 (manifest abilityKinds.<kind>.effectsSince): a node legal in this kind from a later MINOR is Slot before it.
+            if (!Has(ak.GetProperty("effects"), node)
+                || (Prop(ak, "effectsSince", out var esn) && Prop(esn, node, out var esv) && int.Parse(esv.GetString()!.Split('.')[1]) > minor)) { Bad("Slot"); continue; }
             int before = bad.Count; lastWord = null;
             Fields(e, en.GetProperty("slots"), kind, null, e, "node");
             if (!Has(ak.GetProperty("effectsImplemented"), node)) { Bad("Unimplemented"); continue; }
