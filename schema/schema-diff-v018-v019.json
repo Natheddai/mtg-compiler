@@ -1,0 +1,14 @@
+{
+  "oldVersion": "0.18",
+  "newVersion": "0.19",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/abilityV06/oneOf/3/properties/keyword/enum: \u002Bbushido",
+    "property #/$defs/abilityV06/oneOf/3: \u002Bn",
+    "property #/$defs/triggerConditionV06: \u002BorOn"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

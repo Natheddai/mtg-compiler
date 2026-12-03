@@ -517,9 +517,9 @@ def test_P045_mana_pair():
 
 def test_sacrifice_this_equipment_is_a_self_sacrifice_cost():
     sentence = "{2}, Sacrifice this Equipment: Draw a card."   # Wrench
-    pat, m = match_pattern(sentence, dsl="0.18")
+    pat, m = match_pattern(sentence, dsl="0.19")
     assert pat["id"] == "P041_activated_draw"
-    assert build_from_match(pat["id"], m, sentence, dsl="0.18")["ability"]["costs"] == [
+    assert build_from_match(pat["id"], m, sentence, dsl="0.19")["ability"]["costs"] == [
         {"cost": "mana", "amount": "{2}"}, {"cost": "sacrifice", "selector": {"self": True}}]
 
 
@@ -527,5 +527,5 @@ def test_sacrifice_this_equipment_is_a_self_sacrifice_cost():
                                   "Sacrifice this Equipment or a creature", "Sacrifice equipped creature"])
 def test_other_equipment_sacrifices_are_not_self_sacrifice(cost):
     sentence = f"{{2}}, {cost}: Draw a card."
-    pat, m = match_pattern(sentence, dsl="0.18")
-    assert pat is None or build_from_match(pat["id"], m, sentence, dsl="0.18") == {}
+    pat, m = match_pattern(sentence, dsl="0.19")
+    assert pat is None or build_from_match(pat["id"], m, sentence, dsl="0.19") == {}

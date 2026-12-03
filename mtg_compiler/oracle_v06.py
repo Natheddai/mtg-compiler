@@ -723,9 +723,17 @@ class ManifestOracle:
         t = _prop(_get(self.V, "keywordExpansions"), k) if k is not None else _MISSING
         if t is _MISSING:
             return
+        # 0.3.26: a keyword value from a later MINOR (keyword.fields.keyword.valuesSince) is not expanded in an older file.
+        kvs = _prop(_prop(_prop(_get(_get(self.V, "abilityKinds"), "keyword"), "fields"), "keyword"), "valuesSince")
+        kv = _prop(kvs, k)
+        if kv is not _MISSING and int(str(kv).split(".")[1]) > self._minor:
+            return
         c = _prop(kw, "costs")
         costs = _raw(c) if c is not _MISSING else "[]"
-        for a in json.loads(t.replace('"$costs"', costs)):
+        # 0.3.26: $n is the keyword's number (bushido N; 0 when absent).
+        nv = _prop(kw, "n")
+        n = _raw(nv) if isinstance(nv, (int, float)) and not isinstance(nv, bool) else "0"
+        for a in json.loads(t.replace('"$costs"', costs).replace('"$n"', n)):
             self._ability(a, 1)
 
     # ------------------------------------------------------------ fields
@@ -1177,7 +1185,10 @@ class ManifestOracle:
             if en is _MISSING or not self._in_version(en):
                 self._bad("Vocabulary")
                 continue
-            if not _has(_get(ak, "effects"), node):
+            # 0.3.26 (manifest abilityKinds.<kind>.effectsSince): a node legal in this kind from a later MINOR is Slot before it.
+            esv = _prop(_prop(ak, "effectsSince"), node)
+            if (not _has(_get(ak, "effects"), node)
+                    or (esv is not _MISSING and int(str(esv).split(".")[1]) > self._minor)):
                 self._bad("Slot")
                 continue
             before = len(self.bad)

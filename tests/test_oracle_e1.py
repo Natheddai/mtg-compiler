@@ -42,7 +42,8 @@ def card(on, source, one_or_more=None, effects=None):
 
 def test_the_manifest_declares_the_watcher_events_and_fields():
     assert WS["of"] == "permanent"
-    assert WS["events"] == ["attacks", "dealsDamage", "dies", "entersBattlefield", "leavesBattlefield"]   # 0.3.8 added two
+    assert WS["events"] == ["attacks", "becomesBlocked", "blocks", "dealsDamage", "dies", "entersBattlefield",
+                            "isDealtDamage", "leavesBattlefield"]   # 0.3.8 added two, 0.3.26 three more
     assert {"token", "other", "controller", "types", "relation"} <= set(WS["fields"])
     assert "self" not in WS["fields"] and "state" not in WS["fields"]
 
@@ -55,7 +56,11 @@ def test_a_watcher_source_is_supported_on_every_watcher_event():
             c["abilities"][0]["trigger"]["combat"] = True
             assert verdict(c, dsl="0.10") == (True, None)
         else:
-            assert verdict(card(on, ANOTHER_YOURS)) == (True, None), on
+            # 0.3.26: blocks / becomesBlocked / isDealtDamage exist from DSL 0.19 (before it they are Vocabulary)
+            late = on in ("blocks", "becomesBlocked", "isDealtDamage")
+            assert verdict(card(on, ANOTHER_YOURS), dsl="0.19" if late else "0.9") == (True, None), on
+            if late:
+                assert verdict(card(on, ANOTHER_YOURS), dsl="0.18") == (False, "Vocabulary"), on
 
 
 def test_the_watcher_source_needs_no_shorthand_word():

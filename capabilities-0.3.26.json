@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.25",
-  "dsl": "0.18",
+  "engine": "0.3.26",
+  "dsl": "0.19",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -19,7 +19,8 @@
     "0.15",
     "0.16",
     "0.17",
-    "0.18"
+    "0.18",
+    "0.19"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -48,12 +49,15 @@
   ],
   "triggerEvents": [
     "attacks",
+    "becomesBlocked",
+    "blocks",
     "dealsDamage",
     "dies",
     "draw",
     "endStep",
     "entersBattlefield",
     "firstMainPhase",
+    "isDealtDamage",
     "leavesBattlefield",
     "upkeep"
   ],
@@ -393,9 +397,12 @@
   ],
   "selfScopedTriggerEvents": [
     "attacks",
+    "becomesBlocked",
+    "blocks",
     "dealsDamage",
     "dies",
     "entersBattlefield",
+    "isDealtDamage",
     "leavesBattlefield"
   ],
   "effectsPerAbility": {
@@ -508,6 +515,9 @@
       "eachOpponent",
       "eachPlayer",
       "you"
+    ],
+    "pump": [
+      "self"
     ]
   },
   "v06": {
@@ -2935,18 +2945,45 @@
                 "required": true,
                 "values": [
                   "attacks",
+                  "becomesBlocked",
+                  "blocks",
                   "dealsDamage",
                   "dies",
                   "draw",
                   "endStep",
                   "entersBattlefield",
                   "firstMainPhase",
+                  "isDealtDamage",
                   "leavesBattlefield",
                   "upkeep"
                 ],
                 "nonEmpty": false,
                 "valuesSince": {
-                  "firstMainPhase": "0.14"
+                  "becomesBlocked": "0.19",
+                  "blocks": "0.19",
+                  "firstMainPhase": "0.14",
+                  "isDealtDamage": "0.19"
+                }
+              },
+              "orOn": {
+                "type": "strlist",
+                "required": false,
+                "values": [
+                  "attacks",
+                  "becomesBlocked",
+                  "blocks",
+                  "dealsDamage",
+                  "dies",
+                  "entersBattlefield",
+                  "isDealtDamage",
+                  "leavesBattlefield"
+                ],
+                "nonEmpty": true,
+                "since": "0.19",
+                "valuesSince": {
+                  "becomesBlocked": "0.19",
+                  "blocks": "0.19",
+                  "isDealtDamage": "0.19"
                 }
               },
               "source": {
@@ -2986,6 +3023,7 @@
           "draw",
           "gainLife",
           "loseLife",
+          "pump",
           "search",
           "unattach"
         ],
@@ -2995,13 +3033,17 @@
           "draw",
           "gainLife",
           "loseLife",
+          "pump",
           "search"
         ],
         "maxEffects": 2,
         "implementedEffects": 1,
         "costs": [],
         "costsImplemented": [],
-        "implementedCosts": 0
+        "implementedCosts": 0,
+        "effectsSince": {
+          "pump": "0.19"
+        }
       },
       "activated": {
         "supported": true,
@@ -3470,15 +3512,27 @@
             "type": "enum",
             "required": true,
             "values": [
+              "bushido",
               "enchant",
               "equip",
               "livingWeapon",
               "reconfigure"
             ],
             "implemented": [
+              "bushido",
               "equip"
             ],
-            "nonEmpty": false
+            "nonEmpty": false,
+            "valuesSince": {
+              "bushido": "0.19"
+            }
+          },
+          "n": {
+            "type": "int",
+            "required": false,
+            "min": 1,
+            "nonEmpty": false,
+            "since": "0.19"
           }
         },
         "effects": [],
@@ -4288,6 +4342,9 @@
       ],
       "addMana": [
         "you"
+      ],
+      "pump": [
+        "self"
       ]
     },
     "activatedTargets": {
@@ -4340,6 +4397,7 @@
       ]
     },
     "keywordExpansions": {
+      "bushido": "[{\u0022kind\u0022:\u0022triggered\u0022,\u0022trigger\u0022:{\u0022on\u0022:\u0022blocks\u0022,\u0022orOn\u0022:[\u0022becomesBlocked\u0022],\u0022source\u0022:{\u0022self\u0022:true}},\u0022effects\u0022:[{\u0022node\u0022:\u0022pump\u0022,\u0022target\u0022:{\u0022self\u0022:true},\u0022power\u0022:\u0022$n\u0022,\u0022toughness\u0022:\u0022$n\u0022,\u0022duration\u0022:\u0022untilEndOfTurn\u0022}]}]",
       "equip": "[{\u0022kind\u0022:\u0022activated\u0022,\u0022costs\u0022:\u0022$costs\u0022,\u0022timing\u0022:\u0022sorcery\u0022,\u0022effects\u0022:[{\u0022node\u0022:\u0022attach\u0022,\u0022attachment\u0022:{\u0022self\u0022:true},\u0022to\u0022:{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022],\u0022controller\u0022:\u0022you\u0022}}]}]",
       "enchant": "[]",
       "livingWeapon": "[{\u0022kind\u0022:\u0022triggered\u0022,\u0022trigger\u0022:{\u0022on\u0022:\u0022entersBattlefield\u0022,\u0022source\u0022:{\u0022self\u0022:true}},\u0022effects\u0022:[{\u0022node\u0022:\u0022createToken\u0022,\u0022name\u0022:\u0022Phyrexian Germ\u0022,\u0022types\u0022:[\u0022Creature\u0022],\u0022power\u0022:0,\u0022toughness\u0022:0,\u0022target\u0022:{\u0022controller\u0022:\u0022you\u0022,\u0022of\u0022:\u0022player\u0022}},{\u0022node\u0022:\u0022attach\u0022,\u0022attachment\u0022:{\u0022self\u0022:true},\u0022to\u0022:{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022ref\u0022:\u0022createdByPreviousEffect\u0022}}]}]",
@@ -4507,9 +4565,12 @@
             "op": "in",
             "value": [
               "attacks",
+              "becomesBlocked",
+              "blocks",
               "dealsDamage",
               "dies",
               "entersBattlefield",
+              "isDealtDamage",
               "leavesBattlefield"
             ]
           },
@@ -4522,6 +4583,189 @@
               "player",
               "spell"
             ]
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "orOnNeedsObjectEvent",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.orOn",
+            "op": "present"
+          },
+          {
+            "path": "trigger.on",
+            "op": "in",
+            "value": [
+              "draw",
+              "endStep",
+              "firstMainPhase",
+              "upkeep"
+            ]
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "combatNotWithOrOn",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.orOn",
+            "op": "present"
+          },
+          {
+            "path": "trigger.combat",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "recipientNotWithOrOn",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.orOn",
+            "op": "present"
+          },
+          {
+            "path": "trigger.recipient",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "damageWatcherNotInOrOn",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.orOn[*]",
+            "op": "eq",
+            "value": "dealsDamage"
+          },
+          {
+            "path": "trigger.source.of",
+            "op": "eq",
+            "value": "permanent"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "dealsAndIsDealtDamage",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.on",
+            "op": "eq",
+            "value": "dealsDamage"
+          },
+          {
+            "path": "trigger.orOn[*]",
+            "op": "eq",
+            "value": "isDealtDamage"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "isDealtAndDealsDamage",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.on",
+            "op": "eq",
+            "value": "isDealtDamage"
+          },
+          {
+            "path": "trigger.orOn[*]",
+            "op": "eq",
+            "value": "dealsDamage"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "orOnDealsAndIsDealtDamage",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.orOn[*]",
+            "op": "eq",
+            "value": "dealsDamage"
+          },
+          {
+            "path": "trigger.orOn[*]",
+            "op": "eq",
+            "value": "isDealtDamage"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "bushidoNeedsN",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "kind",
+            "op": "eq",
+            "value": "keyword"
+          },
+          {
+            "path": "keyword",
+            "op": "eq",
+            "value": "bushido"
+          }
+        ],
+        "then": [
+          {
+            "path": "n",
+            "op": "present"
+          }
+        ]
+      },
+      {
+        "id": "nNeedsBushido",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "n",
+            "op": "present"
+          },
+          {
+            "path": "keyword",
+            "op": "ne",
+            "value": "bushido"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "bushidoTakesNoCosts",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "keyword",
+            "op": "eq",
+            "value": "bushido"
+          },
+          {
+            "path": "costs",
+            "op": "present"
           }
         ],
         "then": []
@@ -4542,6 +4786,7 @@
             "value": [
               "draw",
               "endStep",
+              "firstMainPhase",
               "upkeep"
             ]
           }
@@ -5022,9 +5267,12 @@
     "watcherSource": {
       "events": [
         "attacks",
+        "becomesBlocked",
+        "blocks",
         "dealsDamage",
         "dies",
         "entersBattlefield",
+        "isDealtDamage",
         "leavesBattlefield"
       ],
       "of": "permanent",

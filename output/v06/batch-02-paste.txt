@@ -51,7 +51,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.25.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.26.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`, exactly one): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -157,7 +157,7 @@ Exactly 1 effect. Allowed (node, target word, `spell.targets`):
 
 ### Triggered abilities (`"kind": "triggered"`)
 
-`trigger.on`: `attacks`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `leavesBattlefield`, `upkeep`. `trigger.source`: a trigger source word.
+`trigger.on`: `attacks`, `becomesBlocked`, `blocks`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `isDealtDamage`, `leavesBattlefield`, `upkeep`. `trigger.source`: a trigger source word.
 Exactly 1 effect. Allowed (node, target word):
 
 - `addMana`: `you`
@@ -165,8 +165,9 @@ Exactly 1 effect. Allowed (node, target word):
 - `draw`: `you`
 - `gainLife`: `you`
 - `loseLife`: `eachOpponent`, `eachPlayer`, `you`
+- `pump`: `self`
 
-**Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `attacks`, `dealsDamage`, `dies`, `entersBattlefield`, `leavesBattlefield`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
+**Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `attacks`, `becomesBlocked`, `blocks`, `dealsDamage`, `dies`, `entersBattlefield`, `isDealtDamage`, `leavesBattlefield`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
 
 - `controller`: `"you"` = "you control"
 - `notSubtypes`
