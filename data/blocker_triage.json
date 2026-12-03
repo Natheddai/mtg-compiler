@@ -1088,9 +1088,6 @@
    "multi-effect",
    "token-activated-or-spell"
   ],
-  "draw cards equal to the greatest power among creatures you control.": [
-   "variable-amounts"
-  ],
   "draw x cards, where x is the number of cards discarded this way.": [
    "scry-draw-discard",
    "variable-amounts"
@@ -1618,7 +1615,7 @@
   "whenever another dwarf or equipment you control enters, draw a card.": [
    "trigger-watcher-filters"
   ],
-  "whenever another legendary creature you control enters, put a +N/+N counter on gimli.": [
+  "whenever another legendary creature you control enters, put a +N/+N counter on ~.": [
    "trigger-counters",
    "trigger-watcher-filters"
   ],
@@ -1633,10 +1630,6 @@
   "whenever dáin attacks, each equipped attacking creature gains double strike until end of turn.": [
    "trigger-grant",
    "trigger-watcher-filters"
-  ],
-  "whenever dáin attacks, he deals damage equal to the number of dwarves you control to each opponent.": [
-   "damage-targets",
-   "variable-amounts"
   ],
   "whenever equipped creature attacks alone, you draw a card and you lose N life.": [
    "multi-effect",
@@ -1686,13 +1679,6 @@
   ],
   "whenever equipped creature dies, attach ~ to target creature you control.": [
    "trigger-attach"
-  ],
-  "whenever fíli or another nontoken dwarf you control enters, create a N/N red dwarf creature token.": [
-   "token-in-trigger",
-   "trigger-watcher-filters"
-  ],
-  "whenever gimli deals combat damage to a player, create a treasure token.": [
-   "token-in-trigger"
   ],
   "whenever you cast a historic spell, create a treasure token.": [
    "token-in-trigger",
@@ -1750,6 +1736,9 @@
    "may-and-if-you-do",
    "trigger-events"
   ],
+  "whenever ~ deals combat damage to a player, create a treasure token.": [
+   "token-in-trigger"
+  ],
   "whenever ~ enters or attacks, exile the top x cards of your library, where x is the number of creatures you control with power N or greater.": [
    "library-top",
    "trigger-watcher-filters",
@@ -1791,6 +1780,10 @@
   "whenever ~ or another equipment you control enters, you may attach that equipment to target creature you control.": [
    "may-and-if-you-do",
    "trigger-attach",
+   "trigger-watcher-filters"
+  ],
+  "whenever ~ or another nontoken dwarf you control enters, create a N/N red dwarf creature token.": [
+   "token-in-trigger",
    "trigger-watcher-filters"
   ],
   "white creatures you control gain protection from the chosen color until end of turn.": [

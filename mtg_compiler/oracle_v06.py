@@ -752,6 +752,10 @@ class ManifestOracle:
                 continue
             self._value(name, s, obj[name], kind, cond_pos, obj)
 
+    @property
+    def _minor(self) -> int:
+        return dsl_tuple(self.dsl)[1]
+
     def _in_version(self, entry) -> bool:
         since = _prop(entry, "since")
         return since is _MISSING or dsl_at_least(self.dsl, str(since))
@@ -988,12 +992,16 @@ class ManifestOracle:
         if _kind(v) != "Object":
             self._bad("Structure")
             return
+        aos = _prop(spec, "amountObjectSince")            # 0.3.25: a slot that takes an amount object from a MINOR
+        if aos is not _MISSING and int(str(aos).split(".")[1]) > self._minor:
+            self._bad("Structure")
+            return
         k = _str(v, "kind")
         if k is None:
             self._bad("Structure")
             return
         kind = _prop(_get(_get(self.V, "amount"), "kinds"), k)
-        if kind is _MISSING:
+        if kind is _MISSING or not self._in_version(kind):
             self._bad("Vocabulary")
             return
         if not _has(_get(kind, "positions"), _str(spec, "position")):
@@ -1004,8 +1012,61 @@ class ManifestOracle:
         nv = _prop(v, "n")
         if k == "fixed" and _is_int32(nv) and mn is not None and nv < mn:
             self._bad("Parameter")
-        if not _flag(kind, "supported"):
+        # 0.3.25 (manifest kinds[k].countFields/countOf): a counted kind's selector `of` and fields (others Unimplemented).
+        cf = _prop(kind, "countFields")
+        sel = _prop(v, "of")
+        if cf is not _MISSING and sel is not _MISSING and _kind(sel) == "Object":
+            if _str(sel, "of") != _str(kind, "countOf"):
+                self._bad("Unimplemented")
+            known = _get(_get(self.V, "selector"), "fields")
+            for pname in sel:
+                if not _has(cf, pname) and _prop(known, pname) is not _MISSING:
+                    self._bad("Unimplemented")
+        # 0.3.25: `supportedSince` turns a defined kind on from that MINOR; `implementedPositions` limits where.
+        ss = _prop(kind, "supportedSince")
+        supported = _flag(kind, "supported") or (ss is not _MISSING and int(str(ss).split(".")[1]) <= self._minor)
+        if not supported:
             self._bad("Unimplemented")
+        else:
+            ip = _prop(kind, "implementedPositions")
+            if ip is not _MISSING and not _has(ip, _str(spec, "position")):
+                self._bad("Unimplemented")
+
+    def _computed_amounts(self, kind, effects, has_target) -> None:
+        """0.3.25 (manifest `v06.amount.computedSlots`, `computedOwners`): a computed amount (kind not `fixed`) only
+        in those slots of those owners (else Unimplemented); `statOf` `of: target` needs a targeted effect or spell
+        targets (else Constraint)."""
+        am = _get(self.V, "amount")
+        slots_by_node = _prop(am, "computedSlots")
+        if slots_by_node is _MISSING:
+            return
+        for e in effects:
+            node = _str(e, "node")
+            en = _prop(_get(self.V, "effects"), node) if node is not None else _MISSING
+            if en is _MISSING:
+                continue
+            slots = _get(en, "slots")
+            for sname in sorted(slots, key=lambda s: s.encode("utf-16-be")):
+                sl = slots[sname]
+                if _str(sl, "type") != "amount":
+                    continue
+                v = _prop(e, sname)
+                if v is _MISSING or _kind(v) != "Object":
+                    continue
+                k = _str(v, "kind")
+                if k is None or k == "fixed":
+                    continue
+                kd = _prop(_get(am, "kinds"), k)
+                if kd is _MISSING or not self._in_version(kd):
+                    continue
+                kss = _prop(kd, "supportedSince")
+                if not (_flag(kd, "supported") or (kss is not _MISSING and int(str(kss).split(".")[1]) <= self._minor)):
+                    continue            # only a kind this file's MINOR implements (an earlier file keeps its verdict)
+                sls = _prop(slots_by_node, node)
+                if not _has(_get(am, "computedOwners"), kind) or sls is _MISSING or not _has(sls, sname):
+                    self._bad("Unimplemented")
+                elif k == "statOf" and _str(v, "of") == "target" and not has_target:
+                    self._bad("Constraint")
 
     def _costs(self, v, kind) -> None:
         if _kind(v) != "Array":
@@ -1102,6 +1163,7 @@ class ManifestOracle:
         elif count > imax if imax is not _MISSING else count != _get(ak, "implementedEffects"):
             self._bad("Unimplemented")
         targeted = 0
+        has_target = False
         spell_targets = _str(owner, "targets")
         for e in v:
             if _kind(e) != "Object":
@@ -1149,6 +1211,9 @@ class ManifestOracle:
                 shape = True
             if not shape:
                 self._bad("Constraint")
+            if w.startswith("target"):
+                has_target = True
+        self._computed_amounts(kind, v, has_target or (spell_targets is not None and spell_targets != "none"))
 
     # ------------------------------------------------------------ constraint grammar (data)
     def _constraints(self, scope, obj) -> None:

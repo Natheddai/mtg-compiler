@@ -436,7 +436,8 @@ def build_cost_modifier(m: re.Match, manifest: dict | None = None,
         return Refused("cost_modifier_floor", "a floor on a cost reduction has no shape in the pinned manifest")
     if m.group("set") is not None:
         return Refused("cost_modifier_set_cost", "a spell that costs a set amount has no shape in the pinned manifest")
-    subj = re.sub(r"^[A-Z][a-z]+(?: [a-z]+)* — ", "", m.group("subj"))     # an ability word: "Strive — "
+    subj = re.sub(r"^(?![IVX]+\b)[A-Za-z][A-Za-z'-]*(?: [A-Za-z][A-Za-z'-]*)* — ", "",
+                  m.group("subj"))   # an ability word of any case ("Strive — ", "Unearthly Power — "); not a chapter "II — "
     amount, direction = m.group("amt").upper(), {"more": "increase", "less": "reduce"}[m.group("dir").lower()]
     if m.group("what").lower() == "activate" or re.match(r"this ability\b", subj, re.IGNORECASE):
         if m.group("what").lower() != "activate":

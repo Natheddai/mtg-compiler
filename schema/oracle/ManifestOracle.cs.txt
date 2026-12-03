@@ -459,13 +459,48 @@ public sealed class ManifestOracle
             return;
         }
         if (v.ValueKind != JsonValueKind.Object) { Bad("Structure"); return; }
+        if (Prop(spec, "amountObjectSince", out var aos) && int.Parse(aos.GetString()!.Split('.')[1]) > minor) { Bad("Structure"); return; } // 0.3.25
         var k = Str(v, "kind");
         if (k == null) { Bad("Structure"); return; }
-        if (!V.GetProperty("amount").GetProperty("kinds").TryGetProperty(k, out var kind)) { Bad("Vocabulary"); return; }
+        if (!V.GetProperty("amount").GetProperty("kinds").TryGetProperty(k, out var kind) || !InVersion(kind)) { Bad("Vocabulary"); return; }
         if (!Has(kind.GetProperty("positions"), Str(spec, "position")!)) { Bad("Position"); return; }
         if (Prop(kind, "params", out var ps)) Fields(v, ps, "amount", null, v, "kind"); else Fields(v, JsonDocument.Parse("{}").RootElement, "amount", null, v, "kind");
         if (k == "fixed" && Prop(v, "n", out var nv) && nv.ValueKind == JsonValueKind.Number && nv.TryGetInt32(out int fn) && min != null && fn < min) Bad("Parameter");
-        if (!Flag(kind, "supported")) Bad("Unimplemented");
+        // 0.3.25 (manifest kinds[k].countFields/countOf): a counted kind's selector `of` and fields (others Unimplemented).
+        if (Prop(kind, "countFields", out var cf) && Prop(v, "of", out var sel) && sel.ValueKind == JsonValueKind.Object)
+        {
+            if (Str(sel, "of") != Str(kind, "countOf")) Bad("Unimplemented");
+            var known = V.GetProperty("selector").GetProperty("fields");
+            foreach (var p in sel.EnumerateObject()) if (!Has(cf, p.Name) && known.TryGetProperty(p.Name, out _)) Bad("Unimplemented");
+        }
+        // 0.3.25: `supportedSince` turns a defined kind on from that MINOR; `implementedPositions` limits where.
+        bool supported = Flag(kind, "supported") || (Prop(kind, "supportedSince", out var ss) && int.Parse(ss.GetString()!.Split('.')[1]) <= minor);
+        if (!supported) Bad("Unimplemented");
+        else if (Prop(kind, "implementedPositions", out var ip) && !Has(ip, Str(spec, "position")!)) Bad("Unimplemented");
+    }
+
+    /// <summary>0.3.25 (manifest `v06.amount.computedSlots`, `computedOwners`): a computed amount (kind not `fixed`) only in those slots
+    /// of those owners (else Unimplemented); `statOf` `of: target` needs a targeted effect or spell targets (else Constraint).</summary>
+    private void ComputedAmounts(string kind, JsonElement effects, bool hasTarget)
+    {
+        var am = V.GetProperty("amount");
+        if (!Prop(am, "computedSlots", out var slotsByNode)) return;
+        foreach (var e in effects.EnumerateArray())
+        {
+            var node = Str(e, "node");
+            if (node == null || !V.GetProperty("effects").TryGetProperty(node, out var en)) continue;
+            foreach (var sl in en.GetProperty("slots").EnumerateObject().OrderBy(x => x.Name, StringComparer.Ordinal))
+            {
+                if (Str(sl.Value, "type") != "amount" || !Prop(e, sl.Name, out var v) || v.ValueKind != JsonValueKind.Object) continue;
+                var k = Str(v, "kind");
+                if (k == null || k == "fixed") continue;
+                // Only a kind this file's MINOR implements (an earlier file keeps its verdict).
+                if (!am.GetProperty("kinds").TryGetProperty(k, out var kd) || !InVersion(kd)
+                    || !(Flag(kd, "supported") || (Prop(kd, "supportedSince", out var kss) && int.Parse(kss.GetString()!.Split('.')[1]) <= minor))) continue;
+                if (!Has(am.GetProperty("computedOwners"), kind) || !(Prop(slotsByNode, node, out var sls) && Has(sls, sl.Name))) Bad("Unimplemented");
+                else if (k == "statOf" && Str(v, "of") == "target" && !hasTarget) Bad("Constraint");
+            }
+        }
     }
 
     private void Costs(JsonElement v, string kind)
@@ -520,7 +555,7 @@ public sealed class ManifestOracle
         if (count == 0) { Bad("Structure"); return; }
         if (count > ak.GetProperty("maxEffects").GetInt32()) Bad("Constraint");
         else if (Prop(ak, "implementedEffectsMax", out var emx) ? count > emx.GetInt32() : count != ak.GetProperty("implementedEffects").GetInt32()) Bad("Unimplemented");
-        int targeted = 0;
+        int targeted = 0; bool hasTarget = false;
         string? spellTargets = Str(owner, "targets");
         string? costKind = null;
         if (kind == "activated" && Prop(owner, "costs", out var cs) && cs.ValueKind == JsonValueKind.Array && cs.GetArrayLength() == 1) costKind = Str(cs[0], "cost");
@@ -545,7 +580,9 @@ public sealed class ManifestOracle
                 _ => true,
             };
             if (!shape) Bad("Constraint");
+            if (w.StartsWith("target", StringComparison.Ordinal)) hasTarget = true;
         }
+        ComputedAmounts(kind, v, hasTarget || (spellTargets != null && spellTargets != "none"));
     }
 
     // ---------------------------------------------------------------- constraint grammar (data)

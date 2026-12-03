@@ -29,21 +29,37 @@ KNOWN_TYPES = {
 }
 
 
+_SELF_TRIGGER = re.compile(r"(?m)^((?:When|Whenever) ~ (?:attacks|enters(?: the battlefield)?|dies|"
+                           r"leaves the battlefield|blocks), )(?:he|she|it)\b")
+_OF_NAME = re.compile(r"^(\S+) (?:of|the) \S")
+
+
 def substitute_tilde(text: str, name: str, legendary: bool = False) -> str:
     """Replace occurrences of the card name with ~ for canonical matching.
 
     For a legendary card whose name has a comma, Oracle text refers to the card by the part before the comma
-    ("Whenever Dwalin attacks"), so that short form is a self-reference too (ruling 2026-11-25). It is never
-    substituted for a non-legendary card, inside double quotes (a named card), as part of a longer word, or when a
-    capitalised word follows it (another card's name, "Dwalin Ironfist")."""
+    ("Whenever Dwalin attacks"), so that short form is a self-reference too (ruling 2026-11-25). The same holds for a
+    legendary name with no comma that reads "<Name> of ..." or "<Name> the ..." ("Dáin of the Ancient Halls" ->
+    "Dáin"; ruling 2026-11-29-4e19593 item 2). It is never substituted for a non-legendary card, inside double
+    quotes (a named card), as part of a longer word, or when a capitalised word follows it (another card's name,
+    "Dwalin Ironfist").
+
+    A pronoun standing for the card itself is read as ~ where it is the subject right after a trigger about ~:
+    "Whenever ~ attacks, he deals ..." -> "Whenever ~ attacks, ~ deals ..." (the trigger names only the card, so the
+    pronoun can only mean it)."""
     if not text or not name:
         return text
     out = re.compile(re.escape(name), re.IGNORECASE).sub("~", text)
-    short = name.split(",")[0].strip() if legendary and "," in name else ""
-    if not short:
-        return out
-    rx = re.compile(rf"(?<![\w\"]){re.escape(short)}(?!\w)(?! [A-Z])")
-    return rx.sub(lambda m: m.group(0) if out.count('"', 0, m.start()) % 2 else "~", out)
+    short = ""
+    if legendary:
+        if "," in name:
+            short = name.split(",")[0].strip()
+        elif _OF_NAME.match(name):
+            short = _OF_NAME.match(name).group(1)
+    if short:
+        rx = re.compile(rf"(?<![\w\"]){re.escape(short)}(?!\w)(?! [A-Z])")
+        out = rx.sub(lambda m: m.group(0) if out.count('"', 0, m.start()) % 2 else "~", out)
+    return _SELF_TRIGGER.sub(r"\1~", out)
 
 
 def strip_reminder_text(text: str) -> str:

@@ -138,7 +138,7 @@ def test_vendored_files_carry_the_engines_pack_hashes():
     # what we vendor from this pack: the manifest, the v0.12 schema, the README, oracle/, examples-v06/.
     # verdicts-random-2000.jsonl is not in the 0.3.11 pack (unchanged since 0.3.8, so not re-vendored --
     # "changed files only"); it stays pinned to its 0.3.8 hash.
-    assert {f"capabilities-{ENGINE_VERSION}.json", "schema/card-dsl.v0.17.json", "schema/COMPILER_README.md",
+    assert {f"capabilities-{ENGINE_VERSION}.json", "schema/card-dsl.v0.18.json", "schema/COMPILER_README.md",
             "schema/oracle/ManifestOracle.cs.txt"} <= from_pack
     assert {p for p in recorded if p.startswith("examples-v06/")} <= from_pack
     assert [p for p in from_pack if recorded[p] != pack[p]] == []

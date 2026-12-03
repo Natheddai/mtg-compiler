@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 177,
+  "cardsNotFullySupported": 176,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -423,7 +423,6 @@
         "Crucible of the Spirit Dragon",
         "Dragon Tempest",
         "Dragonhawk, Fate's Tempest",
-        "Dáin of the Ancient Halls",
         "Excalibur, Sword of Eden",
         "Green Sun's Twilight",
         "Hoard-Smelter Dragon",
@@ -432,7 +431,6 @@
         "Magmaquake",
         "Orcrist, Goblin-cleaver",
         "Ori, Plate Stacker",
-        "Rishkar's Expertise",
         "Scourge of Valkas",
         "Sphere of Safety",
         "Strength-Testing Hammer",
@@ -908,29 +906,6 @@
     },
     {
       "cardsBlocked": [
-        "Chain Reaction",
-        "Desert",
-        "Dragon Tempest",
-        "Dáin of the Ancient Halls",
-        "Klauth's Will",
-        "Magmaquake",
-        "Outpost Siege",
-        "Rile"
-      ],
-      "cardsUnblocked": [],
-      "id": "damage-targets",
-      "proposedNodeShape": {
-        "node": "damage",
-        "target": {
-          "mode": "each|target",
-          "state": [],
-          "stats": []
-        }
-      },
-      "title": "damage to filtered targets or groups"
-    },
-    {
-      "cardsBlocked": [
         "Barbarian Class",
         "Chaos Dragon",
         "Component Pouch",
@@ -967,6 +942,28 @@
         }
       },
       "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
+    },
+    {
+      "cardsBlocked": [
+        "Chain Reaction",
+        "Desert",
+        "Dragon Tempest",
+        "Klauth's Will",
+        "Magmaquake",
+        "Outpost Siege",
+        "Rile"
+      ],
+      "cardsUnblocked": [],
+      "id": "damage-targets",
+      "proposedNodeShape": {
+        "node": "damage",
+        "target": {
+          "mode": "each|target",
+          "state": [],
+          "stats": []
+        }
+      },
+      "title": "damage to filtered targets or groups"
     },
     {
       "cardsBlocked": [
@@ -1164,7 +1161,7 @@
       "title": "Class levels"
     }
   ],
-  "engineVersion": "0.3.24",
+  "engineVersion": "0.3.25",
   "groups": [
     {
       "capabilities": [
@@ -1790,17 +1787,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "draw N cards and create a treasure token."
-    },
-    {
-      "capabilities": [
-        "variable-amounts"
-      ],
-      "cards": [
-        "Rishkar's Expertise"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "draw cards equal to the greatest power among creatures you control."
     },
     {
       "capabilities": [
@@ -3531,7 +3517,7 @@
       ],
       "class": "engine-gap",
       "count": 1,
-      "phrase": "whenever another legendary creature you control enters, put a +N/+N counter on gimli."
+      "phrase": "whenever another legendary creature you control enters, put a +N/+N counter on ~."
     },
     {
       "capabilities": [
@@ -3568,18 +3554,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever dáin attacks, each equipped attacking creature gains double strike until end of turn."
-    },
-    {
-      "capabilities": [
-        "damage-targets",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Dáin of the Ancient Halls"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever dáin attacks, he deals damage equal to the number of dwarves you control to each opponent."
     },
     {
       "capabilities": [
@@ -3733,29 +3707,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever equipped creature dies, attach ~ to target creature you control."
-    },
-    {
-      "capabilities": [
-        "token-in-trigger",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Fíli the Pathfinder"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever fíli or another nontoken dwarf you control enters, create a N/N red dwarf creature token."
-    },
-    {
-      "capabilities": [
-        "token-in-trigger"
-      ],
-      "cards": [
-        "Gimli of the Glittering Caves"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever gimli deals combat damage to a player, create a treasure token."
     },
     {
       "capabilities": [
@@ -3927,6 +3878,17 @@
     },
     {
       "capabilities": [
+        "token-in-trigger"
+      ],
+      "cards": [
+        "Gimli of the Glittering Caves"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ deals combat damage to a player, create a treasure token."
+    },
+    {
+      "capabilities": [
         "library-top",
         "trigger-watcher-filters",
         "variable-amounts"
@@ -4039,6 +4001,18 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever ~ or another equipment you control enters, you may attach that equipment to target creature you control."
+    },
+    {
+      "capabilities": [
+        "token-in-trigger",
+        "trigger-watcher-filters"
+      ],
+      "cards": [
+        "Fíli the Pathfinder"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever ~ or another nontoken dwarf you control enters, create a N/N red dwarf creature token."
     },
     {
       "capabilities": [

@@ -15,8 +15,8 @@
     },
     "Aerial Responder": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "aerial_responder",
@@ -69,8 +69,8 @@
     },
     "Arcane Encyclopedia": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "arcane_encyclopedia",
@@ -89,8 +89,8 @@
     },
     "Arcane Signet": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "arcane_signet",
@@ -135,8 +135,8 @@
     },
     "Arid Mesa": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "arid_mesa",
@@ -222,8 +222,8 @@
     },
     "Basilisk Collar": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "basilisk_collar",
@@ -341,8 +341,8 @@
     },
     "Bofur, Reliable Guardian // Concerted Care": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "bofur_reliable_guardian",
@@ -531,8 +531,8 @@
     },
     "Cinder Glade": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "cinder_glade",
@@ -553,8 +553,8 @@
     },
     "Clifftop Retreat": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "clifftop_retreat",
@@ -597,8 +597,8 @@
     },
     "Command Tower": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "command_tower",
@@ -630,8 +630,8 @@
     },
     "Commander's Sphere": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "commander_s_sphere",
@@ -692,8 +692,8 @@
     },
     "Cultivate": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "cultivate",
@@ -712,8 +712,8 @@
     },
     "Darksteel Plate": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "darksteel_plate",
@@ -732,8 +732,8 @@
     },
     "Defense Grid": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "defense_grid",
@@ -833,8 +833,8 @@
     },
     "Dragonlord's Servant": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "dragonlord_s_servant",
@@ -865,8 +865,8 @@
     },
     "Dragonspeaker Shaman": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "dragonspeaker_shaman",
@@ -935,8 +935,8 @@
     },
     "Dwarven Mauler": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "dwarven_mauler",
@@ -970,8 +970,8 @@
     },
     "Dwarven Provisioner": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "dwarven_provisioner",
@@ -990,8 +990,8 @@
     },
     "Dwarven Recruiter": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "dwarven_recruiter",
@@ -1036,15 +1036,23 @@
       "strippedCostText": []
     },
     "Dáin of the Ancient Halls": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.18",
+        "engine": "0.3.25",
+        "results": [
+          {
+            "card": "dain_of_the_ancient_halls",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dáin of the Ancient Halls",
-      "residue": [
-        "Whenever Dáin attacks, he deals damage equal to the number of Dwarves you control to each opponent."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dáin's Company": {
@@ -1215,8 +1223,8 @@
     },
     "Fireshrieker": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "fireshrieker",
@@ -1310,7 +1318,7 @@
       "residue": [
         "Storied.",
         "As long as you have an enduring story, creatures you control get +1/+1.",
-        "Whenever Fíli or another nontoken Dwarf you control enters, create a 2/2 red Dwarf creature token."
+        "Whenever ~ or another nontoken Dwarf you control enters, create a 2/2 red Dwarf creature token."
       ],
       "strippedCostText": []
     },
@@ -1387,8 +1395,8 @@
       "fullySupported": false,
       "name": "Gimli of the Glittering Caves",
       "residue": [
-        "Whenever another legendary creature you control enters, put a +1/+1 counter on Gimli.",
-        "Whenever Gimli deals combat damage to a player, create a Treasure token."
+        "Whenever another legendary creature you control enters, put a +1/+1 counter on ~.",
+        "Whenever ~ deals combat damage to a player, create a Treasure token."
       ],
       "strippedCostText": []
     },
@@ -1419,8 +1427,8 @@
     },
     "Glóin the Mighty // Easy Pickings": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "gloin_the_mighty",
@@ -1453,8 +1461,8 @@
     },
     "Goblin Anarchomancer": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "goblin_anarchomancer",
@@ -1596,8 +1604,8 @@
     },
     "Hedron Archive": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "hedron_archive",
@@ -1761,8 +1769,8 @@
     },
     "Kor Halberd": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "kor_halberd",
@@ -1835,8 +1843,8 @@
     },
     "Loxodon Warhammer": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "loxodon_warhammer",
@@ -1934,8 +1942,8 @@
     },
     "Mossfire Valley": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "mossfire_valley",
@@ -2005,8 +2013,8 @@
     },
     "Open the Armory": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "open_the_armory",
@@ -2129,8 +2137,8 @@
     },
     "Pearl Medallion": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "pearl_medallion",
@@ -2149,8 +2157,8 @@
     },
     "Plateau": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "plateau",
@@ -2198,8 +2206,8 @@
     },
     "Radiant Summit": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "radiant_summit",
@@ -2220,8 +2228,8 @@
     },
     "Rampant Growth": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "rampant_growth",
@@ -2312,7 +2320,6 @@
       "fullySupported": false,
       "name": "Rishkar's Expertise",
       "residue": [
-        "Draw cards equal to the greatest power among creatures you control.",
         "You may cast a spell with mana value 5 or less from your hand without paying its mana cost."
       ],
       "strippedCostText": []
@@ -2422,8 +2429,8 @@
     },
     "Skyship Stalker": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "skyship_stalker",
@@ -2442,8 +2449,8 @@
     },
     "Sol Ring": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "sol_ring",
@@ -2510,8 +2517,8 @@
     },
     "Steelshaper's Gift": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "steelshaper_s_gift",
@@ -2584,8 +2591,8 @@
     },
     "Swiftfoot Boots": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "swiftfoot_boots",
@@ -2622,8 +2629,8 @@
     },
     "Sword of Vengeance": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "sword_of_vengeance",
@@ -2666,8 +2673,8 @@
     },
     "Sylvan Tutor": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "sylvan_tutor",
@@ -2711,8 +2718,8 @@
     },
     "The Autonomous Furnace": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "the_autonomous_furnace",
@@ -2731,8 +2738,8 @@
     },
     "The Hunter Maze": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "the_hunter_maze",
@@ -2906,8 +2913,8 @@
     },
     "Twinscroll Shaman": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "twinscroll_shaman",
@@ -2995,8 +3002,8 @@
     },
     "Vulshok Morningstar": {
       "checkerReport": {
-        "dsl": "0.17",
-        "engine": "0.3.24",
+        "dsl": "0.18",
+        "engine": "0.3.25",
         "results": [
           {
             "card": "vulshok_morningstar",
@@ -3136,7 +3143,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 14,
+      "fullySupported": 15,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -3386,6 +3393,6 @@
       "total": 77
     }
   },
-  "dsl": "0.17",
-  "engineVersion": "0.3.24"
+  "dsl": "0.18",
+  "engineVersion": "0.3.25"
 }
