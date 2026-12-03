@@ -33,6 +33,33 @@
       "residue": [],
       "strippedCostText": []
     },
+    "Akroma's Memorial": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Akroma's Memorial",
+      "residue": [
+        "Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red."
+      ],
+      "strippedCostText": []
+    },
+    "Ancestral Katana": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Ancestral Katana",
+      "residue": [
+        "Whenever a Samurai or Warrior you control attacks alone, you may pay {1}.",
+        "When you do, attach this Equipment to it."
+      ],
+      "strippedCostText": [
+        "({3}: Attach to target creature you control. Equip only as a sorcery.)"
+      ]
+    },
     "Ancient Den": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -65,6 +92,26 @@
       "residue": [
         "Target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn."
       ],
+      "strippedCostText": []
+    },
+    "Araba Mothrider": {
+      "checkerReport": {
+        "dsl": "0.20",
+        "engine": "0.3.27",
+        "results": [
+          {
+            "card": "araba_mothrider",
+            "outcome": "fail",
+            "reason": "creature has a becomes-blocked/is-dealt-damage trigger but cannot attack or be blocked"
+          }
+        ]
+      },
+      "checkerVerdict": "fail",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": false,
+      "name": "Araba Mothrider",
+      "residue": [],
       "strippedCostText": []
     },
     "Arcane Encyclopedia": {
@@ -165,6 +212,19 @@
       ],
       "strippedCostText": []
     },
+    "Auron, Venerated Guardian": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Auron, Venerated Guardian",
+      "residue": [
+        "Shooting Star — Whenever ~ attacks, put a +1/+1 counter on it.",
+        "When you do, exile target creature defending player controls with power less than ~'s power until ~ leaves the battlefield."
+      ],
+      "strippedCostText": []
+    },
     "Authority of the Consuls": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -201,6 +261,33 @@
       "name": "Banishing Light",
       "residue": [
         "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield."
+      ],
+      "strippedCostText": []
+    },
+    "Banishing Slash": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Banishing Slash",
+      "residue": [
+        "Destroy up to one target artifact, enchantment, or tapped creature.",
+        "Then if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance."
+      ],
+      "strippedCostText": []
+    },
+    "Banner of Kinship": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Banner of Kinship",
+      "residue": [
+        "As this artifact enters, choose a creature type.",
+        "This artifact enters with a fellowship counter on it for each creature you control of the chosen type.",
+        "Creatures you control of the chosen type get +1/+1 for each fellowship counter on this artifact."
       ],
       "strippedCostText": []
     },
@@ -452,6 +539,19 @@
       ],
       "strippedCostText": []
     },
+    "Call to Glory": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Call to Glory",
+      "residue": [
+        "Untap all creatures you control.",
+        "Samurai creatures you control get +1/+1 until end of turn."
+      ],
+      "strippedCostText": []
+    },
     "Carnelian Orb of Dragonkind": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -461,6 +561,18 @@
       "name": "Carnelian Orb of Dragonkind",
       "residue": [
         "If that mana is spent on a Dragon creature spell, it gains haste until end of turn."
+      ],
+      "strippedCostText": []
+    },
+    "Cathars' Crusade": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Cathars' Crusade",
+      "residue": [
+        "Whenever a creature you control enters, put a +1/+1 counter on each creature you control."
       ],
       "strippedCostText": []
     },
@@ -526,6 +638,20 @@
         "This creature attacks each combat if able.",
         "At the beginning of combat on your turn, each player rolls a d20.",
         "If one or more opponents had the highest result, this creature can't attack those players or planeswalkers they control this combat."
+      ],
+      "strippedCostText": []
+    },
+    "Chronicle of Victory": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Chronicle of Victory",
+      "residue": [
+        "As ~ enters, choose a creature type.",
+        "Creatures you control of the chosen type get +2/+2 and have first strike and trample.",
+        "Whenever you cast a spell of the chosen type, draw a card."
       ],
       "strippedCostText": []
     },
@@ -676,6 +802,20 @@
       ],
       "strippedCostText": []
     },
+    "Crown of Gondor": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Crown of Gondor",
+      "residue": [
+        "Equipped creature gets +1/+1 for each creature you control.",
+        "When a legendary creature you control enters, if there is no monarch, you become the monarch.",
+        "This ability costs {3} less to activate if you're the monarch."
+      ],
+      "strippedCostText": []
+    },
     "Crucible of the Spirit Dragon": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -710,6 +850,19 @@
       "residue": [],
       "strippedCostText": []
     },
+    "Cyan, Vengeful Samurai": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Cyan, Vengeful Samurai",
+      "residue": [
+        "This spell costs {1} less to cast for each creature card in your graveyard.",
+        "Whenever one or more creature cards leave your graveyard, put a +1/+1 counter on ~."
+      ],
+      "strippedCostText": []
+    },
     "Darksteel Plate": {
       "checkerReport": {
         "dsl": "0.20",
@@ -728,6 +881,20 @@
       "fullySupported": true,
       "name": "Darksteel Plate",
       "residue": [],
+      "strippedCostText": []
+    },
+    "Dawn of Hope": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Dawn of Hope",
+      "residue": [
+        "Whenever you gain life, you may pay {2}.",
+        "If you do, draw a card.",
+        "{3}{W}: Create a 1/1 white Soldier creature token with lifelink."
+      ],
       "strippedCostText": []
     },
     "Defense Grid": {
@@ -775,6 +942,40 @@
       "residue": [
         "{T}: This land deals 1 damage to target attacking creature.",
         "Activate only during the end of combat step."
+      ],
+      "strippedCostText": []
+    },
+    "Devoted Retainer": {
+      "checkerReport": {
+        "dsl": "0.20",
+        "engine": "0.3.27",
+        "results": [
+          {
+            "card": "devoted_retainer",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
+      "name": "Devoted Retainer",
+      "residue": [],
+      "strippedCostText": []
+    },
+    "Door of Destinies": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Door of Destinies",
+      "residue": [
+        "As this artifact enters, choose a creature type.",
+        "Whenever you cast a spell of the chosen type, put a charge counter on this artifact.",
+        "Creatures you control of the chosen type get +1/+1 for each charge counter on this artifact."
       ],
       "strippedCostText": []
     },
@@ -1122,6 +1323,30 @@
       ],
       "strippedCostText": []
     },
+    "Eiganjo Exemplar": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Eiganjo Exemplar",
+      "residue": [
+        "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+1 until end of turn."
+      ],
+      "strippedCostText": []
+    },
+    "Eiganjo, Seat of the Empire": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Eiganjo, Seat of the Empire",
+      "residue": [
+        "Channel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature."
+      ],
+      "strippedCostText": []
+    },
     "Electrostatic Infantry": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -1155,6 +1380,18 @@
       "name": "Erebor Flamesmith",
       "residue": [
         "Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent."
+      ],
+      "strippedCostText": []
+    },
+    "Esper Sentinel": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Esper Sentinel",
+      "residue": [
+        "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power."
       ],
       "strippedCostText": []
     },
@@ -1349,6 +1586,22 @@
       ],
       "strippedCostText": []
     },
+    "Gathering Stone": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Gathering Stone",
+      "residue": [
+        "As this artifact enters, choose a creature type.",
+        "Spells you cast of the chosen type cost {1} less to cast.",
+        "When this artifact enters and at the beginning of your upkeep, look at the top card of your library.",
+        "If it's a card of the chosen type, you may reveal it and put it into your hand.",
+        "If you don't put the card into your hand, you may put it into your graveyard."
+      ],
+      "strippedCostText": []
+    },
     "Generous Gift": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -1535,6 +1788,18 @@
         "({1}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
+    "Grappling Hook": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Grappling Hook",
+      "residue": [
+        "Whenever equipped creature attacks, you may have target creature block it this turn if able."
+      ],
+      "strippedCostText": []
+    },
     "Green Sun's Twilight": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -1588,6 +1853,18 @@
       ],
       "strippedCostText": []
     },
+    "Hand of Honor": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Hand of Honor",
+      "residue": [
+        "Protection from black."
+      ],
+      "strippedCostText": []
+    },
     "Haven of the Spirit Dragon": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -1632,6 +1909,21 @@
       "residue": [
         "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary.",
         "That token gains haste."
+      ],
+      "strippedCostText": []
+    },
+    "Herald's Horn": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Herald's Horn",
+      "residue": [
+        "As this artifact enters, choose a creature type.",
+        "Creature spells you cast of the chosen type cost {1} less to cast.",
+        "At the beginning of your upkeep, look at the top card of your library.",
+        "If it's a creature card of the chosen type, you may reveal it and put it into your hand."
       ],
       "strippedCostText": []
     },
@@ -1686,6 +1978,63 @@
       ],
       "strippedCostText": []
     },
+    "Imperial Oath": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Imperial Oath",
+      "residue": [
+        "Create three 2/2 white Samurai creature tokens with vigilance.",
+        "Scry 3."
+      ],
+      "strippedCostText": []
+    },
+    "Imperial Subduer": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Imperial Subduer",
+      "residue": [
+        "Whenever a Samurai or Warrior you control attacks alone, tap target creature you don't control."
+      ],
+      "strippedCostText": []
+    },
+    "Indebted Samurai": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Indebted Samurai",
+      "residue": [
+        "Whenever a Samurai you control dies, you may put a +1/+1 counter on this creature."
+      ],
+      "strippedCostText": []
+    },
+    "Inner-Chamber Guard": {
+      "checkerReport": {
+        "dsl": "0.20",
+        "engine": "0.3.27",
+        "results": [
+          {
+            "card": "inner_chamber_guard",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
+      "name": "Inner-Chamber Guard",
+      "residue": [],
+      "strippedCostText": []
+    },
     "Inventors' Fair": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -1709,6 +2058,74 @@
       "name": "Iron Hills Blacksmith",
       "residue": [
         "When this creature enters, create a colorless Equipment artifact token named Axe with \"Equipped creature gets +1/+0\" and equip {2}."
+      ],
+      "strippedCostText": []
+    },
+    "Ironsoul Enforcer": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Ironsoul Enforcer",
+      "residue": [
+        "Whenever this creature or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield."
+      ],
+      "strippedCostText": []
+    },
+    "Karn's Bastion": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Karn's Bastion",
+      "residue": [
+        "{4}, {T}: Proliferate."
+      ],
+      "strippedCostText": []
+    },
+    "Kentaro, the Smiling Cat": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Kentaro, the Smiling Cat",
+      "residue": [
+        "You may pay {X} rather than pay the mana cost for Samurai spells you cast, where X is that spell's mana value."
+      ],
+      "strippedCostText": []
+    },
+    "Kitsune Blademaster": {
+      "checkerReport": {
+        "dsl": "0.20",
+        "engine": "0.3.27",
+        "results": [
+          {
+            "card": "kitsune_blademaster",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
+      "name": "Kitsune Blademaster",
+      "residue": [],
+      "strippedCostText": []
+    },
+    "Kitsune Dawnblade": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Kitsune Dawnblade",
+      "residue": [
+        "When this creature enters, you may tap target creature."
       ],
       "strippedCostText": []
     },
@@ -1767,6 +2184,52 @@
       ],
       "strippedCostText": []
     },
+    "Konda's Banner": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Konda's Banner",
+      "residue": [
+        "~ can be attached only to a legendary creature.",
+        "Creatures that share a color with equipped creature get +1/+1.",
+        "Creatures that share a creature type with equipped creature get +1/+1."
+      ],
+      "strippedCostText": []
+    },
+    "Konda's Hatamoto": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Konda's Hatamoto",
+      "residue": [
+        "As long as you control a legendary Samurai, this creature gets +1/+2 and has vigilance."
+      ],
+      "strippedCostText": []
+    },
+    "Konda, Lord of Eiganjo": {
+      "checkerReport": {
+        "dsl": "0.20",
+        "engine": "0.3.27",
+        "results": [
+          {
+            "card": "konda_lord_of_eiganjo",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
+      "name": "Konda, Lord of Eiganjo",
+      "residue": [],
+      "strippedCostText": []
+    },
     "Kor Halberd": {
       "checkerReport": {
         "dsl": "0.20",
@@ -1801,6 +2264,20 @@
         "As long as you have an enduring story, you may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.",
         "Whenever another Dwarf or Equipment you control enters, draw a card.",
         "This ability triggers only once each turn."
+      ],
+      "strippedCostText": []
+    },
+    "Leonardo, Sewer Samurai": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Leonardo, Sewer Samurai",
+      "residue": [
+        "Sneak {2}{W}{W}.",
+        "During your turn, you may cast creature spells with power or toughness 1 or less from your graveyard.",
+        "If you cast a spell this way, that creature enters with a finality counter on it."
       ],
       "strippedCostText": []
     },
@@ -1914,6 +2391,18 @@
       ],
       "strippedCostText": []
     },
+    "Michiko Konda, Truth Seeker": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Michiko Konda, Truth Seeker",
+      "residue": [
+        "Whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice."
+      ],
+      "strippedCostText": []
+    },
     "Mirror Shield": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -1973,6 +2462,26 @@
       ],
       "strippedCostText": []
     },
+    "Mothrider Samurai": {
+      "checkerReport": {
+        "dsl": "0.20",
+        "engine": "0.3.27",
+        "results": [
+          {
+            "card": "mothrider_samurai",
+            "outcome": "fail",
+            "reason": "creature has a becomes-blocked/is-dealt-damage trigger but cannot attack or be blocked"
+          }
+        ]
+      },
+      "checkerVerdict": "fail",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": false,
+      "name": "Mothrider Samurai",
+      "residue": [],
+      "strippedCostText": []
+    },
     "Mountain Stronghold": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -1999,6 +2508,30 @@
       ],
       "strippedCostText": []
     },
+    "Nagao, Bound by Honor": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Nagao, Bound by Honor",
+      "residue": [
+        "Whenever ~ attacks, Samurai creatures you control get +1/+1 until end of turn."
+      ],
+      "strippedCostText": []
+    },
+    "Norika Yamazaki, the Poet": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Norika Yamazaki, the Poet",
+      "residue": [
+        "Whenever a Samurai or Warrior you control attacks alone, you may cast target enchantment card from your graveyard this turn."
+      ],
+      "strippedCostText": []
+    },
     "Norn's Annex": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -2008,6 +2541,46 @@
       "name": "Norn's Annex",
       "residue": [
         "Creatures can't attack you or planeswalkers you control unless their controller pays {W/P} for each of those creatures."
+      ],
+      "strippedCostText": []
+    },
+    "Oathkeeper, Takeno's Daisho": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Oathkeeper, Takeno's Daisho",
+      "residue": [
+        "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card.",
+        "When ~ is put into a graveyard from the battlefield, exile equipped creature."
+      ],
+      "strippedCostText": []
+    },
+    "Obelisk of Urd": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Obelisk of Urd",
+      "residue": [
+        "Convoke.",
+        "As this artifact enters, choose a creature type.",
+        "Creatures you control of the chosen type get +2/+2."
+      ],
+      "strippedCostText": []
+    },
+    "Opal-Eye, Konda's Yojimbo": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Opal-Eye, Konda's Yojimbo",
+      "residue": [
+        "{T}: The next time a source of your choice would deal damage this turn, that damage is dealt to ~ instead.",
+        "{1}{W}: Prevent the next 1 damage that would be dealt to ~ this turn."
       ],
       "strippedCostText": []
     },
@@ -2190,6 +2763,19 @@
       ],
       "strippedCostText": []
     },
+    "Puresteel Paladin": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Puresteel Paladin",
+      "residue": [
+        "Whenever an Equipment you control enters, you may draw a card.",
+        "Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts."
+      ],
+      "strippedCostText": []
+    },
     "Quick-Draw Katana": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -2336,6 +2922,26 @@
       ],
       "strippedCostText": []
     },
+    "Samurai Enforcers": {
+      "checkerReport": {
+        "dsl": "0.20",
+        "engine": "0.3.27",
+        "results": [
+          {
+            "card": "samurai_enforcers",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
+      "name": "Samurai Enforcers",
+      "residue": [],
+      "strippedCostText": []
+    },
     "Savage Ventmaw": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -2375,6 +2981,45 @@
       "strippedCostText": [
         "(It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
       ]
+    },
+    "Selfless Samurai": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Selfless Samurai",
+      "residue": [
+        "Whenever a Samurai or Warrior you control attacks alone, it gains lifelink until end of turn.",
+        "Sacrifice this creature: Another target creature you control gains indestructible until end of turn."
+      ],
+      "strippedCostText": []
+    },
+    "Sensei Golden-Tail": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Sensei Golden-Tail",
+      "residue": [
+        "{1}{W}, {T}: Put a training counter on target creature.",
+        "That creature gains bushido 1 and becomes a Samurai in addition to its other creature types.",
+        "Activate only as a sorcery."
+      ],
+      "strippedCostText": []
+    },
+    "Seven-Tail Mentor": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Seven-Tail Mentor",
+      "residue": [
+        "When this creature enters or dies, put a +1/+1 counter on target creature or Vehicle you control."
+      ],
+      "strippedCostText": []
     },
     "Shadowspear": {
       "checkerReport": null,
@@ -2424,6 +3069,38 @@
         "When this Equipment enters, attach it to target creature you control.",
         "That creature gains shroud until end of turn.",
         "Equipped creature can't be blocked."
+      ],
+      "strippedCostText": []
+    },
+    "Silverstorm Samurai": {
+      "checkerReport": {
+        "dsl": "0.20",
+        "engine": "0.3.27",
+        "results": [
+          {
+            "card": "silverstorm_samurai",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
+      "name": "Silverstorm Samurai",
+      "residue": [],
+      "strippedCostText": []
+    },
+    "Sky-Blessed Samurai": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Sky-Blessed Samurai",
+      "residue": [
+        "Affinity for enchantments."
       ],
       "strippedCostText": []
     },
@@ -2535,6 +3212,18 @@
       "residue": [],
       "strippedCostText": []
     },
+    "Stoneforge Masterwork": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Stoneforge Masterwork",
+      "residue": [
+        "Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it."
+      ],
+      "strippedCostText": []
+    },
     "Storm-Kiln Artist": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -2577,6 +3266,20 @@
       ],
       "strippedCostText": []
     },
+    "Summon: Yojimbo": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Summon: Yojimbo",
+      "residue": [
+        "I — Exile target artifact, enchantment, or tapped creature an opponent controls.",
+        "II, III — Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.",
+        "IV — Create X Treasure tokens, where X is the number of opponents who control a creature with power 4 or greater."
+      ],
+      "strippedCostText": []
+    },
     "Sunbillow Verge": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -2586,6 +3289,19 @@
       "name": "Sunbillow Verge",
       "residue": [
         "Activate only if you control a Mountain or a Plains."
+      ],
+      "strippedCostText": []
+    },
+    "Sunblade Samurai": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Sunblade Samurai",
+      "residue": [
+        "Channel — {2}, Discard this card: Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
+        "You gain 2 life."
       ],
       "strippedCostText": []
     },
@@ -2691,6 +3407,18 @@
       "residue": [],
       "strippedCostText": []
     },
+    "Takeno, Samurai General": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Takeno, Samurai General",
+      "residue": [
+        "Each other Samurai creature you control gets +1/+1 for each point of bushido it has."
+      ],
+      "strippedCostText": []
+    },
     "Tarrian's Soulcleaver": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -2716,6 +3444,18 @@
       ],
       "strippedCostText": []
     },
+    "Temple of the False God": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Temple of the False God",
+      "residue": [
+        "Activate only if you control five or more lands."
+      ],
+      "strippedCostText": []
+    },
     "The Autonomous Furnace": {
       "checkerReport": {
         "dsl": "0.20",
@@ -2734,6 +3474,23 @@
       "fullySupported": true,
       "name": "The Autonomous Furnace",
       "residue": [],
+      "strippedCostText": []
+    },
+    "The Eternal Wanderer": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "The Eternal Wanderer",
+      "residue": [
+        "No more than one creature can attack ~ each combat.",
+        "+1: Exile up to one target artifact or creature.",
+        "Return that card to the battlefield under its owner's control at the beginning of that player's next end step.",
+        "0: Create a 2/2 white Samurai creature token with double strike.",
+        "−4: For each player, choose a creature that player controls.",
+        "Each player sacrifices all creatures they control not chosen this way."
+      ],
       "strippedCostText": []
     },
     "The Hunter Maze": {
@@ -2781,6 +3538,36 @@
       "name": "The Reaver Cleaver",
       "residue": [
         "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\"."
+      ],
+      "strippedCostText": []
+    },
+    "The Wandering Emperor": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "The Wandering Emperor",
+      "residue": [
+        "As long as ~ entered this turn, you may activate her loyalty abilities any time you could cast an instant.",
+        "+1: Put a +1/+1 counter on up to one target creature.",
+        "It gains first strike until end of turn.",
+        "−1: Create a 2/2 white Samurai creature token with vigilance.",
+        "−2: Exile target tapped creature.",
+        "You gain 2 life."
+      ],
+      "strippedCostText": []
+    },
+    "The Wandering Rescuer": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "The Wandering Rescuer",
+      "residue": [
+        "Convoke.",
+        "Other tapped creatures you control have hexproof."
       ],
       "strippedCostText": []
     },
@@ -2850,6 +3637,20 @@
       "strippedCostText": [
         "({2}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
+    },
+    "Three Tree City": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Three Tree City",
+      "residue": [
+        "As ~ enters, choose a creature type.",
+        "{2}, {T}: Choose a color.",
+        "Add an amount of mana of that color equal to the number of creatures you control of the chosen type."
+      ],
+      "strippedCostText": []
     },
     "Thrill of Possibility": {
       "checkerReport": null,
@@ -2972,6 +3773,33 @@
       ],
       "strippedCostText": []
     },
+    "Urza's Incubator": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Urza's Incubator",
+      "residue": [
+        "As this artifact enters, choose a creature type.",
+        "Creature spells of the chosen type cost {2} less to cast."
+      ],
+      "strippedCostText": []
+    },
+    "Vanquisher's Banner": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Vanquisher's Banner",
+      "residue": [
+        "As this artifact enters, choose a creature type.",
+        "Creatures you control of the chosen type get +1/+1.",
+        "Whenever you cast a creature spell of the chosen type, draw a card."
+      ],
+      "strippedCostText": []
+    },
     "Vexing Puzzlebox": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -3055,6 +3883,21 @@
       "name": "Whispersilk Cloak",
       "residue": [
         "Equipped creature can't be blocked and has shroud."
+      ],
+      "strippedCostText": []
+    },
+    "Winds of Abandon": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Winds of Abandon",
+      "residue": [
+        "Exile target creature you don't control.",
+        "For each creature exiled this way, its controller searches their library for a basic land card.",
+        "Those players put those cards onto the battlefield tapped, then shuffle.",
+        "Overload {4}{W}{W}."
       ],
       "strippedCostText": []
     },
@@ -3308,6 +4151,85 @@
         "Wrench"
       ],
       "total": 76
+    },
+    "slow_samurai": {
+      "fullySupported": 11,
+      "names": [
+        "Akroma's Memorial",
+        "Ancestral Katana",
+        "Araba Mothrider",
+        "Arcane Signet",
+        "Auron, Venerated Guardian",
+        "Banishing Slash",
+        "Banner of Kinship",
+        "Blade of Selves",
+        "Buster Sword",
+        "Call to Glory",
+        "Cathars' Crusade",
+        "Chronicle of Victory",
+        "Crown of Gondor",
+        "Cyan, Vengeful Samurai",
+        "Dawn of Hope",
+        "Devoted Retainer",
+        "Door of Destinies",
+        "Eiganjo Exemplar",
+        "Eiganjo, Seat of the Empire",
+        "Esper Sentinel",
+        "Gathering Stone",
+        "Grappling Hook",
+        "Hand of Honor",
+        "Herald's Horn",
+        "Hero's Blade",
+        "Imperial Oath",
+        "Imperial Subduer",
+        "Indebted Samurai",
+        "Inner-Chamber Guard",
+        "Ironsoul Enforcer",
+        "Karn's Bastion",
+        "Kentaro, the Smiling Cat",
+        "Kitsune Blademaster",
+        "Kitsune Dawnblade",
+        "Konda's Banner",
+        "Konda's Hatamoto",
+        "Konda, Lord of Eiganjo",
+        "Leonardo, Sewer Samurai",
+        "Michiko Konda, Truth Seeker",
+        "Mithril Coat",
+        "Mothrider Samurai",
+        "Nagao, Bound by Honor",
+        "Norika Yamazaki, the Poet",
+        "Oathkeeper, Takeno's Daisho",
+        "Obelisk of Urd",
+        "Opal-Eye, Konda's Yojimbo",
+        "Orcrist, Goblin-cleaver",
+        "Path to Exile",
+        "Pearl Medallion",
+        "Puresteel Paladin",
+        "Samurai Enforcers",
+        "Selfless Samurai",
+        "Sensei Golden-Tail",
+        "Seven-Tail Mentor",
+        "Silverstorm Samurai",
+        "Sky-Blessed Samurai",
+        "Sol Ring",
+        "Sram, Senior Edificer",
+        "Stoneforge Masterwork",
+        "Summon: Yojimbo",
+        "Sunblade Samurai",
+        "Swiftfoot Boots",
+        "Sword of Vengeance",
+        "Swords to Plowshares",
+        "Takeno, Samurai General",
+        "Temple of the False God",
+        "The Eternal Wanderer",
+        "The Wandering Emperor",
+        "The Wandering Rescuer",
+        "Three Tree City",
+        "Urza's Incubator",
+        "Vanquisher's Banner",
+        "Winds of Abandon"
+      ],
+      "total": 73
     },
     "vrondiss": {
       "fullySupported": 16,

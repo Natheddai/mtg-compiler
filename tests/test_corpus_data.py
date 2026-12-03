@@ -21,8 +21,21 @@ def test_oracle_names_equal_deck_names_exactly():
     data = json.loads(ORACLE.read_text(encoding="utf-8"))
     have = [c["name"] for c in data["data"]]
     assert len(have) == len(set(have)), "duplicate names in oracle data"
-    want = {unicodedata.normalize("NFC", n) for d in load_decks(ROOT / "data" / "decks") for n in d.names}
+    # corpus-oracle.json was built by the reviewer for the first three decks; later decks have their own oracle file
+    want = {unicodedata.normalize("NFC", n) for d in load_decks(ROOT / "data" / "decks")
+            if d.slug in ("dain", "frodo", "vrondiss") for n in d.names}
     assert set(have) == want, (sorted(want - set(have)), sorted(set(have) - want))
+
+
+def test_slow_samurai_oracle_equals_its_deck_names_and_has_the_bulk_files_text():
+    import gzip
+    data = json.loads((ROOT / "data" / "oracle" / "slow-samurai-oracle.json").read_text(encoding="utf-8"))
+    deck = next(d for d in load_decks(ROOT / "data" / "decks") if d.slug == "slow_samurai")
+    assert sorted(c["name"] for c in data["data"]) == sorted({unicodedata.normalize("NFC", n) for n in deck.names})
+    bulk = next((ROOT / "data" / "oracle").glob("oracle-cards-*.jsonl.gz"))
+    konda = next(r for r in map(json.loads, gzip.open(bulk, "rt", encoding="utf-8"))
+                 if r["name"] == "Konda, Lord of Eiganjo")
+    assert next(c for c in data["data"] if c["name"].startswith("Konda, Lord"))["oracle_text"] == konda["oracle_text"]
 
 
 def test_oracle_header_says_what_it_is():

@@ -326,7 +326,7 @@ def render_md(report: dict) -> str:
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--decks", default="data/decks")
-    p.add_argument("--oracle", nargs="+", default=["data/oracle/corpus-oracle.json"])
+    p.add_argument("--oracle", nargs="+", default=["data/oracle/corpus-oracle.json", "data/oracle/slow-samurai-oracle.json"])
     p.add_argument("--capabilities", default=f"capabilities-{ENGINE_VERSION}.json")
     p.add_argument("--schema", default=f"schema/card-dsl.v{ORACLE_STAMP}.json")
     p.add_argument("--out", default="output/v06/deck-report.md")

@@ -16,7 +16,7 @@ from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-ORACLE = [str(ROOT / "data" / "oracle" / "corpus-oracle.json")]
+ORACLE = [str(ROOT / "data" / "oracle" / "corpus-oracle.json"), str(ROOT / "data" / "oracle" / "slow-samurai-oracle.json")]
 DECKS = str(ROOT / "data" / "decks")
 
 
@@ -102,10 +102,11 @@ def test_template_replaces_name_numbers_and_mana_symbols():
 
 def _deck_rows():
     """({card name: blockers} for every distinct non-basic card of the decks, {name: oracle entry})."""
-    doc = json.loads(Path(ORACLE[0]).read_text(encoding="utf-8"))
     by = {}
-    for c in (doc.get("data", doc) if isinstance(doc, dict) else doc):
-        by.setdefault(c["name"], c)
+    for path in ORACLE:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+        for c in (doc.get("data", doc) if isinstance(doc, dict) else doc):
+            by.setdefault(c["name"], c)
     cards = {}
     for name in sorted({n for d in load_decks(DECKS) for n in d.names if not is_basic(n)}):
         c = by[name]

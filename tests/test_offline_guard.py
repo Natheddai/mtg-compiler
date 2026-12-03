@@ -74,7 +74,7 @@ def test_fetch_script_dry_run_is_offline():
                        capture_output=True, text=True, encoding="utf-8", env=env, timeout=60)
     assert r.returncode == 0, r.stderr
     lines = r.stdout.splitlines()
-    assert lines[-1] == "dry run: 220 distinct names from 3 decks; 3 requests would be made"
+    assert lines[-1] == "dry run: 280 distinct names from 4 decks; 4 requests would be made"
     assert "Dáin of the Ancient Halls" in lines
     assert "Bofur, Reliable Guardian // Concerted Care" in lines
     assert not (ROOT / "data" / "oracle" / "corpus-oracle.json.tmp").exists()

@@ -705,6 +705,8 @@ MISSING_PATTERNS: list[dict] = [
         "id": "M07_sacrifice_cost",
         "regex": r"[Ss]acrifice (a|an|~|target)",
         "construct": "cost_sacrifice",
+        # "When|Whenever ~ <event>, sacrifice ~." is a triggered `sacrifice` on self (0.20, P058), not a cost
+        "excepts": [(r"^(?:When|Whenever) ~ [^,.\"]+, sacrifice ~\.?$", "0.20")],
         "proposedNodeShape": {"cost": "sacrifice", "params": {"what": "<object>"}},
     },
     {

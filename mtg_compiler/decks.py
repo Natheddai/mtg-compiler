@@ -7,8 +7,10 @@ One card per line:
 e.g. ``1x Klauth, Unrivaled Ancient (afc) 50 *F* [Ramp]``.
 
 Rules (C4: never guess, never skip):
-- Blank lines are ignored. Any other line that does not match is a hard
-  DeckError naming file:line.
+- Blank lines are ignored, and so are the two section headers of an Archidekt
+  text export, exactly ``Commander`` and ``Mainboard`` (alone on a line; they
+  carry no card and the commander is still only the ``[Commander]`` tag).
+  Any other line that does not match is a hard DeckError naming file:line.
 - Names are kept exactly, NFC-normalized; never case-folded or ASCII-folded.
   ``A // B`` names are kept whole.
 - Set code, collector number (any token, e.g. ``MM2-8``) and finish are
@@ -33,6 +35,7 @@ LINE_RE = re.compile(
     r"^(?P<qty>\d+)x? (?P<name>.+?) \((?P<set>[a-z0-9]+)\) (?P<num>\S+)"
     r"(?: \*(?P<finish>[FE])\*)?(?: \[(?P<cats>[^\]]*)\])?$"
 )
+SECTION_HEADERS = frozenset({"Commander", "Mainboard"})
 COMMANDER_RE = re.compile(r"^Commander(?:\{[^}]*\})?$")
 
 
@@ -79,7 +82,7 @@ def parse_deck_text(text: str, source: str, slug: str) -> Deck:
     seen: dict[str, int] = {}
     for lineno, raw in enumerate(text.splitlines(), start=1):
         stripped = raw.rstrip(" \t")
-        if not stripped.strip():
+        if not stripped.strip() or stripped in SECTION_HEADERS:
             continue
         m = LINE_RE.match(stripped)
         if not m:
