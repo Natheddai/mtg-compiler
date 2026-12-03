@@ -29,8 +29,9 @@ KNOWN_TYPES = {
 }
 
 
-_SELF_TRIGGER = re.compile(r"(?m)^((?:When|Whenever) ~ (?:attacks|enters(?: the battlefield)?|dies|"
-                           r"leaves the battlefield|blocks), )(?:he|she|it)\b")
+_SELF_EVENT = (r"(?:attacks|enters(?: the battlefield)?|dies|leaves the battlefield|blocks|becomes blocked|"
+               r"is dealt damage)")
+_SELF_TRIGGER = re.compile(rf"(?m)^((?:When|Whenever) ~ {_SELF_EVENT}(?: or {_SELF_EVENT})*, )(?:he|she|it)\b")
 _OF_NAME = re.compile(r"^(\S+) (?:of|the) \S")
 
 

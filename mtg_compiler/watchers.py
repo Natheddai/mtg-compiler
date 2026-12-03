@@ -137,14 +137,14 @@ def parse_source(np: str, many: bool, other: bool, manifest: dict | None = None)
     return None
 
 
-def source_refusal(sel: dict, many: bool, manifest: dict | None = None) -> Refused | None:
+def source_refusal(sel: dict, many: bool, manifest: dict | None = None,
+                   event: str = "entersBattlefield") -> Refused | None:
     """Why the pinned manifest cannot say this watcher (named), or None when it can."""
     man = manifest or _manifest()
     v06 = man["v06"]
     ws = v06.get("watcherSource")
-    if not ws or "entersBattlefield" not in ws.get("events", []) \
-            or "entersBattlefield" not in man.get("triggerEvents", []):
-        return Refused("trigger_watcher_event", "the pinned manifest has no watcher for entersBattlefield")
+    if not ws or event not in ws.get("events", []) or event not in man.get("triggerEvents", []):
+        return Refused("trigger_watcher_event", f"the pinned manifest has no watcher for {event}")
     trig = v06["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]
     if many and "oneOrMore" not in trig:
         return Refused("trigger_watcher_event", "the pinned manifest has no trigger.oneOrMore")

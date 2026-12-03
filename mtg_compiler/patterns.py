@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import REGEX as COST_MODIFIER_REGEX, build_cost_modifier
-from . import amounts
+from . import amounts, events
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -591,6 +591,40 @@ PATTERNS: list[dict] = [
         "kind": "activated",
         "samples": ["(none in the corpus yet: tests/test_amounts.py builds the fixture)"],
         "since": "0.18",
+    },
+    {
+        "id": "P057_keyword_bushido",
+        "description": "Bushido N (with or without its reminder text) -> keyword bushido with n (0.19; engine 0.3.26,"
+                       " ruling 095205a). Gated on the manifest's keyword table; `bushidoTakesNoCosts` and"
+                       " `bushidoNeedsN` hold by construction. The engine expands the keyword into the trigger, so"
+                       " the reminder text is never emitted as an ability.",
+        "regex": events.BUSHIDO_REGEX,
+        "kind": "keyword",
+        "samples": ["Konda, Lord of Eiganjo"],
+        "since": "0.19",
+    },
+    {
+        "id": "P058_self_event_trigger",
+        "description": "When|Whenever ~ <event> [or <event>]..., <one effect>. Events: attacks, enters [the battlefield],"
+                       " dies, leaves the battlefield, blocks, becomes blocked, is dealt damage -> a triggered ability"
+                       " with source self (the second and later events in `orOn`). Effects: the fixed clauses of"
+                       " `watchers`, the computed clauses of `amounts`, and \"~ gets +N/+M until end of turn\" (a"
+                       " triggered pump on self) (0.19; engine 0.3.26). A pronoun right after the trigger is read"
+                       " as ~ by `substitute_tilde`.",
+        "regex": events.SELF_REGEX,
+        "kind": "triggered",
+        "samples": ["(none in the corpus: Vrondiss and Frodo wait on 'you may'; tests/test_events.py builds the fixtures)"],
+        "since": "0.19",
+    },
+    {
+        "id": "P059_watcher_combat_event",
+        "description": "Whenever a|another|an <noun phrase> blocks | becomes blocked | is dealt damage, <one fixed"
+                       " effect or a self pump>. -> a triggered ability with a watcher `source` selector (0.19;"
+                       " engine 0.3.26). Source words as in P052 (`watchers.py`); gated on v06.watcherSource.events.",
+        "regex": events.WATCHER_REGEX,
+        "kind": "triggered",
+        "samples": ["(none in the corpus: tests/test_events.py builds the fixtures)"],
+        "since": "0.19",
     },
 ]
 
@@ -1315,6 +1349,19 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         if owner == "activated":
             return _activated_fragment(built["costs_text"], built["effects"])
         return built
+    if pid in ("P057_keyword_bushido", "P058_self_event_trigger", "P059_watcher_combat_event"):
+        if pid == "P057_keyword_bushido":
+            built = events.build_bushido(m)
+        elif pid == "P058_self_event_trigger":
+            built = events.build_self(m, dsl=dsl)
+        else:
+            built = events.build_watcher(m, dsl=dsl)
+        if built is None:
+            return {}
+        if isinstance(built, Refused):
+            return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
+                                "proposedNodeShape": {"note": built.reason}}}
+        return {"ability": built}
     if pid == "P052_watcher_enters":
         built = build_watcher_enters(m)
         if built is None:
