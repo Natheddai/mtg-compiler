@@ -1,10 +1,10 @@
 {
   "byStatus": {
-    "checker-fail": 29,
+    "checker-fail": 31,
     "checker-unsupported": 0,
     "compiler-unsupported": 207,
-    "fully-supported": 1464,
-    "residue": 30943
+    "fully-supported": 1476,
+    "residue": 30929
   },
   "checkerRejections": [
     {
@@ -22,6 +22,10 @@
     {
       "cards": 3,
       "reason": "player 1 life 20 != 19 after targeted damage"
+    },
+    {
+      "cards": 2,
+      "reason": "creature has a becomes-blocked/is-dealt-damage trigger but cannot attack or be blocked"
     },
     {
       "cards": 2,
@@ -70,7 +74,7 @@
   },
   "line": {
     "all": [
-      1464,
+      1476,
       32643
     ],
     "own": [

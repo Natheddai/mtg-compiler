@@ -347,6 +347,23 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "{T}, Discard a card: Draw cards equal to the number of creatures you control.",
         "{2}: Draw a card.",
     ],
+    "P057_keyword_bushido": [
+        # No number, a number with something else on the line, or another keyword.
+        "Bushido", "Bushido 1, flying", "Ward {2}",
+    ],
+    "P058_self_event_trigger": [
+        # The trigger is about another creature, a step, or a player; not a self trigger.
+        "Whenever another creature blocks, draw a card.",
+        "At the beginning of your upkeep, draw a card.",
+        # An event this pattern does not list.
+        "Whenever ~ deals combat damage to a player, draw a card.",
+    ],
+    "P059_watcher_combat_event": [
+        # The card itself (P058), a spell, or an event this pattern does not read.
+        "Whenever ~ blocks, draw a card.",
+        "Whenever a creature you control attacks, you gain 1 life.",
+        "Draw a card.",
+    ],
 }
 
 
