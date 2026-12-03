@@ -1,39 +1,15 @@
 {
   "byStatus": {
-    "checker-fail": 31,
+    "checker-fail": 4,
     "checker-unsupported": 0,
     "compiler-unsupported": 207,
-    "fully-supported": 1476,
+    "fully-supported": 1503,
     "residue": 30929
   },
   "checkerRejections": [
     {
-      "cards": 8,
-      "reason": "draw count mismatch"
-    },
-    {
-      "cards": 6,
-      "reason": "life gain mismatch"
-    },
-    {
-      "cards": 5,
-      "reason": "damage amount 5 != 1"
-    },
-    {
-      "cards": 3,
-      "reason": "player 1 life 20 != 19 after targeted damage"
-    },
-    {
       "cards": 2,
       "reason": "creature has a becomes-blocked/is-dealt-damage trigger but cannot attack or be blocked"
-    },
-    {
-      "cards": 2,
-      "reason": "no non-combat DamageDealtEvent for the victim"
-    },
-    {
-      "cards": 1,
-      "reason": "damage amount 6 != 1"
     },
     {
       "cards": 1,
@@ -42,39 +18,31 @@
     {
       "cards": 1,
       "reason": "kongming_sleeping_dragon did not enter."
-    },
-    {
-      "cards": 1,
-      "reason": "player 1 life 15 != 19 after targeted damage"
-    },
-    {
-      "cards": 1,
-      "reason": "player 1 life 20 != 19 after life loss"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "5f2f95ba941a3a69d953dc7c9d017dfdc1292418d7299665660ffd7fa66b5810"
+      "sha256": "fc803571112e7b958af61abb7fd212963537c6ac55a62fab55fecef9094dc9f0"
     },
-    "dsl": "0.19",
-    "engineVersion": "0.3.26",
+    "dsl": "0.20",
+    "engineVersion": "0.3.27",
     "manifest": {
-      "file": "capabilities-0.3.26.json",
-      "sha256": "8b67fe873c53c8306dbc50a1bd8046103096c9f4422c537c3d63d735ebad1785"
+      "file": "capabilities-0.3.27.json",
+      "sha256": "639d86d2392c7feb62f0119ccad8a1f1b2595fc7603ec402a3d39ee47e84b470"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.19.json",
-      "sha256": "48cdc419e52dc2254a067bf12a94c27c97e68ed21be3715f0387977fa1aea15b"
+      "file": "schema/card-dsl.v0.20.json",
+      "sha256": "ea5c1225c0197ac671ac7f9bbabbd19a7a9b5687f44a030792dbd0eb72039077"
     }
   },
   "line": {
     "all": [
-      1476,
+      1503,
       32643
     ],
     "own": [
@@ -82,7 +50,7 @@
       220
     ],
     "precon": [
-      56,
+      57,
       652
     ]
   },

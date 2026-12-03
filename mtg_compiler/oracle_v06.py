@@ -877,6 +877,15 @@ class ManifestOracle:
             self._costs(v, kind)
         elif typ == "effects":
             self._effects(v, kind, owner)
+        elif typ == "abilities":
+            # 0.3.27 (manifest type "abilities"): a token's own abilities, judged as a card's.
+            if _kind(v) != "Array":
+                self._bad("Structure")
+            else:
+                keep = self.last_word
+                for ab in v:
+                    self._ability(ab, 0)
+                self.last_word = keep
         else:
             self._bad("Structure")
 
@@ -1194,7 +1203,10 @@ class ManifestOracle:
             before = len(self.bad)
             self.last_word = None
             self._fields(e, _get(en, "slots"), kind, None, e, "node")
-            if not _has(_get(ak, "effectsImplemented"), node):
+            # 0.3.27 (abilityKinds.<kind>.effectsImplementedSince): implemented only from a later MINOR is Unimplemented before it.
+            eis = _prop(_prop(ak, "effectsImplementedSince"), node)
+            if (not _has(_get(ak, "effectsImplemented"), node)
+                    or (eis is not _MISSING and int(str(eis).split(".")[1]) > self._minor)):
                 self._bad("Unimplemented")
                 continue
             if len(self.bad) != before or self.last_word is None:

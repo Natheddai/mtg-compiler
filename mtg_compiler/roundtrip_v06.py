@@ -295,6 +295,8 @@ EFFECTS = {
     "enterWithCounters": lambda e: f"~ enters with {render_amount(e['count'])} +1/+1 counter(s)",
     "skip": lambda e: "skip that event",
     # since 0.7 (engine 0.3.2): resolution-created effects; duration defaults to untilEndOfTurn
+    # since 0.20 (engine 0.3.27): "sacrifice it" in a triggered ability
+    "sacrifice": lambda e: f"sacrifice {render_selector(e['target'])}",
     "pump": lambda e: f"{render_selector(e['target'])} gets {_signed(e.get('power'))}/{_signed(e.get('toughness'))}"
                       + _effect_duration(e),
     "grantKeyword": lambda e: f"{render_selector(e['target'])} gains "
@@ -352,10 +354,13 @@ def _render_create_token(e: dict) -> str:
     return (f"{render_selector(e['target'])} creates "
             f"{_cnt(e.get('count', 1), '')}".rstrip()
             + f" {e.get('power')}/{e.get('toughness')} "
-            + " ".join(list(e.get("subtypes", [])) + [t.lower() for t in e.get("types", [])])
+            + (" " + "/".join(e["colors"]) if e.get("colors") else "")
+            + " " + " ".join(list(e.get("subtypes", [])) + [t.lower() for t in e.get("types", [])])
             + f" token named {e.get('name')}"
             + (" with " + " and ".join(k.replace('_', ' ') for k in e["keywords"])
-               if e.get("keywords") else ""))
+               if e.get("keywords") else "")
+            # since 0.20 (engine 0.3.27): the token's own abilities, rendered as a card's
+            + ("".join(f' with "{render_ability(a)}"' for a in e["abilities"]) if e.get("abilities") else ""))
 
 
 def _effect_duration(e: dict) -> str:

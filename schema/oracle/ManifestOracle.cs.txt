@@ -368,6 +368,10 @@ public sealed class ManifestOracle
                 break;
             case "costs": Costs(v, kind); break;
             case "effects": Effects(v, kind, owner); break;
+            case "abilities": // 0.3.27 (manifest type "abilities"): a token's own abilities, judged as a card's
+                if (v.ValueKind != JsonValueKind.Array) { Bad("Structure"); break; }
+                { var keep = lastWord; foreach (var ab in v.EnumerateArray()) Ability(ab, 0); lastWord = keep; }
+                break;
             default: Bad("Structure"); break;
         }
     }
@@ -575,7 +579,9 @@ public sealed class ManifestOracle
                 || (Prop(ak, "effectsSince", out var esn) && Prop(esn, node, out var esv) && int.Parse(esv.GetString()!.Split('.')[1]) > minor)) { Bad("Slot"); continue; }
             int before = bad.Count; lastWord = null;
             Fields(e, en.GetProperty("slots"), kind, null, e, "node");
-            if (!Has(ak.GetProperty("effectsImplemented"), node)) { Bad("Unimplemented"); continue; }
+            // 0.3.27 (manifest abilityKinds.<kind>.effectsImplementedSince): a legal node implemented from a later MINOR is Unimplemented before it.
+            if (!Has(ak.GetProperty("effectsImplemented"), node)
+                || (Prop(ak, "effectsImplementedSince", out var eis) && Prop(eis, node, out var eisv) && int.Parse(eisv.GetString()!.Split('.')[1]) > minor)) { Bad("Unimplemented"); continue; }
             if (bad.Count != before || lastWord == null) continue;
             string w = lastWord;
             if (w.StartsWith("target", StringComparison.Ordinal) && Prop(ak, "maxTargetedEffects", out var mt) && ++targeted > mt.GetInt32()) Bad("Unimplemented");

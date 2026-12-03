@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.26.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.27.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`, exactly one): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -122,7 +122,7 @@ Trigger `recipient`:
 - `copyPermanent`: `except` (optional): object; `plusCounters` (optional): object; `target`: a target word (see Target words)
 - `copySpell`: `newTargets` (optional): one of `choose`, `same`; `target`: a target word (see Target words)
 - `counter`: `target`: a target word (see Target words)
-- `createToken`: `colors` (optional): list of `B`, `G`, `R`, `U`, `W`; `count` (optional): whole number >= 1; `keywords` (optional): list of `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`; `name`: string; `power`: whole number; `predefined` (optional): one of `Treasure`; `subtypes` (optional): list of card subtypes; `target`: a target word (see Target words); `toughness`: whole number; `types`: list of `Creature`
+- `createToken`: `abilities` (optional): abilities; `colors` (optional): list of `B`, `G`, `R`, `U`, `W`; `count` (optional): whole number >= 1; `keywords` (optional): list of `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`; `name`: string; `power`: whole number; `predefined` (optional): one of `Treasure`; `subtypes` (optional): list of card subtypes; `target`: a target word (see Target words); `toughness`: whole number; `types`: list of `Creature`
 - `damage`: `amount`: whole number >= 1; `target`: a target word (see Target words)
 - `destroy`: `target`: a target word (see Target words)
 - `destroyAll`: `target`: a target word (see Target words)
@@ -133,6 +133,7 @@ Trigger `recipient`:
 - `loseLife`: `amount`: whole number >= 1; `target`: a target word (see Target words)
 - `moveZone`: `destination`: one of `battlefield`, `exile`, `graveyard`, `hand`, `libraryBottom`, `libraryTop`; `target`: a target word (see Target words)
 - `pump`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `power`: whole number; `target`: a target word (see Target words); `toughness`: whole number
+- `sacrifice`: `target`: a target word (see Target words)
 - `search`: `anyNumber` (optional): bool; `count` (optional): whole number; `destination` (optional): one of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `destinations` (optional): list of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `filter`: a target word (see Target words); `library` (optional): one of `you`; `reveal` (optional): bool; `shuffle`: one of `after`, `beforePlacing`, `none`; `upTo` (optional): bool
 
 ### Instants and sorceries (`spell`)
@@ -172,11 +173,13 @@ Exactly 1 effect. Allowed (node, target word, `spell.targets`):
 Exactly 1 effect. Allowed (node, target word):
 
 - `addMana`: `you`
+- `createToken`: `you`
 - `damage`: `eachOpponent`, `eachPlayer`, `you`
 - `draw`: `you`
 - `gainLife`: `you`
 - `loseLife`: `eachOpponent`, `eachPlayer`, `you`
 - `pump`: `self`
+- `sacrifice`: `self`
 
 **Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `attacks`, `becomesBlocked`, `blocks`, `dealsDamage`, `dies`, `entersBattlefield`, `isDealtDamage`, `leavesBattlefield`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
 

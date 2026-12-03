@@ -30,7 +30,7 @@ SEED = 20261115
 COUNT = 2000
 GOLDEN = ROOT / "tests" / "golden" / "oracle_v06_random.jsonl"
 META = ROOT / "tests" / "golden" / "oracle_v06_random.meta.json"
-SCHEMA = ROOT / "schema" / "card-dsl.v0.19.json"
+SCHEMA = ROOT / "schema" / "card-dsl.v0.20.json"
 
 JUNK_WORDS = ["Artifact", "bogus", "Test", "targetPermanent", "eachArtifact", "pump"]
 

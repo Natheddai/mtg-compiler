@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.26",
-  "dsl": "0.19",
+  "engine": "0.3.27",
+  "dsl": "0.20",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -20,7 +20,8 @@
     "0.16",
     "0.17",
     "0.18",
-    "0.19"
+    "0.19",
+    "0.20"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -41,7 +42,8 @@
     "grantKeyword",
     "loseLife",
     "moveZone",
-    "pump"
+    "pump",
+    "sacrifice"
   ],
   "effectNodesDefinedNotImplemented": [
     "preventDamage",
@@ -500,6 +502,9 @@
     "addMana": [
       "you"
     ],
+    "createToken": [
+      "you"
+    ],
     "damage": [
       "eachOpponent",
       "eachPlayer",
@@ -517,6 +522,9 @@
       "you"
     ],
     "pump": [
+      "self"
+    ],
+    "sacrifice": [
       "self"
     ]
   },
@@ -3024,16 +3032,19 @@
           "gainLife",
           "loseLife",
           "pump",
+          "sacrifice",
           "search",
           "unattach"
         ],
         "effectsImplemented": [
           "addMana",
+          "createToken",
           "damage",
           "draw",
           "gainLife",
           "loseLife",
           "pump",
+          "sacrifice",
           "search"
         ],
         "maxEffects": 2,
@@ -3043,6 +3054,9 @@
         "implementedCosts": 0,
         "effectsSince": {
           "pump": "0.19"
+        },
+        "effectsImplementedSince": {
+          "createToken": "0.20"
         }
       },
       "activated": {
@@ -3768,6 +3782,12 @@
       },
       "createToken": {
         "slots": {
+          "abilities": {
+            "type": "abilities",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.20"
+          },
           "colors": {
             "type": "strlist",
             "required": false,
@@ -3897,6 +3917,17 @@
             "nonEmpty": false
           }
         }
+      },
+      "sacrifice": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          }
+        },
+        "since": "0.20"
       },
       "destroyAll": {
         "slots": {
@@ -4344,6 +4375,12 @@
         "you"
       ],
       "pump": [
+        "self"
+      ],
+      "createToken": [
+        "you"
+      ],
+      "sacrifice": [
         "self"
       ]
     },

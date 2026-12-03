@@ -44,7 +44,7 @@ def run(tmp_path, docs):
     d.mkdir()
     for oid, doc in docs.items():
         (d / f"{oid}.json").write_text(json.dumps(doc), encoding="utf-8")
-    return iv.run_intake(d, "job", tmp_path / "out", schema=load_schema(ROOT / "schema" / "card-dsl.v0.19.json"),
+    return iv.run_intake(d, "job", tmp_path / "out", schema=load_schema(ROOT / "schema" / "card-dsl.v0.20.json"),
                          manifest=MANIFEST, oracle_paths=JOB_ORACLE, overrides_dir=None, reviews_dir=None)
 
 
@@ -72,7 +72,7 @@ def test_one_example_is_a_watcher_trigger_and_it_is_accepted(tmp_path):
     d = tmp_path / "in2"
     d.mkdir()
     (d / f"{WATCHER_ID}.json").write_text(json.dumps(doc), encoding="utf-8")
-    res = iv.run_intake(d, "job", tmp_path / "out2", schema=load_schema(ROOT / "schema" / "card-dsl.v0.19.json"),
+    res = iv.run_intake(d, "job", tmp_path / "out2", schema=load_schema(ROOT / "schema" / "card-dsl.v0.20.json"),
                         manifest=old, oracle_paths=JOB_ORACLE, overrides_dir=None, reviews_dir=None)
     assert res["counts"] == {"unsupported": 1}
 
@@ -247,7 +247,7 @@ def test_a_mana_cost_amount_in_the_doc_matches_the_manifests_mana_pattern():
 
 
 def _hypothetical(costs):
-    return {"schemaVersion": "0.19", "cards": [{
+    return {"schemaVersion": "0.20", "cards": [{
         "id": "cost_probe", "oracleId": "cost-probe-001", "name": "Cost Probe", "types": ["Creature"],
         "subtypes": ["Dwarf"], "power": 1, "toughness": 1,
         "abilities": [{"kind": "activated", "costs": costs,
@@ -256,7 +256,7 @@ def _hypothetical(costs):
 
 def _judge(doc):
     from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts
-    return schema_first_verdicts(ManifestOracle(MANIFEST), doc, load_schema(ROOT / "schema" / "card-dsl.v0.19.json"))
+    return schema_first_verdicts(ManifestOracle(MANIFEST), doc, load_schema(ROOT / "schema" / "card-dsl.v0.20.json"))
 
 
 def test_each_cost_shape_in_the_doc_is_accepted_by_the_schema_and_the_oracle():
