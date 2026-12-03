@@ -16,6 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import REGEX as COST_MODIFIER_REGEX, build_cost_modifier
+from . import amounts
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -558,6 +559,39 @@ PATTERNS: list[dict] = [
         "samples": ["Pearl Medallion", "Defense Grid", "Thalia, Guardian of Thraben"],
         "since": "0.16",
     },
+    {
+        "id": "P054_amount_spell",
+        "description": "<spell sentence with a computed amount>: ~ deals damage equal to <A> to <T> / ~ deals X damage"
+                       " to <T>, where X is <A> / ~ deals N damage to <T> for each <permanent> / You gain|lose life"
+                       " equal to <A> / You gain|lose N life for each <permanent> / Draw cards equal to <A> / Draw a"
+                       " card for each <permanent> -> a spell with one damage|gainLife|loseLife|draw whose amount is"
+                       " a count, greatest, total or statOf object (0.18; engine 0.3.25, ruling 4e19593). Grammar,"
+                       " the amount phrases and the named refusals (`amount_computed`) are in `amounts.py`; every"
+                       " kind, slot and owner is gated on the manifest's v06.amount.",
+        "regex": amounts.SPELL_REGEX,
+        "kind": "spell",
+        "samples": ["Rishkar's Expertise (first sentence)", "Chain Reaction"],
+        "since": "0.18",
+    },
+    {
+        "id": "P055_amount_triggered",
+        "description": "When|Whenever ~ attacks|enters|dies|leaves the battlefield, <the same effect clauses as P054>"
+                       " -> a triggered ability (scope self) with a computed amount (0.18). A pronoun for the card"
+                       " itself right after the trigger is read as ~ by `substitute_tilde`.",
+        "regex": amounts.TRIGGER_REGEX,
+        "kind": "triggered",
+        "samples": ["Dáin of the Ancient Halls"],
+        "since": "0.18",
+    },
+    {
+        "id": "P056_amount_activated",
+        "description": "<costs>: <the same effect clauses as P054> -> an activated ability with a computed amount"
+                       " (0.18). Costs are parse_activation_costs' list; a targeted effect is not read.",
+        "regex": amounts.ACTIVATED_REGEX,
+        "kind": "activated",
+        "samples": ["(none in the corpus yet: tests/test_amounts.py builds the fixture)"],
+        "since": "0.18",
+    },
 ]
 
 # The marker a P053 self modifier ("This spell costs ...") travels under in the abilities list; the card
@@ -571,9 +605,13 @@ MISSING_PATTERNS: list[dict] = [
         "regex": r"\bX\b",
         "construct": "variable_x",
         # From 0.17 this one form goes on to P053 (ruling f2076dc item 3); every other bare X stays here.
-        "except": r"\A(?:(?!\bX\b)[^.])*?\bcosts? \{X\} less to cast, where X is the total mana value of "
-                  r"(?:(?!\bX\b)[^.,])+\.\Z",
-        "exceptSince": "0.17",
+        "excepts": [
+            # (regex, first DSL minor). P053's one counted cost form (ruling f2076dc item 3) ...
+            (r"\A(?:(?!\bX\b)[^.])*?\bcosts? \{X\} less to cast, where X is the total mana value of "
+             r"(?:(?!\bX\b)[^.,])+\.\Z", "0.17"),
+            # ... and P054-P056's "where X is <computed amount>" forms (ruling 4e19593 item 2).
+            (amounts.X_FORM, "0.18"),
+        ],
         "proposedNodeShape": {
             "param": "xAmount",
             "params": {"x": "integer-or-variable"},
@@ -734,8 +772,8 @@ def match_missing(sentence: str, dsl: str = "0.1") -> dict | None:
         if "until" in pat and dsl_at_least(dsl, pat["until"]):
             continue                     # the engine has the node from this DSL minor on
         rx = pat["regex02"] if "regex02" in pat and dsl_at_least(dsl, "0.2") else pat["regex"]
-        if "except" in pat and dsl_at_least(dsl, pat["exceptSince"]) \
-                and re.search(pat["except"], sentence.strip(), re.IGNORECASE):
+        if any(dsl_at_least(dsl, since) and re.search(rx_, sentence.strip(), re.IGNORECASE)
+               for rx_, since in pat.get("excepts", [])):
             continue
         if re.search(rx, sentence, re.IGNORECASE):
             return {
@@ -1265,6 +1303,18 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         if "self" in built:
             return {"ability": {SELF_COST_MODIFIER: built["self"]}}
         return {"ability": built["ability"]}
+    if pid in ("P054_amount_spell", "P055_amount_triggered", "P056_amount_activated"):
+        owner = {"P054_amount_spell": "spell", "P055_amount_triggered": "triggered",
+                 "P056_amount_activated": "activated"}[pid]
+        built = amounts.build(m, owner, dsl=dsl)
+        if built is None:
+            return {}
+        if isinstance(built, Refused):
+            return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
+                                "proposedNodeShape": {"note": built.reason}}}
+        if owner == "activated":
+            return _activated_fragment(built["costs_text"], built["effects"])
+        return built
     if pid == "P052_watcher_enters":
         built = build_watcher_enters(m)
         if built is None:

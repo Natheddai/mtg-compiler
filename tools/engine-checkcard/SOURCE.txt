@@ -1,1 +1,1 @@
-engine dist/engine-checkcard-0.3.24/ at 9571415 (built from the code of 5f7cf77; engine 0.3.24, DSL v0.17), copied byte-for-byte; reviewer checked SHA256SUMS and the code tree (9571415 = 5f7cf77 + dist/ + HANDOFF.md)
+engine dist/engine-checkcard-0.3.25/ at 684f7ce (built from the code of 8c02061; engine 0.3.25, DSL v0.18), copied byte-for-byte; reviewer checked SHA256SUMS and the code tree (684f7ce = 8c02061 + dist/ + HANDOFF.md)

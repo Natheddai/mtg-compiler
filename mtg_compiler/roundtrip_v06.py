@@ -208,9 +208,19 @@ def render_amount(a) -> str:
         if k == "x":
             return "X"
         if k == "count":
-            return f"the number of {render_selector(a.get('of', {}))}"
+            times = a.get("times")
+            return (f"{times} times " if times not in (None, 1) else "") + \
+                f"the number of {render_selector(a.get('of', {}), plural=True)}"
+        if k in ("greatest", "total"):
+            stat = _STAT_WORD.get(a.get("stat"), a.get("stat", "stat"))
+            of = render_selector(a.get("of", {}), plural=True)
+            return f"the greatest {stat} among {of}" if k == "greatest" else f"the total {stat} of {of}"
         if k == "statOf":
-            return f"{a.get('stat', 'stat')} of {render_selector(a.get('of', {}))}"
+            of = a.get("of")
+            who = {"source": "~'s", "target": "that creature's", "triggerObject": "the triggering object's"}.get(of)
+            if who is None:
+                raise Unrenderable(f"statOf of {of!r}")
+            return f"{who} {_STAT_WORD.get(a.get('stat'), a.get('stat', 'stat'))}"
         raise Unrenderable(f"amount kind {k!r}")
     raise Unrenderable(f"amount {a!r}")
 

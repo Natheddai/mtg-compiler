@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mtg-compiler"
-version = "0.3.24"
+version = "0.3.25"
 description = "Offline MTG oracle text to Card DSL compiler"
 requires-python = ">=3.10"
 dependencies = ["jsonschema==4.26.0"]

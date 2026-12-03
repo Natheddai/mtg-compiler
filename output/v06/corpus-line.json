@@ -1,12 +1,36 @@
 {
   "byStatus": {
-    "checker-fail": 2,
+    "checker-fail": 29,
     "checker-unsupported": 0,
     "compiler-unsupported": 207,
-    "fully-supported": 1456,
-    "residue": 30978
+    "fully-supported": 1464,
+    "residue": 30943
   },
   "checkerRejections": [
+    {
+      "cards": 8,
+      "reason": "draw count mismatch"
+    },
+    {
+      "cards": 6,
+      "reason": "life gain mismatch"
+    },
+    {
+      "cards": 5,
+      "reason": "damage amount 5 != 1"
+    },
+    {
+      "cards": 3,
+      "reason": "player 1 life 20 != 19 after targeted damage"
+    },
+    {
+      "cards": 2,
+      "reason": "no non-combat DamageDealtEvent for the victim"
+    },
+    {
+      "cards": 1,
+      "reason": "damage amount 6 != 1"
+    },
     {
       "cards": 1,
       "reason": "force_of_savagery did not enter."
@@ -14,35 +38,43 @@
     {
       "cards": 1,
       "reason": "kongming_sleeping_dragon did not enter."
+    },
+    {
+      "cards": 1,
+      "reason": "player 1 life 15 != 19 after targeted damage"
+    },
+    {
+      "cards": 1,
+      "reason": "player 1 life 20 != 19 after life loss"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "611ac7446e810c09687a311e7ecd3ea355e9ead2b9d611048c9151a62fc6dfff"
+      "sha256": "8245090d71e83bdc540432a1718758dc5bc551f456023e4faf7a1d10727e1603"
     },
-    "dsl": "0.17",
-    "engineVersion": "0.3.24",
+    "dsl": "0.18",
+    "engineVersion": "0.3.25",
     "manifest": {
-      "file": "capabilities-0.3.24.json",
-      "sha256": "584edee9286bdf2756628563794df81cd102c6a23133ac4589a8db8e7a503e4f"
+      "file": "capabilities-0.3.25.json",
+      "sha256": "ff8d0aea6a2b5d53300529da117bea9625ea5087c9e1b58f8e9457871fb778b8"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.17.json",
-      "sha256": "020af37e7189e076a6a66218d642a44fab08f063e482ea0bd3d2259f015e209f"
+      "file": "schema/card-dsl.v0.18.json",
+      "sha256": "ec7f7222ece3cae397240cb41263086212bab1aa018f12474d1ccb7050fc153b"
     }
   },
   "line": {
     "all": [
-      1456,
+      1464,
       32643
     ],
     "own": [
-      43,
+      44,
       220
     ],
     "precon": [

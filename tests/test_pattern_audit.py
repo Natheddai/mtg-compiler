@@ -326,6 +326,27 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         # "less than three mana" with no fixed cost it becomes.
         "Counter target spell with mana value 3 or less.",
     ],
+    "P054_amount_spell": [
+        # A trigger or an activated ability carries its own cost or event; the spell pattern never claims them.
+        "When ~ dies, you gain life equal to the number of creatures you control.",
+        "{T}: You gain life equal to the number of creatures you control.",
+        # No computed amount at all.
+        "You gain 3 life.",
+    ],
+    "P055_amount_triggered": [
+        # The trigger is about another creature, or about a player's step: not a self trigger.
+        "Whenever another creature dies, ~ deals damage equal to the number of creatures you control to each opponent.",
+        "At the beginning of your upkeep, draw cards equal to the number of creatures you control.",
+        # A trigger with a fixed amount.
+        "Whenever ~ attacks, draw two cards.",
+    ],
+    "P056_amount_activated": [
+        # No cost before the colon, so not an activated ability.
+        "Whenever ~ attacks, draw cards equal to the number of creatures you control.",
+        # A cost this pattern does not read.
+        "{T}, Discard a card: Draw cards equal to the number of creatures you control.",
+        "{2}: Draw a card.",
+    ],
 }
 
 

@@ -1,0 +1,13 @@
+{
+  "oldVersion": "0.17",
+  "newVersion": "0.18",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/amount/oneOf/1/properties/kind/enum: \u002Bgreatest",
+    "enum #/$defs/amount/oneOf/1/properties/kind/enum: \u002Btotal"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}
