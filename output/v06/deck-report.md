@@ -269,12 +269,12 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Sensei Golden-Tail | {1}{W}, {T}: Put a training counter on target creature.; That creature gains bushido 1 and becomes a Samurai in addition to its other creature types.; Activate only as a sorcery. |  |  |
 | Seven-Tail Mentor | When this creature enters or dies, put a +1/+1 counter on target creature or Vehicle you control. |  |  |
 | Silverstorm Samurai |  | supported | pass |
-| Sky-Blessed Samurai | Affinity for enchantments. |  |  |
+| Sky-Blessed Samurai |  | unsupported (Unimplemented) |  |
 | Sol Ring |  | supported | pass |
 | Sram, Senior Edificer | Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card. |  |  |
 | Stoneforge Masterwork | Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it. |  |  |
 | Summon: Yojimbo | I — Exile target artifact, enchantment, or tapped creature an opponent controls.; II, III — Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.; IV — Create X Treasure tokens, where X is the number of opponents who control a creature with power 4 or greater. |  |  |
-| Sunblade Samurai | Channel — {2}, Discard this card: Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.; You gain 2 life. |  |  |
+| Sunblade Samurai |  | unsupported (Unimplemented) |  |
 | Swiftfoot Boots |  | supported | pass |
 | Sword of Vengeance |  | supported | pass |
 | Swords to Plowshares | Its controller gains life equal to its power. |  |  |

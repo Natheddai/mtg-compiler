@@ -1,26 +1,5 @@
 {
-  "allBlockersCompilerOnly": [
-    {
-      "capabilities": [
-        "self-cost-per-count"
-      ],
-      "card": "Sky-Blessed Samurai",
-      "groups": [
-        "affinity for enchantments."
-      ]
-    },
-    {
-      "capabilities": [
-        "activated-from-hand",
-        "activated-two-effects"
-      ],
-      "card": "Sunblade Samurai",
-      "groups": [
-        "channel — {M}, discard this card: search your library for a basic plains card, reveal it, put it into your hand, then shuffle.",
-        "you gain N life."
-      ]
-    }
-  ],
+  "allBlockersCompilerOnly": [],
   "cardsNotFullySupported": 226,
   "engineGaps": [
     {
@@ -185,38 +164,6 @@
     },
     {
       "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "Explore",
-        "Forge Anew",
-        "Genji Glove",
-        "Goldspan Dragon",
-        "Leonardo, Sewer Samurai",
-        "Mystic Forge",
-        "Norika Yamazaki, the Poet",
-        "Reliquary Tower",
-        "Rhythm of the Wild",
-        "Rishkar's Expertise",
-        "Sigarda's Aid",
-        "Silence",
-        "Strength-Testing Hammer",
-        "Strionic Resonator",
-        "The Wandering Emperor",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [
-        "Explore",
-        "Reliquary Tower",
-        "Silence"
-      ],
-      "id": "rules-effects",
-      "proposedNodeShape": {
-        "rule": "<id>",
-        "static": "ruleChange"
-      },
-      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
-    },
-    {
-      "cardsBlocked": [
         "Dragonmaster Outcast",
         "Dwarven Mine",
         "Dáin Ironfoot",
@@ -248,39 +195,6 @@
         "kind": "triggered"
       },
       "title": "createToken as a triggered effect"
-    },
-    {
-      "cardsBlocked": [
-        "Apostle's Blessing",
-        "Blacksmith's Skill",
-        "Brave the Elements",
-        "Call to Glory",
-        "Feat of Resistance",
-        "Gods Willing",
-        "Heroic Intervention",
-        "Loran's Escape",
-        "Rile",
-        "Tyvar's Stand",
-        "Umezawa's Jitte",
-        "Withstand Death",
-        "You Look Upon the Tarrasque"
-      ],
-      "cardsUnblocked": [
-        "Blacksmith's Skill",
-        "Heroic Intervention",
-        "Withstand Death"
-      ],
-      "id": "spell-continuous",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword|pump"
-          }
-        ],
-        "kind": "spell"
-      },
-      "title": "spell effects that grant keywords or pump until end of turn"
     },
     {
       "cardsBlocked": [
@@ -361,6 +275,54 @@
         }
       },
       "title": "damage prevention or modification with filters and rules-changing replacements"
+    },
+    {
+      "cardsBlocked": [
+        "Ancient Den",
+        "Sky-Blessed Samurai",
+        "Sunblade Samurai"
+      ],
+      "cardsUnblocked": [
+        "Ancient Den",
+        "Sky-Blessed Samurai",
+        "Sunblade Samurai"
+      ],
+      "id": "multi-type",
+      "proposedNodeShape": {
+        "cardTypes": "allow multi-type"
+      },
+      "title": "multi-type cards (Artifact Land)"
+    },
+    {
+      "cardsBlocked": [
+        "Cadric, Soul Kindler",
+        "Explore",
+        "Forge Anew",
+        "Genji Glove",
+        "Goldspan Dragon",
+        "Leonardo, Sewer Samurai",
+        "Mystic Forge",
+        "Norika Yamazaki, the Poet",
+        "Reliquary Tower",
+        "Rhythm of the Wild",
+        "Rishkar's Expertise",
+        "Sigarda's Aid",
+        "Silence",
+        "Strength-Testing Hammer",
+        "Strionic Resonator",
+        "The Wandering Emperor",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [
+        "Reliquary Tower",
+        "Silence"
+      ],
+      "id": "rules-effects",
+      "proposedNodeShape": {
+        "rule": "<id>",
+        "static": "ruleChange"
+      },
+      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
     },
     {
       "cardsBlocked": [
@@ -465,6 +427,38 @@
         "kind": "triggered"
       },
       "title": "addCounters as a triggered effect, including on a group or other counter kinds"
+    },
+    {
+      "cardsBlocked": [
+        "Apostle's Blessing",
+        "Blacksmith's Skill",
+        "Brave the Elements",
+        "Call to Glory",
+        "Feat of Resistance",
+        "Gods Willing",
+        "Heroic Intervention",
+        "Loran's Escape",
+        "Rile",
+        "Tyvar's Stand",
+        "Umezawa's Jitte",
+        "Withstand Death",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [
+        "Heroic Intervention",
+        "Withstand Death"
+      ],
+      "id": "spell-continuous",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword|pump"
+          }
+        ],
+        "kind": "spell"
+      },
+      "title": "spell effects that grant keywords or pump until end of turn"
     },
     {
       "cardsBlocked": [
@@ -581,49 +575,6 @@
         ]
       },
       "title": "multi-face layouts"
-    },
-    {
-      "cardsBlocked": [
-        "Auron, Venerated Guardian",
-        "Balin, Loremaster",
-        "Banner of Kinship",
-        "Chain Reaction",
-        "Crucible of the Spirit Dragon",
-        "Dragon Tempest",
-        "Dragonhawk, Fate's Tempest",
-        "Esper Sentinel",
-        "Excalibur, Sword of Eden",
-        "Green Sun's Twilight",
-        "Hoard-Smelter Dragon",
-        "Kentaro, the Smiling Cat",
-        "Klauth's Will",
-        "Klauth, Unrivaled Ancient",
-        "Magmaquake",
-        "Orcrist, Goblin-cleaver",
-        "Ori, Plate Stacker",
-        "Scourge of Valkas",
-        "Sphere of Safety",
-        "Strength-Testing Hammer",
-        "Summon: Yojimbo",
-        "Sword of Hours",
-        "Swords to Plowshares",
-        "Three Tree City",
-        "Tyvar's Stand",
-        "Underdark Rift",
-        "Warstorm Surge",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [
-        "Swords to Plowshares"
-      ],
-      "id": "variable-amounts",
-      "proposedNodeShape": {
-        "amount": {
-          "kind": "count",
-          "of": "<selector>"
-        }
-      },
-      "title": "X and counted amounts"
     },
     {
       "cardsBlocked": [
@@ -900,16 +851,44 @@
     },
     {
       "cardsBlocked": [
-        "Ancient Den"
+        "Auron, Venerated Guardian",
+        "Balin, Loremaster",
+        "Banner of Kinship",
+        "Chain Reaction",
+        "Crucible of the Spirit Dragon",
+        "Dragon Tempest",
+        "Dragonhawk, Fate's Tempest",
+        "Esper Sentinel",
+        "Excalibur, Sword of Eden",
+        "Green Sun's Twilight",
+        "Hoard-Smelter Dragon",
+        "Kentaro, the Smiling Cat",
+        "Klauth's Will",
+        "Klauth, Unrivaled Ancient",
+        "Magmaquake",
+        "Orcrist, Goblin-cleaver",
+        "Ori, Plate Stacker",
+        "Scourge of Valkas",
+        "Sphere of Safety",
+        "Strength-Testing Hammer",
+        "Summon: Yojimbo",
+        "Sword of Hours",
+        "Swords to Plowshares",
+        "Three Tree City",
+        "Tyvar's Stand",
+        "Underdark Rift",
+        "Warstorm Surge",
+        "Wyll's Reversal"
       ],
-      "cardsUnblocked": [
-        "Ancient Den"
-      ],
-      "id": "multi-type",
+      "cardsUnblocked": [],
+      "id": "variable-amounts",
       "proposedNodeShape": {
-        "cardTypes": "allow multi-type"
+        "amount": {
+          "kind": "count",
+          "of": "<selector>"
+        }
       },
-      "title": "multi-type cards (Artifact Land)"
+      "title": "X and counted amounts"
     },
     {
       "cardsBlocked": [
@@ -955,6 +934,43 @@
         }
       },
       "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash",
+        "Beast Within",
+        "Big Score",
+        "Bilbo's Ring",
+        "Blacksmith's Skill",
+        "Buster Sword",
+        "Call to Glory",
+        "Explore",
+        "Feat of Resistance",
+        "Generous Gift",
+        "Gods Willing",
+        "Imperial Oath",
+        "Loran's Escape",
+        "Path to Exile",
+        "Rile",
+        "Rishkar's Expertise",
+        "Seize the Spoils",
+        "Swords to Plowshares",
+        "The Eternal Wanderer",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "multi-effect",
+      "proposedNodeShape": {
+        "abilityKinds": {
+          "spell": {
+            "implementedEffects": 2
+          },
+          "triggered": {
+            "implementedEffects": 2
+          }
+        }
+      },
+      "title": "two or more effects in one spell or trigger"
     },
     {
       "cardsBlocked": [
@@ -1163,31 +1179,6 @@
     },
     {
       "cardsBlocked": [
-        "Big Score",
-        "Bilbo's Ring",
-        "Buster Sword",
-        "Call to Glory",
-        "Imperial Oath",
-        "Seize the Spoils",
-        "The Eternal Wanderer",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "multi-effect",
-      "proposedNodeShape": {
-        "abilityKinds": {
-          "spell": {
-            "implementedEffects": 2
-          },
-          "triggered": {
-            "implementedEffects": 2
-          }
-        }
-      },
-      "title": "two or more effects in one spell or trigger"
-    },
-    {
-      "cardsBlocked": [
         "Inventors' Fair",
         "Magda, Brazen Outlaw",
         "Path to Exile",
@@ -1242,6 +1233,21 @@
     },
     {
       "cardsBlocked": [
+        "Call to Glory",
+        "Hammers of Moradin",
+        "Imperial Subduer",
+        "Kitsune Dawnblade"
+      ],
+      "cardsUnblocked": [],
+      "id": "tap-untap",
+      "proposedNodeShape": {
+        "node": "tap|untap",
+        "target": "<selector>"
+      },
+      "title": "tap or untap as an effect (tap target creature, untap all creatures you control)"
+    },
+    {
+      "cardsBlocked": [
         "Cadric, Soul Kindler",
         "Dáin Ironfoot",
         "Helm of the Host",
@@ -1255,20 +1261,6 @@
         "node": "createToken"
       },
       "title": "tokens with granted text, copies of permanents, or other types"
-    },
-    {
-      "cardsBlocked": [
-        "Call to Glory",
-        "Imperial Subduer",
-        "Kitsune Dawnblade"
-      ],
-      "cardsUnblocked": [],
-      "id": "tap-untap",
-      "proposedNodeShape": {
-        "node": "tap|untap",
-        "target": "<selector>"
-      },
-      "title": "tap or untap as an effect (tap target creature, untap all creatures you control)"
     },
     {
       "cardsBlocked": [
@@ -1667,17 +1659,6 @@
     },
     {
       "capabilities": [
-        "self-cost-per-count"
-      ],
-      "cards": [
-        "Sky-Blessed Samurai"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "affinity for enchantments."
-    },
-    {
-      "capabilities": [
         "rules-effects"
       ],
       "cards": [
@@ -2002,17 +1983,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "channel — {M}, discard this card: it deals N damage to target attacking or blocking creature."
-    },
-    {
-      "capabilities": [
-        "activated-from-hand"
-      ],
-      "cards": [
-        "Sunblade Samurai"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "channel — {M}, discard this card: search your library for a basic plains card, reveal it, put it into your hand, then shuffle."
     },
     {
       "capabilities": [
@@ -2926,6 +2896,7 @@
     },
     {
       "capabilities": [
+        "multi-effect",
         "spell-continuous"
       ],
       "cards": [
@@ -3154,6 +3125,7 @@
     {
       "capabilities": [
         "keywords-new",
+        "multi-effect",
         "spell-continuous"
       ],
       "cards": [
@@ -3165,6 +3137,7 @@
     },
     {
       "capabilities": [
+        "multi-effect",
         "token-activated-or-spell"
       ],
       "cards": [
@@ -3176,6 +3149,7 @@
     },
     {
       "capabilities": [
+        "multi-effect",
         "token-activated-or-spell"
       ],
       "cards": [
@@ -3187,6 +3161,7 @@
     },
     {
       "capabilities": [
+        "multi-effect",
         "variable-amounts"
       ],
       "cards": [
@@ -3199,6 +3174,7 @@
     {
       "capabilities": [
         "may-and-if-you-do",
+        "multi-effect",
         "search-library"
       ],
       "cards": [
@@ -3306,10 +3282,12 @@
         "multi-type"
       ],
       "cards": [
-        "Ancient Den"
+        "Ancient Den",
+        "Sky-Blessed Samurai",
+        "Sunblade Samurai"
       ],
       "class": "engine-gap",
-      "count": 1,
+      "count": 3,
       "phrase": "no residue: compiler unsupported (Unimplemented)"
     },
     {
@@ -3590,6 +3568,7 @@
     },
     {
       "capabilities": [
+        "multi-effect",
         "scry-draw-discard"
       ],
       "cards": [
@@ -3824,6 +3803,7 @@
     },
     {
       "capabilities": [
+        "multi-effect",
         "spell-continuous"
       ],
       "cards": [
@@ -3894,6 +3874,7 @@
     {
       "capabilities": [
         "effect-condition",
+        "multi-effect",
         "token-activated-or-spell"
       ],
       "cards": [
@@ -5078,6 +5059,7 @@
     },
     {
       "capabilities": [
+        "tap-untap",
         "trigger-targets"
       ],
       "cards": [
@@ -5301,11 +5283,10 @@
         "activated-two-effects"
       ],
       "cards": [
-        "Sunblade Samurai",
         "The Wandering Emperor"
       ],
       "class": "compiler-only",
-      "count": 2,
+      "count": 1,
       "phrase": "you gain N life."
     },
     {
@@ -5322,6 +5303,7 @@
     {
       "capabilities": [
         "cost-modifiers",
+        "multi-effect",
         "rules-effects"
       ],
       "cards": [
@@ -5424,6 +5406,7 @@
     },
     {
       "capabilities": [
+        "multi-effect",
         "rules-effects"
       ],
       "cards": [
@@ -6064,12 +6047,7 @@
       "phrase": "−N: for each player, choose a creature that player controls."
     }
   ],
-  "oneCompilerOnlyGroupAway": [
-    {
-      "card": "Sky-Blessed Samurai",
-      "group": "affinity for enchantments."
-    }
-  ],
+  "oneCompilerOnlyGroupAway": [],
   "oneEngineGapAway": [
     {
       "alsoNeedsCompilerWork": true,
@@ -6100,11 +6078,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Authority of the Consuls",
       "gap": "entry-other"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Blacksmith's Skill",
-      "gap": "spell-continuous"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6165,11 +6138,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Exotic Orchard",
       "gap": "mana-restricted"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Explore",
-      "gap": "rules-effects"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6313,6 +6281,11 @@
     },
     {
       "alsoNeedsCompilerWork": false,
+      "card": "Sky-Blessed Samurai",
+      "gap": "multi-type"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
       "card": "Spectator Seating",
       "gap": "entry-other"
     },
@@ -6333,8 +6306,8 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Swords to Plowshares",
-      "gap": "variable-amounts"
+      "card": "Sunblade Samurai",
+      "gap": "multi-type"
     },
     {
       "alsoNeedsCompilerWork": false,

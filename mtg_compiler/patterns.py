@@ -15,8 +15,8 @@ from collections import Counter
 from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
-from .cost_modifiers import REGEX as COST_MODIFIER_REGEX, build_cost_modifier
-from . import amounts, dice, events, optional, prevention
+from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
+from . import activated_extras, amounts, dice, events, optional, prevention
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -659,6 +659,17 @@ PATTERNS: list[dict] = [
         "kind": "replacement",
         "samples": ["Frodo, Adventurous Hobbit"],
         "since": "0.24",
+    },
+    {
+        "id": "P063_affinity",
+        "description": "Affinity for <permanents>. -> the card field costModifier: reduce {1} per <permanent> you"
+                       " control (CR 702.41; ruling 03b91df; DSL 0.17, v06.selfCostModifier). The same count, and the"
+                       " same gates, as P053's 'for each' (`cost_modifiers._count_selector`); a count the manifest"
+                       " cannot say is the named refusal `cost_modifier_counted`.",
+        "regex": AFFINITY_REGEX,
+        "kind": "static",
+        "samples": ["Sky-Blessed Samurai"],
+        "since": "0.17",
     },
 ]
 
@@ -1390,6 +1401,14 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         if "self" in built:
             return {"ability": {SELF_COST_MODIFIER: built["self"]}}
         return {"ability": built["ability"]}
+    if pid == "P063_affinity":
+        built = build_affinity(m, dsl=dsl)
+        if built is None:
+            return {}
+        if isinstance(built, Refused):
+            return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
+                                "proposedNodeShape": {"note": built.reason}}}
+        return {"ability": {SELF_COST_MODIFIER: built["self"]}}
     if pid in ("P054_amount_spell", "P055_amount_triggered", "P056_amount_activated"):
         owner = {"P054_amount_spell": "spell", "P055_amount_triggered": "triggered",
                  "P056_amount_activated": "activated"}[pid]
@@ -1531,6 +1550,31 @@ def _read_without_label_or_may(s: str, dsl: str) -> tuple[str, dict] | None:
     return None
 
 
+def _read_from_hand(s: str, dsl: str) -> tuple[str, dict] | None:
+    """"[Channel — ]<costs>, Discard this card: <effect>" read as "<costs>: <effect>" by the patterns that exist, then
+    made an ability from the hand (`activated_extras.py`). Used only for a sentence nothing read as written, and only
+    when what remains is read in full as one plain activated ability."""
+    split = activated_extras.split_hand_cost(s)
+    if split is None:
+        return None
+    text, position = split
+    pid, frag = _read_sentence(text, dsl)
+    if pid is None or not frag or "missing_only" in frag or pid == "P022_modal":
+        return None
+    if "missing" in frag:
+        return pid, {"missing": {**frag["missing"], "oraclePhrase": s.strip()}}
+    if "ability" not in frag:
+        return None
+    ability = activated_extras.to_hand_ability(frag["ability"], position)
+    if ability is None:
+        return None
+    refusal = activated_extras.hand_refusal(events._manifest(), dsl)
+    if refusal is not None:
+        return pid, {"missing": {"construct": refusal.construct, "oraclePhrase": s.strip(),
+                                 "proposedNodeShape": {"note": refusal.reason}}}
+    return pid, {"ability": ability}
+
+
 def parse_sentences(
     sentences: list[str],
     dsl: str = "0.1",
@@ -1564,6 +1608,10 @@ def parse_sentences(
             alt = _read_without_label_or_may(s, dsl)
             if alt is not None:
                 pid, frag = alt
+        if not frag:
+            hand = _read_from_hand(s, dsl)         # "Channel — {2}, Discard this card: ..." (`activated_extras.py`)
+            if hand is not None:
+                pid, frag = hand
         if "missing_only" in frag:
             missing.append(frag["missing_only"])
             residue.append(s)
@@ -1780,6 +1828,44 @@ def _bind_if_you_do(marked: list[tuple[str, bool]], dsl: str) \
     return [x for i, x in enumerate(marked) if i not in consumed], hosts
 
 
+def _bind_second_effect(marked: list[tuple[str, bool]], dsl: str, taken: dict[str, list]) \
+        -> tuple[list[tuple[str, bool]], dict[str, list[list[dict] | None]]]:
+    """"{cost}: <A>. You gain N life." -> "You gain N life." is the second effect of the activated ability before it on its
+    line (`activated_extras.py`). -> (the sentences with each consumed sentence removed, {host sentence: the extra
+    effects per occurrence}). Consumed only when the host parses alone to exactly one activated ability with one effect,
+    has no "If you do" effects already (`taken`), and the manifest allows a second effect; any other sentence stays where
+    it was and ends as residue (C4)."""
+    consumed: set[int] = set()
+    hosts: dict[str, list[list[dict] | None]] = {}
+    host: int | None = None
+    done = False
+    index = 0
+    for i, (sentence, bound) in enumerate(marked):
+        if not bound:
+            host, done = i, False
+            index = len(hosts.setdefault(sentence, []))
+            hosts[sentence].append(None)
+            continue
+        effect = activated_extras.gain_life_effect(sentence)
+        if host is None or done or effect is None or match_missing(sentence, dsl):
+            continue
+        text = marked[host][0]
+        if ":" not in re.sub(r'"[^"]*"', "", text):
+            continue
+        if taken.get(text) and index < len(taken[text]) and taken[text][index] is not None:
+            continue
+        abilities, spell, residue, _missing = parse_sentences([text], dsl)
+        if residue or spell is not None or len(abilities) != 1 or abilities[0].get("kind") != "activated" \
+                or len(abilities[0].get("effects", [])) != 1:
+            continue
+        if activated_extras.second_effect_refusal(abilities[0], events._manifest(), dsl) is not None:
+            continue
+        hosts[text][index] = [effect]
+        consumed.add(i)
+        done = True
+    return [x for i, x in enumerate(marked) if i not in consumed], hosts
+
+
 def parse_text(
     oracle_text: str,
     dsl: str = "0.1",
@@ -1797,6 +1883,11 @@ def parse_text(
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)
+    marked, second = _bind_second_effect(marked, dsl, if_you_do)
+    for host_text, extras in second.items():
+        for i, extra in enumerate(extras):
+            if extra is not None:
+                if_you_do.setdefault(host_text, [None] * len(extras))[i] = extra
     keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound])
     abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs, if_you_do)
     # A sentence bound to an activated ability on its line is not parsed alone: no pattern joins it to
