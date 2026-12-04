@@ -167,11 +167,18 @@ LATE_WITNESSES = [
       "abilities": [{"kind": "triggered", "trigger": {"on": "isDealtDamage", "orOn": ["dealsDamage"],
                                                       "source": {"self": True}},
                      "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
-     "0.22", (False, "Constraint")),
+     "0.23", (False, "Constraint")),
+    # damageWatcherNotInOrOn: the random corpus regenerated at 0.3.30 no longer draws it.
+    ({"id": "s2", "oracleId": "o-s2", "name": "S2", "types": ["Creature"], "power": 1, "toughness": 1,
+      "abilities": [{"kind": "triggered", "trigger": {"on": "attacks", "orOn": ["dealsDamage"],
+                                                      "source": {"of": "permanent", "controller": "you",
+                                                                 "types": ["Creature"]}},
+                     "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
+     "0.23", (False, "Constraint")),
 ]
 
 
-@pytest.mark.parametrize("card,dsl,want", LATE_WITNESSES, ids=["isDealtAndDealsDamage"])
+@pytest.mark.parametrize("card,dsl,want", LATE_WITNESSES, ids=["isDealtAndDealsDamage", "damageWatcherNotInOrOn"])
 def test_late_constraint_witness(card, dsl, want):
     r = ORACLE.check(card, dsl)
     assert (r.supported, r.cause) == want
@@ -215,7 +222,9 @@ def test_corpus_exercises_every_cause():
     # 0.3.6 adds Enchantment to the types the generator can draw, so fewer random cards are single-typed.
     # 0.3.11 re-pin (schema v0.12) shifts the same seed's draws again (238 supported, was 251); no new
     # recognisers are responsible for the drop -- see the re-pin slice's coverage-delta report.
-    assert sum(r["verdict"]["supported"] for r in ROWS) >= 230
+    # 0.3.30 re-pin (schema v0.23) adds `rollDice` to the effect lists the generator draws from, so the same seed
+    # draws 222 supported (was 230+); the per-card corpus line did not change (re-pin alone, masked: 0 records).
+    assert sum(r["verdict"]["supported"] for r in ROWS) >= 220
 
 
 def test_cross_check_is_still_pending():
@@ -260,6 +269,15 @@ SUPPORTED += [
     {"id": "w11", "oracleId": "o-w11", "name": "W11", "types": ["Sorcery"],
      "spell": {"targets": "none", "effects": [{"node": "createToken", "name": "T", "power": 1, "toughness": 1,
                                                 "types": ["Creature"], "target": sel("target", "eachPlayer")}]}},
+    # spellTriples[createToken/you/none] and activated addCounters/targetCreature: the random corpus regenerated at
+    # 0.3.30 no longer draws them.
+    {"id": "w12", "oracleId": "o-w12", "name": "W12", "types": ["Sorcery"],
+     "spell": {"targets": "none", "effects": [{"node": "createToken", "name": "T", "power": 1, "toughness": 1,
+                                                "types": ["Creature"], "target": sel("target", "you")}]}},
+    {"id": "w13", "oracleId": "o-w13", "name": "W13", "types": ["Creature"], "power": 1, "toughness": 1,
+     "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}],
+                    "effects": [{"node": "addCounters", "kind": "p1p1", "count": 1,
+                                 "target": sel("target", "targetCreature")}]}]},
     # shorthands.triggerSource.you: the random corpus regenerated at 0.3.25 no longer draws it.
     {"id": "w7", "oracleId": "o-w7", "name": "W7", "types": ["Creature"], "power": 1, "toughness": 1,
      "abilities": [{"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "you")},
@@ -279,6 +297,9 @@ SUPPORTED += [
 ]
 SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "target": sel("target", w)}))
               for n in ("damage", "gainLife", "loseLife") for w in MANIFEST["v06"]["activatedTargets"][n]]
+# Engine 0.3.30 (v0.23): `rollDice` in an activated ability, one witness per word it lists.
+SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": "rollDice", "sides": 20, "target": sel("target", w)}))
+              for w in MANIFEST["v06"]["activatedTargets"].get("rollDice", [])]
 # Engine 0.3.5 (AE) entries the random corpus does not reach: the loseLife trigger shapes, the equip
 # keyword with each implemented keyword cost, and `attach` with each of its targets.
 # Engine 0.3.28: a triggered `attach` has two slots, a chosen `attachment` and the `to` word the manifest lists.
@@ -291,6 +312,7 @@ SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source
                                                    {"name": "T", "power": 1, "toughness": 1, "types": ["Creature"]}
                                                    if n == "createToken" else
                                                    {} if n == "sacrifice" else
+                                                   {"sides": 20} if n == "rollDice" else
                                                    {("count" if n in ("draw",) else "amount"): 1}),
                                     **({"color": "R"} if n == "addMana" else {}), "target": sel("target", w)}]})
               for n, words in MANIFEST["v06"]["triggerShapes"].items() if n != "attach" for w in words]
@@ -618,7 +640,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.22"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.23"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

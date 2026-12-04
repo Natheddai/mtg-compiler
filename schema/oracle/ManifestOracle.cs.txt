@@ -619,7 +619,8 @@ public sealed class ManifestOracle
             bool shape = kind switch
             {
                 "spell" => M.GetProperty("spellTriples").EnumerateArray().Any(t => Str(t, "node") == node && Str(t, "target") == w && Str(t, "targets") == (spellTargets ?? "none")),
-                "triggered" => V.GetProperty("triggerShapes").TryGetProperty(node, out var ws) && Has(ws, w),
+                "triggered" => V.GetProperty("triggerShapes").TryGetProperty(node, out var ws) && Has(ws, w)
+                    && !(V.TryGetProperty("triggerShapesSince", out var tss) && Prop(tss, node + "." + w, out var tsv) && int.Parse(tsv.GetString()!.Split('.')[1]) > minor), // 0.3.30
                 "activated" => V.GetProperty("activatedTargets").TryGetProperty(node, out var aws) && Has(aws, w),
                 _ => true,
             };

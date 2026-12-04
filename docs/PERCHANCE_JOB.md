@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.29.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.30.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`, exactly one): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -133,6 +133,7 @@ Trigger `recipient`:
 - `loseLife`: `amount`: whole number >= 1; `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `moveZone`: `destination`: one of `battlefield`, `exile`, `graveyard`, `hand`, `libraryBottom`, `libraryTop`; `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `pump`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `ifYouDid` (optional): bool; `optional` (optional): bool; `power`: whole number; `target`: a target word (see Target words); `toughness`: whole number
+- `rollDice`: `count` (optional): whole number; `ifYouDid` (optional): bool; `optional` (optional): bool; `sides`: whole number; `target`: a target word (see Target words)
 - `sacrifice`: `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `search`: `anyNumber` (optional): bool; `count` (optional): whole number; `destination` (optional): one of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `destinations` (optional): list of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `filter`: a target word (see Target words); `ifYouDid` (optional): bool; `library` (optional): one of `you`; `optional` (optional): bool; `reveal` (optional): bool; `shuffle`: one of `after`, `beforePlacing`, `none`; `upTo` (optional): bool
 
@@ -169,17 +170,18 @@ Exactly 1 effect. Allowed (node, target word, `spell.targets`):
 
 ### Triggered abilities (`"kind": "triggered"`)
 
-`trigger.on`: `attacks`, `becomesBlocked`, `blocks`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `isDealtDamage`, `leavesBattlefield`, `upkeep`. `trigger.source`: a trigger source word.
+`trigger.on`: `attacks`, `becomesBlocked`, `blocks`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `isDealtDamage`, `leavesBattlefield`, `rollsDice`, `upkeep`. `trigger.source`: a trigger source word.
 Exactly 1 effect. Allowed (node, target word):
 
 - `addMana`: `you`
 - `attach`: `self`
 - `createToken`: `you`
-- `damage`: `eachOpponent`, `eachPlayer`, `you`
+- `damage`: `eachOpponent`, `eachPlayer`, `self`, `you`
 - `draw`: `you`
 - `gainLife`: `you`
 - `loseLife`: `eachOpponent`, `eachPlayer`, `you`
 - `pump`: `self`
+- `rollDice`: `you`
 - `sacrifice`: `self`
 
 **Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `attacks`, `becomesBlocked`, `blocks`, `dealsDamage`, `dies`, `entersBattlefield`, `isDealtDamage`, `leavesBattlefield`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
@@ -232,6 +234,7 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `grantKeyword`: `creaturesYouControl`, `self`, `targetCreature`
 - `loseLife`: `eachOpponent`, `eachPlayer`, `targetOpponent`, `targetPlayer`, `you`
 - `pump`: `creaturesYouControl`, `self`, `targetCreature`
+- `rollDice`: `you`
 - `addMana` (mana ability): only with the single cost `tap`, target `you`
 
 ### Static abilities (`"kind": "static"`)

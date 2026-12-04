@@ -309,7 +309,16 @@ EFFECTS = {
                                   f"commander's color identity",
     # since 0.15 (engine 0.3.16): a library search
     "search": lambda e: _render_search(e),
+    # since 0.23 (engine 0.3.30): "roll a d20", "roll two d6" (706); only `you` rolls
+    "rollDice": lambda e: _render_roll_dice(e),
 }
+
+
+def _render_roll_dice(e: dict) -> str:
+    if e.get("target") != {"controller": "you", "of": "player"}:
+        raise Unrenderable("rollDice by a player other than you")
+    n = render_amount(e.get("count", 1))
+    return f"roll {'a' if n == '1' else n} d{e.get('sides')}"
 
 _SEARCH_DEST = {"battlefield": "onto the battlefield", "battlefieldTapped": "onto the battlefield tapped",
                 "hand": "into your hand", "graveyard": "into your graveyard", "exile": "exile",
@@ -413,7 +422,8 @@ _DURATION = {"untilEndOfTurn": " until end of turn", "indefinite": "", "whileSou
 _TRIGGERS = {"attacks": "attacks", "dealsDamage": "deals damage", "dies": "dies", "draw": "draws a card",
              "endStep": "end step", "entersBattlefield": "enters", "leavesBattlefield": "leaves the battlefield",
              "upkeep": "upkeep", "firstMainPhase": "first main phase",
-             "blocks": "blocks", "becomesBlocked": "becomes blocked", "isDealtDamage": "is dealt damage"}
+             "blocks": "blocks", "becomesBlocked": "becomes blocked", "isDealtDamage": "is dealt damage",
+             "rollsDice": "rolls one or more dice"}   # since 0.23 (engine 0.3.30): once per roll instruction
 
 
 _ONE_OR_MORE_VERB = {"dies": "die", "entersBattlefield": "enter", "leavesBattlefield": "leave the battlefield",
