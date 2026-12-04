@@ -52,6 +52,12 @@ jobs:
           python tools/blocker_triage.py
           git diff --exit-code output/v06/deck-report.md output/v06/deck-report.json output/v06/blocker-triage.md output/v06/blocker-triage.json
           test -z "$(git status --porcelain output/v06/)" || { git status --porcelain output/v06/; exit 1; }
+      - name: Byte-stable published decks
+        shell: bash
+        run: |
+          python tools/publish_decks.py
+          git diff --exit-code output/decks
+          test -z "$(git status --porcelain output/decks/)" || { git status --porcelain output/decks/; exit 1; }
       - name: Deck report summary
         if: always()
         shell: bash

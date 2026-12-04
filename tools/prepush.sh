@@ -8,6 +8,7 @@ command -v dotnet >/dev/null || { echo "prepush: no dotnet runtime, so the engin
 export CI=1  # a missing checker fails the tests instead of skipping them
 
 python tools/deck_report.py >/dev/null
+python tools/publish_decks.py
 python tools/blocker_triage.py >/dev/null
 python tools/corpus_line.py  # all Commander-legal cards, about 5 minutes
 

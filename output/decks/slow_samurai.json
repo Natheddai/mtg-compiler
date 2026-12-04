@@ -1,0 +1,955 @@
+{
+  "engine": "0.3.30",
+  "dsl": "0.23",
+  "deck": "slow_samurai",
+  "commander": "Konda, Lord of Eiganjo",
+  "colorIdentity": [
+    "W"
+  ],
+  "list": [
+    {
+      "name": "Konda, Lord of Eiganjo",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Banner of Kinship",
+      "count": 1,
+      "status": "residue",
+      "blocker": "As this artifact enters, choose a creature type.",
+      "refusal": null
+    },
+    {
+      "name": "Door of Destinies",
+      "count": 1,
+      "status": "residue",
+      "blocker": "As this artifact enters, choose a creature type.",
+      "refusal": null
+    },
+    {
+      "name": "Konda's Banner",
+      "count": 1,
+      "status": "residue",
+      "blocker": "~ can be attached only to a legendary creature.",
+      "refusal": null
+    },
+    {
+      "name": "Obelisk of Urd",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Convoke.",
+      "refusal": null
+    },
+    {
+      "name": "Cathars' Crusade",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever a creature you control enters, put a +1/+1 counter on each creature you control.",
+      "refusal": null
+    },
+    {
+      "name": "Cyan, Vengeful Samurai",
+      "count": 1,
+      "status": "residue",
+      "blocker": "This spell costs {1} less to cast for each creature card in your graveyard.",
+      "refusal": null
+    },
+    {
+      "name": "Sensei Golden-Tail",
+      "count": 1,
+      "status": "residue",
+      "blocker": "{1}{W}, {T}: Put a training counter on target creature.",
+      "refusal": null
+    },
+    {
+      "name": "Seven-Tail Mentor",
+      "count": 1,
+      "status": "residue",
+      "blocker": "When this creature enters or dies, put a +1/+1 counter on target creature or Vehicle you control.",
+      "refusal": null
+    },
+    {
+      "name": "Devoted Retainer",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Indebted Samurai",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever a Samurai you control dies, you may put a +1/+1 counter on this creature.",
+      "refusal": null
+    },
+    {
+      "name": "Inner-Chamber Guard",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Kitsune Blademaster",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Kitsune Dawnblade",
+      "count": 1,
+      "status": "residue",
+      "blocker": "When this creature enters, you may tap target creature.",
+      "refusal": null
+    },
+    {
+      "name": "Konda's Hatamoto",
+      "count": 1,
+      "status": "residue",
+      "blocker": "As long as you control a legendary Samurai, this creature gets +1/+2 and has vigilance.",
+      "refusal": null
+    },
+    {
+      "name": "Mothrider Samurai",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Samurai Enforcers",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Silverstorm Samurai",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Takeno, Samurai General",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Each other Samurai creature you control gets +1/+1 for each point of bushido it has.",
+      "refusal": null
+    },
+    {
+      "name": "Buster Sword",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.",
+      "refusal": null
+    },
+    {
+      "name": "Chronicle of Victory",
+      "count": 1,
+      "status": "residue",
+      "blocker": "As ~ enters, choose a creature type.",
+      "refusal": null
+    },
+    {
+      "name": "Crown of Gondor",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Equipped creature gets +1/+1 for each creature you control.",
+      "refusal": null
+    },
+    {
+      "name": "Dawn of Hope",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever you gain life, you may pay {2}.",
+      "refusal": null
+    },
+    {
+      "name": "Esper Sentinel",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",
+      "refusal": null
+    },
+    {
+      "name": "Puresteel Paladin",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.",
+      "refusal": null
+    },
+    {
+      "name": "Sram, Senior Edificer",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card.",
+      "refusal": null
+    },
+    {
+      "name": "Vanquisher's Banner",
+      "count": 1,
+      "status": "residue",
+      "blocker": "As this artifact enters, choose a creature type.",
+      "refusal": null
+    },
+    {
+      "name": "Araba Mothrider",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Imperial Subduer",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever a Samurai or Warrior you control attacks alone, tap target creature you don't control.",
+      "refusal": null
+    },
+    {
+      "name": "Sky-Blessed Samurai",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Affinity for enchantments.",
+      "refusal": null
+    },
+    {
+      "name": "Sword of Vengeance",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Eiganjo, Seat of the Empire",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Channel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature.",
+      "refusal": null
+    },
+    {
+      "name": "Karn's Bastion",
+      "count": 1,
+      "status": "residue",
+      "blocker": "{4}, {T}: Proliferate.",
+      "refusal": null
+    },
+    {
+      "name": "Plains",
+      "count": 27,
+      "status": "supported"
+    },
+    {
+      "name": "Temple of the False God",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Activate only if you control five or more lands.",
+      "refusal": null
+    },
+    {
+      "name": "Three Tree City",
+      "count": 1,
+      "status": "residue",
+      "blocker": "As ~ enters, choose a creature type.",
+      "refusal": null
+    },
+    {
+      "name": "Akroma's Memorial",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.",
+      "refusal": null
+    },
+    {
+      "name": "Hand of Honor",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Protection from black.",
+      "refusal": null
+    },
+    {
+      "name": "Michiko Konda, Truth Seeker",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice.",
+      "refusal": null
+    },
+    {
+      "name": "Mithril Coat",
+      "count": 1,
+      "status": "residue",
+      "blocker": "When ~ enters, attach it to target legendary creature you control.",
+      "refusal": null
+    },
+    {
+      "name": "Oathkeeper, Takeno's Daisho",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card.",
+      "refusal": null
+    },
+    {
+      "name": "Opal-Eye, Konda's Yojimbo",
+      "count": 1,
+      "status": "residue",
+      "blocker": "{T}: The next time a source of your choice would deal damage this turn, that damage is dealt to ~ instead.",
+      "refusal": null
+    },
+    {
+      "name": "Selfless Samurai",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever a Samurai or Warrior you control attacks alone, it gains lifelink until end of turn.",
+      "refusal": null
+    },
+    {
+      "name": "Swiftfoot Boots",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "The Wandering Rescuer",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Convoke.",
+      "refusal": null
+    },
+    {
+      "name": "Ancestral Katana",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever a Samurai or Warrior you control attacks alone, you may pay {1}.",
+      "refusal": null
+    },
+    {
+      "name": "Eiganjo Exemplar",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+1 until end of turn.",
+      "refusal": null
+    },
+    {
+      "name": "Hero's Blade",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever a legendary creature you control enters, you may attach this Equipment to it.",
+      "refusal": null
+    },
+    {
+      "name": "Nagao, Bound by Honor",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever ~ attacks, Samurai creatures you control get +1/+1 until end of turn.",
+      "refusal": null
+    },
+    {
+      "name": "Stoneforge Masterwork",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it.",
+      "refusal": null
+    },
+    {
+      "name": "Arcane Signet",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Gathering Stone",
+      "count": 1,
+      "status": "residue",
+      "blocker": "As this artifact enters, choose a creature type.",
+      "refusal": null
+    },
+    {
+      "name": "Herald's Horn",
+      "count": 1,
+      "status": "residue",
+      "blocker": "As this artifact enters, choose a creature type.",
+      "refusal": null
+    },
+    {
+      "name": "Kentaro, the Smiling Cat",
+      "count": 1,
+      "status": "residue",
+      "blocker": "You may pay {X} rather than pay the mana cost for Samurai spells you cast, where X is that spell's mana value.",
+      "refusal": null
+    },
+    {
+      "name": "Orcrist, Goblin-cleaver",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever equipped creature deals combat damage to a player, choose a creature type.",
+      "refusal": null
+    },
+    {
+      "name": "Pearl Medallion",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Sol Ring",
+      "count": 1,
+      "status": "supported"
+    },
+    {
+      "name": "Sunblade Samurai",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Channel — {2}, Discard this card: Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
+      "refusal": null
+    },
+    {
+      "name": "Urza's Incubator",
+      "count": 1,
+      "status": "residue",
+      "blocker": "As this artifact enters, choose a creature type.",
+      "refusal": null
+    },
+    {
+      "name": "Ironsoul Enforcer",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever this creature or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield.",
+      "refusal": null
+    },
+    {
+      "name": "Leonardo, Sewer Samurai",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Sneak {2}{W}{W}.",
+      "refusal": null
+    },
+    {
+      "name": "Norika Yamazaki, the Poet",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever a Samurai or Warrior you control attacks alone, you may cast target enchantment card from your graveyard this turn.",
+      "refusal": null
+    },
+    {
+      "name": "Auron, Venerated Guardian",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Shooting Star — Whenever ~ attacks, put a +1/+1 counter on it.",
+      "refusal": null
+    },
+    {
+      "name": "Banishing Slash",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Destroy up to one target artifact, enchantment, or tapped creature.",
+      "refusal": null
+    },
+    {
+      "name": "Grappling Hook",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Whenever equipped creature attacks, you may have target creature block it this turn if able.",
+      "refusal": null
+    },
+    {
+      "name": "Path to Exile",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "refusal": null
+    },
+    {
+      "name": "Summon: Yojimbo",
+      "count": 1,
+      "status": "residue",
+      "blocker": "I — Exile target artifact, enchantment, or tapped creature an opponent controls.",
+      "refusal": null
+    },
+    {
+      "name": "Swords to Plowshares",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Its controller gains life equal to its power.",
+      "refusal": null
+    },
+    {
+      "name": "The Eternal Wanderer",
+      "count": 1,
+      "status": "residue",
+      "blocker": "No more than one creature can attack ~ each combat.",
+      "refusal": null
+    },
+    {
+      "name": "The Wandering Emperor",
+      "count": 1,
+      "status": "residue",
+      "blocker": "As long as ~ entered this turn, you may activate her loyalty abilities any time you could cast an instant.",
+      "refusal": null
+    },
+    {
+      "name": "Winds of Abandon",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Exile target creature you don't control.",
+      "refusal": null
+    },
+    {
+      "name": "Blade of Selves",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Equipped creature has myriad.",
+      "refusal": null
+    },
+    {
+      "name": "Imperial Oath",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Create three 2/2 white Samurai creature tokens with vigilance.",
+      "refusal": null
+    },
+    {
+      "name": "Call to Glory",
+      "count": 1,
+      "status": "residue",
+      "blocker": "Untap all creatures you control.",
+      "refusal": null
+    }
+  ],
+  "cards": [
+    {
+      "id": "konda_lord_of_eiganjo",
+      "oracleId": "efea2342-bb24-472a-acfb-1b9e012af91b",
+      "name": "Konda, Lord of Eiganjo",
+      "manaCost": "{5}{W}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "Vigilance, indestructible\nBushido 5 (Whenever this creature blocks or becomes blocked, it gets +5/+5 until end of turn.)",
+      "keywords": [
+        "vigilance",
+        "indestructible"
+      ],
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 5
+        }
+      ]
+    },
+    {
+      "id": "devoted_retainer",
+      "oracleId": "54970935-b3d3-4f65-a262-c4975f2787e5",
+      "name": "Devoted Retainer",
+      "manaCost": "{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 1,
+      "toughness": 1,
+      "text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "inner_chamber_guard",
+      "oracleId": "ea5e8920-1343-4335-b516-6db43c3bfeb0",
+      "name": "Inner-Chamber Guard",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 0,
+      "toughness": 2,
+      "text": "Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "kitsune_blademaster",
+      "oracleId": "2db73fff-1a89-4006-945d-a244ff2f0bef",
+      "name": "Kitsune Blademaster",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Fox",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "First strike\nBushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+      "keywords": [
+        "first_strike"
+      ],
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "mothrider_samurai",
+      "oracleId": "38530399-d2c9-4445-92ba-14c5cd438055",
+      "name": "Mothrider Samurai",
+      "manaCost": "{3}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "Flying\nBushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+      "keywords": [
+        "flying"
+      ],
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "samurai_enforcers",
+      "oracleId": "9d0d19e4-34f9-4bfa-9c8b-74356d223a18",
+      "name": "Samurai Enforcers",
+      "manaCost": "{4}{W}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "silverstorm_samurai",
+      "oracleId": "3df0a392-bcc1-4456-bd6e-d044bcc83a16",
+      "name": "Silverstorm Samurai",
+      "manaCost": "{4}{W}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Fox",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "Flash\nBushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+      "keywords": [
+        "flash"
+      ],
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "araba_mothrider",
+      "oracleId": "d6b54f58-7775-4180-b2e5-1b57da65a409",
+      "name": "Araba Mothrider",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 1,
+      "toughness": 1,
+      "text": "Flying\nBushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+      "keywords": [
+        "flying"
+      ],
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "sword_of_vengeance",
+      "oracleId": "e366afb3-c447-4bde-b358-41c8568142d5",
+      "name": "Sword of Vengeance",
+      "manaCost": "{3}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +2/+0 and has first strike, vigilance, trample, and haste.\nEquip {3}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 2,
+          "toughness": 0
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "first_strike"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "vigilance"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "trample"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "haste"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plains",
+      "oracleId": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+      "name": "Plains",
+      "supertypes": [
+        "Basic"
+      ],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [
+        "Plains"
+      ],
+      "colorIdentity": [
+        "W"
+      ]
+    },
+    {
+      "id": "swiftfoot_boots",
+      "oracleId": "c8b143ad-43ec-4e0d-a440-e348daa31391",
+      "name": "Swiftfoot Boots",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature has hexproof and haste. (It can't be the target of spells or abilities your opponents control. It can attack and {T} no matter when it came under your control.)\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "hexproof"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "haste"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{1}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcane_signet",
+      "oracleId": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+      "name": "Arcane Signet",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "{T}: Add one mana of any color in your commander's color identity.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addManaIdentity",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pearl_medallion",
+      "oracleId": "19015380-1332-4960-8cc6-0732009525a2",
+      "name": "Pearl Medallion",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "White spells you cast cost {1} less to cast.",
+      "abilities": [
+        {
+          "kind": "costModifier",
+          "appliesTo": "spell",
+          "direction": "reduce",
+          "amount": {
+            "mana": "{1}"
+          },
+          "affected": {
+            "of": "spell",
+            "controller": "you",
+            "colors": [
+              "W"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sol_ring",
+      "oracleId": "6ad8011d-3471-4369-9d68-b264cc027487",
+      "name": "Sol Ring",
+      "manaCost": "{1}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "{T}: Add {C}{C}.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "C",
+              "amount": 2,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
