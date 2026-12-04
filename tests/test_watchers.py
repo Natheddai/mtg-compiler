@@ -23,9 +23,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from deck_report import compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.20.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.22.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
-DSL = "0.20"
+DSL = "0.22"
 
 YOU = {"controller": "you", "of": "player"}
 EACH_OPP = {"controller": "opponent", "mode": "each", "of": "player"}

@@ -23,7 +23,7 @@ from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 from deck_report import compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.20.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.22.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 SELF = {"self": True}
@@ -168,13 +168,13 @@ SACRIFICE = "Whenever ~ is dealt damage, sacrifice ~."
 ABLATIONS = [
     (CREATE, "token_effect", lambda m: _tr(m)["effectsImplemented"].remove("createToken")),
     (CREATE, "token_effect", lambda m: m["v06"]["triggerShapes"]["createToken"].remove("you")),
-    (CREATE, "token_effect", lambda m: _tr(m)["effectsImplementedSince"].__setitem__("createToken", "0.21")),
+    (CREATE, "token_effect", lambda m: _tr(m)["effectsImplementedSince"].__setitem__("createToken", "0.23")),
     (CREATE, "token_type", lambda m: _slots(m)["types"]["implemented"].remove("Creature")),
     (CREATE, "token_colors", lambda m: _slots(m)["colors"]["values"].remove("W")),
     (QUOTED_SENT := f"Whenever ~ attacks, {QUOTED}", "token_abilities", lambda m: _slots(m).pop("abilities")),
     (SACRIFICE, "trigger_sacrifice", lambda m: _tr(m)["effectsImplemented"].remove("sacrifice")),
     (SACRIFICE, "trigger_sacrifice", lambda m: m["v06"]["triggerShapes"]["sacrifice"].remove("self")),
-    (SACRIFICE, "trigger_sacrifice", lambda m: _tr(m)["effectsImplementedSince"].__setitem__("sacrifice", "0.21")),
+    (SACRIFICE, "trigger_sacrifice", lambda m: _tr(m)["effectsImplementedSince"].__setitem__("sacrifice", "0.23")),
 ]
 
 

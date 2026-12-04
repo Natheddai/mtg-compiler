@@ -1,0 +1,10 @@
+{
+  "oldVersion": "0.20",
+  "newVersion": "0.21",
+  "requiredBump": "none",
+  "actualBump": "minor",
+  "additions": [],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

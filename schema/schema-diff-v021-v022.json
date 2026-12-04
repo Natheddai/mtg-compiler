@@ -1,0 +1,13 @@
+{
+  "oldVersion": "0.21",
+  "newVersion": "0.22",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "property #/$defs/effectV06: \u002BifYouDid",
+    "property #/$defs/effectV06: \u002Boptional"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}
