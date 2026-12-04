@@ -15,7 +15,7 @@ Pattern P052 (`patterns.py`) is the one regex; this module reads its parts. The 
                  | each player loses N life | (~ | this <permanent word>) deals N damage to (each opponent |
                  each player | you)
 
-Every word is read or nothing is built: an unread word ("white", "your team", "you may", "it") leaves the sentence
+Every word is read or nothing is built: an unread word ("white", "your team", "it") leaves the sentence
 as residue, so the card is refused (C4). The names of types, supertypes and subtypes come from the pinned manifest
 (C3). A sentence read in full whose source or effect the manifest cannot say is refused by name (`Refused`), never
 emitted with a part dropped:
@@ -24,7 +24,8 @@ emitted with a part dropped:
     A subtype plural is only the `plurals` table's spelling; one it cannot spell is unread (residue), never guessed;
   * `trigger_watcher_event` -- `entersBattlefield` is not a watcher event, or `trigger.oneOrMore` is absent;
   * `trigger_watcher_effect` -- the effect's player word is not in `v06.triggerShapes[<node>]`.
-`named` filters and shuffle `none` are not read here (ruling: they stay out).
+`named` filters and shuffle `none` are not read here (ruling: they stay out). "you may" is stripped before the pattern runs
+(`optional.py`); it becomes `optional` on the effect.
 """
 
 from __future__ import annotations

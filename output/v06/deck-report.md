@@ -160,7 +160,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Fireshrieker |  | supported | pass |
 | Forebear's Blade | Whenever equipped creature dies, attach this Equipment to target creature you control. |  |  |
 | Forge Anew | When this enchantment enters, return target Equipment card from your graveyard to the battlefield.; During your turn, you may activate equip abilities any time you could cast an instant.; You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns. |  |  |
-| Frodo, Determined Hero | Whenever ~ enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to ~.; During your turn, prevent all damage that would be dealt to ~. |  |  |
+| Frodo, Determined Hero | During your turn, prevent all damage that would be dealt to ~. |  |  |
 | Generous Gift | Destroy target permanent.; Its controller creates a 3/3 green Elephant creature token. |  |  |
 | Genji Glove | Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it.; After this phase, there is an additional combat phase. |  |  |
 | Ghostly Prison | Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you. |  |  |
@@ -263,7 +263,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Orcrist, Goblin-cleaver | Whenever equipped creature deals combat damage to a player, choose a creature type.; Create a Treasure token for each creature you control of that type. |  |  |
 | Path to Exile | Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle. |  |  |
 | Pearl Medallion |  | supported | pass |
-| Puresteel Paladin | Whenever an Equipment you control enters, you may draw a card.; Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts. |  |  |
+| Puresteel Paladin | Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts. |  |  |
 | Samurai Enforcers |  | supported | pass |
 | Selfless Samurai | Whenever a Samurai or Warrior you control attacks alone, it gains lifelink until end of turn.; Sacrifice this creature: Another target creature you control gains indestructible until end of turn. |  |  |
 | Sensei Golden-Tail | {1}{W}, {T}: Put a training counter on target creature.; That creature gains bushido 1 and becomes a Samurai in addition to its other creature types.; Activate only as a sorcery. |  |  |
@@ -363,7 +363,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Tyvar's Stand | Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn. |  |  |
 | Underdark Rift | {5}, {T}, Exile this land: Roll a d10.; Put target artifact, creature, or planeswalker into its owner's library just beneath the top X cards of that library, where X is the result.; Activate only as a sorcery. |  |  |
 | Vexing Puzzlebox | Whenever you roll one or more dice, put a number of charge counters on this artifact equal to the result.; {T}: Add one mana of any color.; Roll a d20.; {T}, Remove 100 charge counters from this artifact: Search your library for an artifact card, put that card onto the battlefield, then shuffle. |  |  |
-| Vrondiss, Rage of Ancients | Enrage — Whenever ~ is dealt damage, you may create a 5/4 red and green Dragon Spirit creature token with "When this token deals damage, sacrifice it.".; Whenever you roll one or more dice, you may have ~ deal 1 damage to itself. |  |  |
+| Vrondiss, Rage of Ancients | Whenever you roll one or more dice, you may have ~ deal 1 damage to itself. |  |  |
 | Warstorm Surge | Whenever a creature you control enters, it deals damage equal to its power to any target. |  |  |
 | Withstand Death | Target creature gains indestructible until end of turn. |  |  |
 | Wrathful Red Dragon | Whenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon. |  |  |

@@ -23,8 +23,9 @@ by name (`Refused`), never emitted with a part dropped:
   * `trigger_pump`    -- the manifest lacks a triggered `pump`, or its `triggerShapes` has no `self` word for it;
   * `trigger_watcher_*` -- as in `watchers.py`;
   * `keyword_bushido` -- the manifest lacks the keyword `bushido` or its `n`.
-Not read here: "one or more" for these events, `orOn` on a watcher, "you may" and other optional wording, "its
-controller", a pump with a variable or negative amount.
+Not read here: "one or more" for these events, `orOn` on a watcher, "its controller", a pump with a variable or negative
+amount. "you may" is stripped before the pattern runs (`optional.py`, `patterns.parse_sentences`); this module sees the
+sentence without it and `optional.make_optional` sets the flag on the effect it built.
 """
 
 from __future__ import annotations
@@ -34,7 +35,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from . import amounts, tokens, watchers
+from . import amounts, tokens, trigger_targets, watchers
 from .search import Refused
 from .version import ENGINE_VERSION
 
@@ -96,7 +97,7 @@ def build_pump(body: str, manifest: dict) -> dict | Refused | None:
             "duration": "untilEndOfTurn"}
 
 
-NEW_CLAUSE_NODES = frozenset({"pump", "createToken", "sacrifice"})
+NEW_CLAUSE_NODES = frozenset({"pump", "createToken", "sacrifice", "attach"})
 
 
 def _effect(body: str, manifest: dict, dsl: str, computed: bool, *, self_trigger: bool = False) -> dict | Refused | None:
@@ -107,6 +108,9 @@ def _effect(body: str, manifest: dict, dsl: str, computed: bool, *, self_trigger
     if eff is not None:
         return eff
     eff = tokens.sacrifice_self(body, manifest, dsl, it_ok=self_trigger)
+    if eff is not None:
+        return eff
+    eff = trigger_targets.build_attach(body, manifest, dsl, it_ok=self_trigger)
     if eff is not None:
         return eff
     if tokens.mentions_token(body):

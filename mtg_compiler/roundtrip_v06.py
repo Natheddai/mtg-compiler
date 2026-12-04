@@ -383,7 +383,12 @@ def render_effect(e: dict) -> str:
     n = e.get("node")
     if n not in EFFECTS:
         raise Unrenderable(f"effect node {n!r}")
-    return EFFECTS[n](e)
+    text = EFFECTS[n](e)
+    if e.get("optional") is True:                      # since 0.22 (engine 0.3.29): "you may" / "if you do"
+        text = "you may " + text
+    if e.get("ifYouDid") is True:
+        text = "if you do, " + text
+    return text
 
 
 # ------------------------------------------------------------------ abilities

@@ -1128,12 +1128,6 @@
   "enchanted creature gets +N/+N.": [
    "aura"
   ],
-  "enrage — whenever ~ is dealt damage, you may create a N/N red and green dragon spirit creature token with \"when this token deals damage, sacrifice it.\".": [
-   "token-activated-or-spell",
-   "token-in-trigger",
-   "token-rich",
-   "trigger-events"
-  ],
   "equip commander {M}.": [
    "equip-restricted"
   ],
@@ -1752,11 +1746,6 @@
   ],
   "whenever ~ enters or attacks, put a hone counter on each equipment you control.": [
    "trigger-counters",
-   "trigger-watcher-filters"
-  ],
-  "whenever ~ enters or attacks, you may attach target equipment you control with mana value N or N to ~.": [
-   "may-and-if-you-do",
-   "trigger-attach",
    "trigger-watcher-filters"
   ],
   "whenever ~ or another dragon you control enters, it deals x damage to any target, where x is the number of dragons you control.": [

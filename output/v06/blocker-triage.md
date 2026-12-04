@@ -83,10 +83,10 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | keywords-new | keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway) | 4 | 19 | `{"keywords": ["shroud", "unblockable", "protection", "myriad", "changeling"]}` |
 | static-conditional | conditional or self-affecting statics (while, during your turn, self, legendary host) | 4 | 12 | `{"affected": {"self": true}, "duration": "asLongAs", "static": "grantKeyword", "while": "<condition>"}` |
 | trigger-events | new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached | 3 | 26 | `{"trigger": {"on": "cast\|becomesTapped\|becomesTarget\|isDealtDamage\|rollsDice\|beginCombat", "source": "<selector>"}}` |
-| token-in-trigger | createToken as a triggered effect | 3 | 16 | `{"effects": [{"node": "createToken"}], "kind": "triggered"}` |
+| token-in-trigger | createToken as a triggered effect | 3 | 15 | `{"effects": [{"node": "createToken"}], "kind": "triggered"}` |
 | rules-effects | one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile) | 3 | 14 | `{"rule": "<id>", "static": "ruleChange"}` |
 | spell-continuous | spell effects that grant keywords or pump until end of turn | 3 | 12 | `{"effects": [{"duration": "untilEndOfTurn", "node": "grantKeyword\|pump"}], "kind": "spell"}` |
-| trigger-attach | attach as a triggered effect | 3 | 11 | `{"effects": [{"node": "attach"}], "kind": "triggered"}` |
+| trigger-attach | attach as a triggered effect | 3 | 10 | `{"effects": [{"node": "attach"}], "kind": "triggered"}` |
 | granted-abilities | granting a quoted ability | 3 | 8 | `{"ability": {}, "static": "grantAbility"}` |
 | zone-return | return, flicker or exile-until across zones | 2 | 12 | `{"node": "moveZone", "target": {"of": "card", "zone": "graveyard"}, "until": "<event>"}` |
 | mana-restricted | mana with spend restrictions, riders, retention or foreign color sources | 2 | 9 | `{"node": "addMana", "persists": true, "restriction": "<selector>"}` |
@@ -98,17 +98,17 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | trigger-grant | temporary keyword or pump granted by a trigger | 1 | 13 | `{"effects": [{"duration": "untilEndOfTurn", "node": "grantKeyword"}], "kind": "triggered"}` |
 | activated-other-effects | activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll) | 1 | 10 | `{"effects": [{"node": "destroy\|copyAbility\|goad\|removeKeyword"}], "kind": "activated"}` |
 | intervening-if | interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats) | 1 | 8 | `{"interveningIf": {"atLeast": 3, "condition": "controls"}}` |
-| token-activated-or-spell | createToken from an activated ability, a non-fixed-player spell, or a second effect | 1 | 8 | `{"effects": [{"node": "createToken", "target": "<player or its controller>"}]}` |
 | attack-restrictions | attack taxes, must-attack, blocking restrictions | 1 | 7 | `{"amount": "{2}", "static": "attackTax\|mustAttack\|mustBlock"}` |
 | scry-draw-discard | scry, discard, and putting cards back | 1 | 7 | `{"count": 1, "node": "scry\|discard\|putOnTop"}` |
+| token-activated-or-spell | createToken from an activated ability, a non-fixed-player spell, or a second effect | 1 | 7 | `{"effects": [{"node": "createToken", "target": "<player or its controller>"}]}` |
 | equip-restricted | equip with a restriction (equip legendary creature, Human, commander) | 1 | 6 | `{"keyword": "equip", "kind": "keyword", "restriction": "<selector>"}` |
 | activate-if-any | activateIf beyond controls-a-named-definition (count, type or subtype filters, any) and combat-step timing | 1 | 3 | `{"activateIf": {"condition": "any", "of": []}}` |
 | aura | Auras (enchant, enchanted creature) | 1 | 3 | `{"keyword": "enchant", "kind": "keyword", "what": "<selector>"}` |
 | counters-targets | addCounters on a filtered or group target, or another counter kind, outside triggers | 1 | 3 | `{"node": "addCounters", "target": {"controller": "you", "mode": "each\|target"}}` |
 | hybrid-mana | hybrid and Phyrexian mana symbols | 1 | 3 | `{"manaPattern": "allow {R/W} {W/P}"}` |
 | multi-type | multi-type cards (Artifact Land) | 1 | 1 | `{"cardTypes": "allow multi-type"}` |
-| trigger-watcher-filters | watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone | 0 | 20 | `{"trigger": {"source": {"any": ["<selector>"], "state": [], "stats": []}}}` |
-| may-and-if-you-do | optional effects ('you may', 'if you do') and optional costs | 0 | 17 | `{"effect": {"optional": true, "then": []}}` |
+| trigger-watcher-filters | watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone | 0 | 19 | `{"trigger": {"source": {"any": ["<selector>"], "state": [], "stats": []}}}` |
+| may-and-if-you-do | optional effects ('you may', 'if you do') and optional costs | 0 | 16 | `{"effect": {"optional": true, "then": []}}` |
 | activated-cost-kinds | activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol | 0 | 10 | `{"cost": "exert\|exile\|sacrificeOther\|removeCounters"}` |
 | static-subtype-or-filter | anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types) | 0 | 10 | `{"affected": {"mode": "each", "subtypes": ["Dwarf"]}, "static": "modifyPT\|grantKeyword"}` |
 | destroy-nonCreature | destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered) | 0 | 9 | `{"node": "destroy", "target": {"mode": "target", "of": "permanent", "types": ["Artifact"]}}` |
@@ -122,8 +122,8 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | storied | storied / enduring story | 0 | 6 | `{"condition": "enduringStory", "keyword": "storied"}` |
 | modal | modal spells and abilities | 0 | 5 | `{"modes": {"choose": 1, "options": []}}` |
 | search-library | search a library | 0 | 5 | `{"destination": "hand\|battlefield\|libraryTop", "filter": "<selector>", "node": "searchLibrary", "shuffle": true}` |
-| token-rich | tokens with granted text, copies of permanents, or other types | 0 | 5 | `{"abilities": [], "copyOf": "<selector>", "node": "createToken"}` |
 | multi-effect | two or more effects in one spell or trigger | 0 | 4 | `{"abilityKinds": {"spell": {"implementedEffects": 2}, "triggered": {"implementedEffects": 2}}}` |
+| token-rich | tokens with granted text, copies of permanents, or other types | 0 | 4 | `{"abilities": [], "copyOf": "<selector>", "node": "createToken"}` |
 | mana-trigger | adding mana from a trigger | 0 | 2 | `{"effects": [{"node": "addMana"}], "kind": "triggered"}` |
 | once-per-turn-trigger | limit oncePerTurn on triggers | 0 | 2 | `{"kind": "triggered", "limit": "oncePerTurn"}` |
 | class-levels | Class levels | 0 | 1 | `{"levels": [{"abilities": [], "cost": "{1}{R}"}]}` |
@@ -224,7 +224,6 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | 1 | engine-gap | aura | enchant basic land you control. | Ossification |
 | 1 | engine-gap | aura, static-counted | enchanted creature gets +N/+N for each enchantment you control and has first strike. | Ethereal Armor |
 | 1 | engine-gap | aura | enchanted creature gets +N/+N. | Knight's Pledge |
-| 1 | engine-gap | token-activated-or-spell, token-in-trigger, token-rich, trigger-events | enrage — whenever ~ is dealt damage, you may create a N/N red and green dragon spirit creature token with "when this token deals damage, sacrifice it.". | Vrondiss, Rage of Ancients |
 | 1 | engine-gap | equip-restricted | equip commander {M}. | Commander's Plate |
 | 1 | engine-gap | equip-restricted | equip halfling {M}. | Bilbo's Ring |
 | 1 | engine-gap | equip-restricted | equip human {M}. | Dúnedain Blade |
@@ -386,7 +385,6 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | 1 | engine-gap | library-top, trigger-watcher-filters, variable-amounts | whenever ~ enters or attacks, exile the top x cards of your library, where x is the number of creatures you control with power N or greater. | Dragonhawk, Fate's Tempest |
 | 1 | engine-gap | trigger-counters, trigger-targets, trigger-watcher-filters | whenever ~ enters or attacks, put a +N/+N counter on target creature. | Bifur, Melodic Rider |
 | 1 | engine-gap | trigger-counters, trigger-watcher-filters | whenever ~ enters or attacks, put a hone counter on each equipment you control. | Dwalin, Weaponmaster |
-| 1 | engine-gap | may-and-if-you-do, trigger-attach, trigger-watcher-filters | whenever ~ enters or attacks, you may attach target equipment you control with mana value N or N to ~. | Frodo, Determined Hero |
 | 1 | engine-gap | trigger-targets, trigger-watcher-filters, variable-amounts | whenever ~ or another dragon you control enters, it deals x damage to any target, where x is the number of dragons you control. | Scourge of Valkas |
 | 1 | engine-gap | may-and-if-you-do, scry-draw-discard, trigger-watcher-filters | whenever ~ or another dwarf you control enters and whenever an equipment you control enters, you may discard a card. | Giott, King of the Dwarves |
 | 1 | engine-gap | token-in-trigger, trigger-watcher-filters | whenever ~ or another dwarf you control enters, create a treasure token. | Thorin, King of Durin's Folk |

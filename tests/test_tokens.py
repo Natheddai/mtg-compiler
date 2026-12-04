@@ -92,7 +92,6 @@ def test_a_watcher_trigger_makes_the_token_too():
 
 
 @pytest.mark.parametrize("text", [
-    "Whenever ~ attacks, you may create a 1/1 white Soldier creature token.",     # "you may" is residue
     "Whenever ~ attacks, create X 1/1 white Soldier creature tokens.",
     "Whenever ~ attacks, create a 1/1 white Soldier creature token with ward {2}.",
     "Whenever ~ attacks, create a tapped 1/1 white Soldier creature token.",
