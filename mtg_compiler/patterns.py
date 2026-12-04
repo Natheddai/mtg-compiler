@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import REGEX as COST_MODIFIER_REGEX, build_cost_modifier
-from . import amounts, events
+from . import amounts, events, optional
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -528,8 +528,8 @@ PATTERNS: list[dict] = [
     {
         "id": "P051_search_enters",
         "description": "When ~/this <permanent> enters[ the battlefield], search your library for ... -> triggered"
-                       " entersBattlefield (self) search (0.15). Same grammar as P049. 'you may' is not read: the"
-                       " manifest has no optional slot.",
+                       " entersBattlefield (self) search (0.15). Same grammar as P049. 'you may' in front of it is"
+                       " stripped by `optional.py` and becomes `optional` on the search (0.22).",
         "regex": rf"^(?:When|Whenever) (?:~|this (?:creature|artifact|enchantment|land|permanent)) enters"
                  rf"(?: the battlefield)?, search your library for {_SEARCH_CLAUSE}\.$",
         "kind": "triggered",
@@ -613,7 +613,7 @@ PATTERNS: list[dict] = [
                        " as ~ by `substitute_tilde`.",
         "regex": events.SELF_REGEX,
         "kind": "triggered",
-        "samples": ["(none in the corpus: Vrondiss and Frodo wait on 'you may'; tests/test_events.py builds the fixtures)"],
+        "samples": ["Vrondiss, Rage of Ancients", "Frodo, Determined Hero"],
         "since": "0.19",
     },
     {
@@ -1431,10 +1431,44 @@ def match_pattern(sentence: str, dsl: str = "0.1") -> tuple[dict | None, dict | 
     return None, None
 
 
+def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
+    """One sentence through the missing-construct detectors and the patterns -> (pattern id, fragment).
+    {} is "no pattern read it"; {"missing_only": record} is a missing-construct hit."""
+    miss = match_missing(s, dsl)
+    if miss:
+        return None, {"missing_only": miss}
+    pat, m = match_pattern(s, dsl)
+    if pat is None:
+        return None, {}
+    return pat["id"], build_from_match(pat["id"], m, s, dsl)
+
+
+def _read_without_label_or_may(s: str, dsl: str) -> tuple[str, dict] | None:
+    """A sentence no pattern read as written, read again without an ability word ("Enrage — ") and without a leading
+    "you may" (`optional.py`). Used only when what remains is read in full by a pattern; an unread remainder leaves the
+    sentence as it was. "you may" becomes `optional` on the one effect, or a named refusal (a spell, more than one
+    effect, a kind or node the manifest does not list)."""
+    for rest, may in optional.strip(s):
+        pid, frag = _read_sentence(rest, dsl)
+        if pid is None or not frag or "missing_only" in frag or pid == "P022_modal":
+            continue
+        if "missing" in frag:
+            return pid, {"missing": {**frag["missing"], "oraclePhrase": s.strip()}}
+        if may:
+            made = optional.make_optional(frag, events._manifest(), dsl)
+            if isinstance(made, Refused):
+                return pid, {"missing": {"construct": made.construct, "oraclePhrase": s.strip(),
+                                         "proposedNodeShape": {"note": made.reason}}}
+            frag = made
+        return pid, frag
+    return None
+
+
 def parse_sentences(
     sentences: list[str],
     dsl: str = "0.1",
     ability_costs: dict[str, list[dict | None]] | None = None,
+    if_you_do: dict[str, list[list[dict] | None]] | None = None,
 ) -> tuple[list[dict], dict | None, list[str], list[dict]]:
     """Parse normalised sentences into DSL fragments.
 
@@ -1451,25 +1485,30 @@ def parse_sentences(
     missing: list[dict] = []
     modal_hit = False
     queued = {k: list(v) for k, v in (ability_costs or {}).items()}
+    queued_follow = {k: list(v) for k, v in (if_you_do or {}).items()}
 
     for s in sentences:
         own_cost = queued[s].pop(0) if queued.get(s) else None
-        miss = match_missing(s, dsl)
-        if miss:
-            missing.append(miss)
+        own_follow = queued_follow[s].pop(0) if queued_follow.get(s) else None
+        pid, frag = _read_sentence(s, dsl)
+        if "missing_only" in frag or not frag:
+            # Not read as written: an ability word and "you may" in front of it are dropped when what remains is read
+            # in full (`optional.py`); a sentence read before this change is never touched.
+            alt = _read_without_label_or_may(s, dsl)
+            if alt is not None:
+                pid, frag = alt
+        if "missing_only" in frag:
+            missing.append(frag["missing_only"])
             residue.append(s)
             continue
-        pat, m = match_pattern(s, dsl)
-        if pat is None:
+        if not frag:
             residue.append(s)
             continue
-        assert m is not None
-        frag = build_from_match(pat["id"], m, s, dsl)
         if "missing" in frag:                    # read in full and refused with a named reason (P049-P051)
             missing.append(frag["missing"])
             residue.append(s)
             continue
-        if pat["id"] == "P022_modal":
+        if pid == "P022_modal":
             modal_hit = True
             residue.append(s)
             continue
@@ -1479,6 +1518,8 @@ def parse_sentences(
                 continue
             if own_cost is not None:
                 frag["ability"]["costModifier"] = own_cost
+            if own_follow is not None:           # the effects of the "If you do, ..." sentence that follows (`ifYouDid`)
+                frag["ability"]["effects"] = list(frag["ability"]["effects"]) + own_follow
             abilities.append(frag["ability"])
         elif "abilityCost" in frag:                # no activated ability before it on its line
             missing.append({"construct": "cost_modifier_activated", "oraclePhrase": s.strip(),
@@ -1628,6 +1669,50 @@ def _bind_ability_costs(marked: list[tuple[str, bool]], dsl: str) \
     return [x for i, x in enumerate(marked) if i not in consumed], hosts
 
 
+def _bind_if_you_do(marked: list[tuple[str, bool]], dsl: str) \
+        -> tuple[list[tuple[str, bool]], dict[str, list[list[dict] | None]]]:
+    """"{cost}: You may <A>. If you do, <B>." -> `<B>` belongs to the activated ability before it on its line. B is read
+    as the same ability with the same cost ("{cost}: <B>"), and its effects, each with `ifYouDid`, join the host's.
+    -> (the sentences with each consumed "If you do" sentence removed, {host sentence: its extra effects per
+    occurrence}). A sentence that cannot be bound stays where it was and ends as residue (C4); a host that is residue
+    keeps its "If you do" sentence out of the way (it is bound, so `_merge_bound_residue` adds it to the residue)."""
+    consumed: set[int] = set()
+    hosts: dict[str, list[list[dict] | None]] = {}
+    host: int | None = None
+    done = False
+    for i, (sentence, bound) in enumerate(marked):
+        if not bound:
+            host, done = i, False
+            hosts.setdefault(sentence, []).append(None)
+            continue
+        m = optional.IF_YOU_DO.match(sentence.strip())
+        if host is None or done or m is None or match_missing(sentence, dsl):
+            continue
+        text = marked[host][0]
+        costs, sep, _ = re.sub(r'"[^"]*"', lambda q: "_" * len(q.group(0)), text).partition(":")
+        if not sep:
+            continue
+        cost_text = text[:len(costs)]
+        abilities, spell, residue, _missing = parse_sentences([text], dsl)
+        if residue or spell is not None or len(abilities) != 1:
+            continue
+        host_ability = abilities[0]
+        follow_abilities, follow_spell, follow_residue, _fm = parse_sentences([f"{cost_text}: {m.group('rest')}"], dsl)
+        if follow_residue or follow_spell is not None or len(follow_abilities) != 1:
+            continue
+        follow = follow_abilities[0]
+        if follow.get("kind") != "activated" or follow.get("costs") != host_ability.get("costs") \
+                or follow.get("costModifier") or follow.get("timing") != host_ability.get("timing"):
+            continue
+        effects = optional.if_you_do_effects(follow["effects"], host_ability, events._manifest(), dsl)
+        if isinstance(effects, Refused):
+            continue
+        hosts[text][-1] = effects
+        consumed.add(i)
+        done = True
+    return [x for i, x in enumerate(marked) if i not in consumed], hosts
+
+
 def parse_text(
     oracle_text: str,
     dsl: str = "0.1",
@@ -1644,8 +1729,9 @@ def parse_text(
     marked = mark_after_activated(oracle_text)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
+    marked, if_you_do = _bind_if_you_do(marked, dsl)
     keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound])
-    abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs)
+    abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs, if_you_do)
     # A sentence bound to an activated ability on its line is not parsed alone: no pattern joins it to
     # that ability, so it is residue (C4).
     residue = _merge_bound_residue(marked, residue)

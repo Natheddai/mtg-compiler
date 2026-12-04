@@ -1514,7 +1514,6 @@
       "fullySupported": false,
       "name": "Frodo, Determined Hero",
       "residue": [
-        "Whenever ~ enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to ~.",
         "During your turn, prevent all damage that would be dealt to ~."
       ],
       "strippedCostText": []
@@ -2771,7 +2770,6 @@
       "fullySupported": false,
       "name": "Puresteel Paladin",
       "residue": [
-        "Whenever an Equipment you control enters, you may draw a card.",
         "Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts."
       ],
       "strippedCostText": []
@@ -3823,7 +3821,6 @@
       "fullySupported": false,
       "name": "Vrondiss, Rage of Ancients",
       "residue": [
-        "Enrage — Whenever ~ is dealt damage, you may create a 5/4 red and green Dragon Spirit creature token with \"When this token deals damage, sacrifice it.\".",
         "Whenever you roll one or more dice, you may have ~ deal 1 damage to itself."
       ],
       "strippedCostText": []
