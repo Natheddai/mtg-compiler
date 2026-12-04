@@ -118,14 +118,14 @@ def test_supported_count_equals_the_deck_report_line(slug):
 
 
 def test_ablation_an_unsupported_card_is_absent_from_cards():
-    """Frodo's commander line (engine work, O-24) and Dain's Ancient Den are listed, never compiled."""
-    for slug, name in (("frodo", "Frodo, Determined Hero"), ("dain", "Ancient Den")):
-        doc = _load(slug)
-        entry = next(e for e in doc["list"] if e["name"] == name)
-        assert entry["status"] != "supported"
-        assert name not in [c["name"] for c in doc["cards"]]
-    assert next(e for e in _load("frodo")["list"] if e["name"] == "Frodo, Determined Hero")["blocker"] == \
-        "During your turn, prevent all damage that would be dealt to ~."
+    """Dain's Ancient Den is listed, never compiled; Frodo's commander (engine 0.3.31, P062) is now published."""
+    doc = _load("dain")
+    entry = next(e for e in doc["list"] if e["name"] == "Ancient Den")
+    assert entry["status"] != "supported"
+    assert "Ancient Den" not in [c["name"] for c in doc["cards"]]
+    frodo = _load("frodo")
+    assert next(e for e in frodo["list"] if e["name"] == "Frodo, Determined Hero")["status"] == "supported"
+    assert "Frodo, Determined Hero" in [c["name"] for c in frodo["cards"]]
 
 
 def test_ablation_a_card_the_report_marks_unsupported_leaves_cards(rebuilt, monkeypatch):

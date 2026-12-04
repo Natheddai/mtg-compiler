@@ -1507,15 +1507,23 @@
       "strippedCostText": []
     },
     "Frodo, Determined Hero": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.24",
+        "engine": "0.3.31",
+        "results": [
+          {
+            "card": "frodo_determined_hero",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; replacements ok (1 created); damage/preventDamage on the opponent's turn not applied (gate); source left, retired"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Frodo, Determined Hero",
-      "residue": [
-        "During your turn, prevent all damage that would be dealt to ~."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Furycalm Snarl": {
@@ -4081,7 +4089,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 14,
+      "fullySupported": 15,
       "names": [
         "Ancient Den",
         "Apostle's Blessing",

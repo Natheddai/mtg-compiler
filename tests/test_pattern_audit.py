@@ -379,6 +379,13 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "{T}: Roll a d4 and create a number of Treasure tokens equal to the result.",
         "{6}, Roll a d8: Monstrosity X, where X is the result.",
     ],
+    "P062_turn_prevention": [
+        # Damage to you or to a target, combat damage only, a turn word the pattern does not read, a spell's shield.
+        "During your turn, prevent all damage that would be dealt to you.",
+        "During your turn, prevent all damage that would be dealt to target creature.",
+        "During an opponent's turn, prevent all damage that would be dealt to ~.",
+        "Prevent all combat damage that would be dealt this turn.",
+    ],
 }
 
 

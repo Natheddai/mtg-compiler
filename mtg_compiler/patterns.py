@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import REGEX as COST_MODIFIER_REGEX, build_cost_modifier
-from . import amounts, dice, events, optional
+from . import amounts, dice, events, optional, prevention
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -648,6 +648,18 @@ PATTERNS: list[dict] = [
         "samples": ["(none fully supported in the corpus: every activated roll has a result-dependent line)"],
         "since": "0.23",
     },
+    {
+        "id": "P062_turn_prevention",
+        "description": "During your turn | each opponent's turn, prevent all damage that would be dealt to ~. -> a"
+                       " replacement damage/self -> preventDamage all on self, duration asLongAs, while turn"
+                       " you | opponent (0.24; engine 0.3.31, ruling 6d18ab9, CR 615). The whole sentence only;"
+                       " every neighbour is the named refusal `damage_prevention` (M17). Gated on the manifest's"
+                       " `prevention` table and the replacement tables (`prevention.py`).",
+        "regex": prevention.SENTENCE_REGEX,
+        "kind": "replacement",
+        "samples": ["Frodo, Adventurous Hobbit"],
+        "since": "0.24",
+    },
 ]
 
 # The marker a P053 self modifier ("This spell costs ...") travels under in the abilities list; the card
@@ -802,6 +814,15 @@ MISSING_PATTERNS: list[dict] = [
         "regex": dice.RESULT.pattern,
         "construct": "dice_result",
         "proposedNodeShape": {"note": "a die's result (results table, 'if the result is', 706.3) is not in the engine"},
+    },
+    {
+        # "prevent all [combat] damage ..." in any wording, except the one sentence P062 reads (from 0.24). Named, never
+        # guessed (ruling 6d18ab9 item 2). `prevention.NEIGHBOUR_REGEX`.
+        "id": "M17_damage_prevention",
+        "regex": prevention.NEIGHBOUR_REGEX,
+        "excepts": [(prevention.SENTENCE_REGEX, "0.24")],
+        "construct": "damage_prevention",
+        "proposedNodeShape": {"note": prevention.NOTE},
     },
 ]
 
@@ -1381,6 +1402,12 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         if owner == "activated":
             return _activated_fragment(built["costs_text"], built["effects"])
         return built
+    if pid == "P062_turn_prevention":
+        built = prevention.build(m, events._manifest(), dsl)
+        if isinstance(built, Refused):
+            return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
+                                "proposedNodeShape": {"note": built.reason}}}
+        return {"ability": built}
     if pid == "P061_dice_activated":
         built = dice.build_roll("roll " + m.group("roll"), "activated", events._manifest(), dsl)
         if built is None:
