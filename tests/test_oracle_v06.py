@@ -167,7 +167,7 @@ LATE_WITNESSES = [
       "abilities": [{"kind": "triggered", "trigger": {"on": "isDealtDamage", "orOn": ["dealsDamage"],
                                                       "source": {"self": True}},
                      "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
-     "0.20", (False, "Constraint")),
+     "0.22", (False, "Constraint")),
 ]
 
 
@@ -256,6 +256,10 @@ SUPPORTED += [
     {"id": "w6", "oracleId": "o-w6", "name": "W6", "types": ["Sorcery"],
      "spell": {"targets": "none", "effects": [{"node": "loseLife", "amount": 1,
                                                 "target": sel("target", "eachPlayer")}]}},
+    # spellTriples[createToken/eachPlayer/none]: the random corpus regenerated at 0.3.29 no longer draws it.
+    {"id": "w11", "oracleId": "o-w11", "name": "W11", "types": ["Sorcery"],
+     "spell": {"targets": "none", "effects": [{"node": "createToken", "name": "T", "power": 1, "toughness": 1,
+                                                "types": ["Creature"], "target": sel("target", "eachPlayer")}]}},
     # shorthands.triggerSource.you: the random corpus regenerated at 0.3.25 no longer draws it.
     {"id": "w7", "oracleId": "o-w7", "name": "W7", "types": ["Creature"], "power": 1, "toughness": 1,
      "abilities": [{"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "you")},
@@ -277,6 +281,11 @@ SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "ta
               for n in ("damage", "gainLife", "loseLife") for w in MANIFEST["v06"]["activatedTargets"][n]]
 # Engine 0.3.5 (AE) entries the random corpus does not reach: the loseLife trigger shapes, the equip
 # keyword with each implemented keyword cost, and `attach` with each of its targets.
+# Engine 0.3.28: a triggered `attach` has two slots, a chosen `attachment` and the `to` word the manifest lists.
+_TRIGGER_ATTACH = {"of": "permanent", "mode": "target", "controller": "you", "subtypes": ["Equipment"]}
+SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
+                        "effects": [{"node": "attach", "attachment": _TRIGGER_ATTACH, "to": sel("target", w)}]})
+              for w in MANIFEST["v06"]["triggerShapes"].get("attach", [])]
 SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
                         "effects": [{"node": n, **({"power": 1, "toughness": 1} if n == "pump" else
                                                    {"name": "T", "power": 1, "toughness": 1, "types": ["Creature"]}
@@ -284,7 +293,7 @@ SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source
                                                    {} if n == "sacrifice" else
                                                    {("count" if n in ("draw",) else "amount"): 1}),
                                     **({"color": "R"} if n == "addMana" else {}), "target": sel("target", w)}]})
-              for n, words in MANIFEST["v06"]["triggerShapes"].items() for w in words]
+              for n, words in MANIFEST["v06"]["triggerShapes"].items() if n != "attach" for w in words]
 # Engine 0.3.8 (E2): one witness per `damageRecipient` word, judged at the manifest's own DSL (0.10).
 SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "dealsDamage", "source": {"self": True}, "combat": True,
                                                          "recipient": json.loads(j)}, "effects": [DRAW]})
@@ -609,7 +618,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.20"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.22"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

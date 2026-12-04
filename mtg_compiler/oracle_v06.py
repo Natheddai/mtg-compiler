@@ -856,7 +856,8 @@ class ManifestOracle:
             if ok and isinstance(impl, list) and len(impl) == 0:
                 self._bad("Unimplemented")
                 return
-            if ok and w is None and not self._watcher(v, pos) and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient"):
+            if ok and w is None and not self._watcher(v, pos) and not self._trigger_target(v, pos, kind) \
+                    and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient"):
                 self._bad("Unimplemented")
             # 0.3.6 (C# T1): the chosen target is the slot at selector POSITION `target`, not the field
             # named `target` (`attach` names its chosen target `to`), so activatedTargets.attach is read.
@@ -899,6 +900,24 @@ class ManifestOracle:
         of = _prop(v, "of")
         return isinstance(of, str) and of == _str(ws, "of") and all(_has(_get(ws, "fields"), k) for k in v)
 
+    def _trigger_target_shape(self, v, tt) -> bool:
+        """0.3.28 (C# TriggerTargetShape): a selector of v06.triggerTarget's shape: ``of``, ``mode`` and ``controller``
+        as given, and only the listed fields."""
+        if _kind(v) != "Object":
+            return False
+        return all(isinstance(_prop(v, k), str) and _prop(v, k) == _str(tt, k) for k in ("of", "mode", "controller")) \
+            and all(_has(_get(tt, "fields"), k) for k in v)
+
+    def _trigger_target(self, v, pos, kind) -> bool:
+        """0.3.28 (C#): a triggered ability's chosen target needs no word (``v06.triggerTarget``: positions, kinds,
+        ``since``, shape). A manifest without the key has none."""
+        tt = _prop(self.V, "triggerTarget")
+        if tt is _MISSING or kind is None:
+            return False
+        return (_has(_get(tt, "positions"), pos) and _has(_get(tt, "kinds"), kind)
+                and int(str(_str(tt, "since")).split(".")[1]) <= self._minor
+                and self._trigger_target_shape(v, tt))
+
     def _selector(self, s, position):
         if _kind(s) != "Object":
             self._bad("Structure")
@@ -910,7 +929,10 @@ class ManifestOracle:
             if f is _MISSING or not self._in_version(f):       # 0.3.7: a selector field with `since` (token, 0.9)
                 self._bad("Vocabulary")
                 continue
-            if not _has(_get(f, "positions"), position):
+            # 0.3.28: selector.fields.<f>.positionsSince: a position the field joined at a later MINOR is Position before it.
+            psv = _prop(_prop(f, "positionsSince"), position)
+            if (not _has(_get(f, "positions"), position)
+                    or (psv is not _MISSING and int(str(psv).split(".")[1]) > self._minor)):
                 self._bad("Position")
                 continue
             t = _str(f, "type")
@@ -1181,6 +1203,7 @@ class ManifestOracle:
             self._bad("Unimplemented")
         targeted = 0
         has_target = False
+        saw_optional = False
         spell_targets = _str(owner, "targets")
         for e in v:
             if _kind(e) != "Object":
@@ -1203,12 +1226,35 @@ class ManifestOracle:
             before = len(self.bad)
             self.last_word = None
             self._fields(e, _get(en, "slots"), kind, None, e, "node")
+            # 0.3.29 (manifest v06.optionalEffects): kinds implementing each flag; an `ifYouDid` needs an earlier `optional`.
+            oe = _prop(V, "optionalEffects")
+            if oe is not _MISSING:
+                opt = _prop(e, "optional") is True
+                iyd = _prop(e, "ifYouDid") is True
+                oek = _get(oe, "kinds")
+                if opt and not _has(_get(oek, "optional"), kind or ""):
+                    self._bad("Unimplemented")
+                if iyd and not saw_optional:
+                    self._bad("Constraint")
+                elif iyd and not _has(_get(oek, "ifYouDid"), kind or ""):
+                    self._bad("Unimplemented")
+                if opt:
+                    saw_optional = True
             # 0.3.27 (abilityKinds.<kind>.effectsImplementedSince): implemented only from a later MINOR is Unimplemented before it.
             eis = _prop(_prop(ak, "effectsImplementedSince"), node)
             if (not _has(_get(ak, "effectsImplemented"), node)
                     or (eis is not _MISSING and int(str(eis).split(".")[1]) > self._minor)):
                 self._bad("Unimplemented")
                 continue
+            # 0.3.28 (manifest triggerTarget.implements): in those kinds, the node needs a chosen target
+            # (triggerTarget's shape) in the named slot.
+            tt = _prop(V, "triggerTarget")
+            if tt is not _MISSING and kind is not None and _has(_get(tt, "kinds"), kind):
+                tslot = _prop(_get(tt, "implements"), node)
+                if tslot is not _MISSING and not (_prop(e, str(tslot)) is not _MISSING
+                                                  and self._trigger_target_shape(_prop(e, str(tslot)), tt)):
+                    self._bad("Unimplemented")
+                    continue
             if len(self.bad) != before or self.last_word is None:
                 continue
             w = self.last_word
