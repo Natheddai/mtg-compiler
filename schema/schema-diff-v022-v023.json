@@ -1,0 +1,13 @@
+{
+  "oldVersion": "0.22",
+  "newVersion": "0.23",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/effectV06/properties/node/enum: \u002BrollDice",
+    "property #/$defs/effectV06: \u002Bsides"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

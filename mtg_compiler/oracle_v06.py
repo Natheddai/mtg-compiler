@@ -1272,7 +1272,11 @@ class ManifestOracle:
                             for t in _get(M, "spellTriples"))
             elif kind == "triggered":
                 ws = _prop(_get(V, "triggerShapes"), node)
-                shape = ws is not _MISSING and _has(ws, w)
+                # 0.3.30: triggerShapesSince["<node>.<word>"]: a word that joined a node's list at a later MINOR is
+                # Constraint before it (C# line 623).
+                tsv = _prop(_prop(V, "triggerShapesSince"), f"{node}.{w}")
+                shape = (ws is not _MISSING and _has(ws, w)
+                         and not (tsv is not _MISSING and int(str(tsv).split(".")[1]) > self._minor))
             elif kind == "activated":
                 aws = _prop(_get(V, "activatedTargets"), node)
                 shape = aws is not _MISSING and _has(aws, w)
