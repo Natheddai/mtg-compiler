@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import REGEX as COST_MODIFIER_REGEX, build_cost_modifier
-from . import amounts, events, optional
+from . import amounts, dice, events, optional
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -626,6 +626,28 @@ PATTERNS: list[dict] = [
         "samples": ["(none in the corpus: tests/test_events.py builds the fixtures)"],
         "since": "0.19",
     },
+    {
+        "id": "P060_dice_trigger",
+        "description": "Whenever you roll | a player rolls one or more dice, <one effect>. -> a triggered ability on"
+                       " `rollsDice` (once per roll instruction), source you | each (0.23; engine 0.3.30, ruling"
+                       " ee377f7). Effects as P058's fixed clauses, a token, \"roll a dN\" and \"~ deals N damage to"
+                       " itself\"; \"you may have ~ deal N damage to itself\" is read through `optional.py`. Gated on"
+                       " trigger.on valuesSince and the triggerSource words (`dice.py`).",
+        "regex": dice.TRIGGER_REGEX,
+        "kind": "triggered",
+        "samples": ["Vrondiss, Rage of Ancients", "Brazen Dwarf", "Feywild Trickster"],
+        "since": "0.23",
+    },
+    {
+        "id": "P061_dice_activated",
+        "description": "<costs>: Roll a dN. | <costs>: Roll N dN. -> an activated ability with one `rollDice` (0.23;"
+                       " engine 0.3.30, CR 706). Costs are parse_activation_costs' list. On a card whose text depends"
+                       " on the result (a results table, \"the result\"), the roll is refused by name (`dice_result`).",
+        "regex": rf"^{_COSTS}: Roll (?P<roll>(?:a|one|two|three|four|five|six|\d+) d\d+)\.?$",
+        "kind": "activated",
+        "samples": ["(none fully supported in the corpus: every activated roll has a result-dependent line)"],
+        "since": "0.23",
+    },
 ]
 
 # The marker a P053 self modifier ("This spell costs ...") travels under in the abilities list; the card
@@ -772,6 +794,14 @@ MISSING_PATTERNS: list[dict] = [
         "regex": r"[Ee]xile all",
         "construct": "effect_exile_all",
         "proposedNodeShape": {"node": "exileAll", "params": {"target": "eachCreature"}},
+    },
+    {
+        # A die's result (CR 706.2-706.3): a results-table row, a trigger on a result, "the result", "the roll was".
+        # Not in the engine (its O-32): a named refusal, never a guess (ruling ee377f7 item 2). `dice.RESULT`.
+        "id": "M16_dice_result",
+        "regex": dice.RESULT.pattern,
+        "construct": "dice_result",
+        "proposedNodeShape": {"note": "a die's result (results table, 'if the result is', 706.3) is not in the engine"},
     },
 ]
 
@@ -1351,11 +1381,21 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         if owner == "activated":
             return _activated_fragment(built["costs_text"], built["effects"])
         return built
-    if pid in ("P057_keyword_bushido", "P058_self_event_trigger", "P059_watcher_combat_event"):
+    if pid == "P061_dice_activated":
+        built = dice.build_roll("roll " + m.group("roll"), "activated", events._manifest(), dsl)
+        if built is None:
+            return {}
+        if isinstance(built, Refused):
+            return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
+                                "proposedNodeShape": {"note": built.reason}}}
+        return _activated_fragment(m.group(1), [built])
+    if pid in ("P057_keyword_bushido", "P058_self_event_trigger", "P059_watcher_combat_event", "P060_dice_trigger"):
         if pid == "P057_keyword_bushido":
             built = events.build_bushido(m)
         elif pid == "P058_self_event_trigger":
             built = events.build_self(m, dsl=dsl)
+        elif pid == "P060_dice_trigger":
+            built = events.build_dice_trigger(m, dsl=dsl)
         else:
             built = events.build_watcher(m, dsl=dsl)
         if built is None:
@@ -1749,6 +1789,20 @@ def parse_text(
         # Modal options are consumed into modes; standalone spell/ability
         # fragments from option sentences must not leak into residue.
         return list(ward_abilities), None, modes, [], list(kw_missing)
+    # A roll on a card whose text depends on the result is refused with it (`dice.py`): never a roll without the
+    # table or the "equal to the result" that gives it meaning (C4). Checked here, over the whole card, because the
+    # result sentence is often bound to the roll's activated ability and never reaches parse_sentences.
+    if dice.has_result_text(sentences) and (dice.has_roll(abilities) or dice.has_roll(spell)):
+        abilities = [a for a in abilities if not dice.has_roll(a)]
+        spell = None if dice.has_roll(spell) else spell
+        for s in sentences:
+            if dice.ROLL_CLAUSE.search(s) and not dice.RESULT.search(s):
+                if s not in residue:
+                    residue.append(s)
+                missing.append({"construct": "dice_result", "oraclePhrase": s.strip(),
+                                "proposedNodeShape": {"note": "this card's text depends on the result of the roll"}})
+        order = {s: i for i, s in enumerate(sentences)}
+        residue = sorted(residue, key=lambda r: order.get(r, len(order)))
     # Dedupe missing records (keyword extraction and sentence parsing can
     # flag the same sentence twice).
     seen: set[tuple[str, str]] = set()

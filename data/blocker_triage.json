@@ -1699,10 +1699,6 @@
    "trigger-events",
    "trigger-grant"
   ],
-  "whenever you roll one or more dice, you may have ~ deal N damage to itself.": [
-   "may-and-if-you-do",
-   "trigger-events"
-  ],
   "whenever ~ attacks and isn't blocked, you may have it deal damage equal to its power to target creature.": [
    "attack-restrictions",
    "may-and-if-you-do",

@@ -364,6 +364,21 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "Whenever a creature you control attacks, you gain 1 life.",
         "Draw a card.",
     ],
+    "P060_dice_trigger": [
+        # Each die, not each roll instruction; a result; another roller; a die that is not rolled by a player.
+        "Whenever you roll a die, put a +1/+1 counter on ~.",
+        "Whenever you roll a 1, create a 1/1 white Clown Robot artifact creature token.",
+        "Whenever an opponent rolls one or more dice, you gain 1 life.",
+        "Whenever you roll to visit your Attractions, you gain 1 life.",
+    ],
+    "P061_dice_activated": [
+        # A spell's roll, a die named by its sides, a variable count, a roll with more after it, a cost that is a roll.
+        "Roll a d20.",
+        "{2}{G}: Roll a six-sided die.",
+        "{T}: Roll X d6.",
+        "{T}: Roll a d4 and create a number of Treasure tokens equal to the result.",
+        "{6}, Roll a d8: Monstrosity X, where X is the result.",
+    ],
 }
 
 

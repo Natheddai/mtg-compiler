@@ -3,8 +3,8 @@
     "checker-fail": 2,
     "checker-unsupported": 0,
     "compiler-unsupported": 216,
-    "fully-supported": 1555,
-    "residue": 30870
+    "fully-supported": 1558,
+    "residue": 30867
   },
   "checkerRejections": [
     {
@@ -38,15 +38,15 @@
   },
   "line": {
     "all": [
-      1555,
+      1558,
       32643
     ],
     "own": [
-      52,
+      53,
       280
     ],
     "precon": [
-      58,
+      59,
       652
     ]
   },
