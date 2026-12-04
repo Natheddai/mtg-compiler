@@ -1,5 +1,5 @@
 {
- "decks": ["dain", "frodo", "vrondiss"],
+ "decks": ["dain", "frodo", "slow_samurai", "vrondiss"],
  "capabilities": {
   "activate-if-any": {
    "class": "engine-gap",
@@ -106,6 +106,61 @@
     ]
    }
   },
+  "activated-from-hand": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.abilityKinds.activated.fields.zone",
+    "v06.costs.kinds.discard",
+    "v06.abilityKinds.activated.effectsImplemented"
+   ],
+   "readme": "Manifest keys added in 0.2.19",
+   "witness": {
+    "id": "p",
+    "oracleId": "p",
+    "name": "P",
+    "manaCost": "{2}",
+    "types": [
+     "Creature"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "abilities": [
+     {
+      "kind": "activated",
+      "zone": "hand",
+      "costs": [
+       {
+        "cost": "mana",
+        "amount": "{2}"
+       },
+       {
+        "cost": "discard",
+        "selector": {
+         "self": true
+        }
+       }
+      ],
+      "effects": [
+       {
+        "node": "search",
+        "filter": {
+         "of": "card",
+         "supertypes": [
+          "Basic"
+         ],
+         "subtypes": [
+          "Plains"
+         ]
+        },
+        "destination": "hand",
+        "reveal": true,
+        "shuffle": "after"
+       }
+      ]
+     }
+    ]
+   }
+  },
   "activated-keyword": {
    "class": "compiler-only",
    "manifest": [
@@ -206,6 +261,89 @@
     "toughness": 2,
     "types": [
      "Creature"
+    ]
+   }
+  },
+  "activated-target-filters": {
+   "class": "engine-gap",
+   "title": "an activated effect on a target outside v06.activatedTargets (another target creature you control)",
+   "proposedNodeShape": {
+    "kind": "activated",
+    "effects": [
+     {
+      "node": "grantKeyword",
+      "target": {
+       "mode": "target",
+       "of": "permanent",
+       "types": [
+        "Creature"
+       ],
+       "controller": "you",
+       "other": true
+      }
+     }
+    ]
+   }
+  },
+  "activated-two-effects": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.abilityKinds.activated.implementedEffectsMax",
+    "v06.activatedTargets.gainLife"
+   ],
+   "readme": "Manifest keys added in 0.2.19",
+   "witness": {
+    "id": "p",
+    "oracleId": "p",
+    "name": "P",
+    "manaCost": "{2}",
+    "types": [
+     "Creature"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "abilities": [
+     {
+      "kind": "activated",
+      "zone": "hand",
+      "costs": [
+       {
+        "cost": "mana",
+        "amount": "{2}"
+       },
+       {
+        "cost": "discard",
+        "selector": {
+         "self": true
+        }
+       }
+      ],
+      "effects": [
+       {
+        "node": "search",
+        "filter": {
+         "of": "card",
+         "supertypes": [
+          "Basic"
+         ],
+         "subtypes": [
+          "Plains"
+         ]
+        },
+        "destination": "hand",
+        "reveal": true,
+        "shuffle": "after"
+       },
+       {
+        "node": "gainLife",
+        "amount": 2,
+        "target": {
+         "controller": "you",
+         "of": "player"
+        }
+       }
+      ]
+     }
     ]
    }
   },
@@ -313,6 +451,26 @@
     "sides": 20
    },
    "title": "die rolls and result tables"
+  },
+  "effect-condition": {
+   "class": "engine-gap",
+   "title": "a condition on one effect of a resolving spell or ability ('then if you control ...', '... if it's a Samurai card')",
+   "proposedNodeShape": {
+    "node": "<effect>",
+    "if": "<condition>"
+   }
+  },
+  "effect-type-change": {
+   "class": "engine-gap",
+   "title": "a resolving effect that changes types or grants a keyword with no duration ('becomes a Samurai in addition to its other creature types', 'gains bushido 1')",
+   "proposedNodeShape": {
+    "node": "changeTypes",
+    "addSubtypes": [
+     "Samurai"
+    ],
+    "target": "<selector>",
+    "duration": "indefinite"
+   }
   },
   "entry-other": {
    "class": "engine-gap",
@@ -556,6 +714,25 @@
    },
    "title": "modal spells and abilities"
   },
+  "monarch": {
+   "class": "engine-gap",
+   "title": "the monarch (become the monarch, 'if you're the monarch', 'if there is no monarch')",
+   "proposedNodeShape": {
+    "effects": [
+     {
+      "node": "becomeMonarch",
+      "target": {
+       "controller": "you",
+       "of": "player"
+      }
+     }
+    ],
+    "condition": {
+     "condition": "monarch",
+     "whose": "you|none"
+    }
+   }
+  },
   "multi-effect": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -595,6 +772,41 @@
    },
    "title": "limit oncePerTurn on triggers"
   },
+  "planeswalker": {
+   "class": "engine-gap",
+   "title": "Planeswalker card type and loyalty abilities (loyalty costs, one per turn at sorcery speed, damage to and attacks on planeswalkers)",
+   "proposedNodeShape": {
+    "types": [
+     "Planeswalker"
+    ],
+    "loyalty": 3,
+    "abilities": [
+     {
+      "kind": "activated",
+      "costs": [
+       {
+        "cost": "loyalty",
+        "amount": -2
+       }
+      ],
+      "timing": "sorcery",
+      "limit": "oncePerTurn",
+      "effects": [
+       "<effect>"
+      ]
+     }
+    ]
+   }
+  },
+  "previous-target-ref": {
+   "class": "engine-gap",
+   "title": "a later effect on the object an earlier effect of the same ability targeted ('It gains ...', 'That creature ...')",
+   "proposedNodeShape": {
+    "target": {
+     "ref": "targetOfPreviousEffect"
+    }
+   }
+  },
   "replacement-damage-rules": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -617,6 +829,37 @@
    },
    "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
   },
+  "sacrifice-players": {
+   "class": "engine-gap",
+   "title": "a player other than the source's controller sacrifices (each player, that player, of their choice, all not chosen)",
+   "proposedNodeShape": {
+    "node": "sacrifice",
+    "player": "<selector of players>",
+    "target": "<selector>",
+    "chooser": "thatPlayer"
+   }
+  },
+  "saga": {
+   "class": "engine-gap",
+   "title": "Saga chapters (lore counters, chapter abilities, sacrifice after the last chapter)",
+   "proposedNodeShape": {
+    "subtypes": [
+     "Saga"
+    ],
+    "abilities": [
+     {
+      "kind": "chapter",
+      "chapters": [
+       2,
+       3
+      ],
+      "effects": [
+       "<effect>"
+      ]
+     }
+    ]
+   }
+  },
   "scry-draw-discard": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -634,6 +877,52 @@
     "shuffle": true
    },
    "title": "search a library"
+  },
+  "self-cost-per-count": {
+   "class": "compiler-only",
+   "manifest": [
+    "v06.selfCostModifier",
+    "costModifiers.amountKinds"
+   ],
+   "readme": "Engine 0.3.22: cost modifiers part 2",
+   "witness": {
+    "id": "p",
+    "oracleId": "p",
+    "name": "P",
+    "manaCost": "{2}",
+    "types": [
+     "Creature"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "costModifier": {
+     "direction": "reduce",
+     "amount": {
+      "mana": "{1}",
+      "per": {
+       "controller": "you",
+       "of": "permanent",
+       "types": [
+        "Enchantment"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "shares-type-or-color": {
+   "class": "engine-gap",
+   "title": "a filter relative to another object (shares a color or a creature type with equipped creature / with it)",
+   "proposedNodeShape": {
+    "affected": {
+     "mode": "each",
+     "of": "permanent",
+     "sharesWith": {
+      "relation": "host",
+      "what": "color|creatureType"
+     }
+    }
+   }
   },
   "spell-continuous": {
    "class": "engine-gap",
@@ -724,6 +1013,14 @@
     "keyword": "storied"
    },
    "title": "storied / enduring story"
+  },
+  "tap-untap": {
+   "class": "engine-gap",
+   "title": "tap or untap as an effect (tap target creature, untap all creatures you control)",
+   "proposedNodeShape": {
+    "node": "tap|untap",
+    "target": "<selector>"
+   }
   },
   "token-activated-or-spell": {
    "class": "engine-gap",
@@ -837,6 +1134,19 @@
    },
    "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
   },
+  "unless-pays": {
+   "class": "engine-gap",
+   "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')",
+   "proposedNodeShape": {
+    "node": "<effect>",
+    "unlessPays": {
+     "player": "<selector>",
+     "costs": [
+      "<cost>"
+     ]
+    }
+   }
+  },
   "variable-amounts": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -903,8 +1213,19 @@
   }
  },
  "phrases": {
+  "+N: exile up to one target artifact or creature.": [
+   "destroy-nonCreature",
+   "planeswalker"
+  ],
+  "+N: put a +N/+N counter on up to one target creature.": [
+   "planeswalker"
+  ],
   "N+ | you may choose new targets for that spell or ability.": [
    "dice"
+  ],
+  "N: create a N/N white samurai creature token with double strike.": [
+   "planeswalker",
+   "token-activated-or-spell"
   ],
   "N—N | put N component counters on ~.": [
    "dice"
@@ -924,8 +1245,18 @@
   "activate only if you control N or more artifacts.": [
    "activate-if-any"
   ],
+  "activate only if you control N or more lands.": [
+   "activate-if-any"
+  ],
   "activate only if you control a mountain or a plains.": [
    "activate-if-any"
+  ],
+  "add an amount of mana of that color equal to the number of creatures you control of the chosen type.": [
+   "choose-on-entry",
+   "variable-amounts"
+  ],
+  "affinity for enchantments.": [
+   "self-cost-per-count"
   ],
   "after this phase, there is an additional combat phase.": [
    "rules-effects"
@@ -943,6 +1274,9 @@
    "static-conditional"
   ],
   "as long as this card is in your graveyard and you control a mountain, creatures you control have haste.": [
+   "static-conditional"
+  ],
+  "as long as you control a legendary samurai, ~ gets +N/+N and has vigilance.": [
    "static-conditional"
   ],
   "as long as you have an enduring story, artifacts and creatures you control have ward {M}.": [
@@ -968,6 +1302,10 @@
   "as long as you have an enduring story, you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn.": [
    "cost-modifiers",
    "storied"
+  ],
+  "as long as ~ entered this turn, you may activate her loyalty abilities any time you could cast an instant.": [
+   "planeswalker",
+   "rules-effects"
   ],
   "as ~ enters, choose a creature type.": [
    "choose-on-entry"
@@ -1004,6 +1342,9 @@
   "at the beginning of your upkeep, if you control a creature with power N or greater, draw a card.": [
    "intervening-if"
   ],
+  "at the beginning of your upkeep, look at the top card of your library.": [
+   "library-top"
+  ],
   "breathe flame — ~ deals x damage to each creature without flying.": [
    "damage-targets",
    "modal",
@@ -1011,6 +1352,13 @@
   ],
   "changeling.": [
    "keywords-new"
+  ],
+  "channel — {M}, discard this card: it deals N damage to target attacking or blocking creature.": [
+   "activated-from-hand",
+   "damage-targets"
+  ],
+  "channel — {M}, discard this card: search your library for a basic plains card, reveal it, put it into your hand, then shuffle.": [
+   "activated-from-hand"
   ],
   "choose a color.": [
    "choose-on-entry",
@@ -1031,9 +1379,21 @@
   "choose target spell or ability with one or more targets.": [
    "choose-on-entry"
   ],
+  "convoke.": [
+   "keywords-new"
+  ],
+  "create N N/N white samurai creature tokens with vigilance.": [
+   "multi-effect"
+  ],
   "create a treasure token for each creature you control of that type.": [
    "token-activated-or-spell",
    "variable-amounts"
+  ],
+  "creature spells of the chosen type cost {M} less to cast.": [
+   "choose-on-entry"
+  ],
+  "creature spells you cast of the chosen type cost {M} less to cast.": [
+   "choose-on-entry"
   ],
   "creature spells you control can't be countered.": [
    "rules-effects"
@@ -1052,11 +1412,35 @@
   "creatures can't attack you unless their controller pays {M} for each creature they control that's attacking you.": [
    "attack-restrictions"
   ],
+  "creatures that share a color with equipped creature get +N/+N.": [
+   "shares-type-or-color"
+  ],
+  "creatures that share a creature type with equipped creature get +N/+N.": [
+   "shares-type-or-color"
+  ],
+  "creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.": [
+   "keywords-new",
+   "static-team-keyword"
+  ],
   "creatures you control have haste.": [
    "static-team-keyword"
   ],
   "creatures you control have trample.": [
    "static-team-keyword"
+  ],
+  "creatures you control of the chosen type get +N/+N and have first strike and trample.": [
+   "choose-on-entry",
+   "static-subtype-or-filter"
+  ],
+  "creatures you control of the chosen type get +N/+N for each charge counter on ~.": [
+   "choose-on-entry",
+   "static-counted",
+   "static-subtype-or-filter"
+  ],
+  "creatures you control of the chosen type get +N/+N for each fellowship counter on ~.": [
+   "choose-on-entry",
+   "static-counted",
+   "static-subtype-or-filter"
   ],
   "creatures you control of the chosen type get +N/+N.": [
    "choose-on-entry",
@@ -1075,6 +1459,9 @@
    "destroy-nonCreature"
   ],
   "destroy target permanent.": [
+   "destroy-nonCreature"
+  ],
+  "destroy up to one target artifact, enchantment, or tapped creature.": [
    "destroy-nonCreature"
   ],
   "dragons — whenever a creature you control leaves the battlefield, ~ deals N damage to any target.": [
@@ -1103,9 +1490,20 @@
   "during your turn, you may activate equip abilities any time you could cast an instant.": [
    "rules-effects"
   ],
+  "during your turn, you may cast creature spells with power or toughness N or less from your graveyard.": [
+   "rules-effects"
+  ],
   "each creature you control gets +N/+N for each equipment attached to it.": [
    "static-counted",
    "static-subtype-or-filter"
+  ],
+  "each other samurai creature you control gets +N/+N for each point of bushido it has.": [
+   "static-counted",
+   "static-subtype-or-filter"
+  ],
+  "each player sacrifices all creatures they control not chosen this way.": [
+   "multi-effect",
+   "sacrifice-players"
   ],
   "each vehicle you control gets +N/+N as long as it's a creature.": [
    "static-conditional",
@@ -1158,7 +1556,14 @@
    "keywords-new",
    "static-counted"
   ],
+  "equipped creature gets +N/+N for each creature you control.": [
+   "static-counted"
+  ],
   "equipped creature gets +N/+N for each land you control.": [
+   "static-counted"
+  ],
+  "equipped creature gets +N/+N for each other creature you control that shares a creature type with it.": [
+   "shares-type-or-color",
    "static-counted"
   ],
   "equipped creature gets +N/+N until end of turn.": [
@@ -1185,8 +1590,15 @@
   "exile target creature you control, then return that card to the battlefield under your control.": [
    "zone-return"
   ],
+  "exile target creature you don't control.": [
+   "destroy-nonCreature"
+  ],
   "flashback—tap an untapped white creature you control.": [
    "additional-cost"
+  ],
+  "for each creature exiled this way, its controller searches their library for a basic land card.": [
+   "multi-effect",
+   "search-library"
   ],
   "gather your courage — target creature gets +N/+N and gains indestructible until end of turn.": [
    "modal",
@@ -1195,12 +1607,27 @@
   "hideaway N.": [
    "keywords-new"
   ],
+  "i — exile target artifact, enchantment, or tapped creature an opponent controls.": [
+   "destroy-nonCreature",
+   "saga",
+   "trigger-targets"
+  ],
   "if a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus N instead.": [
    "replacement-damage-rules"
   ],
   "if any of that mana is spent on a creature spell, it gains haste until end of turn.": [
    "mana-restricted",
    "trigger-grant"
+  ],
+  "if it's a card of the chosen type, you may reveal it and put it into your hand.": [
+   "choose-on-entry",
+   "library-top",
+   "may-and-if-you-do"
+  ],
+  "if it's a creature card of the chosen type, you may reveal it and put it into your hand.": [
+   "choose-on-entry",
+   "library-top",
+   "may-and-if-you-do"
   ],
   "if it's an artifact creature, it gets +N/+N until end of turn.": [
    "spell-continuous"
@@ -1220,6 +1647,10 @@
   "if x is N or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.": [
    "library-top",
    "variable-amounts"
+  ],
+  "if you cast a spell this way, that creature enters with a finality counter on it.": [
+   "entry-other",
+   "rules-effects"
   ],
   "if you control a commander as you cast this spell, you may choose both instead.": [
    "choose-on-entry",
@@ -1249,6 +1680,10 @@
    "attack-restrictions",
    "may-and-if-you-do"
   ],
+  "if you don't put the card into your hand, you may put it into your graveyard.": [
+   "library-top",
+   "may-and-if-you-do"
+  ],
   "if you don't, ~ enters tapped.": [
    "entry-other"
   ],
@@ -1259,6 +1694,13 @@
   "if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.": [
    "class-levels",
    "dice"
+  ],
+  "ii, iii — until your next turn, creatures can't attack you unless their controller pays {M} for each of those creatures.": [
+   "attack-restrictions",
+   "saga"
+  ],
+  "it gains first strike until end of turn.": [
+   "previous-target-ref"
   ],
   "it gains protection from the color of your choice until end of turn.": [
    "keywords-new",
@@ -1277,6 +1719,10 @@
    "may-and-if-you-do",
    "search-library"
   ],
+  "iv — create x treasure tokens, where x is the number of opponents who control a creature with power N or greater.": [
+   "saga",
+   "variable-amounts"
+  ],
   "khans — at the beginning of your upkeep, exile the top card of your library.": [
    "library-top",
    "modal"
@@ -1291,8 +1737,16 @@
    "token-in-trigger",
    "trigger-events"
   ],
+  "metalcraft — equipment you control have equip {M} as long as you control N or more artifacts.": [
+   "cost-modifiers",
+   "static-conditional"
+  ],
   "myriad.": [
    "keywords-new"
+  ],
+  "no more than one creature can attack ~ each combat.": [
+   "attack-restrictions",
+   "planeswalker"
   ],
   "no residue: compiler unsupported (Unimplemented)": [
    "multi-type"
@@ -1308,11 +1762,20 @@
   "other dwarves you control get +N/+N.": [
    "static-subtype-or-filter"
   ],
+  "other tapped creatures you control have hexproof.": [
+   "static-subtype-or-filter"
+  ],
+  "overload {M}.": [
+   "additional-cost"
+  ],
   "permanents you control gain hexproof and indestructible until end of turn.": [
    "spell-continuous"
   ],
   "prevent all damage that sources of the color of your choice would deal this turn.": [
    "replacement-damage-rules"
+  ],
+  "protection from black.": [
+   "keywords-new"
   ],
   "put a +N/+N counter on target creature you control.": [
    "counters-targets"
@@ -1334,6 +1797,9 @@
   ],
   "remove a charge counter from ~: choose one —.": [
    "modal"
+  ],
+  "return that card to the battlefield under its owner's control at the beginning of that player's next end step.": [
+   "zone-return"
   ],
   "return those cards to the battlefield under their owner's control at the beginning of the next end step.": [
    "zone-return"
@@ -1361,13 +1827,29 @@
    "rules-effects",
    "zone-return"
   ],
+  "sacrifice ~: another target creature you control gains indestructible until end of turn.": [
+   "activated-target-filters"
+  ],
+  "samurai creatures you control get +N/+N until end of turn.": [
+   "multi-effect",
+   "spell-continuous"
+  ],
   "scry N.": [
    "scry-draw-discard"
+  ],
+  "shooting star — whenever ~ attacks, put a +N/+N counter on it.": [
+   "trigger-counters"
   ],
   "smash relics — destroy up to x target artifacts and/or enchantments.": [
    "destroy-nonCreature",
    "modal",
    "variable-amounts"
+  ],
+  "sneak {M}.": [
+   "additional-cost"
+  ],
+  "spells you cast of the chosen type cost {M} less to cast.": [
+   "choose-on-entry"
   ],
   "spend this mana only to cast a dragon creature spell.": [
    "mana-restricted"
@@ -1408,6 +1890,10 @@
   "target permanent gains hexproof and indestructible until end of turn.": [
    "spell-continuous"
   ],
+  "that creature gains bushido N and becomes a samurai in addition to its other creature types.": [
+   "effect-type-change",
+   "previous-target-ref"
+  ],
   "that creature gains hexproof and indestructible until end of turn.": [
    "trigger-grant"
   ],
@@ -1435,16 +1921,33 @@
    "dice",
    "rules-effects"
   ],
+  "then if you control an artifact and an enchantment, create a N/N white samurai creature token with vigilance.": [
+   "effect-condition",
+   "token-activated-or-spell"
+  ],
+  "this ability costs {M} less to activate if you're the monarch.": [
+   "cost-modifiers",
+   "monarch"
+  ],
   "this ability triggers only once each turn.": [
    "once-per-turn-trigger"
+  ],
+  "this spell costs {M} less to cast for each creature card in your graveyard.": [
+   "cost-modifiers"
   ],
   "this spell costs {M} less to cast, where x is the total mana value of historic permanents you control.": [
    "cost-modifiers",
    "variable-amounts"
   ],
+  "those players put those cards onto the battlefield tapped, then shuffle.": [
+   "search-library"
+  ],
   "treasures you control have \"{T}, sacrifice ~: add N mana of any one color.\".": [
    "granted-abilities",
    "rules-effects"
+  ],
+  "untap all creatures you control.": [
+   "tap-untap"
   ],
   "until end of turn, you don't lose this mana as steps and phases end.": [
    "mana-restricted",
@@ -1455,6 +1958,10 @@
   ],
   "until the end of your next turn, you may play that card.": [
    "library-top"
+  ],
+  "when a legendary creature you control enters, if there is no monarch, you become the monarch.": [
+   "intervening-if",
+   "monarch"
   ],
   "when dáin enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}.": [
    "granted-abilities",
@@ -1472,6 +1979,22 @@
   ],
   "when you do, attach it to target creature you control.": [
    "trigger-attach"
+  ],
+  "when you do, attach ~ to it.": [
+   "trigger-attach"
+  ],
+  "when you do, exile target creature defending player controls with power less than ~'s power until ~ leaves the battlefield.": [
+   "trigger-targets",
+   "variable-amounts",
+   "zone-return"
+  ],
+  "when ~ enters and at the beginning of your upkeep, look at the top card of your library.": [
+   "library-top",
+   "trigger-events"
+  ],
+  "when ~ enters or dies, put a +N/+N counter on target creature or vehicle you control.": [
+   "trigger-counters",
+   "trigger-targets"
   ],
   "when ~ enters untapped, create a N/N red dwarf creature token.": [
    "token-in-trigger",
@@ -1536,12 +2059,22 @@
   "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control.": [
    "choose-on-entry"
   ],
+  "when ~ enters, you may tap target creature.": [
+   "tap-untap",
+   "trigger-targets"
+  ],
+  "when ~ is put into a graveyard from the battlefield, exile equipped creature.": [
+   "zone-return"
+  ],
   "whenever a creature an opponent controls dies, ~ deals N damage to that creature's controller.": [
    "trigger-targets"
   ],
   "whenever a creature you control enters, it deals damage equal to its power to any target.": [
    "trigger-targets",
    "variable-amounts"
+  ],
+  "whenever a creature you control enters, put a +N/+N counter on each creature you control.": [
+   "trigger-counters"
   ],
   "whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn.": [
    "trigger-grant",
@@ -1585,6 +2118,36 @@
    "trigger-attach",
    "trigger-watcher-filters"
   ],
+  "whenever a samurai or warrior you control attacks alone, it gains lifelink until end of turn.": [
+   "trigger-grant",
+   "trigger-watcher-filters"
+  ],
+  "whenever a samurai or warrior you control attacks alone, it gets +N/+N until end of turn.": [
+   "trigger-grant",
+   "trigger-watcher-filters"
+  ],
+  "whenever a samurai or warrior you control attacks alone, tap target creature you don't control.": [
+   "tap-untap",
+   "trigger-targets",
+   "trigger-watcher-filters"
+  ],
+  "whenever a samurai or warrior you control attacks alone, you may cast target enchantment card from your graveyard this turn.": [
+   "rules-effects",
+   "trigger-targets",
+   "trigger-watcher-filters"
+  ],
+  "whenever a samurai or warrior you control attacks alone, you may pay {M}.": [
+   "may-and-if-you-do",
+   "trigger-watcher-filters"
+  ],
+  "whenever a samurai you control dies, you may put a +N/+N counter on ~.": [
+   "trigger-counters"
+  ],
+  "whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice.": [
+   "sacrifice-players",
+   "trigger-targets",
+   "trigger-watcher-filters"
+  ],
   "whenever a source you control deals N or more damage to a player, draw a card.": [
    "replacement-damage-rules",
    "trigger-events"
@@ -1598,6 +2161,11 @@
    "may-and-if-you-do",
    "trigger-counters",
    "trigger-events"
+  ],
+  "whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {M}, where x is ~'s power.": [
+   "trigger-events",
+   "unless-pays",
+   "variable-amounts"
   ],
   "whenever another artifact or creature is put into a graveyard from the battlefield, put a +N/+N counter on equipped creature.": [
    "trigger-counters",
@@ -1643,6 +2211,10 @@
    "dice",
    "trigger-events"
   ],
+  "whenever equipped creature attacks, you may have target creature block it this turn if able.": [
+   "attack-restrictions",
+   "trigger-targets"
+  ],
   "whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.": [
    "may-and-if-you-do",
    "search-library"
@@ -1671,8 +2243,31 @@
   "whenever equipped creature dies, attach ~ to target creature you control.": [
    "trigger-attach"
   ],
+  "whenever equipped creature dies, return that card to the battlefield under your control if it's a samurai card.": [
+   "effect-condition",
+   "trigger-targets",
+   "trigger-watcher-filters",
+   "zone-return"
+  ],
+  "whenever one or more creature cards leave your graveyard, put a +N/+N counter on ~.": [
+   "trigger-counters",
+   "trigger-events"
+  ],
+  "whenever you cast a creature spell of the chosen type, draw a card.": [
+   "choose-on-entry",
+   "trigger-events"
+  ],
   "whenever you cast a historic spell, create a treasure token.": [
    "token-in-trigger",
+   "trigger-events"
+  ],
+  "whenever you cast a spell of the chosen type, draw a card.": [
+   "choose-on-entry",
+   "trigger-events"
+  ],
+  "whenever you cast a spell of the chosen type, put a charge counter on ~.": [
+   "choose-on-entry",
+   "trigger-counters",
    "trigger-events"
   ],
   "whenever you cast an aura, equipment, or vehicle spell, draw a card.": [
@@ -1683,6 +2278,10 @@
    "trigger-events"
   ],
   "whenever you cast an instant or sorcery spell, ~ deals N damage to each opponent.": [
+   "trigger-events"
+  ],
+  "whenever you gain life, you may pay {M}.": [
+   "may-and-if-you-do",
    "trigger-events"
   ],
   "whenever you roll one or more dice, put a number of charge counters on ~ equal to the result.": [
@@ -1714,6 +2313,9 @@
   "whenever ~ attacks, for each opponent, tap up to one target creature that player controls.": [
    "trigger-targets"
   ],
+  "whenever ~ attacks, samurai creatures you control get +N/+N until end of turn.": [
+   "trigger-grant"
+  ],
   "whenever ~ becomes tapped, if it's enchanted or equipped, create a N/N red dwarf berserker creature token.": [
    "intervening-if",
    "token-in-trigger",
@@ -1739,6 +2341,11 @@
   "whenever ~ enters or attacks, put a hone counter on each equipment you control.": [
    "trigger-counters",
    "trigger-watcher-filters"
+  ],
+  "whenever ~ or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield.": [
+   "trigger-targets",
+   "trigger-watcher-filters",
+   "zone-return"
   ],
   "whenever ~ or another dragon you control enters, it deals x damage to any target, where x is the number of dragons you control.": [
    "trigger-targets",
@@ -1779,6 +2386,9 @@
   "you gain N life for each permanent destroyed this way.": [
    "variable-amounts"
   ],
+  "you gain N life.": [
+   "activated-two-effects"
+  ],
   "you have no maximum hand size.": [
    "rules-effects"
   ],
@@ -1807,6 +2417,10 @@
   ],
   "you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn.": [
    "cost-modifiers"
+  ],
+  "you may pay {M} rather than pay the mana cost for samurai spells you cast, where x is that spell's mana value.": [
+   "cost-modifiers",
+   "variable-amounts"
   ],
   "you may play an additional land this turn.": [
    "rules-effects"
@@ -1853,6 +2467,9 @@
   "{M}, {T}, sacrifice ~: search your library for an artifact card, reveal it, put it into your hand, then shuffle.": [
    "search-library"
   ],
+  "{M}, {T}: choose a color.": [
+   "choose-on-entry"
+  ],
   "{M}, {T}: copy target triggered ability you control.": [
    "activated-other-effects"
   ],
@@ -1863,14 +2480,23 @@
    "activated-other-effects",
    "library-top"
   ],
+  "{M}, {T}: proliferate.": [
+   "activated-other-effects"
+  ],
   "{M}, {T}: put a +N/+N counter on each creature you control.": [
    "counters-targets"
   ],
   "{M}, {T}: put a storage counter on ~.": [
    "counters-targets"
   ],
+  "{M}, {T}: put a training counter on target creature.": [
+   "counters-targets"
+  ],
   "{M}, {T}: you may play the exiled card without paying its mana cost if creatures you control have total power N or greater.": [
    "activated-other-effects"
+  ],
+  "{M}: create a N/N white soldier creature token with lifelink.": [
+   "token-activated-or-spell"
   ],
   "{M}: destroy target artifact.": [
    "activated-other-effects",
@@ -1882,6 +2508,9 @@
   ],
   "{M}: permanents your opponents control lose hexproof and indestructible until end of turn.": [
    "activated-other-effects"
+  ],
+  "{M}: prevent the next N damage that would be dealt to ~ this turn.": [
+   "replacement-damage-rules"
   ],
   "{T}, pay N life: exile the top card of your library.": [
    "activated-other-effects",
@@ -1917,11 +2546,17 @@
   "{T}: roll a d20.": [
    "dice"
   ],
+  "{T}: the next time a source of your choice would deal damage this turn, that damage is dealt to ~ instead.": [
+   "replacement-damage-rules"
+  ],
   "{T}: ~ deals N damage to target attacking creature.": [
    "damage-targets"
   ],
   "~ attacks each combat if able.": [
    "attack-restrictions"
+  ],
+  "~ can be attached only to a legendary creature.": [
+   "equip-restricted"
   ],
   "~ deals N damage to target creature you control.": [
    "damage-targets"
@@ -1949,6 +2584,11 @@
   "~ enters tapped unless you have N or more opponents.": [
    "entry-other"
   ],
+  "~ enters with a fellowship counter on it for each creature you control of the chosen type.": [
+   "choose-on-entry",
+   "entry-other",
+   "variable-amounts"
+  ],
   "~ gets +N/+N for each artifact you control.": [
    "static-counted"
   ],
@@ -1957,6 +2597,18 @@
   ],
   "~ has lifelink as long as you control another dwarf.": [
    "static-conditional"
+  ],
+  "−N: create a N/N white samurai creature token with vigilance.": [
+   "planeswalker",
+   "token-activated-or-spell"
+  ],
+  "−N: exile target tapped creature.": [
+   "destroy-nonCreature",
+   "planeswalker"
+  ],
+  "−N: for each player, choose a creature that player controls.": [
+   "choose-on-entry",
+   "planeswalker"
   ]
  }
 }

@@ -111,6 +111,28 @@ def test_committed_outputs_match_a_fresh_run():
     assert (ROOT / "output/v06/blocker-triage.md").read_text(encoding="utf-8") == render_md(out, TRIAGE)
 
 
+def test_committed_scope_is_all_four_decks():
+    # Ruling 2026-12-04-cb453d1: Slow Samurai is triaged with the other three (O-23).
+    assert sorted(TRIAGE["decks"]) == sorted(REPORT["decks"]) == ["dain", "frodo", "slow_samurai", "vrondiss"]
+    out = build_triage(REPORT, TRIAGE)
+    unsupported = {n for d in REPORT["decks"].values() for n in d["names"] if not REPORT["cards"][n]["fullySupported"]}
+    assert out["cardsNotFullySupported"] == len(unsupported)
+
+
+def test_committed_classification_still_bites_on_four_decks():
+    phrases = dict(TRIAGE["phrases"])
+    dropped = "affinity for enchantments."  # a Slow Samurai-only blocker
+    del phrases[dropped]
+    with pytest.raises(TriageError, match="unclassified.*affinity for enchantments"):
+        build_triage(REPORT, {**TRIAGE, "phrases": phrases})
+    stale = {**TRIAGE["phrases"], "a phrase no deck card has.": ["planeswalker"]}
+    with pytest.raises(TriageError, match="stale.*a phrase no deck card has"):
+        build_triage(REPORT, {**TRIAGE, "phrases": stale})
+    three = {**TRIAGE, "decks": ["dain", "frodo", "vrondiss"]}
+    with pytest.raises(TriageError, match="stale.*affinity for enchantments"):
+        build_triage(REPORT, three)
+
+
 def test_an_unimplemented_entry_condition_is_not_accepted_as_compiler_only():
     # The manifest's entryReplacements table does not list `opponents` (and the real checker rejects it).
     # The triage tool has no check of its own: the reason is ManifestOracle's (O-11).
