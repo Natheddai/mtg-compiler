@@ -1,4 +1,4 @@
-# Perchance translation job: oracle text → Card DSL v0.6-style card (stamped 0.8 by the intake)
+# Perchance translation job: oracle text → Card DSL v0.6-style card (the intake stamps the manifest's `dsl`)
 
 You translate Magic: The Gathering cards into JSON. A strict program checks every
 answer and throws away anything that is not exactly right, so **copying the rules
