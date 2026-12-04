@@ -78,6 +78,10 @@ def _v06ify_targets(obj, target_shorthands: dict[str, dict]):
     then reports it accurately instead of this function guessing at it.
     """
     if isinstance(obj, dict):
+        if obj.get("kind") == "replacement":
+            # A replacement body keeps the pre-0.6 shape (COMPILER_README "Engine 0.3.31": Frodo's static has
+            # `"target":"self"`, the engine's fog_shield has `"target":"you"`): its words are not selector shorthands.
+            return
         for key in ("target", "to"):
             v = obj.get(key)
             if isinstance(v, str) and v in target_shorthands:

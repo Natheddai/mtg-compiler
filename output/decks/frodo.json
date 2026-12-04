@@ -189,9 +189,7 @@
     {
       "name": "Frodo, Determined Hero",
       "count": 1,
-      "status": "residue",
-      "blocker": "During your turn, prevent all damage that would be dealt to ~.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Generous Gift",
@@ -694,6 +692,88 @@
               "amount": "{2}"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "frodo_determined_hero",
+      "oracleId": "ae50be07-c8bc-45db-b47d-701c5d9ee633",
+      "name": "Frodo, Determined Hero",
+      "manaCost": "{1}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Halfling",
+        "Warrior"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "Whenever Frodo enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to Frodo.\nDuring your turn, prevent all damage that would be dealt to Frodo.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "orOn": [
+              "attacks"
+            ],
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "of": "permanent",
+                "controller": "you",
+                "subtypes": [
+                  "Equipment"
+                ],
+                "mode": "target",
+                "stats": [
+                  {
+                    "stat": "manaValue",
+                    "op": ">=",
+                    "value": 2
+                  },
+                  {
+                    "stat": "manaValue",
+                    "op": "<=",
+                    "value": 3
+                  }
+                ]
+              },
+              "to": {
+                "self": true
+              },
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "damage",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "preventDamage",
+            "amount": "all",
+            "target": "self"
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "turn",
+            "whose": "you"
+          }
         }
       ]
     },

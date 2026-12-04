@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 175,
+  "cardsNotFullySupported": 174,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -80,7 +80,6 @@
         "Depala, Pilot Exemplar",
         "Dáin's Company",
         "Dáin, Lord of the Iron Hills",
-        "Frodo, Determined Hero",
         "Fíli the Pathfinder",
         "Hero's Heirloom",
         "Quick-Draw Katana",
@@ -348,8 +347,30 @@
     },
     {
       "cardsBlocked": [
+        "Big Score",
+        "Prismatic Strands",
+        "Seize the Spoils",
+        "Thrill of Possibility",
+        "Tormenting Voice"
+      ],
+      "cardsUnblocked": [
+        "Thrill of Possibility",
+        "Tormenting Voice"
+      ],
+      "id": "additional-cost",
+      "proposedNodeShape": {
+        "additionalCosts": [
+          {
+            "cost": "discard",
+            "count": 1
+          }
+        ]
+      },
+      "title": "additional or alternative casting costs"
+    },
+    {
+      "cardsBlocked": [
         "Dragonborn Champion",
-        "Frodo, Determined Hero",
         "Prismatic Strands",
         "Torbran, Thane of Red Fell",
         "Worship",
@@ -371,29 +392,6 @@
         }
       },
       "title": "damage prevention or modification with filters and rules-changing replacements"
-    },
-    {
-      "cardsBlocked": [
-        "Big Score",
-        "Prismatic Strands",
-        "Seize the Spoils",
-        "Thrill of Possibility",
-        "Tormenting Voice"
-      ],
-      "cardsUnblocked": [
-        "Thrill of Possibility",
-        "Tormenting Voice"
-      ],
-      "id": "additional-cost",
-      "proposedNodeShape": {
-        "additionalCosts": [
-          {
-            "cost": "discard",
-            "count": 1
-          }
-        ]
-      },
-      "title": "additional or alternative casting costs"
     },
     {
       "cardsBlocked": [
@@ -1814,18 +1812,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "during your turn, equipped creature has hexproof and can't be blocked."
-    },
-    {
-      "capabilities": [
-        "replacement-damage-rules",
-        "static-conditional"
-      ],
-      "cards": [
-        "Frodo, Determined Hero"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "during your turn, prevent all damage that would be dealt to ~."
     },
     {
       "capabilities": [

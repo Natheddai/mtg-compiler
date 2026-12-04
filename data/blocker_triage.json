@@ -1100,10 +1100,6 @@
    "keywords-new",
    "static-conditional"
   ],
-  "during your turn, prevent all damage that would be dealt to ~.": [
-   "replacement-damage-rules",
-   "static-conditional"
-  ],
   "during your turn, you may activate equip abilities any time you could cast an instant.": [
    "rules-effects"
   ],
