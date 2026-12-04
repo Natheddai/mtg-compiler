@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.30",
-  "dsl": "0.23",
+  "engine": "0.3.31",
+  "dsl": "0.24",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [

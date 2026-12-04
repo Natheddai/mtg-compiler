@@ -185,9 +185,34 @@ public sealed class ManifestOracle
         if (kind == null) { Bad("Structure"); return; }
         if (!V.GetProperty("abilityKinds").TryGetProperty(kind, out var spec) || !InVersion(spec)) { Bad("Vocabulary"); return; } // 0.3.21: a kind's `since`
         if (!Flag(spec, "supported")) { Bad("Unimplemented"); return; }
-        if (Flag(spec, "passthrough")) return;
+        if (Flag(spec, "passthrough")) { Prevention(a); return; }
         Body(a, kind);
+        if (kind == "triggered") Delayed(a);
         if (kind == "keyword" && depth == 0) Expand(a);
+    }
+
+    /// <summary>0.3.31 (manifest `prevention`): a replacement body is the loader's own shape and passes through, except what the
+    /// manifest states: the amount word "all" and the `turn` gate exist from `since`, and the gate only on `turnGateEvents`.</summary>
+    private void Prevention(JsonElement a)
+    {
+        if (!Prop(M, "prevention", out var pv)) return;
+        int since = int.Parse(pv.GetProperty("since").GetString()!.Split('.')[1]);
+        bool turn = Prop(a, "while", out var w) && Str(w, "condition") == "turn";
+        bool all = Prop(a, "instead", out var ins) && Prop(ins, "amount", out var am) && am.ValueKind == JsonValueKind.String && Has(pv.GetProperty("amountWords"), am.GetString()!);
+        if ((turn || all) && minor < since) { Bad("Unimplemented"); return; }
+        if (turn && !(Prop(a, "replaces", out var r) && Str(r, "event") is string ev && Has(pv.GetProperty("turnGateEvents"), ev))) Bad("Unimplemented");
+    }
+
+    /// <summary>0.3.31 (manifest `delayedTriggers`): a delayed trigger cannot carry these effects or flags yet (Unimplemented).</summary>
+    private void Delayed(JsonElement a)
+    {
+        if (!Prop(a, "delayUntil", out _) || !Prop(M, "delayedTriggers", out var dt) || !Prop(a, "effects", out var effs) || effs.ValueKind != JsonValueKind.Array) return;
+        foreach (var e in effs.EnumerateArray())
+        {
+            if (Str(e, "node") is string n && Has(dt.GetProperty("effectsNotImplemented"), n)) Bad("Unimplemented");
+            foreach (var f in dt.GetProperty("flagsNotImplemented").EnumerateArray())
+                if (Prop(e, f.GetString()!, out var fv) && fv.ValueKind == JsonValueKind.True) Bad("Unimplemented");
+        }
     }
 
     private void Body(JsonElement obj, string kind)

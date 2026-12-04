@@ -1,1 +1,1 @@
-engine dist/engine-checkcard-0.3.30/ at 767b7d2 (built from the code of aeb63a9; engine 0.3.30, DSL v0.23), copied byte-for-byte; reviewer checked SHA256SUMS and the code tree (767b7d2 = aeb63a9 + dist/ + HANDOFF.md)
+engine dist/engine-checkcard-0.3.31/ at eb69afd (built from the code of b5ef9a4; engine 0.3.31, DSL v0.24), copied byte-for-byte; reviewer checked SHA256SUMS and the code tree (git diff --name-only b5ef9a4 6f933d8 touches only dist/, reports/, HANDOFF.md)

@@ -1,6 +1,6 @@
 """The vendored engine card checker (R-5): `tools/engine-checkcard/`, a framework-dependent
 `dotnet publish` of the engine's own `src/MtgEngine.Tests` (SOURCE.txt), copied unchanged from
-`Natheddai/mtg-reviewer` `relay/engine-checkcard-0.3.30/`. Run it, never read or change it (CLAUDE.md).
+`Natheddai/mtg-reviewer` `relay/engine-checkcard-0.3.31/`. Run it, never read or change it (CLAUDE.md).
 
 This file only pins the vendored bytes against the engine's own SHA256SUMS (its own words: "SHA256SUMS
 is the engine's own"). Running the checker needs the .NET 8 runtime; `mtg_compiler.engine_checkcard`
@@ -66,8 +66,8 @@ def test_sha256sums_covers_every_file_except_its_own_metadata():
 
 def test_source_names_the_engine_commit_and_pin():
     source = (CHECKER_DIR / "SOURCE.txt").read_text(encoding="utf-8")
-    assert "engine-checkcard-0.3.30" in source
-    assert "aeb63a9" in source  # the engine code commit this re-pin names
+    assert "engine-checkcard-0.3.31" in source
+    assert "b5ef9a4" in source  # the engine code commit this re-pin names
 
 
 def test_checker_runs_and_exits_cleanly_on_an_empty_card_list():
@@ -79,7 +79,7 @@ def test_checker_runs_and_exits_cleanly_on_an_empty_card_list():
     import json
     import tempfile
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump({"schemaVersion": "0.23", "cards": []}, f)
+        json.dump({"schemaVersion": "0.24", "cards": []}, f)
         path = f.name
     result = run_checker(path)
     assert result.exit_code == 0, result
