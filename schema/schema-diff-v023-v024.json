@@ -1,0 +1,18 @@
+{
+  "oldVersion": "0.23",
+  "newVersion": "0.24",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/turnCondition/properties/whose/enum: \u002Bopponent",
+    "enum #/$defs/turnCondition/properties/whose/enum: \u002Byou",
+    "$def: \u002BturnCondition",
+    "required(new) #/$defs/turnCondition: \u002Bcondition",
+    "required(new) #/$defs/turnCondition: \u002Bwhose",
+    "property #/$defs/turnCondition: \u002Bcondition",
+    "property #/$defs/turnCondition: \u002Bwhose"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

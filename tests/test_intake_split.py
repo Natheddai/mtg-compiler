@@ -112,7 +112,7 @@ def test_malformed_block_reaches_intake_as_input_failure(tmp_path):
 
 def _schema():
     from mtg_compiler.validate import load_schema
-    return load_schema(ROOT / "schema" / "card-dsl.v0.23.json")
+    return load_schema(ROOT / "schema" / "card-dsl.v0.24.json")
 
 
 def _manifest():

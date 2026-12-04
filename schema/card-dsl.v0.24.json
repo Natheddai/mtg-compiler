@@ -1,0 +1,2155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://perchance.org/mtg-engine/schema/card-dsl.v0.24.json",
+  "title": "MTG Engine Card DSL v0.24",
+  "description": "Closed-vocabulary data contract for Magic: The Gathering cards consumed by the MTG engine (minor revision of v0.23: only additions). New in v0.15 (engine 0.3.16, slice I, ruling 8217061): effect node `search` (search your library, CR 701.23/701.24) with a `filter` selector (`of: card`), `count`, `upTo`, `anyNumber`, `reveal`, `destination` or `destinations`, `shuffle` and `library`; selector fields `anySubtypes` and `name` (position `search`). The manifest (v06.effects.search, v06.selector.fields) is normative. Earlier history: see card-dsl.v0.14.json. New in v0.17 (engine 0.3.22, cost modifiers part 2 and printed colours, ruling 11dcff7): card field `colors` (the colour indicator, CR 204; printed colours otherwise come from the mana cost, 202.2a); cost modifier `amount` `per` and `totalManaValue` implemented; ability kind `costModifier` fields `keywordAbility` (equip abilities, 702.6) and `targeting` (an announced target matches); activated ability field `costModifier` (the ability's own modifier); selector field `attacking` (506.4). New in v0.18 (engine 0.3.25, computed amounts, ruling 9571415): amount kinds `count` (a count of permanents matching a selector, `times` each) and `statOf` (`stat` of the `source` or the `target`) are implemented in effect slots, and new kinds `greatest` and `total` (the greatest or the total `stat` among matching permanents); a computed amount is read once, when its effect is applied (CR 608.2h), and a negative result is 0 (107.1b). Effect `pump` `power` and `toughness` take an amount. The manifest (v06.amount: kinds, computedSlots, computedOwners) is normative. New in v0.19 (engine 0.3.26, commander trigger events, ruling 684f7ce): trigger events `blocks` (CR 509.3a: once per combat per blocker), `becomesBlocked` (509.3c: once, however many creatures block it) and `isDealtDamage` (603.2c: once per damage event; prevented damage triggers nothing, 603.2g), for the source itself or a watcher selector; trigger field `orOn` (further object events of the same ability, \"whenever ~ enters or attacks\": it triggers once per event that occurs); effect `pump` in a triggered ability (target {self: true}: \"it gets +N/+N until end of turn\"); keyword ability `bushido` with field `n` (702.45a: its expansion is that triggered ability; 702.45b: each instance triggers). The manifest (v06.abilityKinds, v06.keywordExpansions, v06.constraints) is normative. New in v0.20 (engine 0.3.27, tokens from triggers, ruling 708cf4d): effect `createToken` in a triggered ability (target {controller: you, of: player}); createToken field `abilities` (the token's own abilities, the same list a card's `abilities` holds; CR 111.3); effect node `sacrifice` (target {self: true}, triggered abilities: \"sacrifice it\", CR 701.21a). The manifest (v06.abilityKinds.triggered.effectsImplementedSince, v06.effects) is normative. New in v0.21 (engine 0.3.28, targets for triggered abilities, ruling 55a36c4): effect `attach` in a triggered ability, with `to` {self: true} and an `attachment` selector that is a chosen target (`of: permanent`, `mode: target`, `controller: you`; fields as v06.triggerTarget.fields), chosen as the trigger is put on the stack (CR 603.3d) and checked again on resolution (608.2b); selector fields `mode` and `stats` at position `attachment` (v06.selector.fields[f].positionsSince). The manifest (v06.triggerTarget, v06.abilityKinds.triggered.effectsImplementedSince) is normative. New in v0.22 (engine 0.3.29, you may, ruling 55a36c4): effect flags `optional` (\"you may\": the controller chooses as the effect is reached on resolution, CR 603.5, 608.2c, 608.2d) and `ifYouDid` (\"if you do\": runs only if the last optional effect before it in the same ability was performed; each needs an earlier `optional` effect, constraint `ifYouDidNeedsEarlierOptional`). The manifest (v06.optionalEffects: the ability kinds implementing each flag) is normative. New in v0.23 (engine 0.3.30, dice, ruling 348cdd9): effect node `rollDice` (CR 706.1: `sides` dice sides, `count` dice rolled as one instruction, default 1; target {controller: you, of: player}; implemented in activated and triggered abilities; the results come from the game's seeded stream and are logged as one fact); trigger event `rollsDice` (\"whenever you roll one or more dice\": once per roll instruction however many dice it rolls; source {controller: you, of: any} or {of: any} for any player); effect `damage` in a triggered ability with target {self: true} (\"it deals N damage to itself\"; v06.triggerShapesSince). The manifest (v06.effects.rollDice, v06.abilityKinds.*.effectsImplementedSince, v06.triggerShapes, v06.triggerShapesSince) is normative. New in v0.24 (engine 0.3.31, prevention, ruling 767b7d2): a replacement's `instead` `preventDamage` takes `amount` \"all\" (prevent all of the damage, CR 615.1a; never counted down), and a replacement's `while` takes the condition `turn` with `whose` `you` or `opponent` (\"during your turn\": the active player is the replacement's controller, read when the damage would be dealt, 615.1). How long a prevention lasts depends on where it came from: a permanent's replacement ability prevents up to its amount in each damage event separately (615.10); one created by a resolving spell is a shield counted down to 0 (615.7). The manifest (`prevention`) is normative.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "cards"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^0\\.24(\\.\\d+)?$",
+      "description": "DSL version of this file. MAJOR.MINOR with optional PATCH (clarifications only; engines ignore PATCH). v0.6 accepts exactly 0.6.x; a 0.6 engine still loads 0.1.x-0.5.x files unchanged. In 0.3.0 (slice A1) a 0.6 file's cards are validated by the v0.6 checker against the capabilities manifest key `v06`; the manifest, not this file, says which shapes are implemented."
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    }
+  },
+  "$defs": {
+    "card": {
+      "type": "object",
+      "required": [
+        "id",
+        "oracleId",
+        "name",
+        "types"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Engine-local key: referenced by decks, logs and tests. Unique within the file."
+        },
+        "oracleId": {
+          "type": "string",
+          "description": "Stable oracle identity of the card, independent of any engine or printing."
+        },
+        "name": {
+          "type": "string"
+        },
+        "manaCost": {
+          "type": "string",
+          "pattern": "^(\\{[^}]*\\})*$",
+          "description": "Mana cost in braces notation, e.g. {1}{B}. Absent or empty means no cost (lands)."
+        },
+        "supertypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "E.g. Legendary, Basic."
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Card types, e.g. Creature, Instant. Phase 1-2 engines implement Creature, Land, Instant, Sorcery."
+        },
+        "subtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "E.g. Bear, Aura. Empty for cards without subtypes."
+        },
+        "colorIdentity": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G",
+              "C"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "power": {
+          "type": "integer"
+        },
+        "toughness": {
+          "type": "integer"
+        },
+        "loyalty": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string",
+          "description": "Reminder/rules text. Informational only; the engine executes abilities, never this string."
+        },
+        "entersTapped": {
+          "type": "boolean",
+          "description": "Whether the permanent enters the battlefield tapped. Defaults to false."
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Keyword names, lowercase with underscores (flying, first_strike, ward, ...). Unknown names make the card unsupported."
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          }
+        },
+        "spell": {
+          "$ref": "#/$defs/spellBody",
+          "description": "The spell effect of an instant/sorcery (and of modal options). Absent on permanents without cast effects."
+        },
+        "layout": {
+          "enum": [
+            "normal",
+            "split",
+            "dfc",
+            "adventure",
+            "mdfc"
+          ],
+          "default": "normal",
+          "description": "Multi-face layout. `adventure` (v0.13) requires the `adventure` object; the others require faces and are unsupported."
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/face"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "The faces of a multi-face card, in order. Unsupported before Phase 3."
+        },
+        "modes": {
+          "$ref": "#/$defs/modalModes",
+          "description": "Modal spell (choose N). Unsupported before Phase 3."
+        },
+        "adventure": {
+          "description": "v0.13, CR 716: the Adventure's alternative characteristics; only with layout `adventure`, on a nonland permanent card. While cast as an Adventure the spell has only these (716.3b); everywhere else the card has its normal characteristics (716.4).",
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "manaCost": {
+              "type": "string",
+              "pattern": "^(\\{[^}]*\\})*$",
+              "description": "Mana cost in braces notation, e.g. {1}{B}. Absent or empty means no cost (lands)."
+            },
+            "types": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "enum": [
+                  "Instant",
+                  "Sorcery"
+                ]
+              }
+            },
+            "subtypes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "const": "Adventure"
+              }
+            },
+            "text": {
+              "type": "string"
+            },
+            "spell": {
+              "$ref": "#/$defs/spellBody",
+              "description": "The spell effect of an instant/sorcery (and of modal options). Absent on permanents without cast effects."
+            }
+          },
+          "required": [
+            "name",
+            "manaCost",
+            "types",
+            "subtypes",
+            "spell"
+          ],
+          "additionalProperties": false
+        },
+        "costModifier": {
+          "$ref": "#/$defs/costModifier",
+          "description": "v0.16: this card's own cost modifier as a spell (\"this spell costs {1} less to cast\"; the self position)."
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "B",
+              "G",
+              "R",
+              "U",
+              "W"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "v0.17: the colour indicator (CR 204): the card's printed colours when present (else the coloured mana symbols of manaCost, 202.2a; none = colourless, 202.2b). colorIdentity is colour identity only (903.4)."
+        }
+      }
+    },
+    "face": {
+      "type": "object",
+      "required": [
+        "name",
+        "types"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "manaCost": {
+          "type": "string",
+          "pattern": "^(\\{[^}]*\\})*$"
+        },
+        "supertypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "subtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "colorIdentity": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G",
+              "C"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "power": {
+          "type": "integer"
+        },
+        "toughness": {
+          "type": "integer"
+        },
+        "loyalty": {
+          "type": "integer"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          }
+        },
+        "spell": {
+          "$ref": "#/$defs/spellBody"
+        }
+      }
+    },
+    "modalModes": {
+      "type": "object",
+      "required": [
+        "choose",
+        "options"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "choose": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many modes the caster chooses (e.g. 1 for 'choose one')."
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "effects"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "targets": {
+                "$ref": "#/$defs/spellTarget"
+              },
+              "effects": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/effect"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ability": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/staticAbility"
+        },
+        {
+          "$ref": "#/$defs/activatedAbility"
+        },
+        {
+          "$ref": "#/$defs/triggeredAbility"
+        },
+        {
+          "$ref": "#/$defs/wardAbility"
+        },
+        {
+          "$ref": "#/$defs/replacementAbility"
+        },
+        {
+          "$ref": "#/$defs/abilityV06"
+        }
+      ],
+      "description": "anyOf, not oneOf (v0.8): the legacy activated/triggered branches overlap the v0.6 shapes, so one valid ability can match two branches. The engine reads a v0.6+ file's abilities through its v0.6 checker (see the manifest), whichever branch matched."
+    },
+    "staticAbility": {
+      "type": "object",
+      "required": [
+        "kind",
+        "static",
+        "target",
+        "duration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "static"
+        },
+        "static": {
+          "enum": [
+            "pump",
+            "setController",
+            "changeTypes",
+            "changeColors",
+            "grantKeyword",
+            "removeKeyword",
+            "removeAllAbilities",
+            "definePT",
+            "setPT",
+            "modifyPT"
+          ],
+          "description": "Closed static-effect vocabulary. v0.2 maps each node to exactly one CR 613.1 layer (setController:2, changeTypes:4, changeColors:5, grant/remove:6, definePT:7a, setPT:7b, modifyPT:7c); files never carry a layer."
+        },
+        "target": {
+          "$ref": "#/$defs/teamTarget"
+        },
+        "power": {
+          "type": "integer"
+        },
+        "toughness": {
+          "type": "integer"
+        },
+        "duration": {
+          "$ref": "#/$defs/duration"
+        },
+        "player": {
+          "enum": [
+            "you",
+            "opponent"
+          ],
+          "description": "setController target player."
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "changeColors color list."
+        },
+        "keyword": {
+          "type": "string",
+          "description": "grantKeyword/removeKeyword keyword."
+        },
+        "addTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "removeTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "addSubtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "removeSubtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "while": {
+          "$ref": "#/$defs/condition",
+          "description": "asLongAs condition (same shape as intervening-if)."
+        }
+      }
+    },
+    "activatedAbility": {
+      "type": "object",
+      "required": [
+        "kind",
+        "costs",
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "activated"
+        },
+        "costs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/cost"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      }
+    },
+    "triggeredAbility": {
+      "type": "object",
+      "required": [
+        "kind",
+        "trigger",
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "triggered"
+        },
+        "trigger": {
+          "$ref": "#/$defs/triggerCondition"
+        },
+        "interveningIf": {
+          "$ref": "#/$defs/condition",
+          "description": "Intervening-if clause: checked at trigger, placement and resolution."
+        },
+        "delayUntil": {
+          "$ref": "#/$defs/step",
+          "description": "If present, resolving queues a delayed trigger for this step instead of applying effects."
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      }
+    },
+    "wardAbility": {
+      "type": "object",
+      "required": [
+        "kind",
+        "costs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "ward"
+        },
+        "costs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/cost"
+          }
+        }
+      }
+    },
+    "cost": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "cost"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cost": {
+              "const": "tap"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "cost",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cost": {
+              "const": "mana"
+            },
+            "amount": {
+              "type": "string",
+              "pattern": "^(\\{[^}]*\\})+$"
+            }
+          }
+        }
+      ],
+      "description": "Closed cost vocabulary. v0.1 defines tap and mana (reserved: sacrifice, discard, payLife, exile)."
+    },
+    "triggerCondition": {
+      "type": "object",
+      "required": [
+        "on"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "on": {
+          "enum": [
+            "entersBattlefield",
+            "dies",
+            "leavesBattlefield",
+            "attacks",
+            "dealsDamage",
+            "upkeep",
+            "endStep",
+            "draw"
+          ],
+          "description": "Closed trigger-event vocabulary for v0.1."
+        },
+        "scope": {
+          "enum": [
+            "self",
+            "you",
+            "each"
+          ],
+          "default": "self",
+          "description": "Which objects' events trigger this ability. Defaults to self."
+        }
+      }
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "condition",
+            "permanent"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "condition": {
+              "const": "controls"
+            },
+            "permanent": {
+              "type": "string",
+              "description": "Engine-local id of a permanent the ability's controller must control."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "condition"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "condition": {
+              "const": "controlsCommander",
+              "description": "Boolean predicate: ability controller controls their designated commander. Takes no 'permanent'."
+            }
+          }
+        }
+      ],
+      "description": "Closed condition vocabulary. v0.2 defines controls and controlsCommander."
+    },
+    "turnCondition": {
+      "type": "object",
+      "required": [
+        "condition",
+        "whose"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "const": "turn"
+        },
+        "whose": {
+          "enum": [
+            "opponent",
+            "you"
+          ],
+          "description": "you: the active player is the ability's controller; opponent: another player is active."
+        }
+      },
+      "description": "v0.24: \"during your turn\" / \"during an opponent's turn\", in a replacement's `while` only."
+    },
+    "spellBody": {
+      "type": "object",
+      "required": [
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "targets": {
+          "$ref": "#/$defs/spellTarget"
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      }
+    },
+    "spellTarget": {
+      "type": "string",
+      "enum": [
+        "none",
+        "targetCreature",
+        "targetSpell",
+        "targetAny",
+        "targetPlayer",
+        "targetOpponent",
+        "targetArtifactOrCreatureYouControl"
+      ],
+      "description": "Closed spell-target vocabulary for v0.2 (cast-time targeting; must agree with the effect target)."
+    },
+    "playerTarget": {
+      "type": "string",
+      "enum": [
+        "you",
+        "targetPlayer",
+        "targetOpponent",
+        "eachOpponent",
+        "eachPlayer"
+      ]
+    },
+    "objectTarget": {
+      "type": "string",
+      "enum": [
+        "self",
+        "targetCreature",
+        "targetPermanent",
+        "eachCreature"
+      ]
+    },
+    "spellTargetRef": {
+      "type": "string",
+      "enum": [
+        "targetSpell"
+      ]
+    },
+    "anyTarget": {
+      "type": "string",
+      "enum": [
+        "you",
+        "targetPlayer",
+        "targetOpponent",
+        "eachOpponent",
+        "eachPlayer",
+        "self",
+        "targetCreature",
+        "targetPermanent",
+        "eachCreature",
+        "targetAny"
+      ]
+    },
+    "teamTarget": {
+      "type": "string",
+      "enum": [
+        "otherCreaturesYouControl",
+        "creaturesYouControl",
+        "you",
+        "eachCreature",
+        "enchantedCreature"
+      ],
+      "description": "Closed team-target vocabulary for continuous effects in v0.2."
+    },
+    "step": {
+      "type": "string",
+      "enum": [
+        "upkeep",
+        "endStep"
+      ],
+      "description": "Closed step vocabulary for delayUntil in v0.1."
+    },
+    "duration": {
+      "type": "string",
+      "enum": [
+        "indefinite",
+        "untilEndOfTurn",
+        "whileSourceRemains",
+        "asLongAs"
+      ]
+    },
+    "effect": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target",
+            "count"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "draw"
+            },
+            "target": {
+              "$ref": "#/$defs/playerTarget"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "destroy"
+            },
+            "target": {
+              "$ref": "#/$defs/objectTarget"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "damage"
+            },
+            "target": {
+              "$ref": "#/$defs/anyTarget"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "gainLife"
+            },
+            "target": {
+              "$ref": "#/$defs/playerTarget"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "loseLife"
+            },
+            "target": {
+              "$ref": "#/$defs/playerTarget"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "counter"
+            },
+            "target": {
+              "$ref": "#/$defs/spellTargetRef"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "color",
+            "amount",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "addMana"
+            },
+            "color": {
+              "enum": [
+                "W",
+                "U",
+                "B",
+                "R",
+                "G",
+                "C"
+              ]
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "target": {
+              "$ref": "#/$defs/playerTarget"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "name",
+            "power",
+            "toughness"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "createToken"
+            },
+            "name": {
+              "type": "string"
+            },
+            "power": {
+              "type": "integer"
+            },
+            "toughness": {
+              "type": "integer"
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "subtypes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "target": {
+              "$ref": "#/$defs/playerTarget"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "count",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "addCounters"
+            },
+            "kind": {
+              "enum": [
+                "p1p1",
+                "poison"
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "target": {
+              "$ref": "#/$defs/anyTarget"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target",
+            "destination"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "moveZone"
+            },
+            "target": {
+              "$ref": "#/$defs/objectTarget"
+            },
+            "destination": {
+              "enum": [
+                "hand",
+                "graveyard",
+                "exile",
+                "libraryTop",
+                "libraryBottom",
+                "battlefield"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "destroyAll"
+            },
+            "target": {
+              "const": "eachCreature"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "copyPermanent"
+            },
+            "target": {
+              "const": "targetCreature"
+            },
+            "except": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "keywords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "plusCounters": {
+              "type": "object",
+              "required": [
+                "kind",
+                "count"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "copySpell"
+            },
+            "target": {
+              "const": "targetSpell"
+            },
+            "newTargets": {
+              "enum": [
+                "choose",
+                "same"
+              ],
+              "default": "same"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "amount",
+            "target"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "preventDamage"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "target": {
+              "$ref": "#/$defs/anyTarget"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "const": "skip"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/effectV06"
+        }
+      ],
+      "description": "Closed effect-node vocabulary. v0.2 adds destroyAll, copyPermanent, copySpell, preventDamage, skip (plus continuous-effect nodes used in static abilities: setController, changeTypes, changeColors, grantKeyword, removeKeyword, removeAllAbilities, definePT, setPT, modifyPT)."
+    },
+    "replacementAbility": {
+      "type": "object",
+      "required": [
+        "kind",
+        "replaces",
+        "instead",
+        "duration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "replacement"
+        },
+        "replaces": {
+          "type": "object",
+          "required": [
+            "event",
+            "scope"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "enum": [
+                "draw",
+                "damage",
+                "dies",
+                "zoneChange",
+                "lifeGain",
+                "lifeLoss",
+                "entersBattlefield"
+              ]
+            },
+            "scope": {
+              "enum": [
+                "you",
+                "each",
+                "self"
+              ]
+            },
+            "damageScope": {
+              "enum": [
+                "all",
+                "combat"
+              ],
+              "default": "all",
+              "description": "Which damage a damage replacement covers (0.4): 'all' (default when absent; every damage event) or 'combat' (combat damage only — the Tangle / Moment's-Peace shape). Allowed on damage replacements only; the loader rejects it on other events."
+            },
+            "fromZone": {
+              "type": "string"
+            },
+            "toZone": {
+              "type": "string"
+            }
+          }
+        },
+        "instead": {
+          "type": "object",
+          "required": [
+            "node"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "enum": [
+                "skip",
+                "moveZone",
+                "preventDamage",
+                "draw",
+                "gainLife",
+                "createToken",
+                "enterTapped",
+                "enterUntapped",
+                "enterWithCounters"
+              ]
+            },
+            "amount": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "const": "all"
+                }
+              ],
+              "minimum": 0,
+              "description": "Flat substituted count/shield size. Mutually exclusive with mode 'double' (doubling computes from the replaced event). v0.24: preventDamage also takes \"all\" (prevent all of the damage; never counted down)."
+            },
+            "mode": {
+              "enum": [
+                "double"
+              ],
+              "description": "Op-mode for gainLife substitution (0.3): 'double' doubles the replaced gain (no 'amount' alongside); absent means flat substitution of 'amount'. Doubling for other nodes is deferred."
+            },
+            "target": {
+              "$ref": "#/$defs/anyTarget"
+            },
+            "destination": {
+              "type": "string"
+            },
+            "token": {
+              "type": "object",
+              "required": [
+                "name",
+                "power",
+                "toughness"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "power": {
+                  "type": "integer"
+                },
+                "toughness": {
+                  "type": "integer"
+                },
+                "types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "subtypes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "keywords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Token definition for instead createToken (0.5): same shape as the one-shot createToken token fields; fixed token count rides amount."
+            },
+            "kind": {
+              "enum": [
+                "p1p1"
+              ],
+              "description": "Counter kind for instead enterWithCounters (0.11): +1/+1 counters only."
+            }
+          }
+        },
+        "duration": {
+          "$ref": "#/$defs/duration"
+        },
+        "while": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/condition"
+            },
+            {
+              "$ref": "#/$defs/turnCondition"
+            }
+          ],
+          "description": "asLongAs gate. v0.24: `turn` (replacements only; read when the event would happen)."
+        },
+        "unless": {
+          "$ref": "#/$defs/conditionV06",
+          "description": "0.11, entersBattlefield replacements only: the modification applies unless this condition holds, judged on the state before the move (objects entering at the same time are not counted; INT-6)."
+        }
+      }
+    },
+    "selector": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One object describes which objects or players (walkthrough 3.1). `of` or `self` is required. Which fields are legal depends on the POSITION the selector sits in; the manifest (v06.selector.fields[f].positions) is normative, this schema only names the fields.",
+      "properties": {
+        "of": {
+          "enum": [
+            "any",
+            "card",
+            "permanent",
+            "player",
+            "spell"
+          ]
+        },
+        "self": {
+          "type": "boolean"
+        },
+        "relation": {
+          "enum": [
+            "host"
+          ]
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "anyTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "v0.14: the object has at least one of these card types (an or-list; `types` is an and-list). Positions per the manifest."
+        },
+        "subtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Closed table in the manifest (v06.subtypes), exact match."
+        },
+        "notSubtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supertypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "controller": {
+          "enum": [
+            "any",
+            "opponent",
+            "you"
+          ]
+        },
+        "other": {
+          "type": "boolean"
+        },
+        "stats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stat",
+              "op",
+              "value"
+            ],
+            "properties": {
+              "stat": {
+                "enum": [
+                  "manaValue",
+                  "power",
+                  "toughness"
+                ]
+              },
+              "op": {
+                "enum": [
+                  "<=",
+                  "=",
+                  ">="
+                ]
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "state": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "attached",
+              "tapped",
+              "unattached",
+              "untapped"
+            ]
+          }
+        },
+        "zone": {
+          "enum": [
+            "battlefield",
+            "exile",
+            "graveyard",
+            "hand",
+            "library",
+            "stack"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "chosen",
+            "each",
+            "target"
+          ]
+        },
+        "quantity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "all",
+                "exactly",
+                "one",
+                "upTo"
+              ]
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "ref": {
+          "enum": [
+            "createdByPreviousEffect",
+            "movedByPreviousEffect"
+          ]
+        },
+        "definition": {
+          "type": "string",
+          "description": "Engine-local card definition id (the v0.5 `controls`+`permanent` condition lowers to this)."
+        },
+        "token": {
+          "type": "boolean",
+          "description": "v0.9: true matches tokens only, false nontoken objects only (CR 111.1). Legal at positions triggerSource and effectCount (engine 0.3.23: a cost modifier's counted amount)."
+        },
+        "anySubtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "v0.15: at least one of these subtypes (\"a Mountain or Plains card\"). Positions per the manifest."
+        },
+        "name": {
+          "type": "string",
+          "description": "v0.15: the card's name (CR 201.2). Positions per the manifest."
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "B",
+              "G",
+              "R",
+              "U",
+              "W"
+            ]
+          },
+          "minItems": 1,
+          "description": "v0.16: has every one of these colours (a spell's colours from its mana cost). Positions per the manifest."
+        },
+        "anyColors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "B",
+              "G",
+              "R",
+              "U",
+              "W"
+            ]
+          },
+          "minItems": 1,
+          "description": "v0.16: has at least one of these colours. Positions per the manifest."
+        },
+        "attacking": {
+          "type": "boolean",
+          "description": "v0.17: true = attacking creatures (506.4). Positions per the manifest (a counted cost amount)."
+        }
+      }
+    },
+    "amount": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "count",
+                "fixed",
+                "greatest",
+                "statOf",
+                "total",
+                "x"
+              ]
+            },
+            "n": {
+              "type": "integer"
+            },
+            "of": {},
+            "times": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "stat": {
+              "enum": [
+                "manaValue",
+                "power",
+                "toughness"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "Amount (walkthrough 3.2). Evaluation time is a property of the kind (manifest v06.amount.kinds[k].evaluatedAt), never of the file. v0.18: count and statOf implemented (effect slots, manifest v06.amount.computedSlots); greatest and total added (`stat` among the permanents `of` matches)."
+    },
+    "costV06": {
+      "type": "object",
+      "required": [
+        "cost"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "enum": [
+            "discard",
+            "mana",
+            "payLife",
+            "removeCounters",
+            "sacrifice",
+            "tap",
+            "untap"
+          ]
+        },
+        "amount": {},
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "enum": [
+            "p1p1"
+          ]
+        },
+        "selector": {
+          "$ref": "#/$defs/selector"
+        }
+      }
+    },
+    "conditionV06": {
+      "type": "object",
+      "required": [
+        "condition"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "enum": [
+            "all",
+            "any",
+            "controls",
+            "controlsCommander",
+            "not",
+            "opponents",
+            "selfState",
+            "turn"
+          ]
+        },
+        "selector": {
+          "$ref": "#/$defs/selector"
+        },
+        "atLeast": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "enum": [
+            "attached",
+            "tapped",
+            "unattached",
+            "untapped"
+          ]
+        },
+        "whose": {
+          "enum": [
+            "opponent",
+            "you"
+          ]
+        },
+        "of": {}
+      }
+    },
+    "triggerConditionV06": {
+      "type": "object",
+      "required": [
+        "on",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "on": {
+          "type": "string",
+          "description": "Trigger event; the manifest (v06.triggers) is normative. v0.14 adds `firstMainPhase`: at the beginning of your precombat main phase (CR 505.1), not the postcombat one. v0.19 adds `blocks`, `becomesBlocked` and `isDealtDamage`. v0.23 adds `rollsDice`."
+        },
+        "source": {
+          "$ref": "#/$defs/selector"
+        },
+        "oneOrMore": {
+          "type": "boolean",
+          "description": "v0.9: \"Whenever one or more ...\": the ability triggers once per event in which at least one object matches `source` (CR 603.2c; INT-4 says what one event is). Needs a source with of: permanent."
+        },
+        "combat": {
+          "type": "boolean",
+          "description": "v0.10: dealsDamage only; counts combat damage only (CR 510)."
+        },
+        "recipient": {
+          "$ref": "#/$defs/selector",
+          "description": "v0.10: dealsDamage only; position damageRecipient: {of: player} with optional controller you|opponent. A permanent recipient is not implemented. INT-5: triggers once per matching recipient."
+        },
+        "orOn": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "v0.19: further object events of the same ability (\"whenever ~ enters or attacks\"); the ability triggers once per event that occurs (CR 603.2c), at most once for one occurrence. Values: the object events (manifest v06.abilityKinds.triggered.fields.trigger.fields.orOn); `on` must be an object event too."
+        }
+      }
+    },
+    "effectV06": {
+      "type": "object",
+      "required": [
+        "node"
+      ],
+      "additionalProperties": false,
+      "description": "v0.6 effect: slot names are the v0.5 field names; selector- and amount-valued slots take the v0.6 forms. The manifest (v06.effects[node].slots) is normative per node.",
+      "properties": {
+        "optional": {
+          "type": "boolean",
+          "description": "v0.22: you may (CR 603.5, 608.2d): the controller chooses on resolution whether to perform this effect."
+        },
+        "ifYouDid": {
+          "type": "boolean",
+          "description": "v0.22: if you do (608.2c): performed only if the last optional effect before it in the same ability was performed."
+        },
+        "node": {
+          "enum": [
+            "addCounters",
+            "addMana",
+            "addManaIdentity",
+            "attach",
+            "copyPermanent",
+            "copySpell",
+            "counter",
+            "createToken",
+            "damage",
+            "destroy",
+            "destroyAll",
+            "draw",
+            "enterTapped",
+            "enterWithCounters",
+            "gainControl",
+            "gainLife",
+            "grantKeyword",
+            "loseLife",
+            "moveZone",
+            "preventDamage",
+            "pump",
+            "rollDice",
+            "sacrifice",
+            "search",
+            "skip",
+            "unattach"
+          ]
+        },
+        "sides": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "v0.23: rollDice: the number of sides of each die (CR 706.1); required by rollDice."
+        },
+        "count": {
+          "$ref": "#/$defs/amount"
+        },
+        "amount": {
+          "$ref": "#/$defs/amount"
+        },
+        "target": {
+          "$ref": "#/$defs/selector"
+        },
+        "to": {
+          "$ref": "#/$defs/selector"
+        },
+        "attachment": {
+          "$ref": "#/$defs/selector"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "power": {
+          "$ref": "#/$defs/amount",
+          "description": "v0.18: an amount (pump: \"+X/+X where X is ...\"); createToken takes an integer (the manifest v06.effects[node].slots is normative)."
+        },
+        "toughness": {
+          "$ref": "#/$defs/amount",
+          "description": "v0.18: an amount (pump: \"+X/+X where X is ...\"); createToken takes an integer (the manifest v06.effects[node].slots is normative)."
+        },
+        "subtypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "newTargets": {
+          "enum": [
+            "choose",
+            "same"
+          ]
+        },
+        "except": {
+          "type": "object"
+        },
+        "plusCounters": {
+          "type": "object"
+        },
+        "keyword": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "orColors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "predefined": {
+          "enum": [
+            "Treasure"
+          ],
+          "description": "v0.12, createToken only: a predefined token (CR 111.10). Treasure: a colorless Treasure artifact token with \"{T}, Sacrifice this token: Add one mana of any color.\" (111.10a)."
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ]
+          },
+          "description": "v0.12, createToken only: the token's colors; [] = colorless."
+        },
+        "filter": {
+          "$ref": "#/$defs/selector",
+          "description": "v0.15, search only: which library cards qualify (of: card)."
+        },
+        "upTo": {
+          "type": "boolean",
+          "description": "v0.15, search: \"up to count\"."
+        },
+        "anyNumber": {
+          "type": "boolean",
+          "description": "v0.15, search: \"any number of\" (CR 107.1c)."
+        },
+        "reveal": {
+          "type": "boolean",
+          "description": "v0.15, search: reveal the found cards (CR 701.20a)."
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "v0.15, search: one destination per found card, in written order (Cultivate)."
+        },
+        "shuffle": {
+          "enum": [
+            "after",
+            "beforePlacing",
+            "none"
+          ],
+          "description": "v0.15, search: after the moves; or 701.24b (shuffle, then put the found cards on top)."
+        },
+        "library": {
+          "enum": [
+            "you"
+          ],
+          "description": "v0.15, search: whose library (yours)."
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          },
+          "description": "v0.20: createToken only: the token's own abilities (CR 111.3), the same list a card's `abilities` holds."
+        }
+      }
+    },
+    "abilityV06": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "trigger",
+            "effects"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "triggered"
+            },
+            "trigger": {
+              "$ref": "#/$defs/triggerConditionV06"
+            },
+            "interveningIf": {
+              "$ref": "#/$defs/conditionV06"
+            },
+            "delayUntil": {
+              "$ref": "#/$defs/step"
+            },
+            "limit": {
+              "enum": [
+                "oncePerTurn"
+              ]
+            },
+            "effects": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/effectV06"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "costs",
+            "effects"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "activated"
+            },
+            "costs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/costV06"
+              }
+            },
+            "timing": {
+              "enum": [
+                "instant",
+                "sorcery"
+              ]
+            },
+            "limit": {
+              "enum": [
+                "oncePerTurn"
+              ]
+            },
+            "zone": {
+              "enum": [
+                "battlefield",
+                "hand"
+              ]
+            },
+            "activateIf": {
+              "$ref": "#/$defs/conditionV06"
+            },
+            "effects": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/effectV06"
+              }
+            },
+            "costModifier": {
+              "$ref": "#/$defs/costModifier",
+              "description": "v0.17: this ability's own cost modifier (\"this ability costs {1} less to activate for each ...\")."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "static",
+            "affected",
+            "duration"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "static"
+            },
+            "static": {
+              "type": "string"
+            },
+            "affected": {
+              "$ref": "#/$defs/selector"
+            },
+            "duration": {
+              "$ref": "#/$defs/duration"
+            },
+            "while": {
+              "$ref": "#/$defs/conditionV06"
+            },
+            "power": {
+              "type": "integer"
+            },
+            "toughness": {
+              "type": "integer"
+            },
+            "keyword": {
+              "type": "string"
+            },
+            "colors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "player": {
+              "enum": [
+                "opponent",
+                "you"
+              ]
+            },
+            "addTypes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "removeTypes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "addSubtypes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "removeSubtypes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "keyword"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "keyword"
+            },
+            "keyword": {
+              "enum": [
+                "bushido",
+                "enchant",
+                "equip",
+                "livingWeapon",
+                "reconfigure"
+              ]
+            },
+            "costs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/costV06"
+              }
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "v0.19: the keyword's number (bushido N, CR 702.45a). Bushido only; bushido needs it."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "appliesTo",
+            "direction",
+            "amount",
+            "affected"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "costModifier"
+            },
+            "appliesTo": {
+              "enum": [
+                "activated",
+                "spell"
+              ]
+            },
+            "direction": {
+              "enum": [
+                "increase",
+                "reduce"
+              ]
+            },
+            "amount": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mana": {
+                  "type": "string",
+                  "pattern": "^(\\{([0-9]+|[WUBRGC])\\})+$"
+                },
+                "per": {
+                  "$ref": "#/$defs/selector"
+                },
+                "totalManaValue": {
+                  "$ref": "#/$defs/selector"
+                }
+              }
+            },
+            "affected": {
+              "$ref": "#/$defs/selector"
+            },
+            "turn": {
+              "enum": [
+                "any",
+                "casterTurn",
+                "notCasterTurn"
+              ]
+            },
+            "keywordAbility": {
+              "enum": [
+                "equip"
+              ],
+              "description": "v0.17: equip abilities only (702.6); appliesTo activated."
+            },
+            "targeting": {
+              "$ref": "#/$defs/selector",
+              "description": "v0.17: at least one announced target of the spell or ability matches (601.2c then 601.2f)."
+            }
+          }
+        }
+      ],
+      "description": "v0.6 ability shapes for triggered, activated, static and keyword abilities. ward and replacement keep their v0.5 definitions. v0.16: costModifier (a static cost modifier, 601.2f)."
+    },
+    "costModifier": {
+      "type": "object",
+      "required": [
+        "direction",
+        "amount"
+      ],
+      "additionalProperties": false,
+      "description": "v0.16 (601.2f, 118.7): a cost modifier. v0.17: `per` ({mana, per}: that amount per matching permanent) and `totalManaValue` (generic mana equal to their total mana value) are implemented.",
+      "properties": {
+        "direction": {
+          "enum": [
+            "increase",
+            "reduce"
+          ]
+        },
+        "amount": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mana": {
+              "type": "string",
+              "pattern": "^(\\{([0-9]+|[WUBRGC])\\})+$"
+            },
+            "per": {
+              "$ref": "#/$defs/selector"
+            },
+            "totalManaValue": {
+              "$ref": "#/$defs/selector"
+            }
+          }
+        },
+        "turn": {
+          "enum": [
+            "any",
+            "casterTurn",
+            "notCasterTurn"
+          ]
+        }
+      }
+    }
+  }
+}

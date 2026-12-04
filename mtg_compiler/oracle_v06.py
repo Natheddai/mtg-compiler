@@ -493,10 +493,49 @@ class ManifestOracle:
         if kind == "replacement":
             self._replacement(a)
         if _flag(spec, "passthrough"):
+            self._prevention(a)
             return
         self._body(a, kind)
+        if kind == "triggered":
+            self._delayed(a)
         if kind == "keyword" and depth == 0:
             self._expand(a)
+
+    # 0.3.31 (manifest `prevention`; C# `Prevention`): a replacement body is the loader's own shape and passes through,
+    # except what the manifest states: the amount word "all" and the `turn` gate exist from `since`, and the gate only
+    # on `turnGateEvents`.
+    def _prevention(self, a) -> None:
+        pv = _prop(self.M, "prevention")
+        if pv is _MISSING:
+            return
+        since = int(str(_get(pv, "since")).split(".")[1])
+        w = _prop(a, "while")
+        turn = w is not _MISSING and _str(w, "condition") == "turn"
+        ins = _prop(a, "instead")
+        am = _prop(ins, "amount") if ins is not _MISSING else _MISSING
+        all_ = isinstance(am, str) and _has(_get(pv, "amountWords"), am)
+        if (turn or all_) and self._minor < since:
+            self._reject("Unimplemented", "replacement: 'all' and the turn gate need a 0.24 stamp (prevention.since)")
+            return
+        if turn:
+            r = _prop(a, "replaces")
+            ev = _str(r, "event") if r is not _MISSING else None
+            if ev is None or not _has(_get(pv, "turnGateEvents"), ev):
+                self._reject("Unimplemented", "replacement: the turn gate is declared for prevention.turnGateEvents only")
+
+    # 0.3.31 (manifest `delayedTriggers`; C# `Delayed`): a delayed trigger cannot carry these effects or flags yet.
+    def _delayed(self, a) -> None:
+        dt = _prop(self.M, "delayedTriggers")
+        effs = _prop(a, "effects")
+        if _prop(a, "delayUntil") is _MISSING or dt is _MISSING or not isinstance(effs, list):
+            return
+        for e in effs:
+            n = _str(e, "node")
+            if n is not None and _has(_get(dt, "effectsNotImplemented"), n):
+                self._reject("Unimplemented", f"delayed trigger: effect {n!r} is not implemented there")
+            for f in _get(dt, "flagsNotImplemented"):
+                if isinstance(f, str) and _prop(e, f) is True:
+                    self._reject("Unimplemented", f"delayed trigger: flag {f!r} is not implemented there")
 
     # ------------------------------------------------------------ replacements (O-11)
     # The manifest marks replacement bodies `passthrough` (no v06 field list), but it declares them in

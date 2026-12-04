@@ -224,6 +224,8 @@ def test_corpus_exercises_every_cause():
     # recognisers are responsible for the drop -- see the re-pin slice's coverage-delta report.
     # 0.3.30 re-pin (schema v0.23) adds `rollDice` to the effect lists the generator draws from, so the same seed
     # draws 222 supported (was 230+); the per-card corpus line did not change (re-pin alone, masked: 0 records).
+    # 0.3.31 re-pin (schema v0.24): 221 supported (was 222); the one that flipped is the oracle's new delayed-trigger /
+    # prevention check (manifest `delayedTriggers`, `prevention`), ported from the C# mirror.
     assert sum(r["verdict"]["supported"] for r in ROWS) >= 220
 
 
@@ -640,7 +642,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.23"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.24"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 
