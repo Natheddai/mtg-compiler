@@ -11,6 +11,10 @@
    docs/INVARIANTS.md has a matching one-liner under "Hard rules" in
    CLAUDE.md. Without this, a new invariant added to the Reference doc
    without a Start pointer passes silently.
+4. Every ``tests/<file>.py::<name>`` cited in docs/INVARIANTS.md exists: the
+   file is there and defines ``<name>``. A bare ``::<name>`` continues the
+   file cited before it on the same line. A renamed or deleted test must
+   not leave a citation behind.
 
 Run offline, no network, no third-party deps (stdlib only) — this is CI
 tooling, not part of the compiler package, so it is exempt from C1 by
@@ -122,6 +126,28 @@ def check_reference_headings_have_one_liner(start_text: str, reference_text: str
     return problems
 
 
+TEST_FILE_RE = re.compile(r"tests/(\w+)\.py")
+TEST_REF_RE = re.compile(r"tests/(?P<file>\w+)\.py|::(?P<name>test_\w+)")
+
+
+def check_cited_tests_exist(reference_text: str, root: Path = ROOT) -> list[str]:
+    """Every `tests/<file>.py::<name>` of the Reference doc (and every bare `::<name>` after a file on the same line)."""
+    problems = []
+    for i, line in enumerate(reference_text.splitlines(), start=1):
+        current: str | None = None
+        for m in TEST_REF_RE.finditer(line):
+            if m.group("file"):
+                current = m.group("file")
+                if not (root / "tests" / f"{current}.py").is_file():
+                    problems.append(f"docs/INVARIANTS.md:{i}: cites a test file that does not exist: tests/{current}.py")
+                    current = None
+            elif current is not None:
+                src = root / "tests" / f"{current}.py"
+                if not re.search(rf"^def {re.escape(m.group('name'))}\b", src.read_text(encoding="utf-8"), re.M):
+                    problems.append(f"docs/INVARIANTS.md:{i}: tests/{current}.py has no test {m.group('name')}")
+    return problems
+
+
 def main() -> int:
     if not START.exists():
         print(f"docs lint: {START} not found")
@@ -135,6 +161,7 @@ def main() -> int:
         check_no_version_or_hash(start_text)
         + check_one_liners_match(start_text, reference_text)
         + check_reference_headings_have_one_liner(start_text, reference_text)
+        + check_cited_tests_exist(reference_text)
     )
     if problems:
         print("docs lint failed:")
@@ -143,7 +170,7 @@ def main() -> int:
         return 1
     print(
         "docs lint ok: no version/hash in CLAUDE.md; "
-        "Hard rules one-liners and docs/INVARIANTS.md headings match both ways"
+        "Hard rules one-liners and docs/INVARIANTS.md headings match both ways; every cited test exists"
     )
     return 0
 

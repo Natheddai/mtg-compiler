@@ -1,4 +1,4 @@
-# Perchance translation job: oracle text → Card DSL v0.6-style card (stamped 0.8 by the intake)
+# Perchance translation job: oracle text → Card DSL v0.6-style card (the intake stamps the manifest's `dsl`)
 
 <!-- Steps for the user (batch 01; use 02, 03… for later batches):
 1. Paste this whole file into Perchance, then paste output/v06/batch-01-cards.txt after the line "CARD LIST".

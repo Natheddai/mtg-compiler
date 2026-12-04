@@ -27,7 +27,7 @@ A construct the schema lacks is never invented: the card is not compiled, and it
 ## C3 — Engine support is read only from the vendored manifest.
 No hard-coded engine-version floors. (A `_engine_at_least("0.2.5")` guard was removed for exactly this reason. Don't reintroduce one.)
 
-**Tests:** `tests/test_invariants.py::test_layout_support_comes_from_the_manifest_only` and `::test_an_effect_the_manifest_drops_becomes_unsupported` (the same card flips when the manifest entry is removed); the manifest-following cases in `tests/test_unlock_ranking.py` (for example `::test_the_sacrifice_cost_follows_the_manifest`).
+**Tests:** `tests/test_invariants.py::test_layout_support_comes_from_the_manifest_only` and `::test_an_effect_the_manifest_drops_becomes_unsupported` (the same card flips when the manifest entry is removed); the manifest-following case `tests/test_ranking_blockers.py::test_the_sacrifice_cost_follows_the_manifest`.
 
 ## C4 — Never guess, never emit partial abilities.
 Any stage that cannot read or support a card leaves it not fully supported, with the reason: residue phrases (including a layout the compiler does not read), a compiler "unsupported" verdict, or a checker "unsupported" or "fail". A compiler crash, or a checker run that returns no report, stops the run: it is never counted as a card verdict.
@@ -52,7 +52,7 @@ Nothing in `draft_patterns.py` reaches the live pipeline until the engine manife
 ## C8 — Each pattern is data with tests.
 Including a negative test that confirms it does not over-match. A target phrase maps to the narrowest correct target kind (`any target` ≠ `target creature`).
 
-**Tests:** `tests/test_pattern_audit.py` is the standing C4/C8 audit (`test_p021_rejects_clauses_it_cannot_carry`, `test_p021_still_matches_bounce`, `test_p019_rejects_unconsumed_keywords`, `test_p019_flying_still_compiles`) — each a positive/negative pair for one pattern. `test_every_pattern_has_a_negative_case_or_is_allowlisted` loops over every pattern in `patterns.PATTERNS` and fails if the set of patterns with and without a negative case (`PATTERNS_WITHOUT_NEGATIVE_CASE`, named in that file) doesn't exactly cover it — the allowlist may only shrink. The per-construct negative cases for the rest of the pattern library live inside the oracle test suite (`tests/test_oracle_e1.py`, `tests/test_oracle_e2.py`, `tests/test_oracle_ae.py`, `tests/test_p028_exile.py`).
+**Tests:** `tests/test_pattern_audit.py` is the standing C4/C8 audit (`test_p021_rejects_clauses_it_cannot_carry`, `test_p021_still_matches_bounce`, `test_p019_rejects_unconsumed_keywords`, `test_p019_flying_still_compiles`) — each a positive/negative pair for one pattern. `tests/test_pattern_audit.py::test_every_pattern_has_a_negative_case` fails unless the patterns in `patterns.PATTERNS` and the entries of `NEGATIVE_CASES` (named in that file) are exactly the same set, so there is no allowlist to fall out of step: a pattern added without a negative case, or an entry left behind by a removed pattern, fails it. The per-construct negative cases for the rest of the pattern library live inside the oracle test suite (`tests/test_oracle_e1.py`, `tests/test_oracle_e2.py`, `tests/test_oracle_ae.py`, `tests/test_p028_exile.py`).
 
 ## Retiring a rule
 A retired rule keeps its heading, with one line under it: `Superseded by C<n> (<date>)` or `Retired: <reason> (<date>)`. `CLAUDE.md` drops that rule's one-liner from "Hard rules" when this happens. This file never contradicts itself silently.
