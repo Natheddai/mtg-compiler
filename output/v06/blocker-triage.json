@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 176,
+  "cardsNotFullySupported": 175,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -128,7 +128,6 @@
         "Thorin, Mountain-king",
         "Thunderbreak Regent",
         "Vexing Puzzlebox",
-        "Vrondiss, Rage of Ancients",
         "Warchanter Skald",
         "Wrathful Red Dragon"
       ],
@@ -788,8 +787,7 @@
         "Path to Exile",
         "Sigarda's Aid",
         "Sword of the Animist",
-        "Taurean Mauler",
-        "Vrondiss, Rage of Ancients"
+        "Taurean Mauler"
       ],
       "cardsUnblocked": [],
       "id": "may-and-if-you-do",
@@ -3759,18 +3757,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever you roll one or more dice, target creature you control gets +N/+N and gains menace until end of turn."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
-        "trigger-events"
-      ],
-      "cards": [
-        "Vrondiss, Rage of Ancients"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever you roll one or more dice, you may have ~ deal N damage to itself."
     },
     {
       "capabilities": [

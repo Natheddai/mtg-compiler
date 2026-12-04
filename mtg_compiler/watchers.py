@@ -37,7 +37,7 @@ from pathlib import Path
 
 from . import plurals
 from .search import Refused
-from .version import ENGINE_VERSION
+from .version import ENGINE_VERSION, dsl_at_least
 
 _ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,9 +57,10 @@ _EFFECTS: list[tuple[str, str, str | None]] = [
     (rf"you lose {_N} life", "loseLife", "you"),
     (rf"each opponent loses {_N} life", "loseLife", "eachOpponent"),
     (rf"each player loses {_N} life", "loseLife", "eachPlayer"),
-    (rf"{_SELF} deals {_N} damage to (each opponent|each player|you)", "damage", None),
+    (rf"{_SELF} deals {_N} damage to (each opponent|each player|you|itself)", "damage", None),
 ]
-_DAMAGE_TO = {"each opponent": "eachOpponent", "each player": "eachPlayer", "you": "you"}
+# "itself" is the card (`self`), a triggered damage word since DSL 0.23 (engine 0.3.30, `triggerShapesSince`).
+_DAMAGE_TO = {"each opponent": "eachOpponent", "each player": "eachPlayer", "you": "you", "itself": "self"}
 
 
 @lru_cache(maxsize=1)
@@ -158,9 +159,12 @@ def source_refusal(sel: dict, many: bool, manifest: dict | None = None,
     return None
 
 
-def build_effect(body: str, manifest: dict | None = None) -> dict | Refused | None:
-    """The effect clause -> one effect node, a `Refused`, or None when unread."""
-    v06 = (manifest or _manifest())["v06"]
+def build_effect(body: str, manifest: dict | None = None, dsl: str | None = None) -> dict | Refused | None:
+    """The effect clause -> one effect node, a `Refused`, or None when unread. A word that joined a node's
+    `triggerShapes` list later (`triggerShapesSince["<node>.<word>"]`, 0.3.30) is refused before that DSL minor."""
+    man = manifest or _manifest()
+    v06 = man["v06"]
+    dsl = dsl or man["dsl"]
     shapes = v06.get("triggerShapes", {})
     for rx, node, who in _EFFECTS:
         m = re.fullmatch(rx, body, re.IGNORECASE)
@@ -179,8 +183,10 @@ def build_effect(body: str, manifest: dict | None = None) -> dict | Refused | No
             eff = {"node": node, "target": who, "amount": n}
         if n is None:
             return None
-        if who not in shapes.get(node, []):
-            return Refused("trigger_watcher_effect", f"{node} to {who!r}: not in the pinned manifest's triggerShapes")
+        since = v06.get("triggerShapesSince", {}).get(f"{node}.{who}")
+        if who not in shapes.get(node, []) or (since is not None and not dsl_at_least(dsl, since)):
+            return Refused("trigger_watcher_effect", f"{node} to {who!r}: not in the pinned manifest's triggerShapes"
+                                                     f" at DSL {dsl}")
         return eff
     return None
 

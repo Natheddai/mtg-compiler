@@ -19,8 +19,11 @@ sentence underneath is always read by the patterns that already exist (C8) and t
                  triggered, until the engine's O-31), and only after an `optional` effect (the constraint
                  `ifYouDidNeedsEarlierOptional` holds by construction). "If you don't" is not read.
 
-"you may" anywhere else (a spell clause, "you may cast ...", "you may pay {1}. When you do ...", "you may have ~ deal ...")
-is not stripped: the sentence stays unread unless a pattern reads the original wording.
+  "you may have": "<trigger>, you may have ~ deal N damage to itself" -> "<trigger>, ~ deals N damage to itself" with
+                 `optional` (ruling ee377f7 item 4); the only "have <X> <verb>" form read.
+
+"you may" anywhere else (a spell clause, "you may cast ...", "you may pay {1}. When you do ...", any other "you may have
+X do Y") is not stripped: the sentence stays unread unless a pattern reads the original wording.
 """
 
 from __future__ import annotations
@@ -41,6 +44,11 @@ _ACTIVATED_MAY = re.compile(r'^(?P<head>[^":]+): you may (?P<rest>.+)\Z', re.I |
 # this turn and only once each turn"), so dropping it would emit an ability with its restriction missing (C4).
 _TRIGGER_START = re.compile(r"(?:When|Whenever|At) ")
 IF_YOU_DO = re.compile(r"^If you do, (?P<rest>.+)\Z", re.I | re.S)
+# "you may have ~ deal N damage to itself" (ruling ee377f7 item 4, Vrondiss): the one "have <X> <verb>" form read, and
+# only in a trigger, behind "you may". It reads as "~ deals N damage to itself", a triggered `damage` on `self` (DSL 0.23).
+# Every other "you may have X do Y" is left as it is (residue).
+_HAVE_SELF_DAMAGE = re.compile(r"^have ~ deal (?P<n>\d+|one|two|three|four|five|six|seven|eight|nine|ten) damage to itself"
+                               r"(?P<end>\.?)\Z", re.I)
 
 
 def strip(sentence: str) -> list[tuple[str, bool]]:
@@ -59,6 +67,9 @@ def strip(sentence: str) -> list[tuple[str, bool]]:
             head = m.group("head")
             if sep == ": ":
                 return [(f"{head}: {rest[0].upper() + rest[1:]}", True)]
+            have = _HAVE_SELF_DAMAGE.match(rest)
+            if have:
+                return [(f"{head}, ~ deals {have.group('n')} damage to itself{have.group('end')}", True)]
             return [(f"{head}, {rest}", True), (f"{head}, you {rest}", True)]
     return [(s, False)] if word else []
 

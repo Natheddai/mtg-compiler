@@ -14,7 +14,8 @@ Three patterns read them (`patterns.py`); this module holds their grammar and ev
          (a single attacks / enters / dies / leaves event is read only with the pump: other patterns own the rest)
   effect: a fixed-amount clause of `watchers` (gain/lose life, draw, damage), a computed-amount clause of `amounts`
           (self triggers only: "its" there means the card itself, which a watched creature is not),
-          or "~ gets +N/+M until end of turn" (a pump on `self`).
+          or "~ gets +N/+M until end of turn" (a pump on `self`); since 0.3.30 also "roll a dN" (`dice.py`) and
+          "~ deals N damage to itself" (`watchers`, `triggerShapesSince`). `build_dice_trigger` is P060 (`dice.py`).
 
 Every word is read or nothing is built (C4). A sentence read in full that the pinned manifest cannot say is refused
 by name (`Refused`), never emitted with a part dropped:
@@ -35,7 +36,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from . import amounts, tokens, trigger_targets, watchers
+from . import amounts, dice, tokens, trigger_targets, watchers
 from .search import Refused
 from .version import ENGINE_VERSION
 
@@ -97,11 +98,15 @@ def build_pump(body: str, manifest: dict) -> dict | Refused | None:
             "duration": "untilEndOfTurn"}
 
 
-NEW_CLAUSE_NODES = frozenset({"pump", "createToken", "sacrifice", "attach"})
+# The clauses the last rulings add; "roll a d20" since 0.3.30 (ruling ee377f7, `dice.py`).
+NEW_CLAUSE_NODES = frozenset({"pump", "createToken", "sacrifice", "attach", "rollDice"})
 
 
 def _effect(body: str, manifest: dict, dsl: str, computed: bool, *, self_trigger: bool = False) -> dict | Refused | None:
-    eff = watchers.build_effect(body, manifest)
+    eff = watchers.build_effect(body, manifest, dsl)
+    if eff is not None:
+        return eff
+    eff = dice.build_roll(body, "triggered", manifest, dsl)
     if eff is not None:
         return eff
     eff = build_pump(body, manifest)
@@ -197,3 +202,20 @@ def build_watcher(m: re.Match, manifest: dict | None = None, dsl: str | None = N
     if refusal is not None:
         return refusal
     return {"kind": "triggered", "trigger": {"on": event, "source": sel}, "effects": [effect]}
+
+
+# ------------------------------------------------------------------------------------------------- dice
+def build_dice_trigger(m: re.Match, manifest: dict | None = None, dsl: str | None = None) -> dict | Refused | None:
+    """P060: "Whenever you roll | a player rolls one or more dice, <one effect>." (`dice.py`). The effect is one of the
+    fixed clauses (`watchers`, a token, "roll a dN", "~ deals N damage to itself"); no computed amount, because "the
+    result" is refused by name before any pattern runs (M16) and "its" has no object here."""
+    man = manifest or _manifest()
+    dsl = dsl or man["dsl"]
+    effect = _effect(m.group("body"), man, dsl, computed=False)
+    if effect is None or isinstance(effect, Refused):
+        return effect
+    who = m.group("who").lower()
+    refusal = dice.trigger_refusal(who, man, dsl)
+    if refusal is not None:
+        return refusal
+    return {"kind": "triggered", "trigger": {"on": "rollsDice", "scope": dice.roller(who)}, "effects": [effect]}

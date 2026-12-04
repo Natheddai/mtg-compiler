@@ -3814,15 +3814,28 @@
       "strippedCostText": []
     },
     "Vrondiss, Rage of Ancients": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.23",
+        "engine": "0.3.30",
+        "results": [
+          {
+            "card": "vrondiss_rage_of_ancients",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          },
+          {
+            "card": "vrondiss_rage_of_ancients::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Vrondiss, Rage of Ancients",
-      "residue": [
-        "Whenever you roll one or more dice, you may have ~ deal 1 damage to itself."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Vulshok Morningstar": {
@@ -4229,7 +4242,7 @@
       "total": 73
     },
     "vrondiss": {
-      "fullySupported": 16,
+      "fullySupported": 17,
       "names": [
         "Anger",
         "Arcane Signet",
