@@ -231,13 +231,25 @@ def _counted_amount(tail: str, amount: str, manifest: dict, dsl: str) -> dict | 
     if (each is None) == (total is None) or ("X" in amount) != bool(total) or (total and amount != "{X}"):
         return no("not 'for each <permanent>' or '{X} ..., where X is the total mana value of <permanents>'")
     phrase = (each or total).group("np")
+    kind = "per" if each else "totalManaValue"
+    sel = _count_selector(phrase, kind, manifest, dsl, plural=bool(total))
+    if isinstance(sel, Refused):
+        return sel
+    return {"mana": amount, "per": sel} if each else {"totalManaValue": sel}
+
+
+def _count_selector(phrase: str, kind: str, manifest: dict, dsl: str, *, plural: bool) -> dict | Refused:
+    """The permanents a cost modifier counts -> the `per` / `totalManaValue` selector, or a `cost_modifier_counted`
+    refusal. Shared by the counted tail above and by affinity (`build_affinity`)."""
+    def no(why: str) -> Refused:
+        return Refused("cost_modifier_counted", why)
+
     if re.search(r"\bhistoric\b", phrase, re.IGNORECASE):
         return no("historic is in v06.costModifier.notExpressible (700.6)")
-    kind = "per" if each else "totalManaValue"
     spec = manifest["v06"].get("costModifier", {})
     if kind not in manifest["costModifiers"].get("amountKinds", []) or "countFields" not in spec:
         return no(f"the pinned manifest does not count amount {kind}")
-    read = parse_permanents(phrase, manifest, plural=bool(total))
+    read = parse_permanents(phrase, manifest, plural=plural)
     if read is None:
         return no(f"unread count: {phrase}")
     sel, zoned = read
@@ -248,7 +260,31 @@ def _counted_amount(tail: str, amount: str, manifest: dict, dsl: str) -> dict | 
     for field in sorted(sel):
         if not _field_ok(field, "effectCount", set(spec["countFields"]), manifest, dsl):
             return no(f"{field}: not a count field in the pinned manifest")
-    return {"mana": amount, "per": sel} if each else {"totalManaValue": sel}
+    return sel
+
+
+AFFINITY_REGEX = r"^Affinity for (?!(?:[A-Za-z' -]* )?(?:you|your|opponents?|controls?|battlefield)\b)(?P<np>[A-Za-z' -]+)\.$"
+
+
+def build_affinity(m: re.Match, manifest: dict | None = None, dsl: str | None = None) -> dict | Refused | None:
+    """"Affinity for <permanents>." (CR 702.41) -> {"self": body}: the card's own `costModifier`, reduce by {1} for each
+    <permanent> you control (702.41a: "This spell costs {1} less to cast for each <permanent> you control"). The same
+    count as P053's "for each", so every gate is the one `_count_selector` applies, plus the card position
+    (`v06.selfCostModifier`). `<permanents>` is a plural noun phrase: "enchantments", "artifacts", "basic lands",
+    "Equipment". "Affinity for <permanents>" always counts the caster's own permanents, so the phrase is read as
+    "<permanents> you control" and anything that already names a controller is left unread (None)."""
+    man = manifest or _manifest()
+    dsl = dsl or man["dsl"]
+    phrase = m.group("np").strip()
+    if re.search(r"\b(?:you|opponents?|battlefield)\b", phrase, re.IGNORECASE):
+        return None
+    refusal = _shape_refusal(man, True, "reduce", None)
+    if refusal is not None:
+        return refusal
+    sel = _count_selector(f"{phrase} you control", "per", man, dsl, plural=True)
+    if isinstance(sel, Refused):
+        return sel
+    return {"self": {"direction": "reduce", "amount": {"mana": "{1}", "per": sel}}}
 
 
 _YOU_ACTIVATE = re.compile(r"(?:(?P<word>[a-z-]+) )?abilities you activate(?: that target (?P<target>.+))?",

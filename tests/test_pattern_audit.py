@@ -386,6 +386,14 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "During an opponent's turn, prevent all damage that would be dealt to ~.",
         "Prevent all combat damage that would be dealt this turn.",
     ],
+    "P063_affinity": [
+        # Not "affinity for <plural noun phrase>.": a controller already in the phrase, a keyword list, a number, a
+        # sentence that goes on, and the keyword's other forms (affinity for <named card> is not a thing here).
+        "Affinity for artifacts you control.",
+        "Affinity for artifacts, flying.",
+        "Affinity for 3 colors.",
+        "Affinity for artifacts. Draw a card.",
+    ],
 }
 
 

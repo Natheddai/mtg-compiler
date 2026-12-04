@@ -3101,13 +3101,11 @@
     "Sky-Blessed Samurai": {
       "checkerReport": null,
       "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerReason": "Unimplemented",
+      "compilerVerdict": "unsupported",
       "fullySupported": false,
       "name": "Sky-Blessed Samurai",
-      "residue": [
-        "Affinity for enchantments."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Skyship Stalker": {
@@ -3301,14 +3299,11 @@
     "Sunblade Samurai": {
       "checkerReport": null,
       "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerReason": "Unimplemented",
+      "compilerVerdict": "unsupported",
       "fullySupported": false,
       "name": "Sunblade Samurai",
-      "residue": [
-        "Channel — {2}, Discard this card: Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
-        "You gain 2 life."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Swiftfoot Boots": {

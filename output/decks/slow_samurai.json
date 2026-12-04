@@ -197,9 +197,9 @@
     {
       "name": "Sky-Blessed Samurai",
       "count": 1,
-      "status": "residue",
-      "blocker": "Affinity for enchantments.",
-      "refusal": null
+      "status": "compiler_unsupported",
+      "blocker": "Unimplemented",
+      "refusal": "Unimplemented"
     },
     {
       "name": "Sword of Vengeance",
@@ -381,9 +381,9 @@
     {
       "name": "Sunblade Samurai",
       "count": 1,
-      "status": "residue",
-      "blocker": "Channel — {2}, Discard this card: Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
-      "refusal": null
+      "status": "compiler_unsupported",
+      "blocker": "Unimplemented",
+      "refusal": "Unimplemented"
     },
     {
       "name": "Urza's Incubator",
