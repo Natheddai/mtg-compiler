@@ -21,3 +21,7 @@
 Left as is on purpose: "Never force-push `main`; never rewrite pushed history" (consistent with the new bullet), Perchance steps (real user task), `rulings/`, `reports/`, CHANGELOG (history). Searched `README.md`, `DESIGN_NOTE.md`, `docs/`, `HANDOFF.md`: no other live instruction says push to `main`, user relays/pastes rulings, or separate reviewer chat. HANDOFF line about the re-pin awaiting review was replaced.
 
 ## Gates
+- `python tools/docs_lint.py`: ok. `bash tools/prepush.sh`: all steps passed, 2054 passed (pytest), deck and corpus byte-stability checks included.
+- CI on the PR head: see the PR checks (Windows/Linux matrix per repo CI).
+- Deck line and corpus line: unchanged (no code changed).
+- Magic scenarios: none; nothing in play changed.
