@@ -1,6 +1,6 @@
 """The vendored engine card checker (R-5): `tools/engine-checkcard/`, a framework-dependent
 `dotnet publish` of the engine's own `src/MtgEngine.Tests` (SOURCE.txt), copied unchanged from
-`Natheddai/mtg-reviewer` `relay/engine-checkcard-0.3.31/`. Run it, never read or change it (CLAUDE.md).
+`Natheddai/mtg-reviewer` `relay/engine-checkcard-0.3.32/`. Run it, never read or change it (CLAUDE.md).
 
 This file only pins the vendored bytes against the engine's own SHA256SUMS (its own words: "SHA256SUMS
 is the engine's own"). Running the checker needs the .NET 8 runtime; `mtg_compiler.engine_checkcard`
@@ -52,11 +52,10 @@ def test_every_expected_checker_file_is_vendored():
     assert _EXPECTED_FILES <= present, f"missing: {_EXPECTED_FILES - present}"
 
 
-# The 0.3.30 pack's SHA256SUMS hashes the four binaries and no longer lists README.md (0.3.29 did); the README
-# is still vendored byte-exact from the relay, but nothing pins its hash any more. Reported to the engine as a
-# finding in reports/, never patched here.
+# Since 0.3.32 the pack's SHA256SUMS lists README.md again, next to the four binaries (0.3.30 and 0.3.31 hashed
+# only the binaries: reported then). SOURCE.txt and SHA256SUMS itself stay unhashed relay metadata.
 _HASHED_FILES = {"MtgEngine.Tests.deps.json", "MtgEngine.Tests.dll", "MtgEngine.Tests.runtimeconfig.json",
-                 "MtgEngine.dll"}
+                 "MtgEngine.dll", "README.md"}
 
 
 def test_sha256sums_covers_every_file_except_its_own_metadata():
@@ -66,8 +65,8 @@ def test_sha256sums_covers_every_file_except_its_own_metadata():
 
 def test_source_names_the_engine_commit_and_pin():
     source = (CHECKER_DIR / "SOURCE.txt").read_text(encoding="utf-8")
-    assert "engine-checkcard-0.3.31" in source
-    assert "b5ef9a4" in source  # the engine code commit this re-pin names
+    assert "engine-checkcard-0.3.32" in source
+    assert "22062bd" in source  # the engine code commit this re-pin names
 
 
 def test_checker_runs_and_exits_cleanly_on_an_empty_card_list():
