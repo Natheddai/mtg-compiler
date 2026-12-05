@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run on the committed tree before every push:   bash tools/prepush.sh && git push origin HEAD:main
+# Run on the committed tree before every push:   bash tools/prepush.sh && git push -u origin HEAD:<branch>
 # Stops at the first failing step and exits non-zero (ruling 2026-11-27-2b10b4d item 3).
 # Mirrors the `test` and `corpus-line` jobs in .github/workflows/ci.yml, plus docs-lint. Needs the .NET 8 runtime.
 set -euo pipefail
