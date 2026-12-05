@@ -78,3 +78,5 @@ Working rules a future slice must obey when touching any recogniser, ranking or 
   the stamp the pipeline compiles at, and `schema_version_for` derives a stamp from
   a loaded schema's `$id` (C6).
 - `draft_patterns.py`: stays parked under C7.
+
+**A free win is checked on the whole card (ruling b9fede7 item 3).** A `compiler-only` claim of the form "would unblock card X" is judged on the whole card, not only its witness phrase. Every sentence of the card is already a classified blocker (`build_triage`); `blocker_triage.check_free_wins` adds the type line: every card the triage lists under "all blockers compiler-only" must load as a card with only its type line (front face; a creature gets a 1/1 body) through the manifest oracle, or the tool fails by name. A card without an oracle entry is refused, not assumed (C4). It would have caught Sky-Blessed and Sunblade Samurai (two types, the engine's `multi-type`).
