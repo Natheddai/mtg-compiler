@@ -1,0 +1,45 @@
+name: main-guard
+# Emulated branch protection (2026-12-05). These repos are private on a free GitHub plan, so GitHub
+# itself does not protect main. This check goes red on any push to main whose head is not the merge
+# commit of a merged pull request (a direct push, or a force-push). The repo's normal tests run on the
+# same push in their own existing jobs (ci.yml); together they are the evidence for a commit on main.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  merged-via-pr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: The pushed head is the merge commit of a merged pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          BEFORE: ${{ github.event.before }}
+          FORCED: ${{ github.event.forced }}
+          DELETED: ${{ github.event.deleted }}
+        run: |
+          set -euo pipefail
+          if [ "$DELETED" = "true" ]; then echo "::error::main was deleted"; exit 1; fi
+          if [ "$FORCED" = "true" ]; then echo "::error::force-push to main ($BEFORE -> $SHA): history was rewritten"; exit 1; fi
+          sel='[.[] | select(.merged_at != null and .merge_commit_sha == $sha and .base.ref == "main") | .number] | first // empty'
+          for attempt in 1 2 3 4 5 6; do
+            pr=$(gh api "repos/$REPO/commits/$SHA/pulls" | jq -r --arg sha "$SHA" "$sel")
+            if [ -z "$pr" ]; then
+              pr=$(gh api "repos/$REPO/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=50" | jq -r --arg sha "$SHA" "$sel")
+            fi
+            if [ -n "$pr" ]; then
+              echo "ok: $SHA is the merge commit of pull request #$pr"
+              echo "main-guard: \`$SHA\` arrived through merged pull request #$pr" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$SHA did not arrive through a merged pull request (direct push to main)"
+          echo "main-guard: **RED** \`$SHA\` is not the merge commit of any merged pull request" >> "$GITHUB_STEP_SUMMARY"
+          exit 1

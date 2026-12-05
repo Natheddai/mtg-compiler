@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *main*)",
+      "Bash(git -C * push *main*)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git -C * push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(git -C * push *-f *)",
+      "Bash(git push *+*)",
+      "Bash(git push *--delete*)",
+      "Bash(git push -d *)",
+      "Bash(git push * -d *)",
+      "Bash(git push * :*)",
+      "Bash(git -C * push *--delete*)",
+      "Bash(git push *--mirror*)",
+      "Bash(git push *--prune*)",
+      "Bash(git reset --hard origin/main*)",
+      "Bash(git -C * reset --hard origin/main*)",
+      "Bash(git branch -D main*)",
+      "Bash(git branch -d main*)",
+      "Bash(gh api *refs/heads/main*)",
+      "Bash(gh api *DELETE*git/refs*)"
+    ]
+  }
+}
