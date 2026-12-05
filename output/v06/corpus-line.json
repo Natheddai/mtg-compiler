@@ -10,13 +10,13 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "9216a5b6dd563ae49e6593eb12f5ee18835adc7d9c5bca1f217c9c341b46510c"
+      "sha256": "a786bbbdf17bf9aa12205bd61a048ad5ceb2774e1c02b14e71b2bcde4568876b"
     },
     "dsl": "0.24",
-    "engineVersion": "0.3.31",
+    "engineVersion": "0.3.32",
     "manifest": {
-      "file": "capabilities-0.3.31.json",
-      "sha256": "91122cce8ddd00204f9439b4dfac504ba83d79e8ec6aaa0edc8a240f90feefbf"
+      "file": "capabilities-0.3.32.json",
+      "sha256": "5f3f58500920c0cbd09cd31ee2a07eaf473a56cce13143f2f0b75c384cf1019e"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",

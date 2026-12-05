@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from blocker_triage import (TriageError, build_triage, check_capabilities, load_inputs,  # noqa: E402
+from blocker_triage import (TriageError, build_triage, check_capabilities, check_free_wins, load_inputs,  # noqa: E402
+                            load_oracle,
                             normalize_phrase, render_md, triage_json)
 
 REPORT, TRIAGE, MANIFEST, SCHEMA, README = load_inputs(ROOT)
@@ -145,3 +146,38 @@ def test_an_unimplemented_entry_condition_is_not_accepted_as_compiler_only():
            "phrases": {}}
     with pytest.raises(TriageError, match="rejected.*condition 'opponents' is not in entryReplacements"):
         check_capabilities(bad, MANIFEST, SCHEMA, README)
+
+
+# Ruling 2026-12-05-b9fede7 item 3: a free win ("would unblock card X") is checked on the whole card, not only
+# its witness phrase. The miss it guards: Sky-Blessed and Sunblade Samurai are Enchantment Creatures, and the
+# manifest loads one card type only (engine `multi-type`).
+def _free_win(name: str) -> dict:
+    return {"allBlockersCompilerOnly": [{"card": name, "groups": ["x"], "capabilities": ["only"]}]}
+
+
+def test_a_free_win_whose_type_line_does_not_load_fails_loudly():
+    oracle = {"Sky-Blessed Samurai": {"name": "Sky-Blessed Samurai",
+                                      "type_line": "Enchantment Creature — Human Samurai"}}
+    with pytest.raises(TriageError, match="Sky-Blessed Samurai: free win claimed, but its type line"):
+        check_free_wins(_free_win("Sky-Blessed Samurai"), oracle, MANIFEST, SCHEMA)
+
+
+def test_a_free_win_with_one_loadable_type_passes():
+    oracle = {"One-Type Samurai": {"name": "One-Type Samurai", "type_line": "Creature — Human Samurai"}}
+    check_free_wins(_free_win("One-Type Samurai"), oracle, MANIFEST, SCHEMA)
+
+
+def test_a_free_win_with_no_oracle_entry_fails_loudly():
+    with pytest.raises(TriageError, match="no oracle entry"):
+        check_free_wins(_free_win("Nowhere"), {}, MANIFEST, SCHEMA)
+
+
+def test_the_two_samurai_from_the_deck_oracle_would_have_been_caught():
+    oracle = load_oracle(ROOT)
+    for name in ("Sky-Blessed Samurai", "Sunblade Samurai"):
+        with pytest.raises(TriageError, match="does not load"):
+            check_free_wins(_free_win(name), oracle, MANIFEST, SCHEMA)
+
+
+def test_committed_free_wins_pass_the_whole_card_check():
+    check_free_wins(build_triage(REPORT, TRIAGE), load_oracle(ROOT), MANIFEST, SCHEMA)

@@ -1,1 +1,1 @@
-engine dist/engine-checkcard-0.3.31/ at eb69afd (built from the code of b5ef9a4; engine 0.3.31, DSL v0.24), copied byte-for-byte; reviewer checked SHA256SUMS and the code tree (git diff --name-only b5ef9a4 6f933d8 touches only dist/, reports/, HANDOFF.md)
+engine dist/engine-checkcard-0.3.32/ at 5c56424 (built from the code of 22062bd; engine 0.3.32, PlayerApi 1.0.0), copied byte-for-byte; reviewer checked SHA256SUMS (every file, README.md included) and that dc1d3cf adds only dist/ to 22062bd

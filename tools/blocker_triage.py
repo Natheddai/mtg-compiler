@@ -6,7 +6,9 @@ Reads the committed ``output/v06/deck-report.json`` and the hand-classified
 ``data/blocker_triage.json``. The classification is judgement, so this tool refuses to guess (C4): an
 unclassified blocker or a stale entry is an error. Every compiler-only capability must carry a witness
 card that is schema-valid and accepted by the compiler's ``ManifestOracle``, plus manifest paths and a
-``COMPILER_README.md`` section that exist. A proposed node shape is a note for the engine, never a
+``COMPILER_README.md`` section that exist. A card the triage calls a free win (every blocker compiler-only) is
+checked on the whole card, not only its witness phrases: its type line must load on its own (ruling
+2026-12-05-b9fede7 item 3; the miss was two Enchantment Creatures). A proposed node shape is a note for the engine, never a
 schema change (C2). An "engine gap" label is not machine-proved.
 
     python tools/blocker_triage.py      # -> output/v06/blocker-triage.md + .json
@@ -22,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from mtg_compiler.normalize import parse_type_line  # noqa: E402
 from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION, manifest_dsl  # noqa: E402
 
@@ -148,6 +151,40 @@ def _cell(text: str) -> str:
     return text.replace("|", "\\|")
 
 
+def type_line_probe(name: str, type_line: str) -> dict:
+    """A card with nothing but the given type line (and a 1/1 body if it is a creature)."""
+    supertypes, types, subtypes = parse_type_line(type_line)
+    card = {"id": "probe", "name": name, "oracleId": "probe", "manaCost": "{0}", "types": types}
+    if supertypes:
+        card["supertypes"] = supertypes
+    if subtypes:
+        card["subtypes"] = subtypes
+    if "Creature" in types:
+        card["power"], card["toughness"] = 1, 1
+    return card
+
+
+def check_free_wins(out: dict, oracle_by_name: dict, manifest: dict, schema: dict) -> None:
+    """Every claimed free win (a card whose blockers are all compiler-only) is checked on the whole card:
+    its blocker sentences are all classified already (build_triage), and its type line must load on its own
+    (ruling 2026-12-05-b9fede7 item 3). A card with no oracle entry is refused, never assumed (C4). A
+    multi-face card's type line is its front face's (the only face compiled on its own; Adventure halves
+    are judged with the whole card by the deck report)."""
+    oracle = ManifestOracle(manifest)
+    for row in out["allBlockersCompilerOnly"]:
+        scry = oracle_by_name.get(row["card"])
+        if scry is None:
+            raise TriageError(f"{row['card']}: free win claimed, but the card has no oracle entry to check")
+        faces = scry.get("card_faces") or [scry]
+        type_line = faces[0].get("type_line") or scry.get("type_line", "")
+        schema_valid, verdicts = schema_first_verdicts(
+            oracle, {"schemaVersion": STAMP, "cards": [type_line_probe(row["card"], type_line)]}, schema)
+        if not (schema_valid and verdicts[0].supported):
+            why = "; ".join((verdicts[0].cause or "schema", *verdicts[0].details))
+            raise TriageError(f"{row['card']}: free win claimed, but its type line {type_line!r} "
+                              f"does not load ({why})")
+
+
 def render_md(out: dict, triage: dict) -> str:
     caps = triage["capabilities"]
     lines = ["# Blocker triage", "",
@@ -181,6 +218,18 @@ def render_md(out: dict, triage: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+ORACLE_FILES = ("data/oracle/corpus-oracle.json", "data/oracle/slow-samurai-oracle.json")  # deck_report's default
+
+
+def load_oracle(root: Path = ROOT) -> dict:
+    by_name: dict = {}
+    for rel in ORACLE_FILES:
+        doc = json.loads((root / rel).read_text(encoding="utf-8"))
+        for c in (doc.get("data", doc) if isinstance(doc, dict) else doc):
+            by_name.setdefault(c.get("name", ""), c)
+    return by_name
+
+
 def load_inputs(root: Path = ROOT):
     def read(p):
         return json.loads((root / p).read_text(encoding="utf-8"))
@@ -193,6 +242,7 @@ def main() -> int:
     report, triage, manifest, schema, readme = load_inputs()
     check_capabilities(triage, manifest, schema, readme)
     out = build_triage(report, triage)
+    check_free_wins(out, load_oracle(), manifest, schema)
     (ROOT / "output/v06/blocker-triage.json").write_text(triage_json(out), encoding="utf-8")
     (ROOT / "output/v06/blocker-triage.md").write_text(render_md(out, triage), encoding="utf-8")
     return 0

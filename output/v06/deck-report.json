@@ -16,7 +16,7 @@
     "Aerial Responder": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "aerial_responder",
@@ -97,7 +97,7 @@
     "Araba Mothrider": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "araba_mothrider",
@@ -117,7 +117,7 @@
     "Arcane Encyclopedia": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "arcane_encyclopedia",
@@ -137,7 +137,7 @@
     "Arcane Signet": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "arcane_signet",
@@ -183,7 +183,7 @@
     "Arid Mesa": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "arid_mesa",
@@ -310,7 +310,7 @@
     "Basilisk Collar": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "basilisk_collar",
@@ -429,7 +429,7 @@
     "Bofur, Reliable Guardian // Concerted Care": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "bofur_reliable_guardian",
@@ -658,7 +658,7 @@
     "Cinder Glade": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "cinder_glade",
@@ -680,7 +680,7 @@
     "Clifftop Retreat": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "clifftop_retreat",
@@ -724,7 +724,7 @@
     "Command Tower": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "command_tower",
@@ -757,7 +757,7 @@
     "Commander's Sphere": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "commander_s_sphere",
@@ -833,7 +833,7 @@
     "Cultivate": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "cultivate",
@@ -866,7 +866,7 @@
     "Darksteel Plate": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "darksteel_plate",
@@ -900,7 +900,7 @@
     "Defense Grid": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "defense_grid",
@@ -948,7 +948,7 @@
     "Devoted Retainer": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "devoted_retainer",
@@ -1035,7 +1035,7 @@
     "Dragonlord's Servant": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "dragonlord_s_servant",
@@ -1067,7 +1067,7 @@
     "Dragonspeaker Shaman": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "dragonspeaker_shaman",
@@ -1137,7 +1137,7 @@
     "Dwarven Mauler": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "dwarven_mauler",
@@ -1172,7 +1172,7 @@
     "Dwarven Provisioner": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "dwarven_provisioner",
@@ -1192,7 +1192,7 @@
     "Dwarven Recruiter": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "dwarven_recruiter",
@@ -1239,7 +1239,7 @@
     "Dáin of the Ancient Halls": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "dain_of_the_ancient_halls",
@@ -1461,7 +1461,7 @@
     "Fireshrieker": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "fireshrieker",
@@ -1509,7 +1509,7 @@
     "Frodo, Determined Hero": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "frodo_determined_hero",
@@ -1688,7 +1688,7 @@
     "Glóin the Mighty // Easy Pickings": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "gloin_the_mighty",
@@ -1722,7 +1722,7 @@
     "Goblin Anarchomancer": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "goblin_anarchomancer",
@@ -1889,7 +1889,7 @@
     "Hedron Archive": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "hedron_archive",
@@ -2025,7 +2025,7 @@
     "Inner-Chamber Guard": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "inner_chamber_guard",
@@ -2107,7 +2107,7 @@
     "Kitsune Blademaster": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "kitsune_blademaster",
@@ -2220,7 +2220,7 @@
     "Konda, Lord of Eiganjo": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "konda_lord_of_eiganjo",
@@ -2240,7 +2240,7 @@
     "Kor Halberd": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "kor_halberd",
@@ -2328,7 +2328,7 @@
     "Loxodon Warhammer": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "loxodon_warhammer",
@@ -2439,7 +2439,7 @@
     "Mossfire Valley": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "mossfire_valley",
@@ -2472,7 +2472,7 @@
     "Mothrider Samurai": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "mothrider_samurai",
@@ -2594,7 +2594,7 @@
     "Open the Armory": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "open_the_armory",
@@ -2718,7 +2718,7 @@
     "Pearl Medallion": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "pearl_medallion",
@@ -2738,7 +2738,7 @@
     "Plateau": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "plateau",
@@ -2799,7 +2799,7 @@
     "Radiant Summit": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "radiant_summit",
@@ -2821,7 +2821,7 @@
     "Rampant Growth": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "rampant_growth",
@@ -2931,7 +2931,7 @@
     "Samurai Enforcers": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "samurai_enforcers",
@@ -3081,7 +3081,7 @@
     "Silverstorm Samurai": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "silverstorm_samurai",
@@ -3111,7 +3111,7 @@
     "Skyship Stalker": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "skyship_stalker",
@@ -3131,7 +3131,7 @@
     "Sol Ring": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "sol_ring",
@@ -3199,7 +3199,7 @@
     "Steelshaper's Gift": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "steelshaper_s_gift",
@@ -3309,7 +3309,7 @@
     "Swiftfoot Boots": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "swiftfoot_boots",
@@ -3347,7 +3347,7 @@
     "Sword of Vengeance": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "sword_of_vengeance",
@@ -3391,7 +3391,7 @@
     "Sylvan Tutor": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "sylvan_tutor",
@@ -3460,7 +3460,7 @@
     "The Autonomous Furnace": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "the_autonomous_furnace",
@@ -3497,7 +3497,7 @@
     "The Hunter Maze": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "the_hunter_maze",
@@ -3716,7 +3716,7 @@
     "Twinscroll Shaman": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "twinscroll_shaman",
@@ -3819,7 +3819,7 @@
     "Vrondiss, Rage of Ancients": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "vrondiss_rage_of_ancients",
@@ -3844,7 +3844,7 @@
     "Vulshok Morningstar": {
       "checkerReport": {
         "dsl": "0.24",
-        "engine": "0.3.31",
+        "engine": "0.3.32",
         "results": [
           {
             "card": "vulshok_morningstar",
@@ -4329,5 +4329,5 @@
     }
   },
   "dsl": "0.24",
-  "engineVersion": "0.3.31"
+  "engineVersion": "0.3.32"
 }
