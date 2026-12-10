@@ -2,7 +2,8 @@
 2026-11-27-4537aa8, item 1; universe corrected by ruling COMPILER-2026-11-27-b0e43da item 3a).
 
 Universe: entries of the vendored Scryfall "Oracle Cards" file (``data/oracle/``, the user's own fetch,
-C1) with ``legalities.commander == "legal"``. There is no ``games`` filter: ``games`` describes the one
+C1) with ``legalities.commander == "legal"``, minus the Un-set ban (``mtg_compiler.card_pool``, ruling
+COMPILER-2026-12-10-unset-ban: every ``set_type == "funny"`` card except 33 named ones). There is no ``games`` filter: ``games`` describes the one
 printing Scryfall chose for the entry, so a paper card whose chosen printing is digital-only (Plateau,
 Sylvan Tutor) would be dropped. Every card is judged by
 ``deck_report.judge_card``: compiled, judged by ``ManifestOracle`` and, only when the compiler calls it
@@ -37,6 +38,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from deck_report import ORACLE_STAMP, compile_card, judge_card  # noqa: E402
+from mtg_compiler.card_pool import in_card_pool  # noqa: E402
 from mtg_compiler.corpus import nfc, template_of  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.engine_checkcard import checker_available  # noqa: E402
@@ -55,7 +57,8 @@ def read_oracle(path: Path) -> list[dict]:
 
 
 def universe_of(entries: list[dict]) -> list[dict]:
-    return [c for c in entries if c.get("legalities", {}).get("commander") == "legal"]
+    """Commander-legal and in the card pool (Un-set ban, ruling COMPILER-2026-12-10-unset-ban)."""
+    return [c for c in entries if c.get("legalities", {}).get("commander") == "legal" and in_card_pool(c)]
 
 
 def deck_names(decks_dir: Path) -> list[str]:
@@ -190,7 +193,7 @@ def render_md(s: dict) -> str:
 
 def build(jobs: int) -> tuple[dict, dict[str, dict]]:
     if not checker_available():
-        raise SystemExit("corpus_line: engine checker unavailable (needs the .NET 8 runtime)")
+        raise SystemExit("corpus_line: engine checker unavailable (needs the .NET 10 runtime)")
     entries = read_oracle(ORACLE_FILE)
     universe = universe_of(entries)
     decks = {k: deck_names(d) for k, d in DECK_DIRS.items()}

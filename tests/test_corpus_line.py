@@ -34,9 +34,9 @@ def test_vendored_oracle_file_matches_the_relayed_hash():
 def test_universe_is_every_commander_legal_entry(entries):
     """Ruling b0e43da 3a: no `games` filter. `games` describes one printing, so it dropped 1,046 entries."""
     universe = cl.universe_of(entries)
-    assert len(universe) == len({c["name"] for c in universe}) == 32643
+    assert len(universe) == len({c["name"] for c in universe}) == 32502   # 32643 legal - 141 Un-set ban
     assert all(c["legalities"]["commander"] == "legal" for c in universe)
-    assert sum("paper" not in c["games"] for c in universe) == 1046     # kept now
+    assert sum("paper" not in c["games"] for c in universe) == 1045     # kept now (1046 before the Un-set ban took one)
     assert {"Plateau", "Sylvan Tutor"} <= {c["name"] for c in universe}
 
 

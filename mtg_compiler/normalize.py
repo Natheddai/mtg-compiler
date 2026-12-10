@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import re
 
+from .card_pool import unset_ban_reason
+
 REMINDER_RE = re.compile(r"\([^()]*\)")
 
 EXCLUDED_LAYOUTS = {
@@ -20,7 +22,7 @@ EXCLUDED_LAYOUTS = {
     "token_creature",
 }
 
-EXCLUDED_SET_TYPES = {"funny", "memorabilia"}
+EXCLUDED_SET_TYPES = {"memorabilia"}  # "funny" is the Un-set ban, `card_pool.unset_ban_reason`
 
 SUPERTYPES = {"Basic", "Legendary", "Snow", "World"}
 KNOWN_TYPES = {
@@ -207,8 +209,9 @@ def is_playable(scry: dict) -> tuple[bool, str]:
     set_type = str(scry.get("set_type", "")).lower()
     if set_type in EXCLUDED_SET_TYPES:
         return False, f"excluded set_type '{set_type}'"
-    if str(scry.get("set", "")).lower() in {"ugl", "unh", "ust", "und", "unf"}:
-        return False, f"excluded un-set '{scry.get('set')}'"
+    unset = unset_ban_reason(scry)  # ruling COMPILER-2026-12-10-unset-ban: one filter, 33 named exceptions
+    if unset:
+        return False, unset
     if scry.get("object") == "token":
         return False, "excluded token object"
     if scry.get("card_faces") and layout in EXCLUDED_LAYOUTS:
