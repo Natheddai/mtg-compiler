@@ -4,7 +4,7 @@
     "checker-unsupported": 0,
     "compiler-unsupported": 85,
     "fully-supported": 1766,
-    "residue": 30792
+    "residue": 30651
   },
   "checkerRejections": [],
   "inputs": {
@@ -30,7 +30,7 @@
   "line": {
     "all": [
       1766,
-      32643
+      32502
     ],
     "own": [
       60,
@@ -43,11 +43,11 @@
   },
   "topResidue": [
     {
-      "cards": 877,
+      "cards": 876,
       "phrase": "enchant creature"
     },
     {
-      "cards": 393,
+      "cards": 390,
       "phrase": "activate only as a sorcery"
     },
     {
@@ -63,11 +63,11 @@
       "phrase": "cycling {M}"
     },
     {
-      "cards": 175,
+      "cards": 174,
       "phrase": "crew N"
     },
     {
-      "cards": 174,
+      "cards": 173,
       "phrase": "{T}: add one mana of any color"
     },
     {
