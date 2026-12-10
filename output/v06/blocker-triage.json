@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 225,
+  "cardsNotFullySupported": 220,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -114,38 +114,6 @@
     },
     {
       "cardsBlocked": [
-        "Ancestral Katana",
-        "Celestial Armor",
-        "Dáin Ironfoot",
-        "Embercleave",
-        "Forebear's Blade",
-        "Hammer of Nazahn",
-        "Hero's Blade",
-        "Maul of the Skyclaves",
-        "Mithril Coat",
-        "Sigarda's Aid",
-        "Silver Shroud Costume",
-        "Thorin, Mountain-king"
-      ],
-      "cardsUnblocked": [
-        "Embercleave",
-        "Forebear's Blade",
-        "Maul of the Skyclaves",
-        "Mithril Coat"
-      ],
-      "id": "trigger-attach",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "attach"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "attach as a triggered effect"
-    },
-    {
-      "cardsBlocked": [
         "Barbarian Class",
         "Bifur, Melodic Rider",
         "Bilbo's Ring",
@@ -225,6 +193,42 @@
         "static": "ruleChange"
       },
       "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
+    },
+    {
+      "cardsBlocked": [
+        "Arena of Glory",
+        "Atarka, World Render",
+        "Barbarian Class",
+        "Cadric, Soul Kindler",
+        "Carnelian Orb of Dragonkind",
+        "Celestial Armor",
+        "Dragon Tempest",
+        "Dáin Ironfoot",
+        "Eiganjo Exemplar",
+        "Helm of the Host",
+        "Klauth, Unrivaled Ancient",
+        "Nagao, Bound by Honor",
+        "Reyav, Master Smith",
+        "Savage Ventmaw",
+        "Selfless Samurai",
+        "Silver Shroud Costume"
+      ],
+      "cardsUnblocked": [
+        "Atarka, World Render",
+        "Celestial Armor",
+        "Nagao, Bound by Honor"
+      ],
+      "id": "trigger-grant",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "temporary keyword or pump granted by a trigger"
     },
     {
       "cardsBlocked": [
@@ -312,41 +316,6 @@
     },
     {
       "cardsBlocked": [
-        "Arena of Glory",
-        "Atarka, World Render",
-        "Barbarian Class",
-        "Cadric, Soul Kindler",
-        "Carnelian Orb of Dragonkind",
-        "Celestial Armor",
-        "Dragon Tempest",
-        "Dáin Ironfoot",
-        "Eiganjo Exemplar",
-        "Helm of the Host",
-        "Klauth, Unrivaled Ancient",
-        "Nagao, Bound by Honor",
-        "Reyav, Master Smith",
-        "Savage Ventmaw",
-        "Selfless Samurai",
-        "Silver Shroud Costume"
-      ],
-      "cardsUnblocked": [
-        "Atarka, World Render",
-        "Nagao, Bound by Honor"
-      ],
-      "id": "trigger-grant",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "temporary keyword or pump granted by a trigger"
-    },
-    {
-      "cardsBlocked": [
         "Auron, Venerated Guardian",
         "Banishing Light",
         "Buried Ruin",
@@ -413,38 +382,6 @@
         "kind": "triggered"
       },
       "title": "addCounters as a triggered effect, including on a group or other counter kinds"
-    },
-    {
-      "cardsBlocked": [
-        "Blacksmith's Skill",
-        "Brave the Elements",
-        "Call to Glory",
-        "Dawn's Truce",
-        "Feat of Resistance",
-        "Flawless Maneuver",
-        "Heroic Intervention",
-        "Loran's Escape",
-        "Rile",
-        "Tyvar's Stand",
-        "Umezawa's Jitte",
-        "Withstand Death",
-        "You Look Upon the Tarrasque"
-      ],
-      "cardsUnblocked": [
-        "Heroic Intervention",
-        "Withstand Death"
-      ],
-      "id": "spell-continuous",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword|pump"
-          }
-        ],
-        "kind": "spell"
-      },
-      "title": "spell effects that grant keywords or pump until end of turn"
     },
     {
       "cardsBlocked": [
@@ -642,6 +579,36 @@
         }
       },
       "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
+    },
+    {
+      "cardsBlocked": [
+        "Blacksmith's Skill",
+        "Brave the Elements",
+        "Call to Glory",
+        "Dawn's Truce",
+        "Feat of Resistance",
+        "Flawless Maneuver",
+        "Heroic Intervention",
+        "Loran's Escape",
+        "Rile",
+        "Tyvar's Stand",
+        "Umezawa's Jitte",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [
+        "Heroic Intervention"
+      ],
+      "id": "spell-continuous",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword|pump"
+          }
+        ],
+        "kind": "spell"
+      },
+      "title": "spell effects that grant keywords or pump until end of turn"
     },
     {
       "cardsBlocked": [
@@ -1184,6 +1151,27 @@
     },
     {
       "cardsBlocked": [
+        "Ancestral Katana",
+        "Dáin Ironfoot",
+        "Hammer of Nazahn",
+        "Hero's Blade",
+        "Sigarda's Aid",
+        "Thorin, Mountain-king"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-attach",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "attach"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "attach as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
         "Klauth's Will",
         "Outpost Siege",
         "Return to Nature",
@@ -1492,7 +1480,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.33",
+  "engineVersion": "0.3.35",
   "groups": [
     {
       "capabilities": [
@@ -3728,17 +3716,6 @@
         "spell-continuous"
       ],
       "cards": [
-        "Withstand Death"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "target creature gains indestructible until end of turn."
-    },
-    {
-      "capabilities": [
-        "spell-continuous"
-      ],
-      "cards": [
         "Umezawa's Jitte"
       ],
       "class": "engine-gap",
@@ -4134,31 +4111,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "when ~ enters, attach any number of target equipment you control to target creature you control."
-    },
-    {
-      "capabilities": [
-        "trigger-attach"
-      ],
-      "cards": [
-        "Celestial Armor",
-        "Embercleave",
-        "Maul of the Skyclaves",
-        "Silver Shroud Costume"
-      ],
-      "class": "engine-gap",
-      "count": 4,
-      "phrase": "when ~ enters, attach it to target creature you control."
-    },
-    {
-      "capabilities": [
-        "trigger-attach"
-      ],
-      "cards": [
-        "Mithril Coat"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, attach it to target legendary creature you control."
     },
     {
       "capabilities": [
@@ -4865,17 +4817,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever equipped creature deals combat damage, roll a d12."
-    },
-    {
-      "capabilities": [
-        "trigger-attach"
-      ],
-      "cards": [
-        "Forebear's Blade"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature dies, attach ~ to target creature you control."
     },
     {
       "capabilities": [
@@ -6117,6 +6058,11 @@
     },
     {
       "alsoNeedsCompilerWork": false,
+      "card": "Celestial Armor",
+      "gap": "trigger-grant"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
       "card": "Champion's Helm",
       "gap": "static-conditional"
     },
@@ -6147,11 +6093,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Embercleave",
-      "gap": "trigger-attach"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Erebor Flamesmith",
       "gap": "trigger-events"
     },
@@ -6159,11 +6100,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Exotic Orchard",
       "gap": "mana-restricted"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Forebear's Blade",
-      "gap": "trigger-attach"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6247,18 +6183,8 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Maul of the Skyclaves",
-      "gap": "trigger-attach"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Mirror Shield",
       "gap": "granted-abilities"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Mithril Coat",
-      "gap": "trigger-attach"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6379,11 +6305,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Whispersilk Cloak",
       "gap": "keywords-new"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Withstand Death",
-      "gap": "spell-continuous"
     },
     {
       "alsoNeedsCompilerWork": false,

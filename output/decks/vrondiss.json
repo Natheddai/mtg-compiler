@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.33",
+  "engine": "0.3.35",
   "dsl": "0.24",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
@@ -287,9 +287,7 @@
     {
       "name": "Mithril Coat",
       "count": 1,
-      "status": "residue",
-      "blocker": "When ~ enters, attach it to target legendary creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Mossfire Valley",
@@ -498,9 +496,7 @@
     {
       "name": "Withstand Death",
       "count": 1,
-      "status": "residue",
-      "blocker": "Target creature gains indestructible until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Wrathful Red Dragon",
@@ -838,6 +834,76 @@
               "G"
             ]
           }
+        }
+      ]
+    },
+    {
+      "id": "mithril_coat",
+      "oracleId": "3dc364f3-3094-4660-80ca-9418588c7fde",
+      "name": "Mithril Coat",
+      "manaCost": "{3}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Flash\nIndestructible\nWhen Mithril Coat enters, attach it to target legendary creature you control.\nEquipped creature has indestructible.\nEquip {3}",
+      "keywords": [
+        "flash",
+        "indestructible"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "self": true
+              },
+              "to": {
+                "of": "permanent",
+                "controller": "you",
+                "supertypes": [
+                  "Legendary"
+                ],
+                "types": [
+                  "Creature"
+                ],
+                "mode": "target"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "indestructible"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
         }
       ]
     },
@@ -1369,6 +1435,38 @@
           ]
         }
       ]
+    },
+    {
+      "id": "withstand_death",
+      "oracleId": "c462adf3-4ade-4b90-bdec-7247b080471f",
+      "name": "Withstand Death",
+      "manaCost": "{G}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "text": "Target creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it. If its toughness is 0 or less, it still dies.)",
+      "spell": {
+        "targets": "targetCreature",
+        "effects": [
+          {
+            "node": "grantKeyword",
+            "keywords": [
+              "indestructible"
+            ],
+            "duration": "untilEndOfTurn",
+            "target": {
+              "mode": "target",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            }
+          }
+        ]
+      }
     }
   ]
 }

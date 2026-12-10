@@ -14,8 +14,8 @@ permanent, `mode` target and `controller` you, and only the fields the manifest 
 "it" is read as the card only after a self trigger (the caller passes `it_ok`). Refused by name, never emitted with a part
 dropped: `trigger_attach` (the manifest has no triggered `attach` at this DSL, or no `self` word for it),
 `trigger_attach_target` (a selector field the manifest's `triggerTarget.fields` does not list, or a missing "you control"),
-`trigger_attach_stats` (a mana value the `stats` form cannot say). "attach ~ to it" (living weapon's form), "to target
-creature" and a chosen "to" stay unread.
+`trigger_attach_stats` (a mana value the `stats` form cannot say). "attach ~ to it" (living weapon's form) stays unread.
+Since engine 0.3.35 the other direction, the Equipment itself attached to a chosen target, is `build_attach_self` (P064).
 """
 
 from __future__ import annotations
@@ -71,3 +71,47 @@ def build_attach(body: str, manifest: dict, dsl: str, *, it_ok: bool) -> dict | 
     if stray:
         return Refused("trigger_attach_target", f"selector field(s) {stray} are not in `v06.triggerTarget.fields`")
     return {"node": "attach", "attachment": sel, "to": "self"}
+
+
+# ------------------------------------------------------------------------------------------------- the Equipment itself
+# Engine 0.3.35 (ruling COMPILER-2026-12-10-26360b0-repin-0.3.35 item 4): `v06.triggerTarget.implementsAlso.attach` makes
+# the triggered `attach` implemented the other way round too: `attachment` `{"self": true}` and `to` a chosen target of
+# `triggerTarget`'s shape. Two triggers read it (P064):
+#   When ~|this Equipment enters [the battlefield], attach it|~|this Equipment to target <noun> you control.
+#       -> trigger {on: entersBattlefield, scope: self}
+#   Whenever equipped creature dies, attach ~|this Equipment to target <noun> you control.
+#       -> trigger {on: dies, source: {of: permanent, relation: host}}   ("it" there would be the creature: unread)
+# Refused by name: `trigger_attach_self` (the manifest has no triggered `attach`, or no `implementsAlso` row with that
+# slot and `with`), `trigger_attach_target` (as above).
+ATTACH_SELF_REGEX = (r"^(?:When (?P<etb>~|this Equipment) enters(?: the battlefield)?|Whenever (?P<dies>equipped creature) dies),"
+                     r" attach (?P<what>it|~|this Equipment) to target (?P<np>[^.]+?)\.?$")
+
+_SELF_WITH = {"attachment": {"self": True}}
+
+
+def build_attach_self(m: re.Match, manifest: dict, dsl: str) -> dict | Refused | None:
+    """P064: a triggered ability that attaches its own Equipment to a chosen creature."""
+    if m.group("dies") and m.group("what").lower() == "it":
+        return None
+    parsed = cost_modifiers.parse_permanents(m.group("np"), manifest, plural=False)
+    if parsed is None or not parsed[1] or parsed[0].get("controller") != "you":
+        return None
+    v06 = manifest["v06"]
+    tt, tr = v06.get("triggerTarget"), v06["abilityKinds"]["triggered"]
+    since = tr.get("effectsImplementedSince", {}).get("attach")
+    also = (tt or {}).get("implementsAlso", {}).get("attach")
+    if (not tt or not also or also.get("slot") != "to" or also.get("with") != _SELF_WITH
+            or "attach" not in tr.get("effectsImplemented", []) or "triggered" not in tt.get("kinds", [])
+            or not dsl_at_least(dsl, tt.get("since", "0.0")) or (since is not None and not dsl_at_least(dsl, since))):
+        return Refused("trigger_attach_self", "the pinned manifest has no triggered `attach` of the Equipment itself to a chosen"
+                                              " target (`v06.triggerTarget.implementsAlso`)")
+    sel = {**parsed[0], "mode": tt["mode"]}
+    if sel.get("of") != tt["of"] or sel.get("controller") != tt["controller"]:
+        return Refused("trigger_attach_target", "the target is not of the shape `v06.triggerTarget` allows")
+    stray = sorted(set(sel) - set(tt["fields"]))
+    if stray:
+        return Refused("trigger_attach_target", f"selector field(s) {stray} are not in `v06.triggerTarget.fields`")
+    trigger = ({"on": "entersBattlefield", "scope": "self"} if m.group("etb")
+               else {"on": "dies", "source": {"of": "permanent", "relation": "host"}})
+    return {"kind": "triggered", "trigger": trigger,
+            "effects": [{"node": "attach", "attachment": {"self": True}, "to": sel}]}

@@ -1876,9 +1876,6 @@
   "target artifact or creature gains hexproof and indestructible until end of turn.": [
    "spell-continuous"
   ],
-  "target creature gains indestructible until end of turn.": [
-   "spell-continuous"
-  ],
   "target creature gets -N/-N until end of turn.": [
    "spell-continuous"
   ],
@@ -2004,12 +2001,6 @@
   "when ~ enters, attach any number of target equipment you control to target creature you control.": [
    "trigger-attach",
    "trigger-targets"
-  ],
-  "when ~ enters, attach it to target creature you control.": [
-   "trigger-attach"
-  ],
-  "when ~ enters, attach it to target legendary creature you control.": [
-   "trigger-attach"
   ],
   "when ~ enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}.": [
    "granted-abilities",
@@ -2244,9 +2235,6 @@
   ],
   "whenever equipped creature deals combat damage, roll a d12.": [
    "dice"
-  ],
-  "whenever equipped creature dies, attach ~ to target creature you control.": [
-   "trigger-attach"
   ],
   "whenever equipped creature dies, return that card to the battlefield under your control if it's a samurai card.": [
    "effect-condition",

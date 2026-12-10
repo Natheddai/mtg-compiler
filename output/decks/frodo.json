@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.33",
+  "engine": "0.3.35",
   "dsl": "0.24",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
@@ -103,7 +103,7 @@
       "name": "Celestial Armor",
       "count": 1,
       "status": "residue",
-      "blocker": "When this Equipment enters, attach it to target creature you control.",
+      "blocker": "That creature gains hexproof and indestructible until end of turn.",
       "refusal": null
     },
     {
@@ -175,9 +175,7 @@
     {
       "name": "Forebear's Blade",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature dies, attach this Equipment to target creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Forge Anew",
@@ -323,9 +321,7 @@
     {
       "name": "Mithril Coat",
       "count": 1,
-      "status": "residue",
-      "blocker": "When ~ enters, attach it to target legendary creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Mystic Forge",
@@ -416,7 +412,7 @@
       "name": "Silver Shroud Costume",
       "count": 1,
       "status": "residue",
-      "blocker": "When this Equipment enters, attach it to target creature you control.",
+      "blocker": "That creature gains shroud until end of turn.",
       "refusal": null
     },
     {
@@ -479,9 +475,7 @@
     {
       "name": "Maul of the Skyclaves",
       "count": 1,
-      "status": "residue",
-      "blocker": "When this Equipment enters, attach it to target creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Umezawa's Jitte",
@@ -708,6 +702,88 @@
       ]
     },
     {
+      "id": "forebear_s_blade",
+      "oracleId": "f9af02f3-6ab1-469c-9d37-e8f6fa9608c4",
+      "name": "Forebear's Blade",
+      "manaCost": "{3}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +3/+0 and has vigilance and trample.\nWhenever equipped creature dies, attach this Equipment to target creature you control.\nEquip {3}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 3,
+          "toughness": 0
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "vigilance"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "trample"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dies",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "self": true
+              },
+              "to": {
+                "of": "permanent",
+                "controller": "you",
+                "types": [
+                  "Creature"
+                ],
+                "mode": "target"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "frodo_determined_hero",
       "oracleId": "ae50be07-c8bc-45db-b47d-701c5d9ee633",
       "name": "Frodo, Determined Hero",
@@ -891,6 +967,76 @@
           },
           "duration": "indefinite",
           "keyword": "lifelink"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mithril_coat",
+      "oracleId": "3dc364f3-3094-4660-80ca-9418588c7fde",
+      "name": "Mithril Coat",
+      "manaCost": "{3}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Flash\nIndestructible\nWhen Mithril Coat enters, attach it to target legendary creature you control.\nEquipped creature has indestructible.\nEquip {3}",
+      "keywords": [
+        "flash",
+        "indestructible"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "self": true
+              },
+              "to": {
+                "of": "permanent",
+                "controller": "you",
+                "supertypes": [
+                  "Legendary"
+                ],
+                "types": [
+                  "Creature"
+                ],
+                "mode": "target"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "indestructible"
         },
         {
           "kind": "keyword",
@@ -1125,6 +1271,90 @@
             {
               "cost": "mana",
               "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maul_of_the_skyclaves",
+      "oracleId": "088a1f56-198c-41a1-b244-ec1c7a771041",
+      "name": "Maul of the Skyclaves",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+2 and has flying and first strike.(It deals combat damage before creatures without first strike.)\nEquip {2}{W}{W}",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "self": true
+              },
+              "to": {
+                "of": "permanent",
+                "controller": "you",
+                "types": [
+                  "Creature"
+                ],
+                "mode": "target"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 2,
+          "toughness": 2
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "flying"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "first_strike"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}{W}{W}"
             }
           ]
         }

@@ -54,11 +54,12 @@ def test_a_one_turn_team_pump_is_a_spell_effect_not_a_static():
     assert residue == [] and "abilities" not in card
     assert card["spell"]["effects"] == [{"node": "pump", "target": ANTHEM, "power": 1, "toughness": 0,
                                         "duration": "untilEndOfTurn"}]
-    # The manifest lists no `pump` among a spell's effects (`v06.abilityKinds.spell.effects`): the oracle names
-    # it `Slot` itself, so the card is compiler-unsupported and never reaches the engine checker.
-    assert "pump" not in MANIFEST["v06"]["abilityKinds"]["spell"]["effects"]
+    # Since 0.3.35 the manifest lists a spell `pump`, but `spellTriples` has it only on target creature: the oracle
+    # names the group form `Constraint`, so the card is compiler-unsupported and never reaches the engine checker.
+    assert "pump" in MANIFEST["v06"]["abilityKinds"]["spell"]["effectsImplemented"]
+    assert not any(r["node"] == "pump" and r["targets"] == "none" for r in MANIFEST["spellTriples"])
     verdict = schema_first_verdicts(ORACLE, {"schemaVersion": DSL, "cards": [card]}, SCHEMA)[1][0]
-    assert not verdict.supported and verdict.cause == "Slot"
+    assert not verdict.supported and verdict.cause == "Constraint"
 
 
 def test_other_creatures_you_control_uses_the_other_flag():

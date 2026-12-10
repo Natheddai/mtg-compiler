@@ -35,7 +35,7 @@ reports/        one report per slice
 tests/          pytest, offline
 ```
 
-## Quickstart (offline; the checker needs the .NET 8 runtime)
+## Quickstart (offline; the checker needs the .NET 10 runtime)
 
 ```bash
 python -m pytest | tail -n 1

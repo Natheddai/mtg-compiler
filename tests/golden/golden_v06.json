@@ -719,10 +719,38 @@
       "residue": []
     },
     "growth-001": {
-      "card": null,
-      "residue": [
-        "Target creature gets +3/+3 until end of turn."
-      ]
+      "card": {
+        "colorIdentity": [
+          "G"
+        ],
+        "id": "giant_growth",
+        "manaCost": "{G}",
+        "name": "Giant Growth",
+        "oracleId": "growth-001",
+        "spell": {
+          "effects": [
+            {
+              "duration": "untilEndOfTurn",
+              "node": "pump",
+              "power": 3,
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              },
+              "toughness": 3
+            }
+          ],
+          "targets": "targetCreature"
+        },
+        "text": "Target creature gets +3/+3 until end of turn.",
+        "types": [
+          "Instant"
+        ]
+      },
+      "residue": []
     },
     "guardian-001": {
       "card": null,
@@ -2908,5 +2936,5 @@
     }
   },
   "dsl": "0.24",
-  "engine": "0.3.33"
+  "engine": "0.3.35"
 }

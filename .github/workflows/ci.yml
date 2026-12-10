@@ -15,7 +15,7 @@ jobs:
           python-version: "3.13"
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "8.0.x"
+          dotnet-version: "10.0.x"
       - name: Install
         run: pip install -r requirements.txt
       - name: Byte-stable corpus line
@@ -38,7 +38,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "8.0.x"
+          dotnet-version: "10.0.x"
       - name: Install
         shell: bash
         run: pip install -r requirements.txt
