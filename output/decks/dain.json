@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.32",
+  "engine": "0.3.33",
   "dsl": "0.24",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
@@ -23,9 +23,7 @@
     {
       "name": "Ancient Den",
       "count": 1,
-      "status": "compiler_unsupported",
-      "blocker": "Unimplemented",
-      "refusal": "Unimplemented"
+      "status": "supported"
     },
     {
       "name": "Arena of Glory",
@@ -565,6 +563,40 @@
         "flying",
         "vigilance",
         "lifelink"
+      ]
+    },
+    {
+      "id": "ancient_den",
+      "oracleId": "02f16726-f2f6-4943-b71a-93f8e26251d3",
+      "name": "Ancient Den",
+      "types": [
+        "Artifact",
+        "Land"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "{T}: Add {W}.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "W",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
       ]
     },
     {

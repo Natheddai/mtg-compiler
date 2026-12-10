@@ -198,6 +198,30 @@ def _get(o, n):
     return o[n]
 
 
+
+def type_set_refusal(types, v06) -> str | None:
+    """Why this set of card types (each already in `cardTypes`) does not load, or None when it does (CR 300.2).
+
+    Read only from the manifest (C3). Engine 0.3.33 (`v06.cardTypeSets`): a set loads when every type in it
+    is `combinable`, or when it is exactly one type; the list is a set (a type written twice counts once).
+    An `alone` type with any other type, or a type outside `combinable`, is refused with that type named.
+    Never looser than the engine's own oracle (which checks only the `alone` rule). A manifest without the
+    key (before 0.3.33) keeps the single-type rule."""
+    distinct = list(dict.fromkeys(types))
+    if len(distinct) == 1:
+        return None
+    sets = _prop(v06, "cardTypeSets")
+    if sets is _MISSING:
+        return f"types {distinct}: this manifest loads one card type only"
+    combinable, alone = _get(sets, "combinable"), _get(sets, "alone")
+    for t in distinct:
+        if _has(alone, t):
+            return f"type {t!r} loads only alone (v06.cardTypeSets.alone), not with {distinct}"
+    for t in distinct:
+        if not _has(combinable, t):
+            return f"type {t!r} is not in v06.cardTypeSets.combinable"
+    return None
+
 class ManifestOracle:
     """``ManifestOracle(manifest).check(card)`` -> Result. Reads only ``manifest``."""
 
@@ -283,6 +307,12 @@ class ManifestOracle:
                 s = s.replace(a, b)
         return s
 
+    def _type_set(self, types: list) -> None:
+        why = type_set_refusal(types, self.V)
+        if why is not None:
+            self._bad("Unimplemented")
+            self.details.append(why)
+
     # ------------------------------------------------------------ card
     def _card(self, c) -> None:
         M = self.M
@@ -297,8 +327,9 @@ class ManifestOracle:
             for t in types:
                 if not _has(card_types, t):
                     self._bad("Vocabulary")
-            if types and all(_has(card_types, t) for t in types) and len(set(types)) != 1:
-                self._bad("Unimplemented")
+                    self.details.append(f"type {t!r} is not in the manifest's cardTypes")
+            if types and all(_has(card_types, t) for t in types):
+                self._type_set(types)
         # 0.3.6: a plain Enchantment is loadable; these subtypes (Aura, Saga, ...) are not. The key is
         # absent from older manifests, which list no Enchantment type either. The reference C# reads it
         # from the manifest root (`M.GetProperty`), but the 0.3.6 manifest carries it under `v06`; read

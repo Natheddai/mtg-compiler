@@ -6,6 +6,7 @@ blocker goes unclassified, no stale entry stays, every compiler-only claim has a
 oracle accepts, and its manifest and readme citations exist.
 """
 
+import copy
 import json
 import sys
 from pathlib import Path
@@ -149,17 +150,20 @@ def test_an_unimplemented_entry_condition_is_not_accepted_as_compiler_only():
 
 
 # Ruling 2026-12-05-b9fede7 item 3: a free win ("would unblock card X") is checked on the whole card, not only
-# its witness phrase. The miss it guards: Sky-Blessed and Sunblade Samurai are Enchantment Creatures, and the
-# manifest loads one card type only (engine `multi-type`).
+# its witness phrase. The miss it guarded: Sky-Blessed and Sunblade Samurai are Enchantment Creatures, which the
+# 0.3.32 manifest could not load; since 0.3.33 they load, so the check is pinned with a type set that still fails
+# (an `alone` type with another) and with the old manifest.
 def _free_win(name: str) -> dict:
     return {"allBlockersCompilerOnly": [{"card": name, "groups": ["x"], "capabilities": ["only"]}]}
 
 
 def test_a_free_win_whose_type_line_does_not_load_fails_loudly():
-    oracle = {"Sky-Blessed Samurai": {"name": "Sky-Blessed Samurai",
-                                      "type_line": "Enchantment Creature — Human Samurai"}}
-    with pytest.raises(TriageError, match="Sky-Blessed Samurai: free win claimed, but its type line"):
-        check_free_wins(_free_win("Sky-Blessed Samurai"), oracle, MANIFEST, SCHEMA)
+    oracle = {"Kindred Bolt": {"name": "Kindred Bolt", "type_line": "Kindred Instant — Samurai"}}
+    with pytest.raises(TriageError, match="Kindred Bolt: free win claimed, but its type line"):
+        check_free_wins(_free_win("Kindred Bolt"), oracle, MANIFEST, SCHEMA)
+    oracle = {"Artifact Bolt": {"name": "Artifact Bolt", "type_line": "Artifact Instant"}}
+    with pytest.raises(TriageError, match="Artifact Bolt: free win claimed.*'Instant' loads only alone"):
+        check_free_wins(_free_win("Artifact Bolt"), oracle, MANIFEST, SCHEMA)
 
 
 def test_a_free_win_with_one_loadable_type_passes():
@@ -172,11 +176,14 @@ def test_a_free_win_with_no_oracle_entry_fails_loudly():
         check_free_wins(_free_win("Nowhere"), {}, MANIFEST, SCHEMA)
 
 
-def test_the_two_samurai_from_the_deck_oracle_would_have_been_caught():
+def test_the_two_samurai_from_the_deck_oracle_would_have_been_caught_by_a_one_type_manifest():
     oracle = load_oracle(ROOT)
+    old = copy.deepcopy(MANIFEST)
+    del old["v06"]["cardTypeSets"]                 # as before 0.3.33
     for name in ("Sky-Blessed Samurai", "Sunblade Samurai"):
         with pytest.raises(TriageError, match="does not load"):
-            check_free_wins(_free_win(name), oracle, MANIFEST, SCHEMA)
+            check_free_wins(_free_win(name), oracle, old, SCHEMA)
+        check_free_wins(_free_win(name), oracle, MANIFEST, SCHEMA)   # and since 0.3.33 they load
 
 
 def test_committed_free_wins_pass_the_whole_card_check():

@@ -118,11 +118,13 @@ def test_supported_count_equals_the_deck_report_line(slug):
 
 
 def test_ablation_an_unsupported_card_is_absent_from_cards():
-    """Dain's Ancient Den is listed, never compiled; Frodo's commander (engine 0.3.31, P062) is now published."""
+    """Dain's Balin, Loremaster is listed, never compiled; Frodo's commander (engine 0.3.31, P062) is now published,
+    and so is Ancient Den (an Artifact Land, engine 0.3.33 v06.cardTypeSets)."""
     doc = _load("dain")
-    entry = next(e for e in doc["list"] if e["name"] == "Ancient Den")
+    entry = next(e for e in doc["list"] if e["name"] == "Balin, Loremaster")
     assert entry["status"] != "supported"
-    assert "Ancient Den" not in [c["name"] for c in doc["cards"]]
+    assert "Balin, Loremaster" not in [c["name"] for c in doc["cards"]]
+    assert "Ancient Den" in [c["name"] for c in doc["cards"]]
     frodo = _load("frodo")
     assert next(e for e in frodo["list"] if e["name"] == "Frodo, Determined Hero")["status"] == "supported"
     assert "Frodo, Determined Hero" in [c["name"] for c in frodo["cards"]]

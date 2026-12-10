@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT))
 from mtg_compiler import intake_v06 as iv  # noqa: E402
 from mtg_compiler import plurals  # noqa: E402
 from mtg_compiler.corpus import is_basic  # noqa: E402
+from mtg_compiler.oracle_v06 import type_set_refusal  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.roundtrip_v06 import Vocabulary, _is_keyword_line, oracle_clean  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
@@ -463,8 +464,9 @@ def types_ok(type_line: str, manifest: dict) -> bool:
     """Every word of the type line is one the manifest lists: card types (``cardTypes``) and
     supertypes (``supertypes``) before the dash, subtypes (``v06.subtypes``, after
     ``v06.subtypeNormalize``) after it. A card with any other word, such as Artifact or Snow,
-    cannot be loaded, whatever its text says. Mirrors the oracle: exactly one card type, and an
-    Enchantment with a ``v06.unimplementedSubtypes`` subtype is blocked."""
+    cannot be loaded, whatever its text says. Mirrors the oracle: the card types form a set the
+    manifest loads (``type_set_refusal``: one type, or since 0.3.33 any ``v06.cardTypeSets.combinable``
+    set), and an Enchantment with a ``v06.unimplementedSubtypes`` subtype is blocked."""
     if " // " in type_line:
         return False                      # faces: not a single-face card
     left, dash, right = type_line.partition(" — ")
@@ -472,8 +474,8 @@ def types_ok(type_line: str, manifest: dict) -> bool:
     card_types, supertypes = set(manifest["cardTypes"]), set(manifest["supertypes"])
     if not any(w in card_types for w in words) or any(w not in card_types | supertypes for w in words):
         return False
-    if len({w for w in words if w in card_types}) != 1:
-        return False                      # the oracle: a card's type set must have exactly one member
+    if type_set_refusal([w for w in words if w in card_types], manifest["v06"]) is not None:
+        return False                      # the oracle's type-set rule
     if not dash:
         return True
     for a, b in manifest["v06"].get("subtypeNormalize", {}).items():

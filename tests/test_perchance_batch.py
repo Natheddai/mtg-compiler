@@ -265,10 +265,8 @@ def test_type_lines_made_of_listed_words_are_ok(type_line):
     ("Enchantment — Aura", "unimplemented subtype"),             # v06.unimplementedSubtypes
     ("Enchantment — Saga", "unimplemented subtype"),
     ("Legendary Enchantment — Background", "unimplemented subtype"),
-    ("Enchantment Land", "card type"),
-    ("Artifact Creature — Golem", "more than one card type"),    # the oracle: a type set must have exactly one member
-    ("Enchantment Creature — Golem", "card type"),
-    ("Enchantment Creature — Elf", "card type"),
+    ("Artifact Instant", "type set"),                             # the oracle: an `alone` type only by itself
+    ("Kindred Creature — Elf", "card type"),                       # Kindred is not in cardTypes
     ("Legendary Planeswalker — Ajani", "card type"),
     ("Snow Land", "supertype"),
     ("Legendary Snow Creature — Elf", "supertype"),
@@ -329,7 +327,8 @@ def test_the_type_words_are_read_from_the_manifest_not_from_the_tool():
 def test_a_covered_line_on_a_card_of_an_unlisted_type_is_not_covered():
     # Sol Ring, Ancient Den and Arcane Encyclopedia ranked "fully covered" in batch 01 and could not load.
     assert covered("{T}: Add {W}.", "Land")
-    assert not covered("{T}: Add {W}.", "Enchantment Land")
+    assert covered("{T}: Add {W}.", "Artifact Land")                # since 0.3.33 (v06.cardTypeSets)
+    assert not covered("Draw two cards.", "Kindred Sorcery — Elf")
     assert not covered("{3}, {T}: Draw a card.", "Planeswalker")
     assert not covered("{3}, {T}: Draw a card.", "Enchantment — Aura")
     assert not covered("Draw two cards.", "Snow Sorcery")
@@ -351,7 +350,7 @@ def test_no_fully_expressible_card_has_an_unlisted_type():
     # Sol Ring, Ancient Den and Arcane Encyclopedia were "fully covered" on lines alone in batch 01 and
     # could not load (Artifact was unlisted). Artifact is listed since 0.3.5, so Sol Ring and Arcane
     # Encyclopedia are covered now. Ancient Den is an Artifact Land: the oracle rejects a type set of
-    # two (Unimplemented), so it stays out; 0.3.5's ranking counted it by mistake (finding, 0.3.6).
+    # two (Unimplemented) before 0.3.33; since 0.3.33 v06.cardTypeSets lets Artifact and Land combine.
     by_name = {r["name"]: r for r in pick(limit=1000)}
     assert {"Sol Ring", "Ancient Den", "Arcane Encyclopedia"} <= set(by_name)
     for n in ("Sol Ring", "Arcane Encyclopedia"):
@@ -359,8 +358,9 @@ def test_no_fully_expressible_card_has_an_unlisted_type():
         c, k = pb.coverage(r["oracleText"], r["name"], r["typeLine"], MANIFEST)
         assert c == k and types_ok(r["typeLine"]), n
     den = by_name["Ancient Den"]
-    assert den["typeLine"] == "Artifact Land" and not types_ok(den["typeLine"])
-    assert pb.coverage(den["oracleText"], den["name"], den["typeLine"], MANIFEST)[0] == 0
+    assert den["typeLine"] == "Artifact Land" and types_ok(den["typeLine"])
+    c, k = pb.coverage(den["oracleText"], den["name"], den["typeLine"], MANIFEST)
+    assert c == k
 
 
 # ------------------------------------------------------------------ select

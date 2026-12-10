@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.32",
+  "engine": "0.3.33",
   "dsl": "0.24",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
@@ -10,9 +10,7 @@
     {
       "name": "Ancient Den",
       "count": 1,
-      "status": "compiler_unsupported",
-      "blocker": "Unimplemented",
-      "refusal": "Unimplemented"
+      "status": "supported"
     },
     {
       "name": "Apostle's Blessing",
@@ -516,6 +514,40 @@
     }
   ],
   "cards": [
+    {
+      "id": "ancient_den",
+      "oracleId": "02f16726-f2f6-4943-b71a-93f8e26251d3",
+      "name": "Ancient Den",
+      "types": [
+        "Artifact",
+        "Land"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "{T}: Add {W}.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "W",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "arcane_encyclopedia",
       "oracleId": "d91ea728-2d69-42cb-bb5d-e2b058f0d7b1",

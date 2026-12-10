@@ -757,13 +757,6 @@
    },
    "title": "multi-face layouts"
   },
-  "multi-type": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "cardTypes": "allow multi-type"
-   },
-   "title": "multi-type cards (Artifact Land)"
-  },
   "once-per-turn-trigger": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -1747,9 +1740,6 @@
   "no more than one creature can attack ~ each combat.": [
    "attack-restrictions",
    "planeswalker"
-  ],
-  "no residue: compiler unsupported (Unimplemented)": [
-   "multi-type"
   ],
   "nontoken creatures you control have riot.": [
    "keywords-new",
