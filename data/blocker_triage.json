@@ -1405,6 +1405,9 @@
   "creatures that share a creature type with equipped creature get +N/+N.": [
    "shares-type-or-color"
   ],
+  "creatures you control gain indestructible until end of turn.": [
+   "spell-continuous"
+  ],
   "creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.": [
    "keywords-new",
    "static-team-keyword"
@@ -1488,6 +1491,9 @@
    "static-counted",
    "static-subtype-or-filter"
   ],
+  "each player can't cast more than one spell each turn.": [
+   "rules-effects"
+  ],
   "each player sacrifices all creatures they control not chosen this way.": [
    "multi-effect",
    "sacrifice-players"
@@ -1502,12 +1508,13 @@
   "enchant creature.": [
    "aura"
   ],
-  "enchanted creature gets +N/+N for each enchantment you control and has first strike.": [
+  "enchanted creature gets +N/+N for each artifact and/or enchantment you control.": [
    "aura",
    "static-counted"
   ],
-  "enchanted creature gets +N/+N.": [
-   "aura"
+  "enchanted creature gets +N/+N for each enchantment you control and has first strike.": [
+   "aura",
+   "static-counted"
   ],
   "equip commander {M}.": [
    "equip-restricted"
@@ -1531,6 +1538,9 @@
    "granted-abilities"
   ],
   "equipped creature gets +N/+N and has protection from each color that's not in your commander's color identity.": [
+   "keywords-new"
+  ],
+  "equipped creature gets +N/+N and has protection from red and from blue.": [
    "keywords-new"
   ],
   "equipped creature gets +N/+N and has trample and \"whenever ~ deals combat damage to a player or planeswalker, create that many treasure tokens.\".": [
@@ -1591,6 +1601,9 @@
    "modal",
    "spell-continuous"
   ],
+  "gift a card.": [
+   "additional-cost"
+  ],
   "hideaway N.": [
    "keywords-new"
   ],
@@ -1628,6 +1641,10 @@
    "mana-restricted",
    "trigger-grant"
   ],
+  "if the gift was promised, permanents you control also gain indestructible until end of turn.": [
+   "effect-condition",
+   "spell-continuous"
+  ],
   "if the result is greater than the damage dealt or the result is N, double the number of +N/+N counters on that creature.": [
    "dice",
    "variable-amounts"
@@ -1643,6 +1660,9 @@
   "if you control a commander as you cast this spell, you may choose both instead.": [
    "choose-on-entry",
    "modal"
+  ],
+  "if you control a commander, you may cast this spell without paying its mana cost.": [
+   "additional-cost"
   ],
   "if you control a creature, damage that would reduce your life total to less than N reduces it to N instead.": [
    "replacement-damage-rules"
@@ -1696,10 +1716,6 @@
    "spell-continuous"
   ],
   "its controller creates a N/N green beast creature token.": [
-   "multi-effect",
-   "token-activated-or-spell"
-  ],
-  "its controller creates a N/N green elephant creature token.": [
    "multi-effect",
    "token-activated-or-spell"
   ],
@@ -1860,18 +1876,10 @@
   "target artifact or creature gains hexproof and indestructible until end of turn.": [
    "spell-continuous"
   ],
-  "target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.": [
-   "keywords-new",
-   "spell-continuous"
-  ],
   "target creature gains indestructible until end of turn.": [
    "spell-continuous"
   ],
   "target creature gets -N/-N until end of turn.": [
-   "spell-continuous"
-  ],
-  "target creature you control gains protection from the color of your choice until end of turn.": [
-   "keywords-new",
    "spell-continuous"
   ],
   "target creature you control gets +x/+x and gains hexproof and indestructible until end of turn.": [
@@ -2227,6 +2235,10 @@
    "may-and-if-you-do",
    "scry-draw-discard"
   ],
+  "whenever equipped creature deals combat damage to a player, ~ deals N damage to any target and you draw a card.": [
+   "multi-effect",
+   "trigger-targets"
+  ],
   "whenever equipped creature deals combat damage, put N charge counters on ~.": [
    "trigger-counters"
   ],
@@ -2376,6 +2388,9 @@
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"
+  ],
+  "you and permanents you control gain hexproof until end of turn.": [
+   "spell-continuous"
   ],
   "you gain N life for each permanent destroyed this way.": [
    "variable-amounts"

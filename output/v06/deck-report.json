@@ -45,6 +45,19 @@
       ],
       "strippedCostText": []
     },
+    "All That Glitters": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "All That Glitters",
+      "residue": [
+        "Enchant creature.",
+        "Enchanted creature gets +1/+1 for each artifact and/or enchantment you control."
+      ],
+      "strippedCostText": []
+    },
     "Ancestral Katana": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -89,18 +102,6 @@
       "name": "Anger",
       "residue": [
         "As long as this card is in your graveyard and you control a Mountain, creatures you control have haste."
-      ],
-      "strippedCostText": []
-    },
-    "Apostle's Blessing": {
-      "checkerReport": null,
-      "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
-      "name": "Apostle's Blessing",
-      "residue": [
-        "Target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn."
       ],
       "strippedCostText": []
     },
@@ -907,24 +908,18 @@
       ],
       "strippedCostText": []
     },
-    "Defense Grid": {
-      "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.33",
-        "results": [
-          {
-            "card": "defense_grid",
-            "outcome": "pass",
-            "reason": "smoke scenario completed (cast); state valid"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
+    "Dawn's Truce": {
+      "checkerReport": null,
+      "checkerVerdict": null,
       "compilerReason": null,
-      "compilerVerdict": "supported",
-      "fullySupported": true,
-      "name": "Defense Grid",
-      "residue": [],
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Dawn's Truce",
+      "residue": [
+        "Gift a card.",
+        "You and permanents you control gain hexproof until end of turn.",
+        "If the gift was promised, permanents you control also gain indestructible until end of turn."
+      ],
       "strippedCostText": []
     },
     "Depala, Pilot Exemplar": {
@@ -1490,6 +1485,19 @@
         "({2}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
+    "Flawless Maneuver": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Flawless Maneuver",
+      "residue": [
+        "If you control a commander, you may cast this spell without paying its mana cost.",
+        "Creatures you control gain indestructible until end of turn."
+      ],
+      "strippedCostText": []
+    },
     "Forebear's Blade": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -1619,19 +1627,6 @@
       ],
       "strippedCostText": []
     },
-    "Generous Gift": {
-      "checkerReport": null,
-      "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
-      "name": "Generous Gift",
-      "residue": [
-        "Destroy target permanent.",
-        "Its controller creates a 3/3 green Elephant creature token."
-      ],
-      "strippedCostText": []
-    },
     "Genji Glove": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -1747,19 +1742,6 @@
       "fullySupported": true,
       "name": "Goblin Anarchomancer",
       "residue": [],
-      "strippedCostText": []
-    },
-    "Gods Willing": {
-      "checkerReport": null,
-      "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
-      "name": "Gods Willing",
-      "residue": [
-        "Target creature you control gains protection from the color of your choice until end of turn.",
-        "Scry 1."
-      ],
       "strippedCostText": []
     },
     "Gold Pan": {
@@ -2175,19 +2157,6 @@
       ],
       "strippedCostText": []
     },
-    "Knight's Pledge": {
-      "checkerReport": null,
-      "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
-      "name": "Knight's Pledge",
-      "residue": [
-        "Enchant creature.",
-        "Enchanted creature gets +2/+2."
-      ],
-      "strippedCostText": []
-    },
     "Koll, the Forgemaster": {
       "checkerReport": null,
       "checkerVerdict": null,
@@ -2246,28 +2215,6 @@
       "name": "Konda, Lord of Eiganjo",
       "residue": [],
       "strippedCostText": []
-    },
-    "Kor Halberd": {
-      "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.33",
-        "results": [
-          {
-            "card": "kor_halberd",
-            "outcome": "pass",
-            "reason": "smoke scenario completed (cast, equip); state valid"
-          }
-        ]
-      },
-      "checkerVerdict": "pass",
-      "compilerReason": null,
-      "compilerVerdict": "supported",
-      "fullySupported": true,
-      "name": "Kor Halberd",
-      "residue": [],
-      "strippedCostText": [
-        "({1}: Attach to target creature you control. Equip only as a sorcery.)"
-      ]
     },
     "Kíli the Resourceful": {
       "checkerReport": null,
@@ -2405,6 +2352,18 @@
       "name": "Masterwork of Ingenuity",
       "residue": [
         "You may have this Equipment enter as a copy of any Equipment on the battlefield."
+      ],
+      "strippedCostText": []
+    },
+    "Maul of the Skyclaves": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Maul of the Skyclaves",
+      "residue": [
+        "When this Equipment enters, attach it to target creature you control."
       ],
       "strippedCostText": []
     },
@@ -2938,6 +2897,18 @@
       ],
       "strippedCostText": []
     },
+    "Rule of Law": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Rule of Law",
+      "residue": [
+        "Each player can't cast more than one spell each turn."
+      ],
+      "strippedCostText": []
+    },
     "Samurai Enforcers": {
       "checkerReport": {
         "dsl": "0.24",
@@ -3357,6 +3328,19 @@
       "strippedCostText": [
         "({1}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
+    },
+    "Sword of Fire and Ice": {
+      "checkerReport": null,
+      "checkerVerdict": null,
+      "compilerReason": null,
+      "compilerVerdict": null,
+      "fullySupported": false,
+      "name": "Sword of Fire and Ice",
+      "residue": [
+        "Equipped creature gets +2/+2 and has protection from red and from blue.",
+        "Whenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card."
+      ],
+      "strippedCostText": []
     },
     "Sword of Hours": {
       "checkerReport": null,
@@ -4114,10 +4098,10 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 16,
+      "fullySupported": 14,
       "names": [
+        "All That Glitters",
         "Ancient Den",
-        "Apostle's Blessing",
         "Arcane Encyclopedia",
         "Argentum Armor",
         "Authority of the Consuls",
@@ -4135,19 +4119,18 @@
         "Cloudshift",
         "Commander's Plate",
         "Darksteel Plate",
-        "Defense Grid",
+        "Dawn's Truce",
         "Dúnedain Blade",
         "Eerie Interlude",
         "Ethereal Armor",
         "Feat of Resistance",
         "Fireshrieker",
+        "Flawless Maneuver",
         "Forebear's Blade",
         "Forge Anew",
         "Frodo, Determined Hero",
-        "Generous Gift",
         "Genji Glove",
         "Ghostly Prison",
-        "Gods Willing",
         "Gold Pan",
         "Goldvein Pick",
         "Hammer of Nazahn",
@@ -4156,12 +4139,11 @@
         "Hero's Blade",
         "Hero's Heirloom",
         "Inventors' Fair",
-        "Knight's Pledge",
-        "Kor Halberd",
         "Lightning Greaves",
         "Loran's Escape",
         "Loxodon Warhammer",
         "Mask of Memory",
+        "Maul of the Skyclaves",
         "Mirror Shield",
         "Mithril Coat",
         "Mystic Forge",
@@ -4173,6 +4155,7 @@
         "Prismatic Strands",
         "Quick-Draw Katana",
         "Reliquary Tower",
+        "Rule of Law",
         "Shadowspear",
         "Sigarda's Aid",
         "Silence",
@@ -4181,15 +4164,16 @@
         "Steelshaper's Gift",
         "Strionic Resonator",
         "Swiftfoot Boots",
+        "Sword of Fire and Ice",
         "Sword of Vengeance",
         "Sword of the Animist",
         "Swords to Plowshares",
         "Tarrian's Soulcleaver",
         "Thran Power Suit",
-        "Trailblazer's Boots",
         "Umezawa's Jitte",
         "Vulshok Morningstar",
         "Whispersilk Cloak",
+        "Winds of Abandon",
         "Worship",
         "Wrench"
       ],

@@ -1,11 +1,10 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 223,
+  "cardsNotFullySupported": 225,
   "engineGaps": [
     {
       "cardsBlocked": [
         "Akroma's Memorial",
-        "Apostle's Blessing",
         "Barbarian Class",
         "Bilbo's Ring",
         "Blade of Selves",
@@ -13,7 +12,6 @@
         "Brotherhood Regalia",
         "Commander's Plate",
         "Feat of Resistance",
-        "Gods Willing",
         "Hammers of Moradin",
         "Hand of Honor",
         "Lightning Greaves",
@@ -21,6 +19,7 @@
         "Obelisk of Urd",
         "Rhythm of the Wild",
         "Silver Shroud Costume",
+        "Sword of Fire and Ice",
         "Taurean Mauler",
         "The Wandering Rescuer",
         "Thorin Oakenshield",
@@ -115,6 +114,38 @@
     },
     {
       "cardsBlocked": [
+        "Ancestral Katana",
+        "Celestial Armor",
+        "Dáin Ironfoot",
+        "Embercleave",
+        "Forebear's Blade",
+        "Hammer of Nazahn",
+        "Hero's Blade",
+        "Maul of the Skyclaves",
+        "Mithril Coat",
+        "Sigarda's Aid",
+        "Silver Shroud Costume",
+        "Thorin, Mountain-king"
+      ],
+      "cardsUnblocked": [
+        "Embercleave",
+        "Forebear's Blade",
+        "Maul of the Skyclaves",
+        "Mithril Coat"
+      ],
+      "id": "trigger-attach",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "attach"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "attach as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
         "Barbarian Class",
         "Bifur, Melodic Rider",
         "Bilbo's Ring",
@@ -164,6 +195,39 @@
     },
     {
       "cardsBlocked": [
+        "Cadric, Soul Kindler",
+        "Explore",
+        "Forge Anew",
+        "Genji Glove",
+        "Goldspan Dragon",
+        "Leonardo, Sewer Samurai",
+        "Mystic Forge",
+        "Norika Yamazaki, the Poet",
+        "Reliquary Tower",
+        "Rhythm of the Wild",
+        "Rishkar's Expertise",
+        "Rule of Law",
+        "Sigarda's Aid",
+        "Silence",
+        "Strength-Testing Hammer",
+        "Strionic Resonator",
+        "The Wandering Emperor",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [
+        "Reliquary Tower",
+        "Rule of Law",
+        "Silence"
+      ],
+      "id": "rules-effects",
+      "proposedNodeShape": {
+        "rule": "<id>",
+        "static": "ruleChange"
+      },
+      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
+    },
+    {
+      "cardsBlocked": [
         "Dragonmaster Outcast",
         "Dwarven Mine",
         "Dáin Ironfoot",
@@ -195,36 +259,6 @@
         "kind": "triggered"
       },
       "title": "createToken as a triggered effect"
-    },
-    {
-      "cardsBlocked": [
-        "Ancestral Katana",
-        "Celestial Armor",
-        "Dáin Ironfoot",
-        "Embercleave",
-        "Forebear's Blade",
-        "Hammer of Nazahn",
-        "Hero's Blade",
-        "Mithril Coat",
-        "Sigarda's Aid",
-        "Silver Shroud Costume",
-        "Thorin, Mountain-king"
-      ],
-      "cardsUnblocked": [
-        "Embercleave",
-        "Forebear's Blade",
-        "Mithril Coat"
-      ],
-      "id": "trigger-attach",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "attach"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "attach as a triggered effect"
     },
     {
       "cardsBlocked": [
@@ -275,37 +309,6 @@
         }
       },
       "title": "damage prevention or modification with filters and rules-changing replacements"
-    },
-    {
-      "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "Explore",
-        "Forge Anew",
-        "Genji Glove",
-        "Goldspan Dragon",
-        "Leonardo, Sewer Samurai",
-        "Mystic Forge",
-        "Norika Yamazaki, the Poet",
-        "Reliquary Tower",
-        "Rhythm of the Wild",
-        "Rishkar's Expertise",
-        "Sigarda's Aid",
-        "Silence",
-        "Strength-Testing Hammer",
-        "Strionic Resonator",
-        "The Wandering Emperor",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [
-        "Reliquary Tower",
-        "Silence"
-      ],
-      "id": "rules-effects",
-      "proposedNodeShape": {
-        "rule": "<id>",
-        "static": "ruleChange"
-      },
-      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
     },
     {
       "cardsBlocked": [
@@ -413,12 +416,12 @@
     },
     {
       "cardsBlocked": [
-        "Apostle's Blessing",
         "Blacksmith's Skill",
         "Brave the Elements",
         "Call to Glory",
+        "Dawn's Truce",
         "Feat of Resistance",
-        "Gods Willing",
+        "Flawless Maneuver",
         "Heroic Intervention",
         "Loran's Escape",
         "Rile",
@@ -474,31 +477,9 @@
     },
     {
       "cardsBlocked": [
-        "Arena of Glory",
-        "Carnelian Orb of Dragonkind",
-        "Crucible of the Spirit Dragon",
-        "Exotic Orchard",
-        "Fíli and Kíli, Joyous",
-        "Haven of the Spirit Dragon",
-        "Klauth, Unrivaled Ancient",
-        "Path of Ancestry",
-        "Savage Ventmaw"
-      ],
-      "cardsUnblocked": [
-        "Exotic Orchard",
-        "Fíli and Kíli, Joyous"
-      ],
-      "id": "mana-restricted",
-      "proposedNodeShape": {
-        "node": "addMana",
-        "persists": true,
-        "restriction": "<selector>"
-      },
-      "title": "mana with spend restrictions, riders, retention or foreign color sources"
-    },
-    {
-      "cardsBlocked": [
         "Big Score",
+        "Dawn's Truce",
+        "Flawless Maneuver",
         "Leonardo, Sewer Samurai",
         "Prismatic Strands",
         "Seize the Spoils",
@@ -520,6 +501,30 @@
         ]
       },
       "title": "additional or alternative casting costs"
+    },
+    {
+      "cardsBlocked": [
+        "Arena of Glory",
+        "Carnelian Orb of Dragonkind",
+        "Crucible of the Spirit Dragon",
+        "Exotic Orchard",
+        "Fíli and Kíli, Joyous",
+        "Haven of the Spirit Dragon",
+        "Klauth, Unrivaled Ancient",
+        "Path of Ancestry",
+        "Savage Ventmaw"
+      ],
+      "cardsUnblocked": [
+        "Exotic Orchard",
+        "Fíli and Kíli, Joyous"
+      ],
+      "id": "mana-restricted",
+      "proposedNodeShape": {
+        "node": "addMana",
+        "persists": true,
+        "restriction": "<selector>"
+      },
+      "title": "mana with spend restrictions, riders, retention or foreign color sources"
     },
     {
       "cardsBlocked": [
@@ -584,6 +589,7 @@
         "Scourge of Valkas",
         "Seven-Tail Mentor",
         "Summon: Yojimbo",
+        "Sword of Fire and Ice",
         "Sword of Hours",
         "Thorin, Mountain-king",
         "Warstorm Surge",
@@ -639,34 +645,6 @@
     },
     {
       "cardsBlocked": [
-        "Banishing Slash",
-        "Beast Within",
-        "Big Score",
-        "Cadric, Soul Kindler",
-        "Dawn of Hope",
-        "Generous Gift",
-        "Orcrist, Goblin-cleaver",
-        "Seize the Spoils",
-        "The Eternal Wanderer",
-        "The Lonely Mountain",
-        "The Wandering Emperor"
-      ],
-      "cardsUnblocked": [
-        "The Lonely Mountain"
-      ],
-      "id": "token-activated-or-spell",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "createToken",
-            "target": "<player or its controller>"
-          }
-        ]
-      },
-      "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
-    },
-    {
-      "cardsBlocked": [
         "Chaos Dragon",
         "Dwarven Vigilantes",
         "Dáin, Lord of the Iron Hills",
@@ -687,6 +665,33 @@
         "static": "attackTax|mustAttack|mustBlock"
       },
       "title": "attack taxes, must-attack, blocking restrictions"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash",
+        "Beast Within",
+        "Big Score",
+        "Cadric, Soul Kindler",
+        "Dawn of Hope",
+        "Orcrist, Goblin-cleaver",
+        "Seize the Spoils",
+        "The Eternal Wanderer",
+        "The Lonely Mountain",
+        "The Wandering Emperor"
+      ],
+      "cardsUnblocked": [
+        "The Lonely Mountain"
+      ],
+      "id": "token-activated-or-spell",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "createToken",
+            "target": "<player or its controller>"
+          }
+        ]
+      },
+      "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
     },
     {
       "cardsBlocked": [
@@ -714,28 +719,6 @@
     },
     {
       "cardsBlocked": [
-        "Balin, Loremaster",
-        "Brainstone",
-        "Dawn of Hope",
-        "Giott, King of the Dwarves",
-        "Gods Willing",
-        "Imperial Oath",
-        "Loran's Escape",
-        "Mask of Memory",
-        "Path of Ancestry"
-      ],
-      "cardsUnblocked": [
-        "Brainstone"
-      ],
-      "id": "scry-draw-discard",
-      "proposedNodeShape": {
-        "count": 1,
-        "node": "scry|discard|putOnTop"
-      },
-      "title": "scry, discard, and putting cards back"
-    },
-    {
-      "cardsBlocked": [
         "Chain Reaction",
         "Desert",
         "Dragon Tempest",
@@ -758,6 +741,27 @@
         }
       },
       "title": "damage to filtered targets or groups"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster",
+        "Brainstone",
+        "Dawn of Hope",
+        "Giott, King of the Dwarves",
+        "Imperial Oath",
+        "Loran's Escape",
+        "Mask of Memory",
+        "Path of Ancestry"
+      ],
+      "cardsUnblocked": [
+        "Brainstone"
+      ],
+      "id": "scry-draw-discard",
+      "proposedNodeShape": {
+        "count": 1,
+        "node": "scry|discard|putOnTop"
+      },
+      "title": "scry, discard, and putting cards back"
     },
     {
       "cardsBlocked": [
@@ -799,23 +803,6 @@
         }
       },
       "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
-    },
-    {
-      "cardsBlocked": [
-        "Ethereal Armor",
-        "Knight's Pledge",
-        "Ossification"
-      ],
-      "cardsUnblocked": [
-        "Knight's Pledge"
-      ],
-      "id": "aura",
-      "proposedNodeShape": {
-        "keyword": "enchant",
-        "kind": "keyword",
-        "what": "<selector>"
-      },
-      "title": "Auras (enchant, enchanted creature)"
     },
     {
       "cardsBlocked": [
@@ -920,43 +907,6 @@
     },
     {
       "cardsBlocked": [
-        "Banishing Slash",
-        "Beast Within",
-        "Big Score",
-        "Bilbo's Ring",
-        "Blacksmith's Skill",
-        "Buster Sword",
-        "Call to Glory",
-        "Explore",
-        "Feat of Resistance",
-        "Generous Gift",
-        "Gods Willing",
-        "Imperial Oath",
-        "Loran's Escape",
-        "Path to Exile",
-        "Rile",
-        "Rishkar's Expertise",
-        "Seize the Spoils",
-        "Swords to Plowshares",
-        "The Eternal Wanderer",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "multi-effect",
-      "proposedNodeShape": {
-        "abilityKinds": {
-          "spell": {
-            "implementedEffects": 2
-          },
-          "triggered": {
-            "implementedEffects": 2
-          }
-        }
-      },
-      "title": "two or more effects in one spell or trigger"
-    },
-    {
-      "cardsBlocked": [
         "Ancestral Katana",
         "Balin, Loremaster",
         "Buster Sword",
@@ -986,6 +936,42 @@
         }
       },
       "title": "optional effects ('you may', 'if you do') and optional costs"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash",
+        "Beast Within",
+        "Big Score",
+        "Bilbo's Ring",
+        "Blacksmith's Skill",
+        "Buster Sword",
+        "Call to Glory",
+        "Explore",
+        "Feat of Resistance",
+        "Imperial Oath",
+        "Loran's Escape",
+        "Path to Exile",
+        "Rile",
+        "Rishkar's Expertise",
+        "Seize the Spoils",
+        "Sword of Fire and Ice",
+        "Swords to Plowshares",
+        "The Eternal Wanderer",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "multi-effect",
+      "proposedNodeShape": {
+        "abilityKinds": {
+          "spell": {
+            "implementedEffects": 2
+          },
+          "triggered": {
+            "implementedEffects": 2
+          }
+        }
+      },
+      "title": "two or more effects in one spell or trigger"
     },
     {
       "cardsBlocked": [
@@ -1027,7 +1013,6 @@
         "Beast Within",
         "Druid of Purification",
         "Duergar Hedge-Mage",
-        "Generous Gift",
         "Hoard-Smelter Dragon",
         "Klauth's Will",
         "Ori, Plate Stacker",
@@ -1053,6 +1038,7 @@
     },
     {
       "cardsBlocked": [
+        "All That Glitters",
         "Banner of Kinship",
         "Blackblade Reforged",
         "Bruenor Battlehammer",
@@ -1247,7 +1233,23 @@
     },
     {
       "cardsBlocked": [
+        "All That Glitters",
+        "Ethereal Armor",
+        "Ossification"
+      ],
+      "cardsUnblocked": [],
+      "id": "aura",
+      "proposedNodeShape": {
+        "keyword": "enchant",
+        "kind": "keyword",
+        "what": "<selector>"
+      },
+      "title": "Auras (enchant, enchanted creature)"
+    },
+    {
+      "cardsBlocked": [
         "Banishing Slash",
+        "Dawn's Truce",
         "Oathkeeper, Takeno's Daisho"
       ],
       "cardsUnblocked": [],
@@ -2174,6 +2176,17 @@
     },
     {
       "capabilities": [
+        "spell-continuous"
+      ],
+      "cards": [
+        "Flawless Maneuver"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "creatures you control gain indestructible until end of turn."
+    },
+    {
+      "capabilities": [
         "keywords-new",
         "static-team-keyword"
       ],
@@ -2307,11 +2320,10 @@
         "destroy-nonCreature"
       ],
       "cards": [
-        "Beast Within",
-        "Generous Gift"
+        "Beast Within"
       ],
       "class": "engine-gap",
-      "count": 2,
+      "count": 1,
       "phrase": "destroy target permanent."
     },
     {
@@ -2444,6 +2456,17 @@
     },
     {
       "capabilities": [
+        "rules-effects"
+      ],
+      "cards": [
+        "Rule of Law"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "each player can't cast more than one spell each turn."
+    },
+    {
+      "capabilities": [
         "multi-effect",
         "sacrifice-players"
       ],
@@ -2482,12 +2505,24 @@
         "aura"
       ],
       "cards": [
-        "Ethereal Armor",
-        "Knight's Pledge"
+        "All That Glitters",
+        "Ethereal Armor"
       ],
       "class": "engine-gap",
       "count": 2,
       "phrase": "enchant creature."
+    },
+    {
+      "capabilities": [
+        "aura",
+        "static-counted"
+      ],
+      "cards": [
+        "All That Glitters"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "enchanted creature gets +N/+N for each artifact and/or enchantment you control."
     },
     {
       "capabilities": [
@@ -2500,17 +2535,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "enchanted creature gets +N/+N for each enchantment you control and has first strike."
-    },
-    {
-      "capabilities": [
-        "aura"
-      ],
-      "cards": [
-        "Knight's Pledge"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "enchanted creature gets +N/+N."
     },
     {
       "capabilities": [
@@ -2601,6 +2625,17 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "equipped creature gets +N/+N and has protection from each color that's not in your commander's color identity."
+    },
+    {
+      "capabilities": [
+        "keywords-new"
+      ],
+      "cards": [
+        "Sword of Fire and Ice"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "equipped creature gets +N/+N and has protection from red and from blue."
     },
     {
       "capabilities": [
@@ -2806,6 +2841,17 @@
     },
     {
       "capabilities": [
+        "additional-cost"
+      ],
+      "cards": [
+        "Dawn's Truce"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "gift a card."
+    },
+    {
+      "capabilities": [
         "keywords-new"
       ],
       "cards": [
@@ -2915,6 +2961,18 @@
     },
     {
       "capabilities": [
+        "effect-condition",
+        "spell-continuous"
+      ],
+      "cards": [
+        "Dawn's Truce"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if the gift was promised, permanents you control also gain indestructible until end of turn."
+    },
+    {
+      "capabilities": [
         "dice",
         "variable-amounts"
       ],
@@ -2960,6 +3018,17 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "if you control a commander as you cast this spell, you may choose both instead."
+    },
+    {
+      "capabilities": [
+        "additional-cost"
+      ],
+      "cards": [
+        "Flawless Maneuver"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "if you control a commander, you may cast this spell without paying its mana cost."
     },
     {
       "capabilities": [
@@ -3129,18 +3198,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "its controller creates a N/N green beast creature token."
-    },
-    {
-      "capabilities": [
-        "multi-effect",
-        "token-activated-or-spell"
-      ],
-      "cards": [
-        "Generous Gift"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "its controller creates a N/N green elephant creature token."
     },
     {
       "capabilities": [
@@ -3542,12 +3599,11 @@
         "scry-draw-discard"
       ],
       "cards": [
-        "Gods Willing",
         "Imperial Oath",
         "Loran's Escape"
       ],
       "class": "engine-gap",
-      "count": 3,
+      "count": 2,
       "phrase": "scry N."
     },
     {
@@ -3669,18 +3725,6 @@
     },
     {
       "capabilities": [
-        "keywords-new",
-        "spell-continuous"
-      ],
-      "cards": [
-        "Apostle's Blessing"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn."
-    },
-    {
-      "capabilities": [
         "spell-continuous"
       ],
       "cards": [
@@ -3700,18 +3744,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "target creature gets -N/-N until end of turn."
-    },
-    {
-      "capabilities": [
-        "keywords-new",
-        "spell-continuous"
-      ],
-      "cards": [
-        "Gods Willing"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "target creature you control gains protection from the color of your choice until end of turn."
     },
     {
       "capabilities": [
@@ -4110,10 +4142,11 @@
       "cards": [
         "Celestial Armor",
         "Embercleave",
+        "Maul of the Skyclaves",
         "Silver Shroud Costume"
       ],
       "class": "engine-gap",
-      "count": 3,
+      "count": 4,
       "phrase": "when ~ enters, attach it to target creature you control."
     },
     {
@@ -4801,6 +4834,18 @@
     },
     {
       "capabilities": [
+        "multi-effect",
+        "trigger-targets"
+      ],
+      "cards": [
+        "Sword of Fire and Ice"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever equipped creature deals combat damage to a player, ~ deals N damage to any target and you draw a card."
+    },
+    {
+      "capabilities": [
         "trigger-counters"
       ],
       "cards": [
@@ -5236,6 +5281,17 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "white legendary creatures you control have \"bands with other legendary creatures.\"."
+    },
+    {
+      "capabilities": [
+        "spell-continuous"
+      ],
+      "cards": [
+        "Dawn's Truce"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "you and permanents you control gain hexproof until end of turn."
     },
     {
       "capabilities": [
@@ -6171,11 +6227,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Knight's Pledge",
-      "gap": "aura"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Konda's Hatamoto",
       "gap": "static-conditional"
     },
@@ -6193,6 +6244,11 @@
       "alsoNeedsCompilerWork": false,
       "card": "Masterwork of Ingenuity",
       "gap": "entry-other"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Maul of the Skyclaves",
+      "gap": "trigger-attach"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6233,6 +6289,11 @@
       "alsoNeedsCompilerWork": false,
       "card": "Rugged Prairie",
       "gap": "hybrid-mana"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Rule of Law",
+      "gap": "rules-effects"
     },
     {
       "alsoNeedsCompilerWork": false,

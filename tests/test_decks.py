@@ -40,8 +40,8 @@ def test_load_decks_sorted_and_counts_match_reviewer():
     decks = load_decks(DECKS)
     assert [d.slug for d in decks] == ["dain", "frodo", "slow_samurai", "vrondiss"]
     sets = {d.slug: {n for n in d.names if n not in BASIC_NAMES} for d in decks}   # the first three reviewer decks
-    assert len(sets["dain"] | sets["frodo"] | sets["vrondiss"]) == 217
-    assert len(sets["dain"] & sets["frodo"]) == 12
+    assert len(sets["dain"] | sets["frodo"] | sets["vrondiss"]) == 218   # 217 before Frodo v2
+    assert len(sets["dain"] & sets["frodo"]) == 11   # 12 before Frodo v2
     assert len(sets["dain"] & sets["vrondiss"]) == 2
     assert len(sets["frodo"] & sets["vrondiss"]) == 2
 
@@ -80,9 +80,11 @@ def test_non_ascii_names_exact_never_folded():
 
 def test_list_collector_numbers_foil_and_categories():
     frodo = {l.name: l for l in load_deck(DECKS / "frodo.txt").lines}
-    blessing = frodo["Apostle's Blessing"]
-    assert (blessing.set_code, blessing.collector, blessing.finish,
-            blessing.categories) == ("plst", "MM2-8", None, "Protection")
+    feat = frodo["Feat of Resistance"]
+    assert (feat.set_code, feat.collector, feat.finish,
+            feat.categories) == ("plst", "KTK-10", None, "Protection")
+    law = frodo["Rule of Law"]                     # added by hand: no printing chosen
+    assert (law.set_code, law.collector, law.finish, law.categories) == (None, None, None, "Stax")
     vr = {l.name: l for l in load_deck(DECKS / "vrondiss.txt").lines}
     assert vr["Klauth, Unrivaled Ancient"].finish == "F"
     assert vr["Vrondiss, Rage of Ancients"].finish == "F"
@@ -115,6 +117,17 @@ def test_forms():
     assert by["Forest"].lineno == 8  # blank line counted, not skipped silently
 
 
+def test_a_line_may_leave_out_the_printing():
+    deck = _parse("1x Boss [Commander{top}]\n1x Rule of Law [Stax]\n1 Sol Ring\n"
+                  "1x Card (cmr) 1 [Ramp]\n1x Dawn's Truce\n")
+    by = {l.name: l for l in deck.lines}
+    assert deck.commander.name == "Boss" and deck.total == 5
+    assert (by["Rule of Law"].set_code, by["Rule of Law"].collector, by["Rule of Law"].categories) == (None, None, "Stax")
+    assert by["Sol Ring"].set_code is None and by["Sol Ring"].categories is None
+    assert "Dawn's Truce" in by
+    assert (by["Card"].set_code, by["Card"].collector) == ("cmr", "1")   # a printing is still read when present
+
+
 def test_nfd_input_is_nfc_normalized():
     nfd = unicodedata.normalize("NFD", "Dáin of the Ancient Halls")
     assert nfd != "Dáin of the Ancient Halls"
@@ -126,7 +139,7 @@ def test_nfd_input_is_nfc_normalized():
 
 @pytest.mark.parametrize("text,match", [
     ("1x Boss (afc) 4 [Commander]\nSideboard:\n", r"t\.txt:2: not a deck line"),
-    ("1x Boss (afc) 4 [Commander]\n1x Card Without Set\n", r"t\.txt:2: not a deck line"),
+    ("1x Boss (afc) 4 [Commander]\n1x Card [Ramp] (cmr) 1\n", r"t\.txt:2: not a deck line"),
     ("1x Boss (afc) 4 [Commander]\n0x Card (cmr) 1\n", r"t\.txt:2: quantity must be at least 1"),
     ("1x Boss (afc) 4 [Commander]\n1x Card (cmr) 1\n1x Card (m21) 2\n",
      r"t\.txt:3: 'Card' already listed on line 2"),

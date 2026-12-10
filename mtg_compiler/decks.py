@@ -3,8 +3,10 @@
 One card per line:
 
     <qty>[x] <name> (<set>) <collector> [*F*|*E*] [[<categories>]]
+    <qty>[x] <name> [[<categories>]]
 
-e.g. ``1x Klauth, Unrivaled Ancient (afc) 50 *F* [Ramp]``.
+e.g. ``1x Klauth, Unrivaled Ancient (afc) 50 *F* [Ramp]`` or ``1x Rule of Law [Stax]``
+(a card added by hand, with no printing chosen).
 
 Rules (C4: never guess, never skip):
 - Blank lines are ignored, and so are the two section headers of an Archidekt
@@ -14,7 +16,10 @@ Rules (C4: never guess, never skip):
 - Names are kept exactly, NFC-normalized; never case-folded or ASCII-folded.
   ``A // B`` names are kept whole.
 - Set code, collector number (any token, e.g. ``MM2-8``) and finish are
-  provenance only; card data is looked up by name.
+  provenance only; card data is looked up by name. A line may leave out the
+  printing (set, number and finish together); its ``set_code`` and
+  ``collector`` are then None. The name is still matched exactly against the
+  oracle data, so a misspelt name fails there, never silently.
 - Categories are the user's own tags, kept verbatim as metadata. They never
   affect card meaning. The single exception is the commander marker: a line
   whose category text is exactly ``Commander`` or ``Commander{...}``.
@@ -32,8 +37,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LINE_RE = re.compile(
-    r"^(?P<qty>\d+)x? (?P<name>.+?) \((?P<set>[a-z0-9]+)\) (?P<num>\S+)"
-    r"(?: \*(?P<finish>[FE])\*)?(?: \[(?P<cats>[^\]]*)\])?$"
+    r"^(?P<qty>\d+)x? (?P<name>[^\[\]]+?)"
+    r"(?: \((?P<set>[a-z0-9]+)\) (?P<num>\S+)(?: \*(?P<finish>[FE])\*)?)?"
+    r"(?: \[(?P<cats>[^\]]*)\])?$"
 )
 SECTION_HEADERS = frozenset({"Commander", "Mainboard"})
 COMMANDER_RE = re.compile(r"^Commander(?:\{[^}]*\})?$")
@@ -48,8 +54,8 @@ class DeckLine:
     lineno: int
     qty: int
     name: str            # NFC-normalized, otherwise exactly as written
-    set_code: str
-    collector: str
+    set_code: str | None   # None when the line names no printing
+    collector: str | None
     finish: str | None   # "F" (foil), "E" (etched) or None
     categories: str | None  # raw text inside [...], or None
 
