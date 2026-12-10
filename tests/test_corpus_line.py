@@ -125,4 +125,4 @@ def test_each_worker_thread_judges_with_its_own_oracle(entries, monkeypatch):
 def test_committed_summary_was_built_from_the_committed_inputs():
     s = json.loads(SUMMARY.read_text(encoding="utf-8"))
     assert s["inputs"] == cl.input_record(ORACLE)
-    assert sum(s["byStatus"].values()) == s["line"]["all"][1] == 32643
+    assert sum(s["byStatus"].values()) == s["line"]["all"][1] == 32502   # after the Un-set ban
