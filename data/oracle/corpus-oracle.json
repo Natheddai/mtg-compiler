@@ -48,6 +48,56 @@
       "type_line": "Creature — Dwarf Soldier"
     },
     {
+      "cmc": 2.0,
+      "color_identity": [
+        "W"
+      ],
+      "edhrec_rank": 651,
+      "game_changer": false,
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "5fc0b82a-f943-4330-b9e7-bb4527354bfd",
+      "keywords": [
+        "Enchant"
+      ],
+      "layout": "normal",
+      "legalities": {
+        "alchemy": "not_legal",
+        "brawl": "legal",
+        "commander": "legal",
+        "competitivebrawl": "legal",
+        "duel": "legal",
+        "future": "not_legal",
+        "gladiator": "legal",
+        "historic": "legal",
+        "legacy": "legal",
+        "modern": "legal",
+        "oathbreaker": "legal",
+        "oldschool": "not_legal",
+        "pauper": "banned",
+        "paupercommander": "legal",
+        "penny": "not_legal",
+        "pioneer": "legal",
+        "predh": "not_legal",
+        "premodern": "not_legal",
+        "standard": "not_legal",
+        "standardbrawl": "not_legal",
+        "timeless": "legal",
+        "tlr": "legal",
+        "vintage": "legal"
+      },
+      "mana_cost": "{1}{W}",
+      "name": "All That Glitters",
+      "object": "card",
+      "oracle_id": "a4d751e0-41c1-4e90-853d-512f385acd81",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each artifact and/or enchantment you control.",
+      "set": "cmm",
+      "set_type": "masters",
+      "type_line": "Enchantment — Aura"
+    },
+    {
       "color_identity": [
         "W"
       ],
@@ -90,26 +140,6 @@
       "set_type": "commander",
       "toughness": "2",
       "type_line": "Creature — Incarnation"
-    },
-    {
-      "color_identity": [
-        "W"
-      ],
-      "games": [
-        "paper",
-        "mtgo"
-      ],
-      "id": "fdfbc07e-d726-4d42-9394-6aa0f5fc3a3a",
-      "keywords": [],
-      "layout": "normal",
-      "mana_cost": "{1}{W/P}",
-      "name": "Apostle's Blessing",
-      "object": "card",
-      "oracle_id": "ea393815-0202-4edc-aa1e-6885fe9b20ab",
-      "oracle_text": "({W/P} can be paid with either {W} or 2 life.)\nTarget artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.",
-      "set": "mm2",
-      "set_type": "masters",
-      "type_line": "Instant"
     },
     {
       "color_identity": [],
@@ -1040,22 +1070,55 @@
       "type_line": "Artifact — Equipment"
     },
     {
-      "color_identity": [],
+      "cmc": 2.0,
+      "color_identity": [
+        "W"
+      ],
+      "edhrec_rank": 365,
+      "game_changer": false,
       "games": [
         "paper",
-        "mtgo"
+        "mtgo",
+        "arena"
       ],
-      "id": "f939dac5-ad71-4163-adde-4f435412477c",
-      "keywords": [],
+      "id": "8f72bfa0-efef-48ce-aff8-d5818ed71ba6",
+      "keywords": [
+        "Gift"
+      ],
       "layout": "normal",
-      "mana_cost": "{2}",
-      "name": "Defense Grid",
+      "legalities": {
+        "alchemy": "legal",
+        "brawl": "legal",
+        "commander": "legal",
+        "competitivebrawl": "legal",
+        "duel": "legal",
+        "future": "not_legal",
+        "gladiator": "legal",
+        "historic": "legal",
+        "legacy": "legal",
+        "modern": "legal",
+        "oathbreaker": "legal",
+        "oldschool": "not_legal",
+        "pauper": "not_legal",
+        "paupercommander": "not_legal",
+        "penny": "legal",
+        "pioneer": "legal",
+        "predh": "not_legal",
+        "premodern": "not_legal",
+        "standard": "legal",
+        "standardbrawl": "legal",
+        "timeless": "legal",
+        "tlr": "legal",
+        "vintage": "legal"
+      },
+      "mana_cost": "{1}{W}",
+      "name": "Dawn's Truce",
       "object": "card",
-      "oracle_id": "22ba474e-f6e6-450d-a4cf-0739f0b51079",
-      "oracle_text": "Each spell costs {3} more to cast except during its controller's turn.",
-      "set": "9ed",
-      "set_type": "core",
-      "type_line": "Artifact"
+      "oracle_id": "37c06f89-db36-4937-9404-2b07cd22e1a6",
+      "oracle_text": "Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)\nYou and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.",
+      "set": "blb",
+      "set_type": "expansion",
+      "type_line": "Instant"
     },
     {
       "color_identity": [
@@ -1817,6 +1880,54 @@
       "type_line": "Artifact — Equipment"
     },
     {
+      "cmc": 3.0,
+      "color_identity": [
+        "W"
+      ],
+      "edhrec_rank": 166,
+      "game_changer": false,
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "3ffe82a4-584e-4ebd-9551-a745bed01e26",
+      "keywords": [],
+      "layout": "normal",
+      "legalities": {
+        "alchemy": "not_legal",
+        "brawl": "banned",
+        "commander": "legal",
+        "competitivebrawl": "legal",
+        "duel": "banned",
+        "future": "not_legal",
+        "gladiator": "legal",
+        "historic": "legal",
+        "legacy": "legal",
+        "modern": "not_legal",
+        "oathbreaker": "legal",
+        "oldschool": "not_legal",
+        "pauper": "not_legal",
+        "paupercommander": "not_legal",
+        "penny": "not_legal",
+        "pioneer": "not_legal",
+        "predh": "not_legal",
+        "premodern": "not_legal",
+        "standard": "not_legal",
+        "standardbrawl": "not_legal",
+        "timeless": "legal",
+        "tlr": "banned",
+        "vintage": "legal"
+      },
+      "mana_cost": "{2}{W}",
+      "name": "Flawless Maneuver",
+      "object": "card",
+      "oracle_id": "4e183439-17d2-47ff-9d99-5e22821d91e3",
+      "oracle_text": "If you control a commander, you may cast this spell without paying its mana cost.\nCreatures you control gain indestructible until end of turn.",
+      "set": "frc",
+      "set_type": "commander",
+      "type_line": "Instant"
+    },
+    {
       "color_identity": [],
       "games": [
         "paper",
@@ -2012,26 +2123,6 @@
       "set": "ecc",
       "set_type": "commander",
       "type_line": "Enchantment"
-    },
-    {
-      "color_identity": [
-        "W"
-      ],
-      "games": [
-        "paper",
-        "mtgo"
-      ],
-      "id": "c3f9b454-97e9-4c77-b37a-e974221ae385",
-      "keywords": [],
-      "layout": "normal",
-      "mana_cost": "{2}{W}",
-      "name": "Generous Gift",
-      "object": "card",
-      "oracle_id": "fae37e28-e137-4177-b973-fa8b4dd8f409",
-      "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Elephant creature token.",
-      "set": "msc",
-      "set_type": "commander",
-      "type_line": "Instant"
     },
     {
       "color_identity": [],
@@ -2236,28 +2327,6 @@
       "set_type": "draft_innovation",
       "toughness": "2",
       "type_line": "Creature — Goblin Shaman"
-    },
-    {
-      "color_identity": [
-        "W"
-      ],
-      "games": [
-        "paper",
-        "mtgo"
-      ],
-      "id": "138f0e49-71d5-4582-92be-797e753f0f42",
-      "keywords": [
-        "Scry"
-      ],
-      "layout": "normal",
-      "mana_cost": "{W}",
-      "name": "Gods Willing",
-      "object": "card",
-      "oracle_id": "48e603a2-b965-4fbc-ad57-4388bce5ac8b",
-      "oracle_text": "Target creature you control gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)\nScry 1.",
-      "set": "clu",
-      "set_type": "draft_innovation",
-      "type_line": "Instant"
     },
     {
       "color_identity": [],
@@ -2646,27 +2715,6 @@
     },
     {
       "color_identity": [
-        "W"
-      ],
-      "games": [
-        "arena"
-      ],
-      "id": "4e786d0e-d6bf-4c6b-b989-28ca1ed53e2e",
-      "keywords": [
-        "Enchant"
-      ],
-      "layout": "normal",
-      "mana_cost": "{1}{W}",
-      "name": "Knight's Pledge",
-      "object": "card",
-      "oracle_id": "63604320-68de-415e-b1f9-dd0f85c5d8a3",
-      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2.",
-      "set": "oana",
-      "set_type": "starter",
-      "type_line": "Enchantment — Aura"
-    },
-    {
-      "color_identity": [
         "R",
         "W"
       ],
@@ -2688,29 +2736,6 @@
       "set_type": "expansion",
       "toughness": "2",
       "type_line": "Legendary Creature — Dwarf Warrior"
-    },
-    {
-      "color_identity": [
-        "W"
-      ],
-      "games": [
-        "paper",
-        "arena",
-        "mtgo"
-      ],
-      "id": "a4705327-ada6-4575-82fc-351e183d060e",
-      "keywords": [
-        "Equip"
-      ],
-      "layout": "normal",
-      "mana_cost": "{W}",
-      "name": "Kor Halberd",
-      "object": "card",
-      "oracle_id": "450e84c7-afbe-4b30-a3e9-1dff968a5200",
-      "oracle_text": "Equipped creature gets +1/+1 and has vigilance.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
-      "set": "mom",
-      "set_type": "expansion",
-      "type_line": "Artifact — Equipment"
     },
     {
       "color_identity": [
@@ -2921,6 +2946,56 @@
       "oracle_text": "You may have this Equipment enter as a copy of any Equipment on the battlefield.",
       "set": "afc",
       "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "cmc": 3.0,
+      "color_identity": [
+        "W"
+      ],
+      "edhrec_rank": 4251,
+      "game_changer": false,
+      "games": [
+        "paper",
+        "arena"
+      ],
+      "id": "213dd8d4-4be1-40ce-88a2-962056903282",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "legalities": {
+        "alchemy": "not_legal",
+        "brawl": "legal",
+        "commander": "legal",
+        "competitivebrawl": "legal",
+        "duel": "legal",
+        "future": "not_legal",
+        "gladiator": "legal",
+        "historic": "legal",
+        "legacy": "legal",
+        "modern": "legal",
+        "oathbreaker": "legal",
+        "oldschool": "not_legal",
+        "pauper": "not_legal",
+        "paupercommander": "not_legal",
+        "penny": "legal",
+        "pioneer": "legal",
+        "predh": "not_legal",
+        "premodern": "not_legal",
+        "standard": "not_legal",
+        "standardbrawl": "not_legal",
+        "timeless": "legal",
+        "tlr": "legal",
+        "vintage": "legal"
+      },
+      "mana_cost": "{2}{W}",
+      "name": "Maul of the Skyclaves",
+      "object": "card",
+      "oracle_id": "088a1f56-198c-41a1-b244-ec1c7a771041",
+      "oracle_text": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+2 and has flying and first strike.(It deals combat damage before creatures without first strike.)\nEquip {2}{W}{W}",
+      "set": "j25",
+      "set_type": "draft_innovation",
       "type_line": "Artifact — Equipment"
     },
     {
@@ -3575,6 +3650,55 @@
       "type_line": "Land"
     },
     {
+      "cmc": 3.0,
+      "color_identity": [
+        "W"
+      ],
+      "edhrec_rank": 3464,
+      "game_changer": false,
+      "games": [
+        "arena",
+        "paper",
+        "mtgo"
+      ],
+      "id": "a1f4e79b-b103-4380-afa0-61a2b1773c9e",
+      "keywords": [],
+      "layout": "normal",
+      "legalities": {
+        "alchemy": "not_legal",
+        "brawl": "legal",
+        "commander": "legal",
+        "competitivebrawl": "legal",
+        "duel": "legal",
+        "future": "not_legal",
+        "gladiator": "legal",
+        "historic": "legal",
+        "legacy": "legal",
+        "modern": "legal",
+        "oathbreaker": "legal",
+        "oldschool": "not_legal",
+        "pauper": "not_legal",
+        "paupercommander": "not_legal",
+        "penny": "legal",
+        "pioneer": "legal",
+        "predh": "legal",
+        "premodern": "not_legal",
+        "standard": "not_legal",
+        "standardbrawl": "not_legal",
+        "timeless": "legal",
+        "tlr": "legal",
+        "vintage": "legal"
+      },
+      "mana_cost": "{2}{W}",
+      "name": "Rule of Law",
+      "object": "card",
+      "oracle_id": "53e88e64-6f82-4154-a66e-6aeb0154b368",
+      "oracle_text": "Each player can't cast more than one spell each turn.",
+      "set": "m20",
+      "set_type": "core",
+      "type_line": "Enchantment"
+    },
+    {
       "color_identity": [
         "G",
         "R"
@@ -3975,6 +4099,54 @@
       "oracle_text": "Equipped creature has hexproof and haste. (It can't be the target of spells or abilities your opponents control. It can attack and {T} no matter when it came under your control.)\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
       "set": "trc",
       "set_type": "commander",
+      "type_line": "Artifact — Equipment"
+    },
+    {
+      "cmc": 3.0,
+      "color_identity": [],
+      "edhrec_rank": 1338,
+      "game_changer": false,
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "2626d4c9-fcef-4057-a154-7d987a4a4b84",
+      "keywords": [
+        "Equip"
+      ],
+      "layout": "normal",
+      "legalities": {
+        "alchemy": "not_legal",
+        "brawl": "legal",
+        "commander": "legal",
+        "competitivebrawl": "legal",
+        "duel": "legal",
+        "future": "not_legal",
+        "gladiator": "legal",
+        "historic": "legal",
+        "legacy": "legal",
+        "modern": "legal",
+        "oathbreaker": "legal",
+        "oldschool": "not_legal",
+        "pauper": "not_legal",
+        "paupercommander": "not_legal",
+        "penny": "legal",
+        "pioneer": "not_legal",
+        "predh": "legal",
+        "premodern": "not_legal",
+        "standard": "not_legal",
+        "standardbrawl": "not_legal",
+        "timeless": "legal",
+        "tlr": "legal",
+        "vintage": "legal"
+      },
+      "mana_cost": "{3}",
+      "name": "Sword of Fire and Ice",
+      "object": "card",
+      "oracle_id": "2ccdc60a-49a9-44b9-a7af-0ebf18b26785",
+      "oracle_text": "Equipped creature gets +2/+2 and has protection from red and from blue.\nWhenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card.\nEquip {2}",
+      "set": "2xm",
+      "set_type": "masters",
       "type_line": "Artifact — Equipment"
     },
     {
@@ -4649,6 +4821,56 @@
       "type_line": "Artifact — Equipment"
     },
     {
+      "cmc": 2.0,
+      "color_identity": [
+        "W"
+      ],
+      "edhrec_rank": 1927,
+      "game_changer": false,
+      "games": [
+        "paper",
+        "mtgo"
+      ],
+      "id": "3bb17913-fe4d-4acd-9b75-71f5a90f898b",
+      "keywords": [
+        "Overload"
+      ],
+      "layout": "normal",
+      "legalities": {
+        "alchemy": "not_legal",
+        "brawl": "legal",
+        "commander": "legal",
+        "competitivebrawl": "legal",
+        "duel": "legal",
+        "future": "not_legal",
+        "gladiator": "legal",
+        "historic": "legal",
+        "legacy": "legal",
+        "modern": "legal",
+        "oathbreaker": "legal",
+        "oldschool": "not_legal",
+        "pauper": "not_legal",
+        "paupercommander": "not_legal",
+        "penny": "not_legal",
+        "pioneer": "not_legal",
+        "predh": "not_legal",
+        "premodern": "not_legal",
+        "standard": "not_legal",
+        "standardbrawl": "not_legal",
+        "timeless": "legal",
+        "tlr": "legal",
+        "vintage": "legal"
+      },
+      "mana_cost": "{1}{W}",
+      "name": "Winds of Abandon",
+      "object": "card",
+      "oracle_id": "499a4715-6776-461b-bee4-22ed172d455e",
+      "oracle_text": "Exile target creature you don't control. For each creature exiled this way, its controller searches their library for a basic land card. Those players put those cards onto the battlefield tapped, then shuffle.\nOverload {4}{W}{W} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+      "set": "mh1",
+      "set_type": "draft_innovation",
+      "type_line": "Sorcery"
+    },
+    {
       "color_identity": [
         "G"
       ],
@@ -4797,5 +5019,5 @@
     "toughness",
     "type_line"
   ],
-  "source": "https://api.scryfall.com/bulk-data (type oracle_cards, file oracle-cards-20261113220158.jsonl.gz; built offline by the reviewer from the user-downloaded bulk file with tools/fetch_oracle.py's own matching and trim_card)"
+  "source": "https://api.scryfall.com/bulk-data (type oracle_cards, file oracle-cards-20261113220158.jsonl.gz; built offline by the reviewer from the user-downloaded bulk file with tools/fetch_oracle.py's own matching and trim_card); Frodo v2 (2026-12-10): the 7 cards it added were taken from the vendored oracle-cards-20261127.jsonl.gz the same way (exact NFC name, trim_card), and the cards it dropped removed"
 }

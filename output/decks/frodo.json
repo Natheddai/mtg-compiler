@@ -13,10 +13,10 @@
       "status": "supported"
     },
     {
-      "name": "Apostle's Blessing",
+      "name": "Dawn's Truce",
       "count": 1,
       "status": "residue",
-      "blocker": "Target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.",
+      "blocker": "Gift a card.",
       "refusal": null
     },
     {
@@ -133,9 +133,11 @@
       "status": "supported"
     },
     {
-      "name": "Defense Grid",
+      "name": "Rule of Law",
       "count": 1,
-      "status": "supported"
+      "status": "residue",
+      "blocker": "Each player can't cast more than one spell each turn.",
+      "refusal": null
     },
     {
       "name": "Dúnedain Blade",
@@ -190,10 +192,10 @@
       "status": "supported"
     },
     {
-      "name": "Generous Gift",
+      "name": "Winds of Abandon",
       "count": 1,
       "status": "residue",
-      "blocker": "Destroy target permanent.",
+      "blocker": "Exile target creature you don't control.",
       "refusal": null
     },
     {
@@ -211,10 +213,10 @@
       "refusal": null
     },
     {
-      "name": "Gods Willing",
+      "name": "Flawless Maneuver",
       "count": 1,
       "status": "residue",
-      "blocker": "Target creature you control gains protection from the color of your choice until end of turn.",
+      "blocker": "If you control a commander, you may cast this spell without paying its mana cost.",
       "refusal": null
     },
     {
@@ -272,16 +274,18 @@
       "refusal": null
     },
     {
-      "name": "Knight's Pledge",
+      "name": "All That Glitters",
       "count": 1,
       "status": "residue",
       "blocker": "Enchant creature.",
       "refusal": null
     },
     {
-      "name": "Kor Halberd",
+      "name": "Sword of Fire and Ice",
       "count": 1,
-      "status": "supported"
+      "status": "residue",
+      "blocker": "Equipped creature gets +2/+2 and has protection from red and from blue.",
+      "refusal": null
     },
     {
       "name": "Lightning Greaves",
@@ -473,10 +477,10 @@
       "refusal": null
     },
     {
-      "name": "Trailblazer's Boots",
+      "name": "Maul of the Skyclaves",
       "count": 1,
       "status": "residue",
-      "blocker": "Equipped creature has nonbasic landwalk.",
+      "blocker": "When this Equipment enters, attach it to target creature you control.",
       "refusal": null
     },
     {
@@ -669,30 +673,6 @@
       ]
     },
     {
-      "id": "defense_grid",
-      "oracleId": "22ba474e-f6e6-450d-a4cf-0739f0b51079",
-      "name": "Defense Grid",
-      "manaCost": "{2}",
-      "types": [
-        "Artifact"
-      ],
-      "text": "Each spell costs {3} more to cast except during its controller's turn.",
-      "abilities": [
-        {
-          "kind": "costModifier",
-          "appliesTo": "spell",
-          "direction": "increase",
-          "amount": {
-            "mana": "{3}"
-          },
-          "turn": "notCasterTurn",
-          "affected": {
-            "of": "spell"
-          }
-        }
-      ]
-    },
-    {
       "id": "fireshrieker",
       "oracleId": "a02e1ca7-23c5-41e3-a744-72fc9e9dd8ba",
       "name": "Fireshrieker",
@@ -863,55 +843,6 @@
                 "of": "player"
               },
               "count": 2
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "kor_halberd",
-      "oracleId": "450e84c7-afbe-4b30-a3e9-1dff968a5200",
-      "name": "Kor Halberd",
-      "manaCost": "{W}",
-      "types": [
-        "Artifact"
-      ],
-      "subtypes": [
-        "Equipment"
-      ],
-      "colorIdentity": [
-        "W"
-      ],
-      "text": "Equipped creature gets +1/+1 and has vigilance.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
-      "abilities": [
-        {
-          "kind": "static",
-          "static": "modifyPT",
-          "affected": {
-            "of": "permanent",
-            "relation": "host"
-          },
-          "duration": "indefinite",
-          "power": 1,
-          "toughness": 1
-        },
-        {
-          "kind": "static",
-          "static": "grantKeyword",
-          "affected": {
-            "of": "permanent",
-            "relation": "host"
-          },
-          "duration": "indefinite",
-          "keyword": "vigilance"
-        },
-        {
-          "kind": "keyword",
-          "keyword": "equip",
-          "costs": [
-            {
-              "cost": "mana",
-              "amount": "{1}"
             }
           ]
         }
