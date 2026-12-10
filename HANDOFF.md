@@ -8,7 +8,7 @@ Replaced each slice, not appended. Finished items move to `reports/` (this repo'
 - Vendored contract files are listed with their hashes in `VENDORED-engine-0.3.32.sha256`; the engine's own hash list is `contract-SHA256SUMS-0.3.32`. `examples-v06/expected.json` is the engine's own verdicts (30/30 agree). All-cards oracle file: `data/oracle/oracle-cards-20261127.jsonl.gz` (relayed, vendored unchanged). `output/v06/corpus-cards.jsonl` is gitignored.
 - One-face cards compile only for the layouts in `SINGLE_FACE_LAYOUTS` (`tools/deck_report.py`); Adventure has its own path. Earlier pins and what each added: `reports/`.
 
-- Emulated branch protection (2026-12-05, infra PR): `.claude/settings.json` denies pushes to `main`, force-pushes, branch deletes and `git reset --hard origin/main`; CI `main-guard` / `merged-via-pr` goes red on a push to `main` that is not a merged pull request. GitHub itself does not protect `main` (free plan).
+- Branch protection: GitHub ruleset on `main` (repos public since 2026-12-10): pull request required, no force-push, no deletion. The emulated `.claude/settings.json` deny rules and `main-guard` CI check were removed.
 
 ## Current ruling
 `rulings/COMPILER-2026-12-05-start-docs.md`: Start doc (`CLAUDE.md`) and `tools/prepush.sh` comment moved to branch + pull request and coordinator-run threads, as Play's. Done, awaiting review as a pull request from `claude/project-thread-k13rl4`. No code, card or output changed. Report: `reports/2026-12-05-start-docs.md`. The previous ruling (`rulings/COMPILER-2026-12-05-b9fede7.md`, re-pin to engine 0.3.32) was approved (`rulings/COMPILER-2026-12-05-c967e8e-review.md`) and merged as PR 1.
