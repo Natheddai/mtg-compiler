@@ -198,6 +198,24 @@ def _get(o, n):
     return o[n]
 
 
+def _json_same(x, y) -> bool:
+    """C# JsonSame: objects by key set and value, anything else by its JSON text (so `true` is not `1`)."""
+    if isinstance(x, dict) and isinstance(y, dict):
+        return len(x) == len(y) and all(k in x and _json_same(x[k], v) for k, v in y.items())
+    return json.dumps(x) == json.dumps(y)
+
+
+def _also_slot(e, name, tt) -> bool:
+    """0.3.35 (C# AlsoSlot): slot ``name`` of effect ``e`` is ``triggerTarget.implementsAlso[node].slot`` and every slot
+    named in its ``with`` holds that value."""
+    node = _prop(e, "node")
+    if not isinstance(e, dict) or not isinstance(node, str):
+        return False
+    a = _prop(_prop(tt, "implementsAlso"), node)
+    if a is _MISSING or _str(a, "slot") != name:
+        return False
+    return all(_prop(e, k) is not _MISSING and _json_same(_prop(e, k), v) for k, v in _get(a, "with").items())
+
 
 def type_set_refusal(types, v06) -> str | None:
     """Why this set of card types (each already in `cardTypes`) does not load, or None when it does (CR 300.2).
@@ -926,6 +944,10 @@ class ManifestOracle:
             if ok and isinstance(impl, list) and len(impl) == 0:
                 self._bad("Unimplemented")
                 return
+            # 0.3.35 (C# alsoTarget, triggerTarget.implementsAlso): the node's other slot holds the chosen target
+            # when the named slot is {self: true}; it needs no word and sets none.
+            if ok and self._also_target(v, name, kind, owner):
+                return
             if ok and w is None and not self._watcher(v, pos) and not self._trigger_target(v, pos, kind) \
                     and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient"):
                 self._bad("Unimplemented")
@@ -977,6 +999,16 @@ class ManifestOracle:
             return False
         return all(isinstance(_prop(v, k), str) and _prop(v, k) == _str(tt, k) for k in ("of", "mode", "controller")) \
             and all(_has(_get(tt, "fields"), k) for k in v)
+
+    def _also_target(self, v, name, kind, owner) -> bool:
+        """0.3.35 (C# alsoTarget): in a kind ``v06.triggerTarget`` lists, slot ``name`` of effect ``owner`` is
+        ``triggerTarget.implementsAlso[node].slot``, holds a selector of triggerTarget's shape, and every slot its
+        ``with`` names holds exactly that value (``AlsoSlot``). A manifest without the key has none."""
+        tt = _prop(self.V, "triggerTarget")
+        if tt is _MISSING or kind is None or not _has(_get(tt, "kinds"), kind):
+            return False
+        return (int(str(_str(tt, "since")).split(".")[1]) <= self._minor and self._trigger_target_shape(v, tt)
+                and _also_slot(owner, name, tt))
 
     def _trigger_target(self, v, pos, kind) -> bool:
         """0.3.28 (C#): a triggered ability's chosen target needs no word (``v06.triggerTarget``: positions, kinds,
@@ -1321,8 +1353,13 @@ class ManifestOracle:
             tt = _prop(V, "triggerTarget")
             if tt is not _MISSING and kind is not None and _has(_get(tt, "kinds"), kind):
                 tslot = _prop(_get(tt, "implements"), node)
+                # 0.3.35 (C# alsoOk): or the implementsAlso slot holds the chosen target, the `with` slots their values.
+                iaa = _prop(_prop(tt, "implementsAlso"), node)
+                also_ok = (iaa is not _MISSING and _prop(e, str(_str(iaa, "slot"))) is not _MISSING
+                           and self._trigger_target_shape(_prop(e, str(_str(iaa, "slot"))), tt)
+                           and _also_slot(e, str(_str(iaa, "slot")), tt))
                 if tslot is not _MISSING and not (_prop(e, str(tslot)) is not _MISSING
-                                                  and self._trigger_target_shape(_prop(e, str(tslot)), tt)):
+                                                  and self._trigger_target_shape(_prop(e, str(tslot)), tt)) and not also_ok:
                     self._bad("Unimplemented")
                     continue
             if len(self.bad) != before or self.last_word is None:

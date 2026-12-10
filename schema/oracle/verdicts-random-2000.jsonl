@@ -249,7 +249,7 @@
 {"n":248,"verdict":{"supported":false,"cause":"Parameter"}}
 {"n":249,"verdict":{"supported":false,"cause":"Structure"}}
 {"n":250,"verdict":{"supported":true,"cause":null}}
-{"n":251,"verdict":{"supported":false,"cause":"Position"}}
+{"n":251,"verdict":{"supported":false,"cause":"Structure"}}
 {"n":252,"verdict":{"supported":false,"cause":"Structure"}}
 {"n":253,"verdict":{"supported":false,"cause":"Vocabulary"}}
 {"n":254,"verdict":{"supported":true,"cause":null}}

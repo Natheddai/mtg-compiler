@@ -2,21 +2,21 @@
   "byStatus": {
     "checker-fail": 0,
     "checker-unsupported": 0,
-    "compiler-unsupported": 81,
-    "fully-supported": 1720,
-    "residue": 30842
+    "compiler-unsupported": 85,
+    "fully-supported": 1766,
+    "residue": 30792
   },
   "checkerRejections": [],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "5f2dbfcca8d63c9a84c2f495362006caa1360535d35ebc70faaa1a39151e2b80"
+      "sha256": "18b6bb011688fbfef38e8d083620e5cd6899efe9c48e6a0e98049193b6f0c93b"
     },
     "dsl": "0.24",
-    "engineVersion": "0.3.33",
+    "engineVersion": "0.3.35",
     "manifest": {
-      "file": "capabilities-0.3.33.json",
-      "sha256": "a5d923354ad9ae3869c8fdac6a8297e0a53e5060fb9ce95cf15946ad77e3e6cd"
+      "file": "capabilities-0.3.35.json",
+      "sha256": "9024a3c094daf961fd4c7195c86294c193220b07fc2eaa3349694cf98ac39770"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
@@ -29,11 +29,11 @@
   },
   "line": {
     "all": [
-      1720,
+      1766,
       32643
     ],
     "own": [
-      55,
+      60,
       280
     ],
     "precon": [
@@ -55,7 +55,7 @@
       "phrase": "layout 'transform' not implemented"
     },
     {
-      "cards": 341,
+      "cards": 339,
       "phrase": "choose one —"
     },
     {
@@ -73,10 +73,6 @@
     {
       "cards": 155,
       "phrase": "put the rest on the bottom of your library in a random order"
-    },
-    {
-      "cards": 152,
-      "phrase": "target creature gets +N/+N until end of turn"
     },
     {
       "cards": 131,
@@ -141,6 +137,10 @@
     {
       "cards": 89,
       "phrase": "scry N"
+    },
+    {
+      "cards": 87,
+      "phrase": "this spell can't be countered"
     }
   ]
 }

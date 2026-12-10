@@ -395,6 +395,11 @@ public sealed class ManifestOracle
                     bool trigTarget = kind != null && Has(tt.GetProperty("positions"), pos) && Has(tt.GetProperty("kinds"), kind)
                         && int.Parse(tt.GetProperty("since").GetString()!.Split('.')[1]) <= minor
                         && TriggerTargetShape(v, tt);
+                    // 0.3.35: triggerTarget.implementsAlso: the node's other slot holds the chosen target when the named slot is {self: true}; it
+                    // needs no word and sets none (the pairing is the shape).
+                    bool alsoTarget = kind != null && Has(tt.GetProperty("kinds"), kind) && int.Parse(tt.GetProperty("since").GetString()!.Split('.')[1]) <= minor
+                        && TriggerTargetShape(v, tt) && AlsoSlot(owner, name, tt);
+                    if (ok && alsoTarget) break;
                     if (ok && w == null && !watcher && !trigTarget && pos is "target" or "staticAffected" or "triggerSource" or "attachment" or "damageRecipient") Bad("Unimplemented");
                     if (ok && w != null && pos == "target" && kind != null) lastWord = w; // T1: by position, not field name (attach names its chosen target `to`)
                     break;
@@ -414,6 +419,18 @@ public sealed class ManifestOracle
             default: Bad("Structure"); break;
         }
     }
+
+    // 0.3.35: slot `name` of effect `e` is triggerTarget.implementsAlso[node].slot and every slot named in its `with` holds that selector.
+    private static bool AlsoSlot(JsonElement e, string name, JsonElement tt)
+    {
+        if (e.ValueKind != JsonValueKind.Object || !Prop(e, "node", out var n) || n.ValueKind != JsonValueKind.String) return false;
+        if (!tt.TryGetProperty("implementsAlso", out var ia) || !Prop(ia, n.GetString()!, out var a) || Str(a, "slot") != name) return false;
+        return a.GetProperty("with").EnumerateObject().All(w => Prop(e, w.Name, out var wv) && JsonSame(wv, w.Value));
+    }
+    private static bool JsonSame(JsonElement x, JsonElement y)
+        => x.ValueKind == JsonValueKind.Object && y.ValueKind == JsonValueKind.Object
+            ? x.EnumerateObject().Count() == y.EnumerateObject().Count() && y.EnumerateObject().All(p => Prop(x, p.Name, out var xv) && JsonSame(xv, p.Value))
+            : x.GetRawText() == y.GetRawText();
 
     // 0.3.28: a selector of v06.triggerTarget's shape (of, mode and controller as given; only the listed fields).
     private static bool TriggerTargetShape(JsonElement v, JsonElement tt)
@@ -644,8 +661,10 @@ public sealed class ManifestOracle
             // 0.3.28 (manifest triggerTarget.implements): in those kinds, the node needs a chosen target (triggerTarget's shape) in the named slot.
             {
                 var tt = V.GetProperty("triggerTarget");
+                bool alsoOk = tt.TryGetProperty("implementsAlso", out var ia) && Prop(ia, node, out var iaa) && Prop(e, Str(iaa, "slot")!, out var iav)
+                    && TriggerTargetShape(iav, tt) && AlsoSlot(e, Str(iaa, "slot")!, tt); // 0.3.35
                 if (kind != null && Has(tt.GetProperty("kinds"), kind) && Prop(tt.GetProperty("implements"), node, out var tslot)
-                    && !(Prop(e, tslot.GetString()!, out var tsv) && TriggerTargetShape(tsv, tt))) { Bad("Unimplemented"); continue; }
+                    && !(Prop(e, tslot.GetString()!, out var tsv) && TriggerTargetShape(tsv, tt)) && !alsoOk) { Bad("Unimplemented"); continue; }
             }
             if (bad.Count != before || lastWord == null) continue;
             string w = lastWord;

@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.33",
+  "engine": "0.3.35",
   "dsl": "0.24",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
@@ -213,9 +213,7 @@
     {
       "name": "Embercleave",
       "count": 1,
-      "status": "residue",
-      "blocker": "When ~ enters, attach it to target creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Erebor Flamesmith",
@@ -358,9 +356,7 @@
     {
       "name": "Mithril Coat",
       "count": 1,
-      "status": "residue",
-      "blocker": "When ~ enters, attach it to target legendary creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Mountain",
@@ -1038,6 +1034,110 @@
       ]
     },
     {
+      "id": "embercleave",
+      "oracleId": "4d6120d6-fcce-40bc-9fc6-e1f5beb6c728",
+      "name": "Embercleave",
+      "manaCost": "{4}{R}{R}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "Flash\nThis spell costs {1} less to cast for each attacking creature you control.\nWhen Embercleave enters, attach it to target creature you control.\nEquipped creature gets +1/+1 and has double strike and trample.\nEquip {3}",
+      "keywords": [
+        "flash"
+      ],
+      "costModifier": {
+        "direction": "reduce",
+        "amount": {
+          "mana": "{1}",
+          "per": {
+            "of": "permanent",
+            "controller": "you",
+            "attacking": true,
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      },
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "self": true
+              },
+              "to": {
+                "of": "permanent",
+                "controller": "you",
+                "types": [
+                  "Creature"
+                ],
+                "mode": "target"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 1,
+          "toughness": 1
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "double_strike"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "trample"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "gloin_the_mighty",
       "oracleId": "6505a53b-00db-44c4-8eaa-09a1a01451a4",
       "name": "Glóin the Mighty",
@@ -1110,6 +1210,76 @@
           ]
         }
       }
+    },
+    {
+      "id": "mithril_coat",
+      "oracleId": "3dc364f3-3094-4660-80ca-9418588c7fde",
+      "name": "Mithril Coat",
+      "manaCost": "{3}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Flash\nIndestructible\nWhen Mithril Coat enters, attach it to target legendary creature you control.\nEquipped creature has indestructible.\nEquip {3}",
+      "keywords": [
+        "flash",
+        "indestructible"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "self": true
+              },
+              "to": {
+                "of": "permanent",
+                "controller": "you",
+                "supertypes": [
+                  "Legendary"
+                ],
+                "types": [
+                  "Creature"
+                ],
+                "mode": "target"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "indestructible"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mountain",

@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import activated_extras, amounts, dice, events, optional, prevention
+from . import activated_extras, amounts, dice, events, optional, prevention, spell_targets, trigger_targets
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -604,6 +604,17 @@ PATTERNS: list[dict] = [
         "since": "0.19",
     },
     {
+        "id": "P064_attach_self_trigger",
+        "description": "When ~|this Equipment enters, attach it to target <noun> you control. | Whenever equipped"
+                       " creature dies, attach this Equipment to target <noun> you control. -> a triggered attach with"
+                       " attachment {self: true} and `to` a triggerTarget-shaped selector (DSL 0.21; engine 0.3.35,"
+                       " v06.triggerTarget.implementsAlso; ruling 26360b0-repin-0.3.35). Gates in `trigger_targets`.",
+        "regex": trigger_targets.ATTACH_SELF_REGEX,
+        "kind": "triggered",
+        "samples": ["Maul of the Skyclaves", "Mithril Coat", "Forebear's Blade"],
+        "since": "0.21",
+    },
+    {
         "id": "P058_self_event_trigger",
         "description": "When|Whenever ~ <event> [or <event>]..., <one effect>. Events: attacks, enters [the battlefield],"
                        " dies, leaves the battlefield, blocks, becomes blocked, is dealt damage -> a triggered ability"
@@ -670,6 +681,16 @@ PATTERNS: list[dict] = [
         "kind": "static",
         "samples": ["Sky-Blessed Samurai"],
         "since": "0.17",
+    },
+    {
+        "id": "P065_spell_target_creature",
+        "description": "Target creature gets +N/+M | gains <keyword list> until end of turn. -> spell pump |"
+                       " grantKeyword on targetCreature (engine 0.3.35 spellTriples; ruling 26360b0-repin-0.3.35)."
+                       " Fixed numbers only; gates in `spell_targets`.",
+        "regex": spell_targets.REGEX,
+        "kind": "spell",
+        "samples": ["Withstand Death"],
+        "since": "0.14",
     },
 ]
 
@@ -771,6 +792,9 @@ MISSING_PATTERNS: list[dict] = [
         "id": "M10_single_pump_eot",
         "regex": r"[Tt]arget creature gets \+\d+/\+\d+ until end of turn",
         "construct": "effect_single_pump",
+        # The whole sentence "Target creature gets +N/+M until end of turn." goes on to P065, which reads it where the
+        # manifest has the spell row and refuses it by name (`spell_target_creature`) where not (ruling 26360b0).
+        "excepts": [(spell_targets.REGEX, "0.14")],
         "proposedNodeShape": {
             "node": "pump",
             "params": {"target": "targetCreature", "power": 0, "toughness": 0,
@@ -1401,6 +1425,16 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
         if "self" in built:
             return {"ability": {SELF_COST_MODIFIER: built["self"]}}
         return {"ability": built["ability"]}
+    if pid in ("P064_attach_self_trigger", "P065_spell_target_creature"):
+        man = events._manifest()
+        built = (trigger_targets.build_attach_self(m, man, dsl) if pid == "P064_attach_self_trigger"
+                 else spell_targets.build(m, man, grantable_keyword_tokens))
+        if built is None:
+            return {}
+        if isinstance(built, Refused):
+            return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
+                                "proposedNodeShape": {"note": built.reason}}}
+        return built if pid == "P065_spell_target_creature" else {"ability": built}
     if pid == "P063_affinity":
         built = build_affinity(m, dsl=dsl)
         if built is None:

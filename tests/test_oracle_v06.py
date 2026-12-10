@@ -226,7 +226,10 @@ def test_corpus_exercises_every_cause():
     # draws 222 supported (was 230+); the per-card corpus line did not change (re-pin alone, masked: 0 records).
     # 0.3.31 re-pin (schema v0.24): 221 supported (was 222); the one that flipped is the oracle's new delayed-trigger /
     # prevention check (manifest `delayedTriggers`, `prevention`), ported from the C# mirror.
-    assert sum(r["verdict"]["supported"] for r in ROWS) >= 220
+    # 0.3.35 re-pin: 213 supported (was 226). `pump` joins the spell effects and two spellTriples rows join the
+    # lists the generator draws from, so the same seed draws other cards: the 2000 cards of the 0.3.33 corpus
+    # re-judged by this oracle flip none (checked in the re-pin's report).
+    assert sum(r["verdict"]["supported"] for r in ROWS) >= 210
 
 
 def test_cross_check_is_still_pending():
@@ -296,6 +299,19 @@ SUPPORTED += [
     creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
               "effects": [{"node": "loseLife", "amount": 1, "target": sel("target", "eachPlayer")}]}),
     creature(activated([{"cost": "tap"}], {"node": "loseLife", "amount": 1, "target": sel("target", "eachOpponent")})),
+    # spellTriples[loseLife/you/none]: the random corpus regenerated at 0.3.35 no longer draws it.
+    {"id": "w16", "oracleId": "o-w16", "name": "W16", "types": ["Sorcery"],
+     "spell": {"targets": "none", "effects": [{"node": "loseLife", "amount": 1, "target": sel("target", "you")}]}},
+    # Engine 0.3.35: spellTriples[pump/targetCreature/targetCreature] (and spell effectsImplemented pump) and
+    # [grantKeyword/targetCreature/targetCreature]; new, so no corpus row is pinned to them yet.
+    {"id": "w14", "oracleId": "o-w14", "name": "W14", "types": ["Instant"],
+     "spell": {"targets": "targetCreature", "effects": [{"node": "pump", "power": 3, "toughness": 3,
+                                                         "duration": "untilEndOfTurn",
+                                                         "target": sel("target", "targetCreature")}]}},
+    {"id": "w15", "oracleId": "o-w15", "name": "W15", "types": ["Instant"],
+     "spell": {"targets": "targetCreature", "effects": [{"node": "grantKeyword", "keywords": ["indestructible"],
+                                                         "duration": "untilEndOfTurn",
+                                                         "target": sel("target", "targetCreature")}]}},
 ]
 SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "target": sel("target", w)}))
               for n in ("damage", "gainLife", "loseLife") for w in MANIFEST["v06"]["activatedTargets"][n]]

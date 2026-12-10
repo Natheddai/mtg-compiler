@@ -394,6 +394,24 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "Affinity for 3 colors.",
         "Affinity for artifacts. Draw a card.",
     ],
+    "P064_attach_self_trigger": [
+        # Not an Equipment's own enters or its equipped creature's death, or a reflexive "when you do", or "you may"
+        # left in (optional.py strips it before a second read), or a chosen attachment rather than the card itself.
+        "When this Aura enters, attach it to target creature you control.",
+        "Whenever an Equipment you control enters, attach it to target creature you control.",
+        "When you do, attach it to target creature you control.",
+        "When this Equipment enters, you may attach it to target creature you control.",
+        "When ~ enters, attach target Equipment you control to ~.",
+    ],
+    "P065_spell_target_creature": [
+        # Not a fixed positive pump or a keyword "until end of turn" on plain "target creature".
+        "Target creature gets +X/+X until end of turn.",
+        "Target creature gets -2/-2 until end of turn.",
+        "Target creature gets +2/+2.",
+        "Target creature gets +2/+2 and gains trample until end of turn.",
+        "Target creature you control gains hexproof until end of turn.",
+        "Target artifact or creature gains hexproof until end of turn.",
+    ],
 }
 
 

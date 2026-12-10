@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.33",
+  "engine": "0.3.35",
   "dsl": "0.24",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
@@ -261,9 +261,7 @@
     {
       "name": "Mithril Coat",
       "count": 1,
-      "status": "residue",
-      "blocker": "When ~ enters, attach it to target legendary creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Oathkeeper, Takeno's Daisho",
@@ -849,6 +847,76 @@
       ],
       "colorIdentity": [
         "W"
+      ]
+    },
+    {
+      "id": "mithril_coat",
+      "oracleId": "3dc364f3-3094-4660-80ca-9418588c7fde",
+      "name": "Mithril Coat",
+      "manaCost": "{3}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Flash\nIndestructible\nWhen Mithril Coat enters, attach it to target legendary creature you control.\nEquipped creature has indestructible.\nEquip {3}",
+      "keywords": [
+        "flash",
+        "indestructible"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "self": true
+              },
+              "to": {
+                "of": "permanent",
+                "controller": "you",
+                "supertypes": [
+                  "Legendary"
+                ],
+                "types": [
+                  "Creature"
+                ],
+                "mode": "target"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "indestructible"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
+        }
       ]
     },
     {

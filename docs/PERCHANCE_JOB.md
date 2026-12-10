@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.33.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.35.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -161,12 +161,14 @@ Exactly 1 effect. Allowed (node, target word, `spell.targets`):
 - `draw` + `you` + `"targets": "none"`
 - `gainLife` + `you` + `"targets": "none"`
 - `grantKeyword` + `targetArtifactOrCreatureYouControl` + `"targets": "targetArtifactOrCreatureYouControl"`
+- `grantKeyword` + `targetCreature` + `"targets": "targetCreature"`
 - `loseLife` + `eachOpponent` + `"targets": "none"`
 - `loseLife` + `eachPlayer` + `"targets": "none"`
 - `loseLife` + `targetOpponent` + `"targets": "targetOpponent"`
 - `loseLife` + `targetPlayer` + `"targets": "targetPlayer"`
 - `loseLife` + `you` + `"targets": "none"`
 - `moveZone` + `targetCreature` + `"targets": "targetCreature"`
+- `pump` + `targetCreature` + `"targets": "targetCreature"`
 
 ### Triggered abilities (`"kind": "triggered"`)
 

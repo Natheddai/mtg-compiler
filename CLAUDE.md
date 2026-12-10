@@ -27,7 +27,7 @@ Each line below is the exact heading of its entry in `docs/INVARIANTS.md` — re
 ## Commands
 ```bash
 # before the first dotnet call in a new session (the checker half needs it):
-apt-get update -qq && apt-get install -y -qq dotnet-sdk-8.0 >/dev/null
+apt-get update -qq && apt-get install -y -qq dotnet-sdk-10.0 >/dev/null
 # if package restore is blocked: dotnet restore --source <empty dir>
 python -m pytest | tail -n 1            # all tests, offline; addopts has -q, a second -q hides the summary
 python tools/deck_report.py             # the decks: compiler + engine checker -> output/v06/deck-report.*
@@ -35,7 +35,7 @@ python tools/blocker_triage.py
 python tools/corpus_line.py             # every Commander-legal card -> output/v06/corpus-line.* (a few minutes)
 python -m mtg_compiler.cli --help       # intake of external translations
 ```
-There is one compile pipeline. The engine pin is `ENGINE_VERSION` in `mtg_compiler/version.py`; it names the manifest `capabilities-<engine>.json`, and the manifest's `dsl` is the stamp. The checker half needs the .NET 8 runtime. CI runs `pytest` and the byte-stability check (C5) of the deck reports in the `test` job, and the byte-stability check of the corpus line in the `corpus-line` job, on every push; a red run blocks review. A separate `docs-lint` job also runs on every push, but only checks this file and `docs/INVARIANTS.md` (see "Docs lint" below) — it never blocks the other two, and they never block it.
+There is one compile pipeline. The engine pin is `ENGINE_VERSION` in `mtg_compiler/version.py`; it names the manifest `capabilities-<engine>.json`, and the manifest's `dsl` is the stamp. The checker half needs the .NET 10 runtime. CI runs `pytest` and the byte-stability check (C5) of the deck reports in the `test` job, and the byte-stability check of the corpus line in the `corpus-line` job, on every push; a red run blocks review. A separate `docs-lint` job also runs on every push, but only checks this file and `docs/INVARIANTS.md` (see "Docs lint" below) — it never blocks the other two, and they never block it.
 
 If you pass `--capabilities` to a tool, name a versioned file. There is no unversioned `capabilities.json`.
 
