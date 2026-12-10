@@ -87,7 +87,16 @@ public sealed class ManifestOracle
         {
             if (types.Count == 0) Bad("Structure");
             foreach (var t in types) if (!Has(cardTypes, t)) Bad("Vocabulary");
-            if (types.Count > 0 && types.All(t => Has(cardTypes, t)) && types.Distinct().Count() != 1) Bad("Unimplemented");
+            if (types.Count > 0 && types.All(t => Has(cardTypes, t)))
+            {
+                // 0.3.33 (ruling 5d9d7e3): `v06.cardTypeSets` says which sets load. The list is a set (a type written twice counts
+                // once); an `alone` type only by itself (Unimplemented). A manifest without the key (before 0.3.33): single types only.
+                if (V.TryGetProperty("cardTypeSets", out var sets))
+                {
+                    if (types.Distinct().Count() > 1 && types.Any(t => Has(sets.GetProperty("alone"), t))) Bad("Unimplemented");
+                }
+                else if (types.Distinct().Count() != 1) Bad("Unimplemented");
+            }
         }
         if (types != null && types.Contains("Enchantment"))
             foreach (var s in Strings(c, "subtypes", false) ?? new()) if (Has(V.GetProperty("unimplementedSubtypes"), NormSub(s))) Bad("Unimplemented"); // 0.3.6 fix (ruling 4ff86d6): the key is under v06

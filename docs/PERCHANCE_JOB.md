@@ -42,7 +42,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 
 - `id`: the name in lower case, spaces as `_`, other punctuation removed.
 - `oracleId`, `name`: copied.
-- `types`: a list with exactly one card type from the type line (before the dash).
+- `types`: the card types from the type line (before the dash), in printed order. More than one only as the manifest's `v06.cardTypeSets` allows (since engine 0.3.33: any mix of Artifact, Creature, Enchantment, Land; Instant or Sorcery only alone).
 - `subtypes` (only if the type line has a dash): the words after the dash, as printed.
 - `power`, `toughness`: the card list's values as whole numbers, creatures only. If the
   card list has `*` or no value, answer `unsure`.
@@ -62,9 +62,9 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.32.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.33.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
-**Card types** (`types`, exactly one): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
+**Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
 **Keywords** (`keywords`, lower case, `_` for spaces): `cant_attack`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `trample`, `vigilance`, `ward`.
 **Subtypes**: the creature/land types from the card's type line, spelled as printed.

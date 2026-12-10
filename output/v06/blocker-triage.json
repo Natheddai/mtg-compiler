@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 226,
+  "cardsNotFullySupported": 223,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -275,23 +275,6 @@
         }
       },
       "title": "damage prevention or modification with filters and rules-changing replacements"
-    },
-    {
-      "cardsBlocked": [
-        "Ancient Den",
-        "Sky-Blessed Samurai",
-        "Sunblade Samurai"
-      ],
-      "cardsUnblocked": [
-        "Ancient Den",
-        "Sky-Blessed Samurai",
-        "Sunblade Samurai"
-      ],
-      "id": "multi-type",
-      "proposedNodeShape": {
-        "cardTypes": "allow multi-type"
-      },
-      "title": "multi-type cards (Artifact Land)"
     },
     {
       "cardsBlocked": [
@@ -1507,7 +1490,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.32",
+  "engineVersion": "0.3.33",
   "groups": [
     {
       "capabilities": [
@@ -3276,19 +3259,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "no more than one creature can attack ~ each combat."
-    },
-    {
-      "capabilities": [
-        "multi-type"
-      ],
-      "cards": [
-        "Ancient Den",
-        "Sky-Blessed Samurai",
-        "Sunblade Samurai"
-      ],
-      "class": "engine-gap",
-      "count": 3,
-      "phrase": "no residue: compiler unsupported (Unimplemented)"
     },
     {
       "capabilities": [
@@ -6061,11 +6031,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Ancient Den",
-      "gap": "multi-type"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Anger",
       "gap": "static-conditional"
     },
@@ -6281,11 +6246,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Sky-Blessed Samurai",
-      "gap": "multi-type"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Spectator Seating",
       "gap": "entry-other"
     },
@@ -6303,11 +6263,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Sunbillow Verge",
       "gap": "activate-if-any"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Sunblade Samurai",
-      "gap": "multi-type"
     },
     {
       "alsoNeedsCompilerWork": false,

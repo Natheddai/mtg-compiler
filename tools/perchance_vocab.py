@@ -121,7 +121,7 @@ def generate(manifest: dict, manifest_name: str) -> str:
     # Engine 0.3.5 key: words the v0.1-v0.5 rewrite does not apply (position -> words). Absent before 0.3.5.
     v06_only = {p: set(ws) for p, ws in V["selector"].get("v06OnlyShorthands", {}).items()}
     L = [BEGIN, f"Generated from `{manifest_name}` by `tools/perchance_vocab.py`. Do not edit by hand.", ""]
-    L += ["**Card types** (`types`, exactly one): " + ", ".join(f"`{t}`" for t in manifest["cardTypes"]) + ".",
+    L += ["**Card types** (`types`; more than one only as `v06.cardTypeSets` allows): " + ", ".join(f"`{t}`" for t in manifest["cardTypes"]) + ".",
           "**Supertypes**: " + ", ".join(f"`{t}`" for t in manifest["supertypes"]) + ".",
           "**Keywords** (`keywords`, lower case, `_` for spaces): " + ", ".join(f"`{k}`" for k in manifest["keywords"]) + ".",
           "**Subtypes**: the creature/land types from the card's type line, spelled as printed.", ""]

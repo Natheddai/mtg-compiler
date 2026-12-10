@@ -52,7 +52,7 @@ A CI workflow (`docs-lint`, `tools/docs_lint.py`) checks two things on every pus
 
 ## How work is done here
 - One change per commit set, then stop for external review. Work runs as threads in one claude.ai project: its coordinator starts your thread with a ruling and starts a separate review thread when you open a pull request. The reviewer reads GitHub only: pull requests, commits, CI, `reports/`. The user relays nothing: ask them only Magic or direction questions. Never print full logs; use `| tail -n 5` (`| tail -n 1` for pytest, whose addopts already has `-q`).
-- **Branch and pull request:** work on a branch from `origin/main` (the one your session is given), push it, and open a pull request against `main`. Never push to `main` and never merge your own pull request: the reviewer reviews the pull request's head, and the user merges it after the verdict. Fixes asked in review go on the same branch.
+- **Branch and pull request:** work on a branch from `origin/main` (the one your session is given), push it, and open a pull request against `main`. Never push to `main` and never merge your own pull request: the reviewer reviews the pull request's head, and the review thread merges it (a merge commit) once its verdict approves and CI is green on the head; the user decides direction and Magic rules, not merges. Fixes asked in review go on the same branch.
 - Before every push, commit, then run `bash tools/prepush.sh && git push -u origin HEAD:<branch>`. Never push after it fails.
 - Push before reporting. Never force-push `main`; never rewrite pushed history. The last commit of a slice adds its `reports/<date>-<head>.md`. One slice per session.
 - After a slice, tell the user: `PR <link>, CI green at <SHA>, report in reports/`.

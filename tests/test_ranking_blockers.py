@@ -32,8 +32,9 @@ def test_an_unknown_card_type_or_subtype_blocks_and_known_ones_do_not():
     assert b("", "Enchantment — Aura") == {"subtype:Aura"}           # v06.unimplementedSubtypes
     assert b("", "Enchantment — Saga") == {"subtype:Saga"}
     assert b("", "Artifact — Equipment") == frozenset()              # negative: the rule binds Enchantments only
-    assert b("", "Artifact Land") == {"type:multiple"}               # the oracle wants exactly one card type
-    assert b("", "Enchantment Creature — Elf") == {"type:multiple"}
+    assert b("", "Artifact Land") == frozenset()                     # since 0.3.33: v06.cardTypeSets.combinable
+    assert b("", "Enchantment Creature — Elf") == frozenset()
+    assert b("", "Artifact Sorcery") == {"type:multiple"}            # an `alone` type only by itself
     assert "type:Artifact" not in b("", "Artifact — Equipment")  # listed since 0.3.5
     assert "subtype:Frobnitz" in b("", "Creature — Frobnitz")
     assert b("", "Creature — Dwarf") == frozenset()

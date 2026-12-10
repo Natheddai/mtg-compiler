@@ -191,10 +191,12 @@ def _card(types, subtypes=(), abilities=(), **extra):
     return c
 
 
-def test_a_plain_enchantment_is_supported_and_a_multi_type_enchantment_is_not():
+def test_a_plain_enchantment_is_supported_and_a_multi_type_enchantment_follows_the_type_sets():
     assert "Enchantment" in MANIFEST["cardTypes"]
     assert verdict(_card(["Enchantment"])) == (True, None)
-    assert verdict(_card(["Enchantment", "Creature"], power=1, toughness=1)) == (False, "Unimplemented")
+    # since 0.3.33 (v06.cardTypeSets): Enchantment combines with Creature, never with an `alone` type
+    assert verdict(_card(["Enchantment", "Creature"], power=1, toughness=1)) == (True, None)
+    assert verdict(_card(["Enchantment", "Instant"])) == (False, "Unimplemented")
 
 
 def test_the_enchantment_subtypes_the_manifest_lists_are_unimplemented():

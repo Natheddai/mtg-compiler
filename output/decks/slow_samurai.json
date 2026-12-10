@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.32",
+  "engine": "0.3.33",
   "dsl": "0.24",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
@@ -197,9 +197,7 @@
     {
       "name": "Sky-Blessed Samurai",
       "count": 1,
-      "status": "compiler_unsupported",
-      "blocker": "Unimplemented",
-      "refusal": "Unimplemented"
+      "status": "supported"
     },
     {
       "name": "Sword of Vengeance",
@@ -381,9 +379,7 @@
     {
       "name": "Sunblade Samurai",
       "count": 1,
-      "status": "compiler_unsupported",
-      "blocker": "Unimplemented",
-      "refusal": "Unimplemented"
+      "status": "supported"
     },
     {
       "name": "Urza's Incubator",
@@ -727,6 +723,42 @@
       ]
     },
     {
+      "id": "sky_blessed_samurai",
+      "oracleId": "dad767d4-e7d4-4fe0-8a18-bb434c5268eb",
+      "name": "Sky-Blessed Samurai",
+      "manaCost": "{6}{W}",
+      "types": [
+        "Enchantment",
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Affinity for enchantments (This spell costs {1} less to cast for each enchantment you control.)\nFlying",
+      "keywords": [
+        "flying"
+      ],
+      "costModifier": {
+        "direction": "reduce",
+        "amount": {
+          "mana": "{1}",
+          "per": {
+            "of": "permanent",
+            "controller": "you",
+            "types": [
+              "Enchantment"
+            ]
+          }
+        }
+      }
+    },
+    {
       "id": "sword_of_vengeance",
       "oracleId": "e366afb3-c447-4bde-b358-41c8568142d5",
       "name": "Sword of Vengeance",
@@ -948,6 +980,72 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "sunblade_samurai",
+      "oracleId": "b767bd0a-a8fe-49d7-a3e7-4f9ac6a3280f",
+      "name": "Sunblade Samurai",
+      "manaCost": "{4}{W}",
+      "types": [
+        "Enchantment",
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Vigilance (Attacking doesn't cause this creature to tap.)\nChannel — {2}, Discard this card: Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle. You gain 2 life.",
+      "keywords": [
+        "vigilance"
+      ],
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            },
+            {
+              "cost": "discard",
+              "selector": {
+                "self": true
+              }
+            }
+          ],
+          "effects": [
+            {
+              "node": "search",
+              "filter": {
+                "of": "card",
+                "subtypes": [
+                  "Plains"
+                ],
+                "supertypes": [
+                  "Basic"
+                ]
+              },
+              "reveal": true,
+              "shuffle": "after",
+              "destination": "hand"
+            },
+            {
+              "node": "gainLife",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": 2
+            }
+          ],
+          "zone": "hand"
         }
       ]
     }

@@ -41,12 +41,11 @@ def test_legacy_string_target_is_rewritten_to_the_v06_object_shorthand():
     # "{T}: Add {W}." and seeing a false "Structure" rejection, not assumed): the object form,
     # {"controller":"you","of":"player"} -- the exact expansion the manifest's own
     # v06.selector.shorthands.target["you"] names -- is required. Without the fix this card reports
-    # "Structure"; with it, the real (and correct) verdict is the Artifact Land multi-type rejection.
+    # "Structure"; with it, the card is judged on its real content (since 0.3.33 an Artifact Land loads).
     oracle = ManifestOracle(MANIFEST)
     rec = judge_card("Ancient Den", BY_NAME["Ancient Den"], oracle, SCHEMA, "0.24", False, MANIFEST)
     assert rec["residue"] == []
-    assert rec["compilerVerdict"] == "unsupported"
-    assert rec["compilerReason"] == "Unimplemented"  # Artifact Land: a documented multi-type rejection
+    assert rec["compilerVerdict"] == "supported"  # 0.3.33: Artifact Land is a v06.cardTypeSets combinable set
 
 
 def test_a_vanilla_mana_land_compiles_with_zero_residue():

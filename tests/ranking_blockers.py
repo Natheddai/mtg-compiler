@@ -9,7 +9,8 @@ Keys:
     type:<Word>          card type or supertype the manifest does not list
     subtype:<Word>       subtype the manifest does not list (or a combination it cannot split),
                          or one in v06.unimplementedSubtypes on an Enchantment (Aura, Saga, ...)
-    type:multiple        more than one card type (the oracle allows exactly one)
+    type:multiple        a set of card types the oracle does not load (``type_set_refusal``: since 0.3.33,
+                         any ``v06.cardTypeSets.combinable`` set loads; an ``alone`` type only by itself)
     layout:multi-face    a card with faces
     keyword:<name>       keyword (named by Scryfall's own ``keywords`` list) the manifest lacks
     trigger:<event>      trigger event not in ``triggerEvents``, or the template of a condition
@@ -29,6 +30,7 @@ from __future__ import annotations
 import re
 
 import perchance_batch as pb  # the importing test puts tools/ on sys.path
+from mtg_compiler.oracle_v06 import type_set_refusal
 from mtg_compiler.roundtrip_v06 import Vocabulary
 
 _NUMBER_WORDS = "two|three|four|five|six|seven|eight|nine|ten"
@@ -58,8 +60,8 @@ def _type_blockers(type_line: str, manifest: dict) -> set[str]:
     out |= {f"type:{w}" for w in words if w not in known}
     if not any(w in manifest["cardTypes"] for w in words) and not out:
         out.add("type:none")
-    if not out and len({w for w in words if w in manifest["cardTypes"]}) > 1:
-        out.add("type:multiple")          # the oracle: a card's type set must have exactly one member
+    if not out and type_set_refusal([w for w in words if w in manifest["cardTypes"]], manifest["v06"]):
+        out.add("type:multiple")          # the oracle's type-set rule
     if dash:
         for a, b in manifest["v06"].get("subtypeNormalize", {}).items():
             right = right.replace(a, b)
