@@ -31,7 +31,7 @@ pr = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pr)
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = load_schema(ROOT / "schema" / "card-dsl.v0.24.json")
+SCHEMA = load_schema(ROOT / "schema" / "card-dsl.v0.25.json")
 BATCH_A = ROOT / "tests" / "fixtures" / "intake" / "batch-a"
 ORACLE = [str(ROOT / p) for p in iv.DEFAULT_ORACLE]
 INDEX = iv.load_oracle_index(ORACLE)

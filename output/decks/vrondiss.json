@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.35",
-  "dsl": "0.24",
+  "engine": "0.3.36",
+  "dsl": "0.25",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -11,9 +11,9 @@
     {
       "name": "Anger",
       "count": 1,
-      "status": "residue",
-      "blocker": "As long as this card is in your graveyard and you control a Mountain, creatures you control have haste.",
-      "refusal": null
+      "status": "compiler_unsupported",
+      "blocker": "Slot",
+      "refusal": "Slot"
     },
     {
       "name": "Arcane Signet",
@@ -23,9 +23,7 @@
     {
       "name": "Atarka, World Render",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a Dragon you control attacks, it gains double strike until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Barbarian Class",
@@ -544,6 +542,58 @@
               "target": {
                 "controller": "you",
                 "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atarka_world_render",
+      "oracleId": "c0b3bbce-977c-42a9-afcb-dabdfc717c97",
+      "name": "Atarka, World Render",
+      "manaCost": "{5}{R}{G}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon"
+      ],
+      "colorIdentity": [
+        "G",
+        "R"
+      ],
+      "power": 6,
+      "toughness": 4,
+      "text": "Flying, trample\nWhenever a Dragon you control attacks, it gains double strike until end of turn.",
+      "keywords": [
+        "flying",
+        "trample"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Dragon"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "grantKeyword",
+              "keyword": "double_strike",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "ref": "triggerObject"
               }
             }
           ]

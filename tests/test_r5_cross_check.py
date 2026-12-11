@@ -28,7 +28,13 @@ SCHEMA = json.loads((ROOT / "schema" / f"card-dsl.v{ORACLE_STAMP}.json").read_te
 # Named, temporary disagreements the compiler side believes are right and the engine disagrees with
 # (ruling item 4: "if you believe the engine is wrong, list the card ... as a finding for the engine" --
 # never allowlisted silently). Empty unless a specific card is added here with a comment explaining why.
-KNOWN_ENGINE_DISAGREEMENTS: dict[str, str] = {}
+KNOWN_ENGINE_DISAGREEMENTS: dict[str, str] = {
+    # Ruling COMPILER-2026-12-11-batch1-r5 (option 1); remove each entry at the re-pin that fixes it (engine batch 2).
+    "Brotherhood Regalia": "engine A1: check-card smoke activates the first equip with a probe that is not legendary",
+    "Commander's Plate": "engine A1: check-card smoke activates the first equip with a probe that is not a commander",
+    "Dúnedain Blade": "engine A1: check-card smoke activates the first equip with a probe that is not a Human",
+    "Konda's Hatamoto": "engine A2: check-card smoke miscounts a self static with a controls condition and bushido",
+}
 
 
 def test_compiler_supported_cards_all_pass_the_real_engine_checker():

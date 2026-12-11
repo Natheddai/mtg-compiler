@@ -289,7 +289,8 @@ public sealed class ManifestOracle
         }
         if (Flag(rule, "anyOf") && !allowed.EnumerateArray().Any(f => Prop(a, f.GetString()!, out var v) && v.ValueKind == JsonValueKind.Array && v.GetArrayLength() > 0)) Bad("Slot");
         // AE (manifest staticNodes.<node>.hostAffected): `relation` in affected is implemented only where the node says so.
-        if (Prop(a, "affected", out var af) && af.ValueKind == JsonValueKind.Object && af.TryGetProperty("relation", out _) && !Flag(rule, "hostAffected")) Bad("Unimplemented");
+        if (Prop(a, "affected", out var af) && af.ValueKind == JsonValueKind.Object && af.TryGetProperty("relation", out _)
+            && (!Flag(rule, "hostAffected") || (Prop(rule, "hostAffectedSince", out var hs) && int.Parse(hs.GetString()!.Split('.')[1]) > minor))) Bad("Unimplemented"); // 0.3.36: hostAffectedSince
     }
 
     private void Expand(JsonElement kw)
@@ -607,16 +608,20 @@ public sealed class ManifestOracle
         if (v.ValueKind != JsonValueKind.Object) { Bad("Structure"); return; }
         var cn = Str(v, "condition");
         if (cn == null) { Bad("Structure"); return; }
-        if (!V.GetProperty("conditions").GetProperty("kinds").TryGetProperty(cn, out var kind)) { Bad("Vocabulary"); return; }
-        if (pos != null && !Has(kind.GetProperty("positions"), pos)) { Bad("Position"); return; }
+        if (!V.GetProperty("conditions").GetProperty("kinds").TryGetProperty(cn, out var kind) || !InVersion(kind)) { Bad("Vocabulary"); return; } // 0.3.36: since
+        // 0.3.36: positionsSince / supportedSince / anySelectorSince are per-position MINORs.
+        bool AtPos(string key) => pos != null && Prop(kind, key, out var m) && m.TryGetProperty(pos, out var mv) && int.Parse(mv.GetString()!.Split('.')[1]) <= minor;
+        bool PosLater() => pos != null && Prop(kind, "positionsSince", out var m) && m.TryGetProperty(pos, out _) && !AtPos("positionsSince");
+        if (pos != null && (!Has(kind.GetProperty("positions"), pos) || PosLater())) { Bad("Position"); return; }
         int before = bad.Count;
         Fields(v, kind.GetProperty("params"), "condition", pos, v, "condition");
-        if (!Flag(kind, "supported")) { Bad("Unimplemented"); return; }
+        if (!Flag(kind, "supported") && !AtPos("supportedSince")) { Bad("Unimplemented"); return; }
         if (cn == "controls" && bad.Count == before)
         {
             bool atLeast = !Prop(v, "atLeast", out var al) || (al.TryGetInt32(out int a1) && a1 == 1);
             bool shape = Prop(v, "selector", out var sel) && sel.ValueKind == JsonValueKind.Object && sel.EnumerateObject().Count() == 2
                 && Str(sel, "of") == "permanent" && Str(sel, "definition") != null;
+            shape |= sel.ValueKind == JsonValueKind.Object && AtPos("anySelectorSince");
             if (!atLeast || !shape) Bad("Unimplemented");
         }
     }

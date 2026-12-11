@@ -44,7 +44,8 @@ def _numbers(text: str) -> set[str]:
 
 SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quantity", "other", "supertypes",
                    "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone", "token",
-                   "anyTypes", "anySubtypes", "name", "colors", "anyColors", "attacking")
+                   "anyTypes", "anySubtypes", "name", "colors", "anyColors", "attacking",
+                   "keywords", "notSupertypes", "commander")              # 0.25 (engine 0.3.36)
 _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
@@ -82,7 +83,8 @@ def render_selector(s: dict, plural: bool = False) -> str:
         return "~"
     if "ref" in s:
         return {"createdByPreviousEffect": "the created token",
-                "movedByPreviousEffect": "the moved card"}.get(s["ref"], f"<ref {s['ref']}>")
+                "movedByPreviousEffect": "the moved card",
+                "triggerObject": "that creature", "chosenTarget": "that creature"}.get(s["ref"], f"<ref {s['ref']}>")
     if s.get("relation") == "host":
         noun = _types_words(s["types"]) if s.get("types") else "permanent"
         return f"enchanted or equipped {noun}"
@@ -111,6 +113,7 @@ def render_selector(s: dict, plural: bool = False) -> str:
     if "token" in s:
         words.append("token" if s["token"] else "nontoken")
     words += [x.lower() for x in s.get("supertypes", [])]
+    words += [f"non{x.lower()}" for x in s.get("notSupertypes", [])]  # 0.25: "nonbasic"
     words += [x for x in s.get("state", [])]
     if s.get("attacking"):                                           # 0.17, effectCount position
         words.append("attacking")
@@ -148,6 +151,10 @@ def render_selector(s: dict, plural: bool = False) -> str:
         words.append(f"in a {s['zone']}")
     if "name" in s:                                                  # 0.15, search position: "a card named X"
         words.append(f"named {s['name']}")
+    if s.get("commander"):                                           # 0.25: "a commander"
+        words.append("that is a commander")
+    if s.get("keywords"):                                            # 0.25, triggerPartner: "with deathtouch"
+        words.append("with " + " and ".join(str(k).replace("_", " ") for k in s["keywords"]))
     return " ".join(words)
 
 
@@ -239,6 +246,7 @@ CONDITIONS = {
     "controls": lambda c: (f"you control at least {c['atLeast']} " if "atLeast" in c else "you control ")
                           + render_selector(c.get("selector", {})),
     "controlsCommander": lambda c: "you control your commander",
+    "host": lambda c: "equipped creature is " + render_selector(c.get("selector", {})),     # 0.25
     "opponents": lambda c: f"you have at least {c.get('atLeast')} opponents",
     "selfState": lambda c: f"~ is {' and '.join(c.get('state', []))}",
     "turn": lambda c: f"it's {c.get('whose')} turn",
@@ -275,6 +283,7 @@ def _cnt(n, noun):
 EFFECTS = {
     "draw": lambda e: f"{render_selector(e['target'])} draws {_cnt(e.get('count', 1), 'card')}",
     "destroy": lambda e: f"destroy {render_selector(e['target'])}",
+    "tap": lambda e: f"tap {render_selector(e['target'])}",                                  # 0.25
     "destroyAll": lambda e: f"destroy all {render_selector(e['target'])}",
     "damage": lambda e: f"~ deals {render_amount(e['amount'])} damage to {render_selector(e['target'])}",
     "gainLife": lambda e: f"{render_selector(e['target'])} gains {render_amount(e['amount'])} life",
@@ -409,6 +418,7 @@ STATICS = {
     "grantKeyword": lambda a: f"has {str(a.get('keyword', '')).replace('_', ' ')}",
     "removeKeyword": lambda a: f"loses {str(a.get('keyword', '')).replace('_', ' ')}",
     "removeAllAbilities": lambda a: "loses all abilities",
+    "grantAbility": lambda a: "has an ability (" + str((a.get("ability") or {}).get("kind")) + ")",   # 0.25
     "changeTypes": lambda a: "is " + " ".join(list(a.get("addSubtypes", [])) + [t.lower() for t in a.get("addTypes", [])])
                              + (" and loses " + " ".join([t.lower() for t in a.get("removeTypes", [])]
                                                          + list(a.get("removeSubtypes", [])))

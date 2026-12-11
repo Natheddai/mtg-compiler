@@ -1,43 +1,64 @@
 {
   "byStatus": {
-    "checker-fail": 0,
+    "checker-fail": 58,
     "checker-unsupported": 0,
-    "compiler-unsupported": 85,
-    "fully-supported": 1766,
-    "residue": 30651
+    "compiler-unsupported": 111,
+    "fully-supported": 1914,
+    "residue": 30419
   },
-  "checkerRejections": [],
+  "checkerRejections": [
+    {
+      "cards": 28,
+      "reason": "live: entry #1 (grantKeyword) does not apply to the buddy"
+    },
+    {
+      "cards": 17,
+      "reason": "live: entry #1 (modifyPT) does not apply to the buddy"
+    },
+    {
+      "cards": 11,
+      "reason": "activation: Ability #0 of 80: no legal target you could pay for (602.2)."
+    },
+    {
+      "cards": 1,
+      "reason": "continuous effects created 4 != 2"
+    },
+    {
+      "cards": 1,
+      "reason": "live: no live entry for static grantKeyword/asLongAs"
+    }
+  ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "18b6bb011688fbfef38e8d083620e5cd6899efe9c48e6a0e98049193b6f0c93b"
+      "sha256": "6f460a6c763e2371d815923984e16a1a15b53c2e21e0749404633554371119ca"
     },
-    "dsl": "0.24",
-    "engineVersion": "0.3.35",
+    "dsl": "0.25",
+    "engineVersion": "0.3.36",
     "manifest": {
-      "file": "capabilities-0.3.35.json",
-      "sha256": "9024a3c094daf961fd4c7195c86294c193220b07fc2eaa3349694cf98ac39770"
+      "file": "capabilities-0.3.36.json",
+      "sha256": "136c04773a53a4eeacfccca2814ad38d13b526d762383e60c8abac7ccd668d77"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.24.json",
-      "sha256": "ff91ef3906885075a9a9f460a9df1b7542ba01f53bc960de872c0f6c52f03a52"
+      "file": "schema/card-dsl.v0.25.json",
+      "sha256": "8c66b04fa5df2acc44e003f0fcb6eb68c457f181d351b14f838015c6a89fa4b8"
     }
   },
   "line": {
     "all": [
-      1766,
+      1914,
       32502
     ],
     "own": [
-      60,
+      71,
       280
     ],
     "precon": [
-      65,
+      68,
       652
     ]
   },

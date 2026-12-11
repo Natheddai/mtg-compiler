@@ -2898,10 +2898,40 @@
       "residue": []
     },
     "wknight-001": {
-      "card": null,
-      "residue": [
-        "Protection from black."
-      ]
+      "card": {
+        "abilities": [
+          {
+            "from": {
+              "colors": [
+                "B"
+              ]
+            },
+            "keyword": "protection",
+            "kind": "keyword"
+          }
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "id": "white_knight",
+        "keywords": [
+          "first_strike"
+        ],
+        "manaCost": "{W}{W}",
+        "name": "White Knight",
+        "oracleId": "wknight-001",
+        "power": 2,
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "text": "First strike. Protection from black.",
+        "toughness": 2,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
     },
     "wrath-001": {
       "card": {
@@ -2935,6 +2965,6 @@
       "residue": []
     }
   },
-  "dsl": "0.24",
-  "engine": "0.3.35"
+  "dsl": "0.25",
+  "engine": "0.3.36"
 }

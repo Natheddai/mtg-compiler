@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.35",
-  "dsl": "0.24",
+  "engine": "0.3.36",
+  "dsl": "0.25",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -71,8 +71,8 @@
     {
       "name": "Brotherhood Regalia",
       "count": 1,
-      "status": "residue",
-      "blocker": "Equipped creature has ward {2}, is an Assassin in addition to its other types, and can't be blocked.",
+      "status": "checker_fail",
+      "blocker": "engine checker: fail",
       "refusal": null
     },
     {
@@ -109,8 +109,8 @@
     {
       "name": "Commander's Plate",
       "count": 1,
-      "status": "residue",
-      "blocker": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.",
+      "status": "checker_fail",
+      "blocker": "engine checker: fail",
       "refusal": null
     },
     {
@@ -328,9 +328,7 @@
     {
       "name": "Lightning Greaves",
       "count": 1,
-      "status": "residue",
-      "blocker": "Equipped creature has haste and shroud.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Lorehold Archivist // Restore Relic",
@@ -519,9 +517,7 @@
     {
       "name": "Trailblazer's Boots",
       "count": 1,
-      "status": "residue",
-      "blocker": "Equipped creature has nonbasic landwalk.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Twinscroll Shaman",
@@ -1212,6 +1208,51 @@
       }
     },
     {
+      "id": "lightning_greaves",
+      "oracleId": "ca204b66-8d0c-431a-8d34-282f7c2d17da",
+      "name": "Lightning Greaves",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\nEquip {0}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "haste",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "shroud",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{0}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "mithril_coat",
       "oracleId": "3dc364f3-3094-4660-80ca-9418588c7fde",
       "name": "Mithril Coat",
@@ -1445,6 +1486,50 @@
             {
               "cost": "mana",
               "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trailblazer_s_boots",
+      "oracleId": "634d5009-cbf3-44cb-8c15-7057f501a210",
+      "name": "Trailblazer's Boots",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature has nonbasic landwalk. (It can't be blocked as long as defending player controls a nonbasic land.)\nEquip {2}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "landwalk",
+          "walk": {
+            "of": "permanent",
+            "types": [
+              "Land"
+            ],
+            "notSupertypes": [
+              "Basic"
+            ]
+          },
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
             }
           ]
         }

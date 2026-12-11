@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.35",
-  "dsl": "0.24",
+  "engine": "0.3.36",
+  "dsl": "0.25",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -100,8 +100,8 @@
     {
       "name": "Konda's Hatamoto",
       "count": 1,
-      "status": "residue",
-      "blocker": "As long as you control a legendary Samurai, this creature gets +1/+2 and has vigilance.",
+      "status": "checker_fail",
+      "blocker": "engine checker: fail",
       "refusal": null
     },
     {
@@ -240,16 +240,12 @@
     {
       "name": "Akroma's Memorial",
       "count": 1,
-      "status": "residue",
-      "blocker": "Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Hand of Honor",
       "count": 1,
-      "status": "residue",
-      "blocker": "Protection from black.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Michiko Konda, Truth Seeker",
@@ -320,9 +316,9 @@
     {
       "name": "Nagao, Bound by Honor",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever ~ attacks, Samurai creatures you control get +1/+1 until end of turn.",
-      "refusal": null
+      "status": "compiler_unsupported",
+      "blocker": "Unimplemented",
+      "refusal": "Unimplemented"
     },
     {
       "name": "Stoneforge Masterwork",
@@ -847,6 +843,146 @@
       ],
       "colorIdentity": [
         "W"
+      ]
+    },
+    {
+      "id": "akroma_s_memorial",
+      "oracleId": "967e8b3f-8266-4d9a-a38b-d0e10184e1e4",
+      "name": "Akroma's Memorial",
+      "manaCost": "{7}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "text": "Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "flying",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "first_strike",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "vigilance",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "trample",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "haste",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "protection",
+          "from": {
+            "colors": [
+              "B",
+              "R"
+            ]
+          },
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "indefinite"
+        }
+      ]
+    },
+    {
+      "id": "hand_of_honor",
+      "oracleId": "feb65f2e-6f71-4f29-bf31-b210c85f3ab3",
+      "name": "Hand of Honor",
+      "manaCost": "{W}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "Protection from black\nBushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "protection",
+          "from": {
+            "colors": [
+              "B"
+            ]
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        }
       ]
     },
     {

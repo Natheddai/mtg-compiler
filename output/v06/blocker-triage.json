@@ -1,52 +1,7 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 220,
+  "cardsNotFullySupported": 209,
   "engineGaps": [
-    {
-      "cardsBlocked": [
-        "Akroma's Memorial",
-        "Barbarian Class",
-        "Bilbo's Ring",
-        "Blade of Selves",
-        "Brave the Elements",
-        "Brotherhood Regalia",
-        "Commander's Plate",
-        "Feat of Resistance",
-        "Hammers of Moradin",
-        "Hand of Honor",
-        "Lightning Greaves",
-        "Mosswort Bridge",
-        "Obelisk of Urd",
-        "Rhythm of the Wild",
-        "Silver Shroud Costume",
-        "Sword of Fire and Ice",
-        "Taurean Mauler",
-        "The Wandering Rescuer",
-        "Thorin Oakenshield",
-        "Thran Power Suit",
-        "Trailblazer's Boots",
-        "Whispersilk Cloak"
-      ],
-      "cardsUnblocked": [
-        "Akroma's Memorial",
-        "Blade of Selves",
-        "Hand of Honor",
-        "Lightning Greaves",
-        "Trailblazer's Boots",
-        "Whispersilk Cloak"
-      ],
-      "id": "keywords-new",
-      "proposedNodeShape": {
-        "keywords": [
-          "shroud",
-          "unblockable",
-          "protection",
-          "myriad",
-          "changeling"
-        ]
-      },
-      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
-    },
     {
       "cardsBlocked": [
         "Authority of the Consuls",
@@ -80,37 +35,41 @@
     },
     {
       "cardsBlocked": [
+        "Brotherhood Regalia",
+        "Commander's Plate",
+        "Dúnedain Blade",
+        "Konda's Hatamoto"
+      ],
+      "cardsUnblocked": [
+        "Brotherhood Regalia",
+        "Commander's Plate",
+        "Dúnedain Blade",
+        "Konda's Hatamoto"
+      ],
+      "id": "engine-checkcard-smoke",
+      "proposedNodeShape": {
+        "note": "fix the smoke scenario, not the card"
+      },
+      "title": "engine check-card smoke fails a card the manifest declares (batch 2 A1/A2; ruling COMPILER-2026-12-11-batch1-r5)"
+    },
+    {
+      "cardsBlocked": [
         "Anger",
-        "Bifur, Melodic Rider",
-        "Bilbo's Ring",
-        "Champion's Helm",
-        "Depala, Pilot Exemplar",
-        "Dáin's Company",
-        "Dáin, Lord of the Iron Hills",
-        "Fíli the Pathfinder",
-        "Hero's Heirloom",
-        "Konda's Hatamoto",
-        "Puresteel Paladin",
-        "Quick-Draw Katana",
-        "Thorin Oakenshield"
+        "Celestial Armor",
+        "Nagao, Bound by Honor",
+        "Silver Shroud Costume"
       ],
       "cardsUnblocked": [
         "Anger",
-        "Champion's Helm",
-        "Hero's Heirloom",
-        "Konda's Hatamoto",
-        "Quick-Draw Katana"
+        "Celestial Armor",
+        "Nagao, Bound by Honor",
+        "Silver Shroud Costume"
       ],
-      "id": "static-conditional",
+      "id": "manifest-undeclared",
       "proposedNodeShape": {
-        "affected": {
-          "self": true
-        },
-        "duration": "asLongAs",
-        "static": "grantKeyword",
-        "while": "<condition>"
+        "note": "declare the shape in the manifest"
       },
-      "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
+      "title": "the engine runs the shape but its manifest does not declare it: static zone, attach-then-grant, group pump (batch 2 B1)"
     },
     {
       "cardsBlocked": [
@@ -196,42 +155,6 @@
     },
     {
       "cardsBlocked": [
-        "Arena of Glory",
-        "Atarka, World Render",
-        "Barbarian Class",
-        "Cadric, Soul Kindler",
-        "Carnelian Orb of Dragonkind",
-        "Celestial Armor",
-        "Dragon Tempest",
-        "Dáin Ironfoot",
-        "Eiganjo Exemplar",
-        "Helm of the Host",
-        "Klauth, Unrivaled Ancient",
-        "Nagao, Bound by Honor",
-        "Reyav, Master Smith",
-        "Savage Ventmaw",
-        "Selfless Samurai",
-        "Silver Shroud Costume"
-      ],
-      "cardsUnblocked": [
-        "Atarka, World Render",
-        "Celestial Armor",
-        "Nagao, Bound by Honor"
-      ],
-      "id": "trigger-grant",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "temporary keyword or pump granted by a trigger"
-    },
-    {
-      "cardsBlocked": [
         "Dragonmaster Outcast",
         "Dwarven Mine",
         "Dáin Ironfoot",
@@ -263,29 +186,6 @@
         "kind": "triggered"
       },
       "title": "createToken as a triggered effect"
-    },
-    {
-      "cardsBlocked": [
-        "Cathedral of Serra",
-        "Dáin Ironfoot",
-        "Goldspan Dragon",
-        "Iron Hills Blacksmith",
-        "Mirror Shield",
-        "Mountain Stronghold",
-        "The Reaver Cleaver",
-        "Wrench"
-      ],
-      "cardsUnblocked": [
-        "Mirror Shield",
-        "The Reaver Cleaver",
-        "Wrench"
-      ],
-      "id": "granted-abilities",
-      "proposedNodeShape": {
-        "ability": {},
-        "static": "grantAbility"
-      },
-      "title": "granting a quoted ability"
     },
     {
       "cardsBlocked": [
@@ -582,6 +482,36 @@
     },
     {
       "cardsBlocked": [
+        "Barbarian Class",
+        "Blade of Selves",
+        "Brave the Elements",
+        "Feat of Resistance",
+        "Hammers of Moradin",
+        "Mosswort Bridge",
+        "Obelisk of Urd",
+        "Rhythm of the Wild",
+        "Taurean Mauler",
+        "The Wandering Rescuer",
+        "Thorin Oakenshield",
+        "Thran Power Suit"
+      ],
+      "cardsUnblocked": [
+        "Blade of Selves"
+      ],
+      "id": "keywords-new",
+      "proposedNodeShape": {
+        "keywords": [
+          "shroud",
+          "unblockable",
+          "protection",
+          "myriad",
+          "changeling"
+        ]
+      },
+      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
+    },
+    {
+      "cardsBlocked": [
         "Blacksmith's Skill",
         "Brave the Elements",
         "Call to Glory",
@@ -609,6 +539,34 @@
         "kind": "spell"
       },
       "title": "spell effects that grant keywords or pump until end of turn"
+    },
+    {
+      "cardsBlocked": [
+        "All That Glitters",
+        "Banner of Kinship",
+        "Blackblade Reforged",
+        "Bruenor Battlehammer",
+        "Crown of Gondor",
+        "Door of Destinies",
+        "Ethereal Armor",
+        "Stoneforge Masterwork",
+        "Storm-Kiln Artist",
+        "Takeno, Samurai General",
+        "Thorin, King of Durin's Folk",
+        "Thran Power Suit"
+      ],
+      "cardsUnblocked": [
+        "Blackblade Reforged"
+      ],
+      "id": "static-counted",
+      "proposedNodeShape": {
+        "power": {
+          "kind": "count",
+          "of": "<selector>"
+        },
+        "static": "modifyPT"
+      },
+      "title": "statics scaled by a count"
     },
     {
       "cardsBlocked": [
@@ -732,24 +690,22 @@
     },
     {
       "cardsBlocked": [
-        "Bilbo's Ring",
-        "Blackblade Reforged",
-        "Brotherhood Regalia",
-        "Commander's Plate",
-        "Dúnedain Blade",
-        "Excalibur, Sword of Eden",
-        "Konda's Banner"
+        "Cathedral of Serra",
+        "Dáin Ironfoot",
+        "Goldspan Dragon",
+        "Iron Hills Blacksmith",
+        "Mountain Stronghold",
+        "The Reaver Cleaver"
       ],
       "cardsUnblocked": [
-        "Dúnedain Blade"
+        "The Reaver Cleaver"
       ],
-      "id": "equip-restricted",
+      "id": "granted-abilities",
       "proposedNodeShape": {
-        "keyword": "equip",
-        "kind": "keyword",
-        "restriction": "<selector>"
+        "ability": {},
+        "static": "grantAbility"
       },
-      "title": "equip with a restriction (equip legendary creature, Human, commander)"
+      "title": "granting a quoted ability"
     },
     {
       "cardsBlocked": [
@@ -1005,29 +961,31 @@
     },
     {
       "cardsBlocked": [
-        "All That Glitters",
-        "Banner of Kinship",
-        "Blackblade Reforged",
-        "Bruenor Battlehammer",
-        "Crown of Gondor",
-        "Door of Destinies",
-        "Ethereal Armor",
-        "Stoneforge Masterwork",
-        "Storm-Kiln Artist",
-        "Takeno, Samurai General",
-        "Thorin, King of Durin's Folk",
-        "Thran Power Suit"
+        "Arena of Glory",
+        "Barbarian Class",
+        "Cadric, Soul Kindler",
+        "Carnelian Orb of Dragonkind",
+        "Dragon Tempest",
+        "Dáin Ironfoot",
+        "Eiganjo Exemplar",
+        "Helm of the Host",
+        "Klauth, Unrivaled Ancient",
+        "Reyav, Master Smith",
+        "Savage Ventmaw",
+        "Selfless Samurai"
       ],
       "cardsUnblocked": [],
-      "id": "static-counted",
+      "id": "trigger-grant",
       "proposedNodeShape": {
-        "power": {
-          "kind": "count",
-          "of": "<selector>"
-        },
-        "static": "modifyPT"
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword"
+          }
+        ],
+        "kind": "triggered"
       },
-      "title": "statics scaled by a count"
+      "title": "temporary keyword or pump granted by a trigger"
     },
     {
       "cardsBlocked": [
@@ -1112,6 +1070,28 @@
         "sides": 20
       },
       "title": "die rolls and result tables"
+    },
+    {
+      "cardsBlocked": [
+        "Bifur, Melodic Rider",
+        "Depala, Pilot Exemplar",
+        "Dáin's Company",
+        "Dáin, Lord of the Iron Hills",
+        "Fíli the Pathfinder",
+        "Puresteel Paladin",
+        "Thorin Oakenshield"
+      ],
+      "cardsUnblocked": [],
+      "id": "static-conditional",
+      "proposedNodeShape": {
+        "affected": {
+          "self": true
+        },
+        "duration": "asLongAs",
+        "static": "grantKeyword",
+        "while": "<condition>"
+      },
+      "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
     },
     {
       "cardsBlocked": [
@@ -1416,6 +1396,19 @@
     },
     {
       "cardsBlocked": [
+        "Konda's Banner"
+      ],
+      "cardsUnblocked": [],
+      "id": "equip-restricted",
+      "proposedNodeShape": {
+        "keyword": "equip",
+        "kind": "keyword",
+        "restriction": "<selector>"
+      },
+      "title": "equip with a restriction (equip legendary creature, Human, commander)"
+    },
+    {
+      "cardsBlocked": [
         "Crown of Gondor"
       ],
       "cardsUnblocked": [],
@@ -1480,7 +1473,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.35",
+  "engineVersion": "0.3.36",
   "groups": [
     {
       "capabilities": [
@@ -1665,50 +1658,6 @@
       "class": "engine-gap",
       "count": 4,
       "phrase": "as an additional cost to cast this spell, discard a card."
-    },
-    {
-      "capabilities": [
-        "static-conditional"
-      ],
-      "cards": [
-        "Champion's Helm"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as long as equipped creature is legendary, it has hexproof."
-    },
-    {
-      "capabilities": [
-        "static-conditional"
-      ],
-      "cards": [
-        "Hero's Heirloom"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as long as equipped creature is legendary, it has trample and haste."
-    },
-    {
-      "capabilities": [
-        "static-conditional"
-      ],
-      "cards": [
-        "Anger"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as long as this card is in your graveyard and you control a mountain, creatures you control have haste."
-    },
-    {
-      "capabilities": [
-        "static-conditional"
-      ],
-      "cards": [
-        "Konda's Hatamoto"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as long as you control a legendary samurai, ~ gets +N/+N and has vigilance."
     },
     {
       "capabilities": [
@@ -2175,18 +2124,6 @@
     },
     {
       "capabilities": [
-        "keywords-new",
-        "static-team-keyword"
-      ],
-      "cards": [
-        "Akroma's Memorial"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red."
-    },
-    {
-      "capabilities": [
         "static-team-keyword"
       ],
       "cards": [
@@ -2375,29 +2312,6 @@
     },
     {
       "capabilities": [
-        "static-conditional"
-      ],
-      "cards": [
-        "Quick-Draw Katana"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "during your turn, equipped creature gets +N/+N and has first strike."
-    },
-    {
-      "capabilities": [
-        "keywords-new",
-        "static-conditional"
-      ],
-      "cards": [
-        "Bilbo's Ring"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "during your turn, equipped creature has hexproof and can't be blocked."
-    },
-    {
-      "capabilities": [
         "rules-effects"
       ],
       "cards": [
@@ -2526,107 +2440,6 @@
     },
     {
       "capabilities": [
-        "equip-restricted"
-      ],
-      "cards": [
-        "Commander's Plate"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equip commander {M}."
-    },
-    {
-      "capabilities": [
-        "equip-restricted"
-      ],
-      "cards": [
-        "Bilbo's Ring"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equip halfling {M}."
-    },
-    {
-      "capabilities": [
-        "equip-restricted"
-      ],
-      "cards": [
-        "Dúnedain Blade"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equip human {M}."
-    },
-    {
-      "capabilities": [
-        "equip-restricted"
-      ],
-      "cards": [
-        "Blackblade Reforged",
-        "Brotherhood Regalia",
-        "Excalibur, Sword of Eden"
-      ],
-      "class": "engine-gap",
-      "count": 3,
-      "phrase": "equip legendary creature {M}."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Whispersilk Cloak"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature can't be blocked and has shroud."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Silver Shroud Costume"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature can't be blocked."
-    },
-    {
-      "capabilities": [
-        "granted-abilities"
-      ],
-      "cards": [
-        "Mirror Shield"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature gets +N/+N and has hexproof and \"whenever a creature with deathtouch blocks or becomes blocked by ~, destroy that creature.\"."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Commander's Plate"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature gets +N/+N and has protection from each color that's not in your commander's color identity."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Sword of Fire and Ice"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature gets +N/+N and has protection from red and from blue."
-    },
-    {
-      "capabilities": [
         "granted-abilities"
       ],
       "cards": [
@@ -2635,17 +2448,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "equipped creature gets +N/+N and has trample and \"whenever ~ deals combat damage to a player or planeswalker, create that many treasure tokens.\"."
-    },
-    {
-      "capabilities": [
-        "granted-abilities"
-      ],
-      "cards": [
-        "Wrench"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature gets +N/+N and has vigilance and \"{M}, {T}: tap target creature.\"."
     },
     {
       "capabilities": [
@@ -2709,44 +2511,11 @@
         "keywords-new"
       ],
       "cards": [
-        "Lightning Greaves"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature has haste and shroud."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
         "Blade of Selves"
       ],
       "class": "engine-gap",
       "count": 1,
       "phrase": "equipped creature has myriad."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Trailblazer's Boots"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature has nonbasic landwalk."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Brotherhood Regalia"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature has ward {M}, is an assassin in addition to its other types, and can't be blocked."
     },
     {
       "capabilities": [
@@ -3307,6 +3076,44 @@
     },
     {
       "capabilities": [
+        "engine-checkcard-smoke"
+      ],
+      "cards": [
+        "Brotherhood Regalia",
+        "Commander's Plate",
+        "Dúnedain Blade",
+        "Konda's Hatamoto"
+      ],
+      "class": "engine-gap",
+      "count": 4,
+      "phrase": "no residue: checker fail"
+    },
+    {
+      "capabilities": [
+        "manifest-undeclared"
+      ],
+      "cards": [
+        "Anger"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "no residue: compiler unsupported (Slot)"
+    },
+    {
+      "capabilities": [
+        "manifest-undeclared"
+      ],
+      "cards": [
+        "Celestial Armor",
+        "Nagao, Bound by Honor",
+        "Silver Shroud Costume"
+      ],
+      "class": "engine-gap",
+      "count": 3,
+      "phrase": "no residue: compiler unsupported (Unimplemented)"
+    },
+    {
+      "capabilities": [
         "keywords-new",
         "static-subtype-or-filter"
       ],
@@ -3384,17 +3191,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "prevent all damage that sources of the color of your choice would deal this turn."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Hand of Honor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "protection from black."
     },
     {
       "capabilities": [
@@ -3756,29 +3552,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "that creature gains bushido N and becomes a samurai in addition to its other creature types."
-    },
-    {
-      "capabilities": [
-        "trigger-grant"
-      ],
-      "cards": [
-        "Celestial Armor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "that creature gains hexproof and indestructible until end of turn."
-    },
-    {
-      "capabilities": [
-        "keywords-new",
-        "trigger-grant"
-      ],
-      "cards": [
-        "Silver Shroud Costume"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "that creature gains shroud until end of turn."
     },
     {
       "capabilities": [
@@ -4348,17 +4121,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever a creature you control with power N or greater enters, draw a card."
-    },
-    {
-      "capabilities": [
-        "trigger-grant"
-      ],
-      "cards": [
-        "Atarka, World Render"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a dragon you control attacks, it gains double strike until end of turn."
     },
     {
       "capabilities": [
@@ -5024,17 +4786,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever ~ attacks, for each opponent, tap up to one target creature that player controls."
-    },
-    {
-      "capabilities": [
-        "trigger-grant"
-      ],
-      "cards": [
-        "Nagao, Bound by Honor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ attacks, samurai creatures you control get +N/+N until end of turn."
     },
     {
       "capabilities": [
@@ -6022,24 +5773,19 @@
       "gap": "counters-targets"
     },
     {
-      "alsoNeedsCompilerWork": true,
-      "card": "Akroma's Memorial",
-      "gap": "keywords-new"
-    },
-    {
       "alsoNeedsCompilerWork": false,
       "card": "Anger",
-      "gap": "static-conditional"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Atarka, World Render",
-      "gap": "trigger-grant"
+      "gap": "manifest-undeclared"
     },
     {
       "alsoNeedsCompilerWork": false,
       "card": "Authority of the Consuls",
       "gap": "entry-other"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Blackblade Reforged",
+      "gap": "static-counted"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6053,18 +5799,18 @@
     },
     {
       "alsoNeedsCompilerWork": false,
+      "card": "Brotherhood Regalia",
+      "gap": "engine-checkcard-smoke"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
       "card": "Cathars' Crusade",
       "gap": "trigger-counters"
     },
     {
       "alsoNeedsCompilerWork": false,
       "card": "Celestial Armor",
-      "gap": "trigger-grant"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Champion's Helm",
-      "gap": "static-conditional"
+      "gap": "manifest-undeclared"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6078,8 +5824,13 @@
     },
     {
       "alsoNeedsCompilerWork": false,
+      "card": "Commander's Plate",
+      "gap": "engine-checkcard-smoke"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
       "card": "Dúnedain Blade",
-      "gap": "equip-restricted"
+      "gap": "engine-checkcard-smoke"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6138,16 +5889,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Hand of Honor",
-      "gap": "keywords-new"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Hero's Heirloom",
-      "gap": "static-conditional"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Heroic Intervention",
       "gap": "spell-continuous"
     },
@@ -6164,12 +5905,7 @@
     {
       "alsoNeedsCompilerWork": false,
       "card": "Konda's Hatamoto",
-      "gap": "static-conditional"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Lightning Greaves",
-      "gap": "keywords-new"
+      "gap": "engine-checkcard-smoke"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6183,13 +5919,8 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Mirror Shield",
-      "gap": "granted-abilities"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Nagao, Bound by Honor",
-      "gap": "trigger-grant"
+      "gap": "manifest-undeclared"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6200,11 +5931,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Path of Mettle // Metzali, Tower of Triumph",
       "gap": "multi-face"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Quick-Draw Katana",
-      "gap": "static-conditional"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6230,6 +5956,11 @@
       "alsoNeedsCompilerWork": false,
       "card": "Silence",
       "gap": "rules-effects"
+    },
+    {
+      "alsoNeedsCompilerWork": false,
+      "card": "Silver Shroud Costume",
+      "gap": "manifest-undeclared"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -6293,28 +6024,13 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Trailblazer's Boots",
-      "gap": "keywords-new"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Urza's Incubator",
       "gap": "choose-on-entry"
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Whispersilk Cloak",
-      "gap": "keywords-new"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Worship",
       "gap": "replacement-damage-rules"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Wrench",
-      "gap": "granted-abilities"
     }
   ]
 }

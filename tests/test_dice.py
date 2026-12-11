@@ -27,7 +27,7 @@ from deck_report import compile_card, judge_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.24.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 
@@ -204,7 +204,7 @@ ABLATIONS = [
     ("activated rollDice: effectsImplemented", _roll("activated"), "dice_roll",
      lambda m: m["v06"]["abilityKinds"]["activated"]["effectsImplemented"].remove("rollDice")),
     ("activated rollDice: effectsImplementedSince", _roll("activated"), "dice_roll",
-     lambda m: m["v06"]["abilityKinds"]["activated"].setdefault("effectsImplementedSince", {}).update(rollDice="0.25")),
+     lambda m: m["v06"]["abilityKinds"]["activated"].setdefault("effectsImplementedSince", {}).update(rollDice="0.26")),
     ("activated rollDice: activatedTargets", _roll("activated"), "dice_roll",
      lambda m: m["v06"]["activatedTargets"]["rollDice"].remove("you")),
     ("triggered rollDice: effectsImplemented", _roll("triggered"), "dice_roll",
@@ -216,13 +216,13 @@ ABLATIONS = [
     ("rollsDice: trigger.on values", _trigger("Whenever you roll one or more dice, you gain 1 life."), "dice_trigger",
      lambda m: _on(m)["values"].remove("rollsDice")),
     ("rollsDice: trigger.on valuesSince", _trigger("Whenever you roll one or more dice, you gain 1 life."),
-     "dice_trigger", lambda m: _on(m).setdefault("valuesSince", {}).update(rollsDice="0.25")),
+     "dice_trigger", lambda m: _on(m).setdefault("valuesSince", {}).update(rollsDice="0.26")),
     ("rollsDice: triggerSource each", _trigger("Whenever a player rolls one or more dice, you gain 1 life."),
      "dice_trigger", lambda m: m["v06"]["selector"]["shorthands"]["triggerSource"].pop("each")),
     ("damage to itself: triggerShapes", _self_damage, "trigger_watcher_effect",
      lambda m: m["v06"]["triggerShapes"]["damage"].remove("self")),
     ("damage to itself: triggerShapesSince", _self_damage, "trigger_watcher_effect",
-     lambda m: m["v06"]["triggerShapesSince"].update({"damage.self": "0.25"})),
+     lambda m: m["v06"]["triggerShapesSince"].update({"damage.self": "0.26"})),
 ]
 
 

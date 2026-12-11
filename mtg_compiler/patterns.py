@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import activated_extras, amounts, dice, events, optional, prevention, spell_targets, trigger_targets
+from . import activated_extras, amounts, dice, events, grants, optional, prevention, spell_targets, trigger_targets
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -382,6 +382,84 @@ PATTERNS: list[dict] = [
         "since": "0.6",
     },
     {
+        "id": "P066_static_grants",
+        "description": "<subject> <predicate>[, <predicate>]* [and <predicate>]. with an optional \"As long as equipped"
+                       " creature is <quality>, it\" / \"During your turn,\" / \"As long as you control a <noun>,\" / \"As"
+                       " long as this card is in your graveyard [and you control a <noun>],\" prefix -> one static per"
+                       " item: modifyPT, grantKeyword (any manifest keyword, protection from colours or the commander"
+                       " quality, landwalk, ward {N}), grantAbility (a quoted ability), changeTypes (\"is a <Subtype> in"
+                       " addition to its other types\") (DSL 0.25; engine 0.3.36; ruling f8029c7-batch1). Fires only on a"
+                       " sentence with a batch-1 word (`grants.ACCEPT`), so P037-P039 keep every other sentence.",
+        "regex": grants.STATIC_REGEX,
+        "accept": grants.ACCEPT,
+        "kind": "static",
+        "samples": ["Lightning Greaves", "Akroma's Memorial", "Konda's Hatamoto", "Anger", "Wrench", "Mirror Shield"],
+        "since": "0.25",
+    },
+    {
+        "id": "P067_keyword_line",
+        "description": "Protection from <colour>[ and from <colour>]* | <land type>walk | nonbasic landwalk. -> keyword"
+                       " abilities (protection: one per colour, 702.16g) (DSL 0.25; engine 0.3.36).",
+        "regex": grants.KEYWORD_LINE_REGEX,
+        "kind": "keyword",
+        "samples": ["Hand of Honor"],
+        "since": "0.25",
+    },
+    {
+        "id": "P068_equip_quality",
+        "description": "Equip legendary creature | commander | <creature type> {cost}. -> keyword equip with a `target`"
+                       " quality (702.6c; DSL 0.25; engine 0.3.36).",
+        "regex": grants.EQUIP_REGEX,
+        "kind": "keyword",
+        "samples": ["Brotherhood Regalia", "Commander's Plate", "Dúnedain Blade"],
+        "since": "0.25",
+    },
+    {
+        "id": "P069_attacks_it_gains",
+        "description": "Whenever a|an|another <noun> you control attacks, it gains <keyword list> until end of turn. ->"
+                       " watcher on attacks, grantKeyword on the trigger object (DSL 0.25; engine 0.3.36).",
+        "regex": grants.ATTACKS_GAINS_REGEX,
+        "kind": "triggered",
+        "samples": ["Atarka, World Render"],
+        "since": "0.25",
+    },
+    {
+        "id": "P070_trigger_group_pump",
+        "description": "When|Whenever ~ attacks|blocks|becomes blocked|enters, <group> you control get +N/+M until end of"
+                       " turn. -> a triggered pump on each of the group, locked at resolution (611.2c; DSL 0.25).",
+        "regex": grants.GROUP_PUMP_REGEX,
+        "kind": "triggered",
+        "samples": ["Nagao, Bound by Honor"],
+        "since": "0.25",
+    },
+    {
+        "id": "P071_attach_then_grant",
+        "description": "P064's attach-self trigger. That creature gains <keyword list> until end of turn. -> the attach,"
+                       " then grantKeyword on the chosen target (the only two-effect trigger; DSL 0.25; engine 0.3.36)."
+                       " The two sentences are joined by `grants.join_attach_then_grant` before the patterns run.",
+        "regex": grants.ATTACH_THEN_GRANT_REGEX,
+        "kind": "triggered",
+        "samples": ["Celestial Armor", "Silver Shroud Costume"],
+        "since": "0.25",
+    },
+    {
+        "id": "P072_partner_destroy",
+        "description": "Whenever a creature with <keyword> blocks or becomes blocked by ~|this creature, destroy that"
+                       " creature. -> trigger blocks/becomesBlocked with `partner`, destroy the trigger object (DSL 0.25).",
+        "regex": grants.PARTNER_REGEX,
+        "kind": "triggered",
+        "samples": ["Mirror Shield (inside its quoted ability)"],
+        "since": "0.25",
+    },
+    {
+        "id": "P073_activated_tap",
+        "description": "<costs>: Tap target <noun>. -> activated `tap` on a target word of `activatedTargets.tap` (DSL 0.25).",
+        "regex": grants.TAP_REGEX,
+        "kind": "activated",
+        "samples": ["Wrench (inside its quoted ability)"],
+        "since": "0.25",
+    },
+    {
         "id": "P037_equipped_pt",
         "description": "Equipped creature gets +N/+M. -> static modifyPT, affected=host, duration=indefinite"
                        " (0.6; engine 0.3.5 slice AE). Negative/variable deltas have no slot (C4) and stay residue.",
@@ -694,6 +772,18 @@ PATTERNS: list[dict] = [
     },
 ]
 
+# Card batch 1 (engine 0.3.36, DSL 0.25): pattern id -> builder in `grants.py`.
+GRANT_BUILDERS = {
+    "P066_static_grants": grants.build_static,
+    "P067_keyword_line": grants.build_keyword_line,
+    "P068_equip_quality": grants.build_equip,
+    "P069_attacks_it_gains": grants.build_attacks_gains,
+    "P070_trigger_group_pump": grants.build_group_pump,
+    "P071_attach_then_grant": grants.build_attach_then_grant,
+    "P072_partner_destroy": grants.build_partner,
+    "P073_activated_tap": grants.build_tap,
+}
+
 # The marker a P053 self modifier ("This spell costs ...") travels under in the abilities list; the card
 # assembly (`pipeline.build_card_dsl`) moves it to the card field `costModifier`.
 SELF_COST_MODIFIER = "_selfCostModifier"
@@ -762,6 +852,8 @@ MISSING_PATTERNS: list[dict] = [
         "id": "M06_protection",
         "regex": r"[Pp]rotection from",
         "construct": "keyword_protection",
+        # 0.25 (engine 0.3.36): P066/P067 read protection from colours and the commander quality; others refused there.
+        "excepts": [(grants.STATIC_REGEX, "0.25"), (grants.KEYWORD_LINE_REGEX, "0.25")],
         "proposedNodeShape": {
             "keyword": "protection",
             "params": {"from": "<quality>"},
@@ -824,6 +916,8 @@ MISSING_PATTERNS: list[dict] = [
         "id": "M13_tap_effect",
         "regex": "[Tt]ap (up to .*? )?target",
         "construct": "effect_tap",
+        # 0.25 (engine 0.3.36): P073 reads "<costs>: Tap target <noun>.", alone or quoted in a P066 grant.
+        "excepts": [(grants.TAP_REGEX, "0.25"), (grants.STATIC_REGEX, "0.25")],
         "proposedNodeShape": {"node": "tap", "params": {"target": "targetPermanent"}},
     },
     {
@@ -1435,6 +1529,16 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
             return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
                                 "proposedNodeShape": {"note": built.reason}}}
         return built if pid == "P065_spell_target_creature" else {"ability": built}
+    if pid in GRANT_BUILDERS:
+        man = events._manifest()
+        fn = GRANT_BUILDERS[pid]
+        built = (fn(m, man, dsl, parse_activation_costs) if pid == "P073_activated_tap" else fn(m, man, dsl))
+        if built is None:
+            return {}
+        if isinstance(built, Refused):
+            return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
+                                "proposedNodeShape": {"note": built.reason}}}
+        return {"abilities": built} if isinstance(built, list) else {"ability": built}
     if pid == "P063_affinity":
         built = build_affinity(m, dsl=dsl)
         if built is None:
@@ -1546,6 +1650,8 @@ def match_pattern(sentence: str, dsl: str = "0.1") -> tuple[dict | None, dict | 
             continue
         rx = pat["regex02"] if "regex02" in pat and dsl_at_least(dsl, "0.2") else pat["regex"]
         m = re.match(rx, s, re.IGNORECASE)
+        if m and "accept" in pat and not pat["accept"].search(s):
+            continue
         if m:
             return pat, m
     return None, None
@@ -1914,6 +2020,8 @@ def parse_text(
     from .normalize import mark_after_activated
 
     marked = mark_after_activated(oracle_text)
+    if dsl_at_least(dsl, "0.25"):
+        marked = grants.join_attach_then_grant(marked)     # P071: the attach trigger and its "That creature gains"
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)
@@ -1923,6 +2031,8 @@ def parse_text(
             if extra is not None:
                 if_you_do.setdefault(host_text, [None] * len(extras))[i] = extra
     keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound])
+    # A protection line P066/P067 read at this stamp is not a missing keyword (0.25, engine 0.3.36).
+    kw_missing = [k for k in kw_missing if not grants.reads(k.get("oraclePhrase", ""), dsl)]
     abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs, if_you_do)
     # A sentence bound to an activated ability on its line is not parsed alone: no pattern joins it to
     # that ability, so it is residue (C4).
