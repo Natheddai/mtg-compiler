@@ -30,7 +30,7 @@ from deck_report import compile_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.26.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 _REAL: dict = {}
@@ -220,7 +220,7 @@ def test_a_lone_gain_life_sentence_is_still_a_spell():
 
 HAND_ABLATIONS = [
     ("zone hand not implemented", lambda m: m["v06"]["abilityKinds"]["activated"]["fields"]["zone"]["implemented"].remove("hand")),
-    ("zone since after the stamp", lambda m: m["v06"]["abilityKinds"]["activated"]["fields"]["zone"].update(since="0.26")),
+    ("zone since after the stamp", lambda m: m["v06"]["abilityKinds"]["activated"]["fields"]["zone"].update(since="0.27")),
     ("discard cost not implemented", lambda m: m["v06"]["abilityKinds"]["activated"]["costsImplemented"].remove("discard")),
     ("discard scope self", lambda m: m["v06"]["costs"]["kinds"]["discard"]["objectScope"].remove("self")),
     ("discard position activated", lambda m: m["v06"]["costs"]["kinds"]["discard"]["positions"].remove("activated")),

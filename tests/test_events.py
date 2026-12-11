@@ -28,7 +28,7 @@ from deck_report import compile_card, judge_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.26.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 
@@ -135,8 +135,6 @@ def test_a_computed_amount_rides_on_an_or_trigger():
 
 
 @pytest.mark.parametrize("text", [
-    "When ~ enters, draw a card.",                                     # a single old event: only its pump is read here
-    "Whenever ~ dies, you gain 2 life.",
     "Whenever ~ blocks or blocks, draw a card.",                       # the same event twice
     "Whenever ~ is dealt combat damage, draw a card.",                 # `combat` is dealsDamage-only
     "Whenever ~ blocks or becomes blocked, it gets +X/+X until end of turn.",   # a variable pump: not read
@@ -171,13 +169,26 @@ def test_a_watcher_may_pump_the_card_itself():
 
 @pytest.mark.parametrize("text", [
     "Whenever one or more creatures you control block, you gain 1 life.",       # "one or more" for these events: no
-    "Whenever a creature you control blocks or becomes blocked, you gain 1 life.",   # orOn on a watcher: no
-    "Whenever a creature you control blocks, it gets +1/+1 until end of turn.",     # "it" is the watched creature
     "Whenever a white creature you control blocks, you gain 1 life.",             # an unread word
 ])
 def test_watcher_words_not_read_are_residue(text):
     card, residue = compiled(text)
     assert residue and (card is None or not card.get("abilities"))
+
+
+@pytest.mark.parametrize("text", [
+    "When ~ enters, draw a card.",
+    "Whenever ~ dies, you gain 2 life.",
+    "Whenever a creature you control blocks or becomes blocked, you gain 1 life.",
+    "Whenever a creature you control blocks, it gets +1/+1 until end of turn.",
+])
+def test_sentences_these_patterns_leave_are_read_by_batch_2_only_from_dsl_0_26(text):
+    """P058/P059 still do not read these (an old single event, orOn on a watcher, the watched creature's pump); batch 2's
+    P074 does, from DSL 0.26 (`tests/test_batch2.py`)."""
+    assert patterns.batch2.read(text, DSL)[0] == "P074_batch2_trigger"
+    assert judge(text)["compilerVerdict"] == "supported"
+    _card, residue = compile_card(scry(text, "Creature — Human", "Probe"), "0.25", MANIFEST)
+    assert residue
 
 
 # ------------------------------------------------------------------------------------------------- the dsl gate
@@ -257,12 +268,14 @@ def test_ablation_each_pattern_removed_leaves_its_sentence_as_residue():
                           ("P059_watcher_combat_event", "Whenever a creature you control blocks, you gain 1 life.")):
         _, residue = compiled(sentence)
         assert residue == []
-        saved = list(patterns.PATTERNS)
+        saved, fallback = list(patterns.PATTERNS), patterns.batch2.read
         try:
             patterns.PATTERNS[:] = [p for p in saved if p["id"] != pid]
+            patterns.batch2.read = lambda s, dsl: None          # batch 2 reads what no pattern reads: off here
             _, residue = compiled(sentence)
         finally:
             patterns.PATTERNS[:] = saved
+            patterns.batch2.read = fallback
         assert residue, pid
 
 

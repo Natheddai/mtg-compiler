@@ -1,0 +1,23 @@
+# Compiler ruling — card batch 2 compiler half: re-pin to engine 0.3.37 (DSL v0.26) + the batch's patterns + the 8 freed batch 1 cards
+
+Date: 2026-12-11 · **Builder:** the batch 2 builder thread that built the engine half (one thread for both halves) · Roadmap: milestone 3, `notes/card-push-plan.md` batch 2; REVIEWER_STATUS Next item 1. Engine half approved and merged: `rulings/engine/ENGINE-2026-12-11-b8ce794-review.md` (merge `72e517c`).
+
+**In plain terms:** the engine now plays batch 2's rules and its card checker is fixed. This slice teaches the compiler to write the batch 2 cards and lets the 8 waiting batch 1 cards count. Target: 22 batch 2 cards and the 8 batch 1 cards, up to 30 deck cards. What could go wrong: a card needs one more piece than the batch gave; the report names it and why. Nothing is needed from the user.
+
+## Process
+1. Fetch this ruling from `mtg-reviewer` `main`. Work on your session's branch from the compiler's `origin/main`; never push to `main`, never merge your own pull request.
+2. **First commit:** `rulings/COMPILER-2026-12-11-f47045f-review.md` (the batch 1 approval, not yet committed here) and this ruling, verbatim from `mtg-reviewer` `main` `rulings/compiler/`.
+3. Then the re-pin, the patterns, `HANDOFF.md` and the report in one pull request. `bash tools/prepush.sh` on the committed tree, push, open the PR, wait for CI on its head. Then stop for one review.
+
+## The re-pin
+1. Vendor from `relay/engine-contract-0.3.37/` and `relay/engine-checkcard-0.3.37/` (only what code or tests read, each file unchanged, sums checked). `ENGINE_VERSION` 0.3.37; stamp `dsl` **0.26** (`card-dsl.v0.26.json`, `schema-diff-v025-v026.json` versionOk). Regenerate `output/v06/` and the deck files.
+2. **Remove all four `KNOWN_ENGINE_DISAGREEMENTS` entries** (ruling r5 item 4): the reviewer ran the 0.3.37 checker on all 8 batch 1 cards compiled by compiler `e676466`, and each passes. R-5 must pass with the list empty.
+3. **What the manifest adds (read `COMPILER_README.md`'s 0.3.37 section for exact shapes):** trigger events `castSpell` (`castSource`), `becomesTapped`, `becomesTarget` (`by`); trigger fields `alone`, `entered`; selector fields `attachedBy`, `anyOf`; `ref` `triggerPlayer`; amount `eventAmount`; damage `source`; `addCounters` in triggers (kinds `p1p1`, `hone`; self, group, host, trigger object, chosen target of any controller); condition `is` and `controls` with `atLeast` (interveningIf); `anyTypes`/`anySubtypes`/`stats` at `triggerSource`; plus 0.25 keys that 0.3.36 under-declared (`staticCommonFields` incl. `zone`, `triggerEffectSequences` for attach-then-grant, `triggerGroups` for group pumps). `shroud` and `cant_be_blocked` now carry `keywordsSince` 0.25.
+4. **Read the manifest, never a list of your own (C3); each recogniser is data with tests (C8),** one test per shape and per named refusal, general wording (any spell type, any counter kind the manifest implements, any subtype). Say so where a pattern fits only one card.
+5. **Refuse by name:** `becomesTarget` from a copy or a changed target (engine O-44: nothing to emit, but a text that says "becomes the target of a copy" is refused); "any number of targets" and reflexive triggers (Thorin, Mountain-king, batch 5); counter kinds the manifest doesn't list as implemented.
+
+## Expected (not targets)
+Batch 2 (22): Cathars' Crusade, Colossal Majesty, Dragonmaster Outcast, Dwalin, Weaponmaster, Dwarven Mine, Eiganjo Exemplar, Electrostatic Infantry, Erebor Flamesmith, Garruk's Uprising, Gimli of the Glittering Caves, Gimli, Counter of Kills, Gold Pan, Goldvein Pick, Indebted Samurai, Reyav, Master Smith, Seven-Tail Mentor, Sram, Tarrian's Soulcleaver, Thorin, Company's Leader, Thunderbreak Regent, Warchanter Skald, Wrathful Red Dragon. Batch 1 (8): Brotherhood Regalia, Commander's Plate, Dúnedain Blade, Konda's Hatamoto, Anger, Celestial Armor, Silver Shroud Costume, Nagao, Bound by Honor. List **every card that changes status, both directions, with why** (expect most of the 58 batch 1 checker-fail corpus cards to move to fully supported); a card that loses support is a finding. Any R-5 disagreement is a finding for the engine, never a new allowlist entry without a reviewer ruling.
+
+## Report
+Usual template: `git log -3 --oneline`, `git status --short`; CI links; gates line; corpus line (was all 1914/32502, precon 68/652, own 71/280); deck line (was Dain 20/79, Frodo 24/76, Slow Samurai 18/73, Vrondiss 20/77); coverage delta per status; the status-change list; the four deck files' SHA-256s; `tools/card_push_plan.py` re-run with batch counts; **"Magic scenarios to check"**, e.g. "Dwarven Mine with two other Mountains enters tapped and makes no Dwarf."

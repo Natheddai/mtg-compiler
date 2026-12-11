@@ -44,7 +44,8 @@ def _read(text, dsl=DSL):
 
 
 def _supported(card):
-    return schema_first_verdicts(ORACLE, {"schemaVersion": DSL, "cards": [card]}, SCHEMA)[1][0]
+    """True only when the oracle supports the card (a Result tuple is always truthy, so read ``supported``)."""
+    return schema_first_verdicts(ORACLE, {"schemaVersion": DSL, "cards": [card]}, SCHEMA)[1][0].supported
 
 
 def _card(text, type_line=EQUIPMENT):
@@ -155,7 +156,7 @@ def test_protection_from_anything_but_colours_is_refused_by_name():
 
 
 @pytest.mark.parametrize("ablate,name", [
-    (lambda m: m["v06"]["abilityKinds"]["static"]["fields"]["from"].update(since="0.26"), "keyword_protection"),
+    (lambda m: m["v06"]["abilityKinds"]["static"]["fields"]["from"].update(since="0.27"), "keyword_protection"),
     (lambda m: m["v06"]["abilityKinds"]["static"]["fields"]["from"]["fields"]["quality"].update(values=[]),
      "keyword_protection"),
 ])
@@ -169,7 +170,7 @@ def test_ablation_the_protection_gates_are_named(ablate, name):
 
 def test_ablation_a_keyword_value_from_a_later_minor_is_unread():
     m = copy.deepcopy(MANIFEST)
-    m["v06"]["abilityKinds"]["static"]["fields"]["keyword"]["valuesSince"]["landwalk"] = "0.26"
+    m["v06"]["abilityKinds"]["static"]["fields"]["keyword"]["valuesSince"]["landwalk"] = "0.27"
     text = "Equipped creature has nonbasic landwalk."
     assert grants.build_static(re.match(grants.STATIC_REGEX, text, re.IGNORECASE), m, DSL) is None
 
@@ -189,7 +190,7 @@ def test_a_landwalk_line_is_a_landwalk_keyword():
 
 def test_ablation_the_protection_keyword_value_is_named():
     m = copy.deepcopy(MANIFEST)
-    m["v06"]["abilityKinds"]["keyword"]["fields"]["keyword"]["valuesSince"]["protection"] = "0.26"
+    m["v06"]["abilityKinds"]["keyword"]["fields"]["keyword"]["valuesSince"]["protection"] = "0.27"
     built = grants.build_keyword_line(re.match(grants.KEYWORD_LINE_REGEX, "Protection from red", re.IGNORECASE), m, DSL)
     assert isinstance(built, Refused) and built.construct == "keyword_protection"
 
@@ -209,7 +210,7 @@ def test_equip_with_a_quality_is_the_equip_target(text, target):
 
 def test_ablation_the_equip_target_field_is_named():
     m = copy.deepcopy(MANIFEST)
-    m["v06"]["abilityKinds"]["keyword"]["fields"]["target"]["since"] = "0.26"
+    m["v06"]["abilityKinds"]["keyword"]["fields"]["target"]["since"] = "0.27"
     built = grants.build_equip(re.match(grants.EQUIP_REGEX, "Equip commander {3}", re.IGNORECASE), m, DSL)
     assert isinstance(built, Refused) and built.construct == "equip_quality"
 

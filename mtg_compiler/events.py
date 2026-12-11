@@ -198,7 +198,7 @@ def build_watcher(m: re.Match, manifest: dict | None = None, dsl: str | None = N
     effect = _effect(m.group("body"), man, dsl, computed=False)
     if effect is None or isinstance(effect, Refused):
         return effect
-    refusal = watchers.source_refusal(sel, False, man, event)
+    refusal = watchers.source_refusal(sel, False, man, event, dsl=dsl)
     if refusal is not None:
         return refusal
     return {"kind": "triggered", "trigger": {"on": event, "source": sel}, "effects": [effect]}

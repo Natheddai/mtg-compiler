@@ -128,8 +128,8 @@ def generate(manifest: dict, manifest_name: str) -> str:
     L += ["### Target words", "", "Copy the object exactly where a slot says *target word*.", ""]
     for pos, title in (("target", "Effect `target`"), ("triggerSource", "Trigger `source`"),
                        ("staticAffected", "Static `affected`"), ("attachment", "Attach `attachment`"),
-                       ("damageRecipient", "Trigger `recipient`")):
-        if pos not in sh:        # `attachment` exists from 0.3.5, `damageRecipient` from 0.3.8
+                       ("damageRecipient", "Trigger `recipient`"), ("effectSource", "Damage `source` (0.26)")):
+        if pos not in sh:        # `attachment` exists from 0.3.5, `damageRecipient` from 0.3.8, `effectSource` 0.3.37
             continue
         L += [f"{title}:", ""]
         L += [f"- `{w}`: `{json.dumps(s, sort_keys=True, separators=(', ', ': '))}`"

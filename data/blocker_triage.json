@@ -472,13 +472,6 @@
     "duration": "indefinite"
    }
   },
-  "engine-checkcard-smoke": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "note": "fix the smoke scenario, not the card"
-   },
-   "title": "engine check-card smoke fails a card the manifest declares (batch 2 A1/A2; ruling COMPILER-2026-12-11-batch1-r5)"
-  },
   "entry-other": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -700,13 +693,6 @@
     "kind": "triggered"
    },
    "title": "adding mana from a trigger"
-  },
-  "manifest-undeclared": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "note": "declare the shape in the manifest"
-   },
-   "title": "the engine runs the shape but its manifest does not declare it: static zone, attach-then-grant, group pump (batch 2 B1)"
   },
   "may-and-if-you-do": {
    "class": "engine-gap",
@@ -1324,16 +1310,6 @@
    "library-top",
    "variable-amounts"
   ],
-  "at the beginning of your upkeep, if you control N or more artifacts, you gain N life.": [
-   "intervening-if"
-  ],
-  "at the beginning of your upkeep, if you control N or more lands, create a N/N red dragon creature token with flying.": [
-   "intervening-if",
-   "token-in-trigger"
-  ],
-  "at the beginning of your upkeep, if you control a creature with power N or greater, draw a card.": [
-   "intervening-if"
-  ],
   "at the beginning of your upkeep, look at the top card of your library.": [
    "library-top"
   ],
@@ -1410,12 +1386,6 @@
   "creatures you control gain indestructible until end of turn.": [
    "spell-continuous"
   ],
-  "creatures you control have haste.": [
-   "static-team-keyword"
-  ],
-  "creatures you control have trample.": [
-   "static-team-keyword"
-  ],
   "creatures you control of the chosen type get +N/+N and have first strike and trample.": [
    "choose-on-entry",
    "static-subtype-or-filter"
@@ -1453,8 +1423,7 @@
    "destroy-nonCreature"
   ],
   "dragons — whenever a creature you control leaves the battlefield, ~ deals N damage to any target.": [
-   "damage-targets",
-   "modal"
+   "trigger-targets"
   ],
   "draw N cards and create N treasure tokens.": [
    "multi-effect",
@@ -1709,14 +1678,8 @@
    "attack-restrictions",
    "planeswalker"
   ],
-  "no residue: checker fail": [
-   "engine-checkcard-smoke"
-  ],
-  "no residue: compiler unsupported (Slot)": [
-   "manifest-undeclared"
-  ],
-  "no residue: compiler unsupported (Unimplemented)": [
-   "manifest-undeclared"
+  "no residue: compiler unsupported (Parameter)": [
+   "hybrid-mana"
   ],
   "nontoken creatures you control have riot.": [
    "keywords-new",
@@ -1801,9 +1764,6 @@
   "scry N.": [
    "multi-effect",
    "scry-draw-discard"
-  ],
-  "shooting star — whenever ~ attacks, put a +N/+N counter on it.": [
-   "trigger-counters"
   ],
   "smash relics — destroy up to x target artifacts and/or enchantments.": [
    "destroy-nonCreature",
@@ -1941,14 +1901,6 @@
    "library-top",
    "trigger-events"
   ],
-  "when ~ enters or dies, put a +N/+N counter on target creature or vehicle you control.": [
-   "trigger-counters",
-   "trigger-targets"
-  ],
-  "when ~ enters untapped, create a N/N red dwarf creature token.": [
-   "token-in-trigger",
-   "trigger-events"
-  ],
   "when ~ enters, attach any number of target equipment you control to target creature you control.": [
    "trigger-attach",
    "trigger-targets"
@@ -1957,9 +1909,6 @@
    "granted-abilities",
    "token-in-trigger",
    "token-rich"
-  ],
-  "when ~ enters, create a treasure token.": [
-   "token-in-trigger"
   ],
   "when ~ enters, destroy all artifacts and enchantments your opponents control.": [
    "destroy-nonCreature",
@@ -1985,9 +1934,6 @@
    "may-and-if-you-do",
    "trigger-targets"
   ],
-  "when ~ enters, if you control a creature with power N or greater, draw a card.": [
-   "intervening-if"
-  ],
   "when ~ enters, look at the top N cards of your library.": [
    "library-top"
   ],
@@ -2009,29 +1955,13 @@
   "when ~ is put into a graveyard from the battlefield, exile equipped creature.": [
    "zone-return"
   ],
-  "whenever a creature an opponent controls dies, ~ deals N damage to that creature's controller.": [
-   "trigger-targets"
-  ],
   "whenever a creature you control enters, it deals damage equal to its power to any target.": [
    "trigger-targets",
    "variable-amounts"
   ],
-  "whenever a creature you control enters, put a +N/+N counter on each creature you control.": [
-   "trigger-counters"
-  ],
-  "whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn.": [
-   "trigger-grant",
-   "trigger-watcher-filters"
-  ],
   "whenever a creature you control with flying enters, it gains haste until end of turn.": [
    "trigger-grant",
    "trigger-watcher-filters"
-  ],
-  "whenever a creature you control with power N or greater enters, draw a card.": [
-   "trigger-watcher-filters"
-  ],
-  "whenever a dragon you control becomes the target of a spell or ability an opponent controls, ~ deals N damage to that player.": [
-   "trigger-events"
   ],
   "whenever a dragon you control enters, it deals x damage to any target, where x is the number of dragons you control.": [
    "damage-targets",
@@ -2042,28 +1972,9 @@
    "trigger-counters",
    "trigger-events"
   ],
-  "whenever a dragon you control is dealt damage, it deals that much damage to any target that isn't a dragon.": [
-   "trigger-events",
-   "trigger-targets"
-  ],
-  "whenever a dwarf you control becomes tapped, create a treasure token.": [
-   "token-in-trigger",
-   "trigger-events"
-  ],
-  "whenever a dwarf you control deals combat damage to a player or battle, create N treasure tokens.": [
-   "token-in-trigger"
-  ],
   "whenever a legendary creature you control enters, you may attach ~ to it.": [
    "may-and-if-you-do",
    "trigger-attach",
-   "trigger-watcher-filters"
-  ],
-  "whenever a samurai or warrior you control attacks alone, it gains lifelink until end of turn.": [
-   "trigger-grant",
-   "trigger-watcher-filters"
-  ],
-  "whenever a samurai or warrior you control attacks alone, it gets +N/+N until end of turn.": [
-   "trigger-grant",
    "trigger-watcher-filters"
   ],
   "whenever a samurai or warrior you control attacks alone, tap target creature you don't control.": [
@@ -2079,9 +1990,6 @@
   "whenever a samurai or warrior you control attacks alone, you may pay {M}.": [
    "may-and-if-you-do",
    "trigger-watcher-filters"
-  ],
-  "whenever a samurai you control dies, you may put a +N/+N counter on ~.": [
-   "trigger-counters"
   ],
   "whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice.": [
    "sacrifice-players",
@@ -2106,17 +2014,6 @@
    "trigger-events",
    "unless-pays",
    "variable-amounts"
-  ],
-  "whenever another artifact or creature is put into a graveyard from the battlefield, put a +N/+N counter on equipped creature.": [
-   "trigger-counters",
-   "trigger-events"
-  ],
-  "whenever another dwarf or equipment you control enters, draw a card.": [
-   "trigger-watcher-filters"
-  ],
-  "whenever another legendary creature you control enters, put a +N/+N counter on ~.": [
-   "trigger-counters",
-   "trigger-watcher-filters"
   ],
   "whenever another nontoken creature you control dies, if it was enchanted or equipped, return it to its owner's hand.": [
    "intervening-if",
@@ -2162,17 +2059,10 @@
   "whenever equipped creature deals combat damage to a player, choose a creature type.": [
    "choose-on-entry"
   ],
-  "whenever equipped creature deals combat damage to a player, create a treasure token.": [
-   "token-in-trigger"
-  ],
   "whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.": [
    "cost-modifiers",
    "may-and-if-you-do",
    "multi-effect"
-  ],
-  "whenever equipped creature deals combat damage to a player, you may draw N cards.": [
-   "may-and-if-you-do",
-   "scry-draw-discard"
   ],
   "whenever equipped creature deals combat damage to a player, ~ deals N damage to any target and you draw a card.": [
    "multi-effect",
@@ -2211,16 +2101,6 @@
    "trigger-counters",
    "trigger-events"
   ],
-  "whenever you cast an aura, equipment, or vehicle spell, draw a card.": [
-   "trigger-events"
-  ],
-  "whenever you cast an instant or sorcery spell, put a +N/+N counter on ~.": [
-   "trigger-counters",
-   "trigger-events"
-  ],
-  "whenever you cast an instant or sorcery spell, ~ deals N damage to each opponent.": [
-   "trigger-events"
-  ],
   "whenever you gain life, you may pay {M}.": [
    "may-and-if-you-do",
    "trigger-events"
@@ -2255,17 +2135,9 @@
    "tap-untap",
    "trigger-targets"
   ],
-  "whenever ~ becomes tapped, if it's enchanted or equipped, create a N/N red dwarf berserker creature token.": [
-   "intervening-if",
-   "token-in-trigger",
-   "trigger-events"
-  ],
   "whenever ~ becomes tapped, you may pay {M}.": [
    "may-and-if-you-do",
    "trigger-events"
-  ],
-  "whenever ~ deals combat damage to a player, create a treasure token.": [
-   "token-in-trigger"
   ],
   "whenever ~ enters or attacks, exile the top x cards of your library, where x is the number of creatures you control with power N or greater.": [
    "library-top",
@@ -2273,13 +2145,7 @@
    "variable-amounts"
   ],
   "whenever ~ enters or attacks, put a +N/+N counter on target creature.": [
-   "trigger-counters",
-   "trigger-targets",
-   "trigger-watcher-filters"
-  ],
-  "whenever ~ enters or attacks, put a hone counter on each equipment you control.": [
-   "trigger-counters",
-   "trigger-watcher-filters"
+   "trigger-targets"
   ],
   "whenever ~ or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield.": [
    "trigger-targets",
@@ -2512,9 +2378,6 @@
   "~ deals x damage to each creature, where x is the number of creatures on the battlefield.": [
    "damage-targets",
    "variable-amounts"
-  ],
-  "~ enters tapped unless you control N or more other mountains.": [
-   "entry-unless-controls"
   ],
   "~ enters tapped unless you control a basic land.": [
    "entry-unless-controls"

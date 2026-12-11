@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import activated_extras, amounts, dice, events, grants, optional, prevention, spell_targets, trigger_targets
+from . import activated_extras, amounts, batch2, dice, events, grants, optional, prevention, spell_targets, trigger_targets
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -769,6 +769,28 @@ PATTERNS: list[dict] = [
         "kind": "spell",
         "samples": ["Withstand Death"],
         "since": "0.14",
+    },
+    {
+        "id": "P074_batch2_trigger",
+        "description": "<head>, [if <condition>, ]<effect>. -> a triggered ability: castSpell, becomesTapped, becomesTarget"
+                       " (`by`), attacks `alone`, enters `entered`, combat damage to a player, watchers with anyTypes /"
+                       " anySubtypes / attachedBy / stats, interveningIf controls (`atLeast`) and `is`, triggered"
+                       " addCounters (self, host, trigger object, group, chosen target), damage to the trigger player,"
+                       " eventAmount and a damage `source` (DSL 0.26; engine 0.3.37; grammar in `batch2.py`). Also read"
+                       " (`batch2.read`) after an older pattern leaves a sentence unread.",
+        "regex": batch2.TRIGGER_REGEX,
+        "kind": "triggered",
+        "samples": ["Cathars' Crusade", "Sram, Senior Edificer", "Thunderbreak Regent", "Wrathful Red Dragon"],
+        "since": "0.26",
+    },
+    {
+        "id": "P075_enters_tapped_unless_count",
+        "description": "~/This land enters tapped unless you control <N> or more [other] <plural noun>. -> replacement"
+                       " entersBattlefield/self/enterTapped, unless controls atLeast N (DSL 0.26; `batch2.py`).",
+        "regex": batch2.ENTERS_UNLESS_REGEX,
+        "kind": "replacement",
+        "samples": ["Dwarven Mine"],
+        "since": "0.26",
     },
 ]
 
@@ -1529,6 +1551,9 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
             return {"missing": {"construct": built.construct, "oraclePhrase": sentence.strip(),
                                 "proposedNodeShape": {"note": built.reason}}}
         return built if pid == "P065_spell_target_creature" else {"ability": built}
+    if pid in (batch2.TRIGGER_ID, batch2.ENTERS_UNLESS_ID):
+        read = batch2.read(sentence, dsl)
+        return {} if read is None or read[0] != pid else read[1]
     if pid in GRANT_BUILDERS:
         man = events._manifest()
         fn = GRANT_BUILDERS[pid]
@@ -1589,7 +1614,7 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
                                 "proposedNodeShape": {"note": built.reason}}}
         return {"ability": built}
     if pid == "P052_watcher_enters":
-        built = build_watcher_enters(m)
+        built = build_watcher_enters(m, dsl=dsl)
         if built is None:
             return {}
         if isinstance(built, Refused):
@@ -1664,9 +1689,15 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
     if miss:
         return None, {"missing_only": miss}
     pat, m = match_pattern(s, dsl)
+    frag = build_from_match(pat["id"], m, s, dsl) if pat is not None else {}
+    if not frag:
+        # Card batch 2 (DSL 0.26, `batch2.py`) reads only what no older pattern read, so every older output is unchanged.
+        alt = batch2.read(s, dsl)
+        if alt is not None:
+            return alt
     if pat is None:
         return None, {}
-    return pat["id"], build_from_match(pat["id"], m, s, dsl)
+    return pat["id"], frag
 
 
 def _read_without_label_or_may(s: str, dsl: str) -> tuple[str, dict] | None:

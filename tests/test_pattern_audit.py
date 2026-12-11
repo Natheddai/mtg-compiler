@@ -453,6 +453,18 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "Tap target creature.",
         "{1}, {T}: Tap up to two target creatures.",
     ],
+    "P074_batch2_trigger": [
+        # no comma ends the trigger phrase
+        "Whenever this creature attacks draw a card.",
+        # a condition, not a trigger word
+        "If you control an artifact, draw a card.",
+        "As long as you control an artifact, this creature gets +1/+1.",
+    ],
+    "P075_enters_tapped_unless_count": [
+        "This land enters tapped unless you control a Mountain or a Forest.",
+        "This land enters tapped unless you control two or fewer other lands.",
+        "This land enters tapped.",
+    ],
 }
 
 

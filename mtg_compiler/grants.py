@@ -370,7 +370,7 @@ def build_attacks_gains(m: re.Match, man: dict, dsl: str) -> dict | Refused | No
         return None
     if not _trigger_shape_ok(man, dsl, "grantKeyword", "triggerObject"):
         return Refused("trigger_object", "the pinned manifest has no triggered `grantKeyword` on `triggerObject`")
-    refusal = watchers.source_refusal(sel, False, man, "attacks")
+    refusal = watchers.source_refusal(sel, False, man, "attacks", dsl=dsl)
     if refusal is not None:
         return refusal
     return {"kind": "triggered", "trigger": {"on": "attacks", "source": sel}, "effects": [_grant_effect(kws, "triggerObject")]}

@@ -26,7 +26,7 @@ from deck_report import compile_card, judge_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.26.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 SELF = {"self": True}
@@ -107,11 +107,21 @@ def test_you_may_is_optional_on_the_one_effect_in_a_triggered_or_activated_abili
     "You may draw a card.",                              # a spell clause: the manifest has no optional spell
     "Whenever ~ attacks, you may pay {1}. When you do, draw a card.",
     "You may cast spells as though they had flash.",
-    "Whenever ~ attacks, you may have ~ deal 1 damage to itself.",
 ])
 def test_you_may_anywhere_else_stays_unread(text):
     card, residue = compiled(text, type_line="Instant" if text.startswith("You may draw") else "Creature — Human")
     assert residue and not (card or {}).get("abilities")
+
+
+def test_you_may_have_the_card_deal_damage_to_itself_is_read_from_dsl_0_26():
+    """`optional.strip` turns "you may have ~ deal" into "~ deals"; batch 2 (DSL 0.26) reads "to itself" as `self`."""
+    text = "Whenever ~ attacks, you may have ~ deal 1 damage to itself."
+    card, residue = compiled(text, type_line="Creature — Human")
+    assert residue == [] and card["abilities"][0]["effects"] == [
+        {"node": "damage", "amount": 1, "target": SELF, "optional": True}]
+    assert judge(text)["compilerVerdict"] == "supported"
+    old, residue = compile_card(scry(text, "Creature — Human"), "0.25", MANIFEST)
+    assert residue and not (old or {}).get("abilities")
 
 
 def test_strip_drops_you_may_only_after_a_trigger_comma_or_a_colon():
@@ -134,7 +144,7 @@ def test_you_may_over_two_effects_is_refused_by_name():
 @pytest.mark.parametrize("mutate", [
     lambda m: m["v06"]["optionalEffects"]["kinds"]["optional"].remove("triggered"),
     lambda m: m["v06"]["effects"]["draw"]["slots"].pop("optional"),
-    lambda m: m["v06"]["optionalEffects"].__setitem__("since", "0.26"),
+    lambda m: m["v06"]["optionalEffects"].__setitem__("since", "0.27"),
     lambda m: m["v06"].pop("optionalEffects"),
 ])
 def test_ablation_the_manifest_entry_that_gates_optional_is_named_when_removed(mutate):
@@ -254,9 +264,9 @@ def test_it_is_the_card_only_after_a_self_trigger():
 @pytest.mark.parametrize("mutate", [
     lambda m: m["v06"]["abilityKinds"]["triggered"]["effectsImplemented"].remove("attach"),
     lambda m: m["v06"]["triggerShapes"]["attach"].remove("self"),
-    lambda m: m["v06"]["abilityKinds"]["triggered"]["effectsImplementedSince"].__setitem__("attach", "0.26"),
+    lambda m: m["v06"]["abilityKinds"]["triggered"]["effectsImplementedSince"].__setitem__("attach", "0.27"),
     lambda m: m["v06"]["triggerTarget"].__setitem__("implements", {}),
-    lambda m: m["v06"]["triggerTarget"].__setitem__("since", "0.26"),
+    lambda m: m["v06"]["triggerTarget"].__setitem__("since", "0.27"),
     lambda m: m["v06"].pop("triggerTarget"),
 ])
 def test_ablation_the_manifest_entry_that_gates_a_triggered_attach_is_named_when_removed(mutate):

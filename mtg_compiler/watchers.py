@@ -140,9 +140,12 @@ def parse_source(np: str, many: bool, other: bool, manifest: dict | None = None)
 
 
 def source_refusal(sel: dict, many: bool, manifest: dict | None = None,
-                   event: str = "entersBattlefield") -> Refused | None:
-    """Why the pinned manifest cannot say this watcher (named), or None when it can."""
+                   event: str = "entersBattlefield", dsl: str | None = None) -> Refused | None:
+    """Why the pinned manifest cannot say this watcher (named), or None when it can. A field that joined the watcher
+    later (`watcherSource.fieldsSince`, 0.3.37) or a position that a field gained later (`positionsSince`) counts only
+    from that DSL minor on."""
     man = manifest or _manifest()
+    dsl = dsl or man["dsl"]
     v06 = man["v06"]
     ws = v06.get("watcherSource")
     if not ws or event not in ws.get("events", []) or event not in man.get("triggerEvents", []):
@@ -153,8 +156,13 @@ def source_refusal(sel: dict, many: bool, manifest: dict | None = None,
     if sel.get("of") != ws.get("of"):
         return Refused("trigger_watcher_field", f"of {sel.get('of')!r}: the watcher watches {ws.get('of')!r}")
     fields = v06["selector"]["fields"]
+    later = ws.get("fieldsSince", {})
     for f in sorted(sel):
-        if f not in ws.get("fields", []) or "triggerSource" not in fields.get(f, {}).get("positions", []):
+        spec = fields.get(f, {})
+        known = f in ws.get("fields", []) or (f in later and dsl_at_least(dsl, later[f]))
+        pos_since = spec.get("positionsSince", {}).get("triggerSource")
+        if not known or "triggerSource" not in spec.get("positions", []) \
+                or (pos_since is not None and not dsl_at_least(dsl, pos_since)):
             return Refused("trigger_watcher_field", f"{f}: not a watcher field at triggerSource in the pinned manifest")
     return None
 
@@ -191,7 +199,7 @@ def build_effect(body: str, manifest: dict | None = None, dsl: str | None = None
     return None
 
 
-def build_watcher_enters(m: re.Match, manifest: dict | None = None) -> dict | Refused | None:
+def build_watcher_enters(m: re.Match, manifest: dict | None = None, dsl: str | None = None) -> dict | Refused | None:
     """A REGEX match -> the triggered ability, a `Refused`, or None when any word is unread."""
     head, np, verb = m.group("head").lower(), m.group("np"), m.group("verb").lower()
     many = head.startswith("one or more")
@@ -204,7 +212,7 @@ def build_watcher_enters(m: re.Match, manifest: dict | None = None) -> dict | Re
     effect = build_effect(m.group("body"), manifest)
     if effect is None:
         return None
-    refusal = source_refusal(sel, many, manifest)
+    refusal = source_refusal(sel, many, manifest, dsl=dsl)
     if refusal is not None:
         return refusal
     if isinstance(effect, Refused):

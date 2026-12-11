@@ -23,9 +23,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from deck_report import compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.26.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
-DSL = "0.25"
+DSL = "0.26"
 
 YOU = {"controller": "you", "of": "player"}
 EACH_OPP = {"controller": "opponent", "mode": "each", "of": "player"}
@@ -148,9 +148,12 @@ def test_a_compiled_watcher_card_is_supported_by_the_oracle():
 
 # ------------------------------------------------------------------ named refusals (read in full, manifest can't say it)
 
-def test_a_stats_filter_is_refused_by_name_with_the_pinned_manifest():
-    got = _build("Whenever another creature you control with power 2 or less enters, you gain 1 life.")
+def test_a_stats_filter_is_refused_by_name_before_dsl_0_26_and_read_from_it():
+    text = "Whenever another creature you control with power 2 or less enters, you gain 1 life."
+    got = build_watcher_enters(re.match(REGEX, text, re.IGNORECASE), None, "0.25")
     assert isinstance(got, Refused) and got.construct == "trigger_watcher_field" and got.reason.startswith("stats")
+    got = _build(text)                       # watcherSource.fieldsSince: stats from 0.26 (engine 0.3.37)
+    assert got["trigger"]["source"]["stats"] == [{"stat": "power", "op": "<=", "value": 2}]
     sentences = ["Whenever another creature you control with power 2 or less enters, you gain 1 life."]
     pat, m = match_pattern(sentences[0], DSL)
     assert pat["id"] == "P052_watcher_enters"
@@ -195,7 +198,7 @@ def test_a_refused_sentence_keeps_the_card_out():
             "oracle_text": "Whenever another creature you control with power 2 or less enters, draw a card.",
             "power": "1", "toughness": "1", "color_identity": ["W"], "layout": "normal", "set": "tst",
             "set_type": "expansion", "games": ["paper"]}
-    built, residue = compile_card(card, DSL, MANIFEST)
+    built, residue = compile_card(card, "0.25", MANIFEST)      # stats joined the watcher at 0.26
     assert built is None and residue
 
 

@@ -14,7 +14,7 @@ from mtg_compiler.version import ENGINE_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.26.json").read_text(encoding="utf-8"))
 
 
 def _doc(subtype: str) -> dict:
@@ -23,7 +23,7 @@ def _doc(subtype: str) -> dict:
                "removeSubtypes": [subtype]}
     card = {"id": "probe", "oracleId": "probe", "name": "Probe", "manaCost": "{1}",
             "types": ["Enchantment"], "colorIdentity": [], "abilities": [ability]}
-    return {"schemaVersion": "0.25", "cards": [card]}
+    return {"schemaVersion": "0.26", "cards": [card]}
 
 
 def _verdict(manifest: dict, subtype: str):

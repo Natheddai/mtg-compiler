@@ -15,8 +15,8 @@
     },
     "Aerial Responder": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "aerial_responder",
@@ -35,8 +35,8 @@
     },
     "Akroma's Memorial": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "akroma_s_memorial",
@@ -83,8 +83,8 @@
     },
     "Ancient Den": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "ancient_den",
@@ -102,19 +102,29 @@
       "strippedCostText": []
     },
     "Anger": {
-      "checkerReport": null,
-      "checkerVerdict": null,
-      "compilerReason": "Slot",
-      "compilerVerdict": "unsupported",
-      "fullySupported": false,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "anger",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; statics ok (0 created); live ok; graveyard statics ok"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Anger",
       "residue": [],
       "strippedCostText": []
     },
     "Araba Mothrider": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "araba_mothrider",
@@ -133,8 +143,8 @@
     },
     "Arcane Encyclopedia": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "arcane_encyclopedia",
@@ -153,8 +163,8 @@
     },
     "Arcane Signet": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "arcane_signet",
@@ -199,8 +209,8 @@
     },
     "Arid Mesa": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "arid_mesa",
@@ -219,8 +229,8 @@
     },
     "Atarka, World Render": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "atarka_world_render",
@@ -245,7 +255,6 @@
       "fullySupported": false,
       "name": "Auron, Venerated Guardian",
       "residue": [
-        "Shooting Star — Whenever ~ attacks, put a +1/+1 counter on it.",
         "When you do, exile target creature defending player controls with power less than ~'s power until ~ leaves the battlefield."
       ],
       "strippedCostText": []
@@ -327,15 +336,14 @@
         "If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.",
         "{1}{R}: Level 2.",
         "Whenever you roll one or more dice, target creature you control gets +2/+0 and gains menace until end of turn.",
-        "{2}{R}: Level 3.",
-        "Creatures you control have haste."
+        "{2}{R}: Level 3."
       ],
       "strippedCostText": []
     },
     "Basilisk Collar": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "basilisk_collar",
@@ -450,8 +458,8 @@
     },
     "Bofur, Reliable Guardian // Concerted Care": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "bofur_reliable_guardian",
@@ -495,20 +503,20 @@
     },
     "Brotherhood Regalia": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "brotherhood_regalia",
-            "outcome": "fail",
-            "reason": "activation: Ability #0 of 80: no legal target you could pay for (602.2)."
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip x2); state valid"
           }
         ]
       },
-      "checkerVerdict": "fail",
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Brotherhood Regalia",
       "residue": [],
       "strippedCostText": [
@@ -594,15 +602,23 @@
       "strippedCostText": []
     },
     "Cathars' Crusade": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "cathars_crusade",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Cathars' Crusade",
-      "residue": [
-        "Whenever a creature you control enters, put a +1/+1 counter on each creature you control."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Cathedral of Serra": {
@@ -618,11 +634,21 @@
       "strippedCostText": []
     },
     "Celestial Armor": {
-      "checkerReport": null,
-      "checkerVerdict": null,
-      "compilerReason": "Unimplemented",
-      "compilerVerdict": "unsupported",
-      "fullySupported": false,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "celestial_armor",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Celestial Armor",
       "residue": [],
       "strippedCostText": [
@@ -643,8 +669,8 @@
     },
     "Champion's Helm": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "champion_s_helm",
@@ -691,8 +717,8 @@
     },
     "Cinder Glade": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "cinder_glade",
@@ -713,8 +739,8 @@
     },
     "Clifftop Retreat": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "clifftop_retreat",
@@ -744,21 +770,29 @@
       "strippedCostText": []
     },
     "Colossal Majesty": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "colossal_majesty",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Colossal Majesty",
-      "residue": [
-        "At the beginning of your upkeep, if you control a creature with power 4 or greater, draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Command Tower": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "command_tower",
@@ -777,28 +811,28 @@
     },
     "Commander's Plate": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "commander_s_plate",
-            "outcome": "fail",
-            "reason": "activation: Ability #0 of 80: no legal target you could pay for (602.2)."
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip x2); state valid"
           }
         ]
       },
-      "checkerVerdict": "fail",
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Commander's Plate",
       "residue": [],
       "strippedCostText": []
     },
     "Commander's Sphere": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "commander_s_sphere",
@@ -873,8 +907,8 @@
     },
     "Cultivate": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "cultivate",
@@ -906,8 +940,8 @@
     },
     "Darksteel Plate": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "darksteel_plate",
@@ -982,8 +1016,8 @@
     },
     "Devoted Retainer": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "devoted_retainer",
@@ -1069,8 +1103,8 @@
     },
     "Dragonlord's Servant": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "dragonlord_s_servant",
@@ -1088,21 +1122,34 @@
       "strippedCostText": []
     },
     "Dragonmaster Outcast": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "dragonmaster_outcast",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          },
+          {
+            "card": "dragonmaster_outcast::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dragonmaster Outcast",
-      "residue": [
-        "At the beginning of your upkeep, if you control six or more lands, create a 5/5 red Dragon creature token with flying."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dragonspeaker Shaman": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "dragonspeaker_shaman",
@@ -1160,19 +1207,17 @@
     "Dwalin, Weaponmaster": {
       "checkerReport": null,
       "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerReason": "Parameter",
+      "compilerVerdict": "unsupported",
       "fullySupported": false,
       "name": "Dwalin, Weaponmaster",
-      "residue": [
-        "Whenever ~ enters or attacks, put a hone counter on each Equipment you control."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dwarven Mauler": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "dwarven_mauler",
@@ -1190,24 +1235,36 @@
       "strippedCostText": []
     },
     "Dwarven Mine": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "dwarven_mine",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board); mana: {R}"
+          },
+          {
+            "card": "dwarven_mine::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dwarven Mine",
-      "residue": [
-        "This land enters tapped unless you control three or more other Mountains.",
-        "When this land enters untapped, create a 1/1 red Dwarf creature token."
-      ],
+      "residue": [],
       "strippedCostText": [
         "({T}: Add {R}.)"
       ]
     },
     "Dwarven Provisioner": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "dwarven_provisioner",
@@ -1226,8 +1283,8 @@
     },
     "Dwarven Recruiter": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "dwarven_recruiter",
@@ -1273,8 +1330,8 @@
     },
     "Dáin of the Ancient Halls": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "dain_of_the_ancient_halls",
@@ -1321,20 +1378,20 @@
     },
     "Dúnedain Blade": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "dunedain_blade",
-            "outcome": "fail",
-            "reason": "activation: Ability #0 of 80: no legal target you could pay for (602.2)."
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip x2); state valid"
           }
         ]
       },
-      "checkerVerdict": "fail",
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Dúnedain Blade",
       "residue": [],
       "strippedCostText": [
@@ -1367,15 +1424,23 @@
       "strippedCostText": []
     },
     "Eiganjo Exemplar": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "eiganjo_exemplar",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) driven with probe twin_axe"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Eiganjo Exemplar",
-      "residue": [
-        "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+1 until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Eiganjo, Seat of the Empire": {
@@ -1391,21 +1456,29 @@
       "strippedCostText": []
     },
     "Electrostatic Infantry": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "electrostatic_infantry",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Electrostatic Infantry",
-      "residue": [
-        "Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Embercleave": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "embercleave",
@@ -1423,15 +1496,23 @@
       "strippedCostText": []
     },
     "Erebor Flamesmith": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "erebor_flamesmith",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Erebor Flamesmith",
-      "residue": [
-        "Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Esper Sentinel": {
@@ -1510,8 +1591,8 @@
     },
     "Fireshrieker": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "fireshrieker",
@@ -1545,8 +1626,8 @@
     },
     "Forebear's Blade": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "forebear_s_blade",
@@ -1579,8 +1660,8 @@
     },
     "Frodo, Determined Hero": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "frodo_determined_hero",
@@ -1651,17 +1732,23 @@
       "strippedCostText": []
     },
     "Garruk's Uprising": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "garruk_s_uprising",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Garruk's Uprising",
-      "residue": [
-        "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.",
-        "Creatures you control have trample.",
-        "Whenever a creature you control with power 4 or greater enters, draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Gathering Stone": {
@@ -1706,28 +1793,48 @@
       "strippedCostText": []
     },
     "Gimli of the Glittering Caves": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "gimli_of_the_glittering_caves",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          },
+          {
+            "card": "gimli_of_the_glittering_caves::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Gimli of the Glittering Caves",
-      "residue": [
-        "Whenever another legendary creature you control enters, put a +1/+1 counter on ~.",
-        "Whenever ~ deals combat damage to a player, create a Treasure token."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Gimli, Counter of Kills": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "gimli_counter_of_kills",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) driven with probe grizzly"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Gimli, Counter of Kills",
-      "residue": [
-        "Whenever a creature an opponent controls dies, ~ deals 1 damage to that creature's controller."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Giott, King of the Dwarves": {
@@ -1745,8 +1852,8 @@
     },
     "Glóin the Mighty // Easy Pickings": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "gloin_the_mighty",
@@ -1779,8 +1886,8 @@
     },
     "Goblin Anarchomancer": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "goblin_anarchomancer",
@@ -1798,15 +1905,28 @@
       "strippedCostText": []
     },
     "Gold Pan": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "gold_pan",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          },
+          {
+            "card": "gold_pan::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Gold Pan",
-      "residue": [
-        "When this Equipment enters, create a Treasure token."
-      ],
+      "residue": [],
       "strippedCostText": [
         "(It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
         "({1}: Attach to target creature you control. Equip only as a sorcery.)"
@@ -1826,15 +1946,28 @@
       "strippedCostText": []
     },
     "Goldvein Pick": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "goldvein_pick",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          },
+          {
+            "card": "goldvein_pick::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Goldvein Pick",
-      "residue": [
-        "Whenever equipped creature deals combat damage to a player, create a Treasure token."
-      ],
+      "residue": [],
       "strippedCostText": [
         "(It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
         "({1}: Attach to target creature you control. Equip only as a sorcery.)"
@@ -1907,8 +2040,8 @@
     },
     "Hand of Honor": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "hand_of_honor",
@@ -1941,8 +2074,8 @@
     },
     "Hedron Archive": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "hedron_archive",
@@ -2003,8 +2136,8 @@
     },
     "Hero's Heirloom": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "hero_s_heirloom",
@@ -2072,21 +2205,29 @@
       "strippedCostText": []
     },
     "Indebted Samurai": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "indebted_samurai",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Indebted Samurai",
-      "residue": [
-        "Whenever a Samurai you control dies, you may put a +1/+1 counter on this creature."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Inner-Chamber Guard": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "inner_chamber_guard",
@@ -2111,7 +2252,6 @@
       "fullySupported": false,
       "name": "Inventors' Fair",
       "residue": [
-        "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.",
         "{4}, {T}, Sacrifice ~: Search your library for an artifact card, reveal it, put it into your hand, then shuffle.",
         "Activate only if you control three or more artifacts."
       ],
@@ -2167,8 +2307,8 @@
     },
     "Kitsune Blademaster": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "kitsune_blademaster",
@@ -2255,28 +2395,28 @@
     },
     "Konda's Hatamoto": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "konda_s_hatamoto",
-            "outcome": "fail",
-            "reason": "continuous effects created 4 != 2"
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; statics ok (4 created); live ok; while gate closed"
           }
         ]
       },
-      "checkerVerdict": "fail",
+      "checkerVerdict": "pass",
       "compilerReason": null,
       "compilerVerdict": "supported",
-      "fullySupported": false,
+      "fullySupported": true,
       "name": "Konda's Hatamoto",
       "residue": [],
       "strippedCostText": []
     },
     "Konda, Lord of Eiganjo": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "konda_lord_of_eiganjo",
@@ -2303,7 +2443,6 @@
       "residue": [
         "Storied.",
         "As long as you have an enduring story, you may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.",
-        "Whenever another Dwarf or Equipment you control enters, draw a card.",
         "This ability triggers only once each turn."
       ],
       "strippedCostText": []
@@ -2324,8 +2463,8 @@
     },
     "Lightning Greaves": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "lightning_greaves",
@@ -2369,8 +2508,8 @@
     },
     "Loxodon Warhammer": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "loxodon_warhammer",
@@ -2396,7 +2535,6 @@
       "name": "Magda, Brazen Outlaw",
       "residue": [
         "Other Dwarves you control get +1/+0.",
-        "Whenever a Dwarf you control becomes tapped, create a Treasure token.",
         "Sacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle."
       ],
       "strippedCostText": []
@@ -2421,7 +2559,6 @@
       "fullySupported": false,
       "name": "Mask of Memory",
       "residue": [
-        "Whenever equipped creature deals combat damage to a player, you may draw two cards.",
         "If you do, discard a card."
       ],
       "strippedCostText": [
@@ -2442,8 +2579,8 @@
     },
     "Maul of the Skyclaves": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "maul_of_the_skyclaves",
@@ -2474,8 +2611,8 @@
     },
     "Mirror Shield": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "mirror_shield",
@@ -2496,8 +2633,8 @@
     },
     "Mithril Coat": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "mithril_coat",
@@ -2516,8 +2653,8 @@
     },
     "Mossfire Valley": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "mossfire_valley",
@@ -2549,8 +2686,8 @@
     },
     "Mothrider Samurai": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "mothrider_samurai",
@@ -2594,11 +2731,21 @@
       "strippedCostText": []
     },
     "Nagao, Bound by Honor": {
-      "checkerReport": null,
-      "checkerVerdict": null,
-      "compilerReason": "Unimplemented",
-      "compilerVerdict": "unsupported",
-      "fullySupported": false,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "nagao_bound_by_honor",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Nagao, Bound by Honor",
       "residue": [],
       "strippedCostText": []
@@ -2669,8 +2816,8 @@
     },
     "Open the Armory": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "open_the_armory",
@@ -2793,8 +2940,8 @@
     },
     "Pearl Medallion": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "pearl_medallion",
@@ -2813,8 +2960,8 @@
     },
     "Plateau": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "plateau",
@@ -2860,8 +3007,8 @@
     },
     "Quick-Draw Katana": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "quick_draw_katana",
@@ -2882,8 +3029,8 @@
     },
     "Radiant Summit": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "radiant_summit",
@@ -2904,8 +3051,8 @@
     },
     "Rampant Growth": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "rampant_growth",
@@ -2951,15 +3098,23 @@
       "strippedCostText": []
     },
     "Reyav, Master Smith": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "reyav_master_smith",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Reyav, Master Smith",
-      "residue": [
-        "Whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Rhythm of the Wild": {
@@ -3026,8 +3181,8 @@
     },
     "Samurai Enforcers": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "samurai_enforcers",
@@ -3092,7 +3247,6 @@
       "fullySupported": false,
       "name": "Selfless Samurai",
       "residue": [
-        "Whenever a Samurai or Warrior you control attacks alone, it gains lifelink until end of turn.",
         "Sacrifice this creature: Another target creature you control gains indestructible until end of turn."
       ],
       "strippedCostText": []
@@ -3112,15 +3266,23 @@
       "strippedCostText": []
     },
     "Seven-Tail Mentor": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "seven_tail_mentor",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Seven-Tail Mentor",
-      "residue": [
-        "When this creature enters or dies, put a +1/+1 counter on target creature or Vehicle you control."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Shadowspear": {
@@ -3161,19 +3323,29 @@
       "strippedCostText": []
     },
     "Silver Shroud Costume": {
-      "checkerReport": null,
-      "checkerVerdict": null,
-      "compilerReason": "Unimplemented",
-      "compilerVerdict": "unsupported",
-      "fullySupported": false,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "silver_shroud_costume",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
+      "compilerReason": null,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Silver Shroud Costume",
       "residue": [],
       "strippedCostText": []
     },
     "Silverstorm Samurai": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "silverstorm_samurai",
@@ -3192,8 +3364,8 @@
     },
     "Sky-Blessed Samurai": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "sky_blessed_samurai",
@@ -3212,8 +3384,8 @@
     },
     "Skyship Stalker": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "skyship_stalker",
@@ -3232,8 +3404,8 @@
     },
     "Sol Ring": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "sol_ring",
@@ -3287,21 +3459,29 @@
       "strippedCostText": []
     },
     "Sram, Senior Edificer": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "sram_senior_edificer",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Sram, Senior Edificer",
-      "residue": [
-        "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Steelshaper's Gift": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "steelshaper_s_gift",
@@ -3400,8 +3580,8 @@
     },
     "Sunblade Samurai": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "sunblade_samurai",
@@ -3420,8 +3600,8 @@
     },
     "Swiftfoot Boots": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "swiftfoot_boots",
@@ -3470,8 +3650,8 @@
     },
     "Sword of Vengeance": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "sword_of_vengeance",
@@ -3514,8 +3694,8 @@
     },
     "Sylvan Tutor": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "sylvan_tutor",
@@ -3545,15 +3725,23 @@
       "strippedCostText": []
     },
     "Tarrian's Soulcleaver": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "tarrian_s_soulcleaver",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Tarrian's Soulcleaver",
-      "residue": [
-        "Whenever another artifact or creature is put into a graveyard from the battlefield, put a +1/+1 counter on equipped creature."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Taurean Mauler": {
@@ -3583,8 +3771,8 @@
     },
     "The Autonomous Furnace": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "the_autonomous_furnace",
@@ -3620,8 +3808,8 @@
     },
     "The Hunter Maze": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "the_hunter_maze",
@@ -3710,15 +3898,28 @@
       "strippedCostText": []
     },
     "Thorin, Company's Leader": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "thorin_company_s_leader",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          },
+          {
+            "card": "thorin_company_s_leader::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Thorin, Company's Leader",
-      "residue": [
-        "Whenever a Dwarf you control deals combat damage to a player or battle, create two Treasure tokens."
-      ],
+      "residue": [],
       "strippedCostText": [
         "(They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
       ]
@@ -3790,15 +3991,23 @@
       "strippedCostText": []
     },
     "Thunderbreak Regent": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "thunderbreak_regent",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Thunderbreak Regent",
-      "residue": [
-        "Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this creature deals 3 damage to that player."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Torbran, Thane of Red Fell": {
@@ -3827,8 +4036,8 @@
     },
     "Trailblazer's Boots": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "trailblazer_s_boots",
@@ -3847,8 +4056,8 @@
     },
     "Twinscroll Shaman": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "twinscroll_shaman",
@@ -3950,8 +4159,8 @@
     },
     "Vrondiss, Rage of Ancients": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "vrondiss_rage_of_ancients",
@@ -3975,8 +4184,8 @@
     },
     "Vulshok Morningstar": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "vulshok_morningstar",
@@ -3996,15 +4205,28 @@
       ]
     },
     "Warchanter Skald": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "warchanter_skald",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          },
+          {
+            "card": "warchanter_skald::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Warchanter Skald",
-      "residue": [
-        "Whenever this creature becomes tapped, if it's enchanted or equipped, create a 2/1 red Dwarf Berserker creature token."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Warstorm Surge": {
@@ -4021,8 +4243,8 @@
     },
     "Whispersilk Cloak": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "whispersilk_cloak",
@@ -4056,8 +4278,8 @@
     },
     "Withstand Death": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "withstand_death",
@@ -4087,21 +4309,29 @@
       "strippedCostText": []
     },
     "Wrathful Red Dragon": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "wrathful_red_dragon",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Wrathful Red Dragon",
-      "residue": [
-        "Whenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Wrench": {
       "checkerReport": {
-        "dsl": "0.25",
-        "engine": "0.3.36",
+        "dsl": "0.26",
+        "engine": "0.3.37",
         "results": [
           {
             "card": "wrench",
@@ -4155,7 +4385,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 20,
+      "fullySupported": 32,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -4240,7 +4470,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 24,
+      "fullySupported": 32,
       "names": [
         "All That Glitters",
         "Ancient Den",
@@ -4322,7 +4552,7 @@
       "total": 76
     },
     "slow_samurai": {
-      "fullySupported": 18,
+      "fullySupported": 25,
       "names": [
         "Akroma's Memorial",
         "Ancestral Katana",
@@ -4401,7 +4631,7 @@
       "total": 73
     },
     "vrondiss": {
-      "fullySupported": 20,
+      "fullySupported": 26,
       "names": [
         "Anger",
         "Arcane Signet",
@@ -4484,6 +4714,6 @@
       "total": 77
     }
   },
-  "dsl": "0.25",
-  "engineVersion": "0.3.36"
+  "dsl": "0.26",
+  "engineVersion": "0.3.37"
 }

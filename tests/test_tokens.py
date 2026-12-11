@@ -23,7 +23,7 @@ from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 from deck_report import compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.26.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 SELF = {"self": True}
@@ -167,13 +167,13 @@ SACRIFICE = "Whenever ~ is dealt damage, sacrifice ~."
 ABLATIONS = [
     (CREATE, "token_effect", lambda m: _tr(m)["effectsImplemented"].remove("createToken")),
     (CREATE, "token_effect", lambda m: m["v06"]["triggerShapes"]["createToken"].remove("you")),
-    (CREATE, "token_effect", lambda m: _tr(m)["effectsImplementedSince"].__setitem__("createToken", "0.26")),
+    (CREATE, "token_effect", lambda m: _tr(m)["effectsImplementedSince"].__setitem__("createToken", "0.27")),
     (CREATE, "token_type", lambda m: _slots(m)["types"]["implemented"].remove("Creature")),
     (CREATE, "token_colors", lambda m: _slots(m)["colors"]["values"].remove("W")),
     (QUOTED_SENT := f"Whenever ~ attacks, {QUOTED}", "token_abilities", lambda m: _slots(m).pop("abilities")),
     (SACRIFICE, "trigger_sacrifice", lambda m: _tr(m)["effectsImplemented"].remove("sacrifice")),
     (SACRIFICE, "trigger_sacrifice", lambda m: m["v06"]["triggerShapes"]["sacrifice"].remove("self")),
-    (SACRIFICE, "trigger_sacrifice", lambda m: _tr(m)["effectsImplementedSince"].__setitem__("sacrifice", "0.26")),
+    (SACRIFICE, "trigger_sacrifice", lambda m: _tr(m)["effectsImplementedSince"].__setitem__("sacrifice", "0.27")),
 ]
 
 
@@ -196,12 +196,14 @@ def test_ablation_the_trigger_patterns_removed_leave_the_sentences_as_residue():
     for sentence in (CREATE, SACRIFICE):
         _, residue = compiled(sentence)
         assert residue == []
-        saved = list(patterns.PATTERNS)
+        saved, fallback = list(patterns.PATTERNS), patterns.batch2.read
         try:
             patterns.PATTERNS[:] = [p for p in saved if p["id"] != "P058_self_event_trigger"]
+            patterns.batch2.read = lambda s, dsl: None          # batch 2 reads what no pattern reads: off here
             _, residue = compiled(sentence)
         finally:
             patterns.PATTERNS[:] = saved
+            patterns.batch2.read = fallback
         assert residue, sentence
 
 

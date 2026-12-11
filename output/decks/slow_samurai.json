@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.36",
-  "dsl": "0.25",
+  "engine": "0.3.37",
+  "dsl": "0.26",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -43,9 +43,7 @@
     {
       "name": "Cathars' Crusade",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a creature you control enters, put a +1/+1 counter on each creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Cyan, Vengeful Samurai",
@@ -64,9 +62,7 @@
     {
       "name": "Seven-Tail Mentor",
       "count": 1,
-      "status": "residue",
-      "blocker": "When this creature enters or dies, put a +1/+1 counter on target creature or Vehicle you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Devoted Retainer",
@@ -76,9 +72,7 @@
     {
       "name": "Indebted Samurai",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a Samurai you control dies, you may put a +1/+1 counter on this creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Inner-Chamber Guard",
@@ -100,9 +94,7 @@
     {
       "name": "Konda's Hatamoto",
       "count": 1,
-      "status": "checker_fail",
-      "blocker": "engine checker: fail",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Mothrider Samurai",
@@ -171,9 +163,7 @@
     {
       "name": "Sram, Senior Edificer",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Vanquisher's Banner",
@@ -277,7 +267,7 @@
       "name": "Selfless Samurai",
       "count": 1,
       "status": "residue",
-      "blocker": "Whenever a Samurai or Warrior you control attacks alone, it gains lifelink until end of turn.",
+      "blocker": "Sacrifice this creature: Another target creature you control gains indestructible until end of turn.",
       "refusal": null
     },
     {
@@ -302,9 +292,7 @@
     {
       "name": "Eiganjo Exemplar",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+1 until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Hero's Blade",
@@ -316,9 +304,7 @@
     {
       "name": "Nagao, Bound by Honor",
       "count": 1,
-      "status": "compiler_unsupported",
-      "blocker": "Unimplemented",
-      "refusal": "Unimplemented"
+      "status": "supported"
     },
     {
       "name": "Stoneforge Masterwork",
@@ -407,7 +393,7 @@
       "name": "Auron, Venerated Guardian",
       "count": 1,
       "status": "residue",
-      "blocker": "Shooting Star — Whenever ~ attacks, put a +1/+1 counter on it.",
+      "blocker": "When you do, exile target creature defending player controls with power less than ~'s power until ~ leaves the battlefield.",
       "refusal": null
     },
     {
@@ -523,6 +509,106 @@
       ]
     },
     {
+      "id": "cathars_crusade",
+      "oracleId": "cc65ac73-5bef-4ecb-ad8e-39199084c027",
+      "name": "Cathars' Crusade",
+      "manaCost": "{3}{W}{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Whenever a creature you control enters, put a +1/+1 counter on each creature you control.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "p1p1",
+              "count": 1,
+              "target": {
+                "of": "permanent",
+                "controller": "you",
+                "types": [
+                  "Creature"
+                ],
+                "mode": "each"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven_tail_mentor",
+      "oracleId": "301b8265-9e17-48c3-942d-b7243112b394",
+      "name": "Seven-Tail Mentor",
+      "manaCost": "{3}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Fox",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 3,
+      "text": "When this creature enters or dies, put a +1/+1 counter on target creature or Vehicle you control.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            },
+            "orOn": [
+              "dies"
+            ]
+          },
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "p1p1",
+              "count": 1,
+              "target": {
+                "of": "permanent",
+                "controller": "you",
+                "anyOf": [
+                  {
+                    "types": [
+                      "Creature"
+                    ]
+                  },
+                  {
+                    "subtypes": [
+                      "Vehicle"
+                    ]
+                  }
+                ],
+                "mode": "target"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "devoted_retainer",
       "oracleId": "54970935-b3d3-4f65-a262-c4975f2787e5",
       "name": "Devoted Retainer",
@@ -545,6 +631,56 @@
           "kind": "keyword",
           "keyword": "bushido",
           "n": 1
+        }
+      ]
+    },
+    {
+      "id": "indebted_samurai",
+      "oracleId": "fee392d9-a961-4f41-81ba-ab1b87c931fa",
+      "name": "Indebted Samurai",
+      "manaCost": "{3}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 3,
+      "text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nWhenever a Samurai you control dies, you may put a +1/+1 counter on this creature.",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dies",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Samurai"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "p1p1",
+              "count": 1,
+              "target": {
+                "self": true
+              },
+              "optional": true
+            }
+          ]
         }
       ]
     },
@@ -600,6 +736,75 @@
           "kind": "keyword",
           "keyword": "bushido",
           "n": 1
+        }
+      ]
+    },
+    {
+      "id": "konda_s_hatamoto",
+      "oracleId": "6c076776-f497-4abf-ab06-f551768cffae",
+      "name": "Konda's Hatamoto",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 1,
+      "toughness": 2,
+      "text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nAs long as you control a legendary Samurai, this creature gets +1/+2 and has vigilance. (Attacking doesn't cause this creature to tap.)",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "power": 1,
+          "toughness": 2,
+          "affected": {
+            "self": true
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "supertypes": [
+                "Legendary"
+              ],
+              "subtypes": [
+                "Samurai"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "vigilance",
+          "affected": {
+            "self": true
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "supertypes": [
+                "Legendary"
+              ],
+              "subtypes": [
+                "Samurai"
+              ]
+            }
+          }
         }
       ]
     },
@@ -684,6 +889,55 @@
           "kind": "keyword",
           "keyword": "bushido",
           "n": 1
+        }
+      ]
+    },
+    {
+      "id": "sram_senior_edificer",
+      "oracleId": "7e00b0cd-d212-4604-ba07-da21f4fe00b0",
+      "name": "Sram, Senior Edificer",
+      "manaCost": "{1}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Advisor"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "castSpell",
+            "source": {
+              "of": "spell",
+              "controller": "you",
+              "anySubtypes": [
+                "Aura",
+                "Equipment",
+                "Vehicle"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
         }
       ]
     },
@@ -1095,6 +1349,112 @@
             {
               "cost": "mana",
               "amount": "{1}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eiganjo_exemplar",
+      "oracleId": "8e0f4e22-0677-4246-a4c5-6fcc74cb54a3",
+      "name": "Eiganjo Exemplar",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Enchantment",
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 1,
+      "text": "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+1 until end of turn.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "anySubtypes": [
+                "Samurai",
+                "Warrior"
+              ]
+            },
+            "alone": true
+          },
+          "effects": [
+            {
+              "node": "pump",
+              "power": 1,
+              "toughness": 1,
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nagao_bound_by_honor",
+      "oracleId": "6207ec81-342a-49e4-ae07-426397eef0ec",
+      "name": "Nagao, Bound by Honor",
+      "manaCost": "{3}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nWhenever Nagao attacks, Samurai creatures you control get +1/+1 until end of turn.",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "pump",
+              "power": 1,
+              "toughness": 1,
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "controller": "you",
+                "subtypes": [
+                  "Samurai"
+                ],
+                "types": [
+                  "Creature"
+                ],
+                "mode": "each"
+              }
             }
           ]
         }

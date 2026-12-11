@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.36",
-  "dsl": "0.25",
+  "engine": "0.3.37",
+  "dsl": "0.26",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -26,7 +26,8 @@
     "0.22",
     "0.23",
     "0.24",
-    "0.25"
+    "0.25",
+    "0.26"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -59,7 +60,10 @@
   "triggerEvents": [
     "attacks",
     "becomesBlocked",
+    "becomesTapped",
+    "becomesTarget",
     "blocks",
+    "castSpell",
     "dealsDamage",
     "dies",
     "draw",
@@ -92,6 +96,10 @@
     "vigilance",
     "ward"
   ],
+  "keywordsSince": {
+    "cant_be_blocked": "0.25",
+    "shroud": "0.25"
+  },
   "costs": [
     "mana",
     "tap"
@@ -454,6 +462,8 @@
   "selfScopedTriggerEvents": [
     "attacks",
     "becomesBlocked",
+    "becomesTapped",
+    "becomesTarget",
     "blocks",
     "dealsDamage",
     "dies",
@@ -602,7 +612,8 @@
       "damageRecipient",
       "search",
       "costAffected",
-      "costTargets"
+      "costTargets",
+      "effectSource"
     ],
     "cardFields": [
       "abilities",
@@ -1370,6 +1381,22 @@
           "sub": null,
           "since": "0.16"
         },
+        "anyOf": {
+          "type": "selectors",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "conditionObject",
+            "target",
+            "triggerSource"
+          ],
+          "sub": {
+            "position": [
+              "anyOfMember"
+            ]
+          },
+          "since": "0.26"
+        },
         "anySubtypes": {
           "type": "enumlist",
           "values": [
@@ -1972,10 +1999,20 @@
           "valuesFrom": null,
           "positions": [
             "search",
-            "costAffected"
+            "costAffected",
+            "attachedBy",
+            "anyOfMember",
+            "triggerSource",
+            "target"
           ],
           "sub": null,
-          "since": "0.15"
+          "since": "0.15",
+          "positionsSince": {
+            "anyOfMember": "0.26",
+            "attachedBy": "0.26",
+            "target": "0.26",
+            "triggerSource": "0.26"
+          }
         },
         "anyTypes": {
           "type": "enumlist",
@@ -1991,10 +2028,34 @@
           "positions": [
             "target",
             "search",
-            "costAffected"
+            "costAffected",
+            "attachedBy",
+            "anyOfMember",
+            "triggerSource"
           ],
           "sub": null,
-          "since": "0.14"
+          "since": "0.14",
+          "positionsSince": {
+            "anyOfMember": "0.26",
+            "attachedBy": "0.26",
+            "triggerSource": "0.26"
+          }
+        },
+        "attachedBy": {
+          "type": "selector",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "conditionObject",
+            "target",
+            "triggerSource"
+          ],
+          "sub": {
+            "position": [
+              "attachedBy"
+            ]
+          },
+          "since": "0.26"
         },
         "attacking": {
           "type": "bool",
@@ -2057,9 +2118,13 @@
             "conditionObject",
             "damageRecipient",
             "costAffected",
-            "costTargets"
+            "costTargets",
+            "triggerBy"
           ],
-          "sub": null
+          "sub": null,
+          "positionsSince": {
+            "triggerBy": "0.26"
+          }
         },
         "definition": {
           "type": "string",
@@ -2098,7 +2163,11 @@
             "triggerPartner"
           ],
           "sub": null,
-          "since": "0.25"
+          "since": "0.25",
+          "valuesSince": {
+            "cant_be_blocked": "0.25",
+            "shroud": "0.25"
+          }
         },
         "mode": {
           "type": "enum",
@@ -2146,10 +2215,12 @@
             "damageRecipient",
             "search",
             "costAffected",
-            "landwalk"
+            "landwalk",
+            "anyOfMember"
           ],
           "sub": null,
           "positionsSince": {
+            "anyOfMember": "0.26",
             "landwalk": "0.25"
           }
         },
@@ -2192,10 +2263,12 @@
             "damageRecipient",
             "search",
             "costAffected",
-            "landwalk"
+            "landwalk",
+            "anyOfMember"
           ],
           "sub": null,
           "positionsSince": {
+            "anyOfMember": "0.26",
             "landwalk": "0.25"
           }
         },
@@ -2225,12 +2298,16 @@
             "costTargets",
             "landwalk",
             "triggerPartner",
-            "equipTarget"
+            "equipTarget",
+            "triggerBy",
+            "effectSource"
           ],
           "sub": null,
           "positionsSince": {
+            "effectSource": "0.26",
             "equipTarget": "0.25",
             "landwalk": "0.25",
+            "triggerBy": "0.26",
             "triggerPartner": "0.25"
           }
         },
@@ -2275,13 +2352,21 @@
             "chosenTarget",
             "createdByPreviousEffect",
             "movedByPreviousEffect",
-            "triggerObject"
+            "triggerObject",
+            "triggerPlayer"
           ],
           "valuesFrom": null,
           "positions": [
+            "effectSource",
             "target"
           ],
-          "sub": null
+          "sub": null,
+          "positionsSince": {
+            "effectSource": "0.26"
+          },
+          "valuesSince": {
+            "triggerPlayer": "0.26"
+          }
         },
         "relation": {
           "type": "enum",
@@ -2343,7 +2428,8 @@
             "attachment",
             "conditionObject",
             "effectCount",
-            "target"
+            "target",
+            "triggerSource"
           ],
           "sub": {
             "stat": [
@@ -2358,7 +2444,8 @@
             ]
           },
           "positionsSince": {
-            "attachment": "0.21"
+            "attachment": "0.21",
+            "triggerSource": "0.26"
           }
         },
         "subtypes": {
@@ -2381,10 +2468,14 @@
             "costTargets",
             "landwalk",
             "triggerPartner",
-            "equipTarget"
+            "equipTarget",
+            "attachedBy",
+            "anyOfMember"
           ],
           "sub": null,
           "positionsSince": {
+            "anyOfMember": "0.26",
+            "attachedBy": "0.26",
             "equipTarget": "0.25",
             "landwalk": "0.25",
             "triggerPartner": "0.25"
@@ -2411,10 +2502,12 @@
             "search",
             "landwalk",
             "triggerPartner",
-            "equipTarget"
+            "equipTarget",
+            "anyOfMember"
           ],
           "sub": null,
           "positionsSince": {
+            "anyOfMember": "0.26",
             "equipTarget": "0.25",
             "landwalk": "0.25",
             "triggerPartner": "0.25"
@@ -2457,10 +2550,14 @@
             "costAffected",
             "costTargets",
             "landwalk",
-            "triggerPartner"
+            "triggerPartner",
+            "attachedBy",
+            "anyOfMember"
           ],
           "sub": null,
           "positionsSince": {
+            "anyOfMember": "0.26",
+            "attachedBy": "0.26",
             "landwalk": "0.25",
             "triggerPartner": "0.25"
           }
@@ -2484,11 +2581,18 @@
           "sub": null
         }
       },
+      "nestedPositions": [
+        "anyOfMember",
+        "attachedBy",
+        "triggerBy"
+      ],
       "shorthands": {
         "target": {
           "targetCreature": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
           "triggerObject": "{\u0022of\u0022:\u0022permanent\u0022,\u0022ref\u0022:\u0022triggerObject\u0022}",
           "chosenTarget": "{\u0022of\u0022:\u0022permanent\u0022,\u0022ref\u0022:\u0022chosenTarget\u0022}",
+          "triggerPlayer": "{\u0022of\u0022:\u0022player\u0022,\u0022ref\u0022:\u0022triggerPlayer\u0022}",
+          "equippedCreature": "{\u0022of\u0022:\u0022permanent\u0022,\u0022relation\u0022:\u0022host\u0022}",
           "targetSpell": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022spell\u0022}",
           "targetAny": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022any\u0022}",
           "targetPlayer": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022player\u0022}",
@@ -2505,6 +2609,9 @@
         },
         "attachment": {
           "self": "{\u0022self\u0022:true}"
+        },
+        "effectSource": {
+          "triggerObject": "{\u0022of\u0022:\u0022permanent\u0022,\u0022ref\u0022:\u0022triggerObject\u0022}"
         },
         "staticAffected": {
           "equippedCreature": "{\u0022of\u0022:\u0022permanent\u0022,\u0022relation\u0022:\u0022host\u0022}",
@@ -2533,6 +2640,9 @@
           "player",
           "you"
         ],
+        "effectSource": [
+          "triggerObject"
+        ],
         "staticAffected": [
           "equippedCreature",
           "self"
@@ -2540,9 +2650,11 @@
         "target": [
           "chosenTarget",
           "eachCreatureOpponentsControl",
+          "equippedCreature",
           "targetArtifactOrCreatureYouControl",
           "targetCreatureYouControl",
-          "triggerObject"
+          "triggerObject",
+          "triggerPlayer"
         ]
       }
     },
@@ -2688,6 +2800,18 @@
             }
           },
           "supportedSince": "0.18",
+          "implementedPositions": [
+            "effect"
+          ]
+        },
+        "eventAmount": {
+          "evaluatedAt": "event",
+          "positions": [
+            "effect"
+          ],
+          "supported": false,
+          "since": "0.26",
+          "supportedSince": "0.26",
           "implementedPositions": [
             "effect"
           ]
@@ -2897,7 +3021,11 @@
           ],
           "supported": true,
           "anySelectorSince": {
-            "while": "0.25"
+            "while": "0.25",
+            "interveningIf": "0.26"
+          },
+          "atLeastSince": {
+            "interveningIf": "0.26"
           }
         },
         "controlsCommander": {
@@ -2987,6 +3115,21 @@
           ],
           "supported": true,
           "since": "0.25"
+        },
+        "is": {
+          "params": {
+            "selector": {
+              "type": "selector",
+              "required": true,
+              "position": "conditionObject",
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "interveningIf"
+          ],
+          "supported": true,
+          "since": "0.26"
         },
         "not": {
           "params": {
@@ -3160,7 +3303,10 @@
                 "values": [
                   "attacks",
                   "becomesBlocked",
+                  "becomesTapped",
+                  "becomesTarget",
                   "blocks",
+                  "castSpell",
                   "dealsDamage",
                   "dies",
                   "draw",
@@ -3178,7 +3324,10 @@
                   "blocks": "0.19",
                   "firstMainPhase": "0.14",
                   "isDealtDamage": "0.19",
-                  "rollsDice": "0.23"
+                  "rollsDice": "0.23",
+                  "becomesTapped": "0.26",
+                  "becomesTarget": "0.26",
+                  "castSpell": "0.26"
                 }
               },
               "orOn": {
@@ -3187,6 +3336,8 @@
                 "values": [
                   "attacks",
                   "becomesBlocked",
+                  "becomesTapped",
+                  "becomesTarget",
                   "blocks",
                   "dealsDamage",
                   "dies",
@@ -3199,7 +3350,9 @@
                 "valuesSince": {
                   "becomesBlocked": "0.19",
                   "blocks": "0.19",
-                  "isDealtDamage": "0.19"
+                  "isDealtDamage": "0.19",
+                  "becomesTapped": "0.26",
+                  "becomesTarget": "0.26"
                 }
               },
               "source": {
@@ -3233,6 +3386,29 @@
                 "position": "triggerPartner",
                 "nonEmpty": false,
                 "since": "0.25"
+              },
+              "alone": {
+                "type": "bool",
+                "required": false,
+                "nonEmpty": false,
+                "since": "0.26"
+              },
+              "by": {
+                "type": "selector",
+                "required": false,
+                "position": "triggerBy",
+                "nonEmpty": false,
+                "since": "0.26"
+              },
+              "entered": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "tapped",
+                  "untapped"
+                ],
+                "nonEmpty": false,
+                "since": "0.26"
               }
             }
           }
@@ -3255,6 +3431,7 @@
           "unattach"
         ],
         "effectsImplemented": [
+          "addCounters",
           "addMana",
           "attach",
           "createToken",
@@ -3284,7 +3461,8 @@
           "attach": "0.21",
           "rollDice": "0.23",
           "destroy": "0.25",
-          "grantKeyword": "0.25"
+          "grantKeyword": "0.25",
+          "addCounters": "0.26"
         }
       },
       "activated": {
@@ -3546,7 +3724,9 @@
             "nonEmpty": false,
             "valuesSince": {
               "landwalk": "0.25",
-              "protection": "0.25"
+              "protection": "0.25",
+              "cant_be_blocked": "0.25",
+              "shroud": "0.25"
             }
           },
           "from": {
@@ -3942,13 +4122,18 @@
             "type": "enum",
             "required": true,
             "values": [
+              "hone",
               "p1p1",
               "poison"
             ],
             "implemented": [
-              "p1p1"
+              "p1p1",
+              "hone"
             ],
-            "nonEmpty": false
+            "nonEmpty": false,
+            "valuesSince": {
+              "hone": "0.26"
+            }
           },
           "target": {
             "type": "selector",
@@ -4114,7 +4299,11 @@
                   "vigilance",
                   "ward"
                 ],
-                "nonEmpty": false
+                "nonEmpty": false,
+                "valuesSince": {
+                  "cant_be_blocked": "0.25",
+                  "shroud": "0.25"
+                }
               },
               "types": {
                 "type": "strlist",
@@ -4271,7 +4460,11 @@
               "vigilance",
               "ward"
             ],
-            "nonEmpty": false
+            "nonEmpty": false,
+            "valuesSince": {
+              "cant_be_blocked": "0.25",
+              "shroud": "0.25"
+            }
           },
           "name": {
             "type": "string",
@@ -4358,6 +4551,13 @@
             "required": true,
             "position": "target",
             "nonEmpty": false
+          },
+          "source": {
+            "type": "selector",
+            "required": false,
+            "position": "effectSource",
+            "nonEmpty": false,
+            "since": "0.26"
           },
           "optional": {
             "type": "bool",
@@ -4757,7 +4957,11 @@
               "ward"
             ],
             "nonEmpty": false,
-            "requiredUnless": "keywords"
+            "requiredUnless": "keywords",
+            "valuesSince": {
+              "cant_be_blocked": "0.25",
+              "shroud": "0.25"
+            }
           },
           "keywords": {
             "type": "strlist",
@@ -4784,7 +4988,11 @@
               "ward"
             ],
             "nonEmpty": true,
-            "since": "0.14"
+            "since": "0.14",
+            "valuesSince": {
+              "cant_be_blocked": "0.25",
+              "shroud": "0.25"
+            }
           },
           "target": {
             "type": "selector",
@@ -5095,6 +5303,7 @@
         "eachOpponent",
         "eachPlayer",
         "self",
+        "triggerPlayer",
         "you"
       ],
       "draw": [
@@ -5115,7 +5324,8 @@
         "you"
       ],
       "pump": [
-        "self"
+        "self",
+        "triggerObject"
       ],
       "createToken": [
         "you"
@@ -5132,13 +5342,23 @@
       "grantKeyword": [
         "chosenTarget",
         "triggerObject"
+      ],
+      "addCounters": [
+        "equippedCreature",
+        "self",
+        "triggerObject"
       ]
     },
     "triggerShapesSince": {
+      "addCounters.equippedCreature": "0.26",
+      "addCounters.self": "0.26",
+      "addCounters.triggerObject": "0.26",
       "damage.self": "0.23",
+      "damage.triggerPlayer": "0.26",
       "destroy.triggerObject": "0.25",
       "grantKeyword.chosenTarget": "0.25",
-      "grantKeyword.triggerObject": "0.25"
+      "grantKeyword.triggerObject": "0.25",
+      "pump.triggerObject": "0.26"
     },
     "activatedTargets": {
       "addCounters": [
@@ -5365,6 +5585,8 @@
             "value": [
               "attacks",
               "becomesBlocked",
+              "becomesTapped",
+              "becomesTarget",
               "blocks",
               "dealsDamage",
               "dies",
@@ -5508,6 +5730,301 @@
             "path": "trigger.orOn[*]",
             "op": "eq",
             "value": "isDealtDamage"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "castSpellSourceIsSpell",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "trigger.on",
+            "op": "eq",
+            "value": "castSpell"
+          }
+        ],
+        "then": [
+          {
+            "path": "trigger.source.of",
+            "op": "eq",
+            "value": "spell"
+          }
+        ]
+      },
+      {
+        "id": "castSpellNotInOrOn",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.on",
+            "op": "eq",
+            "value": "castSpell"
+          },
+          {
+            "path": "trigger.orOn",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "aloneNeedsAttacks",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.alone",
+            "op": "present"
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "attacks"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "aloneNotWithOrOn",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.alone",
+            "op": "present"
+          },
+          {
+            "path": "trigger.orOn",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "byNeedsBecomesTarget",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.by",
+            "op": "present"
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "becomesTarget"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "byNotWithOrOn",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.by",
+            "op": "present"
+          },
+          {
+            "path": "trigger.orOn",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "enteredNeedsSelfEnters",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.entered",
+            "op": "present"
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "entersBattlefield"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "enteredNeedsSelfSource",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "trigger.entered",
+            "op": "present"
+          }
+        ],
+        "then": [
+          {
+            "path": "trigger.source.self",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "enteredNotWithOrOn",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.entered",
+            "op": "present"
+          },
+          {
+            "path": "trigger.orOn",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "eventAmountNeedsDamageEvent",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "effects[*].amount.kind",
+            "op": "eq",
+            "value": "eventAmount"
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "isDealtDamage"
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "dealsDamage"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "eventAmountNeedsTrigger",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "effects[*].amount.kind",
+            "op": "eq",
+            "value": "eventAmount"
+          },
+          {
+            "path": "kind",
+            "op": "ne",
+            "value": "triggered"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "eventAmountIsDamage",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "effects[*].amount.kind",
+            "op": "eq",
+            "value": "eventAmount"
+          },
+          {
+            "path": "effects[*].node",
+            "op": "ne",
+            "value": "damage"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "eventAmountNotWithOrOn",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "effects[*].amount.kind",
+            "op": "eq",
+            "value": "eventAmount"
+          },
+          {
+            "path": "trigger.orOn",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "triggerPlayerNeedsPlayerEvent",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "effects[*].target.ref",
+            "op": "eq",
+            "value": "triggerPlayer"
+          },
+          {
+            "path": "trigger.on",
+            "op": "in",
+            "value": [
+              "attacks",
+              "becomesBlocked",
+              "becomesTapped",
+              "blocks",
+              "dealsDamage",
+              "draw",
+              "endStep",
+              "entersBattlefield",
+              "firstMainPhase",
+              "isDealtDamage",
+              "rollsDice",
+              "upkeep"
+            ]
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "triggerPlayerNotWithOrOn",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "effects[*].target.ref",
+            "op": "eq",
+            "value": "triggerPlayer"
+          },
+          {
+            "path": "trigger.orOn",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "triggerPlayerNeedsTrigger",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "effects[*].target.ref",
+            "op": "eq",
+            "value": "triggerPlayer"
+          },
+          {
+            "path": "kind",
+            "op": "ne",
+            "value": "triggered"
           }
         ],
         "then": []
@@ -5798,6 +6315,38 @@
         "then": []
       },
       {
+        "id": "selfExcludes_anyOf",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "anyOf",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_anySubtypes",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "anySubtypes",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
         "id": "selfExcludes_anyTypes",
         "scope": "selector",
         "kind": "forbids",
@@ -5808,6 +6357,22 @@
           },
           {
             "path": "anyTypes",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_attachedBy",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "attachedBy",
             "op": "present"
           }
         ],
@@ -6099,7 +6664,10 @@
       "events": [
         "attacks",
         "becomesBlocked",
+        "becomesTapped",
+        "becomesTarget",
         "blocks",
+        "castSpell",
         "dealsDamage",
         "dies",
         "entersBattlefield",
@@ -6118,7 +6686,104 @@
         "supertypes",
         "token",
         "types"
-      ]
+      ],
+      "fieldsSince": {
+        "anySubtypes": "0.26",
+        "anyTypes": "0.26",
+        "attachedBy": "0.26",
+        "stats": "0.26"
+      }
+    },
+    "castSource": {
+      "event": "castSpell",
+      "of": "spell",
+      "fields": [
+        "anySubtypes",
+        "anyTypes",
+        "colors",
+        "controller",
+        "notTypes",
+        "of",
+        "subtypes",
+        "supertypes",
+        "types"
+      ],
+      "since": "0.26"
+    },
+    "triggerTargetAny": {
+      "nodes": [
+        "addCounters",
+        "damage"
+      ],
+      "of": [
+        "any",
+        "permanent",
+        "player"
+      ],
+      "mode": "target",
+      "fields": [
+        "anyOf",
+        "anySubtypes",
+        "anyTypes",
+        "attachedBy",
+        "controller",
+        "mode",
+        "notSubtypes",
+        "notTypes",
+        "of",
+        "other",
+        "stats",
+        "subtypes",
+        "supertypes",
+        "types"
+      ],
+      "since": "0.26"
+    },
+    "effectSlotKinds": {
+      "damage": {
+        "source": [
+          "triggered"
+        ]
+      }
+    },
+    "counterKindsImplemented": {
+      "hone": {
+        "kinds": [
+          "triggered"
+        ],
+        "since": "0.26"
+      }
+    },
+    "staticCommonFields": [
+      "affected",
+      "duration",
+      "while",
+      "zone"
+    ],
+    "triggerEffectSequences": [
+      {
+        "effects": [
+          "attach",
+          "grantKeyword"
+        ],
+        "since": "0.25"
+      }
+    ],
+    "triggerGroups": {
+      "of": "permanent",
+      "mode": "each",
+      "fields": [
+        "controller",
+        "mode",
+        "of",
+        "other",
+        "subtypes",
+        "types"
+      ],
+      "nodes": {
+        "addCounters": "0.26",
+        "pump": "0.25"
+      }
     },
     "triggerTarget": {
       "positions": [
