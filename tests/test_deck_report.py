@@ -27,7 +27,7 @@ from mtg_compiler.normalize import stripped_cost_text  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.26.json").read_text(encoding="utf-8"))
 PRE_INTRINSIC = {**MANIFEST, "v06": {k: v for k, v in MANIFEST["v06"].items() if k != "intrinsicLandMana"}}
 ORACLE_DOC = json.loads((ROOT / "data" / "oracle" / "corpus-oracle.json").read_text(encoding="utf-8"))
 BY_NAME = {c["name"]: c
@@ -43,14 +43,14 @@ def test_legacy_string_target_is_rewritten_to_the_v06_object_shorthand():
     # v06.selector.shorthands.target["you"] names -- is required. Without the fix this card reports
     # "Structure"; with it, the card is judged on its real content (since 0.3.33 an Artifact Land loads).
     oracle = ManifestOracle(MANIFEST)
-    rec = judge_card("Ancient Den", BY_NAME["Ancient Den"], oracle, SCHEMA, "0.25", False, MANIFEST)
+    rec = judge_card("Ancient Den", BY_NAME["Ancient Den"], oracle, SCHEMA, "0.26", False, MANIFEST)
     assert rec["residue"] == []
     assert rec["compilerVerdict"] == "supported"  # 0.3.33: Artifact Land is a v06.cardTypeSets combinable set
 
 
 def test_a_vanilla_mana_land_compiles_with_zero_residue():
     # Command Tower: no residue regardless of whether the compiler/engine call it supported.
-    card, residue = compile_card(BY_NAME["Command Tower"], "0.25")
+    card, residue = compile_card(BY_NAME["Command Tower"], "0.26")
     assert residue == []
     assert card is not None and card["name"] == "Command Tower"
 
@@ -58,7 +58,7 @@ def test_a_vanilla_mana_land_compiles_with_zero_residue():
 def test_sol_ring_two_colorless_mana_now_compiles():
     # Was the documented gap before P040_sol_ring_two_colorless (ruling 2026-11-27-4f99abb item 2/
     # O-8): "{T}: Add {C}{C}." now compiles with zero residue (confirmed by running compile_card).
-    card, residue = compile_card(BY_NAME["Sol Ring"], "0.25")
+    card, residue = compile_card(BY_NAME["Sol Ring"], "0.26")
     assert residue == []
     assert card is not None
     assert card["abilities"] == [
@@ -82,7 +82,7 @@ def test_unrecognised_wording_leaves_real_residue():
     card, residue = compile_card(BY_NAME["Trailblazer's Boots"], "0.24")
     assert card is None
     assert residue and "Equipped creature has nonbasic landwalk." in residue
-    card, residue = compile_card(BY_NAME["Trailblazer's Boots"], "0.25")
+    card, residue = compile_card(BY_NAME["Trailblazer's Boots"], "0.26")
     assert residue == [] and card is not None
 
 
@@ -91,14 +91,14 @@ def test_multi_face_card_is_not_silently_compiled_from_one_face():
     # silently drop every other face (found by running this tool against the real decks). Adventure
     # cards compile both halves since engine 0.3.13 (tests/test_adventure.py); other layouts do not.
     scry = BY_NAME["Path of Mettle // Metzali, Tower of Triumph"]
-    card, residue = compile_card(scry, "0.25")
+    card, residue = compile_card(scry, "0.26")
     assert card is None
     assert any("multi-face" in r for r in residue)
 
 
 def test_judge_card_without_checker_never_counts_fully_supported():
     oracle = ManifestOracle(MANIFEST)
-    rec = judge_card("Command Tower", BY_NAME["Command Tower"], oracle, SCHEMA, "0.25", use_checker=False)
+    rec = judge_card("Command Tower", BY_NAME["Command Tower"], oracle, SCHEMA, "0.26", use_checker=False)
     assert rec["compilerVerdict"] == "supported"
     assert rec["checkerVerdict"] == "skipped (dotnet unavailable)"
     assert rec["fullySupported"] is False  # C4: no checker run means no guessed verdict
@@ -106,7 +106,7 @@ def test_judge_card_without_checker_never_counts_fully_supported():
 
 def test_judge_card_reports_a_missing_oracle_entry_without_crashing():
     oracle = ManifestOracle(MANIFEST)
-    rec = judge_card("Not A Real Card", None, oracle, SCHEMA, "0.25", use_checker=False)
+    rec = judge_card("Not A Real Card", None, oracle, SCHEMA, "0.26", use_checker=False)
     assert rec["residue"] == ["oracle:missing"]
     assert rec["fullySupported"] is False
 
@@ -126,7 +126,7 @@ def test_build_report_denominators_are_the_distinct_non_basic_names(tmp_path):
 def test_a_card_the_compiler_believes_supported_gets_a_real_checker_verdict():
     require_checker_or_skip()
     oracle = ManifestOracle(MANIFEST)
-    rec = judge_card("Command Tower", BY_NAME["Command Tower"], oracle, SCHEMA, "0.25", use_checker=True)
+    rec = judge_card("Command Tower", BY_NAME["Command Tower"], oracle, SCHEMA, "0.26", use_checker=True)
     assert rec["compilerVerdict"] == "supported"
     assert rec["checkerVerdict"] in ("pass", "unsupported", "fail")  # a real verdict, never "skipped"
     assert rec["fullySupported"] == (rec["checkerVerdict"] == "pass")
@@ -137,40 +137,40 @@ def test_a_card_the_compiler_believes_supported_gets_a_real_checker_verdict():
 @pytest.mark.parametrize("name", ["Plateau", "Radiant Summit", "Cinder Glade", "Forest"])
 def test_basic_typed_land_without_explicit_mana_ability_is_not_compiled(name):
     assert BY_NAME[name]["oracle_text"].startswith("({T}: Add ")
-    card, residue = compile_card(BY_NAME[name], "0.25", PRE_INTRINSIC)
+    card, residue = compile_card(BY_NAME[name], "0.26", PRE_INTRINSIC)
     assert card is None
     assert "needs intrinsic mana, CR 305.6" in residue
 
 
 def test_basic_typed_land_with_an_explicit_mana_ability_is_not_blocked():
     scry = dict(BY_NAME["Plateau"], oracle_text="{T}: Add {W}.")
-    card, residue = compile_card(scry, "0.25", MANIFEST)
+    card, residue = compile_card(scry, "0.26", MANIFEST)
     assert residue == [] and card is not None
 
 
 def test_a_land_without_a_basic_land_type_needs_no_intrinsic_mana():
-    card, residue = compile_card(BY_NAME["Command Tower"], "0.25", MANIFEST)
+    card, residue = compile_card(BY_NAME["Command Tower"], "0.26", MANIFEST)
     assert residue == [] and card is not None
 
 
 def test_a_quoted_mana_ability_is_not_the_lands_own():
     scry = dict(BY_NAME["Plateau"], oracle_text='Creatures you control have "{T}: Add {G}."')
-    _card, residue = compile_card(scry, "0.25", PRE_INTRINSIC)
+    _card, residue = compile_card(scry, "0.26", PRE_INTRINSIC)
     assert "needs intrinsic mana, CR 305.6" in residue
 
 
 def test_residue_phrases_are_not_repeated():
     # parse_text reports a sentence in both `residue` and `missing[].oraclePhrase`.
     for name in ("Shadowspear", "Blade of Selves", "Chain Reaction"):  # Lightning Greaves compiles from 0.25
-        _card, residue = compile_card(BY_NAME[name], "0.25", MANIFEST)
+        _card, residue = compile_card(BY_NAME[name], "0.26", MANIFEST)
         assert residue and len(residue) == len(set(residue)), (name, residue)
 
 
 def test_stripped_cost_reminder_text_is_flagged():
     oracle = ManifestOracle(MANIFEST)
-    rec = judge_card("Plateau", BY_NAME["Plateau"], oracle, SCHEMA, "0.25", False, MANIFEST)
+    rec = judge_card("Plateau", BY_NAME["Plateau"], oracle, SCHEMA, "0.26", False, MANIFEST)
     assert rec["strippedCostText"] == ["({T}: Add {R} or {W}.)"]
-    rec = judge_card("Command Tower", BY_NAME["Command Tower"], oracle, SCHEMA, "0.25", False, MANIFEST)
+    rec = judge_card("Command Tower", BY_NAME["Command Tower"], oracle, SCHEMA, "0.26", False, MANIFEST)
     assert rec["strippedCostText"] == []
 
 

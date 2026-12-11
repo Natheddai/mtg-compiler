@@ -45,7 +45,8 @@ def _numbers(text: str) -> set[str]:
 SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quantity", "other", "supertypes",
                    "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone", "token",
                    "anyTypes", "anySubtypes", "name", "colors", "anyColors", "attacking",
-                   "keywords", "notSupertypes", "commander")              # 0.25 (engine 0.3.36)
+                   "keywords", "notSupertypes", "commander",              # 0.25 (engine 0.3.36)
+                   "attachedBy", "anyOf")                                 # 0.26 (engine 0.3.37)
 _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
@@ -84,7 +85,13 @@ def render_selector(s: dict, plural: bool = False) -> str:
     if "ref" in s:
         return {"createdByPreviousEffect": "the created token",
                 "movedByPreviousEffect": "the moved card",
-                "triggerObject": "that creature", "chosenTarget": "that creature"}.get(s["ref"], f"<ref {s['ref']}>")
+                "triggerObject": "that creature", "chosenTarget": "that creature",
+                "triggerPlayer": "that player"}.get(s["ref"], f"<ref {s['ref']}>")   # 0.26: triggerPlayer
+    if "anyOf" in s:                                                 # 0.26: "creature or Vehicle"
+        return " or ".join(render_selector(x, plural) for x in s["anyOf"])
+    if "attachedBy" in s:                                            # 0.26: "equipped or enchanted creature"
+        rest = {k: v for k, v in s.items() if k != "attachedBy"}
+        return f"{render_selector(rest, plural)} attached by {render_selector(s['attachedBy'])}"
     if s.get("relation") == "host":
         noun = _types_words(s["types"]) if s.get("types") else "permanent"
         return f"enchanted or equipped {noun}"
@@ -222,6 +229,8 @@ def render_amount(a) -> str:
             stat = _STAT_WORD.get(a.get("stat"), a.get("stat", "stat"))
             of = render_selector(a.get("of", {}), plural=True)
             return f"the greatest {stat} among {of}" if k == "greatest" else f"the total {stat} of {of}"
+        if k == "eventAmount":                                       # 0.26: the damage actually dealt
+            return "that much"
         if k == "statOf":
             of = a.get("of")
             who = {"source": "~'s", "target": "that creature's", "triggerObject": "the triggering object's"}.get(of)
@@ -247,6 +256,7 @@ CONDITIONS = {
                           + render_selector(c.get("selector", {})),
     "controlsCommander": lambda c: "you control your commander",
     "host": lambda c: "equipped creature is " + render_selector(c.get("selector", {})),     # 0.25
+    "is": lambda c: "~ is " + render_selector(c.get("selector", {})),                        # 0.26
     "opponents": lambda c: f"you have at least {c.get('atLeast')} opponents",
     "selfState": lambda c: f"~ is {' and '.join(c.get('state', []))}",
     "turn": lambda c: f"it's {c.get('whose')} turn",
@@ -433,7 +443,9 @@ _TRIGGERS = {"attacks": "attacks", "dealsDamage": "deals damage", "dies": "dies"
              "endStep": "end step", "entersBattlefield": "enters", "leavesBattlefield": "leaves the battlefield",
              "upkeep": "upkeep", "firstMainPhase": "first main phase",
              "blocks": "blocks", "becomesBlocked": "becomes blocked", "isDealtDamage": "is dealt damage",
-             "rollsDice": "rolls one or more dice"}   # since 0.23 (engine 0.3.30): once per roll instruction
+             "rollsDice": "rolls one or more dice",   # since 0.23 (engine 0.3.30): once per roll instruction
+             "becomesTapped": "becomes tapped", "becomesTarget": "becomes the target of a spell or ability",
+             "castSpell": "is cast"}                  # since 0.26 (engine 0.3.37)
 
 
 _ONE_OR_MORE_VERB = {"dies": "die", "entersBattlefield": "enter", "leavesBattlefield": "leave the battlefield",

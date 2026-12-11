@@ -366,7 +366,11 @@ class ManifestOracle:
             if not _has(self._subtypes, self._norm_sub(s)):
                 self._bad("Vocabulary")
         for k in self._strings(c, "keywords", False) or []:
-            if not _has(_get(M, "keywords"), k.lower().replace("-", "_")):
+            kn = k.lower().replace("-", "_")
+            # 0.3.37 (H3; manifest keywordsSince): a keyword legal from a later MINOR is Vocabulary before it (from 0.6).
+            ksv = _prop(_prop(M, "keywordsSince"), kn)
+            if not _has(_get(M, "keywords"), kn) or (
+                    self._minor >= 6 and ksv is not _MISSING and int(str(ksv).split(".")[1]) > self._minor):
                 self._bad("Vocabulary")
         lay = _prop(c, "layout")
         if lay is not _MISSING:
@@ -778,7 +782,12 @@ class ManifestOracle:
             return
         allowed, required = _get(rule, "allowed"), _get(rule, "required")
         for f in _get(_get(_get(self.V, "abilityKinds"), "static"), "fields"):
-            if f in ("static", "affected", "duration", "while"):
+            if f == "static":
+                continue
+            # 0.3.37 (manifest v06.staticCommonFields, B1): fields every node takes (`zone` among them) are not node
+            # parameters.
+            common = _prop(self.V, "staticCommonFields")
+            if (_has(common, f) if common is not _MISSING else f in ("affected", "duration", "while")):
                 continue
             if _prop(a, f) is not _MISSING and not _has(allowed, f):
                 self._bad("Slot")
@@ -923,7 +932,8 @@ class ManifestOracle:
                     self._bad("Structure")
                     every = False
                     continue
-                if values is not None and (self._norm_sub(e) if subs else e) not in values:
+                if values is not None and ((self._norm_sub(e) if subs else e) not in values
+                                           or self._value_later(spec, e)):  # 0.3.37: valuesSince
                     self._bad("Vocabulary")
                 elif isinstance(impl, list) and not _has(impl, e):
                     self._bad("Unimplemented")
@@ -951,8 +961,15 @@ class ManifestOracle:
             # when the named slot is {self: true}; it needs no word and sets none.
             if ok and self._also_target(v, name, kind, owner):
                 return
+            # 0.3.37 (C# GroupTarget; manifest v06.triggerGroups, B1): a triggered effect's group target needs no word.
+            if ok and pos == "target" and kind == "triggered" and self._group_target(v, owner):
+                return
+            # 0.3.37 (manifest v06.triggerTargetAny): a chosen target of any controller for the listed nodes.
+            if ok and w is None and pos == "target" and kind == "triggered" and self._trigger_target_any(v, owner):
+                return
             if ok and w is None and not self._watcher(v, pos) and not self._trigger_target(v, pos, kind) \
-                    and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient"):
+                    and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient",
+                                "effectSource"):
                 self._bad("Unimplemented")
             # 0.3.6 (C# T1): the chosen target is the slot at selector POSITION `target`, not the field
             # named `target` (`attach` names its chosen target `to`), so activatedTargets.attach is read.
@@ -984,8 +1001,8 @@ class ManifestOracle:
                 self.last_word = keep
         elif typ == "ability":
             # 0.3.36 (manifest type "ability", static grantAbility; COMPILER_README "Engine 0.3.36"): one whole activated
-            # or triggered ability, judged as a card's; a mana ability or a hand ability inside it is Unimplemented.
-            # The vendored ManifestOracle.cs has no case for this type (it says Structure): reported to the engine.
+            # or triggered ability, judged as a card's (C# case "ability" since 0.3.37, C1). The compiler is stricter
+            # than the reference: a mana ability or a hand ability inside it is Unimplemented (C4).
             if _kind(v) != "Object":
                 self._bad("Structure")
             else:
@@ -996,7 +1013,7 @@ class ManifestOracle:
                 if k not in ("activated", "triggered") or mana or _str(v, "zone") == "hand":
                     self._bad("Unimplemented")
                 keep = self.last_word
-                self._ability(v, 0)
+                self._ability(v, 1)
                 self.last_word = keep
         else:
             self._bad("Structure")
@@ -1009,7 +1026,53 @@ class ManifestOracle:
         if pos != "triggerSource" or ws is _MISSING or _kind(v) != "Object":
             return False
         of = _prop(v, "of")
-        return isinstance(of, str) and of == _str(ws, "of") and all(_has(_get(ws, "fields"), k) for k in v)
+        fs = _prop(ws, "fieldsSince")
+        watcher = isinstance(of, str) and of == _str(ws, "of") and all(
+            _has(_get(ws, "fields"), k)
+            or (_prop(fs, k) is not _MISSING and int(str(_prop(fs, k)).split(".")[1]) <= self._minor)  # 0.3.37
+            for k in v)
+        # 0.3.37 (manifest v06.castSource): castSpell's source, a selector over the spell (of, fields, since).
+        cs = _prop(self.V, "castSource")
+        if not watcher and cs is not _MISSING and int(str(_str(cs, "since")).split(".")[1]) <= self._minor:
+            watcher = _str(v, "of") == _str(cs, "of") and all(_has(_get(cs, "fields"), k) for k in v)
+        return watcher
+
+    def _value_later(self, spec, value) -> bool:
+        """0.3.37: ``valuesSince[value]`` names a later MINOR than this file's."""
+        vs = _prop(_prop(spec, "valuesSince"), value) if isinstance(value, str) else _MISSING
+        return vs is not _MISSING and int(str(vs).split(".")[1]) > self._minor
+
+    def _group_target(self, v, owner) -> bool:
+        """0.3.37 (C# GroupTarget; manifest v06.triggerGroups): ``v`` is a group target of ``owner``'s node (of, mode,
+        fields, the node's MINOR)."""
+        g = _prop(self.V, "triggerGroups")
+        node = _str(owner, "node")
+        if g is _MISSING or node is None or _kind(v) != "Object":
+            return False
+        since = _prop(_get(g, "nodes"), node)
+        if since is _MISSING or int(str(since).split(".")[1]) > self._minor:
+            return False
+        return _str(v, "of") == _str(g, "of") and _str(v, "mode") == _str(g, "mode") \
+            and all(_has(_get(g, "fields"), k) for k in v)
+
+    def _trigger_target_any(self, v, owner) -> bool:
+        """0.3.37 (manifest v06.triggerTargetAny): a chosen target of any controller for the listed nodes."""
+        tta = _prop(self.V, "triggerTargetAny")
+        if tta is _MISSING or _kind(v) != "Object" or int(str(_str(tta, "since")).split(".")[1]) > self._minor:
+            return False
+        node, of = _str(owner, "node"), _str(v, "of")
+        return (node is not None and _has(_get(tta, "nodes"), node) and of is not None and _has(_get(tta, "of"), of)
+                and _str(v, "mode") == _str(tta, "mode") and all(_has(_get(tta, "fields"), k) for k in v))
+
+    def _declared_sequence(self, effects) -> bool:
+        """0.3.37 (C# DeclaredSequence; manifest v06.triggerEffectSequences): the effects' nodes, in order, are a
+        declared sequence from this MINOR on."""
+        seqs = _prop(self.V, "triggerEffectSequences")
+        if seqs is _MISSING:
+            return False
+        nodes = [_str(e, "node") for e in effects]
+        return any(int(str(_str(q, "since")).split(".")[1]) <= self._minor and list(_get(q, "effects")) == nodes
+                   for q in seqs)
 
     def _trigger_target_shape(self, v, tt) -> bool:
         """0.3.28 (C# TriggerTargetShape): a selector of v06.triggerTarget's shape: ``of``, ``mode`` and ``controller``
@@ -1077,8 +1140,16 @@ class ManifestOracle:
                 else:
                     if vset is None:
                         raise OracleManifestError(f"selector enum {name!r} has no values")
-                    if val not in vset:
+                    if val not in vset or self._value_later(f, val):  # 0.3.37: valuesSince
                         self._bad("Vocabulary")
+            elif t == "selector":  # 0.3.37 (selector.fields.<f>.sub.position): a nested selector
+                self._nested_sel(val, _get(_get(f, "sub"), "position")[0])
+            elif t == "selectors":
+                if _kind(val) != "Array" or len(val) < 2:
+                    self._bad("Structure")
+                    continue
+                for e in val:
+                    self._nested_sel(e, _get(_get(f, "sub"), "position")[0])
             elif t == "enumlist":
                 if _kind(val) != "Array":
                     self._bad("Structure")
@@ -1091,7 +1162,7 @@ class ManifestOracle:
                     else:
                         if vset is None:
                             raise OracleManifestError(f"selector enumlist {name!r} has no values")
-                        if (self._norm_sub(e) if subs else e) not in vset:
+                        if (self._norm_sub(e) if subs else e) not in vset or self._value_later(f, e):  # 0.3.37
                             self._bad("Vocabulary")
             elif t == "stats":
                 if _kind(val) != "Array":
@@ -1125,7 +1196,9 @@ class ManifestOracle:
                         self._bad("Structure")
                     elif nn < 1:
                         self._bad("Parameter")
-        if _prop(s, "of") is _MISSING and _prop(s, "self") is _MISSING:
+        # 0.3.37 (selector.nestedPositions): a nested selector needs neither `of` nor `self`.
+        nested = _has(_prop(_get(self.V, "selector"), "nestedPositions"), position)
+        if not nested and _prop(s, "of") is _MISSING and _prop(s, "self") is _MISSING:
             self._bad("Structure")
         if len(self.bad) != before:
             return None, False
@@ -1133,6 +1206,12 @@ class ManifestOracle:
         if len(self.bad) != before:
             return None, False
         return self.word_of.get(position, {}).get(_canon(s)), True
+
+    def _nested_sel(self, v, position) -> None:
+        if _kind(v) != "Object" or len(v) == 0:
+            self._bad("Structure")
+            return
+        self._selector(v, position)
 
     def _sub_enum(self, o, n, values) -> None:
         v = _str(o, n)
@@ -1311,7 +1390,7 @@ class ManifestOracle:
             return
         if cn == "controls" and len(self.bad) == before:
             al = _prop(v, "atLeast")
-            at_least = al is _MISSING or (_is_int32(al) and al == 1)
+            at_least = al is _MISSING or (_is_int32(al) and al == 1) or at_pos("atLeastSince")  # 0.3.37
             sel = _prop(v, "selector")
             shape = _kind(sel) == "Object" and len(sel) == 2 \
                 and _str(sel, "of") == "permanent" and _str(sel, "definition") is not None
@@ -1333,7 +1412,8 @@ class ManifestOracle:
         imax = _prop(ak, "implementedEffectsMax")
         if count > _get(ak, "maxEffects"):
             self._bad("Constraint")
-        elif count > imax if imax is not _MISSING else count != _get(ak, "implementedEffects"):
+        elif (count > imax if imax is not _MISSING else count != _get(ak, "implementedEffects")) \
+                and not (kind == "triggered" and self._declared_sequence(v)):  # 0.3.37: v06.triggerEffectSequences
             self._bad("Unimplemented")
         targeted = 0
         has_target = False
@@ -1374,6 +1454,18 @@ class ManifestOracle:
                     self._bad("Unimplemented")
                 if opt:
                     saw_optional = True
+            # 0.3.37 (manifest v06.counterKindsImplemented, v06.effectSlotKinds): kinds a counter kind or an effect slot
+            # is implemented in.
+            ckv = _prop(_prop(V, "counterKindsImplemented"), _str(e, "kind")) if node == "addCounters" and \
+                isinstance(_prop(e, "kind"), str) else _MISSING
+            if ckv is not _MISSING and not _has(_get(ckv, "kinds"), kind or ""):
+                self._bad("Unimplemented")
+                continue
+            eskn = _prop(_prop(V, "effectSlotKinds"), node)
+            if eskn is not _MISSING and any(_prop(e, x) is not _MISSING and not _has(xv, kind or "")
+                                            for x, xv in eskn.items()):
+                self._bad("Unimplemented")
+                continue
             # 0.3.27 (abilityKinds.<kind>.effectsImplementedSince): implemented only from a later MINOR is Unimplemented before it.
             eis = _prop(_prop(ak, "effectsImplementedSince"), node)
             if (not _has(_get(ak, "effectsImplemented"), node)

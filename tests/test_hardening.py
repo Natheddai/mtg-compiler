@@ -42,7 +42,7 @@ def test_schema_version_for_raises_without_a_version():
 def test_validator_fails_loudly_without_jsonschema(monkeypatch):
     from mtg_compiler.validate import validate_against_schema
     monkeypatch.setitem(sys.modules, "jsonschema", None)  # import raises ImportError
-    file = {"schemaVersion": "0.25", "cards": []}
+    file = {"schemaVersion": "0.26", "cards": []}
     with pytest.raises(RuntimeError, match="jsonschema"):
         validate_against_schema(file, {})
 

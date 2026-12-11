@@ -1,0 +1,22 @@
+{
+  "oldVersion": "0.25",
+  "newVersion": "0.26",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/amount/oneOf/1/properties/kind/enum: \u002BeventAmount",
+    "enum #/$defs/conditionV06/properties/condition/enum: \u002Bis",
+    "enum #/$defs/selector/properties/ref/enum: \u002BtriggerPlayer",
+    "enum #/$defs/triggerConditionV06/properties/entered/enum: \u002Btapped",
+    "enum #/$defs/triggerConditionV06/properties/entered/enum: \u002Buntapped",
+    "property #/$defs/effectV06: \u002Bsource",
+    "property #/$defs/selector: \u002BanyOf",
+    "property #/$defs/selector: \u002BattachedBy",
+    "property #/$defs/triggerConditionV06: \u002Balone",
+    "property #/$defs/triggerConditionV06: \u002Bby",
+    "property #/$defs/triggerConditionV06: \u002Bentered"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

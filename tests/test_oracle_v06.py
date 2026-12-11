@@ -175,10 +175,20 @@ LATE_WITNESSES = [
                                                                  "types": ["Creature"]}},
                      "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
      "0.23", (False, "Constraint")),
+] + [
+    # Engine 0.3.37 (v0.26): selfExcludes_anyOf / selfExcludes_attachedBy, the nested selectors' own constraints.
+    ({"id": f"s-{f}", "oracleId": f"o-s-{f}", "name": f"S {f}", "types": ["Creature"], "power": 1, "toughness": 1,
+      "abilities": [{"kind": "triggered", "trigger": {"on": "attacks", "source": {"self": True, f: v}},
+                     "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
+     "0.26", (False, "Constraint"))
+    for f, v in (("anyOf", [{"types": ["Creature"]}, {"subtypes": ["Vehicle"]}]),
+                 ("attachedBy", {"subtypes": ["Equipment"]}))
 ]
 
 
-@pytest.mark.parametrize("card,dsl,want", LATE_WITNESSES, ids=["isDealtAndDealsDamage", "damageWatcherNotInOrOn"])
+@pytest.mark.parametrize("card,dsl,want", LATE_WITNESSES,
+                         ids=["isDealtAndDealsDamage", "damageWatcherNotInOrOn", "selfExcludesAnyOf",
+                              "selfExcludesAttachedBy"])
 def test_late_constraint_witness(card, dsl, want):
     r = ORACLE.check(card, dsl)
     assert (r.supported, r.cause) == want
@@ -325,8 +335,23 @@ _TRIGGER_ATTACH = {"of": "permanent", "mode": "target", "controller": "you", "su
 SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
                         "effects": [{"node": "attach", "attachment": _TRIGGER_ATTACH, "to": sel("target", w)}]})
               for w in MANIFEST["v06"]["triggerShapes"].get("attach", [])]
-SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
+# Engine 0.3.37 (v0.26): spellTriples[damage/targetCreature/targetCreature] (the random corpus regenerated at 0.3.37
+# no longer draws it) and the triggered damage `source` word `triggerObject` (v06.selector.shorthands.effectSource).
+SUPPORTED += [
+    {"id": "w17", "oracleId": "o-w17", "name": "W17", "types": ["Instant"],
+     "spell": {"targets": "targetCreature", "effects": [{"node": "damage", "amount": 2,
+                                                         "target": sel("target", "targetCreature")}]}},
+    creature({"kind": "triggered", "trigger": {"on": "isDealtDamage", "source": {"self": True}},
+              "effects": [{"node": "damage", "amount": 1, "source": sel("effectSource", "triggerObject"),
+                           "target": sel("target", "you")}]}),
+]
+# Engine 0.3.37 (v0.26): `triggerPlayer` needs a player event (constraint triggerPlayerNeedsPlayerEvent), so its
+# witness fires on castSpell (manifest castSource); `addCounters` takes a counter `kind` and a `count`.
+SUPPORTED += [creature({"kind": "triggered",
+                        "trigger": ({"on": "castSpell", "source": {"of": "spell"}} if w == "triggerPlayer" else
+                                    {"on": "upkeep", "source": sel("triggerSource", "each")}),
                         "effects": [{"node": n, **({"power": 1, "toughness": 1} if n == "pump" else
+                                                   {"kind": "p1p1", "count": 1} if n == "addCounters" else
                                                    {"name": "T", "power": 1, "toughness": 1, "types": ["Creature"]}
                                                    if n == "createToken" else
                                                    {} if n in ("sacrifice", "destroy") else
@@ -659,7 +684,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.25"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.26"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

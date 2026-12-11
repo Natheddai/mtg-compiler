@@ -23,7 +23,7 @@ from deck_report import compile_card, judge_card, parse_text  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 DSL = manifest_dsl()
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.26.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
 EQUIPMENT = "Artifact — Equipment"
 YOURS = {"of": "permanent", "controller": "you", "mode": "target", "types": ["Creature"]}

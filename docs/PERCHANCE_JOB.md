@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.36.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.37.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -81,6 +81,7 @@ Effect `target`:
 - `eachCreatureOpponentsControl`: `{"controller": "opponent", "mode": "each", "of": "permanent", "types": ["Creature"]}` (files stamped 0.6 or later only)
 - `eachOpponent`: `{"controller": "opponent", "mode": "each", "of": "player"}`
 - `eachPlayer`: `{"mode": "each", "of": "player"}`
+- `equippedCreature`: `{"of": "permanent", "relation": "host"}` (files stamped 0.6 or later only)
 - `self`: `{"self": true}`
 - `targetAny`: `{"mode": "target", "of": "any"}`
 - `targetArtifactOrCreatureYouControl`: `{"anyTypes": ["Artifact", "Creature"], "controller": "you", "mode": "target", "of": "permanent"}` (files stamped 0.6 or later only)
@@ -90,6 +91,7 @@ Effect `target`:
 - `targetPlayer`: `{"mode": "target", "of": "player"}`
 - `targetSpell`: `{"mode": "target", "of": "spell"}`
 - `triggerObject`: `{"of": "permanent", "ref": "triggerObject"}` (files stamped 0.6 or later only)
+- `triggerPlayer`: `{"of": "player", "ref": "triggerPlayer"}` (files stamped 0.6 or later only)
 - `you`: `{"controller": "you", "of": "player"}`
 
 Trigger `source`:
@@ -116,9 +118,13 @@ Trigger `recipient`:
 - `player`: `{"of": "player"}` (files stamped 0.6 or later only)
 - `you`: `{"controller": "you", "of": "player"}` (files stamped 0.6 or later only)
 
+Damage `source` (0.26):
+
+- `triggerObject`: `{"of": "permanent", "ref": "triggerObject"}` (files stamped 0.6 or later only)
+
 ### Effect nodes and their slots
 
-- `addCounters`: `count`: whole number >= 1; `ifYouDid` (optional): bool; `kind`: one of `p1p1`; `optional` (optional): bool; `target`: a target word (see Target words)
+- `addCounters`: `count`: whole number >= 1; `ifYouDid` (optional): bool; `kind`: one of `p1p1`, `hone`; `optional` (optional): bool; `target`: a target word (see Target words)
 - `addMana`: `amount` (optional): whole number; `color`: one of `B`, `C`, `G`, `R`, `U`, `W`; `ifYouDid` (optional): bool; `optional` (optional): bool; `orColors` (optional): list of `B`, `C`, `G`, `R`, `U`, `W`; `target`: a target word (see Target words)
 - `addManaIdentity`: `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `attach`: `attachment`: a target word (see Target words); `ifYouDid` (optional): bool; `optional` (optional): bool; `to`: a target word (see Target words)
@@ -126,7 +132,7 @@ Trigger `recipient`:
 - `copySpell`: `ifYouDid` (optional): bool; `newTargets` (optional): one of `choose`, `same`; `optional` (optional): bool; `target`: a target word (see Target words)
 - `counter`: `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `createToken`: `abilities` (optional): abilities; `colors` (optional): list of `B`, `G`, `R`, `U`, `W`; `count` (optional): whole number >= 1; `ifYouDid` (optional): bool; `keywords` (optional): list of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `trample`, `vigilance`, `ward`; `name`: string; `optional` (optional): bool; `power`: whole number; `predefined` (optional): one of `Treasure`; `subtypes` (optional): list of card subtypes; `target`: a target word (see Target words); `toughness`: whole number; `types`: list of `Creature`
-- `damage`: `amount`: whole number >= 1; `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
+- `damage`: `amount`: whole number >= 1; `ifYouDid` (optional): bool; `optional` (optional): bool; `source` (optional): a target word (see Target words); `target`: a target word (see Target words)
 - `destroy`: `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `destroyAll`: `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `draw`: `count`: whole number >= 1; `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
@@ -176,23 +182,24 @@ Exactly 1 effect. Allowed (node, target word, `spell.targets`):
 
 ### Triggered abilities (`"kind": "triggered"`)
 
-`trigger.on`: `attacks`, `becomesBlocked`, `blocks`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `isDealtDamage`, `leavesBattlefield`, `rollsDice`, `upkeep`. `trigger.source`: a trigger source word.
+`trigger.on`: `attacks`, `becomesBlocked`, `becomesTapped`, `becomesTarget`, `blocks`, `castSpell`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `isDealtDamage`, `leavesBattlefield`, `rollsDice`, `upkeep`. `trigger.source`: a trigger source word.
 Exactly 1 effect. Allowed (node, target word):
 
+- `addCounters`: `equippedCreature`, `self`, `triggerObject`
 - `addMana`: `you`
 - `attach`: `self`
 - `createToken`: `you`
-- `damage`: `eachOpponent`, `eachPlayer`, `self`, `you`
+- `damage`: `eachOpponent`, `eachPlayer`, `self`, `triggerPlayer`, `you`
 - `destroy`: `triggerObject`
 - `draw`: `you`
 - `gainLife`: `you`
 - `grantKeyword`: `chosenTarget`, `triggerObject`
 - `loseLife`: `eachOpponent`, `eachPlayer`, `you`
-- `pump`: `self`
+- `pump`: `self`, `triggerObject`
 - `rollDice`: `you`
 - `sacrifice`: `self`
 
-**Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `attacks`, `becomesBlocked`, `blocks`, `dealsDamage`, `dies`, `entersBattlefield`, `isDealtDamage`, `leavesBattlefield`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
+**Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `attacks`, `becomesBlocked`, `becomesTapped`, `becomesTarget`, `blocks`, `castSpell`, `dealsDamage`, `dies`, `entersBattlefield`, `isDealtDamage`, `leavesBattlefield`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
 
 - `controller`: `"you"` = "you control"
 - `notSubtypes`
