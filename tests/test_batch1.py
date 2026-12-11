@@ -44,7 +44,8 @@ def _read(text, dsl=DSL):
 
 
 def _supported(card):
-    return schema_first_verdicts(ORACLE, {"schemaVersion": DSL, "cards": [card]}, SCHEMA)[1][0]
+    """True only when the oracle supports the card (a Result tuple is always truthy, so read ``supported``)."""
+    return schema_first_verdicts(ORACLE, {"schemaVersion": DSL, "cards": [card]}, SCHEMA)[1][0].supported
 
 
 def _card(text, type_line=EQUIPMENT):

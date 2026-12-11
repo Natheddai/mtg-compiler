@@ -196,12 +196,14 @@ def test_ablation_the_trigger_patterns_removed_leave_the_sentences_as_residue():
     for sentence in (CREATE, SACRIFICE):
         _, residue = compiled(sentence)
         assert residue == []
-        saved = list(patterns.PATTERNS)
+        saved, fallback = list(patterns.PATTERNS), patterns.batch2.read
         try:
             patterns.PATTERNS[:] = [p for p in saved if p["id"] != "P058_self_event_trigger"]
+            patterns.batch2.read = lambda s, dsl: None          # batch 2 reads what no pattern reads: off here
             _, residue = compiled(sentence)
         finally:
             patterns.PATTERNS[:] = saved
+            patterns.batch2.read = fallback
         assert residue, sentence
 
 

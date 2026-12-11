@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.36",
-  "dsl": "0.25",
+  "engine": "0.3.37",
+  "dsl": "0.26",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -11,9 +11,7 @@
     {
       "name": "Anger",
       "count": 1,
-      "status": "compiler_unsupported",
-      "blocker": "Slot",
-      "refusal": "Slot"
+      "status": "supported"
     },
     {
       "name": "Arcane Signet",
@@ -82,9 +80,7 @@
     {
       "name": "Colossal Majesty",
       "count": 1,
-      "status": "residue",
-      "blocker": "At the beginning of your upkeep, if you control a creature with power 4 or greater, draw a card.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Command Tower",
@@ -158,9 +154,7 @@
     {
       "name": "Dragonmaster Outcast",
       "count": 1,
-      "status": "residue",
-      "blocker": "At the beginning of your upkeep, if you control six or more lands, create a 5/5 red Dragon creature token with flying.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dragonspeaker Shaman",
@@ -210,9 +204,7 @@
     {
       "name": "Garruk's Uprising",
       "count": 1,
-      "status": "residue",
-      "blocker": "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Goblin Anarchomancer",
@@ -447,9 +439,7 @@
     {
       "name": "Thunderbreak Regent",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this creature deals 3 damage to that player.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Tormenting Voice",
@@ -499,9 +489,7 @@
     {
       "name": "Wrathful Red Dragon",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Wyll's Reversal",
@@ -519,6 +507,53 @@
     }
   ],
   "cards": [
+    {
+      "id": "anger",
+      "oracleId": "eaabd151-2160-4bff-82c0-3fa88659be98",
+      "name": "Anger",
+      "manaCost": "{3}{R}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Incarnation"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "Haste\nAs long as this card is in your graveyard and you control a Mountain, creatures you control have haste.",
+      "keywords": [
+        "haste"
+      ],
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "haste",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "subtypes": [
+                "Mountain"
+              ]
+            }
+          },
+          "zone": "graveyard"
+        }
+      ]
+    },
     {
       "id": "arcane_signet",
       "oracleId": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
@@ -639,6 +674,57 @@
               ]
             },
             "atLeast": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "colossal_majesty",
+      "oracleId": "cac95494-0db0-4bec-8665-998431a6f76b",
+      "name": "Colossal Majesty",
+      "manaCost": "{2}{G}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "text": "At the beginning of your upkeep, if you control a creature with power 4 or greater, draw a card.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "upkeep",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ],
+          "interveningIf": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "stats": [
+                {
+                  "stat": "power",
+                  "op": ">=",
+                  "value": 4
+                }
+              ],
+              "types": [
+                "Creature"
+              ]
+            }
           }
         }
       ]
@@ -796,6 +882,71 @@
       ]
     },
     {
+      "id": "dragonmaster_outcast",
+      "oracleId": "b6fb79c3-cd32-4045-8177-e52841eea65b",
+      "name": "Dragonmaster Outcast",
+      "manaCost": "{R}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Shaman"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 1,
+      "toughness": 1,
+      "text": "At the beginning of your upkeep, if you control six or more lands, create a 5/5 red Dragon creature token with flying.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "upkeep",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "createToken",
+              "name": "Dragon",
+              "power": 5,
+              "toughness": 5,
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Dragon"
+              ],
+              "colors": [
+                "R"
+              ],
+              "keywords": [
+                "flying"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "interveningIf": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "types": [
+                "Land"
+              ]
+            },
+            "atLeast": 6
+          }
+        }
+      ]
+    },
+    {
       "id": "dragonspeaker_shaman",
       "oracleId": "6a29f36b-7911-4d84-a3ae-546b131d5159",
       "name": "Dragonspeaker Shaman",
@@ -847,6 +998,100 @@
       ],
       "colorIdentity": [
         "G"
+      ]
+    },
+    {
+      "id": "garruk_s_uprising",
+      "oracleId": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+      "name": "Garruk's Uprising",
+      "manaCost": "{2}{G}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "text": "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.\nCreatures you control have trample. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever a creature you control with power 4 or greater enters, draw a card.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ],
+          "interveningIf": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "stats": [
+                {
+                  "stat": "power",
+                  "op": ">=",
+                  "value": 4
+                }
+              ],
+              "types": [
+                "Creature"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "trample",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "stats": [
+                {
+                  "stat": "power",
+                  "op": ">=",
+                  "value": 4
+                }
+              ],
+              "controller": "you",
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1390,6 +1635,55 @@
       ]
     },
     {
+      "id": "thunderbreak_regent",
+      "oracleId": "bb04f927-0348-4a14-9e74-381f18083f6a",
+      "name": "Thunderbreak Regent",
+      "manaCost": "{2}{R}{R}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Flying\nWhenever a Dragon you control becomes the target of a spell or ability an opponent controls, this creature deals 3 damage to that player.",
+      "keywords": [
+        "flying"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "becomesTarget",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Dragon"
+              ]
+            },
+            "by": {
+              "controller": "opponent"
+            }
+          },
+          "effects": [
+            {
+              "node": "damage",
+              "amount": 3,
+              "target": {
+                "of": "player",
+                "ref": "triggerPlayer"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "vrondiss_rage_of_ancients",
       "oracleId": "2160c837-342b-409f-a1db-0ec5ac023ccf",
       "name": "Vrondiss, Rage of Ancients",
@@ -1517,6 +1811,61 @@
           }
         ]
       }
+    },
+    {
+      "id": "wrathful_red_dragon",
+      "oracleId": "17c2a962-994a-49f1-8c4e-ebcc43c3c92a",
+      "name": "Wrathful Red Dragon",
+      "manaCost": "{3}{R}{R}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 5,
+      "toughness": 5,
+      "text": "Flying\nWhenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon.",
+      "keywords": [
+        "flying"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "isDealtDamage",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Dragon"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "damage",
+              "amount": {
+                "kind": "eventAmount"
+              },
+              "target": {
+                "mode": "target",
+                "of": "any",
+                "notSubtypes": [
+                  "Dragon"
+                ]
+              },
+              "source": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

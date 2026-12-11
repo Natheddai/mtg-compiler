@@ -107,11 +107,21 @@ def test_you_may_is_optional_on_the_one_effect_in_a_triggered_or_activated_abili
     "You may draw a card.",                              # a spell clause: the manifest has no optional spell
     "Whenever ~ attacks, you may pay {1}. When you do, draw a card.",
     "You may cast spells as though they had flash.",
-    "Whenever ~ attacks, you may have ~ deal 1 damage to itself.",
 ])
 def test_you_may_anywhere_else_stays_unread(text):
     card, residue = compiled(text, type_line="Instant" if text.startswith("You may draw") else "Creature — Human")
     assert residue and not (card or {}).get("abilities")
+
+
+def test_you_may_have_the_card_deal_damage_to_itself_is_read_from_dsl_0_26():
+    """`optional.strip` turns "you may have ~ deal" into "~ deals"; batch 2 (DSL 0.26) reads "to itself" as `self`."""
+    text = "Whenever ~ attacks, you may have ~ deal 1 damage to itself."
+    card, residue = compiled(text, type_line="Creature — Human")
+    assert residue == [] and card["abilities"][0]["effects"] == [
+        {"node": "damage", "amount": 1, "target": SELF, "optional": True}]
+    assert judge(text)["compilerVerdict"] == "supported"
+    old, residue = compile_card(scry(text, "Creature — Human"), "0.25", MANIFEST)
+    assert residue and not (old or {}).get("abilities")
 
 
 def test_strip_drops_you_may_only_after_a_trigger_comma_or_a_colon():

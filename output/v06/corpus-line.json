@@ -1,64 +1,68 @@
 {
   "byStatus": {
-    "checker-fail": 58,
+    "checker-fail": 29,
     "checker-unsupported": 0,
-    "compiler-unsupported": 111,
-    "fully-supported": 1914,
-    "residue": 30419
+    "compiler-unsupported": 107,
+    "fully-supported": 2567,
+    "residue": 29799
   },
   "checkerRejections": [
     {
-      "cards": 28,
-      "reason": "live: entry #1 (grantKeyword) does not apply to the buddy"
+      "cards": 15,
+      "reason": "trigger (BecomesTarget) never placed on the stack"
     },
     {
-      "cards": 17,
-      "reason": "live: entry #1 (modifyPT) does not apply to the buddy"
+      "cards": 9,
+      "reason": "trigger (BecomesTapped) never placed on the stack"
     },
     {
-      "cards": 11,
-      "reason": "activation: Ability #0 of 80: no legal target you could pay for (602.2)."
-    },
-    {
-      "cards": 1,
-      "reason": "continuous effects created 4 != 2"
+      "cards": 2,
+      "reason": "live: self static grantKeyword does not apply to its own source"
     },
     {
       "cards": 1,
-      "reason": "live: no live entry for static grantKeyword/asLongAs"
+      "reason": "Cast announce failed: Grizzly Bears cannot be cast now: sorcery speed requires your main phase with an empty stack (307.1)."
+    },
+    {
+      "cards": 1,
+      "reason": "FinishCombat block failed: Attacker #113 has menace and must be blocked by two or more creatures (702.111)."
+    },
+    {
+      "cards": 1,
+      "reason": "watcher trigger (BecomesTapped) never placed on the stack (probe grizzly)"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "6f460a6c763e2371d815923984e16a1a15b53c2e21e0749404633554371119ca"
+      "sha256": "606890c116d514a2910eabac07a057a2cd571b5b854e2182199d0344450084c5"
     },
-    "dsl": "0.25",
-    "engineVersion": "0.3.36",
+    "dsl": "0.26",
+    "engineVersion": "0.3.37",
     "manifest": {
-      "file": "capabilities-0.3.36.json",
-      "sha256": "136c04773a53a4eeacfccca2814ad38d13b526d762383e60c8abac7ccd668d77"
+      "file": "capabilities-0.3.37.json",
+      "sha256": "95213d64188a2e3002b54fd542b1d59ec17bb510ffad139ca8e5aca5136e3942"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.25.json",
-      "sha256": "8c66b04fa5df2acc44e003f0fcb6eb68c457f181d351b14f838015c6a89fa4b8"
+      "file": "schema/card-dsl.v0.26.json",
+      "sha256": "a999304d033398b5b4626d437eff7873dd6adee63227a9616c632b9ee8e77150"
     }
   },
   "line": {
     "all": [
-      1914,
+      2567,
       32502
     ],
     "own": [
-      71,
+      100,
       280
     ],
     "precon": [
-      68,
+      89,
       652
     ]
   },

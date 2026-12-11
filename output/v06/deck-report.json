@@ -255,7 +255,6 @@
       "fullySupported": false,
       "name": "Auron, Venerated Guardian",
       "residue": [
-        "Shooting Star — Whenever ~ attacks, put a +1/+1 counter on it.",
         "When you do, exile target creature defending player controls with power less than ~'s power until ~ leaves the battlefield."
       ],
       "strippedCostText": []
@@ -337,8 +336,7 @@
         "If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.",
         "{1}{R}: Level 2.",
         "Whenever you roll one or more dice, target creature you control gets +2/+0 and gains menace until end of turn.",
-        "{2}{R}: Level 3.",
-        "Creatures you control have haste."
+        "{2}{R}: Level 3."
       ],
       "strippedCostText": []
     },
@@ -604,15 +602,23 @@
       "strippedCostText": []
     },
     "Cathars' Crusade": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "cathars_crusade",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Cathars' Crusade",
-      "residue": [
-        "Whenever a creature you control enters, put a +1/+1 counter on each creature you control."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Cathedral of Serra": {
@@ -764,15 +770,23 @@
       "strippedCostText": []
     },
     "Colossal Majesty": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "colossal_majesty",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Colossal Majesty",
-      "residue": [
-        "At the beginning of your upkeep, if you control a creature with power 4 or greater, draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Command Tower": {
@@ -1108,15 +1122,28 @@
       "strippedCostText": []
     },
     "Dragonmaster Outcast": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "dragonmaster_outcast",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          },
+          {
+            "card": "dragonmaster_outcast::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dragonmaster Outcast",
-      "residue": [
-        "At the beginning of your upkeep, if you control six or more lands, create a 5/5 red Dragon creature token with flying."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dragonspeaker Shaman": {
@@ -1180,13 +1207,11 @@
     "Dwalin, Weaponmaster": {
       "checkerReport": null,
       "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerReason": "Parameter",
+      "compilerVerdict": "unsupported",
       "fullySupported": false,
       "name": "Dwalin, Weaponmaster",
-      "residue": [
-        "Whenever ~ enters or attacks, put a hone counter on each Equipment you control."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dwarven Mauler": {
@@ -1210,16 +1235,28 @@
       "strippedCostText": []
     },
     "Dwarven Mine": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "dwarven_mine",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry, 1 with unless judged on the board); mana: {R}"
+          },
+          {
+            "card": "dwarven_mine::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dwarven Mine",
-      "residue": [
-        "This land enters tapped unless you control three or more other Mountains.",
-        "When this land enters untapped, create a 1/1 red Dwarf creature token."
-      ],
+      "residue": [],
       "strippedCostText": [
         "({T}: Add {R}.)"
       ]
@@ -1387,15 +1424,23 @@
       "strippedCostText": []
     },
     "Eiganjo Exemplar": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "eiganjo_exemplar",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) driven with probe twin_axe"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Eiganjo Exemplar",
-      "residue": [
-        "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+1 until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Eiganjo, Seat of the Empire": {
@@ -1411,15 +1456,23 @@
       "strippedCostText": []
     },
     "Electrostatic Infantry": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "electrostatic_infantry",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Electrostatic Infantry",
-      "residue": [
-        "Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Embercleave": {
@@ -1443,15 +1496,23 @@
       "strippedCostText": []
     },
     "Erebor Flamesmith": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "erebor_flamesmith",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Erebor Flamesmith",
-      "residue": [
-        "Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Esper Sentinel": {
@@ -1671,17 +1732,23 @@
       "strippedCostText": []
     },
     "Garruk's Uprising": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "garruk_s_uprising",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Garruk's Uprising",
-      "residue": [
-        "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.",
-        "Creatures you control have trample.",
-        "Whenever a creature you control with power 4 or greater enters, draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Gathering Stone": {
@@ -1726,28 +1793,48 @@
       "strippedCostText": []
     },
     "Gimli of the Glittering Caves": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "gimli_of_the_glittering_caves",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          },
+          {
+            "card": "gimli_of_the_glittering_caves::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Gimli of the Glittering Caves",
-      "residue": [
-        "Whenever another legendary creature you control enters, put a +1/+1 counter on ~.",
-        "Whenever ~ deals combat damage to a player, create a Treasure token."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Gimli, Counter of Kills": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "gimli_counter_of_kills",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) driven with probe grizzly"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Gimli, Counter of Kills",
-      "residue": [
-        "Whenever a creature an opponent controls dies, ~ deals 1 damage to that creature's controller."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Giott, King of the Dwarves": {
@@ -1818,15 +1905,28 @@
       "strippedCostText": []
     },
     "Gold Pan": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "gold_pan",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          },
+          {
+            "card": "gold_pan::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Gold Pan",
-      "residue": [
-        "When this Equipment enters, create a Treasure token."
-      ],
+      "residue": [],
       "strippedCostText": [
         "(It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
         "({1}: Attach to target creature you control. Equip only as a sorcery.)"
@@ -1846,15 +1946,28 @@
       "strippedCostText": []
     },
     "Goldvein Pick": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "goldvein_pick",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          },
+          {
+            "card": "goldvein_pick::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Goldvein Pick",
-      "residue": [
-        "Whenever equipped creature deals combat damage to a player, create a Treasure token."
-      ],
+      "residue": [],
       "strippedCostText": [
         "(It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
         "({1}: Attach to target creature you control. Equip only as a sorcery.)"
@@ -2092,15 +2205,23 @@
       "strippedCostText": []
     },
     "Indebted Samurai": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "indebted_samurai",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Indebted Samurai",
-      "residue": [
-        "Whenever a Samurai you control dies, you may put a +1/+1 counter on this creature."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Inner-Chamber Guard": {
@@ -2131,7 +2252,6 @@
       "fullySupported": false,
       "name": "Inventors' Fair",
       "residue": [
-        "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.",
         "{4}, {T}, Sacrifice ~: Search your library for an artifact card, reveal it, put it into your hand, then shuffle.",
         "Activate only if you control three or more artifacts."
       ],
@@ -2323,7 +2443,6 @@
       "residue": [
         "Storied.",
         "As long as you have an enduring story, you may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.",
-        "Whenever another Dwarf or Equipment you control enters, draw a card.",
         "This ability triggers only once each turn."
       ],
       "strippedCostText": []
@@ -2416,7 +2535,6 @@
       "name": "Magda, Brazen Outlaw",
       "residue": [
         "Other Dwarves you control get +1/+0.",
-        "Whenever a Dwarf you control becomes tapped, create a Treasure token.",
         "Sacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle."
       ],
       "strippedCostText": []
@@ -2441,7 +2559,6 @@
       "fullySupported": false,
       "name": "Mask of Memory",
       "residue": [
-        "Whenever equipped creature deals combat damage to a player, you may draw two cards.",
         "If you do, discard a card."
       ],
       "strippedCostText": [
@@ -2981,15 +3098,23 @@
       "strippedCostText": []
     },
     "Reyav, Master Smith": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "reyav_master_smith",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Reyav, Master Smith",
-      "residue": [
-        "Whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Rhythm of the Wild": {
@@ -3122,7 +3247,6 @@
       "fullySupported": false,
       "name": "Selfless Samurai",
       "residue": [
-        "Whenever a Samurai or Warrior you control attacks alone, it gains lifelink until end of turn.",
         "Sacrifice this creature: Another target creature you control gains indestructible until end of turn."
       ],
       "strippedCostText": []
@@ -3142,15 +3266,23 @@
       "strippedCostText": []
     },
     "Seven-Tail Mentor": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "seven_tail_mentor",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Seven-Tail Mentor",
-      "residue": [
-        "When this creature enters or dies, put a +1/+1 counter on target creature or Vehicle you control."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Shadowspear": {
@@ -3327,15 +3459,23 @@
       "strippedCostText": []
     },
     "Sram, Senior Edificer": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "sram_senior_edificer",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Sram, Senior Edificer",
-      "residue": [
-        "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Steelshaper's Gift": {
@@ -3585,15 +3725,23 @@
       "strippedCostText": []
     },
     "Tarrian's Soulcleaver": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "tarrian_s_soulcleaver",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Tarrian's Soulcleaver",
-      "residue": [
-        "Whenever another artifact or creature is put into a graveyard from the battlefield, put a +1/+1 counter on equipped creature."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Taurean Mauler": {
@@ -3750,15 +3898,28 @@
       "strippedCostText": []
     },
     "Thorin, Company's Leader": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "thorin_company_s_leader",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          },
+          {
+            "card": "thorin_company_s_leader::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Thorin, Company's Leader",
-      "residue": [
-        "Whenever a Dwarf you control deals combat damage to a player or battle, create two Treasure tokens."
-      ],
+      "residue": [],
       "strippedCostText": [
         "(They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
       ]
@@ -3830,15 +3991,23 @@
       "strippedCostText": []
     },
     "Thunderbreak Regent": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "thunderbreak_regent",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Thunderbreak Regent",
-      "residue": [
-        "Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this creature deals 3 damage to that player."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Torbran, Thane of Red Fell": {
@@ -4036,15 +4205,28 @@
       ]
     },
     "Warchanter Skald": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "warchanter_skald",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          },
+          {
+            "card": "warchanter_skald::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Warchanter Skald",
-      "residue": [
-        "Whenever this creature becomes tapped, if it's enchanted or equipped, create a 2/1 red Dwarf Berserker creature token."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Warstorm Surge": {
@@ -4127,15 +4309,23 @@
       "strippedCostText": []
     },
     "Wrathful Red Dragon": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.26",
+        "engine": "0.3.37",
+        "results": [
+          {
+            "card": "wrathful_red_dragon",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Wrathful Red Dragon",
-      "residue": [
-        "Whenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Wrench": {
@@ -4195,7 +4385,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 22,
+      "fullySupported": 32,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -4280,7 +4470,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 29,
+      "fullySupported": 32,
       "names": [
         "All That Glitters",
         "Ancient Den",
@@ -4362,7 +4552,7 @@
       "total": 76
     },
     "slow_samurai": {
-      "fullySupported": 20,
+      "fullySupported": 25,
       "names": [
         "Akroma's Memorial",
         "Ancestral Katana",
@@ -4441,7 +4631,7 @@
       "total": 73
     },
     "vrondiss": {
-      "fullySupported": 21,
+      "fullySupported": 26,
       "names": [
         "Anger",
         "Arcane Signet",
