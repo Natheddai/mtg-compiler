@@ -803,7 +803,10 @@ class ManifestOracle:
         # AE (manifest staticNodes.<node>.hostAffected, written only when true): a `relation` in
         # `affected` is implemented only where the node says so.
         aff = _prop(a, "affected")
-        if _kind(aff) == "Object" and "relation" in aff and not _flag(rule, "hostAffected"):
+        has = _prop(rule, "hostAffectedSince")  # 0.3.36: the host relation on this node from a later MINOR
+        if _kind(aff) == "Object" and "relation" in aff and (
+                not _flag(rule, "hostAffected")
+                or (has is not _MISSING and int(str(has).split(".")[1]) > self._minor)):
             self._bad("Unimplemented")
 
     def _expand(self, kw) -> None:
@@ -978,6 +981,22 @@ class ManifestOracle:
                 keep = self.last_word
                 for ab in v:
                     self._ability(ab, 0)
+                self.last_word = keep
+        elif typ == "ability":
+            # 0.3.36 (manifest type "ability", static grantAbility; COMPILER_README "Engine 0.3.36"): one whole activated
+            # or triggered ability, judged as a card's; a mana ability or a hand ability inside it is Unimplemented.
+            # The vendored ManifestOracle.cs has no case for this type (it says Structure): reported to the engine.
+            if _kind(v) != "Object":
+                self._bad("Structure")
+            else:
+                k = _str(v, "kind")
+                effects = _prop(v, "effects")
+                mana = _kind(effects) == "Array" and any(_str(e, "node") == "addMana" for e in effects
+                                                         if _kind(e) == "Object")
+                if k not in ("activated", "triggered") or mana or _str(v, "zone") == "hand":
+                    self._bad("Unimplemented")
+                keep = self.last_word
+                self._ability(v, 0)
                 self.last_word = keep
         else:
             self._bad("Structure")
@@ -1267,15 +1286,27 @@ class ManifestOracle:
             self._bad("Structure")
             return
         kind = _prop(_get(_get(self.V, "conditions"), "kinds"), cn)
-        if kind is _MISSING:
+        if kind is _MISSING or not self._in_version(kind):  # 0.3.36: a kind's `since`
             self._bad("Vocabulary")
             return
-        if pos is not None and not _has(_get(kind, "positions"), pos):
+
+        # 0.3.36: positionsSince / supportedSince / anySelectorSince are per-position MINORs.
+        def at_pos(key):
+            m = _prop(kind, key)
+            if pos is None or _kind(m) != "Object":
+                return False
+            mv = _prop(m, pos)
+            return mv is not _MISSING and int(str(mv).split(".")[1]) <= self._minor
+
+        ps = _prop(kind, "positionsSince")
+        pos_later = (pos is not None and _kind(ps) == "Object" and _prop(ps, pos) is not _MISSING
+                     and not at_pos("positionsSince"))
+        if pos is not None and (not _has(_get(kind, "positions"), pos) or pos_later):
             self._bad("Position")
             return
         before = len(self.bad)
         self._fields(v, _get(kind, "params"), "condition", pos, v, "condition")
-        if not _flag(kind, "supported"):
+        if not _flag(kind, "supported") and not at_pos("supportedSince"):
             self._bad("Unimplemented")
             return
         if cn == "controls" and len(self.bad) == before:
@@ -1284,6 +1315,7 @@ class ManifestOracle:
             sel = _prop(v, "selector")
             shape = _kind(sel) == "Object" and len(sel) == 2 \
                 and _str(sel, "of") == "permanent" and _str(sel, "definition") is not None
+            shape = shape or (_kind(sel) == "Object" and at_pos("anySelectorSince"))
             if not at_least or not shape:
                 self._bad("Unimplemented")
 

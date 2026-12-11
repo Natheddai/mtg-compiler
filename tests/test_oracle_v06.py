@@ -329,7 +329,8 @@ SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source
                         "effects": [{"node": n, **({"power": 1, "toughness": 1} if n == "pump" else
                                                    {"name": "T", "power": 1, "toughness": 1, "types": ["Creature"]}
                                                    if n == "createToken" else
-                                                   {} if n == "sacrifice" else
+                                                   {} if n in ("sacrifice", "destroy") else
+                                                   {"keyword": "flying"} if n == "grantKeyword" else
                                                    {"sides": 20} if n == "rollDice" else
                                                    {("count" if n in ("draw",) else "amount"): 1}),
                                     **({"color": "R"} if n == "addMana" else {}), "target": sel("target", w)}]})
@@ -658,7 +659,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.24"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.25"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

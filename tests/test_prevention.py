@@ -29,7 +29,7 @@ from deck_report import _oracle_by_name, compile_card, judge_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.24.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 
@@ -159,7 +159,7 @@ def _build(man, whose="your"):
 
 ABLATIONS = [
     ("prevention table", "your", lambda m: m.pop("prevention")),
-    ("prevention.since after the stamp", "your", lambda m: m["prevention"].update(since="0.25")),
+    ("prevention.since after the stamp", "your", lambda m: m["prevention"].update(since="0.26")),
     ("prevention.amountWords all", "your", lambda m: m["prevention"]["amountWords"].remove("all")),
     ("prevention.gateConditions turn", "your", lambda m: m["prevention"]["gateConditions"].remove("turn")),
     ("prevention.turnWhose you", "your", lambda m: m["prevention"]["turnWhose"].remove("you")),

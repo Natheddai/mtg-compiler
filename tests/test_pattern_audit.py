@@ -412,6 +412,47 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "Target creature you control gains hexproof until end of turn.",
         "Target artifact or creature gains hexproof until end of turn.",
     ],
+    # Card batch 1 (engine 0.3.36, DSL 0.25; grants.py).
+    "P066_static_grants": [
+        # No batch-1 word (P037-P039 keep these), or a subject the module does not name.
+        "Equipped creature gets +2/+2.",
+        "Equipped creature has flying.",
+        "Enchanted creature has shroud.",
+        "Creatures your opponents control have shroud.",
+    ],
+    "P067_keyword_line": [
+        "Hexproof from black.",
+        "Protection from black: Draw a card.",
+    ],
+    "P068_equip_quality": [
+        "Equip {2}.",
+        "Equip legendary creature {X}.",
+        "Equip only as a sorcery.",
+    ],
+    "P069_attacks_it_gains": [
+        "Whenever a Dragon you control attacks, it gets +1/+1 until end of turn.",
+        "Whenever a Dragon attacks, it gains double strike until end of turn.",
+        "Whenever a Dragon you control attacks, it gains double strike.",
+    ],
+    "P070_trigger_group_pump": [
+        "Whenever ~ attacks, creatures you control get +X/+0 until end of turn.",
+        "Whenever ~ attacks, Samurai creatures you control get +1/+1.",
+        "Whenever ~ attacks, target creature you control gets +1/+1 until end of turn.",
+    ],
+    "P071_attach_then_grant": [
+        "When this Equipment enters, attach it to target creature you control. That creature gets +1/+1 until end of turn.",
+        "When this Equipment enters, attach it to target creature you control.",
+    ],
+    "P072_partner_destroy": [
+        "Whenever a creature with deathtouch blocks this creature, destroy that creature.",
+        "Whenever a creature blocks or becomes blocked by this creature, destroy that creature.",
+        "Whenever a creature with deathtouch blocks or becomes blocked by this creature, exile that creature.",
+    ],
+    "P073_activated_tap": [
+        "{T}: Untap target creature.",
+        "Tap target creature.",
+        "{1}, {T}: Tap up to two target creatures.",
+    ],
 }
 
 

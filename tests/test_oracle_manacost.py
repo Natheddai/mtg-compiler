@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from deck_report import compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.24.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.25.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
 NAMES = {"Slippery Bogle", "Gut Shot", "Boros Recruit", "Grizzly Bears", "Plains", "Sol Ring"}
 
@@ -43,13 +43,13 @@ def cards():
 @pytest.mark.parametrize("name,cost", [("Slippery Bogle", "{G/U}"), ("Gut Shot", "{R/P}"), ("Boros Recruit", "{R/W}")])
 def test_a_hybrid_or_phyrexian_cost_is_unsupported(cards, name, cost):
     assert cards[name]["mana_cost"] == cost
-    rec = judge_card(name, cards[name], ORACLE, SCHEMA, "0.24", False, MANIFEST)
+    rec = judge_card(name, cards[name], ORACLE, SCHEMA, "0.25", False, MANIFEST)
     assert rec["compilerVerdict"] == "unsupported" and rec["compilerReason"] == "Parameter", rec
 
 
 @pytest.mark.parametrize("name", ["Grizzly Bears", "Plains", "Sol Ring"])
 def test_ordinary_and_absent_costs_are_unchanged(cards, name):
-    rec = judge_card(name, cards[name], ORACLE, SCHEMA, "0.24", False, MANIFEST)
+    rec = judge_card(name, cards[name], ORACLE, SCHEMA, "0.25", False, MANIFEST)
     assert rec["compilerVerdict"] == "supported", rec
 
 
@@ -57,11 +57,11 @@ def test_the_pattern_is_read_from_the_manifest_not_named_here(cards):
     """A manifest without `manaPattern` makes the check a no-op (every manifest key is, when absent)."""
     older = copy.deepcopy(MANIFEST)
     del older["v06"]["manaPattern"]
-    rec = judge_card("Slippery Bogle", cards["Slippery Bogle"], ManifestOracle(older), SCHEMA, "0.24", False, older)
+    rec = judge_card("Slippery Bogle", cards["Slippery Bogle"], ManifestOracle(older), SCHEMA, "0.25", False, older)
     assert rec["compilerVerdict"] == "supported"
     looser = copy.deepcopy(MANIFEST)
     looser["v06"]["manaPattern"] = r"^(\{([0-9]+|[WUBRGC]|[WUBRG]/[WUBRG])\})+$"
-    rec = judge_card("Slippery Bogle", cards["Slippery Bogle"], ManifestOracle(looser), SCHEMA, "0.24", False, looser)
+    rec = judge_card("Slippery Bogle", cards["Slippery Bogle"], ManifestOracle(looser), SCHEMA, "0.25", False, looser)
     assert rec["compilerVerdict"] == "supported"
 
 
@@ -70,6 +70,6 @@ def test_the_engine_agrees_the_rejected_cost_does_not_load(cards):
     require_checker_or_skip()
     older = copy.deepcopy(MANIFEST)
     del older["v06"]["manaPattern"]
-    rec = judge_card("Slippery Bogle", cards["Slippery Bogle"], ManifestOracle(older), SCHEMA, "0.24", True, older)
+    rec = judge_card("Slippery Bogle", cards["Slippery Bogle"], ManifestOracle(older), SCHEMA, "0.25", True, older)
     assert rec["checkerVerdict"] == "fail"
     assert "Unknown mana symbol" in rec["checkerReport"]["results"][0]["reason"]

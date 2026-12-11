@@ -15,8 +15,8 @@
     },
     "Aerial Responder": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "aerial_responder",
@@ -34,15 +34,23 @@
       "strippedCostText": []
     },
     "Akroma's Memorial": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "akroma_s_memorial",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Akroma's Memorial",
-      "residue": [
-        "Creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "All That Glitters": {
@@ -75,8 +83,8 @@
     },
     "Ancient Den": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "ancient_den",
@@ -96,19 +104,17 @@
     "Anger": {
       "checkerReport": null,
       "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerReason": "Slot",
+      "compilerVerdict": "unsupported",
       "fullySupported": false,
       "name": "Anger",
-      "residue": [
-        "As long as this card is in your graveyard and you control a Mountain, creatures you control have haste."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Araba Mothrider": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "araba_mothrider",
@@ -127,8 +133,8 @@
     },
     "Arcane Encyclopedia": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "arcane_encyclopedia",
@@ -147,8 +153,8 @@
     },
     "Arcane Signet": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "arcane_signet",
@@ -193,8 +199,8 @@
     },
     "Arid Mesa": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "arid_mesa",
@@ -212,15 +218,23 @@
       "strippedCostText": []
     },
     "Atarka, World Render": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "atarka_world_render",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Atarka, World Render",
-      "residue": [
-        "Whenever a Dragon you control attacks, it gains double strike until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Auron, Venerated Guardian": {
@@ -320,8 +334,8 @@
     },
     "Basilisk Collar": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "basilisk_collar",
@@ -390,9 +404,7 @@
       "fullySupported": false,
       "name": "Bilbo's Ring",
       "residue": [
-        "During your turn, equipped creature has hexproof and can't be blocked.",
-        "Whenever equipped creature attacks alone, you draw a card and you lose 1 life.",
-        "Equip Halfling {1}."
+        "Whenever equipped creature attacks alone, you draw a card and you lose 1 life."
       ],
       "strippedCostText": [
         "({1}: Attach to target Halfling you control. Equip only as a sorcery.)",
@@ -407,8 +419,7 @@
       "fullySupported": false,
       "name": "Blackblade Reforged",
       "residue": [
-        "Equipped creature gets +1/+1 for each land you control.",
-        "Equip legendary creature {3}."
+        "Equipped creature gets +1/+1 for each land you control."
       ],
       "strippedCostText": []
     },
@@ -439,8 +450,8 @@
     },
     "Bofur, Reliable Guardian // Concerted Care": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "bofur_reliable_guardian",
@@ -483,16 +494,23 @@
       "strippedCostText": []
     },
     "Brotherhood Regalia": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "brotherhood_regalia",
+            "outcome": "fail",
+            "reason": "activation: Ability #0 of 80: no legal target you could pay for (602.2)."
+          }
+        ]
+      },
+      "checkerVerdict": "fail",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Brotherhood Regalia",
-      "residue": [
-        "Equipped creature has ward {2}, is an Assassin in addition to its other types, and can't be blocked.",
-        "Equip legendary creature {1}."
-      ],
+      "residue": [],
       "strippedCostText": [
         "({3}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
@@ -602,13 +620,11 @@
     "Celestial Armor": {
       "checkerReport": null,
       "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerReason": "Unimplemented",
+      "compilerVerdict": "unsupported",
       "fullySupported": false,
       "name": "Celestial Armor",
-      "residue": [
-        "That creature gains hexproof and indestructible until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": [
         "({3}{W}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
@@ -626,15 +642,23 @@
       "strippedCostText": []
     },
     "Champion's Helm": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "champion_s_helm",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Champion's Helm",
-      "residue": [
-        "As long as equipped creature is legendary, it has hexproof."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Chaos Dragon": {
@@ -667,8 +691,8 @@
     },
     "Cinder Glade": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "cinder_glade",
@@ -689,8 +713,8 @@
     },
     "Clifftop Retreat": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "clifftop_retreat",
@@ -733,8 +757,8 @@
     },
     "Command Tower": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "command_tower",
@@ -752,22 +776,29 @@
       "strippedCostText": []
     },
     "Commander's Plate": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "commander_s_plate",
+            "outcome": "fail",
+            "reason": "activation: Ability #0 of 80: no legal target you could pay for (602.2)."
+          }
+        ]
+      },
+      "checkerVerdict": "fail",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Commander's Plate",
-      "residue": [
-        "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.",
-        "Equip commander {3}."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Commander's Sphere": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "commander_s_sphere",
@@ -842,8 +873,8 @@
     },
     "Cultivate": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "cultivate",
@@ -875,8 +906,8 @@
     },
     "Darksteel Plate": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "darksteel_plate",
@@ -951,8 +982,8 @@
     },
     "Devoted Retainer": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "devoted_retainer",
@@ -1038,8 +1069,8 @@
     },
     "Dragonlord's Servant": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "dragonlord_s_servant",
@@ -1070,8 +1101,8 @@
     },
     "Dragonspeaker Shaman": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "dragonspeaker_shaman",
@@ -1140,8 +1171,8 @@
     },
     "Dwarven Mauler": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "dwarven_mauler",
@@ -1175,8 +1206,8 @@
     },
     "Dwarven Provisioner": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "dwarven_provisioner",
@@ -1195,8 +1226,8 @@
     },
     "Dwarven Recruiter": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "dwarven_recruiter",
@@ -1242,8 +1273,8 @@
     },
     "Dáin of the Ancient Halls": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "dain_of_the_ancient_halls",
@@ -1289,15 +1320,23 @@
       "strippedCostText": []
     },
     "Dúnedain Blade": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "dunedain_blade",
+            "outcome": "fail",
+            "reason": "activation: Ability #0 of 80: no legal target you could pay for (602.2)."
+          }
+        ]
+      },
+      "checkerVerdict": "fail",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Dúnedain Blade",
-      "residue": [
-        "Equip Human {1}."
-      ],
+      "residue": [],
       "strippedCostText": [
         "({3}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
@@ -1365,8 +1404,8 @@
     },
     "Embercleave": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "embercleave",
@@ -1428,8 +1467,7 @@
       "fullySupported": false,
       "name": "Excalibur, Sword of Eden",
       "residue": [
-        "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control.",
-        "Equip legendary creature {2}."
+        "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control."
       ],
       "strippedCostText": []
     },
@@ -1472,8 +1510,8 @@
     },
     "Fireshrieker": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "fireshrieker",
@@ -1507,8 +1545,8 @@
     },
     "Forebear's Blade": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "forebear_s_blade",
@@ -1541,8 +1579,8 @@
     },
     "Frodo, Determined Hero": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "frodo_determined_hero",
@@ -1707,8 +1745,8 @@
     },
     "Glóin the Mighty // Easy Pickings": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "gloin_the_mighty",
@@ -1741,8 +1779,8 @@
     },
     "Goblin Anarchomancer": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "goblin_anarchomancer",
@@ -1868,15 +1906,23 @@
       "strippedCostText": []
     },
     "Hand of Honor": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "hand_of_honor",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Hand of Honor",
-      "residue": [
-        "Protection from black."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Haven of the Spirit Dragon": {
@@ -1895,8 +1941,8 @@
     },
     "Hedron Archive": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "hedron_archive",
@@ -1956,15 +2002,23 @@
       ]
     },
     "Hero's Heirloom": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "hero_s_heirloom",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Hero's Heirloom",
-      "residue": [
-        "As long as equipped creature is legendary, it has trample and haste."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Heroic Intervention": {
@@ -2031,8 +2085,8 @@
     },
     "Inner-Chamber Guard": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "inner_chamber_guard",
@@ -2113,8 +2167,8 @@
     },
     "Kitsune Blademaster": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "kitsune_blademaster",
@@ -2200,21 +2254,29 @@
       "strippedCostText": []
     },
     "Konda's Hatamoto": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "konda_s_hatamoto",
+            "outcome": "fail",
+            "reason": "continuous effects created 4 != 2"
+          }
+        ]
+      },
+      "checkerVerdict": "fail",
       "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerVerdict": "supported",
       "fullySupported": false,
       "name": "Konda's Hatamoto",
-      "residue": [
-        "As long as you control a legendary Samurai, this creature gets +1/+2 and has vigilance."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Konda, Lord of Eiganjo": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "konda_lord_of_eiganjo",
@@ -2261,15 +2323,23 @@
       "strippedCostText": []
     },
     "Lightning Greaves": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "lightning_greaves",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Lightning Greaves",
-      "residue": [
-        "Equipped creature has haste and shroud."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Loran's Escape": {
@@ -2299,8 +2369,8 @@
     },
     "Loxodon Warhammer": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "loxodon_warhammer",
@@ -2372,8 +2442,8 @@
     },
     "Maul of the Skyclaves": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "maul_of_the_skyclaves",
@@ -2403,23 +2473,31 @@
       "strippedCostText": []
     },
     "Mirror Shield": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "mirror_shield",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Mirror Shield",
-      "residue": [
-        "Equipped creature gets +0/+2 and has hexproof and \"Whenever a creature with deathtouch blocks or becomes blocked by this creature, destroy that creature.\"."
-      ],
+      "residue": [],
       "strippedCostText": [
         "({2}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Mithril Coat": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "mithril_coat",
@@ -2438,8 +2516,8 @@
     },
     "Mossfire Valley": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "mossfire_valley",
@@ -2471,8 +2549,8 @@
     },
     "Mothrider Samurai": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "mothrider_samurai",
@@ -2518,13 +2596,11 @@
     "Nagao, Bound by Honor": {
       "checkerReport": null,
       "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerReason": "Unimplemented",
+      "compilerVerdict": "unsupported",
       "fullySupported": false,
       "name": "Nagao, Bound by Honor",
-      "residue": [
-        "Whenever ~ attacks, Samurai creatures you control get +1/+1 until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Norika Yamazaki, the Poet": {
@@ -2593,8 +2669,8 @@
     },
     "Open the Armory": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "open_the_armory",
@@ -2717,8 +2793,8 @@
     },
     "Pearl Medallion": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "pearl_medallion",
@@ -2737,8 +2813,8 @@
     },
     "Plateau": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "plateau",
@@ -2783,23 +2859,31 @@
       "strippedCostText": []
     },
     "Quick-Draw Katana": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "quick_draw_katana",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Quick-Draw Katana",
-      "residue": [
-        "During your turn, equipped creature gets +2/+0 and has first strike."
-      ],
+      "residue": [],
       "strippedCostText": [
         "({2}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
     },
     "Radiant Summit": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "radiant_summit",
@@ -2820,8 +2904,8 @@
     },
     "Rampant Growth": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "rampant_growth",
@@ -2942,8 +3026,8 @@
     },
     "Samurai Enforcers": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "samurai_enforcers",
@@ -3079,20 +3163,17 @@
     "Silver Shroud Costume": {
       "checkerReport": null,
       "checkerVerdict": null,
-      "compilerReason": null,
-      "compilerVerdict": null,
+      "compilerReason": "Unimplemented",
+      "compilerVerdict": "unsupported",
       "fullySupported": false,
       "name": "Silver Shroud Costume",
-      "residue": [
-        "That creature gains shroud until end of turn.",
-        "Equipped creature can't be blocked."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Silverstorm Samurai": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "silverstorm_samurai",
@@ -3111,8 +3192,8 @@
     },
     "Sky-Blessed Samurai": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "sky_blessed_samurai",
@@ -3131,8 +3212,8 @@
     },
     "Skyship Stalker": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "skyship_stalker",
@@ -3151,8 +3232,8 @@
     },
     "Sol Ring": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "sol_ring",
@@ -3219,8 +3300,8 @@
     },
     "Steelshaper's Gift": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "steelshaper_s_gift",
@@ -3319,8 +3400,8 @@
     },
     "Sunblade Samurai": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "sunblade_samurai",
@@ -3339,8 +3420,8 @@
     },
     "Swiftfoot Boots": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "swiftfoot_boots",
@@ -3367,7 +3448,6 @@
       "fullySupported": false,
       "name": "Sword of Fire and Ice",
       "residue": [
-        "Equipped creature gets +2/+2 and has protection from red and from blue.",
         "Whenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card."
       ],
       "strippedCostText": []
@@ -3390,8 +3470,8 @@
     },
     "Sword of Vengeance": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "sword_of_vengeance",
@@ -3434,8 +3514,8 @@
     },
     "Sylvan Tutor": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "sylvan_tutor",
@@ -3503,8 +3583,8 @@
     },
     "The Autonomous Furnace": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "the_autonomous_furnace",
@@ -3540,8 +3620,8 @@
     },
     "The Hunter Maze": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "the_hunter_maze",
@@ -3746,21 +3826,29 @@
       "strippedCostText": []
     },
     "Trailblazer's Boots": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "trailblazer_s_boots",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Trailblazer's Boots",
-      "residue": [
-        "Equipped creature has nonbasic landwalk."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Twinscroll Shaman": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "twinscroll_shaman",
@@ -3862,8 +3950,8 @@
     },
     "Vrondiss, Rage of Ancients": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "vrondiss_rage_of_ancients",
@@ -3887,8 +3975,8 @@
     },
     "Vulshok Morningstar": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "vulshok_morningstar",
@@ -3932,15 +4020,23 @@
       "strippedCostText": []
     },
     "Whispersilk Cloak": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "whispersilk_cloak",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Whispersilk Cloak",
-      "residue": [
-        "Equipped creature can't be blocked and has shroud."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Winds of Abandon": {
@@ -3960,8 +4056,8 @@
     },
     "Withstand Death": {
       "checkerReport": {
-        "dsl": "0.24",
-        "engine": "0.3.35",
+        "dsl": "0.25",
+        "engine": "0.3.36",
         "results": [
           {
             "card": "withstand_death",
@@ -4003,15 +4099,23 @@
       "strippedCostText": []
     },
     "Wrench": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.25",
+        "engine": "0.3.36",
+        "results": [
+          {
+            "card": "wrench",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Wrench",
-      "residue": [
-        "Equipped creature gets +1/+1 and has vigilance and \"{3}, {T}: Tap target creature.\"."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Wyll's Reversal": {
@@ -4051,7 +4155,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 18,
+      "fullySupported": 20,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -4136,7 +4240,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 17,
+      "fullySupported": 24,
       "names": [
         "All That Glitters",
         "Ancient Den",
@@ -4218,7 +4322,7 @@
       "total": 76
     },
     "slow_samurai": {
-      "fullySupported": 16,
+      "fullySupported": 18,
       "names": [
         "Akroma's Memorial",
         "Ancestral Katana",
@@ -4297,7 +4401,7 @@
       "total": 73
     },
     "vrondiss": {
-      "fullySupported": 19,
+      "fullySupported": 20,
       "names": [
         "Anger",
         "Arcane Signet",
@@ -4380,6 +4484,6 @@
       "total": 77
     }
   },
-  "dsl": "0.24",
-  "engineVersion": "0.3.35"
+  "dsl": "0.25",
+  "engineVersion": "0.3.36"
 }

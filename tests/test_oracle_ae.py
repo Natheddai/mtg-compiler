@@ -42,14 +42,26 @@ def host_nodes():
     return sorted(n for n, r in V["staticNodes"].items() if r.get("hostAffected"))
 
 
-SLOTS = {"modifyPT": {"power": 1, "toughness": 1}, "grantKeyword": {"keyword": "flying"}}
+SLOTS = {"modifyPT": {"power": 1, "toughness": 1}, "grantKeyword": {"keyword": "flying"},
+         "changeTypes": {"addSubtypes": ["Samurai"]},
+         "grantAbility": {"ability": {"kind": "activated", "costs": [{"cost": "mana", "amount": "{3}"}, {"cost": "tap"}],
+                                      "effects": [{"node": "tap", "target": {"mode": "target", "of": "permanent",
+                                                                             "types": ["Creature"]}}]}}}
 EQUIPPED = sel("staticAffected", "equippedCreature")
 
 
 # --------------------------------------------------------------- staticNodes.<node>.hostAffected
 
-def test_the_host_nodes_in_the_manifest_are_the_two_the_engine_names():
-    assert host_nodes() == ["grantKeyword", "modifyPT"]
+def test_the_host_nodes_in_the_manifest_are_the_ones_the_engine_names():
+    # Engine 0.3.36 (DSL 0.25): changeTypes (from its `hostAffectedSince`) and grantAbility join.
+    assert host_nodes() == ["changeTypes", "grantAbility", "grantKeyword", "modifyPT"]
+    assert V["staticNodes"]["changeTypes"]["hostAffectedSince"] == "0.25"
+
+
+def test_a_host_node_from_a_later_minor_is_unimplemented_before_it():
+    card = static_card("changeTypes", EQUIPPED, addSubtypes=["Samurai"])
+    assert verdict(card) == (True, None)
+    assert ManifestOracle(MANIFEST).check(card, "0.24").cause == "Unimplemented"
 
 
 def test_an_equipped_creature_static_is_supported_on_every_host_node():
@@ -112,7 +124,7 @@ def test_the_attachment_words_come_from_the_manifest():
 def test_the_v06_only_words_are_read_from_the_manifest():
     o = ManifestOracle(MANIFEST)
     assert o.v06_only == {p: frozenset(ws) for p, ws in V["selector"]["v06OnlyShorthands"].items()}
-    assert o.v06_only["staticAffected"] == {"equippedCreature"}
+    assert o.v06_only["staticAffected"] == {"equippedCreature", "self"}  # 0.3.36: self
 
 
 def test_a_v06_only_word_is_not_applied_below_0_6_and_other_words_are():
@@ -121,7 +133,7 @@ def test_a_v06_only_word_is_not_applied_below_0_6_and_other_words_are():
         for w in words:
             assert not o.shorthand_applies(pos, w, "0.5"), (pos, w)
             assert o.shorthand_applies(pos, w, "0.6") and o.shorthand_applies(pos, w, DSL), (pos, w)
-    assert o.shorthand_applies("staticAffected", "self", "0.5")          # an ordinary word: always
+    assert o.shorthand_applies("staticAffected", "eachCreature", "0.5")  # an ordinary word: always
     assert o.shorthand_applies("target", "you", "0.1")
 
 

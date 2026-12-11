@@ -472,6 +472,13 @@
     "duration": "indefinite"
    }
   },
+  "engine-checkcard-smoke": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "note": "fix the smoke scenario, not the card"
+   },
+   "title": "engine check-card smoke fails a card the manifest declares (batch 2 A1/A2; ruling COMPILER-2026-12-11-batch1-r5)"
+  },
   "entry-other": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -693,6 +700,13 @@
     "kind": "triggered"
    },
    "title": "adding mana from a trigger"
+  },
+  "manifest-undeclared": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "note": "declare the shape in the manifest"
+   },
+   "title": "the engine runs the shape but its manifest does not declare it: static zone, attach-then-grant, group pump (batch 2 B1)"
   },
   "may-and-if-you-do": {
    "class": "engine-gap",
@@ -1257,18 +1271,6 @@
   "as an additional cost to cast this spell, discard a card.": [
    "additional-cost"
   ],
-  "as long as equipped creature is legendary, it has hexproof.": [
-   "static-conditional"
-  ],
-  "as long as equipped creature is legendary, it has trample and haste.": [
-   "static-conditional"
-  ],
-  "as long as this card is in your graveyard and you control a mountain, creatures you control have haste.": [
-   "static-conditional"
-  ],
-  "as long as you control a legendary samurai, ~ gets +N/+N and has vigilance.": [
-   "static-conditional"
-  ],
   "as long as you have an enduring story, artifacts and creatures you control have ward {M}.": [
    "keywords-new",
    "static-conditional",
@@ -1408,10 +1410,6 @@
   "creatures you control gain indestructible until end of turn.": [
    "spell-continuous"
   ],
-  "creatures you control have flying, first strike, vigilance, trample, haste, and protection from black and from red.": [
-   "keywords-new",
-   "static-team-keyword"
-  ],
   "creatures you control have haste.": [
    "static-team-keyword"
   ],
@@ -1470,13 +1468,6 @@
    "scry-draw-discard",
    "variable-amounts"
   ],
-  "during your turn, equipped creature gets +N/+N and has first strike.": [
-   "static-conditional"
-  ],
-  "during your turn, equipped creature has hexproof and can't be blocked.": [
-   "keywords-new",
-   "static-conditional"
-  ],
   "during your turn, you may activate equip abilities any time you could cast an instant.": [
    "rules-effects"
   ],
@@ -1516,37 +1507,7 @@
    "aura",
    "static-counted"
   ],
-  "equip commander {M}.": [
-   "equip-restricted"
-  ],
-  "equip halfling {M}.": [
-   "equip-restricted"
-  ],
-  "equip human {M}.": [
-   "equip-restricted"
-  ],
-  "equip legendary creature {M}.": [
-   "equip-restricted"
-  ],
-  "equipped creature can't be blocked and has shroud.": [
-   "keywords-new"
-  ],
-  "equipped creature can't be blocked.": [
-   "keywords-new"
-  ],
-  "equipped creature gets +N/+N and has hexproof and \"whenever a creature with deathtouch blocks or becomes blocked by ~, destroy that creature.\".": [
-   "granted-abilities"
-  ],
-  "equipped creature gets +N/+N and has protection from each color that's not in your commander's color identity.": [
-   "keywords-new"
-  ],
-  "equipped creature gets +N/+N and has protection from red and from blue.": [
-   "keywords-new"
-  ],
   "equipped creature gets +N/+N and has trample and \"whenever ~ deals combat damage to a player or planeswalker, create that many treasure tokens.\".": [
-   "granted-abilities"
-  ],
-  "equipped creature gets +N/+N and has vigilance and \"{M}, {T}: tap target creature.\".": [
    "granted-abilities"
   ],
   "equipped creature gets +N/+N for each aura and equipment attached to it and has ward {M}.": [
@@ -1566,16 +1527,7 @@
   "equipped creature gets +N/+N until end of turn.": [
    "spell-continuous"
   ],
-  "equipped creature has haste and shroud.": [
-   "keywords-new"
-  ],
   "equipped creature has myriad.": [
-   "keywords-new"
-  ],
-  "equipped creature has nonbasic landwalk.": [
-   "keywords-new"
-  ],
-  "equipped creature has ward {M}, is an assassin in addition to its other types, and can't be blocked.": [
    "keywords-new"
   ],
   "exile any number of target creatures you control.": [
@@ -1757,6 +1709,15 @@
    "attack-restrictions",
    "planeswalker"
   ],
+  "no residue: checker fail": [
+   "engine-checkcard-smoke"
+  ],
+  "no residue: compiler unsupported (Slot)": [
+   "manifest-undeclared"
+  ],
+  "no residue: compiler unsupported (Unimplemented)": [
+   "manifest-undeclared"
+  ],
   "nontoken creatures you control have riot.": [
    "keywords-new",
    "static-subtype-or-filter"
@@ -1779,9 +1740,6 @@
   ],
   "prevent all damage that sources of the color of your choice would deal this turn.": [
    "replacement-damage-rules"
-  ],
-  "protection from black.": [
-   "keywords-new"
   ],
   "put a +N/+N counter on target creature you control.": [
    "counters-targets"
@@ -1889,13 +1847,6 @@
   "that creature gains bushido N and becomes a samurai in addition to its other creature types.": [
    "effect-type-change",
    "previous-target-ref"
-  ],
-  "that creature gains hexproof and indestructible until end of turn.": [
-   "trigger-grant"
-  ],
-  "that creature gains shroud until end of turn.": [
-   "keywords-new",
-   "trigger-grant"
   ],
   "that creature gains trample until end of turn.": [
    "multi-effect",
@@ -2078,9 +2029,6 @@
   ],
   "whenever a creature you control with power N or greater enters, draw a card.": [
    "trigger-watcher-filters"
-  ],
-  "whenever a dragon you control attacks, it gains double strike until end of turn.": [
-   "trigger-grant"
   ],
   "whenever a dragon you control becomes the target of a spell or ability an opponent controls, ~ deals N damage to that player.": [
    "trigger-events"
@@ -2306,9 +2254,6 @@
   "whenever ~ attacks, for each opponent, tap up to one target creature that player controls.": [
    "tap-untap",
    "trigger-targets"
-  ],
-  "whenever ~ attacks, samurai creatures you control get +N/+N until end of turn.": [
-   "trigger-grant"
   ],
   "whenever ~ becomes tapped, if it's enchanted or equipped, create a N/N red dwarf berserker creature token.": [
    "intervening-if",

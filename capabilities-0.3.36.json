@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.35",
-  "dsl": "0.24",
+  "engine": "0.3.36",
+  "dsl": "0.25",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -25,7 +25,8 @@
     "0.21",
     "0.22",
     "0.23",
-    "0.24"
+    "0.24",
+    "0.25"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -48,7 +49,8 @@
     "moveZone",
     "pump",
     "rollDice",
-    "sacrifice"
+    "sacrifice",
+    "tap"
   ],
   "effectNodesDefinedNotImplemented": [
     "preventDamage",
@@ -71,6 +73,7 @@
   ],
   "keywords": [
     "cant_attack",
+    "cant_be_blocked",
     "cant_block",
     "deathtouch",
     "defender",
@@ -84,6 +87,7 @@
     "lifelink",
     "menace",
     "reach",
+    "shroud",
     "trample",
     "vigilance",
     "ward"
@@ -113,6 +117,7 @@
     "changeTypes",
     "changeColors",
     "grantKeyword",
+    "grantAbility",
     "removeKeyword",
     "removeAllAbilities",
     "definePT",
@@ -2017,6 +2022,21 @@
           "sub": null,
           "since": "0.16"
         },
+        "commander": {
+          "type": "bool",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "target",
+            "conditionObject",
+            "equipTarget"
+          ],
+          "sub": null,
+          "since": "0.25",
+          "positionsSince": {
+            "equipTarget": "0.25"
+          }
+        },
         "controller": {
           "type": "enum",
           "values": [
@@ -2049,6 +2069,36 @@
             "conditionObject"
           ],
           "sub": null
+        },
+        "keywords": {
+          "type": "enumlist",
+          "values": [
+            "cant_attack",
+            "cant_be_blocked",
+            "cant_block",
+            "deathtouch",
+            "defender",
+            "double_strike",
+            "first_strike",
+            "flash",
+            "flying",
+            "haste",
+            "hexproof",
+            "indestructible",
+            "lifelink",
+            "menace",
+            "reach",
+            "shroud",
+            "trample",
+            "vigilance",
+            "ward"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "triggerPartner"
+          ],
+          "sub": null,
+          "since": "0.25"
         },
         "mode": {
           "type": "enum",
@@ -2095,9 +2145,28 @@
             "conditionObject",
             "damageRecipient",
             "search",
-            "costAffected"
+            "costAffected",
+            "landwalk"
           ],
-          "sub": null
+          "sub": null,
+          "positionsSince": {
+            "landwalk": "0.25"
+          }
+        },
+        "notSupertypes": {
+          "type": "enumlist",
+          "values": [
+            "Basic",
+            "Legendary"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "landwalk",
+            "conditionObject",
+            "target"
+          ],
+          "sub": null,
+          "since": "0.25"
         },
         "notTypes": {
           "type": "enumlist",
@@ -2122,9 +2191,13 @@
             "conditionObject",
             "damageRecipient",
             "search",
-            "costAffected"
+            "costAffected",
+            "landwalk"
           ],
-          "sub": null
+          "sub": null,
+          "positionsSince": {
+            "landwalk": "0.25"
+          }
         },
         "of": {
           "type": "enum",
@@ -2149,9 +2222,17 @@
             "damageRecipient",
             "search",
             "costAffected",
-            "costTargets"
+            "costTargets",
+            "landwalk",
+            "triggerPartner",
+            "equipTarget"
           ],
-          "sub": null
+          "sub": null,
+          "positionsSince": {
+            "equipTarget": "0.25",
+            "landwalk": "0.25",
+            "triggerPartner": "0.25"
+          }
         },
         "other": {
           "type": "bool",
@@ -2191,8 +2272,10 @@
         "ref": {
           "type": "enum",
           "values": [
+            "chosenTarget",
             "createdByPreviousEffect",
-            "movedByPreviousEffect"
+            "movedByPreviousEffect",
+            "triggerObject"
           ],
           "valuesFrom": null,
           "positions": [
@@ -2220,11 +2303,15 @@
           "positions": [
             "attachment",
             "costObject",
+            "staticAffected",
             "target",
             "triggerSource",
             "costTargets"
           ],
-          "sub": null
+          "sub": null,
+          "positionsSince": {
+            "staticAffected": "0.25"
+          }
         },
         "state": {
           "type": "enumlist",
@@ -2291,9 +2378,17 @@
             "damageRecipient",
             "search",
             "costAffected",
-            "costTargets"
+            "costTargets",
+            "landwalk",
+            "triggerPartner",
+            "equipTarget"
           ],
-          "sub": null
+          "sub": null,
+          "positionsSince": {
+            "equipTarget": "0.25",
+            "landwalk": "0.25",
+            "triggerPartner": "0.25"
+          }
         },
         "supertypes": {
           "type": "enumlist",
@@ -2313,9 +2408,17 @@
             "attachment",
             "conditionObject",
             "damageRecipient",
-            "search"
+            "search",
+            "landwalk",
+            "triggerPartner",
+            "equipTarget"
           ],
-          "sub": null
+          "sub": null,
+          "positionsSince": {
+            "equipTarget": "0.25",
+            "landwalk": "0.25",
+            "triggerPartner": "0.25"
+          }
         },
         "token": {
           "type": "bool",
@@ -2352,9 +2455,15 @@
             "damageRecipient",
             "search",
             "costAffected",
-            "costTargets"
+            "costTargets",
+            "landwalk",
+            "triggerPartner"
           ],
-          "sub": null
+          "sub": null,
+          "positionsSince": {
+            "landwalk": "0.25",
+            "triggerPartner": "0.25"
+          }
         },
         "zone": {
           "type": "enum",
@@ -2378,6 +2487,8 @@
       "shorthands": {
         "target": {
           "targetCreature": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
+          "triggerObject": "{\u0022of\u0022:\u0022permanent\u0022,\u0022ref\u0022:\u0022triggerObject\u0022}",
+          "chosenTarget": "{\u0022of\u0022:\u0022permanent\u0022,\u0022ref\u0022:\u0022chosenTarget\u0022}",
           "targetSpell": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022spell\u0022}",
           "targetAny": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022any\u0022}",
           "targetPlayer": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022player\u0022}",
@@ -2397,6 +2508,7 @@
         },
         "staticAffected": {
           "equippedCreature": "{\u0022of\u0022:\u0022permanent\u0022,\u0022relation\u0022:\u0022host\u0022}",
+          "self": "{\u0022self\u0022:true}",
           "eachCreature": "{\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
           "creaturesYouControl": "{\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
           "otherCreaturesYouControl": "{\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022other\u0022:true,\u0022types\u0022:[\u0022Creature\u0022]}"
@@ -2422,12 +2534,15 @@
           "you"
         ],
         "staticAffected": [
-          "equippedCreature"
+          "equippedCreature",
+          "self"
         ],
         "target": [
+          "chosenTarget",
           "eachCreatureOpponentsControl",
           "targetArtifactOrCreatureYouControl",
-          "targetCreatureYouControl"
+          "targetCreatureYouControl",
+          "triggerObject"
         ]
       }
     },
@@ -2780,7 +2895,10 @@
             "unless",
             "while"
           ],
-          "supported": true
+          "supported": true,
+          "anySelectorSince": {
+            "while": "0.25"
+          }
         },
         "controlsCommander": {
           "params": {},
@@ -2844,9 +2962,31 @@
           },
           "positions": [
             "activateIf",
-            "interveningIf"
+            "interveningIf",
+            "while"
           ],
-          "supported": false
+          "supported": false,
+          "supportedSince": {
+            "while": "0.25"
+          },
+          "positionsSince": {
+            "while": "0.25"
+          }
+        },
+        "host": {
+          "params": {
+            "selector": {
+              "type": "selector",
+              "required": true,
+              "position": "conditionObject",
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "while"
+          ],
+          "supported": true,
+          "since": "0.25"
         },
         "not": {
           "params": {
@@ -3086,6 +3226,13 @@
                 "position": "damageRecipient",
                 "nonEmpty": false,
                 "since": "0.10"
+              },
+              "partner": {
+                "type": "selector",
+                "required": false,
+                "position": "triggerPartner",
+                "nonEmpty": false,
+                "since": "0.25"
               }
             }
           }
@@ -3096,8 +3243,10 @@
           "attach",
           "createToken",
           "damage",
+          "destroy",
           "draw",
           "gainLife",
+          "grantKeyword",
           "loseLife",
           "pump",
           "rollDice",
@@ -3110,8 +3259,10 @@
           "attach",
           "createToken",
           "damage",
+          "destroy",
           "draw",
           "gainLife",
+          "grantKeyword",
           "loseLife",
           "pump",
           "rollDice",
@@ -3124,12 +3275,16 @@
         "costsImplemented": [],
         "implementedCosts": 0,
         "effectsSince": {
-          "pump": "0.19"
+          "pump": "0.19",
+          "destroy": "0.25",
+          "grantKeyword": "0.25"
         },
         "effectsImplementedSince": {
           "createToken": "0.20",
           "attach": "0.21",
-          "rollDice": "0.23"
+          "rollDice": "0.23",
+          "destroy": "0.25",
+          "grantKeyword": "0.25"
         }
       },
       "activated": {
@@ -3256,6 +3411,7 @@
           "pump",
           "rollDice",
           "search",
+          "tap",
           "unattach"
         ],
         "effectsImplemented": [
@@ -3271,6 +3427,7 @@
           "loseLife",
           "pump",
           "rollDice",
+          "tap",
           "search"
         ],
         "maxEffects": 2,
@@ -3365,6 +3522,7 @@
             "required": false,
             "values": [
               "cant_attack",
+              "cant_be_blocked",
               "cant_block",
               "deathtouch",
               "defender",
@@ -3375,14 +3533,62 @@
               "haste",
               "hexproof",
               "indestructible",
+              "landwalk",
               "lifelink",
               "menace",
+              "protection",
               "reach",
+              "shroud",
               "trample",
               "vigilance",
               "ward"
             ],
-            "nonEmpty": false
+            "nonEmpty": false,
+            "valuesSince": {
+              "landwalk": "0.25",
+              "protection": "0.25"
+            }
+          },
+          "from": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "colors": {
+                "type": "strlist",
+                "required": false,
+                "values": [
+                  "B",
+                  "G",
+                  "R",
+                  "U",
+                  "W"
+                ],
+                "nonEmpty": true
+              },
+              "quality": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "colorsOutsideCommanderIdentity"
+                ],
+                "nonEmpty": false
+              }
+            },
+            "since": "0.25"
+          },
+          "walk": {
+            "type": "selector",
+            "required": false,
+            "position": "landwalk",
+            "nonEmpty": false,
+            "since": "0.25"
+          },
+          "cost": {
+            "type": "mana",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.25"
           },
           "player": {
             "type": "enum",
@@ -3424,6 +3630,7 @@
               "changeColors",
               "changeTypes",
               "definePT",
+              "grantAbility",
               "grantKeyword",
               "modifyPT",
               "removeAllAbilities",
@@ -3436,13 +3643,23 @@
               "changeTypes",
               "changeColors",
               "grantKeyword",
+              "grantAbility",
               "removeKeyword",
               "removeAllAbilities",
               "definePT",
               "setPT",
               "modifyPT"
             ],
-            "nonEmpty": false
+            "nonEmpty": false,
+            "valuesSince": {
+              "grantAbility": "0.25"
+            }
+          },
+          "ability": {
+            "type": "ability",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.25"
           },
           "toughness": {
             "type": "int",
@@ -3454,6 +3671,16 @@
             "required": false,
             "position": "while",
             "nonEmpty": false
+          },
+          "zone": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "battlefield",
+              "graveyard"
+            ],
+            "nonEmpty": false,
+            "since": "0.25"
           }
         },
         "effects": [],
@@ -3607,17 +3834,58 @@
               "bushido",
               "enchant",
               "equip",
+              "landwalk",
               "livingWeapon",
+              "protection",
               "reconfigure"
             ],
             "implemented": [
               "bushido",
-              "equip"
+              "equip",
+              "landwalk",
+              "protection"
             ],
             "nonEmpty": false,
             "valuesSince": {
-              "bushido": "0.19"
+              "bushido": "0.19",
+              "landwalk": "0.25",
+              "protection": "0.25"
             }
+          },
+          "from": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "colors": {
+                "type": "strlist",
+                "required": false,
+                "values": [
+                  "B",
+                  "G",
+                  "R",
+                  "U",
+                  "W"
+                ],
+                "nonEmpty": true
+              },
+              "quality": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "colorsOutsideCommanderIdentity"
+                ],
+                "nonEmpty": false
+              }
+            },
+            "since": "0.25"
+          },
+          "walk": {
+            "type": "selector",
+            "required": false,
+            "position": "landwalk",
+            "nonEmpty": false,
+            "since": "0.25"
           },
           "n": {
             "type": "int",
@@ -3625,6 +3893,13 @@
             "min": 1,
             "nonEmpty": false,
             "since": "0.19"
+          },
+          "target": {
+            "type": "selector",
+            "required": false,
+            "position": "equipTarget",
+            "nonEmpty": false,
+            "since": "0.25"
           }
         },
         "effects": [],
@@ -3820,6 +4095,7 @@
                 "required": false,
                 "values": [
                   "cant_attack",
+                  "cant_be_blocked",
                   "cant_block",
                   "deathtouch",
                   "defender",
@@ -3833,6 +4109,7 @@
                   "lifelink",
                   "menace",
                   "reach",
+                  "shroud",
                   "trample",
                   "vigilance",
                   "ward"
@@ -3975,6 +4252,7 @@
             "required": false,
             "values": [
               "cant_attack",
+              "cant_be_blocked",
               "cant_block",
               "deathtouch",
               "defender",
@@ -3988,6 +4266,7 @@
               "lifelink",
               "menace",
               "reach",
+              "shroud",
               "trample",
               "vigilance",
               "ward"
@@ -4458,6 +4737,7 @@
             "required": true,
             "values": [
               "cant_attack",
+              "cant_be_blocked",
               "cant_block",
               "deathtouch",
               "defender",
@@ -4471,6 +4751,7 @@
               "lifelink",
               "menace",
               "reach",
+              "shroud",
               "trample",
               "vigilance",
               "ward"
@@ -4483,6 +4764,7 @@
             "required": false,
             "values": [
               "cant_attack",
+              "cant_be_blocked",
               "cant_block",
               "deathtouch",
               "defender",
@@ -4496,6 +4778,7 @@
               "lifelink",
               "menace",
               "reach",
+              "shroud",
               "trample",
               "vigilance",
               "ward"
@@ -4591,6 +4874,29 @@
             "since": "0.22"
           }
         }
+      },
+      "tap": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          }
+        },
+        "since": "0.25"
       },
       "search": {
         "slots": {
@@ -4699,7 +5005,9 @@
           "removeTypes"
         ],
         "required": [],
-        "anyOf": true
+        "anyOf": true,
+        "hostAffected": true,
+        "hostAffectedSince": "0.25"
       },
       "definePT": {
         "allowed": [
@@ -4714,7 +5022,10 @@
       },
       "grantKeyword": {
         "allowed": [
-          "keyword"
+          "cost",
+          "from",
+          "keyword",
+          "walk"
         ],
         "required": [
           "keyword"
@@ -4756,6 +5067,16 @@
           "player"
         ],
         "anyOf": false
+      },
+      "grantAbility": {
+        "allowed": [
+          "ability"
+        ],
+        "required": [
+          "ability"
+        ],
+        "anyOf": false,
+        "hostAffected": true
       },
       "setPT": {
         "allowed": [
@@ -4804,10 +5125,20 @@
       ],
       "attach": [
         "self"
+      ],
+      "destroy": [
+        "triggerObject"
+      ],
+      "grantKeyword": [
+        "chosenTarget",
+        "triggerObject"
       ]
     },
     "triggerShapesSince": {
-      "damage.self": "0.23"
+      "damage.self": "0.23",
+      "destroy.triggerObject": "0.25",
+      "grantKeyword.chosenTarget": "0.25",
+      "grantKeyword.triggerObject": "0.25"
     },
     "activatedTargets": {
       "addCounters": [
@@ -4859,6 +5190,9 @@
       ],
       "rollDice": [
         "you"
+      ],
+      "tap": [
+        "targetCreature"
       ]
     },
     "keywordExpansions": {
@@ -5480,6 +5814,22 @@
         "then": []
       },
       {
+        "id": "selfExcludes_commander",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "commander",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
         "id": "selfExcludes_controller",
         "scope": "selector",
         "kind": "forbids",
@@ -5506,6 +5856,22 @@
           },
           {
             "path": "notSubtypes",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_notSupertypes",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "notSupertypes",
             "op": "present"
           }
         ],
