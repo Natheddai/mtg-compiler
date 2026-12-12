@@ -11,7 +11,7 @@ Replaced each slice, not appended. Finished items move to `reports/` (this repo'
 - Branch protection: GitHub ruleset on `main` (repos public since 2026-12-10): pull request required, no force-push, no deletion. The emulated `.claude/settings.json` deny rules and `main-guard` CI check were removed.
 
 ## Current ruling
-`rulings/COMPILER-2026-12-12-87975a7-compiler-only.md` (compiler-only side job: any-colour mana, two mana symbols, "enters tapped unless you control a|an <noun>", "Activate only as a sorcery" / "once each turn"), with the batch 2 approval `rulings/COMPILER-2026-12-11-49d2391-review.md` (merged as 87975a7). Report `reports/2026-12-12-d40992e.md`, PR from `claude/project-thread-m4eujc`, waiting for review; it must merge before batch 3's compiler half. New module `mtg_compiler/mana_timing.py` (P076-P077 and the restriction binding, see `DESIGN_NOTE.md`); P075 extended in `batch2.py`.
+`rulings/COMPILER-2026-12-12-ci-hardening.md` (workflow and test-tool pinning, the user's 2026-12-12 security check), with the PR 11 approval `rulings/COMPILER-2026-12-12-05d35bd-review.md` (merged as `a01f63c`). Report `reports/2026-12-12-383f8e2.md`, PR from `claude/project-thread-bu2ear`, waiting for review. Every `uses:` in `ci.yml` and `docs-lint.yml` is a full commit SHA with its tag as a comment, both workflows have `permissions: contents: read`, and `requirements.txt` pins every package at `==` (environment markers for the 3.10-only ones); `tests/test_hardening.py` checks the `==` pins. No Dependabot or other updater: a later bump of an action or a package comes with a ruling. Nothing in the compiler or its output changed.
 
 Corpus (distinct cards fully supported, compiler + engine checker): **all Commander-legal 2675/32502 (Un-set ban: 32643 legal - 141), precon 90/652, own 100/280**.
 Decks (basics excluded): **Dain 32/79, Frodo 32/76, Slow Samurai 25/73, Vrondiss 26/77** (from `output/v06/deck-report.md`). Every commander of the four decks is supported.
@@ -20,7 +20,7 @@ Triage: `tools/blocker_triage.py` fails if a claimed free win's type line does n
 Pre-push: `bash tools/prepush.sh`, then push the slice branch and open a PR (needs the .NET 10 runtime, see CLAUDE.md Commands; about 9 minutes with the corpus line).
 
 ## This slice touches
-New `mtg_compiler/mana_timing.py`; `patterns.py` (P076/P077 entries, `_bind_activation_restriction`, `restrictions` in `parse_sentences`); `batch2.py` (P075 a|an); tests (`test_mana_timing.py`, `test_pattern_audit.py` negatives); `data/blocker_triage.json`; `output/` and `output/decks/` (blocker fields only); `DESIGN_NOTE.md`.
+`.github/workflows/ci.yml`, `.github/workflows/docs-lint.yml`, `requirements.txt`, `tests/test_hardening.py`. Nothing under `mtg_compiler/`, `output/` or `schema/`.
 
 ## Open items
 - **O-1 — Engine findings for relay** (report `2026-12-11-c3d5d66` §8): the 0.3.37 checker never puts a self `becomesTapped` or a `becomesTarget` trigger on the stack (24 corpus cards), nor a watcher `becomesTapped` (1); its smoke blocks a menace attacker with one creature and casts a sorcery off-phase; `triggerTargetAny` excludes a chosen target with a shorthand word (triggered damage to `target creature`/`any target`); no hybrid mana (13 cards incl. Dwalin); Sejiri Merfolk and Summit Apes still fail the self-static smoke. Re-opens the next time the engine ships a new contract.
@@ -38,4 +38,4 @@ New `mtg_compiler/mana_timing.py`; `patterns.py` (P076/P077 entries, `_bind_acti
 - **O-28 — Side job left over** (report `2026-12-12-d40992e` §7): selector for a land or artifact subtype is `subtypes` alone (declared deviation); the 0.3.37 checker gets stuck on Chromatic Star's `ManaChoiceRequest` (engine finding for relay); "Activate only if/during/as an instant", spend restrictions, three or more mana symbols and granted mana abilities stay unread or refused by name.
 
 ## Next
-Wait for the side-job review (the review thread merges once approved and CI is green). Then batch 3 (lands and entering) per `notes/card-push-plan.md` in mtg-reviewer; the O-1 findings and the Chromatic Star finding go to its engine half. No Play re-pin until the user asks.
+Wait for the review (the review thread merges once approved and CI is green). Then batch 3's compiler half (lands and entering; re-pin 0.3.38) per `notes/card-push-plan.md` in mtg-reviewer, after the batch 3 engine merge; the O-1 findings and the Chromatic Star finding (O-28) go to its engine half. No Play re-pin until the user asks.
