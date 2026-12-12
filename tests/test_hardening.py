@@ -62,5 +62,5 @@ def test_requirements_pin_every_package_exactly():
     lines = [ln.strip() for ln in req.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
     loose = [ln for ln in lines if not re.fullmatch(r"[A-Za-z0-9._-]+==[0-9][0-9A-Za-z.]*(\s*;\s*.+)?", ln)]
     assert lines and loose == [], "not pinned with ==:\n" + "\n".join(loose)
-    names = {re.split(r"==", ln, 1)[0].lower() for ln in lines}
+    names = {ln.split("==", 1)[0].lower() for ln in lines}
     assert {"jsonschema", "pytest"} <= names
