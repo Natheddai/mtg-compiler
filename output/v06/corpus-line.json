@@ -1,10 +1,10 @@
 {
   "byStatus": {
-    "checker-fail": 29,
+    "checker-fail": 30,
     "checker-unsupported": 0,
-    "compiler-unsupported": 107,
-    "fully-supported": 2567,
-    "residue": 29799
+    "compiler-unsupported": 111,
+    "fully-supported": 2675,
+    "residue": 29686
   },
   "checkerRejections": [
     {
@@ -26,6 +26,10 @@
     {
       "cards": 1,
       "reason": "FinishCombat block failed: Attacker #113 has menace and must be blocked by two or more creatures (702.111)."
+    },
+    {
+      "cards": 1,
+      "reason": "ResolveAll stuck on ManaChoiceRequest"
     },
     {
       "cards": 1,
@@ -54,7 +58,7 @@
   },
   "line": {
     "all": [
-      2567,
+      2675,
       32502
     ],
     "own": [
@@ -62,7 +66,7 @@
       280
     ],
     "precon": [
-      89,
+      90,
       652
     ]
   },
@@ -72,12 +76,12 @@
       "phrase": "enchant creature"
     },
     {
-      "cards": 390,
-      "phrase": "activate only as a sorcery"
-    },
-    {
       "cards": 388,
       "phrase": "layout 'transform' not implemented"
+    },
+    {
+      "cards": 386,
+      "phrase": "activate only as a sorcery"
     },
     {
       "cards": 339,
@@ -90,10 +94,6 @@
     {
       "cards": 174,
       "phrase": "crew N"
-    },
-    {
-      "cards": 173,
-      "phrase": "{T}: add one mana of any color"
     },
     {
       "cards": 155,
@@ -136,10 +136,6 @@
       "phrase": "flashback {M}{M}"
     },
     {
-      "cards": 99,
-      "phrase": "activate only once each turn"
-    },
-    {
       "cards": 98,
       "phrase": "layout 'modal_dfc' not implemented"
     },
@@ -166,6 +162,14 @@
     {
       "cards": 87,
       "phrase": "this spell can't be countered"
+    },
+    {
+      "cards": 84,
+      "phrase": "this creature can't block"
+    },
+    {
+      "cards": 82,
+      "phrase": "enchant land"
     }
   ]
 }

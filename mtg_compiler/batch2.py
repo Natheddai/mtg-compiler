@@ -28,7 +28,8 @@ patterns leave a sentence unread), so every older output is unchanged; and only 
                      [that isn't a|an <word>] | target <noun phrase>>
                    | it|that creature gets +N/+M | gains <keywords> until end of turn
                    | every clause `events._effect` reads (life, cards, damage words, tokens, a self pump ...)
-  P075  ~|This land enters tapped unless you control <N> or more [other] <plural noun phrase>.     (entry replacement)
+  P075  ~|This land enters tapped unless you control <N> or more [other] <plural noun phrase>
+                                                   | a|an <noun phrase>  (atLeast 1).        (entry replacement)
   P066  "Creatures you control have trample." and its siblings: P066's own builder (`grants.build_static`), whose
         `ACCEPT` keeps P037-P039's sentences; read here only when no pattern read the sentence.
 
@@ -62,7 +63,8 @@ ENTERS_UNLESS_ID = "P075_enters_tapped_unless_count"
 # The audit regexes (C8). P074's is only the outline; the grammar below reads every word or nothing.
 TRIGGER_REGEX = r"^(?:When|Whenever|At the beginning of) [^,]+,.+$"
 ENTERS_UNLESS_REGEX = (r"^(?:~|This land) enters(?: the battlefield)? tapped unless you control"
-                       r" (?P<n>\d+|two|three|four|five|six|seven|eight|nine|ten) or more (?P<np>[A-Za-z' ]+?)\.?$")
+                       r" (?:(?P<n>\d+|two|three|four|five|six|seven|eight|nine|ten) or more (?P<np>[A-Za-z' ]+?)"
+                       r"|(?:a|an) (?P<one>(?:(?! or )[A-Za-z' ])+?))\.?$")
 
 _NUM = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
         "nine": 9, "ten": 10}
@@ -667,9 +669,12 @@ def build_trigger(sentence: str, man: dict, dsl: str) -> dict | Refused | None:
 # ------------------------------------------------------------------------------------------------- P075
 def build_enters_unless(m: re.Match, man: dict, dsl: str) -> dict | Refused | None:
     """P075: "This land enters tapped unless you control three or more other Mountains." -> the entry replacement with
-    `unless` controls `atLeast` N (the manifest's `entryReplacements.unless` fields)."""
-    n = _num(m.group("n"))
-    parsed = cost_modifiers.parse_permanents(m.group("np"), man, plural=True)
+    `unless` controls `atLeast` N (the manifest's `entryReplacements.unless` fields). "... unless you control a|an <noun>"
+    (ruling 87975a7-compiler-only item 3) is the same replacement with `atLeast` 1 and the singular noun phrase."""
+    if m.group("one") is not None:
+        n, parsed = 1, cost_modifiers.parse_permanents(m.group("one"), man, plural=False)
+    else:
+        n, parsed = _num(m.group("n")), cost_modifiers.parse_permanents(m.group("np"), man, plural=True)
     if n is None or parsed is None or parsed[1]:
         return None
     sel = dict(parsed[0])

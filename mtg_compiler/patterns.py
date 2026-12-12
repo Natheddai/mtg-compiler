@@ -16,7 +16,8 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import activated_extras, amounts, batch2, dice, events, grants, optional, prevention, spell_targets, trigger_targets
+from . import (activated_extras, amounts, batch2, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+               trigger_targets)
 from .version import dsl_at_least
 
 NUMBER_WORDS: dict[str, int] = {
@@ -785,11 +786,32 @@ PATTERNS: list[dict] = [
     },
     {
         "id": "P075_enters_tapped_unless_count",
-        "description": "~/This land enters tapped unless you control <N> or more [other] <plural noun>. -> replacement"
-                       " entersBattlefield/self/enterTapped, unless controls atLeast N (DSL 0.26; `batch2.py`).",
+        "description": "~/This land enters tapped unless you control <N> or more [other] <plural noun> | a|an <noun>."
+                       " -> replacement entersBattlefield/self/enterTapped, unless controls atLeast N (1 for a|an) (DSL"
+                       " 0.26; `batch2.py`).",
         "regex": batch2.ENTERS_UNLESS_REGEX,
         "kind": "replacement",
-        "samples": ["Dwarven Mine"],
+        "samples": ["Dwarven Mine", "Castle Embereth"],
+        "since": "0.26",
+    },
+    {
+        "id": "P076_mana_any_color",
+        "description": "<costs>: Add one mana of any color. -> activated addMana color W, orColors [U, B, R, G] (never C:"
+                       " 105.1, 106.1b); costs as parse_activation_costs reads them (DSL 0.26; `mana_timing.py`). Read"
+                       " only after the older patterns leave the sentence unread.",
+        "regex": mana_timing.ANY_COLOR_REGEX,
+        "kind": "activated",
+        "samples": ["Birds of Paradise", "Manalith", "Dragon's Hoard (the host line)"],
+        "since": "0.26",
+    },
+    {
+        "id": "P077_mana_symbols",
+        "description": "<costs>: Add {A}{A}. -> one addMana amount 2 | <costs>: Add {A}{B}. -> two addMana effects (DSL"
+                       " 0.26; `mana_timing.py`). Three or more symbols are refused by name (`mana_symbols`). Read only"
+                       " after P040/P045 leave the sentence unread, so their outputs are unchanged.",
+        "regex": mana_timing.SYMBOLS_REGEX,
+        "kind": "activated",
+        "samples": ["Gruul Turf", "Fíli and Kíli, Joyous (the host line)", "Rakdos Carnarium"],
         "since": "0.26",
     },
 ]
@@ -1554,6 +1576,9 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
     if pid in (batch2.TRIGGER_ID, batch2.ENTERS_UNLESS_ID):
         read = batch2.read(sentence, dsl)
         return {} if read is None or read[0] != pid else read[1]
+    if pid in mana_timing.IDS:
+        read = mana_timing.read(sentence, dsl, parse_activation_costs)
+        return {} if read is None or read[0] != pid else read[1]
     if pid in GRANT_BUILDERS:
         man = events._manifest()
         fn = GRANT_BUILDERS[pid]
@@ -1695,6 +1720,10 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
         alt = batch2.read(s, dsl)
         if alt is not None:
             return alt
+        # The compiler-only side job (DSL 0.26, `mana_timing.py`): also only what no older pattern read.
+        alt = mana_timing.read(s, dsl, parse_activation_costs)
+        if alt is not None:
+            return alt
     if pat is None:
         return None, {}
     return pat["id"], frag
@@ -1751,6 +1780,7 @@ def parse_sentences(
     dsl: str = "0.1",
     ability_costs: dict[str, list[dict | None]] | None = None,
     if_you_do: dict[str, list[list[dict] | None]] | None = None,
+    restrictions: dict[str, list[dict | None]] | None = None,
 ) -> tuple[list[dict], dict | None, list[str], list[dict]]:
     """Parse normalised sentences into DSL fragments.
 
@@ -1768,10 +1798,12 @@ def parse_sentences(
     modal_hit = False
     queued = {k: list(v) for k, v in (ability_costs or {}).items()}
     queued_follow = {k: list(v) for k, v in (if_you_do or {}).items()}
+    queued_restriction = {k: list(v) for k, v in (restrictions or {}).items()}
 
     for s in sentences:
         own_cost = queued[s].pop(0) if queued.get(s) else None
         own_follow = queued_follow[s].pop(0) if queued_follow.get(s) else None
+        own_restriction = queued_restriction[s].pop(0) if queued_restriction.get(s) else None
         pid, frag = _read_sentence(s, dsl)
         if "missing_only" in frag or not frag:
             # Not read as written: an ability word and "you may" in front of it are dropped when what remains is read
@@ -1806,6 +1838,8 @@ def parse_sentences(
                 frag["ability"]["costModifier"] = own_cost
             if own_follow is not None:           # the effects of the "If you do, ..." sentence that follows (`ifYouDid`)
                 frag["ability"]["effects"] = list(frag["ability"]["effects"]) + own_follow
+            if own_restriction is not None:     # "Activate only as a sorcery." etc. on its line (`mana_timing.py`)
+                frag["ability"] = {**frag["ability"], **own_restriction}
             abilities.append(frag["ability"])
         elif "abilityCost" in frag:                # no activated ability before it on its line
             missing.append({"construct": "cost_modifier_activated", "oraclePhrase": s.strip(),
@@ -2037,6 +2071,44 @@ def _bind_second_effect(marked: list[tuple[str, bool]], dsl: str, taken: dict[st
     return [x for i, x in enumerate(marked) if i not in consumed], hosts
 
 
+def _bind_activation_restriction(marked: list[tuple[str, bool]], dsl: str) \
+        -> tuple[list[tuple[str, bool]], dict[str, list[dict | None]], list[dict]]:
+    """"{cost}: <A>. Activate only as a sorcery." / "... Activate only once each turn." -> the restriction belongs to the
+    activated ability before it on its line (`mana_timing.py`; like `_bind_second_effect`). -> (the sentences with each
+    consumed restriction removed, {host sentence: the fields per occurrence}, named refusals). Consumed only when the host
+    parses alone to exactly one activated ability and the manifest implements the value; any other sentence stays where it
+    was and ends as residue (C4), with the named refusal `activation_restriction` when only the gate stopped it."""
+    consumed: set[int] = set()
+    hosts: dict[str, list[dict | None]] = {}
+    refusals: list[dict] = []
+    host: int | None = None
+    host_ability: dict | None = None
+    index = 0
+    for i, (sentence, bound) in enumerate(marked):
+        if not bound:
+            host, host_ability = i, None
+            index = len(hosts.setdefault(sentence, []))
+            hosts[sentence].append(None)
+            text = sentence
+            if ":" in re.sub(r'"[^"]*"', "", text):
+                abilities, spell, residue, _missing = parse_sentences([text], dsl)
+                if not residue and spell is None and len(abilities) == 1 and abilities[0].get("kind") == "activated":
+                    host_ability = abilities[0]
+            continue
+        fields = mana_timing.restriction_fields(sentence)
+        if host is None or host_ability is None or fields is None or match_missing(sentence, dsl):
+            continue
+        so_far = hosts[marked[host][0]][index] or {}
+        refusal = mana_timing.restriction_refusal({**host_ability, **so_far}, fields, events._manifest(), dsl)
+        if refusal is not None:
+            refusals.append({"construct": refusal.construct, "oraclePhrase": sentence.strip(),
+                             "proposedNodeShape": {"note": refusal.reason}})
+            continue
+        hosts[marked[host][0]][index] = {**so_far, **fields}
+        consumed.add(i)
+    return [x for i, x in enumerate(marked) if i not in consumed], hosts, refusals
+
+
 def parse_text(
     oracle_text: str,
     dsl: str = "0.1",
@@ -2057,6 +2129,7 @@ def parse_text(
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)
     marked, second = _bind_second_effect(marked, dsl, if_you_do)
+    marked, restrictions, restriction_missing = _bind_activation_restriction(marked, dsl)
     for host_text, extras in second.items():
         for i, extra in enumerate(extras):
             if extra is not None:
@@ -2064,12 +2137,12 @@ def parse_text(
     keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound])
     # A protection line P066/P067 read at this stamp is not a missing keyword (0.25, engine 0.3.36).
     kw_missing = [k for k in kw_missing if not grants.reads(k.get("oraclePhrase", ""), dsl)]
-    abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs, if_you_do)
+    abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs, if_you_do, restrictions)
     # A sentence bound to an activated ability on its line is not parsed alone: no pattern joins it to
     # that ability, so it is residue (C4).
     residue = _merge_bound_residue(marked, residue)
     abilities = list(ward_abilities) + abilities
-    missing = list(kw_missing) + list(pat_missing)
+    missing = list(kw_missing) + list(pat_missing) + restriction_missing
     # Re-check residue for missing constructs missed earlier.
     for r in residue:
         mm = match_missing(r, dsl)

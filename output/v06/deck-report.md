@@ -48,10 +48,10 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 
 | card | residue | compiler | checker |
 |---|---|---|---|
-| Abandoned Air Temple | This land enters tapped unless you control a basic land.; {3}{W}, {T}: Put a +1/+1 counter on each creature you control. |  |  |
+| Abandoned Air Temple | {3}{W}, {T}: Put a +1/+1 counter on each creature you control. |  |  |
 | Aerial Responder |  | supported | pass |
 | Ancient Den |  | supported | pass |
-| Arena of Glory | This land enters tapped unless you control a Mountain.; {R}, {T}, Exert this land: Add {R}{R}.; If any of that mana is spent on a creature spell, it gains haste until end of turn. |  |  |
+| Arena of Glory | {R}, {T}, Exert this land: Add {R}{R}.; If any of that mana is spent on a creature spell, it gains haste until end of turn. |  |  |
 | Arid Mesa |  | supported | pass |
 | Balin, Loremaster | Storied.; Whenever ~ or another Dwarf you control enters, you may discard your hand.; Draw X cards, where X is the number of cards discarded this way.; If you have an enduring story, ~ deals X damage to each opponent. |  |  |
 | Basilisk Collar |  | supported | pass |
@@ -84,7 +84,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Erebor Flamesmith |  | supported | pass |
 | Excalibur, Sword of Eden | This spell costs {X} less to cast, where X is the total mana value of historic permanents you control. |  |  |
 | Furycalm Snarl | As this land enters, you may reveal a Mountain or Plains card from your hand.; If you don't, this land enters tapped. |  |  |
-| Fíli and Kíli, Joyous | {T}: Add {R}{R}.; Spend this mana only to cast Dwarf, Equipment, and Saga spells. |  |  |
+| Fíli and Kíli, Joyous | Spend this mana only to cast Dwarf, Equipment, and Saga spells. |  |  |
 | Fíli the Pathfinder | Storied.; As long as you have an enduring story, creatures you control get +1/+1.; Whenever ~ or another nontoken Dwarf you control enters, create a 2/2 red Dwarf creature token. |  |  |
 | Genji Glove | Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it.; After this phase, there is an additional combat phase. |  |  |
 | Gimli of the Glittering Caves |  | supported | pass |
@@ -117,7 +117,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Sunbillow Verge | Activate only if you control a Mountain or a Plains. |  |  |
 | Sword of Vengeance |  | supported | pass |
 | Tarrian's Soulcleaver |  | supported | pass |
-| The Lonely Mountain | This land enters tapped unless you control an Equipment.; {4}{R}, {T}: Create a 2/2 red Dwarf creature token.; Activate only as a sorcery. |  |  |
+| The Lonely Mountain | {4}{R}, {T}: Create a 2/2 red Dwarf creature token.; Activate only as a sorcery. |  |  |
 | The Reaver Cleaver | Equipped creature gets +1/+1 and has trample and "Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.". |  |  |
 | Thorin Oakenshield | Storied.; As long as you have an enduring story, artifacts and creatures you control have ward {1}. |  |  |
 | Thorin, Company's Leader |  | supported | pass |
@@ -310,7 +310,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Cultivate |  | supported | pass |
 | Desert | {T}: This land deals 1 damage to target attacking creature.; Activate only during the end of combat step. |  |  |
 | Dragon Tempest | Whenever a creature you control with flying enters, it gains haste until end of turn.; Whenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control. |  |  |
-| Dragon's Hoard | Whenever a Dragon you control enters, put a gold counter on this artifact.; {T}, Remove a gold counter from this artifact: Draw a card.; {T}: Add one mana of any color. |  |  |
+| Dragon's Hoard | Whenever a Dragon you control enters, put a gold counter on this artifact.; {T}, Remove a gold counter from this artifact: Draw a card. |  |  |
 | Dragonborn Champion | Whenever a source you control deals 5 or more damage to a player, draw a card. |  |  |
 | Dragonhawk, Fate's Tempest | Whenever ~ enters or attacks, exile the top X cards of your library, where X is the number of creatures you control with power 4 or greater.; You may play those cards until your next end step.; At the beginning of your next end step, ~ deals 2 damage to each opponent for each of those cards that are still exiled. |  |  |
 | Dragonlord's Servant |  | supported | pass |
@@ -325,8 +325,8 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Goblin Anarchomancer |  | supported | pass |
 | Goldspan Dragon | Whenever this creature attacks or becomes the target of a spell, create a Treasure token.; Treasures you control have "{T}, Sacrifice this artifact: Add two mana of any one color.". |  |  |
 | Green Sun's Twilight | Reveal the top X plus one cards of your library.; Choose a creature card and/or a land card from among them.; Put those cards into your hand and the rest on the bottom of your library in a random order.; If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order. |  |  |
-| Gruul Turf | When this land enters, return a land you control to its owner's hand.; {T}: Add {R}{G}. |  |  |
-| Haven of the Spirit Dragon | {T}: Add one mana of any color.; Spend this mana only to cast a Dragon creature spell.; {2}, {T}, Sacrifice this land: Return target Dragon creature card or Ugin planeswalker card from your graveyard to your hand. |  |  |
+| Gruul Turf | When this land enters, return a land you control to its owner's hand. |  |  |
+| Haven of the Spirit Dragon | Spend this mana only to cast a Dragon creature spell.; {2}, {T}, Sacrifice this land: Return target Dragon creature card or Ugin planeswalker card from your graveyard to your hand. |  |  |
 | Heroic Intervention | Permanents you control gain hexproof and indestructible until end of turn. |  |  |
 | Hoard-Smelter Dragon | {3}{R}: Destroy target artifact.; This creature gets +X/+0 until end of turn, where X is that artifact's mana value. |  |  |
 | Klauth's Will | Choose one.; If you control a commander as you cast this spell, you may choose both instead.; Breathe Flame — ~ deals X damage to each creature without flying.; Smash Relics — Destroy up to X target artifacts and/or enchantments. |  |  |
@@ -336,7 +336,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Mossfire Valley |  | supported | pass |
 | Mosswort Bridge | Hideaway 4.; {G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater. |  |  |
 | Outpost Siege | As this enchantment enters, choose Khans or Dragons.; Khans — At the beginning of your upkeep, exile the top card of your library.; Until end of turn, you may play that card.; Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target. |  |  |
-| Patchwork Banner | As this artifact enters, choose a creature type.; Creatures you control of the chosen type get +1/+1.; {T}: Add one mana of any color. |  |  |
+| Patchwork Banner | As this artifact enters, choose a creature type.; Creatures you control of the chosen type get +1/+1. |  |  |
 | Path of Ancestry | When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. |  |  |
 | Rampant Growth |  | supported | pass |
 | Return to Nature | Choose one —.; Destroy target artifact.; Destroy target enchantment.; Exile target card from a graveyard.; Choose one — ... |  |  |
@@ -361,7 +361,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Tormenting Voice | As an additional cost to cast this spell, discard a card. |  |  |
 | Tyvar's Stand | Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn. |  |  |
 | Underdark Rift | {5}, {T}, Exile this land: Roll a d10.; Put target artifact, creature, or planeswalker into its owner's library just beneath the top X cards of that library, where X is the result.; Activate only as a sorcery. |  |  |
-| Vexing Puzzlebox | Whenever you roll one or more dice, put a number of charge counters on this artifact equal to the result.; {T}: Add one mana of any color.; Roll a d20.; {T}, Remove 100 charge counters from this artifact: Search your library for an artifact card, put that card onto the battlefield, then shuffle. |  |  |
+| Vexing Puzzlebox | Whenever you roll one or more dice, put a number of charge counters on this artifact equal to the result.; Roll a d20.; {T}, Remove 100 charge counters from this artifact: Search your library for an artifact card, put that card onto the battlefield, then shuffle. |  |  |
 | Vrondiss, Rage of Ancients |  | supported | pass |
 | Warstorm Surge | Whenever a creature you control enters, it deals damage equal to its power to any target. |  |  |
 | Withstand Death |  | supported | pass |

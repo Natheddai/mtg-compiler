@@ -464,6 +464,19 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "This land enters tapped unless you control a Mountain or a Forest.",
         "This land enters tapped unless you control two or fewer other lands.",
         "This land enters tapped.",
+        "This land enters tapped unless you control a Mount or Vehicle.",
+    ],
+    "P076_mana_any_color": [
+        "{T}: Add one mana of any color in your commander's color identity.",
+        "{T}: Add one mana of any color that a land an opponent controls could produce.",
+        "{T}: Add three mana of any one color.",
+        "Add one mana of any color.",
+    ],
+    "P077_mana_symbols": [
+        "{T}: Add {R}.",
+        "{T}: Add {R} or {G}.",
+        "{T}: Add {R}{R} for each Mountain you control.",
+        "Add {R}{R}.",
     ],
 }
 

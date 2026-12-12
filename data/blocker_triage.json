@@ -2195,7 +2195,7 @@
    "variable-amounts"
   ],
   "you gain N life.": [
-   "activated-two-effects"
+   "planeswalker"
   ],
   "you have no maximum hand size.": [
    "rules-effects"
@@ -2347,12 +2347,6 @@
   "{T}: add one mana of any color that a land an opponent controls could produce.": [
    "mana-restricted"
   ],
-  "{T}: add one mana of any color.": [
-   "mana-choice"
-  ],
-  "{T}: add {M}.": [
-   "mana-multi"
-  ],
   "{T}: roll a d20.": [
    "dice"
   ],
@@ -2378,15 +2372,6 @@
   "~ deals x damage to each creature, where x is the number of creatures on the battlefield.": [
    "damage-targets",
    "variable-amounts"
-  ],
-  "~ enters tapped unless you control a basic land.": [
-   "entry-unless-controls"
-  ],
-  "~ enters tapped unless you control a mountain.": [
-   "entry-unless-controls"
-  ],
-  "~ enters tapped unless you control an equipment.": [
-   "entry-unless-controls"
   ],
   "~ enters tapped unless you have N or more opponents.": [
    "entry-other"

@@ -4507,12 +4507,12 @@
     },
     {
       "capabilities": [
-        "activated-two-effects"
+        "planeswalker"
       ],
       "cards": [
         "The Wandering Emperor"
       ],
-      "class": "compiler-only",
+      "class": "engine-gap",
       "count": 1,
       "phrase": "you gain N life."
     },
@@ -5021,32 +5021,6 @@
     },
     {
       "capabilities": [
-        "mana-choice"
-      ],
-      "cards": [
-        "Dragon's Hoard",
-        "Haven of the Spirit Dragon",
-        "Patchwork Banner",
-        "Vexing Puzzlebox"
-      ],
-      "class": "compiler-only",
-      "count": 4,
-      "phrase": "{T}: add one mana of any color."
-    },
-    {
-      "capabilities": [
-        "mana-multi"
-      ],
-      "cards": [
-        "Fíli and Kíli, Joyous",
-        "Gruul Turf"
-      ],
-      "class": "compiler-only",
-      "count": 2,
-      "phrase": "{T}: add {M}."
-    },
-    {
-      "capabilities": [
         "dice"
       ],
       "cards": [
@@ -5134,39 +5108,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "~ deals x damage to each creature, where x is the number of creatures on the battlefield."
-    },
-    {
-      "capabilities": [
-        "entry-unless-controls"
-      ],
-      "cards": [
-        "Abandoned Air Temple"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "~ enters tapped unless you control a basic land."
-    },
-    {
-      "capabilities": [
-        "entry-unless-controls"
-      ],
-      "cards": [
-        "Arena of Glory"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "~ enters tapped unless you control a mountain."
-    },
-    {
-      "capabilities": [
-        "entry-unless-controls"
-      ],
-      "cards": [
-        "The Lonely Mountain"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "~ enters tapped unless you control an equipment."
     },
     {
       "capabilities": [
@@ -5266,7 +5207,7 @@
   "oneCompilerOnlyGroupAway": [],
   "oneEngineGapAway": [
     {
-      "alsoNeedsCompilerWork": true,
+      "alsoNeedsCompilerWork": false,
       "card": "Abandoned Air Temple",
       "gap": "counters-targets"
     },
@@ -5321,7 +5262,7 @@
       "gap": "entry-other"
     },
     {
-      "alsoNeedsCompilerWork": true,
+      "alsoNeedsCompilerWork": false,
       "card": "Fíli and Kíli, Joyous",
       "gap": "mana-restricted"
     },
