@@ -236,7 +236,7 @@
       "name": "Haven of the Spirit Dragon",
       "count": 1,
       "status": "residue",
-      "blocker": "{T}: Add one mana of any color.",
+      "blocker": "Spend this mana only to cast a Dragon creature spell.",
       "refusal": null
     },
     {

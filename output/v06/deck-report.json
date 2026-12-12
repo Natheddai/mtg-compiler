@@ -8,7 +8,6 @@
       "fullySupported": false,
       "name": "Abandoned Air Temple",
       "residue": [
-        "This land enters tapped unless you control a basic land.",
         "{3}{W}, {T}: Put a +1/+1 counter on each creature you control."
       ],
       "strippedCostText": []
@@ -189,7 +188,6 @@
       "fullySupported": false,
       "name": "Arena of Glory",
       "residue": [
-        "This land enters tapped unless you control a Mountain.",
         "{R}, {T}, Exert this land: Add {R}{R}.",
         "If any of that mana is spent on a creature spell, it gains haste until end of turn."
       ],
@@ -1070,8 +1068,7 @@
       "name": "Dragon's Hoard",
       "residue": [
         "Whenever a Dragon you control enters, put a gold counter on this artifact.",
-        "{T}, Remove a gold counter from this artifact: Draw a card.",
-        "{T}: Add one mana of any color."
+        "{T}, Remove a gold counter from this artifact: Draw a card."
       ],
       "strippedCostText": []
     },
@@ -1699,7 +1696,6 @@
       "fullySupported": false,
       "name": "Fíli and Kíli, Joyous",
       "residue": [
-        "{T}: Add {R}{R}.",
         "Spend this mana only to cast Dwarf, Equipment, and Saga spells."
       ],
       "strippedCostText": []
@@ -2008,8 +2004,7 @@
       "fullySupported": false,
       "name": "Gruul Turf",
       "residue": [
-        "When this land enters, return a land you control to its owner's hand.",
-        "{T}: Add {R}{G}."
+        "When this land enters, return a land you control to its owner's hand."
       ],
       "strippedCostText": []
     },
@@ -2066,7 +2061,6 @@
       "fullySupported": false,
       "name": "Haven of the Spirit Dragon",
       "residue": [
-        "{T}: Add one mana of any color.",
         "Spend this mana only to cast a Dragon creature spell.",
         "{2}, {T}, Sacrifice this land: Return target Dragon creature card or Ugin planeswalker card from your graveyard to your hand."
       ],
@@ -2897,8 +2891,7 @@
       "name": "Patchwork Banner",
       "residue": [
         "As this artifact enters, choose a creature type.",
-        "Creatures you control of the chosen type get +1/+1.",
-        "{T}: Add one mana of any color."
+        "Creatures you control of the chosen type get +1/+1."
       ],
       "strippedCostText": []
     },
@@ -3834,7 +3827,6 @@
       "fullySupported": false,
       "name": "The Lonely Mountain",
       "residue": [
-        "This land enters tapped unless you control an Equipment.",
         "{4}{R}, {T}: Create a 2/2 red Dwarf creature token.",
         "Activate only as a sorcery."
       ],
@@ -4151,7 +4143,6 @@
       "name": "Vexing Puzzlebox",
       "residue": [
         "Whenever you roll one or more dice, put a number of charge counters on this artifact equal to the result.",
-        "{T}: Add one mana of any color.",
         "Roll a d20.",
         "{T}, Remove 100 charge counters from this artifact: Search your library for an artifact card, put that card onto the battlefield, then shuffle."
       ],

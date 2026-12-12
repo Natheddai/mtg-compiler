@@ -12,7 +12,7 @@
       "name": "Abandoned Air Temple",
       "count": 1,
       "status": "residue",
-      "blocker": "This land enters tapped unless you control a basic land.",
+      "blocker": "{3}{W}, {T}: Put a +1/+1 counter on each creature you control.",
       "refusal": null
     },
     {
@@ -29,7 +29,7 @@
       "name": "Arena of Glory",
       "count": 1,
       "status": "residue",
-      "blocker": "This land enters tapped unless you control a Mountain.",
+      "blocker": "{R}, {T}, Exert this land: Add {R}{R}.",
       "refusal": null
     },
     {
@@ -223,7 +223,7 @@
       "name": "Fíli and Kíli, Joyous",
       "count": 1,
       "status": "residue",
-      "blocker": "{T}: Add {R}{R}.",
+      "blocker": "Spend this mana only to cast Dwarf, Equipment, and Saga spells.",
       "refusal": null
     },
     {
@@ -449,7 +449,7 @@
       "name": "The Lonely Mountain",
       "count": 1,
       "status": "residue",
-      "blocker": "This land enters tapped unless you control an Equipment.",
+      "blocker": "{4}{R}, {T}: Create a 2/2 red Dwarf creature token.",
       "refusal": null
     },
     {
