@@ -52,3 +52,15 @@ def test_requirements_pin_jsonschema_exactly():
     req = (ROOT / "requirements.txt").read_text(encoding="utf-8")
     assert re.search(r"^jsonschema==\d+\.\d+\.\d+$", req, re.M)
     assert not (ROOT / "VENDORED-engine-0.2.16.sha256").exists()
+
+
+def test_requirements_pin_every_package_exactly():
+    # Ruling COMPILER-2026-12-12-ci-hardening item 3: every package, the ones jsonschema and
+    # pytest pull in included, at one exact version (an environment marker may follow).
+    import re
+    req = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+    lines = [ln.strip() for ln in req.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    loose = [ln for ln in lines if not re.fullmatch(r"[A-Za-z0-9._-]+==[0-9][0-9A-Za-z.]*(\s*;\s*.+)?", ln)]
+    assert lines and loose == [], "not pinned with ==:\n" + "\n".join(loose)
+    names = {ln.split("==", 1)[0].lower() for ln in lines}
+    assert {"jsonschema", "pytest"} <= names
