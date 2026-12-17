@@ -79,7 +79,7 @@ def test_expressible_lines_are_covered(text, type_line):
     ("This land enters tapped.", "Land"),
     ("Landfall — Whenever a land enters under your control, draw a card.", "Planeswalker"),
     ("Whenever Test Card attacks, destroy target creature.", "Creature — Dragon"),   # not a trigger shape
-    ("{T}: Destroy target creature.", "Artifact"),                                   # not an activated effect
+    ("{T}: Exile target creature.", "Artifact"),                                     # not an activated effect
     ("Equip Dwarf {1}", "Artifact — Equipment"),                                     # no shape for a restricted equip
     ("Equipped creature gets +1/+1 and has flying.", "Artifact — Equipment"),
     ("Enchanted creature gets +1/+1.", "Artifact — Equipment"),

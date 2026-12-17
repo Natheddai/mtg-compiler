@@ -46,7 +46,8 @@ SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quant
                    "state", "notTypes", "notSubtypes", "subtypes", "types", "controller", "stats", "zone", "token",
                    "anyTypes", "anySubtypes", "name", "colors", "anyColors", "attacking",
                    "keywords", "notSupertypes", "commander",              # 0.25 (engine 0.3.36)
-                   "attachedBy", "anyOf")                                 # 0.26 (engine 0.3.37)
+                   "attachedBy", "anyOf",                                 # 0.26 (engine 0.3.37)
+                   "anyKeywords", "notKeywords", "attackedThisTurn")      # 0.27 (engine 0.3.38)
 _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
@@ -74,6 +75,14 @@ def _plural_noun(s: dict, of: str) -> str:
     if not nouns[0] or any(n.endswith("y") for n in nouns):
         raise Unrenderable("plural of this noun")
     return " or ".join(n + "s" for n in nouns)
+
+
+def _chosen_word(x) -> str:
+    """0.27: a `{"chosen": kind}` list entry reads back the choice made as the permanent entered."""
+    if isinstance(x, dict):
+        return {"creatureType": "<of the chosen creature type>", "color": "<of the chosen color>"}.get(
+            x.get("chosen"), f"<chosen {x.get('chosen')}>")
+    return x
 
 
 def render_selector(s: dict, plural: bool = False) -> str:
@@ -111,7 +120,7 @@ def render_selector(s: dict, plural: bool = False) -> str:
         return "any target"
     words = []
     if mode:
-        words.append({"target": "target", "each": "each", "chosen": "chosen"}[mode])
+        words.append({"target": "target", "each": "each", "chosen": "chosen", "random": "a random"}[mode])
     q = s.get("quantity")
     if q:
         words.append(_QTY.get(q.get("kind"), q.get("kind")) + (f" {q['n']}" if "n" in q else ""))
@@ -132,7 +141,7 @@ def render_selector(s: dict, plural: bool = False) -> str:
         words.append(" and ".join(_COLOR_WORD[c] for c in s["colors"]) if s.get("colors")
                      else " or ".join(_COLOR_WORD[c] for c in s["anyColors"]))
     if not (plural and s.get("subtypes") and not s.get("types")):    # a lone subtype plural is the noun itself
-        words += list(s.get("subtypes", []))
+        words += [_chosen_word(x) for x in s.get("subtypes", [])]
     if s.get("anySubtypes"):                                         # 0.15, search position: "a Mountain or Plains card"
         if plural or s.get("subtypes"):
             raise Unrenderable("anySubtypes with subtypes, or as a plural")
@@ -162,6 +171,12 @@ def render_selector(s: dict, plural: bool = False) -> str:
         words.append("that is a commander")
     if s.get("keywords"):                                            # 0.25, triggerPartner: "with deathtouch"
         words.append("with " + " and ".join(str(k).replace("_", " ") for k in s["keywords"]))
+    if s.get("anyKeywords"):                                         # 0.27: "with flying or vigilance"
+        words.append("with " + " or ".join(str(k).replace("_", " ") for k in s["anyKeywords"]))
+    if s.get("notKeywords"):                                         # 0.27: "without first strike or haste"
+        words.append("without " + " or ".join(str(k).replace("_", " ") for k in s["notKeywords"]))
+    if s.get("attackedThisTurn"):                                    # 0.27: "that attacked this turn"
+        words.append("that attacked this turn")
     return " ".join(words)
 
 
@@ -293,6 +308,7 @@ def _cnt(n, noun):
 EFFECTS = {
     "draw": lambda e: f"{render_selector(e['target'])} draws {_cnt(e.get('count', 1), 'card')}",
     "destroy": lambda e: f"destroy {render_selector(e['target'])}",
+    "transform": lambda e: f"transform {render_selector(e['target'])}",                      # 0.27
     "tap": lambda e: f"tap {render_selector(e['target'])}",                                  # 0.25
     "destroyAll": lambda e: f"destroy all {render_selector(e['target'])}",
     "damage": lambda e: f"~ deals {render_amount(e['amount'])} damage to {render_selector(e['target'])}",

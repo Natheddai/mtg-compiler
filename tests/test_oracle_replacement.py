@@ -59,14 +59,14 @@ def test_declared_entry_replacements_stay_supported(ability):
      "Vocabulary", "selector"),
     (_entry(unless=dict(MOUNTAIN, atLeast=0)), "Parameter", "atLeast"),
     (_entry(unless=dict(MOUNTAIN, player="you")), "Structure", "key 'player'"),
-    (_entry(replaces={"event": "entersBattlefield", "scope": "each"}), "Unimplemented", "scope 'each'"),
+    (_entry(replaces={"event": "entersBattlefield", "scope": "each"}), "Vocabulary", "scope 'each'"),  # 0.3.38 EntryRules: a scope outside scopes
     (_entry(replaces={"event": "entersBattlefield", "scope": "self", "affected": {}}), "Unimplemented",
      "replaces key 'affected'"),
     (_entry(duration="untilEndOfTurn"), "Unimplemented", "duration 'untilEndOfTurn'"),
     (_entry(**{"while": {"condition": "controlsCommander"}}), "Unimplemented", "'while'"),
     (_entry(instead={"node": "enterWithCounters", "kind": "charge", "amount": 1}), "Vocabulary", "counter kind"),
     (_entry(instead={"node": "enterWithCounters", "kind": "p1p1", "amount": 0}), "Parameter", "amount"),
-    (_entry(instead={"node": "skip"}), "Unimplemented", "'skip' on 'entersBattlefield'"),
+    (_entry(instead={"node": "skip"}), "Vocabulary", "'skip' on 'entersBattlefield'"),  # 0.3.38 EntryRules: a node outside nodes
     ({"kind": "replacement", "replaces": {"event": "draw", "scope": "you"}, "instead": {"node": "teleport"},
       "duration": "indefinite"}, "Vocabulary", "node 'teleport'"),
     ({"kind": "replacement", "replaces": {"event": "sneeze", "scope": "you"}, "instead": {"node": "skip"},

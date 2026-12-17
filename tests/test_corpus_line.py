@@ -98,11 +98,13 @@ def test_a_checker_run_with_no_report_stops_the_run():
 
 def test_real_cards_end_to_end(entries):
     require_checker_or_skip()
-    cards = _pick(cl.universe_of(entries), "Storm Crow", "Boros Recruit", "Lightning Bolt")
+    cards = _pick(cl.universe_of(entries), "Storm Crow", "Boros Recruit", "Mutagenic Growth", "Lightning Bolt")
     records = cl.judge_all(cards, cl.load_context(), jobs=2)
     assert cl.status_of("Storm Crow", records["Storm Crow"]) == "fully-supported"
-    # A hybrid cost is the oracle's to reject now (O-14); the engine loader would refuse it too.
-    assert cl.status_of("Boros Recruit", records["Boros Recruit"]) == "compiler-unsupported"
+    # A hybrid mana cost is in the manifest since DSL 0.27 (`manaPatternHybrid`, engine 0.3.38).
+    assert cl.status_of("Boros Recruit", records["Boros Recruit"]) == "fully-supported"
+    # A Phyrexian cost is still the oracle's to reject (O-14); the engine loader would refuse it too.
+    assert cl.status_of("Mutagenic Growth", records["Mutagenic Growth"]) == "compiler-unsupported"
 
 
 def test_each_worker_thread_judges_with_its_own_oracle(entries, monkeypatch):

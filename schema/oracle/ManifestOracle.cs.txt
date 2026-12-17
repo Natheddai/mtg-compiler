@@ -46,7 +46,7 @@ public sealed class ManifestOracle
         var o = new ManifestOracle(this) { minor = int.Parse(version.Split('.')[1]) };
         o.BuildWords();
         using var d = JsonDocument.Parse(cardJson);
-        o.Card(d.RootElement);
+        if (!o.Dfc(d.RootElement)) o.Card(d.RootElement);
         if (o.bad.Count == 0) return new Result(true, null, o.bad);
         string top = o.bad.OrderBy(c => Array.IndexOf(Ranks, c)).First();
         return new Result(false, top, o.bad);
@@ -64,6 +64,27 @@ public sealed class ManifestOracle
 
     private void Bad(string cause) => bad.Add(cause);
 
+    /// <summary>0.3.38 (manifest `v06.selector.chosen`): a `{"chosen": kind}` list entry: Vocabulary before `since`, Structure when it
+    /// isn't exactly that, Parameter for a kind the field doesn't hold, Unimplemented outside `positions`.</summary>
+    private bool ModeTarget(JsonElement v, JsonElement owner, string kind)
+    {
+        foreach (var key in new[] { "eachTarget", "randomTarget" })
+        {
+            if (!V.TryGetProperty(key, out var sp) || !InVersion(sp) || Str(owner, "node") is not string node) continue;
+            if (!Prop(sp.GetProperty("nodes"), node, out var kinds) || !Has(kinds, kind)) continue;
+            if (Str(v, "of") == Str(sp, "of") && Str(v, "mode") == Str(sp, "mode") && v.EnumerateObject().All(x => Has(sp.GetProperty("fields"), x.Name))) return true;
+        }
+        return false;
+    }
+
+    private void ChosenEntry(JsonElement e, string field, string position)
+    {
+        if (!V.GetProperty("selector").TryGetProperty("chosen", out var ch) || !InVersion(ch)) { Bad("Vocabulary"); return; }
+        if (e.EnumerateObject().Count() != 1 || Str(e, "chosen") is not string kind) { Bad("Structure"); return; }
+        if (!Prop(ch.GetProperty("fields"), field, out var want) || want.GetString() != kind) { Bad("Parameter"); return; }
+        if (!Has(ch.GetProperty("positions"), position)) Bad("Unimplemented");
+    }
+
     // ---------------------------------------------------------------- small readers
     private static bool Has(JsonElement arr, string s) => arr.ValueKind == JsonValueKind.Array && arr.EnumerateArray().Any(x => x.ValueKind == JsonValueKind.String && x.GetString() == s);
     private static bool Prop(JsonElement o, string n, out JsonElement v) { v = default; return o.ValueKind == JsonValueKind.Object && o.TryGetProperty(n, out v); }
@@ -75,6 +96,29 @@ public sealed class ManifestOracle
     {
         if (V.TryGetProperty("subtypeNormalize", out var m)) foreach (var p in m.EnumerateObject()) s = s.Replace(p.Name, p.Value.GetString());
         return s;
+    }
+
+    /// <summary>0.3.38 (`v06.dfc`, since 0.27): a dfc card's shape, then each face judged as a card. False: not a dfc card here.</summary>
+    private bool Dfc(JsonElement c)
+    {
+        if (!V.TryGetProperty("dfc", out var spec) || !InVersion(spec) || Str(c, "layout") != Str(spec, "layout")) return false;
+        foreach (var p in c.EnumerateObject()) if (!Has(spec.GetProperty("cardFields"), p.Name)) { Bad("Structure"); return true; }
+        foreach (var r in spec.GetProperty("required").EnumerateArray()) if (!Prop(c, r.GetString()!, out _)) { Bad("Structure"); return true; }
+        if (Str(c, "id") == null || Str(c, "oracleId") == null) { Bad("Structure"); return true; }
+        var faces = c.GetProperty("faces");
+        if (faces.ValueKind != JsonValueKind.Array || faces.GetArrayLength() != spec.GetProperty("faces").GetInt32()
+            || faces.EnumerateArray().Any(f => f.ValueKind != JsonValueKind.Object)) { Bad("Structure"); return true; }
+        foreach (var f in faces.EnumerateArray())
+            foreach (var k in spec.GetProperty("faceForbidden").EnumerateArray()) if (Prop(f, k.GetString()!, out _)) { Bad("Structure"); return true; }
+        if (spec.GetProperty("backManaCost").ValueKind == JsonValueKind.False && Prop(faces[1], "manaCost", out _)) { Bad("Structure"); return true; }
+        var front = System.Text.Json.Nodes.JsonNode.Parse(faces[0].GetRawText())!.AsObject();
+        var back = System.Text.Json.Nodes.JsonNode.Parse(faces[1].GetRawText())!.AsObject();
+        front["id"] = Str(c, "id"); front["oracleId"] = Str(c, "oracleId");
+        if (Prop(c, "colorIdentity", out var ci)) front["colorIdentity"] = System.Text.Json.Nodes.JsonNode.Parse(ci.GetRawText());
+        string sfx = Str(spec, "backIdSuffix")!;
+        back["id"] = Str(c, "id") + sfx; back["oracleId"] = Str(c, "oracleId") + sfx; back["manaCost"] = "";
+        foreach (var face in new[] { front, back }) { using var fd = JsonDocument.Parse(face.ToJsonString()); Card(fd.RootElement.Clone()); }
+        return true;
     }
 
     // ---------------------------------------------------------------- card
@@ -113,6 +157,8 @@ public sealed class ManifestOracle
                 Bad(Has(M.GetProperty("layoutsDefinedNotImplemented"), lay.GetString()!) ? "Unimplemented" : "Vocabulary");
             else if (V.TryGetProperty("adventure", out var advSpec0) && Str(advSpec0, "layout") == lay.GetString() && !InVersion(advSpec0))
                 Bad("Unimplemented"); // 0.3.13: the adventure layout is implemented from the adventure spec's `since`
+            else if (V.TryGetProperty("dfc", out var dfcSpec0) && Str(dfcSpec0, "layout") == lay.GetString() && !InVersion(dfcSpec0))
+                Bad("Unimplemented"); // 0.3.38: the dfc layout from the dfc spec's `since`
         }
         foreach (var p in c.EnumerateObject())
             if (!Has(V.GetProperty("cardFields"), p.Name)
@@ -196,7 +242,7 @@ public sealed class ManifestOracle
         if (kind == null) { Bad("Structure"); return; }
         if (!V.GetProperty("abilityKinds").TryGetProperty(kind, out var spec) || !InVersion(spec)) { Bad("Vocabulary"); return; } // 0.3.21: a kind's `since`
         if (!Flag(spec, "supported")) { Bad("Unimplemented"); return; }
-        if (Flag(spec, "passthrough")) { Prevention(a); return; }
+        if (Flag(spec, "passthrough")) { Prevention(a); EntryRules(a); return; }
         Body(a, kind);
         if (kind == "triggered") Delayed(a);
         if (kind == "keyword" && depth == 0) Expand(a);
@@ -212,6 +258,29 @@ public sealed class ManifestOracle
         bool all = Prop(a, "instead", out var ins) && Prop(ins, "amount", out var am) && am.ValueKind == JsonValueKind.String && Has(pv.GetProperty("amountWords"), am.GetString()!);
         if ((turn || all) && minor < since) { Bad("Unimplemented"); return; }
         if (turn && !(Prop(a, "replaces", out var r) && Str(r, "event") is string ev && Has(pv.GetProperty("turnGateEvents"), ev))) Bad("Unimplemented");
+    }
+
+    /// <summary>0.3.38 (manifest `entryReplacements`): an entersBattlefield replacement before `since` is Unimplemented, and so is
+    /// each batch 3 part before its own MINOR (nodesSince, scopesSince, unlessConditionsSince, optionalCost.since); the other scope
+    /// takes `otherScopeNodes` only, and optionalCost takes its `kinds` (a `defined` kind is Unimplemented, any other Vocabulary).</summary>
+    private void EntryRules(JsonElement a)
+    {
+        if (!Prop(M, "entryReplacements", out var er) || !Prop(a, "replaces", out var r) || Str(r, "event") != Str(er, "event")) return;
+        bool In(JsonElement spec, string key) => !Prop(spec, key, out var sv) || int.Parse(sv.GetString()!.Split('.')[1]) <= minor;
+        if (!In(er, "since")) { Bad("Unimplemented"); return; }
+        string scope = Str(r, "scope") ?? "self", node = Prop(a, "instead", out var ins) ? Str(ins, "node") ?? "" : "";
+        if (!Has(er.GetProperty("scopes"), scope)) Bad("Vocabulary");
+        else if (Prop(er, "scopesSince", out var ss) && !In(ss, scope)) Bad("Unimplemented");
+        if (!Has(er.GetProperty("nodes"), node)) Bad("Vocabulary");
+        else if (Prop(er, "nodesSince", out var ns) && !In(ns, node)) Bad("Unimplemented");
+        if (scope == "other" && Prop(er, "otherScopeNodes", out var osn) && !Has(osn, node)) Bad("Unimplemented");
+        if (Prop(a, "unless", out var u) && Str(u, "condition") is string uc && Prop(er, "unlessConditionsSince", out var ucs) && !In(ucs, uc)) Bad("Unimplemented");
+        if (Prop(a, "optionalCost", out var oc) && Prop(er, "optionalCost", out var ocs))
+        {
+            if (!In(ocs, "since")) Bad("Unimplemented");
+            else if (Str(oc, "kind") is not string k || !Has(ocs.GetProperty("kinds"), k)) Bad(Str(oc, "kind") is string dk && Has(ocs.GetProperty("defined"), dk) ? "Unimplemented" : "Vocabulary");
+            else if (!Has(ocs.GetProperty("nodes"), node)) Bad("Unimplemented");
+        }
     }
 
     /// <summary>0.3.31 (manifest `delayedTriggers`): a delayed trigger cannot carry these effects or flags yet (Unimplemented).</summary>
@@ -272,6 +341,27 @@ public sealed class ManifestOracle
         var mc = Str(o, "manaCost");
         if (mc == null) return;
         foreach (var sym in syms.EnumerateArray()) if (mc.Contains("{" + sym.GetString() + "}", StringComparison.Ordinal)) Bad("Unimplemented");
+        NameSymbols(mc);
+    }
+
+    private bool HybridInVersion() => V.TryGetProperty("manaPatternHybrid", out var h) && InVersion(h);
+
+    /// <summary>0.3.38 (manifest `v06.manaSymbolUnknown`, F1): each symbol of <paramref name="text"/> that neither `manaPattern` nor
+    /// (from its `since`) `manaPatternHybrid` reads, and that `manaCostUnimplementedSymbols` doesn't already name, is that cause by
+    /// name. True when one was named.</summary>
+    private bool NameSymbols(string text)
+    {
+        if (!V.TryGetProperty("manaSymbolUnknown", out var cause)) return false;
+        var known = V.TryGetProperty("manaCostUnimplementedSymbols", out var us) ? us.EnumerateArray().Select(x => x.GetString()!).ToHashSet() : new HashSet<string>();
+        bool named = false;
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, "\\{([^}]*)\\}"))
+        {
+            string tok = m.Groups[1].Value.Trim().ToUpperInvariant(), sym = "{" + tok + "}";
+            if (tok.Length == 0 || known.Contains(tok) || System.Text.RegularExpressions.Regex.IsMatch(sym, V.GetProperty("manaPattern").GetString()!)) continue;
+            if (HybridInVersion() && System.Text.RegularExpressions.Regex.IsMatch(sym, V.GetProperty("manaPatternHybrid").GetProperty("pattern").GetString()!)) continue;
+            Bad(cause.GetString()!); named = true;
+        }
+        return named;
     }
 
     private void StaticRules(JsonElement a)
@@ -323,8 +413,9 @@ public sealed class ManifestOracle
             if (!obj.TryGetProperty(s.Name, out var v))
             {
                 // 0.3.11 (schema 0.12): "requiredUnless": a required field is excused when the named sibling is present (and in version).
-                bool excused = Prop(s.Value, "requiredUnless", out var ru) && obj.TryGetProperty(ru.GetString()!, out _)
-                    && specs.TryGetProperty(ru.GetString()!, out var us) && InVersion(us);
+                // 0.3.38: the value may list several siblings with '|' (addMana color: couldProduce|combinations).
+                bool excused = Prop(s.Value, "requiredUnless", out var ru) && ru.GetString()!.Split('|')
+                    .Any(u => obj.TryGetProperty(u, out _) && specs.TryGetProperty(u, out var us) && InVersion(us));
                 if (Flag(s.Value, "required") && !excused) Bad("Structure");
                 continue;
             }
@@ -364,7 +455,25 @@ public sealed class ManifestOracle
                 break;
             case "mana":
                 if (v.ValueKind != JsonValueKind.String) Bad("Structure");
-                else if (!System.Text.RegularExpressions.Regex.IsMatch(v.GetString()!, V.GetProperty("manaPattern").GetString()!)) Bad("Parameter");
+                else if (!System.Text.RegularExpressions.Regex.IsMatch(v.GetString()!, V.GetProperty("manaPattern").GetString()!) && !NameSymbols(v.GetString()!)
+                    && !(HybridInVersion() && System.Text.RegularExpressions.Regex.IsMatch(v.GetString()!, V.GetProperty("manaPatternHybrid").GetProperty("pattern").GetString()!))) Bad("Parameter");
+                break;
+            case "colorCombos": // 0.3.38 (manifest field type "colorCombos"): a non-empty array of equal-length, non-empty lists of `values`
+                if (v.ValueKind != JsonValueKind.Array) { Bad("Structure"); break; }
+                {
+                    var allowed = ValueSet(spec); int nc = 0, width = -1;
+                    foreach (var combo in v.EnumerateArray())
+                    {
+                        nc++;
+                        if (combo.ValueKind != JsonValueKind.Array) { Bad("Structure"); continue; }
+                        int w = 0;
+                        foreach (var c in combo.EnumerateArray())
+                        { w++; if (c.ValueKind != JsonValueKind.String) Bad("Structure"); else if (allowed != null && !allowed.Contains(c.GetString()!)) Bad("Vocabulary"); }
+                        if (w == 0 || (width >= 0 && w != width)) Bad("Parameter");
+                        width = w;
+                    }
+                    if (nc == 0) Bad("Parameter");
+                }
                 break;
             case "strlist":
                 {
@@ -418,6 +527,8 @@ public sealed class ManifestOracle
                         && int.Parse(tta.GetProperty("since").GetString()!.Split('.')[1]) <= minor && Str(owner, "node") is string tan && Has(tta.GetProperty("nodes"), tan)
                         && Str(v, "of") is string tao && Has(tta.GetProperty("of"), tao) && Str(v, "mode") == Str(tta, "mode")
                         && v.EnumerateObject().All(x => Has(tta.GetProperty("fields"), x.Name))) break;
+                    // 0.3.38 (manifest v06.eachTarget / randomTarget): damage to each [selector], a [selector] chosen at random: no word.
+                    if (ok && pos == "target" && kind != null && ModeTarget(v, owner, kind)) break;
                     if (ok && w == null && !watcher && !trigTarget && pos is "target" or "staticAffected" or "triggerSource" or "attachment" or "damageRecipient" or "effectSource") Bad("Unimplemented");
                     if (ok && w != null && pos == "target" && kind != null) lastWord = w; // T1: by position, not field name (attach names its chosen target `to`)
                     break;
@@ -518,7 +629,8 @@ public sealed class ManifestOracle
                     if (val.ValueKind != JsonValueKind.Array) { Bad("Structure"); break; }
                     if (val.GetArrayLength() == 0) Bad("Parameter");
                     foreach (var e in val.EnumerateArray())
-                        if (e.ValueKind != JsonValueKind.String) Bad("Structure");
+                        if (e.ValueKind == JsonValueKind.Object && Prop(e, "chosen", out _)) ChosenEntry(e, p.Name, position); // 0.3.38
+                        else if (e.ValueKind != JsonValueKind.String) Bad("Structure");
                         else if (!set!.Contains(Str(f, "valuesFrom") == "subtypes" ? NormSub(e.GetString()!) : e.GetString()!)
                                  || (Prop(f, "valuesSince", out var evs) && Prop(evs, e.GetString()!, out var evv) && int.Parse(evv.GetString()!.Split('.')[1]) > minor)) Bad("Vocabulary"); // 0.3.37
                     break;
