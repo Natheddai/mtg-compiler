@@ -1,28 +1,25 @@
+<!-- budget total=10000 preamble=300 -->
 # MTG card compiler — State
 
 Replaced each slice, not appended. Finished items move to `reports/` (this repo's report history is its CHANGELOG).
 
-## Version and head
-- Engine pin: `0.3.37` (manifest `capabilities-0.3.37.json`; 0.3.37 is card batch 2: trigger events `castSpell`, `becomesTapped`, `becomesTarget` with `by`; trigger fields `alone`, `entered`; selector `attachedBy`, `anyOf`; ref `triggerPlayer`; amount `eventAmount`; damage `source`; triggered `addCounters`; conditions `is` and `controls` `atLeast`; `triggerTargetAny`, `triggerGroups`); DSL stamp `0.26`, the manifest's `dsl`, and the schema `schema/card-dsl.v0.26.json` (C6). The engine accepts DSL v0.1-v0.26. There is one compile path.
-- Engine checker, vendored for R-5: `tools/engine-checkcard/`, the `engine-checkcard-0.3.37` pack byte-exact (a .NET 10 build), pinned by `tests/test_engine_checkcard.py` against its own `SHA256SUMS` (the four binaries and `README.md`). Run as `dotnet MtgEngine.Tests.dll check-card <file.json>` (needs the .NET 10 runtime); `mtg_compiler.engine_checkcard.checker_available()` gates every caller, so a missing runtime is a loud CI failure, never a silent local guess (C4, C1). `KNOWN_ENGINE_DISAGREEMENTS` is empty (ruling batch2 item 2); a new entry needs a reviewer ruling.
-- Vendored contract files are listed with their hashes in `VENDORED-engine-0.3.37.sha256`; the engine's own hash list is `contract-SHA256SUMS-0.3.37`. `examples-v06/expected.json` is the engine's own verdicts (30/30 agree). All-cards oracle file: `data/oracle/oracle-cards-20261127.jsonl.gz` (relayed, vendored unchanged). `output/v06/corpus-cards.jsonl` is gitignored.
-- One-face cards compile only for the layouts in `SINGLE_FACE_LAYOUTS` (`tools/deck_report.py`); Adventure has its own path. Earlier pins and what each added: `reports/`.
+## Version and head <!-- budget 600 -->
+- Engine pin `0.3.37` (`capabilities-0.3.37.json`); DSL stamp `0.26`, schema `schema/card-dsl.v0.26.json` (C6). One compile path.
+- Checker: `tools/engine-checkcard/` (0.3.37 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS` empty.
+- Branch protection: ruleset on `main` (PR required, no force-push, no deletion).
+- Full text: archive block "2026-12-17, from 25ce404 — Version and head".
 
-- Branch protection: GitHub ruleset on `main` (repos public since 2026-12-10): pull request required, no force-push, no deletion. The emulated `.claude/settings.json` deny rules and `main-guard` CI check were removed.
+## Current ruling <!-- budget 900 -->
+`rulings/COMPILER-2026-12-12-ci-hardening.md` with `rulings/COMPILER-2026-12-12-05d35bd-review.md`; report `reports/2026-12-12-383f8e2.md`.
 
-## Current ruling
-`rulings/COMPILER-2026-12-12-ci-hardening.md` (workflow and test-tool pinning, the user's 2026-12-12 security check), with the PR 11 approval `rulings/COMPILER-2026-12-12-05d35bd-review.md` (merged as `a01f63c`). Report `reports/2026-12-12-383f8e2.md`, PR from `claude/project-thread-bu2ear`, waiting for review. Every `uses:` in `ci.yml` and `docs-lint.yml` is a full commit SHA with its tag as a comment, both workflows have `permissions: contents: read`, and `requirements.txt` pins every package at `==` (environment markers for the 3.10-only ones); `tests/test_hardening.py` checks the `==` pins. No Dependabot or other updater: a later bump of an action or a package comes with a ruling. Nothing in the compiler or its output changed.
+Corpus (compiler + engine checker): **all Commander-legal 2675/32502, precon 90/652, own 100/280**.
+Decks (basics excluded): **Dain 32/79, Frodo 32/76, Slow Samurai 25/73, Vrondiss 26/77**.
+Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
-Corpus (distinct cards fully supported, compiler + engine checker): **all Commander-legal 2675/32502 (Un-set ban: 32643 legal - 141), precon 90/652, own 100/280**.
-Decks (basics excluded): **Dain 32/79, Frodo 32/76, Slow Samurai 25/73, Vrondiss 26/77** (from `output/v06/deck-report.md`). Every commander of the four decks is supported.
-Standing rules: new patterns read general wording; a pattern that fits only one card's exact sentence is said so in the report, with the general form proposed. A search is refused (`search_multiple_battlefield`) only when the pinned manifest declares `v06.searchLimits.maxBattlefieldCards`. Turn-gated prevention (P062) is gated on the manifest's `prevention` table and the replacement tables; every other "prevent all [combat] damage" wording is refused by name (M17). A replacement body keeps the pre-0.6 shape (`_v06ify_targets` skips it). A watcher (P052) is gated on `v06.watcherSource` and `triggerShapes`; a cost modifier (P053) on `costModifiers`, the `costAffected` positions and, for counts and activated abilities, `v06.costModifier`; "you may" on `v06.optionalEffects` and the node's `optional` slot; a triggered attach on `v06.triggerTarget`, a batch 2 trigger (P074) on the trigger event and field tables, `triggerTargetAny` (a chosen target with no shorthand word; a word must be in `triggerShapes[node]`), `triggerGroups` and `counterKindsImplemented`, and the Equipment attaching itself (P064, `trigger_targets.build_attach_self`) on its `implementsAlso`; a spell on target creature (P065, `spell_targets.py`) on its `spellTriples` row; what they cannot say is refused by name, any unread word leaves residue. The self cost modifier travels as the marker `_selfCostModifier` in the abilities list until `pipeline.build_card_dsl` moves it to the card field. Affinity (P063) is the card's `costModifier` with the same count as "for each" (`cost_modifiers._count_selector`); "[Channel — ]<costs>, Discard this card: <effect>" is read as "<costs>: <effect>" and then made `zone hand` with the self discard cost (`patterns._read_from_hand`, `activated_extras.py`); "You gain N life." after an activated ability is its second effect (`patterns._bind_second_effect`). A "This ability costs" sentence is attached to its host ability by `_bind_ability_costs`, and an "If you do" sentence by `_bind_if_you_do` (`DESIGN_NOTE.md`). Which card-type sets load is read only from `v06.cardTypeSets` by `oracle_v06.type_set_refusal` (one function, used by the oracle, `perchance_batch.types_ok` and the ranking helper). Dice are gated in `dice.py`; a roll on a card whose text depends on the result is refused with it by a post-pass at the end of `parse_text` (C4).
-Triage: `tools/blocker_triage.py` fails if a claimed free win's type line does not load (`check_free_wins`, ruling b9fede7). Published decks: `python tools/publish_decks.py` (needs the checker; refuses to write without it). A deck file's `list` is the decklist line by line with the deck report's status; `cards` holds only fully supported names, an Adventure card under its front face's name. Re-run it after every re-pin or pattern slice.
-Pre-push: `bash tools/prepush.sh`, then push the slice branch and open a PR (needs the .NET 10 runtime, see CLAUDE.md Commands; about 9 minutes with the corpus line).
-
-## This slice touches
+## This slice touches <!-- budget 1200 -->
 `.github/workflows/ci.yml`, `.github/workflows/docs-lint.yml`, `requirements.txt`, `tests/test_hardening.py`. Nothing under `mtg_compiler/`, `output/` or `schema/`.
 
-## Open items
+## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report `2026-12-11-c3d5d66` §8): the 0.3.37 checker never puts a self `becomesTapped` or a `becomesTarget` trigger on the stack (24 corpus cards), nor a watcher `becomesTapped` (1); its smoke blocks a menace attacker with one creature and casts a sorcery off-phase; `triggerTargetAny` excludes a chosen target with a shorthand word (triggered damage to `target creature`/`any target`); no hybrid mana (13 cards incl. Dwalin); Sejiri Merfolk and Summit Apes still fail the self-static smoke. Re-opens the next time the engine ships a new contract.
 - **O-2 — Parked drafts D01a-D05** (X, kicker, protection, fight, tap): stay isolated under C7 until the manifest declares the exact capability. No manifest declares variable amounts, so D01a/D01b stay parked specifically.
 - **O-4 — Untested:** `fetch_oracle.py` on Windows/macOS (stdlib only, Python 3.10+).
@@ -37,5 +34,5 @@ Pre-push: `bash tools/prepush.sh`, then push the slice branch and open a PR (nee
 
 - **O-28 — Side job left over** (report `2026-12-12-d40992e` §7): selector for a land or artifact subtype is `subtypes` alone (declared deviation); the 0.3.37 checker gets stuck on Chromatic Star's `ManaChoiceRequest` (engine finding for relay); "Activate only if/during/as an instant", spend restrictions, three or more mana symbols and granted mana abilities stay unread or refused by name.
 
-## Next
+## Next <!-- budget 1500 -->
 Wait for the review (the review thread merges once approved and CI is green). Then batch 3's compiler half (lands and entering; re-pin 0.3.38) per `notes/card-push-plan.md` in mtg-reviewer, after the batch 3 engine merge; the O-1 findings and the Chromatic Star finding (O-28) go to its engine half. No Play re-pin until the user asks.
