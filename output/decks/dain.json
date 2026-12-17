@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.37",
-  "dsl": "0.26",
+  "engine": "0.3.38",
+  "dsl": "0.27",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -166,9 +166,7 @@
     {
       "name": "Dwalin, Weaponmaster",
       "count": 1,
-      "status": "compiler_unsupported",
-      "blocker": "Parameter",
-      "refusal": "Parameter"
+      "status": "supported"
     },
     {
       "name": "Dwarven Mauler",
@@ -222,9 +220,7 @@
     {
       "name": "Fíli and Kíli, Joyous",
       "count": 1,
-      "status": "residue",
-      "blocker": "Spend this mana only to cast Dwarf, Equipment, and Saga spells.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Fíli the Pathfinder",
@@ -236,9 +232,7 @@
     {
       "name": "Furycalm Snarl",
       "count": 1,
-      "status": "residue",
-      "blocker": "As this land enters, you may reveal a Mountain or Plains card from your hand.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Genji Glove",
@@ -333,9 +327,7 @@
     {
       "name": "Masterwork of Ingenuity",
       "count": 1,
-      "status": "residue",
-      "blocker": "You may have this Equipment enter as a copy of any Equipment on the battlefield.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Mithril Coat",
@@ -371,9 +363,7 @@
     {
       "name": "Path of Mettle // Metzali, Tower of Triumph",
       "count": 1,
-      "status": "residue",
-      "blocker": "layout 'transform' not implemented (multi-face card)",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Plains",
@@ -398,9 +388,7 @@
     {
       "name": "Rugged Prairie",
       "count": 1,
-      "status": "residue",
-      "blocker": "{R/W}, {T}: Add {R}{R}, {R}{W}, or {W}{W}.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Shadowspear",
@@ -412,9 +400,7 @@
     {
       "name": "Spectator Seating",
       "count": 1,
-      "status": "residue",
-      "blocker": "This land enters tapped unless you have two or more opponents.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Sram, Senior Edificer",
@@ -431,9 +417,7 @@
     {
       "name": "Sunbillow Verge",
       "count": 1,
-      "status": "residue",
-      "blocker": "Activate only if you control a Mountain or a Plains.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Sword of Vengeance",
@@ -1016,6 +1000,61 @@
       ]
     },
     {
+      "id": "dwalin_weaponmaster",
+      "oracleId": "cee583b7-7cc3-40ea-a227-b760839ec291",
+      "name": "Dwalin, Weaponmaster",
+      "manaCost": "{1}{R/W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Warrior"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "power": 2,
+      "toughness": 1,
+      "text": "First strike\nWhenever Dwalin enters or attacks, put a hone counter on each Equipment you control. (Each hone counter on an Equipment grants +1/+0 to equipped creature.)",
+      "keywords": [
+        "first_strike"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            },
+            "orOn": [
+              "attacks"
+            ]
+          },
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "hone",
+              "count": 1,
+              "target": {
+                "of": "permanent",
+                "controller": "you",
+                "subtypes": [
+                  "Equipment"
+                ],
+                "mode": "each"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "dwarven_mauler",
       "oracleId": "70538676-2ffb-4cad-827e-b55e81088678",
       "name": "Dwarven Mauler",
@@ -1411,6 +1450,119 @@
       ]
     },
     {
+      "id": "fili_and_kili_joyous",
+      "oracleId": "392f6cd3-3895-42b3-8bb9-6b0c6a689a29",
+      "name": "Fíli and Kíli, Joyous",
+      "manaCost": "{2}{R}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Bard"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "Haste\n{T}: Add {R}{R}. Spend this mana only to cast Dwarf, Equipment, and Saga spells.",
+      "keywords": [
+        "haste"
+      ],
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "R",
+              "amount": 2,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "spendOnly": {
+                "cast": {
+                  "of": "spell",
+                  "anySubtypes": [
+                    "Dwarf",
+                    "Equipment",
+                    "Saga"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "furycalm_snarl",
+      "oracleId": "651dea9c-2375-4e44-8e65-ba8e40f0c0ef",
+      "name": "Furycalm Snarl",
+      "types": [
+        "Land"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "text": "As this land enters, you may reveal a Mountain or Plains card from your hand. If you don't, this land enters tapped.\n{T}: Add {R} or {W}.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterTapped"
+          },
+          "duration": "indefinite",
+          "optionalCost": {
+            "kind": "reveal",
+            "from": "hand",
+            "card": {
+              "anySubtypes": [
+                "Mountain",
+                "Plains"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "R",
+              "orColors": [
+                "W"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "gimli_of_the_glittering_caves",
       "oracleId": "f6747295-d21d-40d7-bc70-baa4a37ae668",
       "name": "Gimli of the Glittering Caves",
@@ -1658,6 +1810,39 @@
       ]
     },
     {
+      "id": "masterwork_of_ingenuity",
+      "oracleId": "35d458fb-dfdb-41e4-92e3-f0fd392e1c69",
+      "name": "Masterwork of Ingenuity",
+      "manaCost": "{1}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "You may have this Equipment enter as a copy of any Equipment on the battlefield.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterAsCopy",
+            "of": {
+              "of": "permanent",
+              "subtypes": [
+                "Equipment"
+              ]
+            },
+            "optional": true
+          },
+          "duration": "indefinite"
+        }
+      ]
+    },
+    {
       "id": "mithril_coat",
       "oracleId": "3dc364f3-3094-4660-80ca-9418588c7fde",
       "name": "Mithril Coat",
@@ -1742,6 +1927,169 @@
       ],
       "colorIdentity": [
         "R"
+      ]
+    },
+    {
+      "id": "path_of_mettle",
+      "oracleId": "db9ea3f9-c723-422f-98cc-a3ef7ca2c290",
+      "name": "Path of Mettle",
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "layout": "dfc",
+      "faces": [
+        {
+          "name": "Path of Mettle",
+          "manaCost": "{R}{W}",
+          "supertypes": [
+            "Legendary"
+          ],
+          "types": [
+            "Enchantment"
+          ],
+          "abilities": [
+            {
+              "kind": "triggered",
+              "trigger": {
+                "on": "entersBattlefield",
+                "source": {
+                  "self": true
+                }
+              },
+              "effects": [
+                {
+                  "node": "damage",
+                  "amount": 1,
+                  "target": {
+                    "of": "permanent",
+                    "types": [
+                      "Creature"
+                    ],
+                    "mode": "each",
+                    "notKeywords": [
+                      "first_strike",
+                      "double_strike",
+                      "vigilance",
+                      "haste"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "triggered",
+              "trigger": {
+                "on": "attacks",
+                "source": {
+                  "of": "permanent",
+                  "types": [
+                    "Creature"
+                  ],
+                  "controller": "you",
+                  "anyKeywords": [
+                    "first_strike",
+                    "double_strike",
+                    "vigilance",
+                    "haste"
+                  ]
+                },
+                "atLeast": 2
+              },
+              "effects": [
+                {
+                  "node": "transform",
+                  "target": {
+                    "self": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Metzali, Tower of Triumph",
+          "supertypes": [
+            "Legendary"
+          ],
+          "types": [
+            "Land"
+          ],
+          "abilities": [
+            {
+              "kind": "activated",
+              "costs": [
+                {
+                  "cost": "tap"
+                }
+              ],
+              "effects": [
+                {
+                  "node": "addMana",
+                  "color": "W",
+                  "orColors": [
+                    "U",
+                    "B",
+                    "R",
+                    "G"
+                  ],
+                  "target": {
+                    "controller": "you",
+                    "of": "player"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "activated",
+              "costs": [
+                {
+                  "cost": "mana",
+                  "amount": "{1}{R}"
+                },
+                {
+                  "cost": "tap"
+                }
+              ],
+              "effects": [
+                {
+                  "node": "damage",
+                  "target": {
+                    "controller": "opponent",
+                    "mode": "each",
+                    "of": "player"
+                  },
+                  "amount": 2
+                }
+              ]
+            },
+            {
+              "kind": "activated",
+              "costs": [
+                {
+                  "cost": "mana",
+                  "amount": "{2}{W}"
+                },
+                {
+                  "cost": "tap"
+                }
+              ],
+              "effects": [
+                {
+                  "node": "destroy",
+                  "target": {
+                    "of": "permanent",
+                    "types": [
+                      "Creature"
+                    ],
+                    "mode": "random",
+                    "attackedThisTurn": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -1876,6 +2224,126 @@
       ]
     },
     {
+      "id": "rugged_prairie",
+      "oracleId": "8e7641e1-e814-4d5a-9cb3-71ad2f4ceee8",
+      "name": "Rugged Prairie",
+      "types": [
+        "Land"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "text": "{T}: Add {C}.\n{R/W}, {T}: Add {R}{R}, {R}{W}, or {W}{W}.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "C",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{R/W}"
+            },
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "combinations": [
+                [
+                  "R",
+                  "R"
+                ],
+                [
+                  "R",
+                  "W"
+                ],
+                [
+                  "W",
+                  "W"
+                ]
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectator_seating",
+      "oracleId": "cf6d10ed-85c3-48f2-8ba0-2960e03b408b",
+      "name": "Spectator Seating",
+      "types": [
+        "Land"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {R} or {W}.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterTapped"
+          },
+          "duration": "indefinite",
+          "unless": {
+            "condition": "opponents",
+            "atLeast": 2
+          }
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "R",
+              "orColors": [
+                "W"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "sram_senior_edificer",
       "oracleId": "7e00b0cd-d212-4604-ba07-da21f4fe00b0",
       "name": "Sram, Senior Edificer",
@@ -1921,6 +2389,69 @@
               "count": 1
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "sunbillow_verge",
+      "oracleId": "a202276b-1f1b-4277-95ee-26877a204f5e",
+      "name": "Sunbillow Verge",
+      "types": [
+        "Land"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "text": "{T}: Add {W}.\n{T}: Add {R}. Activate only if you control a Mountain or a Plains.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "W",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "R",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "activateIf": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "anySubtypes": [
+                "Mountain",
+                "Plains"
+              ]
+            }
+          }
         }
       ]
     },

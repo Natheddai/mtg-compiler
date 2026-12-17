@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, dice, events, grants, mana_timing, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -814,6 +814,93 @@ PATTERNS: list[dict] = [
         "samples": ["Gruul Turf", "Fíli and Kíli, Joyous (the host line)", "Rakdos Carnarium"],
         "since": "0.26",
     },
+    # Card batch 3 (engine 0.3.38, DSL 0.27; grammar in `batch3.py`). Each is read only after every older reader leaves a
+    # sentence unread (`batch3.read`, called last by `_read_sentence`), so every older output is unchanged.
+    {
+        "id": "P078_enters_unless_opponents",
+        "description": "~/This <type> enters tapped unless you have <N> or more opponents. -> replacement"
+                       " entersBattlefield/self/enterTapped, unless opponents atLeast N (DSL 0.27; `batch3.py`).",
+        "regex": batch3.OPPONENTS_REGEX,
+        "kind": "replacement",
+        "samples": ["Spectator Seating", "Spire Garden"],
+        "since": "0.27",
+    },
+    {
+        "id": "P079_reveal_or_tapped",
+        "description": "As ~ enters, you may reveal a|an <noun>[ or <noun>] card from your hand. If you don't, ~ enters"
+                       " tapped. (joined by `batch3.join`) -> enterTapped with optionalCost reveal from hand, card"
+                       " subtypes / anySubtypes / types / anyTypes (DSL 0.27).",
+        "regex": batch3.REVEAL_REGEX,
+        "kind": "replacement",
+        "samples": ["Furycalm Snarl", "Game Trail"],
+        "since": "0.27",
+    },
+    {
+        "id": "P080_others_enter_tapped",
+        "description": "<plural noun phrase> enter tapped. -> replacement scope other, affected the noun phrase,"
+                       " enterTapped (`otherScopeNodes`, `affectedFields`; DSL 0.27).",
+        "regex": batch3.OTHER_REGEX,
+        "kind": "replacement",
+        "samples": ["Authority of the Consuls", "Blind Obedience (its first sentence)"],
+        "since": "0.27",
+    },
+    {
+        "id": "P081_enter_as_copy",
+        "description": "[You may have ]~ enter as a copy of any|a|an <noun phrase> on the battlefield. -> enterAsCopy `of`"
+                       " (`copySourceFields`), `optional` with 'You may have' (DSL 0.27).",
+        "regex": batch3.COPY_REGEX,
+        "kind": "replacement",
+        "samples": ["Masterwork of Ingenuity", "Clone"],
+        "since": "0.27",
+    },
+    {
+        "id": "P082_choose_as_enters",
+        "description": "As ~ enters, choose a creature type|a color. -> instead choose (`chooseKinds`); 'this token' is"
+                       " refused by name (`token_entry_choice`, engine O-47) (DSL 0.27).",
+        "regex": batch3.CHOOSE_REGEX,
+        "kind": "replacement",
+        "samples": ["Urza's Incubator", "Patchwork Banner"],
+        "since": "0.27",
+    },
+    {
+        "id": "P083_chosen_cost_modifier",
+        "description": "<P053 sentence> with 'of the chosen type|color' -> P053's costModifier with affected"
+                       " subtypes|colors [{chosen: creatureType|color}] (`selector.chosen`, position costAffected; DSL"
+                       " 0.27).",
+        "regex": batch3.CHOSEN_REGEX,
+        "kind": "static",
+        "samples": ["Urza's Incubator"],
+        "since": "0.27",
+    },
+    {
+        "id": "P084_mana_could_produce",
+        "description": "<costs>: Add one mana of any color that <noun phrase> could produce. -> addMana couldProduce"
+                       " (106.7; DSL 0.27). Only 'any color' ('any type' adds colorless, not read).",
+        "regex": batch3.COULD_REGEX,
+        "kind": "activated",
+        "samples": ["Exotic Orchard", "Fellwar Stone"],
+        "since": "0.27",
+    },
+    {
+        "id": "P085_mana_combinations",
+        "description": "<costs>: Add {A}{B}, {C}{D}, or {E}{F}. -> addMana combinations; costs may hold hybrid mana"
+                       " (`manaPatternHybrid`; DSL 0.27).",
+        "regex": batch3.COMBOS_REGEX,
+        "kind": "activated",
+        "samples": ["Rugged Prairie", "Fire-Lit Thicket"],
+        "since": "0.27",
+    },
+    {
+        "id": "P086_each_random_transform",
+        "description": "damage to each <selector> in a trigger (`eachTarget`, keyword fields), 'Whenever you attack with"
+                       " at least N ..., transform ~' (trigger atLeast, transform self), '<costs>: ~ deals N damage to"
+                       " each opponent', '<costs>: Choose a <noun> at random ... Destroy that <noun>.' (`randomTarget`)"
+                       " (DSL 0.27). The attack and random wordings fit one deck card (Path of Mettle // Metzali).",
+        "regex": batch3.EACH_REGEX,
+        "kind": "mixed",
+        "samples": ["Path of Mettle // Metzali, Tower of Triumph"],
+        "since": "0.27",
+    },
 ]
 
 # Card batch 1 (engine 0.3.36, DSL 0.25): pattern id -> builder in `grants.py`.
@@ -1579,6 +1666,9 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
     if pid in mana_timing.IDS:
         read = mana_timing.read(sentence, dsl, parse_activation_costs)
         return {} if read is None or read[0] != pid else read[1]
+    if pid in batch3.IDS:
+        read = batch3.read(sentence, dsl, parse_activation_costs)
+        return {} if read is None or read[0] != pid else read[1]
     if pid in GRANT_BUILDERS:
         man = events._manifest()
         fn = GRANT_BUILDERS[pid]
@@ -1722,6 +1812,10 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
             return alt
         # The compiler-only side job (DSL 0.26, `mana_timing.py`): also only what no older pattern read.
         alt = mana_timing.read(s, dsl, parse_activation_costs)
+        if alt is not None:
+            return alt
+        # Card batch 3 (DSL 0.27, `batch3.py`): also only what no older reader read.
+        alt = batch3.read(s, dsl, parse_activation_costs)
         if alt is not None:
             return alt
     if pat is None:
@@ -2096,6 +2190,17 @@ def _bind_activation_restriction(marked: list[tuple[str, bool]], dsl: str) \
                     host_ability = abilities[0]
             continue
         fields = mana_timing.restriction_fields(sentence)
+        if fields is None and host is not None and host_ability is not None and not match_missing(sentence, dsl):
+            # Card batch 3 (DSL 0.27): "Activate only if ...", "Spend this mana only ...", a spend rider (`batch3.py`).
+            so_far = hosts[marked[host][0]][index] or {}
+            extra = batch3.follow(sentence, {**host_ability, **so_far}, dsl)
+            if isinstance(extra, Refused):
+                refusals.append({"construct": extra.construct, "oraclePhrase": sentence.strip(),
+                                 "proposedNodeShape": {"note": extra.reason}})
+            elif extra is not None:
+                hosts[marked[host][0]][index] = {**so_far, **extra}
+                consumed.add(i)
+            continue
         if host is None or host_ability is None or fields is None or match_missing(sentence, dsl):
             continue
         so_far = hosts[marked[host][0]][index] or {}
@@ -2125,6 +2230,7 @@ def parse_text(
     marked = mark_after_activated(oracle_text)
     if dsl_at_least(dsl, "0.25"):
         marked = grants.join_attach_then_grant(marked)     # P071: the attach trigger and its "That creature gains"
+    marked = batch3.join(marked, dsl)                      # P079 / P086: two-sentence wordings read as one (0.27)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)

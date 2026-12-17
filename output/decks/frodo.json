@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.37",
-  "dsl": "0.26",
+  "engine": "0.3.38",
+  "dsl": "0.27",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -34,9 +34,7 @@
     {
       "name": "Authority of the Consuls",
       "count": 1,
-      "status": "residue",
-      "blocker": "Creatures your opponents control enter tapped.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Banishing Light",
@@ -548,6 +546,62 @@
                 "of": "player"
               },
               "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "authority_of_the_consuls",
+      "oracleId": "55f3c721-e13a-406e-bc8e-d6cdc91ac477",
+      "name": "Authority of the Consuls",
+      "manaCost": "{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Creatures your opponents control enter tapped.\nWhenever a creature an opponent controls enters, you gain 1 life.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "other",
+            "affected": {
+              "of": "permanent",
+              "controller": "opponent",
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "instead": {
+            "node": "enterTapped"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "opponent",
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "gainLife",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": 1
             }
           ]
         }

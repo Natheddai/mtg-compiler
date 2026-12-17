@@ -392,7 +392,7 @@
     "delver-001": {
       "card": null,
       "residue": [
-        "layout 'transform' not implemented (multi-face card)"
+        "At the beginning of your upkeep, look at the top card of your library."
       ]
     },
     "divination-test-001": {
@@ -2965,6 +2965,6 @@
       "residue": []
     }
   },
-  "dsl": "0.26",
-  "engine": "0.3.37"
+  "dsl": "0.27",
+  "engine": "0.3.38"
 }

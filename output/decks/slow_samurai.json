@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.37",
-  "dsl": "0.26",
+  "engine": "0.3.38",
+  "dsl": "0.27",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -16,14 +16,14 @@
       "name": "Banner of Kinship",
       "count": 1,
       "status": "residue",
-      "blocker": "As this artifact enters, choose a creature type.",
+      "blocker": "This artifact enters with a fellowship counter on it for each creature you control of the chosen type.",
       "refusal": null
     },
     {
       "name": "Door of Destinies",
       "count": 1,
       "status": "residue",
-      "blocker": "As this artifact enters, choose a creature type.",
+      "blocker": "Whenever you cast a spell of the chosen type, put a charge counter on this artifact.",
       "refusal": null
     },
     {
@@ -129,7 +129,7 @@
       "name": "Chronicle of Victory",
       "count": 1,
       "status": "residue",
-      "blocker": "As ~ enters, choose a creature type.",
+      "blocker": "Creatures you control of the chosen type get +2/+2 and have first strike and trample.",
       "refusal": null
     },
     {
@@ -169,7 +169,7 @@
       "name": "Vanquisher's Banner",
       "count": 1,
       "status": "residue",
-      "blocker": "As this artifact enters, choose a creature type.",
+      "blocker": "Creatures you control of the chosen type get +1/+1.",
       "refusal": null
     },
     {
@@ -216,15 +216,13 @@
     {
       "name": "Temple of the False God",
       "count": 1,
-      "status": "residue",
-      "blocker": "Activate only if you control five or more lands.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Three Tree City",
       "count": 1,
       "status": "residue",
-      "blocker": "As ~ enters, choose a creature type.",
+      "blocker": "{2}, {T}: Choose a color.",
       "refusal": null
     },
     {
@@ -322,14 +320,14 @@
       "name": "Gathering Stone",
       "count": 1,
       "status": "residue",
-      "blocker": "As this artifact enters, choose a creature type.",
+      "blocker": "When this artifact enters and at the beginning of your upkeep, look at the top card of your library.",
       "refusal": null
     },
     {
       "name": "Herald's Horn",
       "count": 1,
       "status": "residue",
-      "blocker": "As this artifact enters, choose a creature type.",
+      "blocker": "At the beginning of your upkeep, look at the top card of your library.",
       "refusal": null
     },
     {
@@ -364,9 +362,7 @@
     {
       "name": "Urza's Incubator",
       "count": 1,
-      "status": "residue",
-      "blocker": "As this artifact enters, choose a creature type.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Ironsoul Enforcer",
@@ -1100,6 +1096,46 @@
       ]
     },
     {
+      "id": "temple_of_the_false_god",
+      "oracleId": "cfdd5dc6-593e-495a-8cfe-3a56b3c4c7df",
+      "name": "Temple of the False God",
+      "types": [
+        "Land"
+      ],
+      "text": "{T}: Add {C}{C}. Activate only if you control five or more lands.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "C",
+              "amount": 2,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "activateIf": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "types": [
+                "Land"
+              ]
+            },
+            "atLeast": 5
+          }
+        }
+      ]
+    },
+    {
       "id": "akroma_s_memorial",
       "oracleId": "967e8b3f-8266-4d9a-a38b-d0e10184e1e4",
       "name": "Akroma's Memorial",
@@ -1610,6 +1646,49 @@
             }
           ],
           "zone": "hand"
+        }
+      ]
+    },
+    {
+      "id": "urza_s_incubator",
+      "oracleId": "b380c04b-0bce-4328-8f0a-1425e48bee72",
+      "name": "Urza's Incubator",
+      "manaCost": "{3}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "As this artifact enters, choose a creature type.\nCreature spells of the chosen type cost {2} less to cast.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "creatureType"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "costModifier",
+          "appliesTo": "spell",
+          "direction": "reduce",
+          "amount": {
+            "mana": "{2}"
+          },
+          "affected": {
+            "of": "spell",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          }
         }
       ]
     }

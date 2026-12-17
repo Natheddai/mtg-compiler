@@ -478,6 +478,52 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "{T}: Add {R}{R} for each Mountain you control.",
         "Add {R}{R}.",
     ],
+    "P078_enters_unless_opponents": [
+        "This land enters tapped unless you control two or more other lands.",
+        "This land enters tapped.",
+        "This land enters tapped unless an opponent controls two or more lands.",
+    ],
+    "P079_reveal_or_tapped": [
+        "As this land enters, you may pay 2 life. If you don't, it enters tapped.",
+        "As this land enters, you may reveal a Forest card from your hand.",
+        "You may reveal a Forest card from your hand.",
+    ],
+    "P080_others_enter_tapped": [
+        "This land enters tapped.",
+        "Creatures your opponents control enter the battlefield with a -1/-1 counter on them.",
+        "Creatures your opponents control can't attack.",
+    ],
+    "P081_enter_as_copy": [
+        "Create a token that's a copy of target creature.",
+        "Target creature becomes a copy of another target creature.",
+        "This creature enters with a +1/+1 counter on it.",
+    ],
+    "P082_choose_as_enters": [
+        "As this artifact enters, choose a card name.",
+        "As this creature enters, choose an opponent.",
+        "Choose a color.",
+    ],
+    "P083_chosen_cost_modifier": [
+        "Creatures you control of the chosen type get +1/+1.",
+        "Creature spells you cast cost {1} less to cast.",
+        "Spells of the chosen color can't be countered.",
+    ],
+    "P084_mana_could_produce": [
+        "{T}: Add one mana of any color.",
+        "{T}: Add one mana of any type that a land you control could produce.",
+        "{T}: Add one mana of any color in your commander's color identity.",
+    ],
+    "P085_mana_combinations": [
+        "{T}: Add {R} or {G}.",
+        "{T}: Add {R}{G}.",
+        "{T}: Add one mana of any color.",
+    ],
+    "P086_each_random_transform": [
+        "When this creature enters, it deals 2 damage to any target.",
+        "Destroy target creature an opponent controls at random.",
+        "Whenever this creature attacks, transform it.",
+        "{T}: This creature deals 1 damage to target opponent.",
+    ],
 }
 
 

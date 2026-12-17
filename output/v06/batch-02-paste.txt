@@ -51,7 +51,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.37.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.38.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -114,7 +114,7 @@ Damage `source` (0.26):
 ### Effect nodes and their slots
 
 - `addCounters`: `count`: whole number >= 1; `ifYouDid` (optional): bool; `kind`: one of `p1p1`, `hone`; `optional` (optional): bool; `target`: a target word (see Target words)
-- `addMana`: `amount` (optional): whole number; `color`: one of `B`, `C`, `G`, `R`, `U`, `W`; `ifYouDid` (optional): bool; `optional` (optional): bool; `orColors` (optional): list of `B`, `C`, `G`, `R`, `U`, `W`; `target`: a target word (see Target words)
+- `addMana`: `amount` (optional): whole number; `color`: one of `B`, `C`, `G`, `R`, `U`, `W`; `combinations` (optional): colorCombos; `couldProduce` (optional): a target word (see Target words); `ifYouDid` (optional): bool; `optional` (optional): bool; `orColors` (optional): list of `B`, `C`, `G`, `R`, `U`, `W`; `rider` (optional): object; `spendOnly` (optional): object; `target`: a target word (see Target words)
 - `addManaIdentity`: `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `attach`: `attachment`: a target word (see Target words); `ifYouDid` (optional): bool; `optional` (optional): bool; `to`: a target word (see Target words)
 - `copyPermanent`: `except` (optional): object; `ifYouDid` (optional): bool; `optional` (optional): bool; `plusCounters` (optional): object; `target`: a target word (see Target words)
@@ -135,6 +135,7 @@ Damage `source` (0.26):
 - `sacrifice`: `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `search`: `anyNumber` (optional): bool; `count` (optional): whole number; `destination` (optional): one of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `destinations` (optional): list of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `filter`: a target word (see Target words); `ifYouDid` (optional): bool; `library` (optional): one of `you`; `optional` (optional): bool; `reveal` (optional): bool; `shuffle`: one of `after`, `beforePlacing`, `none`; `upTo` (optional): bool
 - `tap`: `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
+- `transform`: `ifYouDid` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 
 ### Instants and sorceries (`spell`)
 
@@ -178,7 +179,7 @@ Exactly 1 effect. Allowed (node, target word):
 - `addMana`: `you`
 - `attach`: `self`
 - `createToken`: `you`
-- `damage`: `eachOpponent`, `eachPlayer`, `self`, `triggerPlayer`, `you`
+- `damage`: `eachOpponent`, `eachPlayer`, `self`, `targetAny`, `targetCreature`, `triggerPlayer`, `you`
 - `destroy`: `triggerObject`
 - `draw`: `you`
 - `gainLife`: `you`
@@ -187,6 +188,7 @@ Exactly 1 effect. Allowed (node, target word):
 - `pump`: `self`, `triggerObject`
 - `rollDice`: `you`
 - `sacrifice`: `self`
+- `transform`: `self`
 
 **Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `attacks`, `becomesBlocked`, `becomesTapped`, `becomesTarget`, `blocks`, `castSpell`, `dealsDamage`, `dies`, `entersBattlefield`, `isDealtDamage`, `leavesBattlefield`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
 
@@ -232,6 +234,7 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `addManaIdentity`: `you`
 - `attach`: `targetCreatureYouControl`
 - `damage`: `eachOpponent`, `eachPlayer`, `targetAny`, `targetCreature`, `targetOpponent`, `targetPlayer`, `you`
+- `destroy`: `targetCreature`
 - `draw`: `you`
 - `gainControl`: `targetCreature`
 - `gainLife`: `you`

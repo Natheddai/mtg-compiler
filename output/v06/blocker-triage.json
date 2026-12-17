@@ -1,38 +1,7 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 180,
+  "cardsNotFullySupported": 165,
   "engineGaps": [
-    {
-      "cardsBlocked": [
-        "Authority of the Consuls",
-        "Banner of Kinship",
-        "Furycalm Snarl",
-        "Game Trail",
-        "Leonardo, Sewer Samurai",
-        "Masterwork of Ingenuity",
-        "Spectator Seating",
-        "Spire Garden"
-      ],
-      "cardsUnblocked": [
-        "Authority of the Consuls",
-        "Furycalm Snarl",
-        "Game Trail",
-        "Masterwork of Ingenuity",
-        "Spectator Seating",
-        "Spire Garden"
-      ],
-      "id": "entry-other",
-      "proposedNodeShape": {
-        "replaces": {
-          "affected": "<selector>",
-          "event": "entersBattlefield"
-        },
-        "unless": {
-          "condition": "reveal|opponents"
-        }
-      },
-      "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
-    },
     {
       "cardsBlocked": [
         "Cadric, Soul Kindler",
@@ -182,116 +151,6 @@
         ]
       },
       "title": "additional or alternative casting costs"
-    },
-    {
-      "cardsBlocked": [
-        "Arena of Glory",
-        "Carnelian Orb of Dragonkind",
-        "Crucible of the Spirit Dragon",
-        "Exotic Orchard",
-        "Fíli and Kíli, Joyous",
-        "Haven of the Spirit Dragon",
-        "Klauth, Unrivaled Ancient",
-        "Path of Ancestry",
-        "Savage Ventmaw"
-      ],
-      "cardsUnblocked": [
-        "Exotic Orchard",
-        "Fíli and Kíli, Joyous"
-      ],
-      "id": "mana-restricted",
-      "proposedNodeShape": {
-        "node": "addMana",
-        "persists": true,
-        "restriction": "<selector>"
-      },
-      "title": "mana with spend restrictions, riders, retention or foreign color sources"
-    },
-    {
-      "cardsBlocked": [
-        "Desert",
-        "Inventors' Fair",
-        "Sunbillow Verge",
-        "Temple of the False God"
-      ],
-      "cardsUnblocked": [
-        "Sunbillow Verge",
-        "Temple of the False God"
-      ],
-      "id": "activate-if-any",
-      "proposedNodeShape": {
-        "activateIf": {
-          "condition": "any",
-          "of": []
-        }
-      },
-      "title": "activateIf beyond controls-a-named-definition (count, type or subtype filters, any) and combat-step timing"
-    },
-    {
-      "cardsBlocked": [
-        "Duergar Mine-Captain",
-        "Dwalin, Weaponmaster",
-        "Norn's Annex",
-        "Rugged Prairie"
-      ],
-      "cardsUnblocked": [
-        "Dwalin, Weaponmaster",
-        "Rugged Prairie"
-      ],
-      "id": "hybrid-mana",
-      "proposedNodeShape": {
-        "manaPattern": "allow {R/W} {W/P}"
-      },
-      "title": "hybrid and Phyrexian mana symbols"
-    },
-    {
-      "cardsBlocked": [
-        "Lorehold Archivist // Restore Relic",
-        "Path of Mettle // Metzali, Tower of Triumph"
-      ],
-      "cardsUnblocked": [
-        "Lorehold Archivist // Restore Relic",
-        "Path of Mettle // Metzali, Tower of Triumph"
-      ],
-      "id": "multi-face",
-      "proposedNodeShape": {
-        "layouts": [
-          "transform",
-          "prepare"
-        ]
-      },
-      "title": "multi-face layouts"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Brave the Elements",
-        "Chronicle of Victory",
-        "Door of Destinies",
-        "Druid of Purification",
-        "Gathering Stone",
-        "Herald's Horn",
-        "Klauth's Will",
-        "Obelisk of Urd",
-        "Orcrist, Goblin-cleaver",
-        "Outpost Siege",
-        "Patchwork Banner",
-        "The Eternal Wanderer",
-        "Three Tree City",
-        "Urza's Incubator",
-        "Vanquisher's Banner",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [
-        "Urza's Incubator"
-      ],
-      "id": "choose-on-entry",
-      "proposedNodeShape": {
-        "asEnters": {
-          "choose": "creatureType|color|mode"
-        }
-      },
-      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
     },
     {
       "cardsBlocked": [
@@ -544,6 +403,22 @@
     },
     {
       "cardsBlocked": [
+        "Lorehold Archivist // Restore Relic"
+      ],
+      "cardsUnblocked": [
+        "Lorehold Archivist // Restore Relic"
+      ],
+      "id": "multi-face",
+      "proposedNodeShape": {
+        "layouts": [
+          "transform",
+          "prepare"
+        ]
+      },
+      "title": "multi-face layouts"
+    },
+    {
+      "cardsBlocked": [
         "Auron, Venerated Guardian",
         "Balin, Loremaster",
         "Banner of Kinship",
@@ -604,7 +479,6 @@
         "Oathkeeper, Takeno's Daisho",
         "Ori, Plate Stacker",
         "Ossification",
-        "Outpost Siege",
         "Scourge of Valkas",
         "Summon: Yojimbo",
         "Sword of Fire and Ice",
@@ -803,6 +677,34 @@
     },
     {
       "cardsBlocked": [
+        "Banner of Kinship",
+        "Brave the Elements",
+        "Chronicle of Victory",
+        "Door of Destinies",
+        "Druid of Purification",
+        "Gathering Stone",
+        "Herald's Horn",
+        "Klauth's Will",
+        "Obelisk of Urd",
+        "Orcrist, Goblin-cleaver",
+        "Outpost Siege",
+        "Patchwork Banner",
+        "The Eternal Wanderer",
+        "Three Tree City",
+        "Vanquisher's Banner",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "choose-on-entry",
+      "proposedNodeShape": {
+        "asEnters": {
+          "choose": "creatureType|color|mode"
+        }
+      },
+      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
+    },
+    {
+      "cardsBlocked": [
         "Argentum Armor",
         "Banishing Slash",
         "Beast Within",
@@ -897,10 +799,29 @@
     },
     {
       "cardsBlocked": [
+        "Barbarian Class",
+        "Chaos Dragon",
+        "Component Pouch",
+        "Strength-Testing Hammer",
+        "Sword of Hours",
+        "Underdark Rift",
+        "Vexing Puzzlebox",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "dice",
+      "proposedNodeShape": {
+        "node": "rollDie",
+        "results": [],
+        "sides": 20
+      },
+      "title": "die rolls and result tables"
+    },
+    {
+      "cardsBlocked": [
         "Arena of Glory",
         "Barbarian Class",
         "Cadric, Soul Kindler",
-        "Carnelian Orb of Dragonkind",
         "Dragon Tempest",
         "Dáin Ironfoot",
         "Helm of the Host",
@@ -919,26 +840,6 @@
         "kind": "triggered"
       },
       "title": "temporary keyword or pump granted by a trigger"
-    },
-    {
-      "cardsBlocked": [
-        "Barbarian Class",
-        "Chaos Dragon",
-        "Component Pouch",
-        "Strength-Testing Hammer",
-        "Sword of Hours",
-        "Underdark Rift",
-        "Vexing Puzzlebox",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "dice",
-      "proposedNodeShape": {
-        "node": "rollDie",
-        "results": [],
-        "sides": 20
-      },
-      "title": "die rolls and result tables"
     },
     {
       "cardsBlocked": [
@@ -1066,6 +967,23 @@
     },
     {
       "cardsBlocked": [
+        "Arena of Glory",
+        "Crucible of the Spirit Dragon",
+        "Klauth, Unrivaled Ancient",
+        "Path of Ancestry",
+        "Savage Ventmaw"
+      ],
+      "cardsUnblocked": [],
+      "id": "mana-restricted",
+      "proposedNodeShape": {
+        "node": "addMana",
+        "persists": true,
+        "restriction": "<selector>"
+      },
+      "title": "mana with spend restrictions, riders, retention or foreign color sources"
+    },
+    {
+      "cardsBlocked": [
         "Klauth's Will",
         "Outpost Siege",
         "Return to Nature",
@@ -1158,6 +1076,51 @@
         "node": "<effect>"
       },
       "title": "a condition on one effect of a resolving spell or ability ('then if you control ...', '... if it's a Samurai card')"
+    },
+    {
+      "cardsBlocked": [
+        "Desert",
+        "Inventors' Fair"
+      ],
+      "cardsUnblocked": [],
+      "id": "activate-if-any",
+      "proposedNodeShape": {
+        "activateIf": {
+          "condition": "any",
+          "of": []
+        }
+      },
+      "title": "activateIf beyond controls-a-named-definition (count, type or subtype filters, any) and combat-step timing"
+    },
+    {
+      "cardsBlocked": [
+        "Banner of Kinship",
+        "Leonardo, Sewer Samurai"
+      ],
+      "cardsUnblocked": [],
+      "id": "entry-other",
+      "proposedNodeShape": {
+        "replaces": {
+          "affected": "<selector>",
+          "event": "entersBattlefield"
+        },
+        "unless": {
+          "condition": "reveal|opponents"
+        }
+      },
+      "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
+    },
+    {
+      "cardsBlocked": [
+        "Duergar Mine-Captain",
+        "Norn's Annex"
+      ],
+      "cardsUnblocked": [],
+      "id": "hybrid-mana",
+      "proposedNodeShape": {
+        "manaPattern": "allow {R/W} {W/P}"
+      },
+      "title": "hybrid and Phyrexian mana symbols"
     },
     {
       "cardsBlocked": [
@@ -1379,7 +1342,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.37",
+  "engineVersion": "0.3.38",
   "groups": [
     {
       "capabilities": [
@@ -1494,28 +1457,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "activate only if you control N or more artifacts."
-    },
-    {
-      "capabilities": [
-        "activate-if-any"
-      ],
-      "cards": [
-        "Temple of the False God"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "activate only if you control N or more lands."
-    },
-    {
-      "capabilities": [
-        "activate-if-any"
-      ],
-      "cards": [
-        "Sunbillow Verge"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "activate only if you control a mountain or a plains."
     },
     {
       "capabilities": [
@@ -1643,26 +1584,6 @@
     },
     {
       "capabilities": [
-        "choose-on-entry"
-      ],
-      "cards": [
-        "Banner of Kinship",
-        "Chronicle of Victory",
-        "Door of Destinies",
-        "Gathering Stone",
-        "Herald's Horn",
-        "Obelisk of Urd",
-        "Patchwork Banner",
-        "Three Tree City",
-        "Urza's Incubator",
-        "Vanquisher's Banner"
-      ],
-      "class": "engine-gap",
-      "count": 10,
-      "phrase": "as ~ enters, choose a creature type."
-    },
-    {
-      "capabilities": [
         "choose-on-entry",
         "modal"
       ],
@@ -1672,28 +1593,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "as ~ enters, choose khans or dragons."
-    },
-    {
-      "capabilities": [
-        "entry-other"
-      ],
-      "cards": [
-        "Game Trail"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as ~ enters, you may reveal a mountain or forest card from your hand."
-    },
-    {
-      "capabilities": [
-        "entry-other"
-      ],
-      "cards": [
-        "Furycalm Snarl"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as ~ enters, you may reveal a mountain or plains card from your hand."
     },
     {
       "capabilities": [
@@ -1884,28 +1783,6 @@
     },
     {
       "capabilities": [
-        "choose-on-entry"
-      ],
-      "cards": [
-        "Urza's Incubator"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creature spells of the chosen type cost {M} less to cast."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry"
-      ],
-      "cards": [
-        "Herald's Horn"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creature spells you cast of the chosen type cost {M} less to cast."
-    },
-    {
-      "capabilities": [
         "rules-effects"
       ],
       "cards": [
@@ -2048,17 +1925,6 @@
     },
     {
       "capabilities": [
-        "entry-other"
-      ],
-      "cards": [
-        "Authority of the Consuls"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures your opponents control enter tapped."
-    },
-    {
-      "capabilities": [
         "destroy-nonCreature"
       ],
       "cards": [
@@ -2111,17 +1977,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "destroy up to one target artifact, enchantment, or tapped creature."
-    },
-    {
-      "capabilities": [
-        "trigger-targets"
-      ],
-      "cards": [
-        "Outpost Siege"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "dragons — whenever a creature you control leaves the battlefield, ~ deals N damage to any target."
     },
     {
       "capabilities": [
@@ -2555,18 +2410,6 @@
     },
     {
       "capabilities": [
-        "mana-restricted",
-        "trigger-grant"
-      ],
-      "cards": [
-        "Carnelian Orb of Dragonkind"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if that mana is spent on a dragon creature spell, it gains haste until end of turn."
-    },
-    {
-      "capabilities": [
         "effect-condition",
         "spell-continuous"
       ],
@@ -2723,18 +2566,6 @@
     },
     {
       "capabilities": [
-        "entry-other"
-      ],
-      "cards": [
-        "Furycalm Snarl",
-        "Game Trail"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "if you don't, ~ enters tapped."
-    },
-    {
-      "capabilities": [
         "storied",
         "variable-amounts"
       ],
@@ -2867,17 +2698,6 @@
     },
     {
       "capabilities": [
-        "multi-face"
-      ],
-      "cards": [
-        "Path of Mettle // Metzali, Tower of Triumph"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "layout 'transform' not implemented (multi-face card)"
-    },
-    {
-      "capabilities": [
         "token-in-trigger",
         "trigger-events"
       ],
@@ -2922,17 +2742,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "no more than one creature can attack ~ each combat."
-    },
-    {
-      "capabilities": [
-        "hybrid-mana"
-      ],
-      "cards": [
-        "Dwalin, Weaponmaster"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "no residue: compiler unsupported (Parameter)"
     },
     {
       "capabilities": [
@@ -3238,28 +3047,6 @@
     },
     {
       "capabilities": [
-        "choose-on-entry"
-      ],
-      "cards": [
-        "Gathering Stone"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "spells you cast of the chosen type cost {M} less to cast."
-    },
-    {
-      "capabilities": [
-        "mana-restricted"
-      ],
-      "cards": [
-        "Haven of the Spirit Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "spend this mana only to cast a dragon creature spell."
-    },
-    {
-      "capabilities": [
         "mana-restricted"
       ],
       "cards": [
@@ -3268,17 +3055,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "spend this mana only to cast dragon spells or activate abilities of dragons."
-    },
-    {
-      "capabilities": [
-        "mana-restricted"
-      ],
-      "cards": [
-        "Fíli and Kíli, Joyous"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "spend this mana only to cast dwarf, equipment, and saga spells."
     },
     {
       "capabilities": [
@@ -4577,17 +4353,6 @@
     },
     {
       "capabilities": [
-        "entry-other"
-      ],
-      "cards": [
-        "Masterwork of Ingenuity"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may have ~ enter as a copy of any equipment on the battlefield."
-    },
-    {
-      "capabilities": [
         "library-top"
       ],
       "cards": [
@@ -4688,17 +4453,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{H}, {Q}: attacking creatures get +N/+N until end of turn."
-    },
-    {
-      "capabilities": [
-        "hybrid-mana"
-      ],
-      "cards": [
-        "Rugged Prairie"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{H}, {T}: add {M}, {M}, or {M}."
     },
     {
       "capabilities": [
@@ -5010,17 +4764,6 @@
     },
     {
       "capabilities": [
-        "mana-restricted"
-      ],
-      "cards": [
-        "Exotic Orchard"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}: add one mana of any color that a land an opponent controls could produce."
-    },
-    {
-      "capabilities": [
         "dice"
       ],
       "cards": [
@@ -5108,18 +4851,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "~ deals x damage to each creature, where x is the number of creatures on the battlefield."
-    },
-    {
-      "capabilities": [
-        "entry-other"
-      ],
-      "cards": [
-        "Spectator Seating",
-        "Spire Garden"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "~ enters tapped unless you have N or more opponents."
     },
     {
       "capabilities": [
@@ -5213,11 +4944,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Authority of the Consuls",
-      "gap": "entry-other"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Blackblade Reforged",
       "gap": "static-counted"
     },
@@ -5238,11 +4964,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Dwalin, Weaponmaster",
-      "gap": "hybrid-mana"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Eerie Interlude",
       "gap": "zone-return"
     },
@@ -5250,26 +4971,6 @@
       "alsoNeedsCompilerWork": true,
       "card": "Eiganjo, Seat of the Empire",
       "gap": "damage-targets"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Exotic Orchard",
-      "gap": "mana-restricted"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Furycalm Snarl",
-      "gap": "entry-other"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Fíli and Kíli, Joyous",
-      "gap": "mana-restricted"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Game Trail",
-      "gap": "entry-other"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -5293,28 +4994,13 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Masterwork of Ingenuity",
-      "gap": "entry-other"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Opal-Eye, Konda's Yojimbo",
       "gap": "replacement-damage-rules"
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Path of Mettle // Metzali, Tower of Triumph",
-      "gap": "multi-face"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Reliquary Tower",
       "gap": "rules-effects"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Rugged Prairie",
-      "gap": "hybrid-mana"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -5335,26 +5021,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Silence",
       "gap": "rules-effects"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Spectator Seating",
-      "gap": "entry-other"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Spire Garden",
-      "gap": "entry-other"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Sunbillow Verge",
-      "gap": "activate-if-any"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Temple of the False God",
-      "gap": "activate-if-any"
     },
     {
       "alsoNeedsCompilerWork": true,
@@ -5380,11 +5046,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Tormenting Voice",
       "gap": "additional-cost"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Urza's Incubator",
-      "gap": "choose-on-entry"
     },
     {
       "alsoNeedsCompilerWork": false,
