@@ -1238,12 +1238,6 @@
   "activate only if you control N or more artifacts.": [
    "activate-if-any"
   ],
-  "activate only if you control N or more lands.": [
-   "activate-if-any"
-  ],
-  "activate only if you control a mountain or a plains.": [
-   "activate-if-any"
-  ],
   "add an amount of mana of that color equal to the number of creatures you control of the chosen type.": [
    "choose-on-entry",
    "variable-amounts"
@@ -1285,18 +1279,9 @@
    "planeswalker",
    "rules-effects"
   ],
-  "as ~ enters, choose a creature type.": [
-   "choose-on-entry"
-  ],
   "as ~ enters, choose khans or dragons.": [
    "choose-on-entry",
    "modal"
-  ],
-  "as ~ enters, you may reveal a mountain or forest card from your hand.": [
-   "entry-other"
-  ],
-  "as ~ enters, you may reveal a mountain or plains card from your hand.": [
-   "entry-other"
   ],
   "at the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary.": [
    "token-rich",
@@ -1354,12 +1339,6 @@
    "token-activated-or-spell",
    "variable-amounts"
   ],
-  "creature spells of the chosen type cost {M} less to cast.": [
-   "choose-on-entry"
-  ],
-  "creature spells you cast of the chosen type cost {M} less to cast.": [
-   "choose-on-entry"
-  ],
   "creature spells you control can't be countered.": [
    "rules-effects"
   ],
@@ -1404,9 +1383,6 @@
    "choose-on-entry",
    "static-subtype-or-filter"
   ],
-  "creatures your opponents control enter tapped.": [
-   "entry-other"
-  ],
   "destroy each permanent chosen this way.": [
    "destroy-nonCreature"
   ],
@@ -1421,9 +1397,6 @@
   ],
   "destroy up to one target artifact, enchantment, or tapped creature.": [
    "destroy-nonCreature"
-  ],
-  "dragons — whenever a creature you control leaves the battlefield, ~ deals N damage to any target.": [
-   "trigger-targets"
   ],
   "draw N cards and create N treasure tokens.": [
    "multi-effect",
@@ -1558,10 +1531,6 @@
    "attack-restrictions",
    "dice"
   ],
-  "if that mana is spent on a dragon creature spell, it gains haste until end of turn.": [
-   "mana-restricted",
-   "trigger-grant"
-  ],
   "if the gift was promised, permanents you control also gain indestructible until end of turn.": [
    "effect-condition",
    "spell-continuous"
@@ -1613,9 +1582,6 @@
    "library-top",
    "may-and-if-you-do"
   ],
-  "if you don't, ~ enters tapped.": [
-   "entry-other"
-  ],
   "if you have an enduring story, ~ deals x damage to each opponent.": [
    "storied",
    "variable-amounts"
@@ -1660,9 +1626,6 @@
   "layout 'prepare' not implemented (multi-face card)": [
    "multi-face"
   ],
-  "layout 'transform' not implemented (multi-face card)": [
-   "multi-face"
-  ],
   "magecraft — whenever you cast or copy an instant or sorcery spell, create a treasure token.": [
    "token-in-trigger",
    "trigger-events"
@@ -1677,9 +1640,6 @@
   "no more than one creature can attack ~ each combat.": [
    "attack-restrictions",
    "planeswalker"
-  ],
-  "no residue: compiler unsupported (Parameter)": [
-   "hybrid-mana"
   ],
   "nontoken creatures you control have riot.": [
    "keywords-new",
@@ -1773,16 +1733,7 @@
   "sneak {M}.": [
    "additional-cost"
   ],
-  "spells you cast of the chosen type cost {M} less to cast.": [
-   "choose-on-entry"
-  ],
-  "spend this mana only to cast a dragon creature spell.": [
-   "mana-restricted"
-  ],
   "spend this mana only to cast dragon spells or activate abilities of dragons.": [
-   "mana-restricted"
-  ],
-  "spend this mana only to cast dwarf, equipment, and saga spells.": [
    "mana-restricted"
   ],
   "spend this mana only to cast spells.": [
@@ -2215,9 +2166,6 @@
   "you may choose new targets for the copy.": [
    "rules-effects"
   ],
-  "you may have ~ enter as a copy of any equipment on the battlefield.": [
-   "entry-other"
-  ],
   "you may look at the top card of your library any time.": [
    "library-top"
   ],
@@ -2247,9 +2195,6 @@
   ],
   "{H}, {Q}: attacking creatures get +N/+N until end of turn.": [
    "activated-cost-kinds",
-   "hybrid-mana"
-  ],
-  "{H}, {T}: add {M}, {M}, or {M}.": [
    "hybrid-mana"
   ],
   "{M}, sacrifice a land: return this card from your graveyard to your hand.": [
@@ -2344,9 +2289,6 @@
    "activated-cost-kinds",
    "activated-other-effects"
   ],
-  "{T}: add one mana of any color that a land an opponent controls could produce.": [
-   "mana-restricted"
-  ],
   "{T}: roll a d20.": [
    "dice"
   ],
@@ -2372,9 +2314,6 @@
   "~ deals x damage to each creature, where x is the number of creatures on the battlefield.": [
    "damage-targets",
    "variable-amounts"
-  ],
-  "~ enters tapped unless you have N or more opponents.": [
-   "entry-other"
   ],
   "~ enters with a fellowship counter on it for each creature you control of the chosen type.": [
    "choose-on-entry",

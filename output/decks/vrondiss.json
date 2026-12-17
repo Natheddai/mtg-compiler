@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.37",
-  "dsl": "0.26",
+  "engine": "0.3.38",
+  "dsl": "0.27",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -54,9 +54,7 @@
     {
       "name": "Carnelian Orb of Dragonkind",
       "count": 1,
-      "status": "residue",
-      "blocker": "If that mana is spent on a Dragon creature spell, it gains haste until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Chain Reaction",
@@ -178,9 +176,7 @@
     {
       "name": "Exotic Orchard",
       "count": 1,
-      "status": "residue",
-      "blocker": "{T}: Add one mana of any color that a land an opponent controls could produce.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Explore",
@@ -197,9 +193,7 @@
     {
       "name": "Game Trail",
       "count": 1,
-      "status": "residue",
-      "blocker": "As this land enters, you may reveal a Mountain or Forest card from your hand.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Garruk's Uprising",
@@ -236,7 +230,7 @@
       "name": "Haven of the Spirit Dragon",
       "count": 1,
       "status": "residue",
-      "blocker": "Spend this mana only to cast a Dragon creature spell.",
+      "blocker": "{2}, {T}, Sacrifice this land: Return target Dragon creature card or Ugin planeswalker card from your graveyard to your hand.",
       "refusal": null
     },
     {
@@ -307,7 +301,7 @@
       "name": "Patchwork Banner",
       "count": 1,
       "status": "residue",
-      "blocker": "As this artifact enters, choose a creature type.",
+      "blocker": "Creatures you control of the chosen type get +1/+1.",
       "refusal": null
     },
     {
@@ -384,9 +378,7 @@
     {
       "name": "Spire Garden",
       "count": 1,
-      "status": "residue",
-      "blocker": "This land enters tapped unless you have two or more opponents.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Strength-Testing Hammer",
@@ -629,6 +621,53 @@
               "target": {
                 "of": "permanent",
                 "ref": "triggerObject"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carnelian_orb_of_dragonkind",
+      "oracleId": "651c967c-8f71-4eb5-b22f-545e55ea050e",
+      "name": "Carnelian Orb of Dragonkind",
+      "manaCost": "{2}{R}",
+      "types": [
+        "Artifact"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "{T}: Add {R}. If that mana is spent on a Dragon creature spell, it gains haste until end of turn.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "R",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "rider": {
+                "spentOn": {
+                  "of": "spell",
+                  "subtypes": [
+                    "Dragon"
+                  ],
+                  "types": [
+                    "Creature"
+                  ]
+                },
+                "grantKeyword": "haste",
+                "duration": "untilEndOfTurn"
               }
             }
           ]
@@ -984,6 +1023,41 @@
       ]
     },
     {
+      "id": "exotic_orchard",
+      "oracleId": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+      "name": "Exotic Orchard",
+      "types": [
+        "Land"
+      ],
+      "text": "{T}: Add one mana of any color that a land an opponent controls could produce.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "couldProduce": {
+                "of": "permanent",
+                "controller": "opponent",
+                "types": [
+                  "Land"
+                ]
+              },
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "forest",
       "oracleId": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
       "name": "Forest",
@@ -998,6 +1072,63 @@
       ],
       "colorIdentity": [
         "G"
+      ]
+    },
+    {
+      "id": "game_trail",
+      "oracleId": "00de57d2-7cb6-4337-9bc6-f6711e4dfabf",
+      "name": "Game Trail",
+      "types": [
+        "Land"
+      ],
+      "colorIdentity": [
+        "G",
+        "R"
+      ],
+      "text": "As this land enters, you may reveal a Mountain or Forest card from your hand. If you don't, this land enters tapped.\n{T}: Add {R} or {G}.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterTapped"
+          },
+          "duration": "indefinite",
+          "optionalCost": {
+            "kind": "reveal",
+            "from": "hand",
+            "card": {
+              "anySubtypes": [
+                "Mountain",
+                "Forest"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "R",
+              "orColors": [
+                "G"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -1400,6 +1531,57 @@
               "node": "addMana",
               "color": "C",
               "amount": 2,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spire_garden",
+      "oracleId": "45fe016e-1a09-410c-bbe3-4663ba06c5b7",
+      "name": "Spire Garden",
+      "types": [
+        "Land"
+      ],
+      "colorIdentity": [
+        "G",
+        "R"
+      ],
+      "text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {R} or {G}.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterTapped"
+          },
+          "duration": "indefinite",
+          "unless": {
+            "condition": "opponents",
+            "atLeast": 2
+          }
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "R",
+              "orColors": [
+                "G"
+              ],
               "target": {
                 "controller": "you",
                 "of": "player"

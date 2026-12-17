@@ -262,7 +262,8 @@ class ManifestOracle:
         self.details: list[str] = []
         self.last_word = None
         self.dsl = str(dsl)
-        self._card(card)
+        if not self._dfc(card):        # 0.3.38 (C# Check): a dfc card is judged face by face
+            self._card(card)
         if not self.bad:
             return Result(True, None, ())
         rank = {c: i for i, c in reversed(list(enumerate(self.ranks)))}
@@ -383,6 +384,11 @@ class ManifestOracle:
                 adv = _prop(self.V, "adventure")
                 if adv is not _MISSING and _str(adv, "layout") == lay and not self._in_version(adv):
                     self._bad("Unimplemented")
+                else:
+                    # 0.3.38: the dfc layout is implemented from the dfc spec's `since`.
+                    dfc = _prop(self.V, "dfc")
+                    if dfc is not _MISSING and _str(dfc, "layout") == lay and not self._in_version(dfc):
+                        self._bad("Unimplemented")
         # C# line 102: unknown card keys after layout. The C# requires cardFields;
         # here a manifest without it (before 0.3.3) skips the check.
         fields = _prop(self.V, "cardFields")
@@ -460,7 +466,8 @@ class ManifestOracle:
         cost = _prop(obj, "manaCost")
         if pattern is _MISSING or not isinstance(cost, str) or cost == "":
             return
-        if not re.search(pattern, cost):
+        # 0.3.38: a hybrid cost reads from `manaPatternHybrid`'s `since`; a symbol `_name_symbols` named is already its cause.
+        if not re.search(pattern, cost) and not self._hybrid_ok(cost) and not self._unknown_symbols(cost):
             self._bad("Parameter")
 
     def _adventure(self, c, types) -> None:
@@ -547,6 +554,7 @@ class ManifestOracle:
             self._replacement(a)
         if _flag(spec, "passthrough"):
             self._prevention(a)
+            self._entry_rules(a)     # 0.3.38 (C# EntryRules)
             return
         self._body(a, kind)
         if kind == "triggered":
@@ -638,9 +646,33 @@ class ManifestOracle:
         if replaces.get("scope") not in _get(table, "scopes"):
             self._reject("Unimplemented", f"replacement: scope {replaces.get('scope')!r} is not in "
                                           "entryReplacements.scopes")
+        scope = replaces.get("scope")
         for key in replaces:
-            if key not in ("event", "scope"):
+            if key not in ("event", "scope") and not (key == "affected" and scope == "other"):
                 self._reject("Unimplemented", f"replacement: entry replaces key {key!r} is not declared")
+        # 0.3.38 (DSL 0.27): the other scope names the entering permanents in `affected` (affectedFields, position
+        # entryAffected) and takes `otherScopeNodes` only.
+        if scope == "other":
+            self._entry_selector(replaces.get("affected"), _prop(table, "affectedFields"), "entryAffected", "affected")
+            osn = _prop(table, "otherScopeNodes")
+            if osn is not _MISSING and node not in osn:
+                self._reject("Unimplemented", f"replacement: node {node!r} is not in entryReplacements.otherScopeNodes")
+        if node == "enterAsCopy":
+            for key in instead:
+                if key not in ("node", "of", "optional"):
+                    self._reject("Structure", f"replacement: enterAsCopy key {key!r} is not declared")
+            if "optional" in instead and not isinstance(instead["optional"], bool):
+                self._reject("Structure", "replacement: enterAsCopy optional must be a boolean")
+            self._entry_selector(instead.get("of"), _prop(table, "copySourceFields"), "copySource", "enterAsCopy of")
+        if node == "choose":
+            for key in instead:
+                if key not in ("node", "choose"):
+                    self._reject("Structure", f"replacement: choose key {key!r} is not declared")
+            if instead.get("choose") not in _get(table, "chooseKinds"):
+                self._reject("Vocabulary", f"replacement: choose {instead.get('choose')!r} is not in "
+                                           "entryReplacements.chooseKinds")
+        if "optionalCost" in a:
+            self._entry_optional_cost(a["optionalCost"], _get(table, "optionalCost"))
         if a.get("duration") not in _get(table, "durations"):
             self._reject("Unimplemented", f"replacement: duration {a.get('duration')!r} is not in "
                                           "entryReplacements.durations")
@@ -658,6 +690,41 @@ class ManifestOracle:
         if "unless" in a:
             self._unless(a["unless"], _get(table, "unless"))
 
+    def _entry_selector(self, sel, fields, position, where) -> None:
+        """0.3.38: an entry replacement's selector (`affected`, `enterAsCopy.of`, `optionalCost.card`): an object whose
+        fields are in the table's list, then judged by v06.selector at ``position``."""
+        if _kind(sel) != "Object":
+            self._reject("Structure", f"replacement: {where} needs a selector object")
+            return
+        extra = [k for k in sel if fields is _MISSING or k not in fields]
+        for key in extra:
+            self._reject("Unimplemented", f"replacement: {where} field {key!r} is not declared")
+        if not extra:
+            before = len(self.bad)
+            self._selector(sel, position)
+            if len(self.bad) != before:
+                self.details.append(f"replacement: {where} rejected by v06.selector")
+
+    def _entry_optional_cost(self, oc, spec) -> None:
+        """0.3.38: `optionalCost` {"kind", "from", "card"} on an entry replacement (manifest entryReplacements.optionalCost;
+        `_entry_rules` judges kind, since and node)."""
+        if _kind(oc) != "Object":
+            self._reject("Structure", "replacement: optionalCost must be an object")
+            return
+        for key in oc:
+            if key not in ("kind", "from", "card", "amount"):
+                self._reject("Structure", f"replacement: optionalCost key {key!r} is not declared")
+        if oc.get("kind") == "reveal":
+            if oc.get("from") not in _get(spec, "from"):
+                self._reject("Vocabulary", f"replacement: optionalCost from {oc.get('from')!r} is not declared")
+            card = oc.get("card")
+            if _kind(card) != "Object":
+                self._reject("Structure", "replacement: a reveal cost needs a card selector")
+            else:
+                for key in card:
+                    if key not in _get(spec, "cardFields"):
+                        self._reject("Unimplemented", f"replacement: optionalCost card field {key!r} is not declared")
+
     def _unless(self, cond, table) -> None:
         where = "replacement unless"
         if _kind(cond) != "Object":
@@ -667,7 +734,8 @@ class ManifestOracle:
         if name not in _get(table, "conditions"):
             self._reject("Vocabulary", f"{where}: condition {name!r} is not in entryReplacements.unless.conditions")
             return
-        keys = {"controls": ("condition", "selector", "atLeast")}.get(name, ("condition", "of"))
+        keys = {"controls": ("condition", "selector", "atLeast"),
+                "opponents": ("condition", "atLeast")}.get(name, ("condition", "of"))
         for key in cond:
             if key not in keys:
                 self._reject("Structure", f"{where}: key {key!r} does not belong to condition {name!r}")
@@ -682,6 +750,12 @@ class ManifestOracle:
                     self._unless(part, table)
         elif name == "not":
             self._unless(cond.get("of"), table)
+        elif name == "opponents":
+            # 0.3.38: "unless you have two or more opponents" (manifest unlessConditionsSince.opponents).
+            if not _is_int32(cond.get("atLeast")):
+                self._reject("Structure", f"{where}: 'opponents' needs an integer atLeast")
+            elif cond["atLeast"] < 1:
+                self._reject("Parameter", f"{where}: atLeast must be at least 1")
         else:
             if "atLeast" in cond:
                 if not _is_int32(cond["atLeast"]):
@@ -774,6 +848,40 @@ class ManifestOracle:
         for sym in syms:
             if "{" + str(sym) + "}" in mc:
                 self._bad("Unimplemented")
+        self._name_symbols(mc)
+
+    def _hybrid_in_version(self) -> bool:
+        h = _prop(self.V, "manaPatternHybrid")
+        return h is not _MISSING and self._in_version(h)
+
+    def _hybrid_ok(self, text: str) -> bool:
+        return self._hybrid_in_version() and isinstance(text, str) and re.search(_get(_get(self.V, "manaPatternHybrid"), "pattern"), text) is not None
+
+    def _unknown_symbols(self, text: str) -> list[str]:
+        """0.3.38 (C# NameSymbols, manifest `v06.manaSymbolUnknown`, F1): the symbols of ``text`` that neither
+        `manaPattern` nor (from its `since`) `manaPatternHybrid` reads, and that `manaCostUnimplementedSymbols` doesn't
+        already name."""
+        if _prop(self.V, "manaSymbolUnknown") is _MISSING or _prop(self.V, "manaPattern") is _MISSING:
+            return []
+        us = _prop(self.V, "manaCostUnimplementedSymbols")
+        known = {str(x) for x in us} if us is not _MISSING else set()
+        out = []
+        for m in re.finditer(r"\{([^}]*)\}", text):
+            tok = m.group(1).strip().upper()
+            sym = "{" + tok + "}"
+            if not tok or tok in known or re.search(_get(self.V, "manaPattern"), sym):
+                continue
+            if self._hybrid_in_version() and re.search(_get(_get(self.V, "manaPatternHybrid"), "pattern"), sym):
+                continue
+            out.append(sym)
+        return out
+
+    def _name_symbols(self, text: str) -> bool:
+        """Each unknown symbol is the cause `manaSymbolUnknown` names. True when one was named."""
+        named = self._unknown_symbols(text)
+        for _ in named:
+            self._bad(str(_get(self.V, "manaSymbolUnknown")))
+        return bool(named)
 
     def _static_rules(self, a) -> None:
         node = _str(a, "static")
@@ -853,8 +961,9 @@ class ManifestOracle:
                 # named sibling is present (and in version) -- e.g. a Treasure token's fixed
                 # shape excuses the fields a predefined token doesn't need.
                 ru = _str(s, "requiredUnless")
-                excused = (ru is not None and ru in obj
-                           and ru in specs and self._in_version(specs[ru]))
+                # 0.3.38: the value may list several siblings with '|' (addMana color: couldProduce|combinations).
+                excused = ru is not None and any(u in obj and u in specs and self._in_version(specs[u])
+                                                 for u in ru.split("|"))
                 if _flag(s, "required") and not excused:
                     self._bad("Structure")
                 continue
@@ -917,7 +1026,32 @@ class ManifestOracle:
         elif typ == "mana":
             if not isinstance(v, str):
                 self._bad("Structure")
-            elif not re.search(_get(self.V, "manaPattern"), v):
+            elif not re.search(_get(self.V, "manaPattern"), v) and not self._name_symbols(v) \
+                    and not self._hybrid_ok(v):
+                self._bad("Parameter")
+        elif typ == "colorCombos":
+            # 0.3.38 (manifest field type "colorCombos"): a non-empty array of equal-length, non-empty lists of `values`.
+            if _kind(v) != "Array":
+                self._bad("Structure")
+                return
+            allowed = self._value_set(spec)
+            nc, width = 0, -1
+            for combo in v:
+                nc += 1
+                if _kind(combo) != "Array":
+                    self._bad("Structure")
+                    continue
+                w = 0
+                for c in combo:
+                    w += 1
+                    if not isinstance(c, str):
+                        self._bad("Structure")
+                    elif allowed is not None and c not in allowed:
+                        self._bad("Vocabulary")
+                if w == 0 or (width >= 0 and w != width):
+                    self._bad("Parameter")
+                width = w
+            if nc == 0:
                 self._bad("Parameter")
         elif typ == "strlist":
             if _kind(v) != "Array":
@@ -966,6 +1100,9 @@ class ManifestOracle:
                 return
             # 0.3.37 (manifest v06.triggerTargetAny): a chosen target of any controller for the listed nodes.
             if ok and w is None and pos == "target" and kind == "triggered" and self._trigger_target_any(v, owner):
+                return
+            # 0.3.38 (manifest v06.eachTarget / randomTarget): damage to each [selector], a [selector] chosen at random.
+            if ok and pos == "target" and kind is not None and self._mode_target(v, owner, kind):
                 return
             if ok and w is None and not self._watcher(v, pos) and not self._trigger_target(v, pos, kind) \
                     and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient",
@@ -1019,6 +1156,117 @@ class ManifestOracle:
             self._bad("Structure")
 
     # ------------------------------------------------------------ selector
+    def _mode_target(self, v, owner, kind) -> bool:
+        """0.3.38 (C# ModeTarget; manifest `v06.eachTarget` / `randomTarget`): ``v`` is that spec's selector (of, mode,
+        fields) on one of its nodes for this ability kind, from its `since`."""
+        node = _str(owner, "node")
+        for key in ("eachTarget", "randomTarget"):
+            sp = _prop(self.V, key)
+            if sp is _MISSING or not self._in_version(sp) or node is None:
+                continue
+            kinds = _prop(_get(sp, "nodes"), node)
+            if kinds is _MISSING or not _has(kinds, kind):
+                continue
+            if _str(v, "of") == _str(sp, "of") and _str(v, "mode") == _str(sp, "mode") \
+                    and all(_has(_get(sp, "fields"), x) for x in v):
+                return True
+        return False
+
+    def _chosen_entry(self, e, field, position) -> None:
+        """0.3.38 (C# ChosenEntry; manifest `v06.selector.chosen`): a `{"chosen": kind}` list entry: Vocabulary before
+        `since`, Structure when it isn't exactly that, Parameter for a kind the field doesn't hold, Unimplemented outside
+        `positions`."""
+        ch = _prop(_get(self.V, "selector"), "chosen")
+        if ch is _MISSING or not self._in_version(ch):
+            self._bad("Vocabulary")
+            return
+        if len(e) != 1 or not isinstance(_prop(e, "chosen"), str):
+            self._bad("Structure")
+            return
+        want = _prop(_get(ch, "fields"), field)
+        if want is _MISSING or want != e["chosen"]:
+            self._bad("Parameter")
+            return
+        if not _has(_get(ch, "positions"), position):
+            self._bad("Unimplemented")
+
+    def _dfc(self, c) -> bool:
+        """0.3.38 (C# Dfc; manifest `v06.dfc`, since 0.27): a dfc card's shape, then each face judged as a card. False:
+        not a dfc card here."""
+        spec = _prop(self.V, "dfc")
+        if spec is _MISSING or not self._in_version(spec) or _kind(c) != "Object" or _str(c, "layout") != _str(spec, "layout"):
+            return False
+        if any(not _has(_get(spec, "cardFields"), k) for k in c) \
+                or any(_prop(c, r) is _MISSING for r in _get(spec, "required")) \
+                or _str(c, "id") is None or _str(c, "oracleId") is None:
+            self._bad("Structure")
+            return True
+        faces = c["faces"]
+        if _kind(faces) != "Array" or len(faces) != _get(spec, "faces") or any(_kind(f) != "Object" for f in faces):
+            self._bad("Structure")
+            return True
+        if any(_prop(f, k) is not _MISSING for f in faces for k in _get(spec, "faceForbidden")):
+            self._bad("Structure")
+            return True
+        if _get(spec, "backManaCost") is False and _prop(faces[1], "manaCost") is not _MISSING:
+            self._bad("Structure")
+            return True
+        front, back = copy.deepcopy(faces[0]), copy.deepcopy(faces[1])
+        front["id"], front["oracleId"] = c["id"], c["oracleId"]
+        if _prop(c, "colorIdentity") is not _MISSING:
+            front["colorIdentity"] = copy.deepcopy(c["colorIdentity"])
+        sfx = str(_get(spec, "backIdSuffix"))
+        back["id"], back["oracleId"], back["manaCost"] = c["id"] + sfx, c["oracleId"] + sfx, ""
+        for face in (front, back):
+            self._card(face)
+        return True
+
+    def _entry_rules(self, a) -> None:
+        """0.3.38 (C# EntryRules; manifest `entryReplacements`): an entersBattlefield replacement before `since` is
+        Unimplemented, and so is each batch 3 part before its own MINOR (nodesSince, scopesSince, unlessConditionsSince,
+        optionalCost.since); the other scope takes `otherScopeNodes` only, and optionalCost takes its `kinds` (a `defined`
+        kind is Unimplemented, any other Vocabulary)."""
+        er = _prop(self.M, "entryReplacements")
+        r = _prop(a, "replaces")
+        if er is _MISSING or _kind(r) != "Object" or _str(r, "event") != _str(er, "event"):
+            return
+
+        def within(spec, key) -> bool:
+            sv = _prop(spec, key)
+            return sv is _MISSING or int(str(sv).split(".")[1]) <= self._minor
+
+        if not within(er, "since"):
+            self._bad("Unimplemented")
+            return
+        scope = _str(r, "scope") or "self"
+        ins = _prop(a, "instead")
+        node = (_str(ins, "node") or "") if _kind(ins) == "Object" else ""
+        if not _has(_get(er, "scopes"), scope):
+            self._bad("Vocabulary")
+        elif _prop(er, "scopesSince") is not _MISSING and not within(er["scopesSince"], scope):
+            self._bad("Unimplemented")
+        if not _has(_get(er, "nodes"), node):
+            self._bad("Vocabulary")
+        elif _prop(er, "nodesSince") is not _MISSING and not within(er["nodesSince"], node):
+            self._bad("Unimplemented")
+        osn = _prop(er, "otherScopeNodes")
+        if scope == "other" and osn is not _MISSING and not _has(osn, node):
+            self._bad("Unimplemented")
+        u = _prop(a, "unless")
+        uc = _str(u, "condition") if _kind(u) == "Object" else None
+        ucs = _prop(er, "unlessConditionsSince")
+        if uc is not None and ucs is not _MISSING and not within(ucs, uc):
+            self._bad("Unimplemented")
+        oc, ocs = _prop(a, "optionalCost"), _prop(er, "optionalCost")
+        if oc is not _MISSING and ocs is not _MISSING:
+            k = _str(oc, "kind") if _kind(oc) == "Object" else None
+            if not within(ocs, "since"):
+                self._bad("Unimplemented")
+            elif k is None or not _has(_get(ocs, "kinds"), k):
+                self._bad("Unimplemented" if k is not None and _has(_get(ocs, "defined"), k) else "Vocabulary")
+            elif not _has(_get(ocs, "nodes"), node):
+                self._bad("Unimplemented")
+
     def _watcher(self, v, pos) -> bool:
         """0.3.7 (C# E1): at ``triggerSource`` a selector of the watched kind (``v06.watcherSource.of``) that uses
         only ``v06.watcherSource.fields`` needs no shorthand word. A manifest without the key has no watchers."""
@@ -1157,7 +1405,9 @@ class ManifestOracle:
                 if len(val) == 0:
                     self._bad("Parameter")
                 for e in val:
-                    if not isinstance(e, str):
+                    if _kind(e) == "Object" and _prop(e, "chosen") is not _MISSING:
+                        self._chosen_entry(e, name, position)   # 0.3.38
+                    elif not isinstance(e, str):
                         self._bad("Structure")
                     else:
                         if vset is None:

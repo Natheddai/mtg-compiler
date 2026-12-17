@@ -48,6 +48,7 @@ A CI workflow (`docs-lint`, `tools/docs_lint.py`) checks two things on every pus
 - `README.md`, `DESIGN_NOTE.md` — only when the slice touches the pipeline. `DESIGN_NOTE.md` "Recogniser rules": read before changing any recogniser, ranking or oracle code.
 - `rulings/` — every ruling this repo has received, committed verbatim. History; never read unless a ruling or `HANDOFF.md` names one.
 - `reports/` — one file per finished slice (`<date>-<head>.md`); where finished `HANDOFF.md` items move to. History; never read unless you need a specific one.
+- `docs/archive/handoff-archive.md` — history moved out of `HANDOFF.md`. Read only when a pointer there names a block.
 - Never read `schema/` or `output/v06/corpus-cards.jsonl` (large, not in git) unless the slice needs a specific part.
 
 ## How work is done here
@@ -61,3 +62,6 @@ A CI workflow (`docs-lint`, `tools/docs_lint.py`) checks two things on every pus
 - Rulings live in `Natheddai/mtg-reviewer` under `rulings/compiler/` (read-only for builders). When your thread is started with a ruling ("new ruling `<file>`"), attach that repo read-only, fetch the file from `main`, and commit it verbatim to `rulings/` here as the slice's first commit. Never write to `mtg-reviewer`.
 - Never read or edit the engine repo. If the engine contract is wrong or missing something, write it up in the report; the reviewer relays it.
 - Commit messages: `compiler <version>: <change>`.
+- **Model:** every ruling names its builder model at the top. Opus only for engine work on replacement, layers, copy, pause/resume, decision types or the DSL schema; Sonnet for everything else. If your session runs on another model than the ruling names, say so in your first reply.
+- **State size:** `HANDOFF.md` keeps the byte budgets written in its own headings (at most 10000 bytes in all). What doesn't fit moves whole to `docs/archive/handoff-archive.md` with a one-line pointer, never deleted; a trim is its own commit with no decisions in it. CI (`tools/state-budget/`, vendored from the relay) fails when the file or a section is over budget, an `O-n` vanishes without staying in the file or the archive, or the archive loses a line.
+- **Skills:** load only these plugin skills, each when it applies, and no others by default (each costs credit): `superpowers:systematic-debugging` when a test fails or something behaves unexpectedly; `superpowers:verification-before-completion` before calling a slice done or opening a pull request.

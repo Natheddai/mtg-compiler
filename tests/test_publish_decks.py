@@ -84,7 +84,7 @@ def test_list_is_the_decklist_in_order_and_sums_to_100(slug):
 def test_cards_are_exactly_the_supported_distinct_names_in_decklist_order(slug):
     doc = _load(slug)
     supported = [e["name"] for e in doc["list"] if e["status"] == "supported"]
-    # An Adventure card is compiled under its front face's name; its decklist line keeps "A // B" whole.
+    # An Adventure or double-faced card is compiled under its front face's name; its decklist line keeps "A // B" whole.
     assert [c["name"] for c in doc["cards"]] == [n.split(" // ")[0] for n in supported]
     assert len(set(supported)) == len(supported)
 

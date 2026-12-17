@@ -1,6 +1,7 @@
 name: docs-lint
 on:
   push:
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -9,9 +10,19 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.13"
       - name: Docs lint (CLAUDE.md vs docs/INVARIANTS.md)
         shell: bash
         run: python tools/docs_lint.py
+      - name: HANDOFF.md within budget, no open item vanished, archive only grows
+        env:
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${PR_BASE:-$BEFORE}"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then base="$(git rev-parse HEAD~1)"; fi
+          python3 tools/state-budget/state_budget.py --file HANDOFF.md --archive docs/archive/handoff-archive.md --ids 'O-[0-9]+[a-z]?' --base "$base"

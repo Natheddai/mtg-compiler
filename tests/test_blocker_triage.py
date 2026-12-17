@@ -136,16 +136,17 @@ def test_committed_classification_still_bites_on_four_decks():
 
 
 def test_an_unimplemented_entry_condition_is_not_accepted_as_compiler_only():
-    # The manifest's entryReplacements table does not list `opponents` (and the real checker rejects it).
+    # The manifest's entryReplacements.unless.selectorFields does not list `colors` (`opponents`, the witness here
+    # until engine 0.3.38, is listed since).
     # The triage tool has no check of its own: the reason is ManifestOracle's (O-11).
     witness = {"id": "w", "oracleId": "w", "name": "W", "types": ["Land"], "abilities": [
         {"kind": "replacement", "replaces": {"event": "entersBattlefield", "scope": "self"},
          "instead": {"node": "enterTapped"}, "duration": "indefinite",
-         "unless": {"condition": "opponents", "atLeast": 2}}]}
+         "unless": {"condition": "controls", "selector": {"of": "permanent", "colors": ["W"]}}}]}
     bad = {"capabilities": {"c": {"class": "compiler-only", "manifest": ["entryReplacements.unless"],
                                   "readme": "Engine 0.3.10 slice C1", "witness": witness}},
            "phrases": {}}
-    with pytest.raises(TriageError, match="rejected.*condition 'opponents' is not in entryReplacements"):
+    with pytest.raises(TriageError, match="rejected.*selector field 'colors' is not in entryReplacements"):
         check_capabilities(bad, MANIFEST, SCHEMA, README)
 
 

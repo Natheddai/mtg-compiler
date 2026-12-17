@@ -183,12 +183,19 @@ LATE_WITNESSES = [
      "0.26", (False, "Constraint"))
     for f, v in (("anyOf", [{"types": ["Creature"]}, {"subtypes": ["Vehicle"]}]),
                  ("attachedBy", {"subtypes": ["Equipment"]}))
+] + [
+    # orOnDealsAndIsDealtDamage: the random corpus regenerated at 0.3.38 no longer draws it.
+    ({"id": "s3", "oracleId": "o-s3", "name": "S3", "types": ["Creature"], "power": 1, "toughness": 1,
+      "abilities": [{"kind": "triggered", "trigger": {"on": "attacks", "orOn": ["dealsDamage", "isDealtDamage"],
+                                                      "source": {"self": True}},
+                     "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
+     "0.27", (False, "Constraint")),
 ]
 
 
 @pytest.mark.parametrize("card,dsl,want", LATE_WITNESSES,
                          ids=["isDealtAndDealsDamage", "damageWatcherNotInOrOn", "selfExcludesAnyOf",
-                              "selfExcludesAttachedBy"])
+                              "selfExcludesAttachedBy", "orOnDealsAndIsDealtDamage"])
 def test_late_constraint_witness(card, dsl, want):
     r = ORACLE.check(card, dsl)
     assert (r.supported, r.cause) == want
@@ -239,7 +246,10 @@ def test_corpus_exercises_every_cause():
     # 0.3.35 re-pin: 213 supported (was 226). `pump` joins the spell effects and two spellTriples rows join the
     # lists the generator draws from, so the same seed draws other cards: the 2000 cards of the 0.3.33 corpus
     # re-judged by this oracle flip none (checked in the re-pin's report).
-    assert sum(r["verdict"]["supported"] for r in ROWS) >= 210
+    # 0.3.38 re-pin (schema v0.27): 196 supported (was 223). The generator draws from the new lists (transform, the
+    # dfc layout, hybrid symbols, the new selector fields), so the same seed draws other cards; the 2000 cards of the
+    # 0.3.37 corpus re-judged by this oracle at their 0.26 stamp flip none (I13; checked in the re-pin's report).
+    assert sum(r["verdict"]["supported"] for r in ROWS) >= 190
 
 
 def test_cross_check_is_still_pending():
@@ -354,7 +364,7 @@ SUPPORTED += [creature({"kind": "triggered",
                                                    {"kind": "p1p1", "count": 1} if n == "addCounters" else
                                                    {"name": "T", "power": 1, "toughness": 1, "types": ["Creature"]}
                                                    if n == "createToken" else
-                                                   {} if n in ("sacrifice", "destroy") else
+                                                   {} if n in ("sacrifice", "destroy", "transform") else
                                                    {"keyword": "flying"} if n == "grantKeyword" else
                                                    {"sides": 20} if n == "rollDice" else
                                                    {("count" if n in ("draw",) else "amount"): 1}),
@@ -390,6 +400,15 @@ LATEST = MANIFEST["dsl"]
 _SINCE_ARGS = {"pump": {"power": 1, "toughness": 1}, "grantKeyword": {"keyword": "flying"}, "gainControl": {}}
 SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "target": sel("target", w), **_SINCE_ARGS[n]}))
               for n in _SINCE_ARGS for w in MANIFEST["v06"]["activatedTargets"].get(n, [])]
+# Engine 0.3.38 (v0.27): an activated `tap` on its target word (the regenerated random corpus no longer draws it), and
+# a double-faced card (layout dfc, manifest v06.dfc: each face judged as a card; the back has no mana cost).
+SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": "tap", "target": sel("target", w)}))
+              for w in MANIFEST["v06"]["activatedTargets"].get("tap", [])]
+SUPPORTED += [{"id": "w18", "oracleId": "o-w18", "name": "W18", "layout": "dfc", "colorIdentity": ["R"], "faces": [
+    {"name": "W18 Front", "manaCost": "{R}", "types": ["Enchantment"]},
+    {"name": "W18 Back", "types": ["Land"], "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}],
+                                                           "effects": [{"node": "addMana", "color": "R",
+                                                                        "target": {"of": "player", "controller": "you"}}]}]}]}]
 _bad = [(c.get("name"), ORACLE.check(c, LATEST).cause) for c in SUPPORTED if not ORACLE.check(c, LATEST).supported]
 assert not _bad, _bad
 
@@ -400,7 +419,15 @@ SUPPORTED += [{**creature(), "layout": "adventure", "adventure": {
                                                "target": {"controller": "you", "of": "player"}}]}}}]
 # Entries the 0.3.3 oracle does not read, so no removal can flip a verdict: the
 # C# judges every activated node, addMana included, by activatedTargets only.
-NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]'}
+NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]',
+            # Engine 0.3.38 (v0.27): `eachCreatureOpponentsControl` is an alias (v06.selector.aliases) of the `each`
+            # selector, which `v06.eachTarget` reads with no word from 0.27; the word and its spell triple are read only
+            # in older files (README "Alias"), so removing them flips nothing at the manifest's own DSL.
+            'v06.selector.shorthands.target.eachCreatureOpponentsControl',
+            'spellTriples[{"node": "damage", "target": "eachCreatureOpponentsControl", "targets": "none"}]',
+            # A dfc card is judged by `v06.dfc` (C# Dfc) before the card's `layout` is read; the `layouts` entry is
+            # read only by a dfc card stamped before dfc's `since` (Unimplemented, not Vocabulary).
+            'layouts["dfc"]'}
 
 
 def _entries(m):
@@ -520,8 +547,9 @@ def test_constraint_table_is_data_not_code():
      creature(activated([{"cost": "tap"}], DRAW, activateIf={"condition": "controlsCommander"})),
      (False, "Unimplemented")),
     # manaPattern
+    # (0.3.38: a symbol neither pattern reads is named first, `manaSymbolUnknown`; Parameter only when none was named)
     (lambda m: m["v06"].update(manaPattern="^$"),
-     creature(activated([{"cost": "mana", "amount": "{1}"}], DRAW)), (False, "Parameter")),
+     creature(activated([{"cost": "mana", "amount": "{1}"}], DRAW)), (False, "Unimplemented")),
     # a selector field's positions
     (lambda m: m["v06"]["selector"]["fields"]["controller"]["positions"].remove("target"),
      creature(activated([{"cost": "tap"}], DRAW)), (False, "Position")),
@@ -684,7 +712,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.26"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.27"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

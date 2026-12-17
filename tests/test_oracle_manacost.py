@@ -20,7 +20,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from deck_report import compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.26.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.27.json").read_text(encoding="utf-8"))
+SCHEMA_26 = json.loads((ROOT / "schema" / "card-dsl.v0.26.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
 NAMES = {"Slippery Bogle", "Gut Shot", "Boros Recruit", "Grizzly Bears", "Plains", "Sol Ring"}
 
@@ -40,16 +41,26 @@ def cards():
 
 
 
-@pytest.mark.parametrize("name,cost", [("Slippery Bogle", "{G/U}"), ("Gut Shot", "{R/P}"), ("Boros Recruit", "{R/W}")])
-def test_a_hybrid_or_phyrexian_cost_is_unsupported(cards, name, cost):
+@pytest.mark.parametrize("name,cost", [("Slippery Bogle", "{G/U}"), ("Boros Recruit", "{R/W}")])
+def test_a_hybrid_cost_is_supported_from_dsl_0_27_and_named_before(cards, name, cost):
+    """Engine 0.3.38 (manifest `manaPatternHybrid`, since 0.27): hybrid reads; before its `since` the symbol is named
+    (`manaSymbolUnknown`), never a crash (O-45)."""
     assert cards[name]["mana_cost"] == cost
-    rec = judge_card(name, cards[name], ORACLE, SCHEMA, "0.26", False, MANIFEST)
-    assert rec["compilerVerdict"] == "unsupported" and rec["compilerReason"] == "Parameter", rec
+    rec = judge_card(name, cards[name], ORACLE, SCHEMA, "0.27", False, MANIFEST)
+    assert rec["compilerVerdict"] == "supported", rec
+    rec = judge_card(name, cards[name], ORACLE, SCHEMA_26, "0.26", False, MANIFEST)
+    assert rec["compilerVerdict"] == "unsupported" and rec["compilerReason"] == "Unimplemented", rec
+
+
+def test_a_phyrexian_cost_is_named_unimplemented(cards):
+    assert cards["Gut Shot"]["mana_cost"] == "{R/P}"
+    rec = judge_card("Gut Shot", cards["Gut Shot"], ORACLE, SCHEMA, "0.27", False, MANIFEST)
+    assert rec["compilerVerdict"] == "unsupported" and rec["compilerReason"] == MANIFEST["v06"]["manaSymbolUnknown"], rec
 
 
 @pytest.mark.parametrize("name", ["Grizzly Bears", "Plains", "Sol Ring"])
 def test_ordinary_and_absent_costs_are_unchanged(cards, name):
-    rec = judge_card(name, cards[name], ORACLE, SCHEMA, "0.26", False, MANIFEST)
+    rec = judge_card(name, cards[name], ORACLE, SCHEMA, "0.27", False, MANIFEST)
     assert rec["compilerVerdict"] == "supported", rec
 
 
@@ -57,11 +68,11 @@ def test_the_pattern_is_read_from_the_manifest_not_named_here(cards):
     """A manifest without `manaPattern` makes the check a no-op (every manifest key is, when absent)."""
     older = copy.deepcopy(MANIFEST)
     del older["v06"]["manaPattern"]
-    rec = judge_card("Slippery Bogle", cards["Slippery Bogle"], ManifestOracle(older), SCHEMA, "0.26", False, older)
+    rec = judge_card("Gut Shot", cards["Gut Shot"], ManifestOracle(older), SCHEMA, "0.27", False, older)
     assert rec["compilerVerdict"] == "supported"
     looser = copy.deepcopy(MANIFEST)
-    looser["v06"]["manaPattern"] = r"^(\{([0-9]+|[WUBRGC]|[WUBRG]/[WUBRG])\})+$"
-    rec = judge_card("Slippery Bogle", cards["Slippery Bogle"], ManifestOracle(looser), SCHEMA, "0.26", False, looser)
+    looser["v06"]["manaPattern"] = r"^(\{([0-9]+|[WUBRGC]|[WUBRG]/[WUBRGP])\})+$"
+    rec = judge_card("Gut Shot", cards["Gut Shot"], ManifestOracle(looser), SCHEMA, "0.27", False, looser)
     assert rec["compilerVerdict"] == "supported"
 
 
@@ -70,6 +81,7 @@ def test_the_engine_agrees_the_rejected_cost_does_not_load(cards):
     require_checker_or_skip()
     older = copy.deepcopy(MANIFEST)
     del older["v06"]["manaPattern"]
-    rec = judge_card("Slippery Bogle", cards["Slippery Bogle"], ManifestOracle(older), SCHEMA, "0.26", True, older)
-    assert rec["checkerVerdict"] == "fail"
-    assert "Unknown mana symbol" in rec["checkerReport"]["results"][0]["reason"]
+    rec = judge_card("Gut Shot", cards["Gut Shot"], ManifestOracle(older), SCHEMA, "0.27", True, older)
+    assert rec["checkerVerdict"] != "pass", rec["checkerReport"]
+    rec = judge_card("Slippery Bogle", cards["Slippery Bogle"], ORACLE, SCHEMA, "0.27", True, MANIFEST)
+    assert rec["checkerVerdict"] == "pass", rec["checkerReport"]

@@ -161,15 +161,20 @@ def test_that_much_damage_is_the_event_amount_from_the_trigger_object_or_the_car
     assert _supported(w_text) and _supported(o_text)
 
 
-@pytest.mark.parametrize("text", [
-    "When this creature enters, it deals 2 damage to target creature.",
-    "Whenever this creature is dealt damage, it deals that much damage to any target.",
-    "Whenever this creature attacks, it deals 1 damage to target player.",
+@pytest.mark.parametrize("text,read_from_0_27", [
+    ("When this creature enters, it deals 2 damage to target creature.", True),
+    ("Whenever this creature is dealt damage, it deals that much damage to any target.", True),
+    ("Whenever this creature attacks, it deals 1 damage to target player.", False),
 ])
-def test_a_chosen_target_named_by_a_word_needs_that_word_in_the_trigger_shapes(text):
-    # The pinned manifest's triggerTargetAny covers a chosen target only when no shorthand word names it; the
-    # engine reads {"mode":"target","of":"any"} as targetAny, and triggerShapes.damage has no targetAny.
-    assert _missing(text) == ["trigger_target"]
+def test_a_chosen_target_named_by_a_word_needs_that_word_in_the_trigger_shapes(text, read_from_0_27):
+    # triggerTargetAny covers a chosen target only when no shorthand word names it; the engine reads
+    # {"mode":"target","of":"any"} as targetAny. Engine 0.3.38 adds triggerShapes.damage targetAny and targetCreature
+    # (triggerShapesSince 0.27), so those two lines read from 0.27 and stay refused at 0.26.
+    assert _missing(text, "0.26") == ["trigger_target"]
+    if read_from_0_27:
+        assert _missing(text) == [] and _supported(text)
+    else:
+        assert _missing(text) == ["trigger_target"]
 
 
 def test_it_of_a_self_trigger_is_the_card_and_of_a_watched_one_is_unread_in_the_older_clauses():
@@ -223,14 +228,14 @@ def test_an_unbuilt_shape_is_refused_by_name(text, name):
 @pytest.mark.parametrize("ablate,name", [
     (lambda m: m["v06"]["counterKindsImplemented"]["hone"].update(kinds=["activated"]), "trigger_counter_kind"),
     (lambda m: m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["on"]["valuesSince"].update(
-        becomesTapped="0.27"), "trigger_event"),
-    (lambda m: m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["by"].update(since="0.27"),
+        becomesTapped="0.28"), "trigger_event"),
+    (lambda m: m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["by"].update(since="0.28"),
      "trigger_event"),
-    (lambda m: m["v06"]["conditions"]["kinds"]["is"].update(since="0.27"), "trigger_condition"),
+    (lambda m: m["v06"]["conditions"]["kinds"]["is"].update(since="0.28"), "trigger_condition"),
     (lambda m: m["v06"]["conditions"]["kinds"]["controls"]["atLeastSince"].pop("interveningIf"), "trigger_condition"),
     (lambda m: m["v06"]["triggerTargetAny"]["nodes"].remove("addCounters"), "trigger_target"),
     (lambda m: m["v06"]["triggerGroups"]["nodes"].pop("addCounters"), "trigger_target"),
-    (lambda m: m["v06"]["amount"]["kinds"]["eventAmount"].update(since="0.27"), "trigger_amount"),
+    (lambda m: m["v06"]["amount"]["kinds"]["eventAmount"].update(since="0.28"), "trigger_amount"),
     (lambda m: m["v06"]["effectSlotKinds"]["damage"]["source"].remove("triggered"), "trigger_target"),
     (lambda m: m["cardTypes"].append("Battle"), "trigger_recipient_battle"),
 ])

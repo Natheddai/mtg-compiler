@@ -99,6 +99,10 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
     norm = normalize_card(scry)
     if norm.get("layout") == "adventure" and len(norm["faces"]) == 2 and dsl_at_least(dsl, ADVENTURE_SINCE):
         return _compile_adventure(scry, norm, dsl, manifest)
+    dfc = (manifest or {}).get("v06", {}).get("dfc")
+    if norm.get("layout") in DFC_LAYOUTS and dfc and len(norm["faces"]) == dfc.get("faces", 2) \
+            and "since" in dfc and dsl_at_least(dsl, str(dfc["since"])):
+        return _compile_dfc(scry, norm, dsl, manifest, dfc)
     # Multi-face cards (split/dfc/adventure/mdfc): compiling face 0 alone would
     # silently drop every other face's text (and any ability that spans faces) and wrongly call the
     # card compiled. Name the layout rather than guessing a one-face answer (C4).
@@ -224,6 +228,47 @@ def _compile_adventure(scry: dict, norm: dict, dsl: str, manifest: dict | None) 
         "name": adventure["name"], "manaCost": adventure["mana_cost"], "types": adventure["types"],
         "subtypes": adventure["subtypes"], "text": adventure["oracle_text_raw"], "spell": a_spell,
     }
+    _expand_targets(card, manifest)
+    return card, []
+
+
+# Scryfall layouts the engine's double-faced card is (712.1: a transforming double-faced card); a modal double-faced card
+# (712.1, "modal_dfc") is cast from either face, which the engine's `dfc` does not say, so it stays a named layout.
+DFC_LAYOUTS = frozenset({"transform"})
+
+
+def _compile_dfc(scry: dict, norm: dict, dsl: str, manifest: dict | None, spec: dict) -> tuple[dict | None, list[str]]:
+    """A transforming double-faced card (engine 0.3.38, manifest `v06.dfc`): the card's own fields are `id`, `oracleId`,
+    `name`, `layout` "dfc", `colorIdentity` and `faces`; each face is a card body built from its own text, without the
+    fields `faceForbidden` names. Either face short of fully parsed rejects the whole card (C4: never half a card)."""
+    phrases: list[str] = []
+    faces: list[dict] = []
+    for i, face in enumerate(norm["faces"]):
+        abilities, spell, modes, keywords, face_phrases = _parse_half(face, dsl)
+        phrases += face_phrases
+        phrases += stray_spell_sentences(face["types"], spell, face["oracle_text"], dsl)
+        if modes is not None:
+            phrases.append(f"dfc: face {face['name']} has a modes body")
+        sface = (scry.get("card_faces") or [{}] * len(norm["faces"]))[i]
+        own = {**norm, "name": face["name"], "faces": [face],
+               "power": sface.get("power"), "toughness": sface.get("toughness"), "loyalty": sface.get("loyalty")}
+        body = build_card_dsl(own, abilities, spell, None, keywords)
+        for k in [*spec.get("faceForbidden", []), "text"]:  # the schema's `face` carries no oracle text
+            body.pop(k, None)
+        if i > 0 and not spec.get("backManaCost", True) and body.get("manaCost"):
+            phrases.append(f"dfc: back face {face['name']} has a mana cost")
+        since = (manifest or {}).get("v06", {}).get("printedColors", {}).get("colorsSince")
+        if since and sface.get("color_indicator") and dsl_at_least(dsl, since):
+            body["colors"] = list(sface["color_indicator"])
+        faces.append(body)
+    if phrases:
+        return None, list(dict.fromkeys(phrases))
+    # The card is named and identified by its front face (712.8a: outside the battlefield it has only the front face's
+    # characteristics), like an Adventure card under its main half; the decklist line keeps "A // B" whole.
+    card = build_card_dsl({**norm, "name": norm["faces"][0]["name"], "faces": norm["faces"][:1]}, [], None, None, [])
+    card = {k: card[k] for k in ("id", "oracleId", "name", "colorIdentity") if k in card}
+    card["layout"] = spec.get("layout", "dfc")
+    card["faces"] = faces
     _expand_targets(card, manifest)
     return card, []
 

@@ -145,7 +145,7 @@ def _build(builder, regex, text, man):
      mana_timing.build_any_color, mana_timing.ANY_COLOR_REGEX, "{T}: Add one mana of any color.", "mana_any_color"),
     (lambda m: m["v06"]["activatedTargets"].update(addMana=[]),
      mana_timing.build_any_color, mana_timing.ANY_COLOR_REGEX, "{T}: Add one mana of any color.", "mana_any_color"),
-    (lambda m: m["v06"]["effects"]["addMana"]["slots"]["amount"].update(since="0.27"),
+    (lambda m: m["v06"]["effects"]["addMana"]["slots"]["amount"].update(since="0.28"),
      mana_timing.build_symbols, mana_timing.SYMBOLS_REGEX, "{T}: Add {R}{R}.", "mana_symbols"),
     (lambda m: m["v06"]["abilityKinds"]["activated"].update(implementedEffectsMax=1),
      mana_timing.build_symbols, mana_timing.SYMBOLS_REGEX, "{T}: Add {R}{G}.", "mana_symbols"),
@@ -225,14 +225,14 @@ def test_a_restriction_whose_host_is_residue_stays_residue_with_it():
     assert not abilities and residue == [host, "Activate only as a sorcery."]
 
 
-@pytest.mark.parametrize("text", [
-    "Activate only as a sorcery.",                                       # no activated ability on its line
-    "{1}, {T}: Draw a card. Activate only if you control five or more lands.",   # activateIf: batch 3
-    "{1}, {T}: Draw a card. Activate only during your turn.",
-    "{1}, {T}: Draw a card. Activate only as an instant.",
+@pytest.mark.parametrize("text,dsl", [
+    ("Activate only as a sorcery.", DSL),                                # no activated ability on its line
+    ("{1}, {T}: Draw a card. Activate only if you control five or more lands.", "0.26"),   # read from 0.27 (batch 3)
+    ("{1}, {T}: Draw a card. Activate only during your turn.", DSL),
+    ("{1}, {T}: Draw a card. Activate only as an instant.", DSL),
 ])
-def test_any_other_restriction_stays_residue(text):
-    _abilities, residue, _missing = _out(text)
+def test_any_other_restriction_stays_residue(text, dsl):
+    _abilities, residue, _missing = _out(text, dsl)
     assert residue and residue[-1] == re.split(r"(?<=\.) ", text)[-1]
 
 
@@ -257,21 +257,21 @@ def test_ablation_the_restriction_gate_is_named(ablate):
 
 
 # ------------------------------------------------------------------------------------------------- C4: what follows a mana line
-@pytest.mark.parametrize("name,text,type_line,restriction", [
+@pytest.mark.parametrize("name,text,type_line,restriction,dsl", [
     ("Haven of the Spirit Dragon",
      "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a Dragon creature spell.\n"
      "{2}, {T}, Sacrifice this land: Return target Dragon creature card or Ugin planeswalker card from your graveyard to"
-     " your hand.", "Land", "Spend this mana only to cast a Dragon creature spell."),
+     " your hand.", "Land", "Spend this mana only to cast a Dragon creature spell.", "0.26"),   # spendOnly from 0.27
     ("Fíli and Kíli, Joyous",
      "Haste\n{T}: Add {R}{R}. Spend this mana only to cast Dwarf, Equipment, and Saga spells.",
-     "Legendary Creature — Dwarf Bard", "Spend this mana only to cast Dwarf, Equipment, and Saga spells."),
+     "Legendary Creature — Dwarf Bard", "Spend this mana only to cast Dwarf, Equipment, and Saga spells.", "0.26"),
     ("Arena of Glory probe", "{T}: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end"
-     " of turn.", "Land", "If any of that mana is spent on a creature spell, it gains haste until end of turn."),
+     " of turn.", "Land", "If any of that mana is spent on a creature spell, it gains haste until end of turn.", DSL),
 ])
-def test_a_mana_line_is_never_read_without_what_follows_it(name, text, type_line, restriction):
-    _abilities, residue, _missing = _out(text)
+def test_a_mana_line_is_never_read_without_what_follows_it(name, text, type_line, restriction, dsl):
+    _abilities, residue, _missing = _out(text, dsl)
     assert restriction in residue
-    card, card_residue = compile_card(_scry(text, type_line, name=name), DSL, MANIFEST)
+    card, card_residue = compile_card(_scry(text, type_line, name=name), dsl, MANIFEST)
     assert card is None and restriction in card_residue
 
 
