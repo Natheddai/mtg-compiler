@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, dice, events, grants, mana_timing, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -901,6 +901,122 @@ PATTERNS: list[dict] = [
         "samples": ["Path of Mettle // Metzali, Tower of Triumph"],
         "since": "0.27",
     },
+    # Card batch 4 (engine 0.3.42, DSL 0.28; grammar in `batch4.py`). Read only after every older reader leaves a
+    # sentence unread (`batch4.read`, called after `batch3.read`), so every older output is unchanged.
+    {
+        "id": "P087_damage_replacements",
+        "description": "If a|an [<colour>] source you control would deal damage to an opponent or a permanent an opponent"
+                       " controls, it deals that much damage plus N instead. -> replacement damage/each, instead"
+                       " addDamage (a colour is read only when `amountSource.fields` has colors, else refused by name"
+                       " `damage_source_quality`); If you control a|an <noun>, damage that would reduce your life total"
+                       " to less than N reduces it to N instead. -> lifeFloor while you control it (DSL 0.28). Each"
+                       " wording fits one card today (Torbran, Thane of Red Fell; Worship).",
+        "regex": batch4.alternatives(batch4.ADD_DAMAGE_REGEX, batch4.LIFE_FLOOR_REGEX),
+        "kind": "replacement",
+        "samples": ["Torbran, Thane of Red Fell", "Worship"],
+        "since": "0.28",
+    },
+    {
+        "id": "P088_damage_amount_trigger",
+        "description": "Whenever a source [you control] deals N or more [combat ]damage to [an opponent|a player], <effect>."
+                       " -> trigger dealsDamage with amountAtLeast N (DSL 0.28).",
+        "regex": batch4.AMOUNT_TRIGGER_REGEX,
+        "kind": "triggered",
+        "samples": ["Dragonborn Champion"],
+        "since": "0.28",
+    },
+    {
+        "id": "P089_attack_cost",
+        "description": "Creatures can't attack you [or planeswalkers you control] unless their controller pays <mana> for"
+                       " each creature they control that's attacking you. -> static attackCost (Phyrexian mana where"
+                       " `manaPatternPhyrexian` allows attackCost.cost; DSL 0.28). 'or planeswalkers' is read as 'you'"
+                       " while the manifest has no Planeswalker card type, and refused by name once it has one.",
+        "regex": batch4.ATTACK_COST_REGEX,
+        "kind": "static",
+        "samples": ["Ghostly Prison", "Norn's Annex"],
+        "since": "0.28",
+    },
+    {
+        "id": "P090_cant_cast",
+        "description": "Each player can't cast more than N spell(s) each turn. -> static cantCast moreThan N; Your"
+                       " opponents can't cast spells this turn. -> spell effect cantCast opponents until end of turn"
+                       " (DSL 0.28). Each wording fits one card today (Rule of Law; Silence).",
+        "regex": batch4.alternatives(batch4.CANT_CAST_STATIC_REGEX, batch4.CANT_CAST_SPELL_REGEX),
+        "kind": "mixed",
+        "samples": ["Rule of Law", "Silence"],
+        "since": "0.28",
+    },
+    {
+        "id": "P091_no_maximum_hand_size",
+        "description": "You have no maximum hand size. -> static noMaximumHandSize for you (DSL 0.28).",
+        "regex": batch4.HAND_SIZE_REGEX,
+        "kind": "static",
+        "samples": ["Reliquary Tower"],
+        "since": "0.28",
+    },
+    {
+        "id": "P092_combat_target_damage",
+        "description": "<costs>: ~ deals N damage to target attacking [or blocking] creature. -> activated damage, target"
+                       " creature with state attacking (or anyOf attacking/blocking) (DSL 0.28).",
+        "regex": batch4.COMBAT_TARGET_REGEX,
+        "kind": "activated",
+        "samples": ["Desert", "Eiganjo, Seat of the Empire"],
+        "since": "0.28",
+    },
+    {
+        "id": "P093_choose_source_prevent_next",
+        "description": "<costs>: The next time a source of your choice would deal damage to ~ this turn, that damage is"
+                       " prevented. -> chooseSource; <costs>: Prevent the next N damage that would be dealt to ~ this"
+                       " turn. -> preventDamage N to self (DSL 0.28). The choose-a-source wording fits one card today"
+                       " (Opal-Eye, Konda's Yojimbo).",
+        "regex": batch4.alternatives(batch4.CHOOSE_SOURCE_REGEX, batch4.PREVENT_NEXT_REGEX),
+        "kind": "activated",
+        "samples": ["Opal-Eye, Konda's Yojimbo"],
+        "since": "0.28",
+    },
+    {
+        "id": "P094_combat_trigger_effects",
+        "description": "Whenever <trigger>, [you may have ]target creature block it this turn if able. -> mustBlock;"
+                       " Whenever <trigger>, [if it's the first combat phase of the turn, ]untap it. After this phase,"
+                       " there is an additional combat phase. (joined by `batch4.join`) -> untap + additionalCombatPhase;"
+                       " Whenever <trigger>, you may cast target <type> card from your graveyard this turn. ->"
+                       " castFromGraveyard (DSL 0.28). The untap and graveyard wordings each fit one card today (Genji"
+                       " Glove; Norika Yamazaki, the Poet).",
+        "regex": batch4.alternatives(batch4.MUST_BLOCK_REGEX, batch4.UNTAP_REGEX, batch4.GRAVEYARD_CAST_REGEX),
+        "kind": "triggered",
+        "samples": ["Grappling Hook", "Genji Glove", "Norika Yamazaki, the Poet"],
+        "since": "0.28",
+    },
+    {
+        "id": "P095_attach_then_reflexive",
+        "description": "When <trigger>, attach any number of|up to N target Equipment you control to target creature you"
+                       " control. When you do, <effect>. (joined by `batch4.join`) -> attach, then a reflexive trigger"
+                       " when at least one was attached (DSL 0.28). Fits one card today (Thorin, Mountain-king).",
+        "regex": batch4.REFLEXIVE_REGEX,
+        "kind": "triggered",
+        "samples": ["Thorin, Mountain-king"],
+        "since": "0.28",
+    },
+    {
+        "id": "P096_granted_myriad_and_mana",
+        "description": "<subject> has|have myriad. -> grantAbility keyword myriad; <Subtype>s you control have"
+                       " \"<mana ability>\". -> grantAbility of the inner activated ability; <costs>: Add N mana of"
+                       " any one color. -> addMana W orColors (DSL 0.28). 'create that many' after a damage trigger is"
+                       " refused by name (`amount_that_many`, engine batch E5).",
+        "regex": batch4.alternatives(batch4.MYRIAD_REGEX, batch4.GRANT_MANA_REGEX, batch4.ANY_ONE_COLOR_REGEX),
+        "kind": "mixed",
+        "samples": ["Blade of Selves", "Goldspan Dragon"],
+        "since": "0.28",
+    },
+    {
+        "id": "P097_attacks_or_targeted_by_spell",
+        "description": "Whenever ~ attacks or becomes the target of a spell, <effect>. -> trigger attacks orOn"
+                       " becomesTarget by a spell (DSL 0.28). Fits one card today (Goldspan Dragon).",
+        "regex": batch4.TARGETED_BY_SPELL_REGEX,
+        "kind": "triggered",
+        "samples": ["Goldspan Dragon"],
+        "since": "0.28",
+    },
 ]
 
 # Card batch 1 (engine 0.3.36, DSL 0.25): pattern id -> builder in `grants.py`.
@@ -952,6 +1068,9 @@ MISSING_PATTERNS: list[dict] = [
         "id": "M03_replacement",
         "regex": r"\binstead\b",
         "regex02": r"\A(?!If ~ would die, exile it instead\.\Z).*\binstead\b",
+        # Card batch 4 (DSL 0.28): the damage replacements and the redirect that `batch4.py` reads.
+        "excepts": [(batch4.ADD_DAMAGE_REGEX, "0.28"), (batch4.LIFE_FLOOR_REGEX, "0.28"),
+                    (batch4.CHOOSE_SOURCE_REGEX, "0.28")],
         "construct": "replacement_effect",
         "proposedNodeShape": {
             "node": "replaceEvent",
@@ -1669,6 +1788,9 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
     if pid in batch3.IDS:
         read = batch3.read(sentence, dsl, parse_activation_costs)
         return {} if read is None or read[0] != pid else read[1]
+    if pid in batch4.IDS:
+        read = batch4.read(sentence, dsl, parse_activation_costs)
+        return {} if read is None or read[0] != pid else read[1]
     if pid in GRANT_BUILDERS:
         man = events._manifest()
         fn = GRANT_BUILDERS[pid]
@@ -1800,6 +1922,9 @@ def match_pattern(sentence: str, dsl: str = "0.1") -> tuple[dict | None, dict | 
 def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
     """One sentence through the missing-construct detectors and the patterns -> (pattern id, fragment).
     {} is "no pattern read it"; {"missing_only": record} is a missing-construct hit."""
+    joined = batch4.read_joined(s, dsl, parse_activation_costs)
+    if joined is not None:                                 # P095: a sentence only `batch4.join` makes (DSL 0.28)
+        return joined
     miss = match_missing(s, dsl)
     if miss:
         return None, {"missing_only": miss}
@@ -1816,6 +1941,10 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
             return alt
         # Card batch 3 (DSL 0.27, `batch3.py`): also only what no older reader read.
         alt = batch3.read(s, dsl, parse_activation_costs)
+        if alt is not None:
+            return alt
+        # Card batch 4 (DSL 0.28, `batch4.py`): also only what no older reader read.
+        alt = batch4.read(s, dsl, parse_activation_costs)
         if alt is not None:
             return alt
     if pat is None:
@@ -2194,6 +2323,8 @@ def _bind_activation_restriction(marked: list[tuple[str, bool]], dsl: str) \
             # Card batch 3 (DSL 0.27): "Activate only if ...", "Spend this mana only ...", a spend rider (`batch3.py`).
             so_far = hosts[marked[host][0]][index] or {}
             extra = batch3.follow(sentence, {**host_ability, **so_far}, dsl)
+            if extra is None:                              # card batch 4 (DSL 0.28): an "Activate only during" step
+                extra = batch4.follow(sentence, {**host_ability, **so_far}, dsl)
             if isinstance(extra, Refused):
                 refusals.append({"construct": extra.construct, "oraclePhrase": sentence.strip(),
                                  "proposedNodeShape": {"note": extra.reason}})
@@ -2231,6 +2362,7 @@ def parse_text(
     if dsl_at_least(dsl, "0.25"):
         marked = grants.join_attach_then_grant(marked)     # P071: the attach trigger and its "That creature gains"
     marked = batch3.join(marked, dsl)                      # P079 / P086: two-sentence wordings read as one (0.27)
+    marked = batch4.join(marked, dsl)                      # P094 / P095: two-sentence wordings read as one (0.28)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)

@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.38",
-  "dsl": "0.27",
+  "engine": "0.3.42",
+  "dsl": "0.28",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -59,9 +59,7 @@
     {
       "name": "Blade of Selves",
       "count": 1,
-      "status": "residue",
-      "blocker": "Equipped creature has myriad.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Bofur, Reliable Guardian // Concerted Care",
@@ -237,9 +235,7 @@
     {
       "name": "Genji Glove",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Gimli of the Glittering Caves",
@@ -465,9 +461,7 @@
     {
       "name": "Thorin, Mountain-king",
       "count": 1,
-      "status": "residue",
-      "blocker": "When ~ enters, attach any number of target Equipment you control to target creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Torbran, Thane of Red Fell",
@@ -634,6 +628,44 @@
             {
               "cost": "mana",
               "amount": "{2}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blade_of_selves",
+      "oracleId": "9c329f3d-4d0a-4012-8aa6-92afdd120a52",
+      "name": "Blade of Selves",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature has myriad. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\nEquip {4}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantAbility",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "ability": {
+            "kind": "keyword",
+            "keyword": "myriad"
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}"
             }
           ]
         }
@@ -1557,6 +1589,66 @@
                 "controller": "you",
                 "of": "player"
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genji_glove",
+      "oracleId": "8242cd78-6675-43b5-8924-0a88c3aa6f76",
+      "name": "Genji Glove",
+      "manaCost": "{5}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature has double strike.\nWhenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.\nEquip {3}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "double_strike"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            }
+          },
+          "effects": [
+            {
+              "node": "untap",
+              "target": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              }
+            },
+            {
+              "node": "additionalCombatPhase"
+            }
+          ],
+          "interveningIf": {
+            "condition": "firstCombatPhase"
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
             }
           ]
         }
@@ -2665,6 +2757,101 @@
               },
               "keyword": "double_strike",
               "duration": "untilEndOfTurn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thorin_mountain_king",
+      "oracleId": "94917b80-ac32-45ab-b4ee-157ade024bcd",
+      "name": "Thorin, Mountain-king",
+      "manaCost": "{3}{R}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Noble"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 3,
+      "toughness": 4,
+      "text": "Trample\nWhen Thorin enters, attach any number of target Equipment you control to target creature you control. When one or more Equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature.",
+      "keywords": [
+        "trample"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "of": "permanent",
+                "mode": "target",
+                "controller": "you",
+                "subtypes": [
+                  "Equipment"
+                ],
+                "quantity": {
+                  "kind": "upTo"
+                }
+              },
+              "to": {
+                "of": "permanent",
+                "mode": "target",
+                "controller": "you",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "reflexive",
+              "when": {
+                "attachedThisWay": {
+                  "atLeast": 1
+                }
+              },
+              "ability": {
+                "effects": [
+                  {
+                    "node": "damage",
+                    "source": {
+                      "of": "permanent",
+                      "ref": "triggerObject"
+                    },
+                    "amount": {
+                      "kind": "statOf",
+                      "stat": "power",
+                      "of": "triggerObject"
+                    },
+                    "target": {
+                      "of": "permanent",
+                      "mode": "target",
+                      "types": [
+                        "Creature"
+                      ],
+                      "quantity": {
+                        "kind": "upTo",
+                        "n": 1
+                      }
+                    }
+                  }
+                ]
+              }
             }
           ]
         }

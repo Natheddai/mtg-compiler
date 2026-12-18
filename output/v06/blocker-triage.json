@@ -1,67 +1,7 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 165,
+  "cardsNotFullySupported": 151,
   "engineGaps": [
-    {
-      "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "Explore",
-        "Forge Anew",
-        "Genji Glove",
-        "Goldspan Dragon",
-        "Leonardo, Sewer Samurai",
-        "Mystic Forge",
-        "Norika Yamazaki, the Poet",
-        "Reliquary Tower",
-        "Rhythm of the Wild",
-        "Rishkar's Expertise",
-        "Rule of Law",
-        "Sigarda's Aid",
-        "Silence",
-        "Strength-Testing Hammer",
-        "Strionic Resonator",
-        "The Wandering Emperor",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [
-        "Reliquary Tower",
-        "Rule of Law",
-        "Silence"
-      ],
-      "id": "rules-effects",
-      "proposedNodeShape": {
-        "rule": "<id>",
-        "static": "ruleChange"
-      },
-      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
-    },
-    {
-      "cardsBlocked": [
-        "Dragonborn Champion",
-        "Opal-Eye, Konda's Yojimbo",
-        "Prismatic Strands",
-        "Torbran, Thane of Red Fell",
-        "Worship",
-        "You Look Upon the Tarrasque"
-      ],
-      "cardsUnblocked": [
-        "Opal-Eye, Konda's Yojimbo",
-        "Torbran, Thane of Red Fell",
-        "Worship"
-      ],
-      "id": "replacement-damage-rules",
-      "proposedNodeShape": {
-        "instead": {
-          "amount": 2,
-          "mode": "plus"
-        },
-        "replaces": {
-          "event": "damage",
-          "source": "<selector>"
-        }
-      },
-      "title": "damage prevention or modification with filters and rules-changing replacements"
-    },
     {
       "cardsBlocked": [
         "Auron, Venerated Guardian",
@@ -154,33 +94,18 @@
     },
     {
       "cardsBlocked": [
-        "Barbarian Class",
-        "Blade of Selves",
-        "Brave the Elements",
-        "Feat of Resistance",
-        "Hammers of Moradin",
-        "Mosswort Bridge",
-        "Obelisk of Urd",
-        "Rhythm of the Wild",
-        "Taurean Mauler",
-        "The Wandering Rescuer",
-        "Thorin Oakenshield",
-        "Thran Power Suit"
+        "Dragonborn Champion",
+        "Opal-Eye, Konda's Yojimbo"
       ],
       "cardsUnblocked": [
-        "Blade of Selves"
+        "Dragonborn Champion",
+        "Opal-Eye, Konda's Yojimbo"
       ],
-      "id": "keywords-new",
+      "id": "checker-probe",
       "proposedNodeShape": {
-        "keywords": [
-          "shroud",
-          "unblockable",
-          "protection",
-          "myriad",
-          "changeling"
-        ]
+        "note": "an engine checker fix, no new node"
       },
-      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
+      "title": "engine checker smoke probe fails a card the compiler builds as the README says (a DealsDamage watcher trigger never placed; defender with bushido)"
     },
     {
       "cardsBlocked": [
@@ -242,29 +167,6 @@
     },
     {
       "cardsBlocked": [
-        "Chaos Dragon",
-        "Dwarven Vigilantes",
-        "Dáin, Lord of the Iron Hills",
-        "Ghostly Prison",
-        "Grappling Hook",
-        "Norn's Annex",
-        "Sphere of Safety",
-        "Summon: Yojimbo",
-        "The Eternal Wanderer",
-        "You Look Upon the Tarrasque"
-      ],
-      "cardsUnblocked": [
-        "Ghostly Prison"
-      ],
-      "id": "attack-restrictions",
-      "proposedNodeShape": {
-        "amount": "{2}",
-        "static": "attackTax|mustAttack|mustBlock"
-      },
-      "title": "attack taxes, must-attack, blocking restrictions"
-    },
-    {
-      "cardsBlocked": [
         "Banishing Slash",
         "Beast Within",
         "Big Score",
@@ -313,33 +215,8 @@
     },
     {
       "cardsBlocked": [
-        "Chain Reaction",
-        "Desert",
-        "Dragon Tempest",
-        "Eiganjo, Seat of the Empire",
-        "Klauth's Will",
-        "Magmaquake",
-        "Rile"
-      ],
-      "cardsUnblocked": [
-        "Eiganjo, Seat of the Empire"
-      ],
-      "id": "damage-targets",
-      "proposedNodeShape": {
-        "node": "damage",
-        "target": {
-          "mode": "each|target",
-          "state": [],
-          "stats": []
-        }
-      },
-      "title": "damage to filtered targets or groups"
-    },
-    {
-      "cardsBlocked": [
         "Cathedral of Serra",
         "Dáin Ironfoot",
-        "Goldspan Dragon",
         "Iron Hills Blacksmith",
         "Mountain Stronghold",
         "The Reaver Cleaver"
@@ -373,6 +250,28 @@
         }
       },
       "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
+    },
+    {
+      "cardsBlocked": [
+        "Prismatic Strands",
+        "Torbran, Thane of Red Fell",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [
+        "Torbran, Thane of Red Fell"
+      ],
+      "id": "replacement-damage-rules",
+      "proposedNodeShape": {
+        "instead": {
+          "amount": 2,
+          "mode": "plus"
+        },
+        "replaces": {
+          "event": "damage",
+          "source": "<selector>"
+        }
+      },
+      "title": "damage prevention or modification with filters and rules-changing replacements"
     },
     {
       "cardsBlocked": [
@@ -468,14 +367,12 @@
         "Duergar Hedge-Mage",
         "Dwarven Vigilantes",
         "Forge Anew",
-        "Grappling Hook",
         "Gruul Turf",
         "Hammers of Moradin",
         "Imperial Subduer",
         "Ironsoul Enforcer",
         "Kitsune Dawnblade",
         "Michiko Konda, Truth Seeker",
-        "Norika Yamazaki, the Poet",
         "Oathkeeper, Takeno's Daisho",
         "Ori, Plate Stacker",
         "Ossification",
@@ -483,7 +380,6 @@
         "Summon: Yojimbo",
         "Sword of Fire and Ice",
         "Sword of Hours",
-        "Thorin, Mountain-king",
         "Warstorm Surge"
       ],
       "cardsUnblocked": [],
@@ -513,17 +409,14 @@
         "Depala, Pilot Exemplar",
         "Door of Destinies",
         "Dragon's Hoard",
-        "Dragonborn Champion",
         "Esper Sentinel",
         "Gathering Stone",
         "Glóin, Dwarf Emissary",
-        "Goldspan Dragon",
         "Helm of the Host",
         "Path of Ancestry",
         "Storm-Kiln Artist",
         "Strength-Testing Hammer",
         "Taurean Mauler",
-        "Thorin, Mountain-king",
         "Vanquisher's Banner",
         "Vexing Puzzlebox"
       ],
@@ -621,7 +514,6 @@
         "Ironsoul Enforcer",
         "Koll, the Forgemaster",
         "Michiko Konda, Truth Seeker",
-        "Norika Yamazaki, the Poet",
         "Oathkeeper, Takeno's Daisho",
         "Scourge of Valkas",
         "Sigarda's Aid",
@@ -735,6 +627,56 @@
     },
     {
       "cardsBlocked": [
+        "Cadric, Soul Kindler",
+        "Explore",
+        "Forge Anew",
+        "Leonardo, Sewer Samurai",
+        "Mystic Forge",
+        "Rhythm of the Wild",
+        "Rishkar's Expertise",
+        "Sigarda's Aid",
+        "Strength-Testing Hammer",
+        "Strionic Resonator",
+        "The Wandering Emperor",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "rules-effects",
+      "proposedNodeShape": {
+        "rule": "<id>",
+        "static": "ruleChange"
+      },
+      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
+    },
+    {
+      "cardsBlocked": [
+        "Barbarian Class",
+        "Brave the Elements",
+        "Feat of Resistance",
+        "Hammers of Moradin",
+        "Mosswort Bridge",
+        "Obelisk of Urd",
+        "Rhythm of the Wild",
+        "Taurean Mauler",
+        "The Wandering Rescuer",
+        "Thorin Oakenshield",
+        "Thran Power Suit"
+      ],
+      "cardsUnblocked": [],
+      "id": "keywords-new",
+      "proposedNodeShape": {
+        "keywords": [
+          "shroud",
+          "unblockable",
+          "protection",
+          "myriad",
+          "changeling"
+        ]
+      },
+      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
+    },
+    {
+      "cardsBlocked": [
         "Arena of Glory",
         "Component Pouch",
         "Crucible of the Spirit Dragon",
@@ -843,6 +785,24 @@
     },
     {
       "cardsBlocked": [
+        "Chaos Dragon",
+        "Dwarven Vigilantes",
+        "Dáin, Lord of the Iron Hills",
+        "Sphere of Safety",
+        "Summon: Yojimbo",
+        "The Eternal Wanderer",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [],
+      "id": "attack-restrictions",
+      "proposedNodeShape": {
+        "amount": "{2}",
+        "static": "attackTax|mustAttack|mustBlock"
+      },
+      "title": "attack taxes, must-attack, blocking restrictions"
+    },
+    {
+      "cardsBlocked": [
         "Bifur, Melodic Rider",
         "Depala, Pilot Exemplar",
         "Dáin's Company",
@@ -862,28 +822,6 @@
         "while": "<condition>"
       },
       "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
-    },
-    {
-      "cardsBlocked": [
-        "Dáin Ironfoot",
-        "Fíli the Pathfinder",
-        "Glóin, Dwarf Emissary",
-        "Goldspan Dragon",
-        "Iron Hills Blacksmith",
-        "Storm-Kiln Artist",
-        "Thorin, King of Durin's Folk"
-      ],
-      "cardsUnblocked": [],
-      "id": "token-in-trigger",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "createToken"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "createToken as a triggered effect"
     },
     {
       "cardsBlocked": [
@@ -923,24 +861,24 @@
     },
     {
       "cardsBlocked": [
-        "Ancestral Katana",
         "Dáin Ironfoot",
-        "Hammer of Nazahn",
-        "Hero's Blade",
-        "Sigarda's Aid",
-        "Thorin, Mountain-king"
+        "Fíli the Pathfinder",
+        "Glóin, Dwarf Emissary",
+        "Iron Hills Blacksmith",
+        "Storm-Kiln Artist",
+        "Thorin, King of Durin's Folk"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-attach",
+      "id": "token-in-trigger",
       "proposedNodeShape": {
         "effects": [
           {
-            "node": "attach"
+            "node": "createToken"
           }
         ],
         "kind": "triggered"
       },
-      "title": "attach as a triggered effect"
+      "title": "createToken as a triggered effect"
     },
     {
       "cardsBlocked": [
@@ -964,6 +902,26 @@
         "kind": "triggered"
       },
       "title": "addCounters as a triggered effect, including on a group or other counter kinds"
+    },
+    {
+      "cardsBlocked": [
+        "Chain Reaction",
+        "Dragon Tempest",
+        "Klauth's Will",
+        "Magmaquake",
+        "Rile"
+      ],
+      "cardsUnblocked": [],
+      "id": "damage-targets",
+      "proposedNodeShape": {
+        "node": "damage",
+        "target": {
+          "mode": "each|target",
+          "state": [],
+          "stats": []
+        }
+      },
+      "title": "damage to filtered targets or groups"
     },
     {
       "cardsBlocked": [
@@ -1002,20 +960,23 @@
     },
     {
       "cardsBlocked": [
-        "Crown of Gondor",
-        "Duergar Hedge-Mage",
-        "Genji Glove",
-        "Koll, the Forgemaster"
+        "Ancestral Katana",
+        "Dáin Ironfoot",
+        "Hammer of Nazahn",
+        "Hero's Blade",
+        "Sigarda's Aid"
       ],
       "cardsUnblocked": [],
-      "id": "intervening-if",
+      "id": "trigger-attach",
       "proposedNodeShape": {
-        "interveningIf": {
-          "atLeast": 3,
-          "condition": "controls"
-        }
+        "effects": [
+          {
+            "node": "attach"
+          }
+        ],
+        "kind": "triggered"
       },
-      "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
+      "title": "attach as a triggered effect"
     },
     {
       "cardsBlocked": [
@@ -1079,18 +1040,19 @@
     },
     {
       "cardsBlocked": [
-        "Desert",
-        "Inventors' Fair"
+        "Crown of Gondor",
+        "Duergar Hedge-Mage",
+        "Koll, the Forgemaster"
       ],
       "cardsUnblocked": [],
-      "id": "activate-if-any",
+      "id": "intervening-if",
       "proposedNodeShape": {
-        "activateIf": {
-          "condition": "any",
-          "of": []
+        "interveningIf": {
+          "atLeast": 3,
+          "condition": "controls"
         }
       },
-      "title": "activateIf beyond controls-a-named-definition (count, type or subtype filters, any) and combat-step timing"
+      "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
     },
     {
       "cardsBlocked": [
@@ -1109,18 +1071,6 @@
         }
       },
       "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
-    },
-    {
-      "cardsBlocked": [
-        "Duergar Mine-Captain",
-        "Norn's Annex"
-      ],
-      "cardsUnblocked": [],
-      "id": "hybrid-mana",
-      "proposedNodeShape": {
-        "manaPattern": "allow {R/W} {W/P}"
-      },
-      "title": "hybrid and Phyrexian mana symbols"
     },
     {
       "cardsBlocked": [
@@ -1233,6 +1183,20 @@
     },
     {
       "cardsBlocked": [
+        "Inventors' Fair"
+      ],
+      "cardsUnblocked": [],
+      "id": "activate-if-any",
+      "proposedNodeShape": {
+        "activateIf": {
+          "condition": "any",
+          "of": []
+        }
+      },
+      "title": "activateIf beyond controls-a-named-definition (count, type or subtype filters, any) and combat-step timing"
+    },
+    {
+      "cardsBlocked": [
         "Barbarian Class"
       ],
       "cardsUnblocked": [],
@@ -1275,6 +1239,17 @@
         "restriction": "<selector>"
       },
       "title": "equip with a restriction (equip legendary creature, Human, commander)"
+    },
+    {
+      "cardsBlocked": [
+        "Duergar Mine-Captain"
+      ],
+      "cardsUnblocked": [],
+      "id": "hybrid-mana",
+      "proposedNodeShape": {
+        "manaPattern": "allow {R/W} {W/P}"
+      },
+      "title": "hybrid and Phyrexian mana symbols"
     },
     {
       "cardsBlocked": [
@@ -1342,7 +1317,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.38",
+  "engineVersion": "0.3.42",
   "groups": [
     {
       "capabilities": [
@@ -1441,17 +1416,6 @@
         "activate-if-any"
       ],
       "cards": [
-        "Desert"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "activate only during the end of combat step."
-    },
-    {
-      "capabilities": [
-        "activate-if-any"
-      ],
-      "cards": [
         "Inventors' Fair"
       ],
       "class": "engine-gap",
@@ -1469,17 +1433,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "add an amount of mana of that color equal to the number of creatures you control of the chosen type."
-    },
-    {
-      "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
-        "Genji Glove"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "after this phase, there is an additional combat phase."
     },
     {
       "capabilities": [
@@ -1667,18 +1620,6 @@
     },
     {
       "capabilities": [
-        "activated-from-hand",
-        "damage-targets"
-      ],
-      "cards": [
-        "Eiganjo, Seat of the Empire"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "channel — {M}, discard this card: it deals N damage to target attacking or blocking creature."
-    },
-    {
-      "capabilities": [
         "choose-on-entry",
         "keywords-new"
       ],
@@ -1806,18 +1747,6 @@
     {
       "capabilities": [
         "attack-restrictions",
-        "hybrid-mana"
-      ],
-      "cards": [
-        "Norn's Annex"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures can't attack you or planeswalkers you control unless their controller pays {H} for each of those creatures."
-    },
-    {
-      "capabilities": [
-        "attack-restrictions",
         "variable-amounts"
       ],
       "cards": [
@@ -1826,17 +1755,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures, where x is the number of enchantments you control."
-    },
-    {
-      "capabilities": [
-        "attack-restrictions"
-      ],
-      "cards": [
-        "Ghostly Prison"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures can't attack you unless their controller pays {M} for each creature they control that's attacking you."
     },
     {
       "capabilities": [
@@ -2062,17 +1980,6 @@
     },
     {
       "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
-        "Rule of Law"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "each player can't cast more than one spell each turn."
-    },
-    {
-      "capabilities": [
         "multi-effect",
         "sacrifice-players"
       ],
@@ -2209,17 +2116,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "equipped creature gets +N/+N until end of turn."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Blade of Selves"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature has myriad."
     },
     {
       "capabilities": [
@@ -2481,17 +2377,6 @@
     },
     {
       "capabilities": [
-        "replacement-damage-rules"
-      ],
-      "cards": [
-        "Worship"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you control a creature, damage that would reduce your life total to less than N reduces it to N instead."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "token-activated-or-spell",
         "token-rich"
@@ -2742,6 +2627,18 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "no more than one creature can attack ~ each combat."
+    },
+    {
+      "capabilities": [
+        "checker-probe"
+      ],
+      "cards": [
+        "Dragonborn Champion",
+        "Opal-Eye, Konda's Yojimbo"
+      ],
+      "class": "engine-gap",
+      "count": 2,
+      "phrase": "no residue: checker fail"
     },
     {
       "capabilities": [
@@ -3283,18 +3180,6 @@
     },
     {
       "capabilities": [
-        "granted-abilities",
-        "rules-effects"
-      ],
-      "cards": [
-        "Goldspan Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "treasures you control have \"{T}, sacrifice ~: add N mana of any one color.\"."
-    },
-    {
-      "capabilities": [
         "tap-untap"
       ],
       "cards": [
@@ -3366,18 +3251,6 @@
     },
     {
       "capabilities": [
-        "trigger-events",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Thorin, Mountain-king"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when one or more equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature."
-    },
-    {
-      "capabilities": [
         "mana-restricted",
         "scry-draw-discard",
         "trigger-events"
@@ -3435,18 +3308,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "when ~ enters and at the beginning of your upkeep, look at the top card of your library."
-    },
-    {
-      "capabilities": [
-        "trigger-attach",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Thorin, Mountain-king"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, attach any number of target equipment you control to target creature you control."
     },
     {
       "capabilities": [
@@ -3671,19 +3532,6 @@
     },
     {
       "capabilities": [
-        "rules-effects",
-        "trigger-targets",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Norika Yamazaki, the Poet"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a samurai or warrior you control attacks alone, you may cast target enchantment card from your graveyard this turn."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "trigger-watcher-filters"
       ],
@@ -3706,18 +3554,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice."
-    },
-    {
-      "capabilities": [
-        "replacement-damage-rules",
-        "trigger-events"
-      ],
-      "cards": [
-        "Dragonborn Champion"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a source you control deals N or more damage to a player, draw a card."
     },
     {
       "capabilities": [
@@ -3821,18 +3657,6 @@
     },
     {
       "capabilities": [
-        "intervening-if",
-        "rules-effects"
-      ],
-      "cards": [
-        "Genji Glove"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature attacks, if it's the first combat phase of the turn, untap it."
-    },
-    {
-      "capabilities": [
         "trigger-counters",
         "trigger-targets"
       ],
@@ -3854,18 +3678,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever equipped creature attacks, roll a N-sided die."
-    },
-    {
-      "capabilities": [
-        "attack-restrictions",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Grappling Hook"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature attacks, you may have target creature block it this turn if able."
     },
     {
       "capabilities": [
@@ -4062,18 +3874,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever ~ attacks and isn't blocked, you may have it deal damage equal to its power to target creature."
-    },
-    {
-      "capabilities": [
-        "token-in-trigger",
-        "trigger-events"
-      ],
-      "cards": [
-        "Goldspan Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ attacks or becomes the target of a spell, create a treasure token."
     },
     {
       "capabilities": [
@@ -4294,17 +4094,6 @@
     },
     {
       "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
-        "Reliquary Tower"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you have no maximum hand size."
-    },
-    {
-      "capabilities": [
         "cost-modifiers",
         "multi-effect",
         "rules-effects"
@@ -4430,17 +4219,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "you may reveal a dwarf or equipment card from among them and put it into your hand."
-    },
-    {
-      "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
-        "Silence"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "your opponents can't cast spells this turn."
     },
     {
       "capabilities": [
@@ -4683,17 +4461,6 @@
     },
     {
       "capabilities": [
-        "replacement-damage-rules"
-      ],
-      "cards": [
-        "Opal-Eye, Konda's Yojimbo"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}: prevent the next N damage that would be dealt to ~ this turn."
-    },
-    {
-      "capabilities": [
         "activated-other-effects",
         "library-top"
       ],
@@ -4772,28 +4539,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{T}: roll a d20."
-    },
-    {
-      "capabilities": [
-        "replacement-damage-rules"
-      ],
-      "cards": [
-        "Opal-Eye, Konda's Yojimbo"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}: the next time a source of your choice would deal damage this turn, that damage is dealt to ~ instead."
-    },
-    {
-      "capabilities": [
-        "damage-targets"
-      ],
-      "cards": [
-        "Desert"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}: ~ deals N damage to target attacking creature."
     },
     {
       "capabilities": [
@@ -4949,11 +4694,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Blade of Selves",
-      "gap": "keywords-new"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Brainstone",
       "gap": "scry-draw-discard"
     },
@@ -4964,18 +4704,13 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Eerie Interlude",
-      "gap": "zone-return"
-    },
-    {
-      "alsoNeedsCompilerWork": true,
-      "card": "Eiganjo, Seat of the Empire",
-      "gap": "damage-targets"
+      "card": "Dragonborn Champion",
+      "gap": "checker-probe"
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Ghostly Prison",
-      "gap": "attack-restrictions"
+      "card": "Eerie Interlude",
+      "gap": "zone-return"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -4995,17 +4730,7 @@
     {
       "alsoNeedsCompilerWork": false,
       "card": "Opal-Eye, Konda's Yojimbo",
-      "gap": "replacement-damage-rules"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Reliquary Tower",
-      "gap": "rules-effects"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Rule of Law",
-      "gap": "rules-effects"
+      "gap": "checker-probe"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -5016,11 +4741,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Shadowspear",
       "gap": "activated-other-effects"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Silence",
-      "gap": "rules-effects"
     },
     {
       "alsoNeedsCompilerWork": true,
@@ -5046,11 +4766,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Tormenting Voice",
       "gap": "additional-cost"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Worship",
-      "gap": "replacement-damage-rules"
     }
   ]
 }

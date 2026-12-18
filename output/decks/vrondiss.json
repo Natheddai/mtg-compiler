@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.38",
-  "dsl": "0.27",
+  "engine": "0.3.42",
+  "dsl": "0.28",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -112,9 +112,7 @@
     {
       "name": "Desert",
       "count": 1,
-      "status": "residue",
-      "blocker": "{T}: This land deals 1 damage to target attacking creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dragon Tempest",
@@ -133,8 +131,8 @@
     {
       "name": "Dragonborn Champion",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a source you control deals 5 or more damage to a player, draw a card.",
+      "status": "checker_fail",
+      "blocker": "engine checker: fail",
       "refusal": null
     },
     {
@@ -208,9 +206,7 @@
     {
       "name": "Goldspan Dragon",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever this creature attacks or becomes the target of a spell, create a Treasure token.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Green Sun's Twilight",
@@ -885,6 +881,67 @@
       }
     },
     {
+      "id": "desert",
+      "oracleId": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+      "name": "Desert",
+      "types": [
+        "Land"
+      ],
+      "subtypes": [
+        "Desert"
+      ],
+      "text": "{T}: Add {C}.\n{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "C",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "damage",
+              "amount": 1,
+              "target": {
+                "of": "permanent",
+                "mode": "target",
+                "types": [
+                  "Creature"
+                ],
+                "state": [
+                  "attacking"
+                ]
+              }
+            }
+          ],
+          "activateIf": {
+            "condition": "step",
+            "step": "endOfCombat"
+          }
+        }
+      ]
+    },
+    {
       "id": "dragonlord_s_servant",
       "oracleId": "faf81ae0-0b35-45ef-a50d-6cecf0c0eeeb",
       "name": "Dragonlord's Servant",
@@ -1258,6 +1315,100 @@
             "anyColors": [
               "R",
               "G"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "goldspan_dragon",
+      "oracleId": "716b3ea2-45b7-4a8f-af72-de7f4e510eff",
+      "name": "Goldspan Dragon",
+      "manaCost": "{3}{R}{R}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Flying, haste\nWhenever this creature attacks or becomes the target of a spell, create a Treasure token.\nTreasures you control have \"{T}, Sacrifice this artifact: Add two mana of any one color.\"",
+      "keywords": [
+        "flying",
+        "haste"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "orOn": [
+              "becomesTarget"
+            ],
+            "source": {
+              "self": true
+            },
+            "by": {
+              "of": "spell"
+            }
+          },
+          "effects": [
+            {
+              "node": "createToken",
+              "predefined": "Treasure",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "grantAbility",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "subtypes": [
+              "Treasure"
+            ]
+          },
+          "duration": "indefinite",
+          "ability": {
+            "kind": "activated",
+            "costs": [
+              {
+                "cost": "tap"
+              },
+              {
+                "cost": "sacrifice",
+                "selector": {
+                  "self": true
+                }
+              }
+            ],
+            "effects": [
+              {
+                "node": "addMana",
+                "color": "W",
+                "orColors": [
+                  "U",
+                  "B",
+                  "R",
+                  "G"
+                ],
+                "amount": 2,
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
             ]
           }
         }

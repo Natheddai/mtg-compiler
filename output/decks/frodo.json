@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.38",
-  "dsl": "0.27",
+  "engine": "0.3.42",
+  "dsl": "0.28",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -125,9 +125,7 @@
     {
       "name": "Rule of Law",
       "count": 1,
-      "status": "residue",
-      "blocker": "Each player can't cast more than one spell each turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dúnedain Blade",
@@ -187,16 +185,12 @@
     {
       "name": "Genji Glove",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Ghostly Prison",
       "count": 1,
-      "status": "residue",
-      "blocker": "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Flawless Maneuver",
@@ -311,9 +305,7 @@
     {
       "name": "Norn's Annex",
       "count": 1,
-      "status": "residue",
-      "blocker": "Creatures can't attack you or planeswalkers you control unless their controller pays {W/P} for each of those creatures.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Open the Armory",
@@ -359,9 +351,7 @@
     {
       "name": "Reliquary Tower",
       "count": 1,
-      "status": "residue",
-      "blocker": "You have no maximum hand size.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Shadowspear",
@@ -380,9 +370,7 @@
     {
       "name": "Silence",
       "count": 1,
-      "status": "residue",
-      "blocker": "Your opponents can't cast spells this turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Silver Shroud Costume",
@@ -469,9 +457,7 @@
     {
       "name": "Worship",
       "count": 1,
-      "status": "residue",
-      "blocker": "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Wrench",
@@ -972,6 +958,28 @@
       ]
     },
     {
+      "id": "rule_of_law",
+      "oracleId": "53e88e64-6f82-4154-a66e-6aeb0154b368",
+      "name": "Rule of Law",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Each player can't cast more than one spell each turn.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "cantCast",
+          "players": "eachPlayer",
+          "moreThan": 1,
+          "duration": "whileSourceRemains"
+        }
+      ]
+    },
+    {
       "id": "dunedain_blade",
       "oracleId": "4b418846-6426-448a-b4cb-ce631e0a99a2",
       "name": "Dúnedain Blade",
@@ -1222,6 +1230,95 @@
             "condition": "turn",
             "whose": "you"
           }
+        }
+      ]
+    },
+    {
+      "id": "genji_glove",
+      "oracleId": "8242cd78-6675-43b5-8924-0a88c3aa6f76",
+      "name": "Genji Glove",
+      "manaCost": "{5}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature has double strike.\nWhenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.\nEquip {3}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "double_strike"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            }
+          },
+          "effects": [
+            {
+              "node": "untap",
+              "target": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              }
+            },
+            {
+              "node": "additionalCombatPhase"
+            }
+          ],
+          "interveningIf": {
+            "condition": "firstCombatPhase"
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ghostly_prison",
+      "oracleId": "e828b189-0e8f-43b8-b909-4c23e742e028",
+      "name": "Ghostly Prison",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Creatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "attackCost",
+          "cost": "{2}",
+          "defender": "you",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "whileSourceRemains"
         }
       ]
     },
@@ -1729,6 +1826,35 @@
       ]
     },
     {
+      "id": "norn_s_annex",
+      "oracleId": "9a1fbe72-4a17-42be-8e23-d7d30a5e59c1",
+      "name": "Norn's Annex",
+      "manaCost": "{3}{W/P}{W/P}",
+      "types": [
+        "Artifact"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "({W/P} can be paid with either {W} or 2 life.)\nCreatures can't attack you or planeswalkers you control unless their controller pays {W/P} for each of those creatures.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "attackCost",
+          "cost": "{W/P}",
+          "defender": "you",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "whileSourceRemains"
+        }
+      ]
+    },
+    {
       "id": "open_the_armory",
       "oracleId": "2ecf7771-8061-4710-ad2e-80b092ae0b4b",
       "name": "Open the Armory",
@@ -1856,6 +1982,68 @@
           ]
         }
       ]
+    },
+    {
+      "id": "reliquary_tower",
+      "oracleId": "c23e5b80-08d2-4e24-9908-fe2aa4f30f6f",
+      "name": "Reliquary Tower",
+      "types": [
+        "Land"
+      ],
+      "text": "You have no maximum hand size.\n{T}: Add {C}.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "noMaximumHandSize",
+          "affected": {
+            "of": "player",
+            "controller": "you"
+          },
+          "duration": "whileSourceRemains"
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "C",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silence",
+      "oracleId": "8aed54cb-d1bb-45ad-adbe-38e55d84ff31",
+      "name": "Silence",
+      "manaCost": "{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Your opponents can't cast spells this turn.",
+      "spell": {
+        "targets": "none",
+        "effects": [
+          {
+            "node": "cantCast",
+            "players": "opponents",
+            "duration": "untilEndOfTurn"
+          }
+        ]
+      }
     },
     {
       "id": "silver_shroud_costume",
@@ -2307,6 +2495,43 @@
               "amount": "{2}"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "worship",
+      "oracleId": "99f9a4c8-b59f-4a41-8577-6c1e4684b240",
+      "name": "Worship",
+      "manaCost": "{3}{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "damage",
+            "scope": "you"
+          },
+          "instead": {
+            "node": "lifeFloor",
+            "amount": 1,
+            "target": "you"
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            }
+          }
         }
       ]
     },
