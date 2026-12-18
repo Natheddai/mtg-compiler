@@ -1,6 +1,6 @@
 """The vendored engine card checker (R-5): `tools/engine-checkcard/`, a framework-dependent
 `dotnet publish` of the engine's own `src/MtgEngine.Tests` (SOURCE.txt), copied unchanged from
-`Natheddai/mtg-reviewer` `relay/engine-checkcard-0.3.38/`. Run it, never read or change it (CLAUDE.md).
+`Natheddai/mtg-reviewer` `relay/engine-checkcard-0.3.42/`. Run it, never read or change it (CLAUDE.md).
 
 This file only pins the vendored bytes against the engine's own SHA256SUMS (its own words: "SHA256SUMS
 is the engine's own"). Running the checker needs the .NET 10 runtime; `mtg_compiler.engine_checkcard`
@@ -43,7 +43,7 @@ def test_vendored_checker_files_match_the_engines_sha256sums():
 
 # SOURCE.txt and SHA256SUMS are relay/report metadata, not hashed payload -- the engine's own
 # SHA256SUMS does not list itself (test_contract.py's `_pack_sums_files` notes the same convention).
-_EXPECTED_FILES = {"MtgEngine.Tests.deps.json", "MtgEngine.Tests.dll", "MtgEngine.Tests.runtimeconfig.json",
+_EXPECTED_FILES = {"BUILD.txt", "MtgEngine.Tests.deps.json", "MtgEngine.Tests.dll", "MtgEngine.Tests.runtimeconfig.json",
                    "MtgEngine.dll", "README.md", "SHA256SUMS", "SOURCE.txt"}
 
 
@@ -53,8 +53,9 @@ def test_every_expected_checker_file_is_vendored():
 
 
 # Since 0.3.32 the pack's SHA256SUMS lists README.md again, next to the four binaries (0.3.30 and 0.3.31 hashed
-# only the binaries: reported then). SOURCE.txt and SHA256SUMS itself stay unhashed relay metadata.
-_HASHED_FILES = {"MtgEngine.Tests.deps.json", "MtgEngine.Tests.dll", "MtgEngine.Tests.runtimeconfig.json",
+# only the binaries: reported then). SOURCE.txt and SHA256SUMS itself stay unhashed relay metadata. Since 0.3.42 the
+# pack also carries BUILD.txt (the commit, SDK and command the engine's dist-check rebuilds from), hashed too.
+_HASHED_FILES = {"BUILD.txt", "MtgEngine.Tests.deps.json", "MtgEngine.Tests.dll", "MtgEngine.Tests.runtimeconfig.json",
                  "MtgEngine.dll", "README.md"}
 
 
@@ -65,8 +66,8 @@ def test_sha256sums_covers_every_file_except_its_own_metadata():
 
 def test_source_names_the_engine_commit_and_pin():
     source = (CHECKER_DIR / "SOURCE.txt").read_text(encoding="utf-8")
-    assert "engine-checkcard-0.3.38" in source
-    assert "d4d8d32" in source  # the engine commit this re-pin names (merge of engine PR 13)
+    assert "engine-checkcard-0.3.42" in source
+    assert "af50d1e" in source  # the engine commit this re-pin names (merge of engine PR 17)
 
 
 def test_checker_runs_and_exits_cleanly_on_an_empty_card_list():
@@ -78,7 +79,7 @@ def test_checker_runs_and_exits_cleanly_on_an_empty_card_list():
     import json
     import tempfile
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump({"schemaVersion": "0.27", "cards": []}, f)
+        json.dump({"schemaVersion": "0.28", "cards": []}, f)
         path = f.name
     result = run_checker(path)
     assert result.exit_code == 0, result

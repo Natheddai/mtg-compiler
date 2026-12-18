@@ -190,12 +190,18 @@ LATE_WITNESSES = [
                                                       "source": {"self": True}},
                      "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
      "0.27", (False, "Constraint")),
+    # dealsAndIsDealtDamage: the random corpus regenerated at 0.3.42 no longer draws it.
+    ({"id": "s4", "oracleId": "o-s4", "name": "S4", "types": ["Creature"], "power": 1, "toughness": 1,
+      "abilities": [{"kind": "triggered", "trigger": {"on": "dealsDamage", "orOn": ["isDealtDamage"],
+                                                      "source": {"self": True}, "combat": True},
+                     "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
+     "0.28", (False, "Constraint")),
 ]
 
 
 @pytest.mark.parametrize("card,dsl,want", LATE_WITNESSES,
                          ids=["isDealtAndDealsDamage", "damageWatcherNotInOrOn", "selfExcludesAnyOf",
-                              "selfExcludesAttachedBy", "orOnDealsAndIsDealtDamage"])
+                              "selfExcludesAttachedBy", "orOnDealsAndIsDealtDamage", "dealsAndIsDealtDamage"])
 def test_late_constraint_witness(card, dsl, want):
     r = ORACLE.check(card, dsl)
     assert (r.supported, r.cause) == want
@@ -364,7 +370,10 @@ SUPPORTED += [creature({"kind": "triggered",
                                                    {"kind": "p1p1", "count": 1} if n == "addCounters" else
                                                    {"name": "T", "power": 1, "toughness": 1, "types": ["Creature"]}
                                                    if n == "createToken" else
-                                                   {} if n in ("sacrifice", "destroy", "transform") else
+                                                   {} if n in ("sacrifice", "destroy", "transform", "untap") else
+                                                   # 0.3.42 (v0.28): mustBlock names the attacker it must block
+                                                   {"attacker": {"of": "permanent", "ref": "triggerObject"}}
+                                                   if n == "mustBlock" else
                                                    {"keyword": "flying"} if n == "grantKeyword" else
                                                    {"sides": 20} if n == "rollDice" else
                                                    {("count" if n in ("draw",) else "amount"): 1}),
@@ -409,6 +418,21 @@ SUPPORTED += [{"id": "w18", "oracleId": "o-w18", "name": "W18", "layout": "dfc",
     {"name": "W18 Back", "types": ["Land"], "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}],
                                                            "effects": [{"node": "addMana", "color": "R",
                                                                         "target": {"of": "player", "controller": "you"}}]}]}]}]
+# Engine 0.3.42 (v0.28): entries the regenerated random corpus no longer draws: an activated `preventDamage` on its
+# target word, a triggered `additionalCombatPhase` and `castFromGraveyard` (a chosen card in your graveyard, manifest
+# triggerTarget.graveyardCard), and spellTriples[createToken/eachOpponent/none].
+SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": "preventDamage", "amount": 1, "target": sel("target", w)}))
+              for w in MANIFEST["v06"]["activatedTargets"].get("preventDamage", [])]
+SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "attacks", "source": {"self": True}},
+                        "effects": [{"node": "additionalCombatPhase"}]}),
+              creature({"kind": "triggered", "trigger": {"on": "attacks", "source": {"self": True}},
+                        "effects": [{"node": "castFromGraveyard", "duration": "untilEndOfTurn",
+                                     "target": {"of": "card", "mode": "target", "controller": "you",
+                                                "zone": "graveyard", "types": ["Enchantment"]}}]}),
+              {"id": "w19", "oracleId": "o-w19", "name": "W19", "types": ["Sorcery"],
+               "spell": {"targets": "none", "effects": [{"node": "createToken", "target": sel("target", "eachOpponent"),
+                                                         "name": "T", "power": 1, "toughness": 1,
+                                                         "types": ["Creature"]}]}}]
 _bad = [(c.get("name"), ORACLE.check(c, LATEST).cause) for c in SUPPORTED if not ORACLE.check(c, LATEST).supported]
 assert not _bad, _bad
 
@@ -712,7 +736,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.27"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.28"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 
