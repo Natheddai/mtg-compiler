@@ -1,0 +1,14 @@
+{
+  "oldVersion": "0.28",
+  "newVersion": "0.29",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/amount/oneOf/1/properties/keyword/enum: \u002Bbushido",
+    "enum #/$defs/amount/oneOf/1/properties/kind/enum: \u002BkeywordValue",
+    "property #/$defs/amount/oneOf/1: \u002Bkeyword"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

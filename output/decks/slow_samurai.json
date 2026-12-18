@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.42",
-  "dsl": "0.28",
+  "engine": "0.3.46",
+  "dsl": "0.30",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -114,9 +114,7 @@
     {
       "name": "Takeno, Samurai General",
       "count": 1,
-      "status": "residue",
-      "blocker": "Each other Samurai creature you control gets +1/+1 for each point of bushido it has.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Buster Sword",
@@ -136,7 +134,7 @@
       "name": "Crown of Gondor",
       "count": 1,
       "status": "residue",
-      "blocker": "Equipped creature gets +1/+1 for each creature you control.",
+      "blocker": "When a legendary creature you control enters, if there is no monarch, you become the monarch.",
       "refusal": null
     },
     {
@@ -255,9 +253,7 @@
     {
       "name": "Opal-Eye, Konda's Yojimbo",
       "count": 1,
-      "status": "checker_fail",
-      "blocker": "engine checker: fail",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Selfless Samurai",
@@ -417,9 +413,7 @@
     {
       "name": "Swords to Plowshares",
       "count": 1,
-      "status": "residue",
-      "blocker": "Its controller gains life equal to its power.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "The Eternal Wanderer",
@@ -877,6 +871,62 @@
           "kind": "keyword",
           "keyword": "bushido",
           "n": 1
+        }
+      ]
+    },
+    {
+      "id": "takeno_samurai_general",
+      "oracleId": "f995e0cc-b2bd-41c3-8c08-c8873312cebe",
+      "name": "Takeno, Samurai General",
+      "manaCost": "{5}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)\nEach other Samurai creature you control gets +1/+1 for each point of bushido it has.",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 2
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              "Samurai"
+            ],
+            "other": true
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "keywordValue",
+            "keyword": "bushido",
+            "of": "affected"
+          },
+          "toughness": {
+            "kind": "keywordValue",
+            "keyword": "bushido",
+            "of": "affected"
+          }
         }
       ]
     },
@@ -1431,6 +1481,72 @@
       ]
     },
     {
+      "id": "opal_eye_konda_s_yojimbo",
+      "oracleId": "e4acac65-112b-48fc-bea3-44747c1389a3",
+      "name": "Opal-Eye, Konda's Yojimbo",
+      "manaCost": "{1}{W}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Fox",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 1,
+      "toughness": 4,
+      "text": "Defender (This creature can't attack.)\nBushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\n{T}: The next time a source of your choice would deal damage this turn, that damage is dealt to Opal-Eye instead.\n{1}{W}: Prevent the next 1 damage that would be dealt to Opal-Eye this turn.",
+      "keywords": [
+        "defender"
+      ],
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "chooseSource",
+              "target": {
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{1}{W}"
+            }
+          ],
+          "effects": [
+            {
+              "node": "preventDamage",
+              "amount": 1,
+              "target": {
+                "self": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "swiftfoot_boots",
       "oracleId": "c8b143ad-43ec-4e0d-a440-e348daa31391",
       "name": "Swiftfoot Boots",
@@ -1896,6 +2012,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "swords_to_plowshares",
+      "oracleId": "b1544f21-7e98-461b-aed5-e748b0168c52",
+      "name": "Swords to Plowshares",
+      "manaCost": "{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Exile target creature. Its controller gains life equal to its power.",
+      "spell": {
+        "targets": "targetCreature",
+        "effects": [
+          {
+            "node": "moveZone",
+            "target": {
+              "mode": "target",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "destination": "exile"
+          },
+          {
+            "node": "gainLife",
+            "target": {
+              "of": "player",
+              "ref": "targetController"
+            },
+            "amount": {
+              "kind": "statOf",
+              "stat": "power",
+              "of": "target"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "blade_of_selves",

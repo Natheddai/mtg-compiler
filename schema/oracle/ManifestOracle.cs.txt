@@ -411,10 +411,16 @@ public sealed class ManifestOracle
         var mc = Str(o, "manaCost");
         if (mc == null) return;
         foreach (var sym in syms.EnumerateArray()) if (mc.Contains("{" + sym.GetString() + "}", StringComparison.Ordinal)) Bad("Unimplemented");
+        if (PhyrexianOk(mc, "manaCost")) return;
         NameSymbols(mc);
     }
 
     private bool HybridInVersion() => V.TryGetProperty("manaPatternHybrid", out var h) && InVersion(h);
+    /// <summary>0.3.45 (C4 review finding): manifest `manaPatternPhyrexian` (from its `since`, only where its `where` names): a whole
+    /// mana string the pattern reads holds single-colour Phyrexian symbols the engine accepts there (107.4f, D77).</summary>
+    private bool PhyrexianOk(string text, string where) => V.TryGetProperty("manaPatternPhyrexian", out var ph) && InVersion(ph)
+        && ph.GetProperty("where").EnumerateArray().Any(w => w.GetString() == where)
+        && System.Text.RegularExpressions.Regex.IsMatch(text, ph.GetProperty("pattern").GetString()!);
 
     /// <summary>0.3.38 (manifest `v06.manaSymbolUnknown`, F1): each symbol of <paramref name="text"/> that neither `manaPattern` nor
     /// (from its `since`) `manaPatternHybrid` reads, and that `manaCostUnimplementedSymbols` doesn't already name, is that cause by
@@ -438,6 +444,9 @@ public sealed class ManifestOracle
     {
         var node = Str(a, "static");
         if (node == null || !V.GetProperty("staticNodes").TryGetProperty(node, out var rule)) return;
+        // 0.3.45 (manifest v06.staticAmountNodes): an amount object in power/toughness only on these nodes.
+        if (V.TryGetProperty("staticAmountNodes", out var san) && !Has(san.GetProperty("nodes"), node))
+            foreach (var pf in new[] { "power", "toughness" }) if (Prop(a, pf, out var pv) && pv.ValueKind == JsonValueKind.Object) Bad("Unimplemented");
         var allowed = rule.GetProperty("allowed"); var required = rule.GetProperty("required");
         foreach (var f in V.GetProperty("abilityKinds").GetProperty("static").GetProperty("fields").EnumerateObject().Select(p => p.Name))
         {
@@ -512,7 +521,8 @@ public sealed class ManifestOracle
                 if (!ValueSet(spec)!.Contains(v.GetString()!)
                     || (Prop(spec, "valuesSince", out var vsn) && vsn.TryGetProperty(v.GetString()!, out var vsv) && int.Parse(vsv.GetString()!.Split('.')[1]) > minor))
                     Bad("Vocabulary"); // 0.3.14: valuesSince gates a value to a later schema MINOR
-                else if (impl.ValueKind == JsonValueKind.Array && !Has(impl, v.GetString()!)) Bad("Unimplemented");
+                else if (impl.ValueKind == JsonValueKind.Array && !Has(impl, v.GetString()!)
+                         && !(Prop(spec, "implementedSince", out var isn) && Prop(isn, v.GetString()!, out var isv) && int.Parse(isv.GetString()!.Split('.')[1]) <= minor)) Bad("Unimplemented"); // 0.3.46
                 break;
             case "int":
                 if (v.ValueKind != JsonValueKind.Number || !v.TryGetInt32(out int n)) { Bad("Structure"); break; }
@@ -525,6 +535,7 @@ public sealed class ManifestOracle
                 break;
             case "mana":
                 if (v.ValueKind != JsonValueKind.String) Bad("Structure");
+                else if (name == "cost" && Str(owner, "static") == "attackCost" && PhyrexianOk(v.GetString()!, "attackCost.cost")) { }
                 else if (!System.Text.RegularExpressions.Regex.IsMatch(v.GetString()!, V.GetProperty("manaPattern").GetString()!) && !NameSymbols(v.GetString()!)
                     && !(HybridInVersion() && System.Text.RegularExpressions.Regex.IsMatch(v.GetString()!, V.GetProperty("manaPatternHybrid").GetProperty("pattern").GetString()!))) Bad("Parameter");
                 break;
@@ -609,6 +620,15 @@ public sealed class ManifestOracle
                     if (ok && w == null && pos == "staticAffected" && V.TryGetProperty("playerAffected", out var pa) && InVersion(pa) && Str(owner, "static") is string pst
                         && Has(pa.GetProperty("nodes"), pst) && Str(v, "of") == Str(pa, "of") && Str(v, "controller") == Str(pa, "controller")
                         && v.EnumerateObject().All(x => Has(pa.GetProperty("fields"), x.Name))) break;
+                    // 0.3.45 (manifest v06.filteredAffected): a modifyPT / grantKeyword / grantAbility static's group "other Samurai creatures
+                    // you control": of and mode as given, only `fields`, at least one of `requiredOneOf` non-empty; no word.
+                    if (ok && w == null && pos == "staticAffected" && V.TryGetProperty("filteredAffected", out var fa) && InVersion(fa) && Str(owner, "static") is string fst
+                        && Has(fa.GetProperty("nodes"), fst) && Str(v, "of") == Str(fa, "of") && Str(v, "mode") == Str(fa, "mode")
+                        && v.EnumerateObject().All(x => Has(fa.GetProperty("fields"), x.Name))
+                        && fa.GetProperty("requiredOneOf").EnumerateArray().Any(r => Prop(v, r.GetString()!, out var rv) && rv.ValueKind == JsonValueKind.Array && rv.GetArrayLength() > 0)) break;
+                    // 0.3.46 (manifest v06.playerOrPlaneswalker): a dealsDamage recipient "a player or planeswalker", exactly that selector.
+                    if (ok && w == null && pos == "damageRecipient" && V.TryGetProperty("playerOrPlaneswalker", out var pp) && InVersion(pp)
+                        && Str(pp, "position") == pos && Same(v, pp.GetProperty("selector"))) break;
                     if (ok && w == null && !watcher && !trigTarget && pos is "target" or "staticAffected" or "triggerSource" or "attachment" or "damageRecipient" or "effectSource") Bad("Unimplemented");
                     if (ok && w != null && pos == "target" && kind != null) lastWord = w; // T1: by position, not field name (attach names its chosen target `to`)
                     break;
@@ -808,7 +828,8 @@ public sealed class ManifestOracle
         // 0.3.25: `supportedSince` turns a defined kind on from that MINOR; `implementedPositions` limits where.
         bool supported = Flag(kind, "supported") || (Prop(kind, "supportedSince", out var ss) && int.Parse(ss.GetString()!.Split('.')[1]) <= minor);
         if (!supported) Bad("Unimplemented");
-        else if (Prop(kind, "implementedPositions", out var ip) && !Has(ip, Str(spec, "position")!)) Bad("Unimplemented");
+        else if (Prop(kind, "implementedPositions", out var ip) && !Has(ip, Str(spec, "position")!)
+            && !(Prop(kind, "implementedPositionsSince", out var ips) && Prop(ips, Str(spec, "position")!, out var ipv) && int.Parse(ipv.GetString()!.Split('.')[1]) <= minor)) Bad("Unimplemented"); // 0.3.45
     }
 
     /// <summary>0.3.25 (manifest `v06.amount.computedSlots`, `computedOwners`): a computed amount (kind not `fixed`) only in those slots
@@ -890,7 +911,14 @@ public sealed class ManifestOracle
         int count = v.GetArrayLength();
         if (count == 0) { Bad("Structure"); return; }
         if (AttachThenReflexive(v, kind)) return; // 0.3.42 (manifest v06.attachThenReflexive): Thorin's pair is checked whole
-        if (count > ak.GetProperty("maxEffects").GetInt32()) Bad("Constraint");
+        // 0.3.46 (manifest v06.effectLists): a spell's or triggered ability's list, each effect a listed node.word (checked per effect
+        // below, with the spell targets its word needs); the count rules give way to the list's.
+        JsonElement el = default, lshapes = default;
+        bool isList = V.TryGetProperty("effectLists", out el) && InVersion(el) && Prop(el.GetProperty("shapes"), kind, out lshapes)
+            && count == el.GetProperty("maxEffects").GetInt32();
+        var listWords = new List<string?>();
+        if (isList) { }
+        else if (count > ak.GetProperty("maxEffects").GetInt32()) Bad("Constraint");
         else if ((Prop(ak, "implementedEffectsMax", out var emx) ? count > emx.GetInt32() : count != ak.GetProperty("implementedEffects").GetInt32())
                  && !(kind == "triggered" && DeclaredSequence(v))) Bad("Unimplemented"); // 0.3.37: v06.triggerEffectSequences
         int targeted = 0; bool hasTarget = false, sawOptional = false;
@@ -913,16 +941,24 @@ public sealed class ManifestOracle
                 var oe = V.GetProperty("optionalEffects");
                 bool opt = Prop(e, "optional", out var ov) && ov.ValueKind == JsonValueKind.True;
                 bool iyd = Prop(e, "ifYouDid", out var iv) && iv.ValueKind == JsonValueKind.True;
-                if (opt && !Has(oe.GetProperty("kinds").GetProperty("optional"), kind ?? "")) Bad("Unimplemented");
+                bool iydn = Prop(e, "ifYouDidNot", out var inv) && inv.ValueKind == JsonValueKind.True;
+                // 0.3.46 (kindsSince): more kinds from a later MINOR; a spell's flags only inside an effect list.
+                bool FlagOk(string f) => (Prop(oe.GetProperty("kinds"), f, out var fk) && Has(fk, kind))
+                    || (Prop(oe, "kindsSince", out var ks) && ks.EnumerateObject().Any(x => int.Parse(x.Name.Split('.')[1]) <= minor
+                        && Prop(x.Value, f, out var xk) && Has(xk, kind) && (kind != "spell" || isList)));
+                if (opt && !FlagOk("optional")) Bad("Unimplemented");
                 if (iyd && !sawOptional) Bad("Constraint");
-                else if (iyd && !Has(oe.GetProperty("kinds").GetProperty("ifYouDid"), kind ?? "")) Bad("Unimplemented");
+                else if (iyd && !FlagOk("ifYouDid")) Bad("Unimplemented");
+                if (iydn && !sawOptional) Bad("Constraint");
+                else if (iydn && iyd) Bad("Constraint");
+                else if (iydn && !FlagOk("ifYouDidNot")) Bad("Unimplemented");
                 if (opt) sawOptional = true;
             }
             // 0.3.37 (manifest v06.counterKindsImplemented, v06.effectSlotKinds): kinds a counter kind or an effect slot is implemented in.
             if (node == "addCounters" && Str(e, "kind") is string ckn && V.TryGetProperty("counterKindsImplemented", out var cki) && Prop(cki, ckn, out var ckv)
-                && !Has(ckv.GetProperty("kinds"), kind ?? "")) { Bad("Unimplemented"); continue; }
+                && !Has(ckv.GetProperty("kinds"), kind)) { Bad("Unimplemented"); continue; }
             if (V.TryGetProperty("effectSlotKinds", out var esk) && Prop(esk, node, out var eskn)
-                && eskn.EnumerateObject().Any(x => Prop(e, x.Name, out _) && !Has(x.Value, kind ?? ""))) { Bad("Unimplemented"); continue; }
+                && eskn.EnumerateObject().Any(x => Prop(e, x.Name, out _) && !Has(x.Value, kind))) { Bad("Unimplemented"); continue; }
             // 0.3.27 (manifest abilityKinds.<kind>.effectsImplementedSince): a legal node implemented from a later MINOR is Unimplemented before it.
             if (!Has(ak.GetProperty("effectsImplemented"), node)
                 || (Prop(ak, "effectsImplementedSince", out var eis) && Prop(eis, node, out var eisv) && int.Parse(eisv.GetString()!.Split('.')[1]) > minor)) { Bad("Unimplemented"); continue; }
@@ -931,13 +967,14 @@ public sealed class ManifestOracle
                 var tt = V.GetProperty("triggerTarget");
                 bool alsoOk = tt.TryGetProperty("implementsAlso", out var ia) && Prop(ia, node, out var iaa) && Prop(e, Str(iaa, "slot")!, out var iav)
                     && TriggerTargetShape(iav, tt) && AlsoSlot(e, Str(iaa, "slot")!, tt); // 0.3.35
-                if (kind != null && Has(tt.GetProperty("kinds"), kind) && Prop(tt.GetProperty("implements"), node, out var tslot)
+                if (Has(tt.GetProperty("kinds"), kind) && Prop(tt.GetProperty("implements"), node, out var tslot)
                     && !(Prop(e, tslot.GetString()!, out var tsv) && TriggerTargetShape(tsv, tt)) && !alsoOk) { Bad("Unimplemented"); continue; }
             }
+            if (isList) listWords.Add(bad.Count == before ? lastWord : null);
             if (bad.Count != before || lastWord == null) continue;
             string w = lastWord;
             if (w.StartsWith("target", StringComparison.Ordinal) && Prop(ak, "maxTargetedEffects", out var mt) && ++targeted > mt.GetInt32()) Bad("Unimplemented");
-            bool shape = kind switch
+            bool shape = isList ? ListShape(el, lshapes, node, w, spellTargets) : kind switch
             {
                 "spell" => M.GetProperty("spellTriples").EnumerateArray().Any(t => Str(t, "node") == node && Str(t, "target") == w && Str(t, "targets") == (spellTargets ?? "none")),
                 "triggered" => V.GetProperty("triggerShapes").TryGetProperty(node, out var ws) && Has(ws, w)
@@ -948,7 +985,24 @@ public sealed class ManifestOracle
             if (!shape) Bad("Constraint");
             if (w.StartsWith("target", StringComparison.Ordinal)) hasTarget = true;
         }
+        // 0.3.46: not every effect a listed shape: the ordinary count rules apply after all.
+        if (isList && (listWords.Count != count || listWords.Any(x => x == null)
+            || v.EnumerateArray().Zip(listWords).Any(p => !Has(lshapes, Str(p.First, "node") + "." + p.Second))))
+        {
+            if (count > ak.GetProperty("maxEffects").GetInt32()) Bad("Constraint");
+            else if (Prop(ak, "implementedEffectsMax", out var emx2) ? count > emx2.GetInt32() : count != ak.GetProperty("implementedEffects").GetInt32()) Bad("Unimplemented");
+        }
         ComputedAmounts(kind, v, hasTarget || (spellTargets != null && spellTargets != "none"));
+    }
+
+    /// <summary>0.3.46 (manifest v06.effectLists): a list effect's node.word is listed, and a targeted word needs the spell's
+    /// `targets` the manifest names for it (`spellTargets`); an untargeted word needs none.</summary>
+    private static bool ListShape(JsonElement el, JsonElement shapes, string node, string w, string? spellTargets)
+    {
+        string key = node + "." + w;
+        if (!Has(shapes, key)) return true; // judged by the count rules after the loop
+        if (Prop(el, "spellTargets", out var st) && Prop(st, key, out var need)) return spellTargets == need.GetString();
+        return !w.StartsWith("target", StringComparison.Ordinal);
     }
 
     // ---------------------------------------------------------------- constraint grammar (data)

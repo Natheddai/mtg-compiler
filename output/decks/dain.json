@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.42",
-  "dsl": "0.28",
+  "engine": "0.3.46",
+  "dsl": "0.30",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -435,9 +435,7 @@
     {
       "name": "The Reaver Cleaver",
       "count": 1,
-      "status": "residue",
-      "blocker": "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\".",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Thorin Oakenshield",
@@ -455,7 +453,7 @@
       "name": "Thorin, King of Durin's Folk",
       "count": 1,
       "status": "residue",
-      "blocker": "Whenever ~ or another Dwarf you control enters, create a Treasure token.",
+      "blocker": "Other Dwarves you control get +1/+0 for each artifact token you control.",
       "refusal": null
     },
     {
@@ -466,9 +464,7 @@
     {
       "name": "Torbran, Thane of Red Fell",
       "count": 1,
-      "status": "residue",
-      "blocker": "If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Trailblazer's Boots",
@@ -2687,6 +2683,104 @@
       ]
     },
     {
+      "id": "the_reaver_cleaver",
+      "oracleId": "37a2a31d-51e6-4c07-b4c2-b206ad40eb42",
+      "name": "The Reaver Cleaver",
+      "manaCost": "{2}{R}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\"\nEquip {3}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "power": 1,
+          "toughness": 1,
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "trample",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "grantAbility",
+          "ability": {
+            "kind": "triggered",
+            "trigger": {
+              "on": "dealsDamage",
+              "source": {
+                "self": true
+              },
+              "combat": true,
+              "recipient": {
+                "anyOf": [
+                  {
+                    "of": "player"
+                  },
+                  {
+                    "of": "permanent",
+                    "types": [
+                      "Planeswalker"
+                    ]
+                  }
+                ],
+                "of": "any"
+              }
+            },
+            "effects": [
+              {
+                "node": "createToken",
+                "predefined": "Treasure",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                },
+                "count": {
+                  "kind": "eventAmount"
+                }
+              }
+            ]
+          },
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "thorin_company_s_leader",
       "oracleId": "7926b4c1-9a93-4193-ae6f-e75bbcd762ec",
       "name": "Thorin, Company's Leader",
@@ -2854,6 +2948,50 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "torbran_thane_of_red_fell",
+      "oracleId": "8c3495bf-02e7-4ad9-949d-92eb3d2b662a",
+      "name": "Torbran, Thane of Red Fell",
+      "manaCost": "{1}{R}{R}{R}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Noble"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 2,
+      "toughness": 4,
+      "text": "If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "damage",
+            "scope": "each",
+            "source": {
+              "of": "any",
+              "controller": "you",
+              "colors": [
+                "R"
+              ]
+            }
+          },
+          "instead": {
+            "node": "addDamage",
+            "amount": 2,
+            "target": "eachOpponent"
+          },
+          "duration": "indefinite"
         }
       ]
     },

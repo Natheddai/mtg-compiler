@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.42",
-  "dsl": "0.28",
+  "engine": "0.3.46",
+  "dsl": "0.30",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -117,9 +117,7 @@
     {
       "name": "Dragon Tempest",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a creature you control with flying enters, it gains haste until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dragon's Hoard",
@@ -131,9 +129,7 @@
     {
       "name": "Dragonborn Champion",
       "count": 1,
-      "status": "checker_fail",
-      "blocker": "engine checker: fail",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dragonhawk, Fate's Tempest",
@@ -350,9 +346,7 @@
     {
       "name": "Scourge of Valkas",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Seize the Spoils",
@@ -465,9 +459,7 @@
     {
       "name": "Warstorm Surge",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a creature you control enters, it deals damage equal to its power to any target.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Withstand Death",
@@ -938,6 +930,133 @@
             "condition": "step",
             "step": "endOfCombat"
           }
+        }
+      ]
+    },
+    {
+      "id": "dragon_tempest",
+      "oracleId": "b9bacb46-fd1d-459b-81c2-d7d08fe73848",
+      "name": "Dragon Tempest",
+      "manaCost": "{1}{R}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "Whenever a creature you control with flying enters, it gains haste until end of turn.\nWhenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ],
+              "anyKeywords": [
+                "flying"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "grantKeyword",
+              "keyword": "haste",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Dragon"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "damage",
+              "amount": {
+                "kind": "count",
+                "of": {
+                  "of": "permanent",
+                  "controller": "you",
+                  "subtypes": [
+                    "Dragon"
+                  ]
+                }
+              },
+              "target": {
+                "mode": "target",
+                "of": "any"
+              },
+              "source": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragonborn_champion",
+      "oracleId": "9e51ccf9-d55d-4231-8ff5-ef3ca1485c8d",
+      "name": "Dragonborn Champion",
+      "manaCost": "{2}{R}{G}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon",
+        "Warrior"
+      ],
+      "colorIdentity": [
+        "G",
+        "R"
+      ],
+      "power": 5,
+      "toughness": 3,
+      "text": "Trample\nWhenever a source you control deals 5 or more damage to a player, draw a card.",
+      "keywords": [
+        "trample"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dealsDamage",
+            "source": {
+              "of": "any",
+              "controller": "you"
+            },
+            "recipient": {
+              "of": "player"
+            },
+            "amountAtLeast": 5
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
         }
       ]
     },
@@ -1579,6 +1698,85 @@
       }
     },
     {
+      "id": "scourge_of_valkas",
+      "oracleId": "0a147009-a57c-4ac1-ab81-d8bd8b737631",
+      "name": "Scourge of Valkas",
+      "manaCost": "{2}{R}{R}{R}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Flying\nWhenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.\n{R}: This creature gets +1/+0 until end of turn.",
+      "keywords": [
+        "flying"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Dragon"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "damage",
+              "amount": {
+                "kind": "count",
+                "of": {
+                  "of": "permanent",
+                  "controller": "you",
+                  "subtypes": [
+                    "Dragon"
+                  ]
+                }
+              },
+              "target": {
+                "mode": "target",
+                "of": "any"
+              },
+              "source": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{R}"
+            }
+          ],
+          "effects": [
+            {
+              "node": "pump",
+              "target": {
+                "self": true
+              },
+              "power": 1,
+              "toughness": 0,
+              "duration": "untilEndOfTurn"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "skyship_stalker",
       "oracleId": "bece52d6-fc25-486a-9811-cfc3aeca285b",
       "name": "Skyship Stalker",
@@ -2108,6 +2306,52 @@
               },
               "amount": 1,
               "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warstorm_surge",
+      "oracleId": "42fb1a1c-ab3d-4cdc-a6ff-a591f7481583",
+      "name": "Warstorm Surge",
+      "manaCost": "{5}{R}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "Whenever a creature you control enters, it deals damage equal to its power to any target.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "damage",
+              "amount": {
+                "kind": "statOf",
+                "stat": "power",
+                "of": "triggerObject"
+              },
+              "target": {
+                "mode": "target",
+                "of": "any"
+              },
+              "source": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              }
             }
           ]
         }

@@ -1,0 +1,13 @@
+{
+  "oldVersion": "0.29",
+  "newVersion": "0.30",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/selector/properties/ref/enum: \u002BtargetController",
+    "property #/$defs/effectV06: \u002BifYouDidNot"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

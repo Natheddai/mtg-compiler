@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, dice, events, grants, mana_timing, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -1017,6 +1017,32 @@ PATTERNS: list[dict] = [
         "samples": ["Goldspan Dragon"],
         "since": "0.28",
     },
+    # Card batch 5 (engine 0.3.46, DSL 0.30; grammar in `batch5.py`). Read only after every older reader leaves a
+    # sentence unread (`batch5.read`, called after `batch4.read`), so every older output is unchanged. Its trigger pieces
+    # (a `with <keyword>` source, "this creature or another <noun>", computed damage, "that many" tokens, a player or
+    # planeswalker recipient) are read inside P074's trigger reader and described there.
+    {
+        "id": "P098_static_for_each",
+        "description": "Equipped creature gets +N/+M for each <noun> you control. -> modifyPT static, count amounts"
+                       " (staticAmountNodes, DSL 0.29); Each [other] <Subtype> creature you control gets +1/+1 for each"
+                       " point of bushido it has. -> modifyPT on a filtered group, keywordValue amounts (filteredAffected,"
+                       " DSL 0.29). Each wording fits one card today (Blackblade Reforged; Takeno, Samurai General).",
+        "regex": batch5.alternatives(batch5.FOR_EACH_REGEX, batch5.KEYWORD_VALUE_REGEX),
+        "kind": "static",
+        "samples": ["Blackblade Reforged", "Takeno, Samurai General"],
+        "since": "0.29",
+    },
+    {
+        "id": "P099_exile_then_gain_life",
+        "description": "Exile target creature. Its controller gains life equal to its power. (joined by"
+                       " `batch5.join`) -> a two-effect spell (effectLists, DSL 0.30): the move, then gainLife to"
+                       " targetController by statOf power of the target (last known). Fits one card today (Swords to"
+                       " Plowshares).",
+        "regex": batch5.SWORDS_REGEX,
+        "kind": "spell",
+        "samples": ["Swords to Plowshares"],
+        "since": "0.30",
+    },
 ]
 
 # Card batch 1 (engine 0.3.36, DSL 0.25): pattern id -> builder in `grants.py`.
@@ -1791,6 +1817,9 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
     if pid in batch4.IDS:
         read = batch4.read(sentence, dsl, parse_activation_costs)
         return {} if read is None or read[0] != pid else read[1]
+    if pid in batch5.IDS:
+        read = batch5.read(sentence, dsl, parse_activation_costs)
+        return {} if read is None or read[0] != pid else read[1]
     if pid in GRANT_BUILDERS:
         man = events._manifest()
         fn = GRANT_BUILDERS[pid]
@@ -1925,6 +1954,9 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
     joined = batch4.read_joined(s, dsl, parse_activation_costs)
     if joined is not None:                                 # P095: a sentence only `batch4.join` makes (DSL 0.28)
         return joined
+    joined = batch5.read_joined(s, dsl)
+    if joined is not None:                                 # P099: a sentence only `batch5.join` makes (DSL 0.30)
+        return joined
     miss = match_missing(s, dsl)
     if miss:
         return None, {"missing_only": miss}
@@ -1945,6 +1977,10 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
             return alt
         # Card batch 4 (DSL 0.28, `batch4.py`): also only what no older reader read.
         alt = batch4.read(s, dsl, parse_activation_costs)
+        if alt is not None:
+            return alt
+        # Card batch 5 (DSL 0.29, `batch5.py`): also only what no older reader read.
+        alt = batch5.read(s, dsl, parse_activation_costs)
         if alt is not None:
             return alt
     if pat is None:
@@ -2345,6 +2381,11 @@ def _bind_activation_restriction(marked: list[tuple[str, bool]], dsl: str) \
     return [x for i, x in enumerate(marked) if i not in consumed], hosts, refusals
 
 
+def _manifest_for_conditions() -> dict:
+    from . import events
+    return events._manifest()
+
+
 def parse_text(
     oracle_text: str,
     dsl: str = "0.1",
@@ -2363,6 +2404,7 @@ def parse_text(
         marked = grants.join_attach_then_grant(marked)     # P071: the attach trigger and its "That creature gains"
     marked = batch3.join(marked, dsl)                      # P079 / P086: two-sentence wordings read as one (0.27)
     marked = batch4.join(marked, dsl)                      # P094 / P095: two-sentence wordings read as one (0.28)
+    marked = batch5.join(marked, dsl)                      # P099: Exile target creature + its controller gains life (0.30)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)
@@ -2407,6 +2449,7 @@ def parse_text(
                                 "proposedNodeShape": {"note": "this card's text depends on the result of the roll"}})
         order = {s: i for i, s in enumerate(sentences)}
         residue = sorted(residue, key=lambda r: order.get(r, len(order)))
+    abilities = batch5.drop_unsatisfiable_planeswalker_conditions(abilities, sentences, residue, missing, _manifest_for_conditions())
     # Dedupe missing records (keyword extraction and sentence parsing can
     # flag the same sentence twice).
     seen: set[tuple[str, str]] = set()

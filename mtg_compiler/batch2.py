@@ -341,7 +341,8 @@ def parse_head(head: str, man: dict, dsl: str) -> tuple[dict, dict] | Refused | 
         return Refused("trigger_reflexive", "a reflexive trigger (603.12) is not built here (batch 5)")
     for m in _EVENT_HEAD.finditer(head):
         subj, ev = m.group("subj"), m.group("ev")
-        parsed = _events(ev)
+        pw = ev.endswith(" a player or planeswalker") and dsl_at_least(dsl, batch5.SINCE_LISTS)
+        parsed = _events(ev[: -len(" or planeswalker")] if pw else ev)
         if parsed is None:
             continue
         if isinstance(parsed, Refused):
@@ -351,17 +352,33 @@ def parse_head(head: str, man: dict, dsl: str) -> tuple[dict, dict] | Refused | 
             source, ctx = {"self": True}, {"self": True, "it": "self"}
         elif _HOST.fullmatch(subj):
             source, ctx = {"of": "permanent", "relation": "host"}, {"self": False, "it": None}
+        elif (soa := batch5.self_or_another(subj, man, dsl)) is not None:
+            if isinstance(soa, Refused):               # 0.30: the card itself counts only if it is that noun
+                return soa
+            source, marker = soa
+            ctx = {"self": False, "it": "triggerObject", "selfOrAnother": marker}
         else:
             w = re.fullmatch(r"(?P<head>another|an?) (?P<np>.+)", subj)
             if not w:
                 return None
             source = parse_np(w.group("np"), man)
             if source is None:
-                return None
+                source = batch5.np_with_keyword(w.group("np"), man, dsl)      # 0.30: "... you control with flying"
+            if source is None or isinstance(source, Refused):
+                return source
+            if "anyKeywords" in source and not set(evs) <= batch5.KEYWORD_FILTER_EVENTS:
+                # Declared approximation (O-31): the manifest does not say which events carry a keyword filter; the 0.3.46
+                # checker names these two ("a watcher's keyword filter is implemented on 'attacks' and 'entersBattlefield' only").
+                return Refused("trigger_keyword_filter", "a watcher's keyword filter is read on attacks and entersBattlefield only")
             if w.group("head").lower() == "another":
                 source = {**source, "other": True}
             ctx = {"self": False, "it": "triggerObject"}
         battle = extra.pop("_battle", False)
+        if pw:                                         # 0.30: "a player or planeswalker" (manifest playerOrPlaneswalker)
+            recipient = batch5.player_or_planeswalker(man, dsl)
+            if isinstance(recipient, Refused):
+                return recipient
+            extra["recipient"] = recipient
         trigger: dict = {"on": evs[0], "source": source, **extra}
         if len(evs) > 1:
             trigger["orOn"] = evs[1:]
@@ -374,7 +391,7 @@ def parse_head(head: str, man: dict, dsl: str) -> tuple[dict, dict] | Refused | 
             refusal = _watcher_gate(source, evs, man, dsl)
             if refusal is not None:
                 return refusal
-        return trigger, ctx
+        return trigger, {**ctx, "events": evs}
     return None
 
 
@@ -538,6 +555,10 @@ def parse_effect(body: str, ctx: dict, man: dict, dsl: str) -> dict | Refused | 
         if target is None or isinstance(target, Refused):
             return target
         return {"node": "addCounters", "kind": kind, "count": n, "target": target}
+    for hook in (batch5.damage_effect, batch5.that_many_effect):      # 0.30: computed damage, "that many" tokens
+        eff = hook(body, ctx, man, dsl)
+        if eff is not None:
+            return eff
     m = _DAMAGE.fullmatch(body)
     if m:
         src = m.group("src")
@@ -662,6 +683,8 @@ def build_trigger(sentence: str, man: dict, dsl: str) -> dict | Refused | None:
         if bad is not None:
             refusal = refusal or bad
             continue
+        if ctx.get("selfOrAnother"):                   # resolved against the card's own types after parsing (batch5)
+            ability["trigger"] = {**trigger, batch5.SELF_OR_ANOTHER: ctx["selfOrAnother"]}
         return ability
     return refusal
 
@@ -710,3 +733,6 @@ def read(sentence: str, dsl: str) -> tuple[str, dict] | None:
         if built is not None:
             return TRIGGER_ID, (_missing(built, s) if isinstance(built, Refused) else {"ability": built})
     return None
+
+
+from . import batch5  # noqa: E402  (batch 5 hooks into the trigger reader above; it imports this module back)

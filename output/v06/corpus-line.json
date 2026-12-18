@@ -1,16 +1,12 @@
 {
   "byStatus": {
-    "checker-fail": 2,
+    "checker-fail": 1,
     "checker-unsupported": 0,
-    "compiler-unsupported": 56,
-    "fully-supported": 2962,
-    "residue": 29482
+    "compiler-unsupported": 58,
+    "fully-supported": 2998,
+    "residue": 29445
   },
   "checkerRejections": [
-    {
-      "cards": 1,
-      "reason": "PassToDeclare: game over before declarations."
-    },
     {
       "cards": 1,
       "reason": "watcher trigger (DealsDamage) never placed on the stack (probe grizzly)"
@@ -19,34 +15,34 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "feeec4780b35ae0f6a64b595dfb97dc275ac8512951b3665ae20c89451cce18b"
+      "sha256": "78d912c74e2671be3f719a0a8dfadca4cbde4e387e786e47f31542b17dcaa90e"
     },
-    "dsl": "0.28",
-    "engineVersion": "0.3.42",
+    "dsl": "0.30",
+    "engineVersion": "0.3.46",
     "manifest": {
-      "file": "capabilities-0.3.42.json",
-      "sha256": "4ff9696536ef20485e7c1cd5cffea20a14486d37686de25cfd96fe67658748e0"
+      "file": "capabilities-0.3.46.json",
+      "sha256": "05017d6f74f774a580c10cfc0eaf8974c8be085cb59fa1d6685c0b416d8f71b0"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.28.json",
-      "sha256": "56ade18339e7b8a47a1fe9d3f93c14bf7f25ec089857d30696cb891672f29e29"
+      "file": "schema/card-dsl.v0.30.json",
+      "sha256": "baf425d2cec56af0e99d3972ae7c81c8a6c32a806917ed1b7d3bb34b613b47d5"
     }
   },
   "line": {
     "all": [
-      2962,
+      2998,
       32502
     ],
     "own": [
-      129,
+      139,
       280
     ],
     "precon": [
-      106,
+      110,
       652
     ]
   },

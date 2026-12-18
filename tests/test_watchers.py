@@ -23,9 +23,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from deck_report import compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.28.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.30.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
-DSL = "0.28"
+DSL = "0.30"
 
 YOU = {"controller": "you", "of": "player"}
 EACH_OPP = {"controller": "opponent", "mode": "each", "of": "player"}
@@ -213,7 +213,7 @@ def test_a_refused_sentence_keeps_the_card_out():
     "Whenever a creature enter, you gain 1 life.",                                 # number agreement
     "Whenever one or more creatures enters, you gain 1 life.",
     "Whenever one or more Dwarfs you control enter, draw a card.",                 # not the table's plural
-    "Whenever a planeswalker you control enters, you gain 1 life.",                # not a selector type
+    "Whenever a battle you control enters, you gain 1 life.",                # not a selector type
     "Whenever a creature named Bob enters, you gain 1 life.",                      # `named` stays out
     "Whenever a creature you control enters from your graveyard, you gain 1 life.",
     "Whenever another creature you control enters, you gain life equal to its toughness.",

@@ -1,1 +1,1 @@
-engine dist/engine-checkcard-0.3.42/ at af50d1e (the merge of engine PR 17, tree equal to its reviewed head 0585d5a; built from 72fee6c per BUILD.txt; engine 0.3.42, Card DSL 0.28, PlayerApi 1.6.0; a .NET 10 build), copied byte-for-byte; reviewer checked SHA256SUMS and that 45d2b14 changes nothing outside dist/ against 72fee6c.
+engine dist/engine-checkcard-0.3.46/ at 895c237 (the merge of engine PR 21, tree equal to its reviewed head 23b8f3c; engine 0.3.46, Card DSL 0.30; built per BUILD.txt), copied byte-for-byte; reviewer checked SHA256SUMS.

@@ -24,9 +24,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from deck_report import compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.28.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.30.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
-DSL = "0.28"
+DSL = "0.30"
 
 
 def _card(text, type_line="Sorcery", name="Search Probe"):
@@ -305,7 +305,7 @@ def test_filter_words_are_the_manifests():
     assert parse_filter("land") == {"of": "card", "types": ["Land"]}
     for t in types:
         assert parse_filter(t.lower())["types"] == [t]
-    assert parse_filter("planeswalker") is None            # not in the manifest's `types`
+    assert parse_filter("battle") is None            # not in the manifest's `types`
     assert parse_filter("Zzyzx") is None
 
 
