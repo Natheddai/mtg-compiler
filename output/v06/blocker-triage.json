@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 151,
+  "cardsNotFullySupported": 141,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -94,21 +94,6 @@
     },
     {
       "cardsBlocked": [
-        "Dragonborn Champion",
-        "Opal-Eye, Konda's Yojimbo"
-      ],
-      "cardsUnblocked": [
-        "Dragonborn Champion",
-        "Opal-Eye, Konda's Yojimbo"
-      ],
-      "id": "checker-probe",
-      "proposedNodeShape": {
-        "note": "an engine checker fix, no new node"
-      },
-      "title": "engine checker smoke probe fails a card the compiler builds as the README says (a DealsDamage watcher trigger never placed; defender with bushido)"
-    },
-    {
-      "cardsBlocked": [
         "Blacksmith's Skill",
         "Brave the Elements",
         "Call to Glory",
@@ -136,34 +121,6 @@
         "kind": "spell"
       },
       "title": "spell effects that grant keywords or pump until end of turn"
-    },
-    {
-      "cardsBlocked": [
-        "All That Glitters",
-        "Banner of Kinship",
-        "Blackblade Reforged",
-        "Bruenor Battlehammer",
-        "Crown of Gondor",
-        "Door of Destinies",
-        "Ethereal Armor",
-        "Stoneforge Masterwork",
-        "Storm-Kiln Artist",
-        "Takeno, Samurai General",
-        "Thorin, King of Durin's Folk",
-        "Thran Power Suit"
-      ],
-      "cardsUnblocked": [
-        "Blackblade Reforged"
-      ],
-      "id": "static-counted",
-      "proposedNodeShape": {
-        "power": {
-          "kind": "count",
-          "of": "<selector>"
-        },
-        "static": "modifyPT"
-      },
-      "title": "statics scaled by a count"
     },
     {
       "cardsBlocked": [
@@ -215,24 +172,6 @@
     },
     {
       "cardsBlocked": [
-        "Cathedral of Serra",
-        "Dáin Ironfoot",
-        "Iron Hills Blacksmith",
-        "Mountain Stronghold",
-        "The Reaver Cleaver"
-      ],
-      "cardsUnblocked": [
-        "The Reaver Cleaver"
-      ],
-      "id": "granted-abilities",
-      "proposedNodeShape": {
-        "ability": {},
-        "static": "grantAbility"
-      },
-      "title": "granting a quoted ability"
-    },
-    {
-      "cardsBlocked": [
         "Abandoned Air Temple",
         "Crucible of the Spirit Dragon",
         "Feat of Resistance",
@@ -250,28 +189,6 @@
         }
       },
       "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
-    },
-    {
-      "cardsBlocked": [
-        "Prismatic Strands",
-        "Torbran, Thane of Red Fell",
-        "You Look Upon the Tarrasque"
-      ],
-      "cardsUnblocked": [
-        "Torbran, Thane of Red Fell"
-      ],
-      "id": "replacement-damage-rules",
-      "proposedNodeShape": {
-        "instead": {
-          "amount": 2,
-          "mode": "plus"
-        },
-        "replaces": {
-          "event": "damage",
-          "source": "<selector>"
-        }
-      },
-      "title": "damage prevention or modification with filters and rules-changing replacements"
     },
     {
       "cardsBlocked": [
@@ -323,7 +240,6 @@
         "Banner of Kinship",
         "Chain Reaction",
         "Crucible of the Spirit Dragon",
-        "Dragon Tempest",
         "Dragonhawk, Fate's Tempest",
         "Esper Sentinel",
         "Excalibur, Sword of Eden",
@@ -335,16 +251,13 @@
         "Magmaquake",
         "Orcrist, Goblin-cleaver",
         "Ori, Plate Stacker",
-        "Scourge of Valkas",
         "Sphere of Safety",
         "Strength-Testing Hammer",
         "Summon: Yojimbo",
         "Sword of Hours",
-        "Swords to Plowshares",
         "Three Tree City",
         "Tyvar's Stand",
         "Underdark Rift",
-        "Warstorm Surge",
         "Wyll's Reversal"
       ],
       "cardsUnblocked": [],
@@ -356,46 +269,6 @@
         }
       },
       "title": "X and counted amounts"
-    },
-    {
-      "cardsBlocked": [
-        "Argentum Armor",
-        "Auron, Venerated Guardian",
-        "Banishing Light",
-        "Bifur, Melodic Rider",
-        "Dragon Tempest",
-        "Duergar Hedge-Mage",
-        "Dwarven Vigilantes",
-        "Forge Anew",
-        "Gruul Turf",
-        "Hammers of Moradin",
-        "Imperial Subduer",
-        "Ironsoul Enforcer",
-        "Kitsune Dawnblade",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho",
-        "Ori, Plate Stacker",
-        "Ossification",
-        "Scourge of Valkas",
-        "Summon: Yojimbo",
-        "Sword of Fire and Ice",
-        "Sword of Hours",
-        "Warstorm Surge"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-targets",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "<effect>",
-            "target": {
-              "mode": "target"
-            }
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
     },
     {
       "cardsBlocked": [
@@ -464,6 +337,43 @@
     },
     {
       "cardsBlocked": [
+        "Argentum Armor",
+        "Auron, Venerated Guardian",
+        "Banishing Light",
+        "Bifur, Melodic Rider",
+        "Duergar Hedge-Mage",
+        "Dwarven Vigilantes",
+        "Forge Anew",
+        "Gruul Turf",
+        "Hammers of Moradin",
+        "Imperial Subduer",
+        "Ironsoul Enforcer",
+        "Kitsune Dawnblade",
+        "Michiko Konda, Truth Seeker",
+        "Oathkeeper, Takeno's Daisho",
+        "Ori, Plate Stacker",
+        "Ossification",
+        "Summon: Yojimbo",
+        "Sword of Fire and Ice",
+        "Sword of Hours"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-targets",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "<effect>",
+            "target": {
+              "mode": "target"
+            }
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
+    },
+    {
+      "cardsBlocked": [
         "Banishing Slash",
         "Beast Within",
         "Big Score",
@@ -480,7 +390,6 @@
         "Rishkar's Expertise",
         "Seize the Spoils",
         "Sword of Fire and Ice",
-        "Swords to Plowshares",
         "The Eternal Wanderer",
         "Winds of Abandon"
       ],
@@ -497,75 +406,6 @@
         }
       },
       "title": "two or more effects in one spell or trigger"
-    },
-    {
-      "cardsBlocked": [
-        "Ancestral Katana",
-        "Balin, Loremaster",
-        "Bilbo's Ring",
-        "Dragon Tempest",
-        "Dragonhawk, Fate's Tempest",
-        "Dáin Ironfoot",
-        "Fíli the Pathfinder",
-        "Giott, King of the Dwarves",
-        "Hammer of Nazahn",
-        "Hero's Blade",
-        "Imperial Subduer",
-        "Ironsoul Enforcer",
-        "Koll, the Forgemaster",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho",
-        "Scourge of Valkas",
-        "Sigarda's Aid",
-        "Thorin, King of Durin's Folk"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-watcher-filters",
-      "proposedNodeShape": {
-        "trigger": {
-          "source": {
-            "any": [
-              "<selector>"
-            ],
-            "state": [],
-            "stats": []
-          }
-        }
-      },
-      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Bruenor Battlehammer",
-        "Cathedral of Serra",
-        "Chronicle of Victory",
-        "Depala, Pilot Exemplar",
-        "Door of Destinies",
-        "Koll, the Forgemaster",
-        "Magda, Brazen Outlaw",
-        "Mountain Stronghold",
-        "Obelisk of Urd",
-        "Patchwork Banner",
-        "Rhythm of the Wild",
-        "Takeno, Samurai General",
-        "The Wandering Rescuer",
-        "Thorin Oakenshield",
-        "Thorin, King of Durin's Folk",
-        "Vanquisher's Banner"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-subtype-or-filter",
-      "proposedNodeShape": {
-        "affected": {
-          "mode": "each",
-          "subtypes": [
-            "Dwarf"
-          ]
-        },
-        "static": "modifyPT|grantKeyword"
-      },
-      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
     },
     {
       "cardsBlocked": [
@@ -594,6 +434,70 @@
         }
       },
       "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
+    },
+    {
+      "cardsBlocked": [
+        "Banner of Kinship",
+        "Bruenor Battlehammer",
+        "Cathedral of Serra",
+        "Chronicle of Victory",
+        "Depala, Pilot Exemplar",
+        "Door of Destinies",
+        "Koll, the Forgemaster",
+        "Magda, Brazen Outlaw",
+        "Mountain Stronghold",
+        "Obelisk of Urd",
+        "Patchwork Banner",
+        "Rhythm of the Wild",
+        "The Wandering Rescuer",
+        "Thorin Oakenshield",
+        "Thorin, King of Durin's Folk",
+        "Vanquisher's Banner"
+      ],
+      "cardsUnblocked": [],
+      "id": "static-subtype-or-filter",
+      "proposedNodeShape": {
+        "affected": {
+          "mode": "each",
+          "subtypes": [
+            "Dwarf"
+          ]
+        },
+        "static": "modifyPT|grantKeyword"
+      },
+      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
+    },
+    {
+      "cardsBlocked": [
+        "Ancestral Katana",
+        "Balin, Loremaster",
+        "Bilbo's Ring",
+        "Dragonhawk, Fate's Tempest",
+        "Dáin Ironfoot",
+        "Giott, King of the Dwarves",
+        "Hammer of Nazahn",
+        "Hero's Blade",
+        "Imperial Subduer",
+        "Ironsoul Enforcer",
+        "Koll, the Forgemaster",
+        "Michiko Konda, Truth Seeker",
+        "Oathkeeper, Takeno's Daisho",
+        "Sigarda's Aid"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-watcher-filters",
+      "proposedNodeShape": {
+        "trigger": {
+          "source": {
+            "any": [
+              "<selector>"
+            ],
+            "state": [],
+            "stats": []
+          }
+        }
+      },
+      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
     },
     {
       "cardsBlocked": [
@@ -741,6 +645,29 @@
     },
     {
       "cardsBlocked": [
+        "All That Glitters",
+        "Banner of Kinship",
+        "Bruenor Battlehammer",
+        "Door of Destinies",
+        "Ethereal Armor",
+        "Stoneforge Masterwork",
+        "Storm-Kiln Artist",
+        "Thorin, King of Durin's Folk",
+        "Thran Power Suit"
+      ],
+      "cardsUnblocked": [],
+      "id": "static-counted",
+      "proposedNodeShape": {
+        "power": {
+          "kind": "count",
+          "of": "<selector>"
+        },
+        "static": "modifyPT"
+      },
+      "title": "statics scaled by a count"
+    },
+    {
+      "cardsBlocked": [
         "Barbarian Class",
         "Chaos Dragon",
         "Component Pouch",
@@ -758,30 +685,6 @@
         "sides": 20
       },
       "title": "die rolls and result tables"
-    },
-    {
-      "cardsBlocked": [
-        "Arena of Glory",
-        "Barbarian Class",
-        "Cadric, Soul Kindler",
-        "Dragon Tempest",
-        "Dáin Ironfoot",
-        "Helm of the Host",
-        "Klauth, Unrivaled Ancient",
-        "Savage Ventmaw"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-grant",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "temporary keyword or pump granted by a trigger"
     },
     {
       "cardsBlocked": [
@@ -825,6 +728,29 @@
     },
     {
       "cardsBlocked": [
+        "Arena of Glory",
+        "Barbarian Class",
+        "Cadric, Soul Kindler",
+        "Dáin Ironfoot",
+        "Helm of the Host",
+        "Klauth, Unrivaled Ancient",
+        "Savage Ventmaw"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-grant",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "temporary keyword or pump granted by a trigger"
+    },
+    {
+      "cardsBlocked": [
         "Inventors' Fair",
         "Magda, Brazen Outlaw",
         "Path to Exile",
@@ -861,27 +787,6 @@
     },
     {
       "cardsBlocked": [
-        "Dáin Ironfoot",
-        "Fíli the Pathfinder",
-        "Glóin, Dwarf Emissary",
-        "Iron Hills Blacksmith",
-        "Storm-Kiln Artist",
-        "Thorin, King of Durin's Folk"
-      ],
-      "cardsUnblocked": [],
-      "id": "token-in-trigger",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "createToken"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "createToken as a triggered effect"
-    },
-    {
-      "cardsBlocked": [
         "Cyan, Vengeful Samurai",
         "Door of Destinies",
         "Dragon's Hoard",
@@ -902,26 +807,6 @@
         "kind": "triggered"
       },
       "title": "addCounters as a triggered effect, including on a group or other counter kinds"
-    },
-    {
-      "cardsBlocked": [
-        "Chain Reaction",
-        "Dragon Tempest",
-        "Klauth's Will",
-        "Magmaquake",
-        "Rile"
-      ],
-      "cardsUnblocked": [],
-      "id": "damage-targets",
-      "proposedNodeShape": {
-        "node": "damage",
-        "target": {
-          "mode": "each|target",
-          "state": [],
-          "stats": []
-        }
-      },
-      "title": "damage to filtered targets or groups"
     },
     {
       "cardsBlocked": [
@@ -980,6 +865,40 @@
     },
     {
       "cardsBlocked": [
+        "Chain Reaction",
+        "Klauth's Will",
+        "Magmaquake",
+        "Rile"
+      ],
+      "cardsUnblocked": [],
+      "id": "damage-targets",
+      "proposedNodeShape": {
+        "node": "damage",
+        "target": {
+          "mode": "each|target",
+          "state": [],
+          "stats": []
+        }
+      },
+      "title": "damage to filtered targets or groups"
+    },
+    {
+      "cardsBlocked": [
+        "Cathedral of Serra",
+        "Dáin Ironfoot",
+        "Iron Hills Blacksmith",
+        "Mountain Stronghold"
+      ],
+      "cardsUnblocked": [],
+      "id": "granted-abilities",
+      "proposedNodeShape": {
+        "ability": {},
+        "static": "grantAbility"
+      },
+      "title": "granting a quoted ability"
+    },
+    {
+      "cardsBlocked": [
         "Call to Glory",
         "Hammers of Moradin",
         "Imperial Subduer",
@@ -992,6 +911,25 @@
         "target": "<selector>"
       },
       "title": "tap or untap as an effect (tap target creature, untap all creatures you control)"
+    },
+    {
+      "cardsBlocked": [
+        "Dáin Ironfoot",
+        "Glóin, Dwarf Emissary",
+        "Iron Hills Blacksmith",
+        "Storm-Kiln Artist"
+      ],
+      "cardsUnblocked": [],
+      "id": "token-in-trigger",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "createToken"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "createToken as a triggered effect"
     },
     {
       "cardsBlocked": [
@@ -1146,6 +1084,25 @@
         }
       },
       "title": "a later effect on the object an earlier effect of the same ability targeted ('It gains ...', 'That creature ...')"
+    },
+    {
+      "cardsBlocked": [
+        "Prismatic Strands",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [],
+      "id": "replacement-damage-rules",
+      "proposedNodeShape": {
+        "instead": {
+          "amount": 2,
+          "mode": "plus"
+        },
+        "replaces": {
+          "event": "damage",
+          "source": "<selector>"
+        }
+      },
+      "title": "damage prevention or modification with filters and rules-changing replacements"
     },
     {
       "cardsBlocked": [
@@ -1317,7 +1274,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.42",
+  "engineVersion": "0.3.46",
   "groups": [
     {
       "capabilities": [
@@ -1968,18 +1925,6 @@
     },
     {
       "capabilities": [
-        "static-counted",
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Takeno, Samurai General"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "each other samurai creature you control gets +N/+N for each point of bushido it has."
-    },
-    {
-      "capabilities": [
         "multi-effect",
         "sacrifice-players"
       ],
@@ -2051,17 +1996,6 @@
     },
     {
       "capabilities": [
-        "granted-abilities"
-      ],
-      "cards": [
-        "The Reaver Cleaver"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature gets +N/+N and has trample and \"whenever ~ deals combat damage to a player or planeswalker, create that many treasure tokens.\"."
-    },
-    {
-      "capabilities": [
         "keywords-new",
         "static-counted"
       ],
@@ -2071,28 +2005,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "equipped creature gets +N/+N for each aura and equipment attached to it and has ward {M}."
-    },
-    {
-      "capabilities": [
-        "static-counted"
-      ],
-      "cards": [
-        "Crown of Gondor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature gets +N/+N for each creature you control."
-    },
-    {
-      "capabilities": [
-        "static-counted"
-      ],
-      "cards": [
-        "Blackblade Reforged"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature gets +N/+N for each land you control."
     },
     {
       "capabilities": [
@@ -2230,17 +2142,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "i — exile target artifact, enchantment, or tapped creature an opponent controls."
-    },
-    {
-      "capabilities": [
-        "replacement-damage-rules"
-      ],
-      "cards": [
-        "Torbran, Thane of Red Fell"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus N instead."
     },
     {
       "capabilities": [
@@ -2523,18 +2424,6 @@
     },
     {
       "capabilities": [
-        "multi-effect",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Swords to Plowshares"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "its controller gains life equal to its power."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "multi-effect",
         "search-library"
@@ -2627,18 +2516,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "no more than one creature can attack ~ each combat."
-    },
-    {
-      "capabilities": [
-        "checker-probe"
-      ],
-      "cards": [
-        "Dragonborn Champion",
-        "Opal-Eye, Konda's Yojimbo"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "no residue: checker fail"
     },
     {
       "capabilities": [
@@ -3457,43 +3334,6 @@
     },
     {
       "capabilities": [
-        "trigger-targets",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Warstorm Surge"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a creature you control enters, it deals damage equal to its power to any target."
-    },
-    {
-      "capabilities": [
-        "trigger-grant",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Dragon Tempest"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a creature you control with flying enters, it gains haste until end of turn."
-    },
-    {
-      "capabilities": [
-        "damage-targets",
-        "trigger-targets",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Dragon Tempest"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a dragon you control enters, it deals x damage to any target, where x is the number of dragons you control."
-    },
-    {
-      "capabilities": [
         "trigger-counters",
         "trigger-events"
       ],
@@ -3961,19 +3801,6 @@
     },
     {
       "capabilities": [
-        "trigger-targets",
-        "trigger-watcher-filters",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Scourge of Valkas"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ or another dragon you control enters, it deals x damage to any target, where x is the number of dragons you control."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "scry-draw-discard",
         "trigger-watcher-filters"
@@ -3984,18 +3811,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever ~ or another dwarf you control enters and whenever an equipment you control enters, you may discard a card."
-    },
-    {
-      "capabilities": [
-        "token-in-trigger",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Thorin, King of Durin's Folk"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ or another dwarf you control enters, create a treasure token."
     },
     {
       "capabilities": [
@@ -4022,18 +3837,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever ~ or another equipment you control enters, you may attach that equipment to target creature you control."
-    },
-    {
-      "capabilities": [
-        "token-in-trigger",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Fíli the Pathfinder"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ or another nontoken dwarf you control enters, create a N/N red dwarf creature token."
     },
     {
       "capabilities": [
@@ -4689,11 +4492,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Blackblade Reforged",
-      "gap": "static-counted"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Brainstone",
       "gap": "scry-draw-discard"
     },
@@ -4701,11 +4499,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Cloudshift",
       "gap": "zone-return"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Dragonborn Champion",
-      "gap": "checker-probe"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -4729,11 +4522,6 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Opal-Eye, Konda's Yojimbo",
-      "gap": "checker-probe"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Selfless Samurai",
       "gap": "activated-target-filters"
     },
@@ -4749,18 +4537,8 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "The Reaver Cleaver",
-      "gap": "granted-abilities"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Thrill of Possibility",
       "gap": "additional-cost"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Torbran, Thane of Red Fell",
-      "gap": "replacement-damage-rules"
     },
     {
       "alsoNeedsCompilerWork": false,

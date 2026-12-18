@@ -35,6 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from mtg_compiler import batch5  # noqa: E402
 from mtg_compiler.corpus import is_basic  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.engine_checkcard import EXIT_PASS, checker_available, run_checker  # noqa: E402
@@ -111,6 +112,9 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
     oracle_text = norm["faces"][0]["oracle_text"] if norm["faces"] else ""
     abilities, spell, modes, residue, missing = parse_text(oracle_text, dsl)
     phrases = list(residue) + [m.get("oraclePhrase", "") for m in missing if m.get("oraclePhrase")]
+    abilities, own_noun_phrases = batch5.resolve_self_or_another(abilities, norm["faces"][0].get("types", []),
+                                                                 norm["faces"][0].get("subtypes", []))
+    phrases += own_noun_phrases
     blocker = land_mana_blocker(norm["faces"][0], manifest)
     if blocker:
         phrases.append(blocker)
@@ -192,6 +196,8 @@ def _parse_half(face: dict, dsl: str):
     text = face["oracle_text"]
     abilities, spell, modes, residue, missing = parse_text(text, dsl)
     phrases = list(residue) + [m.get("oraclePhrase", "") for m in missing if m.get("oraclePhrase")]
+    abilities, own_noun_phrases = batch5.resolve_self_or_another(abilities, face.get("types", []), face.get("subtypes", []))
+    phrases += own_noun_phrases
     if missing and not phrases:
         phrases = [text]
     keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(text))

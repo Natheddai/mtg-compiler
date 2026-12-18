@@ -376,13 +376,6 @@
    },
    "title": "Auras (enchant, enchanted creature)"
   },
-  "checker-probe": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "note": "an engine checker fix, no new node"
-   },
-   "title": "engine checker smoke probe fails a card the compiler builds as the README says (a DealsDamage watcher trigger never placed; defender with bushido)"
-  },
   "choose-on-entry": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -1410,10 +1403,6 @@
    "static-counted",
    "static-subtype-or-filter"
   ],
-  "each other samurai creature you control gets +N/+N for each point of bushido it has.": [
-   "static-counted",
-   "static-subtype-or-filter"
-  ],
   "each player sacrifices all creatures they control not chosen this way.": [
    "multi-effect",
    "sacrifice-players"
@@ -1436,17 +1425,8 @@
    "aura",
    "static-counted"
   ],
-  "equipped creature gets +N/+N and has trample and \"whenever ~ deals combat damage to a player or planeswalker, create that many treasure tokens.\".": [
-   "granted-abilities"
-  ],
   "equipped creature gets +N/+N for each aura and equipment attached to it and has ward {M}.": [
    "keywords-new",
-   "static-counted"
-  ],
-  "equipped creature gets +N/+N for each creature you control.": [
-   "static-counted"
-  ],
-  "equipped creature gets +N/+N for each land you control.": [
    "static-counted"
   ],
   "equipped creature gets +N/+N for each other creature you control that shares a creature type with it.": [
@@ -1489,9 +1469,6 @@
    "destroy-nonCreature",
    "saga",
    "trigger-targets"
-  ],
-  "if a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus N instead.": [
-   "replacement-damage-rules"
   ],
   "if any of that mana is spent on a creature spell, it gains haste until end of turn.": [
    "mana-restricted",
@@ -1587,10 +1564,6 @@
    "multi-effect",
    "token-activated-or-spell"
   ],
-  "its controller gains life equal to its power.": [
-   "multi-effect",
-   "variable-amounts"
-  ],
   "its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.": [
    "may-and-if-you-do",
    "multi-effect",
@@ -1621,9 +1594,6 @@
   "no more than one creature can attack ~ each combat.": [
    "attack-restrictions",
    "planeswalker"
-  ],
-  "no residue: checker fail": [
-   "checker-probe"
   ],
   "nontoken creatures you control have riot.": [
    "keywords-new",
@@ -1878,19 +1848,6 @@
   "when ~ is put into a graveyard from the battlefield, exile equipped creature.": [
    "zone-return"
   ],
-  "whenever a creature you control enters, it deals damage equal to its power to any target.": [
-   "trigger-targets",
-   "variable-amounts"
-  ],
-  "whenever a creature you control with flying enters, it gains haste until end of turn.": [
-   "trigger-grant",
-   "trigger-watcher-filters"
-  ],
-  "whenever a dragon you control enters, it deals x damage to any target, where x is the number of dragons you control.": [
-   "damage-targets",
-   "trigger-targets",
-   "variable-amounts"
-  ],
   "whenever a dragon you control enters, put a gold counter on ~.": [
    "trigger-counters",
    "trigger-events"
@@ -2054,18 +2011,9 @@
    "trigger-watcher-filters",
    "zone-return"
   ],
-  "whenever ~ or another dragon you control enters, it deals x damage to any target, where x is the number of dragons you control.": [
-   "trigger-targets",
-   "trigger-watcher-filters",
-   "variable-amounts"
-  ],
   "whenever ~ or another dwarf you control enters and whenever an equipment you control enters, you may discard a card.": [
    "may-and-if-you-do",
    "scry-draw-discard",
-   "trigger-watcher-filters"
-  ],
-  "whenever ~ or another dwarf you control enters, create a treasure token.": [
-   "token-in-trigger",
    "trigger-watcher-filters"
   ],
   "whenever ~ or another dwarf you control enters, you may discard your hand.": [
@@ -2076,10 +2024,6 @@
   "whenever ~ or another equipment you control enters, you may attach that equipment to target creature you control.": [
    "may-and-if-you-do",
    "trigger-attach",
-   "trigger-watcher-filters"
-  ],
-  "whenever ~ or another nontoken dwarf you control enters, create a N/N red dwarf creature token.": [
-   "token-in-trigger",
    "trigger-watcher-filters"
   ],
   "white creatures you control gain protection from the chosen color until end of turn.": [

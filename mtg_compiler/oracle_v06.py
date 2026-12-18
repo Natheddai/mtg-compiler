@@ -904,6 +904,12 @@ class ManifestOracle:
         rule = _prop(_get(self.V, "staticNodes"), node) if node is not None else _MISSING
         if rule is _MISSING:
             return
+        # 0.3.45 (manifest v06.staticAmountNodes): an amount object in power/toughness only on these nodes.
+        san = _prop(self.V, "staticAmountNodes")
+        if san is not _MISSING and not _has(_get(san, "nodes"), node):
+            for pf in ("power", "toughness"):
+                if _kind(_prop(a, pf)) == "Object":
+                    self._bad("Unimplemented")
         allowed, required = _get(rule, "allowed"), _get(rule, "required")
         for f in _get(_get(_get(self.V, "abilityKinds"), "static"), "fields"):
             if f == "static":
@@ -1023,8 +1029,10 @@ class ManifestOracle:
             newer = first is not _MISSING and v in first and not dsl_at_least(self.dsl, str(first[v]))
             if v not in values or newer:
                 self._bad("Vocabulary")
-            elif isinstance(impl, list) and not _has(impl, v):
-                self._bad("Unimplemented")
+            elif isinstance(impl, list) and not _has(impl, v) \
+                    and not (_prop(_prop(spec, "implementedSince"), v) is not _MISSING
+                             and int(str(_prop(_prop(spec, "implementedSince"), v)).split(".")[1]) <= self._minor):
+                self._bad("Unimplemented")   # 0.3.46: implementedSince
         elif typ == "int":
             if not _is_int32(v):
                 self._bad("Structure")
@@ -1134,6 +1142,12 @@ class ManifestOracle:
                 return
             # 0.3.42 (manifest v06.playerAffected): a rule static's affected "you" for the listed nodes.
             if ok and w is None and pos == "staticAffected" and self._player_affected(v, owner):
+                return
+            # 0.3.45 (manifest v06.filteredAffected): a modifyPT / grantKeyword / grantAbility static's filtered group.
+            if ok and w is None and pos == "staticAffected" and self._filtered_affected(v, owner):
+                return
+            # 0.3.46 (manifest v06.playerOrPlaneswalker): a dealsDamage recipient "a player or planeswalker".
+            if ok and w is None and pos == "damageRecipient" and self._player_or_planeswalker(v, pos):
                 return
             if ok and w is None and not self._watcher(v, pos) and not self._trigger_target(v, pos, kind) \
                     and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient",
@@ -1325,6 +1339,23 @@ class ManifestOracle:
         return (pa is not _MISSING and self._in_version(pa) and st is not None and _has(_get(pa, "nodes"), st)
                 and _kind(v) == "Object" and _str(v, "of") == _str(pa, "of")
                 and _str(v, "controller") == _str(pa, "controller") and all(_has(_get(pa, "fields"), x) for x in v))
+
+    def _filtered_affected(self, v, owner) -> bool:
+        """0.3.45 (manifest `v06.filteredAffected`): a modifyPT / grantKeyword / grantAbility static's group "other Samurai
+        creatures you control": of and mode as given, only `fields`, at least one of `requiredOneOf` non-empty; no word."""
+        fa = _prop(self.V, "filteredAffected")
+        st = _str(owner, "static")
+        return (fa is not _MISSING and self._in_version(fa) and st is not None and _has(_get(fa, "nodes"), st)
+                and _kind(v) == "Object" and _str(v, "of") == _str(fa, "of") and _str(v, "mode") == _str(fa, "mode")
+                and all(_has(_get(fa, "fields"), x) for x in v)
+                and any(_kind(_prop(v, r)) == "Array" and len(_prop(v, r)) > 0 for r in _get(fa, "requiredOneOf")))
+
+    def _player_or_planeswalker(self, v, pos) -> bool:
+        """0.3.46 (manifest `v06.playerOrPlaneswalker`): a dealsDamage recipient "a player or planeswalker", exactly that
+        selector."""
+        pp = _prop(self.V, "playerOrPlaneswalker")
+        return (pp is not _MISSING and self._in_version(pp) and _str(pp, "position") == pos
+                and _same(v, _get(pp, "selector")))
 
     def _graveyard_card(self, v, owner) -> bool:
         """0.3.42 (C# GraveyardCard; manifest `v06.triggerTarget.graveyardCard`): of, mode, controller and zone as
@@ -1684,7 +1715,9 @@ class ManifestOracle:
             self._bad("Unimplemented")
         else:
             ip = _prop(kind, "implementedPositions")
-            if ip is not _MISSING and not _has(ip, _str(spec, "position")):
+            ips = _prop(_prop(kind, "implementedPositionsSince"), _str(spec, "position"))   # 0.3.45
+            if ip is not _MISSING and not _has(ip, _str(spec, "position")) \
+                    and not (ips is not _MISSING and int(str(ips).split(".")[1]) <= self._minor):
                 self._bad("Unimplemented")
 
     def _computed_amounts(self, kind, effects, has_target) -> None:
@@ -1828,7 +1861,15 @@ class ManifestOracle:
         if self._attach_then_reflexive(v, kind):  # 0.3.42 (manifest v06.attachThenReflexive): the pair is checked whole
             return
         imax = _prop(ak, "implementedEffectsMax")
-        if count > _get(ak, "maxEffects"):
+        # 0.3.46 (manifest v06.effectLists): a spell's or triggered ability's list, each effect a listed node.word (checked per
+        # effect below, with the spell targets its word needs); the count rules give way to the list's.
+        el = _prop(V, "effectLists")
+        lshapes = _prop(_prop(el, "shapes"), kind) if el is not _MISSING and self._in_version(el) else _MISSING
+        is_list = lshapes is not _MISSING and count == _get(el, "maxEffects")
+        list_words: list = []
+        if is_list:
+            pass
+        elif count > _get(ak, "maxEffects"):
             self._bad("Constraint")
         elif (count > imax if imax is not _MISSING else count != _get(ak, "implementedEffects")) \
                 and not (kind == "triggered" and self._declared_sequence(v)):  # 0.3.37: v06.triggerEffectSequences
@@ -1863,12 +1904,30 @@ class ManifestOracle:
             if oe is not _MISSING:
                 opt = _prop(e, "optional") is True
                 iyd = _prop(e, "ifYouDid") is True
+                iydn = _prop(e, "ifYouDidNot") is True
                 oek = _get(oe, "kinds")
-                if opt and not _has(_get(oek, "optional"), kind or ""):
+
+                def flag_ok(f, oek=oek, oe=oe) -> bool:
+                    # 0.3.46 (kindsSince): more kinds from a later MINOR; a spell's flags only inside an effect list.
+                    fk = _prop(oek, f)
+                    if fk is not _MISSING and _has(fk, kind):
+                        return True
+                    ks = _prop(oe, "kindsSince")
+                    return ks is not _MISSING and any(
+                        int(x.split(".")[1]) <= self._minor and _prop(xv, f) is not _MISSING
+                        and _has(_prop(xv, f), kind) and (kind != "spell" or is_list) for x, xv in ks.items())
+
+                if opt and not flag_ok("optional"):
                     self._bad("Unimplemented")
                 if iyd and not saw_optional:
                     self._bad("Constraint")
-                elif iyd and not _has(_get(oek, "ifYouDid"), kind or ""):
+                elif iyd and not flag_ok("ifYouDid"):
+                    self._bad("Unimplemented")
+                if iydn and not saw_optional:
+                    self._bad("Constraint")
+                elif iydn and iyd:
+                    self._bad("Constraint")
+                elif iydn and not flag_ok("ifYouDidNot"):
                     self._bad("Unimplemented")
                 if opt:
                     saw_optional = True
@@ -1904,6 +1963,8 @@ class ManifestOracle:
                                                   and self._trigger_target_shape(_prop(e, str(tslot)), tt)) and not also_ok:
                     self._bad("Unimplemented")
                     continue
+            if is_list:
+                list_words.append(self.last_word if len(self.bad) == before else None)
             if len(self.bad) != before or self.last_word is None:
                 continue
             w = self.last_word
@@ -1915,7 +1976,9 @@ class ManifestOracle:
                 targeted += 1
                 if targeted > tmax:
                     self._bad("Unimplemented")
-            if kind == "spell":
+            if is_list:
+                shape = self._list_shape(el, lshapes, node, w, spell_targets)
+            elif kind == "spell":
                 want = spell_targets if spell_targets is not None else "none"
                 shape = any(_str(t, "node") == node and _str(t, "target") == w and _str(t, "targets") == want
                             for t in _get(M, "spellTriples"))
@@ -1935,7 +1998,31 @@ class ManifestOracle:
                 self._bad("Constraint")
             if w.startswith("target"):
                 has_target = True
+        # 0.3.46: not every effect a listed shape: the ordinary count rules apply after all.
+        if is_list and (len(list_words) != count or any(x is None for x in list_words)
+                        or any(not _has(lshapes, f"{_str(e, 'node')}.{lw}") for e, lw in zip(v, list_words))):
+            if count > _get(ak, "maxEffects"):
+                self._bad("Constraint")
+            elif (count > imax if imax is not _MISSING else count != _get(ak, "implementedEffects")) \
+                    and not (kind == "triggered" and self._declared_sequence(v)):
+                # DECLARED DEVIATION from the relayed C# (O-31): its 0.3.46 fallback lacks the DeclaredSequence exemption its
+                # first count rule has, which would refuse Celestial Armor / Genji Glove / Silver Shroud Costume that the real
+                # 0.3.46 checker passes. Drop this exemption and test_declared_sequence_triggers_survive_the_effect_list_fallback fails.
+                self._bad("Unimplemented")
         self._computed_amounts(kind, v, has_target or (spell_targets is not None and spell_targets != "none"))
+
+    @staticmethod
+    def _list_shape(el, shapes, node, w, spell_targets) -> bool:
+        """0.3.46 (manifest v06.effectLists): a list effect's node.word is listed, and a targeted word needs the spell's
+        `targets` the manifest names for it (`spellTargets`); an untargeted word needs none."""
+        key = f"{node}.{w}"
+        if not _has(shapes, key):
+            return True                         # judged by the count rules after the loop
+        st = _prop(el, "spellTargets")
+        need = _prop(st, key) if st is not _MISSING else _MISSING
+        if need is not _MISSING:
+            return spell_targets == need
+        return not w.startswith("target")
 
     # ------------------------------------------------------------ constraint grammar (data)
     def _constraints(self, scope, obj) -> None:

@@ -246,6 +246,8 @@ def render_amount(a) -> str:
             return f"the greatest {stat} among {of}" if k == "greatest" else f"the total {stat} of {of}"
         if k == "eventAmount":                                       # 0.26: the damage actually dealt
             return "that much"
+        if k == "keywordValue":                                      # 0.29: the sum of the affected creature's bushido
+            return f"the {a.get('keyword', 'keyword')} value of each affected creature"
         if k == "statOf":
             of = a.get("of")
             who = {"source": "~'s", "target": "that creature's", "triggerObject": "the triggering object's"}.get(of)
@@ -447,6 +449,8 @@ def render_effect(e: dict) -> str:
         text = "you may " + text
     if e.get("ifYouDid") is True:
         text = "if you do, " + text
+    if e.get("ifYouDidNot") is True:                   # since 0.30 (engine 0.3.46)
+        text = "if you don't, " + text
     return text
 
 
@@ -502,6 +506,8 @@ def _event_phrase(t: dict, plural: bool) -> str:
 
 
 def _signed(n):
+    if isinstance(n, dict):                                          # 0.29: an amount object in a modifyPT static
+        return "+" + render_amount(n)
     return f"+{n}" if isinstance(n, int) and n >= 0 else str(n)
 
 

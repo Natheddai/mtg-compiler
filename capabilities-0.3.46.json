@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.42",
-  "dsl": "0.28",
+  "engine": "0.3.46",
+  "dsl": "0.30",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -29,7 +29,9 @@
     "0.25",
     "0.26",
     "0.27",
-    "0.28"
+    "0.28",
+    "0.29",
+    "0.30"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -1493,6 +1495,35 @@
         "grantAbility"
       ]
     },
+    "staticAmountNodes": {
+      "nodes": [
+        "modifyPT"
+      ],
+      "since": "0.29"
+    },
+    "filteredAffected": {
+      "since": "0.29",
+      "of": "permanent",
+      "mode": "each",
+      "fields": [
+        "controller",
+        "mode",
+        "notTypes",
+        "of",
+        "other",
+        "subtypes",
+        "types"
+      ],
+      "requiredOneOf": [
+        "subtypes",
+        "types"
+      ],
+      "nodes": [
+        "grantAbility",
+        "grantKeyword",
+        "modifyPT"
+      ]
+    },
     "playerAffected": {
       "since": "0.28",
       "of": "player",
@@ -1722,7 +1753,8 @@
             "conditionObject",
             "target",
             "triggerSource",
-            "spellSpent"
+            "spellSpent",
+            "damageRecipient"
           ],
           "sub": {
             "position": [
@@ -1731,6 +1763,7 @@
           },
           "since": "0.26",
           "positionsSince": {
+            "damageRecipient": "0.30",
             "spellSpent": "0.27"
           }
         },
@@ -2770,6 +2803,7 @@
             "chosenTarget",
             "createdByPreviousEffect",
             "movedByPreviousEffect",
+            "targetController",
             "triggerObject",
             "triggerPlayer"
           ],
@@ -2783,6 +2817,7 @@
             "effectSource": "0.26"
           },
           "valuesSince": {
+            "targetController": "0.30",
             "triggerPlayer": "0.26"
           }
         },
@@ -2980,6 +3015,7 @@
             "Enchantment",
             "Instant",
             "Land",
+            "Planeswalker",
             "Sorcery"
           ],
           "valuesFrom": null,
@@ -3018,6 +3054,9 @@
             "revealCard": "0.27",
             "spellSpent": "0.27",
             "triggerPartner": "0.25"
+          },
+          "valuesSince": {
+            "Planeswalker": "0.30"
           }
         },
         "zone": {
@@ -3067,6 +3106,7 @@
           "triggerObject": "{\u0022of\u0022:\u0022permanent\u0022,\u0022ref\u0022:\u0022triggerObject\u0022}",
           "chosenTarget": "{\u0022of\u0022:\u0022permanent\u0022,\u0022ref\u0022:\u0022chosenTarget\u0022}",
           "triggerPlayer": "{\u0022of\u0022:\u0022player\u0022,\u0022ref\u0022:\u0022triggerPlayer\u0022}",
+          "targetController": "{\u0022of\u0022:\u0022player\u0022,\u0022ref\u0022:\u0022targetController\u0022}",
           "equippedCreature": "{\u0022of\u0022:\u0022permanent\u0022,\u0022relation\u0022:\u0022host\u0022}",
           "targetSpell": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022spell\u0022}",
           "targetAny": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022any\u0022}",
@@ -3132,6 +3172,7 @@
           "eachCreatureOpponentsControl",
           "equippedCreature",
           "targetArtifactOrCreatureYouControl",
+          "targetController",
           "targetCreatureYouControl",
           "triggerObject",
           "triggerPlayer"
@@ -3201,7 +3242,37 @@
             "token",
             "types"
           ],
-          "countOf": "permanent"
+          "countOf": "permanent",
+          "implementedPositionsSince": {
+            "static": "0.29"
+          }
+        },
+        "keywordValue": {
+          "evaluatedAt": "layer",
+          "positions": [
+            "static"
+          ],
+          "supported": false,
+          "params": {
+            "keyword": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "bushido"
+              ],
+              "nonEmpty": false
+            },
+            "of": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "affected"
+              ],
+              "nonEmpty": false
+            }
+          },
+          "since": "0.29",
+          "supportedSince": "0.29"
         },
         "greatest": {
           "evaluatedAt": "resolve",
@@ -3276,7 +3347,10 @@
                 "source",
                 "target"
               ],
-              "nonEmpty": false
+              "nonEmpty": false,
+              "implementedSince": {
+                "triggerObject": "0.30"
+              }
             }
           },
           "supportedSince": "0.18",
@@ -4340,9 +4414,11 @@
             "nonEmpty": false
           },
           "power": {
-            "type": "int",
+            "type": "amount",
             "required": false,
-            "nonEmpty": false
+            "position": "static",
+            "nonEmpty": false,
+            "amountObjectSince": "0.29"
           },
           "removeSubtypes": {
             "type": "strlist",
@@ -4435,9 +4511,11 @@
             "since": "0.25"
           },
           "toughness": {
-            "type": "int",
+            "type": "amount",
             "required": false,
-            "nonEmpty": false
+            "position": "static",
+            "nonEmpty": false,
+            "amountObjectSince": "0.29"
           },
           "while": {
             "type": "condition",
@@ -4748,6 +4826,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -4892,6 +4976,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -4914,6 +5004,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.12"
@@ -4943,6 +5039,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5036,6 +5138,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5067,6 +5175,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5089,6 +5203,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.28"
@@ -5112,6 +5232,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5241,6 +5367,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5277,6 +5409,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5299,6 +5437,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5335,6 +5479,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.28"
@@ -5358,6 +5508,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.28"
@@ -5375,6 +5531,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.28"
@@ -5402,6 +5564,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.28"
@@ -5432,6 +5600,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.28"
@@ -5463,6 +5637,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.28"
@@ -5496,6 +5676,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.28"
@@ -5519,6 +5705,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.20"
@@ -5542,6 +5734,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.27"
@@ -5565,6 +5763,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5594,6 +5798,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5610,6 +5820,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5641,6 +5857,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5670,6 +5892,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5699,6 +5927,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5734,6 +5968,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5763,6 +6003,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5779,6 +6025,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -5813,6 +6065,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.23"
@@ -5845,6 +6103,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.7"
@@ -5939,6 +6203,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.7"
@@ -5985,6 +6255,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.7"
@@ -6008,6 +6284,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         }
       },
@@ -6030,6 +6312,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.25"
@@ -6118,6 +6406,12 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
           }
         },
         "since": "0.15"
@@ -7913,6 +8207,19 @@
       ],
       "since": "0.28"
     },
+    "replacementSource": {
+      "event": "damage",
+      "position": "replaces.source",
+      "of": "any",
+      "fields": [
+        "anyColors",
+        "colors",
+        "controller",
+        "of",
+        "types"
+      ],
+      "since": "0.28"
+    },
     "castSource": {
       "event": "castSpell",
       "of": "spell",
@@ -8086,7 +8393,75 @@
           "triggered"
         ]
       },
-      "constraint": "ifYouDidNeedsEarlierOptional"
+      "constraint": "ifYouDidNeedsEarlierOptional",
+      "kindsSince": {
+        "0.30": {
+          "ifYouDid": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "ifYouDidNot": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "optional": [
+            "activated",
+            "spell",
+            "triggered"
+          ]
+        }
+      },
+      "flagsSince": {
+        "ifYouDidNot": "0.30"
+      }
+    },
+    "playerOrPlaneswalker": {
+      "since": "0.30",
+      "position": "damageRecipient",
+      "selector": {
+        "anyOf": [
+          {
+            "of": "player"
+          },
+          {
+            "of": "permanent",
+            "types": [
+              "Planeswalker"
+            ]
+          }
+        ],
+        "of": "any"
+      }
+    },
+    "effectLists": {
+      "since": "0.30",
+      "maxEffects": 2,
+      "maxTargeted": 1,
+      "shapes": {
+        "spell": [
+          "damage.targetAny",
+          "destroy.targetCreature",
+          "draw.you",
+          "gainLife.targetController",
+          "gainLife.you",
+          "loseLife.you",
+          "moveZone.targetCreature"
+        ],
+        "triggered": [
+          "draw.you",
+          "gainLife.you",
+          "loseLife.you",
+          "sacrifice.self"
+        ]
+      },
+      "spellTargets": {
+        "damage.targetAny": "targetAny",
+        "destroy.targetCreature": "targetCreature",
+        "gainLife.targetController": "targetCreature",
+        "moveZone.targetCreature": "targetCreature"
+      }
     },
     "intrinsicLandMana": {
       "rule": "305.6",

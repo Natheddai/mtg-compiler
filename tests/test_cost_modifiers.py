@@ -261,7 +261,7 @@ def test_a_manifest_that_allows_a_coloured_reduction_builds_it():
     "Colorless spells you cast cost {2} less to cast.",                       # not a colour the field names
     "Multicolored spells you cast cost {1} less to cast.",
     "Historic spells you cast cost {1} less to cast.",
-    "Planeswalker spells you cast cost {1} less to cast.",                    # not a selector type
+    "Battle spells you cast cost {1} less to cast.",                    # not a selector type
     "Spells you cast from your graveyard cost {1} less to cast.",
     "Spells you cast of the chosen type cost {1} less to cast.",
     "Spells your opponents cast that target ~ cost {2} more to cast.",

@@ -28,7 +28,7 @@ from deck_report import compile_card, judge_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.28.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.30.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 
@@ -102,7 +102,7 @@ def test_p054_spell_forms_compile_and_the_oracle_supports_them(text, type_line, 
 
 def test_p054_the_card_is_stamped_at_the_manifest_dsl():
     card, _ = compiled("You gain life equal to the number of creatures you control.", "Sorcery")
-    assert DSL == "0.28" and card["spell"]["effects"][0]["amount"]["kind"] == "count"
+    assert DSL == "0.30" and card["spell"]["effects"][0]["amount"]["kind"] == "count"
 
 
 TRIGGER_FORMS = [
@@ -293,11 +293,15 @@ def test_a_spell_has_no_power_to_read():
     assert "no power or toughness" in missing[0]["proposedNodeShape"]["note"]
 
 
-def test_pronoun_its_power_after_another_creature_trigger_is_not_read():
+def test_pronoun_its_power_after_another_creature_trigger_is_read_only_from_dsl_030():
     """`its` after "Whenever a creature you control enters, it deals damage equal to its power": the object is the
-    trigger's, `statOf triggerObject` is not implemented, and the trigger is not a self trigger: residue."""
-    card, residue = compiled("Whenever a creature you control enters, it deals damage equal to its power to any target.",
-                             "Enchantment")
+    trigger's. `statOf triggerObject` is implemented from 0.30 (engine 0.3.46): read there (batch 5, P100), residue
+    before it."""
+    text = "Whenever a creature you control enters, it deals damage equal to its power to any target."
+    card, residue = compiled(text, "Enchantment")
+    assert card is not None and not residue
+    assert card["abilities"][0]["effects"][0]["amount"] == {"kind": "statOf", "stat": "power", "of": "triggerObject"}
+    card, residue = compiled(text, "Enchantment", dsl="0.29")
     assert card is None and residue
 
 
@@ -336,7 +340,7 @@ def test_ablation_the_amount_kind_gates_its_phrase(body, owner, kind):
     assert _builds(body, owner, MANIFEST)
     assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"].pop(kind)))
     # a kind not yet supported at this DSL is refused by name, not emitted
-    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.29")))
+    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.31")))
     assert not _builds(body, owner, _ablated(
         lambda m: m["v06"]["amount"]["kinds"][kind].update(implementedPositions=[])))
 
@@ -437,8 +441,13 @@ def test_oracle_statof_target_needs_a_targeted_effect():
     assert _verdict(card).supported
 
 
-def test_oracle_statof_triggerobject_is_unimplemented():
-    r = _verdict(_card_with(GAIN({"kind": "statOf", "stat": "power", "of": "triggerObject"})))
+def test_oracle_statof_triggerobject_is_implemented_from_030_only():
+    amount = {"kind": "statOf", "stat": "power", "of": "triggerObject"}
+    r = _verdict(_card_with(GAIN(amount)))
+    assert r.supported, r.cause                              # 0.3.46: `implementedSince` of the enum value
+    m = copy.deepcopy(MANIFEST)
+    del m["v06"]["amount"]["kinds"]["statOf"]["params"]["of"]["implementedSince"]
+    r = ManifestOracle(m).check(_card_with(GAIN(amount)), DSL)
     assert not r.supported and r.cause == "Unimplemented"
 
 
@@ -488,12 +497,13 @@ def test_the_round_trip_renders_every_amount_kind_the_manifest_has():
     for kind, sample in {"count": COUNT, "greatest": {"kind": "greatest", "stat": "power", "of": YOU_CREATURES},
                          "total": {"kind": "total", "stat": "power", "of": YOU_CREATURES},
                          "statOf": {"kind": "statOf", "stat": "power", "of": "source"},
-                         "fixed": {"kind": "fixed", "n": 2}, "eventAmount": {"kind": "eventAmount"}}.items():
+                         "fixed": {"kind": "fixed", "n": 2}, "eventAmount": {"kind": "eventAmount"},
+                         "keywordValue": {"kind": "keywordValue", "keyword": "bushido", "of": "affected"}}.items():
         assert render_amount(sample)
     assert "the greatest power among creature" in render_amount(
         {"kind": "greatest", "stat": "power", "of": YOU_CREATURES})
     assert render_amount({**COUNT, "times": 2}).startswith("2 times ")
-    assert set(MANIFEST["v06"]["amount"]["kinds"]) == {"fixed", "x", "count", "greatest", "statOf", "total", "eventAmount"}
+    assert set(MANIFEST["v06"]["amount"]["kinds"]) == {"fixed", "x", "count", "greatest", "statOf", "total", "eventAmount", "keywordValue"}
 
 
 def test_the_x_form_regex_only_names_the_four_effect_shapes():

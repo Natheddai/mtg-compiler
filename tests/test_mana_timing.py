@@ -145,7 +145,7 @@ def _build(builder, regex, text, man):
      mana_timing.build_any_color, mana_timing.ANY_COLOR_REGEX, "{T}: Add one mana of any color.", "mana_any_color"),
     (lambda m: m["v06"]["activatedTargets"].update(addMana=[]),
      mana_timing.build_any_color, mana_timing.ANY_COLOR_REGEX, "{T}: Add one mana of any color.", "mana_any_color"),
-    (lambda m: m["v06"]["effects"]["addMana"]["slots"]["amount"].update(since="0.29"),
+    (lambda m: m["v06"]["effects"]["addMana"]["slots"]["amount"].update(since="0.31"),
      mana_timing.build_symbols, mana_timing.SYMBOLS_REGEX, "{T}: Add {R}{R}.", "mana_symbols"),
     (lambda m: m["v06"]["abilityKinds"]["activated"].update(implementedEffectsMax=1),
      mana_timing.build_symbols, mana_timing.SYMBOLS_REGEX, "{T}: Add {R}{G}.", "mana_symbols"),
@@ -190,7 +190,7 @@ def test_ablation_the_singular_unless_gate_is_named():
 
 
 @pytest.mark.parametrize("text", [
-    "This land enters tapped unless you control a planeswalker.",      # not a card type in the manifest
+    "This land enters tapped unless you control a battle.",      # not a card type in the manifest
     "This land enters tapped unless you control a Mount or Vehicle.",
 ])
 def test_an_unread_noun_stays_residue(text):

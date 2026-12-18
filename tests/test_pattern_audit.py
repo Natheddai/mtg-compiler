@@ -571,6 +571,14 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "Whenever this creature attacks, draw a card.",
         "Whenever this creature becomes the target of an ability, sacrifice it.",
     ],
+    "P098_static_for_each": [
+        "Equipped creature gets +1/+1.",
+        "Equipped creature gets +1/+1 until end of turn.",
+    ],
+    "P099_exile_then_gain_life": [
+        "Exile target creature. You gain 3 life.",
+        "Destroy target creature. Its controller gains life equal to its power.",
+    ],
 }
 
 

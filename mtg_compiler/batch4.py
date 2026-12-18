@@ -186,15 +186,17 @@ def build_add_damage(m: re.Match, man: dict, dsl: str) -> dict | Refused | None:
     n = _num(m.group("n"))
     if n is None:
         return None
-    src = _v(man).get("amountSource")
-    if not _spec_ok(src, dsl) or src.get("event") != "dealsDamage":
-        return Refused("damage_replacement", "the pinned manifest has no damage source at this stamp")
+    # 0.3.45: a damage replacement's `replaces.source` is read from `replacementSource` (colours, controller, types); the
+    # dealsDamage watcher's `amountSource` stays controller-only (COMPILER_README "Engine 0.3.45").
+    src = _v(man).get("replacementSource")
+    if not _spec_ok(src, dsl) or src.get("event") != "damage" or src.get("position") != "replaces.source":
+        return Refused("damage_replacement", "the pinned manifest has no damage replacement source at this stamp")
     source = {"of": src.get("of"), "controller": "you"}
     if m.group("colour") is not None:
-        # "a red source": the manifest's amountSource lists the source fields; a colour is not among them (C3).
+        # "a red source": a colour is read only when the manifest's replacement source lists `colors` (C3).
         if "colors" not in src.get("fields", []):
-            return Refused("damage_source_quality", f"a {m.group('colour')} source: the pinned manifest's damage source"
-                                                    " fields have no colour")
+            return Refused("damage_source_quality", f"a {m.group('colour')} source: the pinned manifest's damage"
+                                                    " replacement source has no colour")
         colour = _COLOURS.get(m.group("colour"))
         if colour is None:
             return None

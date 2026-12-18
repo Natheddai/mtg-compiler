@@ -31,9 +31,8 @@ SCHEMA = json.loads((ROOT / "schema" / f"card-dsl.v{ORACLE_STAMP}.json").read_te
 KNOWN_ENGINE_DISAGREEMENTS: dict[str, str] = {
     # Empty since the 0.3.37 re-pin (ruling COMPILER-2026-12-11-72e517c-batch2, re-pin item 2): engine batch 2 fixed
     # the smoke defects A1/A2 behind the four batch1-r5 entries.
-    # Batch 4 (engine 0.3.42): the checker's probe never places a dealsDamage watcher with amountAtLeast
-    # ("watcher trigger (DealsDamage) never placed on the stack"); the trigger is the README's shape. Engine finding.
-    "Dragonborn Champion": "dealsDamage amountAtLeast watcher never placed by the 0.3.42 smoke probe",
+    # Batch 4 listed Dragonborn Champion here (0.3.42's smoke probe never placed a dealsDamage watcher with amountAtLeast);
+    # the 0.3.46 checker passes it (COMPILER_README "Engine 0.3.45": probe fixes, no data change), so the list is empty again.
 }
 
 

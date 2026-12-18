@@ -208,9 +208,25 @@ def test_a_granted_mana_ability():
 
 
 # ------------------------------------------------------------------------------------------------- refusals and stamps
+def test_a_coloured_damage_source_is_read_from_the_replacement_source():
+    """Engine 0.3.45: a damage replacement's `replaces.source` reads `colors` (manifest `replacementSource`)."""
+    ab = _read("If a green source you control would deal damage to an opponent or a permanent an opponent controls, it"
+               " deals that much damage plus 1 instead.")
+    assert ab["replaces"]["source"] == {"of": "any", "controller": "you", "colors": ["G"]}
+
+
+def test_a_coloured_damage_source_is_refused_when_the_replacement_source_has_no_colour(monkeypatch):
+    m = copy.deepcopy(MANIFEST)
+    m["v06"]["replacementSource"]["fields"].remove("colors")
+    monkeypatch.setattr(batch4.events, "_manifest", lambda: m)
+    from mtg_compiler import patterns
+    got = batch4.read("If a red source you control would deal damage to an opponent or a permanent an opponent controls,"
+                      " it deals that much damage plus 2 instead.", DSL, patterns.parse_activation_costs)
+    assert got[1]["missing"]["construct"] == "damage_source_quality", got
+
+
+
 @pytest.mark.parametrize("text,name", [
-    ("If a green source you control would deal damage to an opponent or a permanent an opponent controls, it deals that"
-     " much damage plus 1 instead.", "damage_source_quality"),
     ('Equipped creature has "Whenever this creature deals combat damage to a player, create that many Food tokens."',
      "amount_that_many"),
 ])
@@ -245,7 +261,7 @@ def _since(*path):
         node = m
         for key in path:
             node = node[key]
-        node["since"] = "0.29"
+        node["since"] = "0.31"
     return ablate
 
 

@@ -182,6 +182,8 @@ def inner_ability(text: str, man: dict, dsl: str) -> dict | Refused | None:
     ab = abilities[0]
     if ab.get("kind") not in ("activated", "triggered"):
         return None
+    if "_selfOrAnother" in (ab.get("trigger") or {}):       # batch 5: a marker that needs the card itself (unread here)
+        return None
     return ab
 
 

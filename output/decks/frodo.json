@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.42",
-  "dsl": "0.28",
+  "engine": "0.3.46",
+  "dsl": "0.30",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -58,9 +58,7 @@
     {
       "name": "Blackblade Reforged",
       "count": 1,
-      "status": "residue",
-      "blocker": "Equipped creature gets +1/+1 for each land you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Blacksmith's Skill",
@@ -416,9 +414,7 @@
     {
       "name": "Swords to Plowshares",
       "count": 1,
-      "status": "residue",
-      "blocker": "Its controller gains life equal to its power.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Tarrian's Soulcleaver",
@@ -633,6 +629,79 @@
             {
               "cost": "mana",
               "amount": "{2}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blackblade_reforged",
+      "oracleId": "dca51281-fb21-45b6-beb4-1f13397caee2",
+      "name": "Blackblade Reforged",
+      "manaCost": "{2}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +1/+1 for each land you control.\nEquip legendary creature {3}\nEquip {7}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "count",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Land"
+              ]
+            }
+          },
+          "toughness": {
+            "kind": "count",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Land"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ],
+          "target": {
+            "of": "permanent",
+            "supertypes": [
+              "Legendary"
+            ]
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{7}"
             }
           ]
         }
@@ -2269,6 +2338,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "swords_to_plowshares",
+      "oracleId": "b1544f21-7e98-461b-aed5-e748b0168c52",
+      "name": "Swords to Plowshares",
+      "manaCost": "{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Exile target creature. Its controller gains life equal to its power.",
+      "spell": {
+        "targets": "targetCreature",
+        "effects": [
+          {
+            "node": "moveZone",
+            "target": {
+              "mode": "target",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            },
+            "destination": "exile"
+          },
+          {
+            "node": "gainLife",
+            "target": {
+              "of": "player",
+              "ref": "targetController"
+            },
+            "amount": {
+              "kind": "statOf",
+              "stat": "power",
+              "of": "target"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "tarrian_s_soulcleaver",

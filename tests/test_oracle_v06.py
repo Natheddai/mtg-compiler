@@ -195,13 +195,34 @@ LATE_WITNESSES = [
       "abilities": [{"kind": "triggered", "trigger": {"on": "dealsDamage", "orOn": ["isDealtDamage"],
                                                       "source": {"self": True}, "combat": True},
                      "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
-     "0.28", (False, "Constraint")),
+     "0.30", (False, "Constraint")),
+] + [
+    # Engine 0.3.46 (v0.30): the `eventAmount` and `triggerPlayer` constraints, which the regenerated random corpus no
+    # longer draws (each witness makes only the named constraint, or one more than the others, fire).
+    ({"id": f"e{i}", "oracleId": f"o-e{i}", "name": f"E{i}", "types": ["Creature"], "power": 1, "toughness": 1,
+      "abilities": [ab]}, "0.30", (False, "Constraint"))
+    for i, ab in enumerate([
+        {"kind": "triggered", "trigger": {"on": "attacks", "source": {"self": True}},                   # NeedsDamageEvent
+         "effects": [{"node": "damage", "amount": {"kind": "eventAmount"}, "target": {"mode": "target", "of": "any"}}]},
+        {"kind": "activated", "costs": [{"cost": "tap"}],                                              # NeedsTrigger
+         "effects": [{"node": "damage", "amount": {"kind": "eventAmount"}, "target": {"mode": "target", "of": "any"}}]},
+        {"kind": "triggered", "trigger": {"on": "dealsDamage", "source": {"self": True}},              # IsDamage
+         "effects": [{"node": "gainLife", "amount": {"kind": "eventAmount"},
+                      "target": {"controller": "you", "of": "player"}}]},
+        {"kind": "triggered", "trigger": {"on": "dealsDamage", "orOn": ["attacks"], "source": {"self": True}},
+         "effects": [{"node": "damage", "amount": {"kind": "eventAmount"},                              # NotWithOrOn
+                      "target": {"mode": "target", "of": "any"}}]},
+        {"kind": "triggered", "trigger": {"on": "dealsDamage", "orOn": ["dies"], "source": {"self": True}},
+         "effects": [{"node": "damage", "amount": 1, "target": {"of": "player", "ref": "triggerPlayer"}}]},
+    ])
 ]
 
 
 @pytest.mark.parametrize("card,dsl,want", LATE_WITNESSES,
                          ids=["isDealtAndDealsDamage", "damageWatcherNotInOrOn", "selfExcludesAnyOf",
-                              "selfExcludesAttachedBy", "orOnDealsAndIsDealtDamage", "dealsAndIsDealtDamage"])
+                              "selfExcludesAttachedBy", "orOnDealsAndIsDealtDamage", "dealsAndIsDealtDamage",
+                              "eventAmountNeedsDamageEvent", "eventAmountNeedsTrigger", "eventAmountIsDamage",
+                              "eventAmountNotWithOrOn", "triggerPlayerNotWithOrOn"])
 def test_late_constraint_witness(card, dsl, want):
     r = ORACLE.check(card, dsl)
     assert (r.supported, r.cause) == want
@@ -433,6 +454,16 @@ SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "attacks", "sourc
                "spell": {"targets": "none", "effects": [{"node": "createToken", "target": sel("target", "eachOpponent"),
                                                          "name": "T", "power": 1, "toughness": 1,
                                                          "types": ["Creature"]}]}}]
+_bad = [(c.get("name"), ORACLE.check(c, LATEST).cause) for c in SUPPORTED if not ORACLE.check(c, LATEST).supported]
+# Engine 0.3.46 (v0.30): entries the regenerated random corpus no longer draws: an activated `chooseSource` on its target word,
+# and the spell shorthand `targetController` (the second effect of an effect list: Swords to Plowshares).
+SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": "chooseSource", "target": sel("target", w)}))
+              for w in MANIFEST["v06"]["activatedTargets"].get("chooseSource", [])]
+SUPPORTED += [{"id": "w20", "oracleId": "o-w20", "name": "W20", "types": ["Instant"],
+               "spell": {"targets": "targetCreature", "effects": [
+                   {"node": "moveZone", "target": sel("target", "targetCreature"), "destination": "exile"},
+                   {"node": "gainLife", "target": sel("target", "targetController"),
+                    "amount": {"kind": "statOf", "stat": "power", "of": "target"}}]}}]
 _bad = [(c.get("name"), ORACLE.check(c, LATEST).cause) for c in SUPPORTED if not ORACLE.check(c, LATEST).supported]
 assert not _bad, _bad
 
@@ -736,7 +767,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.28"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.30"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 
