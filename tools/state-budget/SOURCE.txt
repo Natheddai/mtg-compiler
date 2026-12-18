@@ -1,2 +1,2 @@
-Copied byte-for-byte from mtg-reviewer tools/state_budget.py in the commit that added this folder (2026-12-17, START §10.3).
+Copied byte-for-byte from mtg-reviewer tools/state_budget.py (2026-12-17, START §10.3; updated the same day after the milestone 2 audit: an ID counts only where it starts a line).
 Builders vendor this folder unchanged into tools/state-budget/ and check SHA256SUMS. Standard library Python only; no network.

@@ -7,9 +7,11 @@ Fails (exit 1) when:
   1. the file's first line has no `<!-- budget total=N preamble=M -->`, a `## ` heading has no
      `<!-- budget N -->`, or the budgets add up to more than the total;
   2. the file, its preamble (before the first `## `) or any `## ` section is over its budget in bytes;
-  3. with --base: an open-item ID (--ids regex) found in the file at <base> is no longer in the file
-     and appears in no archive line added since <base> (it vanished instead of being moved; an ID that
-     was already in the archive does not count, so deleting its line is caught);
+  3. with --base: an open-item ID (--ids regex) that starts a line of the file at <base> starts no line
+     of the file now and starts no archive line added since <base> (it vanished instead of being moved;
+     an ID that was already in the archive does not count, so deleting its line is caught). An ID counts
+     only where it starts a line (after indent, a list mark `-`/`*`/`+`/`1.` and `**`), so a mention of
+     it in another item's text does not hide a deleted item (milestone 2 audit, 2026-12-17);
   4. with --base: a line of an --archive file at <base> is missing from it now (archives only grow).
 Standard library only; no network. The same file is relayed to the builders (relay/state-budget/).
 """
@@ -73,7 +75,7 @@ def main():
     if pre is not None and sum(budgets) > total:
         errs.append(f'{a.file}: section budgets add up to {sum(budgets)}, more than total {total}')
     if a.base:
-        ids = re.compile(r'(?<![A-Za-z0-9-])(?:' + a.ids + r')(?![0-9A-Za-z])')
+        ids = re.compile(r'^[ \t]*(?:(?:[-*+]|\d+\.)[ \t]+)?(?:\*\*)?(' + a.ids + r')(?![0-9A-Za-z])', re.M)
         old = at(a.base, a.file)
         if old is not None:
             added = []

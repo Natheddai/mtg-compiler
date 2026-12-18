@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.38",
-  "dsl": "0.27",
+  "engine": "0.3.42",
+  "dsl": "0.28",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -28,14 +28,19 @@
     "0.24",
     "0.25",
     "0.26",
-    "0.27"
+    "0.27",
+    "0.28"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
     "addCounters",
     "addMana",
     "addManaIdentity",
+    "additionalCombatPhase",
     "attach",
+    "cantCast",
+    "castFromGraveyard",
+    "chooseSource",
     "copyPermanent",
     "copySpell",
     "counter",
@@ -49,14 +54,16 @@
     "grantKeyword",
     "loseLife",
     "moveZone",
+    "mustBlock",
+    "preventDamage",
     "pump",
     "rollDice",
     "sacrifice",
     "tap",
-    "transform"
+    "transform",
+    "untap"
   ],
   "effectNodesDefinedNotImplemented": [
-    "preventDamage",
     "skip"
   ],
   "triggerEvents": [
@@ -151,7 +158,9 @@
     "enterUntapped",
     "enterWithCounters",
     "enterAsCopy",
-    "choose"
+    "choose",
+    "addDamage",
+    "lifeFloor"
   ],
   "insteadNodesDefinedNotImplemented": [],
   "replacesEvents": [
@@ -211,6 +220,12 @@
     },
     "choose": {
       "entersBattlefield": []
+    },
+    "addDamage": {
+      "damage": []
+    },
+    "lifeFloor": {
+      "damage": []
     }
   },
   "insteadTargets": [
@@ -1385,6 +1400,14 @@
       "pattern": "^(\\{([0-9]\u002B|[WUBRGC]|[WUBRG]/[WUBRG]|2/[WUBRG])\\})\u002B$",
       "since": "0.27"
     },
+    "manaPatternPhyrexian": {
+      "pattern": "^(\\{([0-9]\u002B|[WUBRGC]|[WUBRG]/[WUBRG]|2/[WUBRG]|[WUBRG]/P)\\})\u002B$",
+      "since": "0.28",
+      "where": [
+        "manaCost",
+        "attackCost.cost"
+      ]
+    },
     "manaCostUnimplementedSymbols": [
       "X"
     ],
@@ -1439,6 +1462,122 @@
       ],
       "nodes": {
         "destroy": [
+          "activated"
+        ]
+      }
+    },
+    "grantedManaAbility": {
+      "since": "0.28"
+    },
+    "grantedKeywordAbility": {
+      "since": "0.28",
+      "keywords": [
+        "myriad"
+      ]
+    },
+    "grantAffected": {
+      "since": "0.28",
+      "of": "permanent",
+      "mode": "each",
+      "controller": "you",
+      "fields": [
+        "controller",
+        "mode",
+        "of",
+        "subtypes"
+      ],
+      "required": [
+        "subtypes"
+      ],
+      "nodes": [
+        "grantAbility"
+      ]
+    },
+    "playerAffected": {
+      "since": "0.28",
+      "of": "player",
+      "controller": "you",
+      "fields": [
+        "controller",
+        "of"
+      ],
+      "nodes": [
+        "noMaximumHandSize"
+      ]
+    },
+    "attachThenReflexive": {
+      "since": "0.28",
+      "kinds": [
+        "triggered"
+      ],
+      "attachment": {
+        "of": "permanent",
+        "mode": "target",
+        "controller": "you",
+        "fields": [
+          "controller",
+          "mode",
+          "of",
+          "quantity",
+          "subtypes",
+          "types"
+        ],
+        "quantity": [
+          "upTo"
+        ]
+      },
+      "to": "triggerTarget",
+      "when": [
+        "attachedThisWay"
+      ],
+      "atLeast": 1,
+      "damage": {
+        "source": {
+          "of": "permanent",
+          "ref": "triggerObject"
+        },
+        "amount": {
+          "kind": "statOf",
+          "stat": "power",
+          "of": "triggerObject"
+        },
+        "target": {
+          "of": "permanent",
+          "mode": "target",
+          "fields": [
+            "mode",
+            "of",
+            "quantity",
+            "subtypes",
+            "types"
+          ],
+          "quantity": {
+            "kind": "upTo",
+            "n": 1
+          }
+        }
+      }
+    },
+    "combatTarget": {
+      "since": "0.28",
+      "mode": "target",
+      "of": "permanent",
+      "types": [
+        "Creature"
+      ],
+      "fields": [
+        "anyOf",
+        "mode",
+        "of",
+        "state",
+        "types"
+      ],
+      "states": [
+        "attacking",
+        "blocking"
+      ],
+      "nodes": {
+        "damage": [
           "activated"
         ]
       }
@@ -2681,6 +2820,8 @@
           "type": "enumlist",
           "values": [
             "attached",
+            "attacking",
+            "blocking",
             "tapped",
             "unattached",
             "untapped"
@@ -2695,9 +2836,17 @@
             "costObject",
             "attachment",
             "conditionObject",
-            "damageRecipient"
+            "damageRecipient",
+            "anyOfMember"
           ],
-          "sub": null
+          "sub": null,
+          "positionsSince": {
+            "anyOfMember": "0.28"
+          },
+          "valuesSince": {
+            "attacking": "0.28",
+            "blocking": "0.28"
+          }
         },
         "stats": {
           "type": "stats",
@@ -3468,6 +3617,31 @@
           "supported": true,
           "since": "0.26"
         },
+        "firstCombatPhase": {
+          "params": {},
+          "positions": [
+            "interveningIf"
+          ],
+          "supported": true,
+          "since": "0.28"
+        },
+        "step": {
+          "params": {
+            "step": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "endOfCombat"
+              ],
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "activateIf"
+          ],
+          "supported": true,
+          "since": "0.28"
+        },
         "not": {
           "params": {
             "of": {
@@ -3552,6 +3726,7 @@
         "effects": [
           "addCounters",
           "attach",
+          "cantCast",
           "copyPermanent",
           "copySpell",
           "counter",
@@ -3571,6 +3746,7 @@
         ],
         "effectsImplemented": [
           "addCounters",
+          "cantCast",
           "counter",
           "copyPermanent",
           "copySpell",
@@ -3590,7 +3766,10 @@
         "implementedEffects": 1,
         "costs": [],
         "costsImplemented": [],
-        "implementedCosts": 0
+        "implementedCosts": 0,
+        "effectsSince": {
+          "cantCast": "0.28"
+        }
       },
       "triggered": {
         "supported": true,
@@ -3753,6 +3932,13 @@
                 "min": 2,
                 "nonEmpty": false,
                 "since": "0.27"
+              },
+              "amountAtLeast": {
+                "type": "int",
+                "required": false,
+                "min": 1,
+                "nonEmpty": false,
+                "since": "0.28"
               }
             }
           }
@@ -3768,12 +3954,18 @@
           "gainLife",
           "grantKeyword",
           "loseLife",
+          "mustBlock",
           "pump",
           "rollDice",
           "sacrifice",
           "search",
           "transform",
-          "unattach"
+          "unattach",
+          "untap",
+          "additionalCombatPhase",
+          "castFromGraveyard",
+          "attackingCopies",
+          "reflexive"
         ],
         "effectsImplemented": [
           "addCounters",
@@ -3786,10 +3978,14 @@
           "gainLife",
           "grantKeyword",
           "loseLife",
+          "mustBlock",
           "pump",
           "rollDice",
           "sacrifice",
           "transform",
+          "untap",
+          "additionalCombatPhase",
+          "castFromGraveyard",
           "search"
         ],
         "maxEffects": 2,
@@ -3800,7 +3996,13 @@
         "effectsSince": {
           "pump": "0.19",
           "destroy": "0.25",
-          "grantKeyword": "0.25"
+          "grantKeyword": "0.25",
+          "mustBlock": "0.28",
+          "untap": "0.28",
+          "additionalCombatPhase": "0.28",
+          "castFromGraveyard": "0.28",
+          "attackingCopies": "0.28",
+          "reflexive": "0.28"
         },
         "effectsImplementedSince": {
           "createToken": "0.20",
@@ -3926,6 +4128,7 @@
           "addMana",
           "addManaIdentity",
           "attach",
+          "chooseSource",
           "damage",
           "destroy",
           "draw",
@@ -3933,6 +4136,7 @@
           "gainLife",
           "grantKeyword",
           "loseLife",
+          "preventDamage",
           "pump",
           "rollDice",
           "search",
@@ -3944,6 +4148,7 @@
           "addMana",
           "addManaIdentity",
           "attach",
+          "chooseSource",
           "damage",
           "destroy",
           "draw",
@@ -3951,6 +4156,7 @@
           "gainLife",
           "grantKeyword",
           "loseLife",
+          "preventDamage",
           "pump",
           "rollDice",
           "tap",
@@ -3981,7 +4187,9 @@
         "implementedEffectsMax": 2,
         "maxTargetedEffects": 1,
         "effectsSince": {
-          "destroy": "0.27"
+          "destroy": "0.27",
+          "chooseSource": "0.28",
+          "preventDamage": "0.28"
         },
         "effectsImplementedSince": {
           "rollDice": "0.23"
@@ -4014,7 +4222,8 @@
             "type": "selector",
             "required": true,
             "position": "staticAffected",
-            "nonEmpty": false
+            "nonEmpty": false,
+            "requiredUnless": "players"
           },
           "colors": {
             "type": "strlist",
@@ -4158,12 +4367,15 @@
             "type": "enum",
             "required": true,
             "values": [
+              "attackCost",
+              "cantCast",
               "changeColors",
               "changeTypes",
               "definePT",
               "grantAbility",
               "grantKeyword",
               "modifyPT",
+              "noMaximumHandSize",
               "removeAllAbilities",
               "removeKeyword",
               "setController",
@@ -4179,12 +4391,42 @@
               "removeAllAbilities",
               "definePT",
               "setPT",
-              "modifyPT"
+              "modifyPT",
+              "attackCost",
+              "cantCast",
+              "noMaximumHandSize"
             ],
             "nonEmpty": false,
             "valuesSince": {
-              "grantAbility": "0.25"
+              "grantAbility": "0.25",
+              "attackCost": "0.28",
+              "cantCast": "0.28",
+              "noMaximumHandSize": "0.28"
             }
+          },
+          "players": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "eachPlayer"
+            ],
+            "nonEmpty": false,
+            "since": "0.28"
+          },
+          "moreThan": {
+            "type": "int",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.28"
+          },
+          "defender": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "you"
+            ],
+            "nonEmpty": false,
+            "since": "0.28"
           },
           "ability": {
             "type": "ability",
@@ -4367,6 +4609,7 @@
               "equip",
               "landwalk",
               "livingWeapon",
+              "myriad",
               "protection",
               "reconfigure"
             ],
@@ -4374,12 +4617,14 @@
               "bushido",
               "equip",
               "landwalk",
+              "myriad",
               "protection"
             ],
             "nonEmpty": false,
             "valuesSince": {
               "bushido": "0.19",
               "landwalk": "0.25",
+              "myriad": "0.28",
               "protection": "0.25"
             }
           },
@@ -4825,6 +5070,29 @@
           }
         }
       },
+      "chooseSource": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          }
+        },
+        "since": "0.28"
+      },
       "counter": {
         "slots": {
           "target": {
@@ -5033,6 +5301,204 @@
             "since": "0.22"
           }
         }
+      },
+      "mustBlock": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "attacker": {
+            "type": "selector",
+            "required": true,
+            "position": "effectSource",
+            "nonEmpty": false
+          },
+          "duration": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "untilEndOfTurn"
+            ],
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          }
+        },
+        "since": "0.28"
+      },
+      "untap": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          }
+        },
+        "since": "0.28"
+      },
+      "additionalCombatPhase": {
+        "slots": {
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          }
+        },
+        "since": "0.28"
+      },
+      "reflexive": {
+        "slots": {
+          "when": {
+            "type": "object",
+            "required": true,
+            "nonEmpty": false
+          },
+          "ability": {
+            "type": "object",
+            "required": true,
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          }
+        },
+        "since": "0.28"
+      },
+      "attackingCopies": {
+        "slots": {
+          "for": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "otherOpponents"
+            ],
+            "nonEmpty": false
+          },
+          "exileAtEndOfCombat": {
+            "type": "bool",
+            "required": true,
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          }
+        },
+        "since": "0.28"
+      },
+      "castFromGraveyard": {
+        "slots": {
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "duration": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "untilEndOfTurn"
+            ],
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          }
+        },
+        "since": "0.28"
+      },
+      "cantCast": {
+        "slots": {
+          "players": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "opponents"
+            ],
+            "nonEmpty": false
+          },
+          "duration": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "untilEndOfTurn"
+            ],
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          }
+        },
+        "since": "0.28"
       },
       "sacrifice": {
         "slots": {
@@ -5758,6 +6224,33 @@
           "toughness"
         ],
         "anyOf": false
+      },
+      "attackCost": {
+        "allowed": [
+          "cost",
+          "defender"
+        ],
+        "required": [
+          "cost",
+          "defender"
+        ],
+        "anyOf": false
+      },
+      "cantCast": {
+        "allowed": [
+          "moreThan",
+          "players"
+        ],
+        "required": [
+          "moreThan",
+          "players"
+        ],
+        "anyOf": false
+      },
+      "noMaximumHandSize": {
+        "allowed": [],
+        "required": [],
+        "anyOf": false
       }
     },
     "triggerShapes": {
@@ -5814,6 +6307,12 @@
       ],
       "transform": [
         "self"
+      ],
+      "mustBlock": [
+        "targetCreature"
+      ],
+      "untap": [
+        "triggerObject"
       ]
     },
     "triggerShapesSince": {
@@ -5827,8 +6326,10 @@
       "destroy.triggerObject": "0.25",
       "grantKeyword.chosenTarget": "0.25",
       "grantKeyword.triggerObject": "0.25",
+      "mustBlock.targetCreature": "0.28",
       "pump.triggerObject": "0.26",
-      "transform.self": "0.27"
+      "transform.self": "0.27",
+      "untap.triggerObject": "0.28"
     },
     "activatedTargets": {
       "addCounters": [
@@ -5842,6 +6343,9 @@
       ],
       "attach": [
         "targetCreatureYouControl"
+      ],
+      "chooseSource": [
+        "self"
       ],
       "damage": [
         "eachOpponent",
@@ -5876,6 +6380,9 @@
         "targetPlayer",
         "you"
       ],
+      "preventDamage": [
+        "self"
+      ],
       "pump": [
         "creaturesYouControl",
         "self",
@@ -5892,6 +6399,7 @@
       "bushido": "[{\u0022kind\u0022:\u0022triggered\u0022,\u0022trigger\u0022:{\u0022on\u0022:\u0022blocks\u0022,\u0022orOn\u0022:[\u0022becomesBlocked\u0022],\u0022source\u0022:{\u0022self\u0022:true}},\u0022effects\u0022:[{\u0022node\u0022:\u0022pump\u0022,\u0022target\u0022:{\u0022self\u0022:true},\u0022power\u0022:\u0022$n\u0022,\u0022toughness\u0022:\u0022$n\u0022,\u0022duration\u0022:\u0022untilEndOfTurn\u0022}]}]",
       "equip": "[{\u0022kind\u0022:\u0022activated\u0022,\u0022costs\u0022:\u0022$costs\u0022,\u0022timing\u0022:\u0022sorcery\u0022,\u0022effects\u0022:[{\u0022node\u0022:\u0022attach\u0022,\u0022attachment\u0022:{\u0022self\u0022:true},\u0022to\u0022:{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022],\u0022controller\u0022:\u0022you\u0022}}]}]",
       "enchant": "[]",
+      "myriad": "[{\u0022kind\u0022:\u0022triggered\u0022,\u0022trigger\u0022:{\u0022on\u0022:\u0022attacks\u0022,\u0022source\u0022:{\u0022self\u0022:true}},\u0022effects\u0022:[{\u0022node\u0022:\u0022attackingCopies\u0022,\u0022for\u0022:\u0022otherOpponents\u0022,\u0022exileAtEndOfCombat\u0022:true,\u0022optional\u0022:true}]}]",
       "livingWeapon": "[{\u0022kind\u0022:\u0022triggered\u0022,\u0022trigger\u0022:{\u0022on\u0022:\u0022entersBattlefield\u0022,\u0022source\u0022:{\u0022self\u0022:true}},\u0022effects\u0022:[{\u0022node\u0022:\u0022createToken\u0022,\u0022name\u0022:\u0022Phyrexian Germ\u0022,\u0022types\u0022:[\u0022Creature\u0022],\u0022power\u0022:0,\u0022toughness\u0022:0,\u0022target\u0022:{\u0022controller\u0022:\u0022you\u0022,\u0022of\u0022:\u0022player\u0022}},{\u0022node\u0022:\u0022attach\u0022,\u0022attachment\u0022:{\u0022self\u0022:true},\u0022to\u0022:{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022ref\u0022:\u0022createdByPreviousEffect\u0022}}]}]",
       "reconfigure": "[{\u0022kind\u0022:\u0022activated\u0022,\u0022costs\u0022:\u0022$costs\u0022,\u0022timing\u0022:\u0022sorcery\u0022,\u0022effects\u0022:[{\u0022node\u0022:\u0022attach\u0022,\u0022attachment\u0022:{\u0022self\u0022:true},\u0022to\u0022:{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022],\u0022controller\u0022:\u0022you\u0022}}]},{\u0022kind\u0022:\u0022activated\u0022,\u0022costs\u0022:\u0022$costs\u0022,\u0022timing\u0022:\u0022sorcery\u0022,\u0022activateIf\u0022:{\u0022condition\u0022:\u0022selfState\u0022,\u0022state\u0022:\u0022attached\u0022},\u0022effects\u0022:[{\u0022node\u0022:\u0022unattach\u0022,\u0022attachment\u0022:{\u0022self\u0022:true}}]}]"
     },
@@ -6077,6 +6585,61 @@
               "player",
               "spell"
             ]
+          },
+          {
+            "path": "trigger.amountAtLeast",
+            "op": "absent"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "amountAtLeastNeedsDealsDamage",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.amountAtLeast",
+            "op": "present"
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "dealsDamage"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "amountAtLeastNeedsAnySource",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "trigger.amountAtLeast",
+            "op": "present"
+          }
+        ],
+        "then": [
+          {
+            "path": "trigger.source.of",
+            "op": "eq",
+            "value": "any"
+          }
+        ]
+      },
+      {
+        "id": "amountAtLeastNotWithOrOn",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.amountAtLeast",
+            "op": "present"
+          },
+          {
+            "path": "trigger.orOn",
+            "op": "present"
           }
         ],
         "then": []
@@ -6358,7 +6921,15 @@
             "value": "becomesTarget"
           }
         ],
-        "then": []
+        "then": [],
+        "exceptSince": "0.28",
+        "except": [
+          {
+            "path": "trigger.orOn[*]",
+            "op": "eq",
+            "value": "becomesTarget"
+          }
+        ]
       },
       {
         "id": "byNotWithOrOn",
@@ -6372,6 +6943,30 @@
           {
             "path": "trigger.orOn",
             "op": "present"
+          }
+        ],
+        "then": [],
+        "exceptSince": "0.28",
+        "except": [
+          {
+            "path": "trigger.orOn[*]",
+            "op": "eq",
+            "value": "becomesTarget"
+          }
+        ]
+      },
+      {
+        "id": "byOfSpellPlayerOrAny",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.by.of",
+            "op": "in",
+            "value": [
+              "card",
+              "permanent"
+            ]
           }
         ],
         "then": []
@@ -6627,6 +7222,23 @@
         "then": []
       },
       {
+        "id": "myriadTakesNoCosts",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "keyword",
+            "op": "eq",
+            "value": "myriad"
+          },
+          {
+            "path": "costs",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
         "id": "watcherSourceNeedsWatcherEvent",
         "scope": "ability",
         "kind": "forbids",
@@ -6852,7 +7464,15 @@
             "value": "card"
           }
         ],
-        "then": []
+        "then": [],
+        "exceptSince": "0.28",
+        "except": [
+          {
+            "path": "zone",
+            "op": "eq",
+            "value": "graveyard"
+          }
+        ]
       },
       {
         "id": "selfExcludes_anyKeywords",
@@ -7284,6 +7904,15 @@
         "notKeywords": "0.27"
       }
     },
+    "amountSource": {
+      "event": "dealsDamage",
+      "of": "any",
+      "fields": [
+        "controller",
+        "of"
+      ],
+      "since": "0.28"
+    },
     "castSource": {
       "event": "castSpell",
       "of": "spell",
@@ -7357,6 +7986,13 @@
           "grantKeyword"
         ],
         "since": "0.25"
+      },
+      {
+        "effects": [
+          "untap",
+          "additionalCombatPhase"
+        ],
+        "since": "0.28"
       }
     ],
     "triggerGroups": {
@@ -7412,6 +8048,27 @@
           },
           "since": "0.3.35"
         }
+      },
+      "graveyardCard": {
+        "of": "card",
+        "mode": "target",
+        "controller": "you",
+        "zone": "graveyard",
+        "fields": [
+          "anyTypes",
+          "controller",
+          "mode",
+          "notTypes",
+          "of",
+          "subtypes",
+          "supertypes",
+          "types",
+          "zone"
+        ],
+        "nodes": [
+          "castFromGraveyard"
+        ],
+        "since": "0.28"
       }
     },
     "optionalEffects": {

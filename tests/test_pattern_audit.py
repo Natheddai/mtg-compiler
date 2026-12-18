@@ -524,6 +524,53 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "Whenever this creature attacks, transform it.",
         "{T}: This creature deals 1 damage to target opponent.",
     ],
+    "P087_damage_replacements": [
+        "If a source you control would deal damage to a creature, it deals double that damage instead.",
+        "If you control a creature, you can't lose the game.",
+        "Damage that would reduce your life total to less than 1 is prevented.",
+    ],
+    "P088_damage_amount_trigger": [
+        "Whenever a source you control deals damage to an opponent, draw a card.",
+        "Whenever a creature deals 3 or more damage to a player, draw a card.",
+    ],
+    "P089_attack_cost": [
+        "Creatures can't attack you.",
+        "Creatures can't block unless their controller pays {2} for each blocking creature.",
+    ],
+    "P090_cant_cast": [
+        "Each player can't cast spells during combat.",
+        "Your opponents can't cast spells during your turn.",
+    ],
+    "P091_no_maximum_hand_size": [
+        "Your maximum hand size is increased by two.",
+        "Each player has no maximum hand size.",
+    ],
+    "P092_combat_target_damage": [
+        "{T}: This land deals 1 damage to target creature.",
+        "{T}: This land deals 1 damage to target tapped creature.",
+    ],
+    "P093_choose_source_prevent_next": [
+        "{T}: The next time a source of your choice would deal damage to you this turn, prevent that damage.",
+        "{T}: Prevent all damage that would be dealt to this creature this turn.",
+    ],
+    "P094_combat_trigger_effects": [
+        "Whenever equipped creature attacks, target creature can't block this turn.",
+        "Whenever this creature attacks, untap target land.",
+        "Whenever a player casts a spell, you may return target creature card from your graveyard to your hand.",
+    ],
+    "P095_attach_then_reflexive": [
+        "When this creature enters, attach target Equipment you control to it.",
+        "When this creature enters, attach up to one target Aura to target creature an opponent controls.",
+    ],
+    "P096_granted_myriad_and_mana": [
+        "Equipped creature has trample.",
+        "{T}: Add one mana of any color.",
+        "Creatures you control have flying.",
+    ],
+    "P097_attacks_or_targeted_by_spell": [
+        "Whenever this creature attacks, draw a card.",
+        "Whenever this creature becomes the target of an ability, sacrifice it.",
+    ],
 }
 
 

@@ -376,6 +376,13 @@
    },
    "title": "Auras (enchant, enchanted creature)"
   },
+  "checker-probe": {
+   "class": "engine-gap",
+   "proposedNodeShape": {
+    "note": "an engine checker fix, no new node"
+   },
+   "title": "engine checker smoke probe fails a card the compiler builds as the README says (a DealsDamage watcher trigger never placed; defender with bushido)"
+  },
   "choose-on-entry": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -1232,18 +1239,12 @@
   "activate only as a sorcery.": [
    "activate-timing"
   ],
-  "activate only during the end of combat step.": [
-   "activate-if-any"
-  ],
   "activate only if you control N or more artifacts.": [
    "activate-if-any"
   ],
   "add an amount of mana of that color equal to the number of creatures you control of the chosen type.": [
    "choose-on-entry",
    "variable-amounts"
-  ],
-  "after this phase, there is an additional combat phase.": [
-   "rules-effects"
   ],
   "all creatures your opponents control able to block that creature this turn do so.": [
    "attack-restrictions"
@@ -1306,10 +1307,6 @@
   "changeling.": [
    "keywords-new"
   ],
-  "channel — {M}, discard this card: it deals N damage to target attacking or blocking creature.": [
-   "activated-from-hand",
-   "damage-targets"
-  ],
   "choose a color.": [
    "choose-on-entry",
    "keywords-new"
@@ -1345,16 +1342,9 @@
   "creature tokens you control that are enchanted or equipped get +N/+N.": [
    "static-subtype-or-filter"
   ],
-  "creatures can't attack you or planeswalkers you control unless their controller pays {H} for each of those creatures.": [
-   "attack-restrictions",
-   "hybrid-mana"
-  ],
   "creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures, where x is the number of enchantments you control.": [
    "attack-restrictions",
    "variable-amounts"
-  ],
-  "creatures can't attack you unless their controller pays {M} for each creature they control that's attacking you.": [
-   "attack-restrictions"
   ],
   "creatures that share a color with equipped creature get +N/+N.": [
    "shares-type-or-color"
@@ -1424,9 +1414,6 @@
    "static-counted",
    "static-subtype-or-filter"
   ],
-  "each player can't cast more than one spell each turn.": [
-   "rules-effects"
-  ],
   "each player sacrifices all creatures they control not chosen this way.": [
    "multi-effect",
    "sacrifice-players"
@@ -1468,9 +1455,6 @@
   ],
   "equipped creature gets +N/+N until end of turn.": [
    "spell-continuous"
-  ],
-  "equipped creature has myriad.": [
-   "keywords-new"
   ],
   "exile any number of target creatures you control.": [
    "zone-return"
@@ -1553,9 +1537,6 @@
   ],
   "if you control a commander, you may cast this spell without paying its mana cost.": [
    "additional-cost"
-  ],
-  "if you control a creature, damage that would reduce your life total to less than N reduces it to N instead.": [
-   "replacement-damage-rules"
   ],
   "if you do, create a token that's a copy of it.": [
    "may-and-if-you-do",
@@ -1640,6 +1621,9 @@
   "no more than one creature can attack ~ each combat.": [
    "attack-restrictions",
    "planeswalker"
+  ],
+  "no residue: checker fail": [
+   "checker-probe"
   ],
   "nontoken creatures you control have riot.": [
    "keywords-new",
@@ -1802,10 +1786,6 @@
   "those players put those cards onto the battlefield tapped, then shuffle.": [
    "search-library"
   ],
-  "treasures you control have \"{T}, sacrifice ~: add N mana of any one color.\".": [
-   "granted-abilities",
-   "rules-effects"
-  ],
   "untap all creatures you control.": [
    "tap-untap"
   ],
@@ -1828,10 +1808,6 @@
    "token-in-trigger",
    "token-rich"
   ],
-  "when one or more equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature.": [
-   "trigger-events",
-   "trigger-targets"
-  ],
   "when that mana is spent to cast a creature spell that shares a creature type with your commander, scry N.": [
    "mana-restricted",
    "scry-draw-discard",
@@ -1851,10 +1827,6 @@
   "when ~ enters and at the beginning of your upkeep, look at the top card of your library.": [
    "library-top",
    "trigger-events"
-  ],
-  "when ~ enters, attach any number of target equipment you control to target creature you control.": [
-   "trigger-attach",
-   "trigger-targets"
   ],
   "when ~ enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}.": [
    "granted-abilities",
@@ -1933,11 +1905,6 @@
    "trigger-targets",
    "trigger-watcher-filters"
   ],
-  "whenever a samurai or warrior you control attacks alone, you may cast target enchantment card from your graveyard this turn.": [
-   "rules-effects",
-   "trigger-targets",
-   "trigger-watcher-filters"
-  ],
   "whenever a samurai or warrior you control attacks alone, you may pay {M}.": [
    "may-and-if-you-do",
    "trigger-watcher-filters"
@@ -1946,10 +1913,6 @@
    "sacrifice-players",
    "trigger-targets",
    "trigger-watcher-filters"
-  ],
-  "whenever a source you control deals N or more damage to a player, draw a card.": [
-   "replacement-damage-rules",
-   "trigger-events"
   ],
   "whenever an equipment you control enters, you may attach it to target creature you control.": [
    "may-and-if-you-do",
@@ -1987,10 +1950,6 @@
    "destroy-nonCreature",
    "trigger-targets"
   ],
-  "whenever equipped creature attacks, if it's the first combat phase of the turn, untap it.": [
-   "intervening-if",
-   "rules-effects"
-  ],
   "whenever equipped creature attacks, put a +N/+N counter on it.": [
    "trigger-counters",
    "trigger-targets"
@@ -1998,10 +1957,6 @@
   "whenever equipped creature attacks, roll a N-sided die.": [
    "dice",
    "trigger-events"
-  ],
-  "whenever equipped creature attacks, you may have target creature block it this turn if able.": [
-   "attack-restrictions",
-   "trigger-targets"
   ],
   "whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.": [
    "may-and-if-you-do",
@@ -2070,10 +2025,6 @@
    "attack-restrictions",
    "may-and-if-you-do",
    "trigger-targets"
-  ],
-  "whenever ~ attacks or becomes the target of a spell, create a treasure token.": [
-   "token-in-trigger",
-   "trigger-events"
   ],
   "whenever ~ attacks, add x mana in any combination of colors, where x is the total power of attacking creatures.": [
    "mana-trigger",
@@ -2148,9 +2099,6 @@
   "you gain N life.": [
    "planeswalker"
   ],
-  "you have no maximum hand size.": [
-   "rules-effects"
-  ],
   "you may cast a spell with mana value N or less from your hand without paying its mana cost.": [
    "cost-modifiers",
    "multi-effect",
@@ -2189,9 +2137,6 @@
   "you may reveal a dwarf or equipment card from among them and put it into your hand.": [
    "library-top",
    "may-and-if-you-do"
-  ],
-  "your opponents can't cast spells this turn.": [
-   "rules-effects"
   ],
   "{H}, {Q}: attacking creatures get +N/+N until end of turn.": [
    "activated-cost-kinds",
@@ -2264,9 +2209,6 @@
   "{M}: permanents your opponents control lose hexproof and indestructible until end of turn.": [
    "activated-other-effects"
   ],
-  "{M}: prevent the next N damage that would be dealt to ~ this turn.": [
-   "replacement-damage-rules"
-  ],
   "{T}, pay N life: exile the top card of your library.": [
    "activated-other-effects",
    "library-top"
@@ -2291,12 +2233,6 @@
   ],
   "{T}: roll a d20.": [
    "dice"
-  ],
-  "{T}: the next time a source of your choice would deal damage this turn, that damage is dealt to ~ instead.": [
-   "replacement-damage-rules"
-  ],
-  "{T}: ~ deals N damage to target attacking creature.": [
-   "damage-targets"
   ],
   "~ attacks each combat if able.": [
    "attack-restrictions"

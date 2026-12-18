@@ -77,6 +77,76 @@ public sealed class ManifestOracle
         return false;
     }
 
+    /// <summary>0.3.42 (manifest v06.combatTarget, 506.4): of, mode and types as given, fields among `fields`, and exactly one more
+    /// field: `state` of `states` values, or `anyOf` of at least two members, each `{state: [one of states]}`.</summary>
+    private bool CombatTarget(JsonElement v, JsonElement owner, string kind)
+    {
+        if (!V.TryGetProperty("combatTarget", out var ct) || !InVersion(ct) || Str(owner, "node") is not string node) return false;
+        if (!Prop(ct.GetProperty("nodes"), node, out var kinds) || !Has(kinds, kind)) return false;
+        if (Str(v, "of") != Str(ct, "of") || Str(v, "mode") != Str(ct, "mode") || !v.EnumerateObject().All(x => Has(ct.GetProperty("fields"), x.Name))) return false;
+        if (!Prop(v, "types", out var ty) || Canon(ty) != Canon(ct.GetProperty("types"))) return false;
+        var states = ct.GetProperty("states");
+        bool st = Prop(v, "state", out var sv), any = Prop(v, "anyOf", out var av);
+        if (st == any) return false;
+        if (st) return sv.ValueKind == JsonValueKind.Array && sv.GetArrayLength() > 0 && sv.EnumerateArray().All(x => x.ValueKind == JsonValueKind.String && Has(states, x.GetString()!));
+        return av.ValueKind == JsonValueKind.Array && av.GetArrayLength() >= 2 && av.EnumerateArray().All(m => m.ValueKind == JsonValueKind.Object
+            && m.EnumerateObject().Count() == 1 && Prop(m, "state", out var ms) && ms.ValueKind == JsonValueKind.Array && ms.GetArrayLength() == 1
+            && ms[0].ValueKind == JsonValueKind.String && Has(states, ms[0].GetString()!));
+    }
+
+    /// <summary>0.3.42 (manifest v06.attachThenReflexive, §10; 603.12): the whole two-effect shape: attach target permanents (the
+    /// attachment selector: of, mode, controller as given, fields among `fields`, a quantity of a listed kind with n absent or at least 1)
+    /// to a triggerTarget-shaped `to`, then a reflexive node whose `when` is a listed key with exactly `atLeast`, whose ability is one
+    /// damage with the given source and amount and a target with of, mode, fields as given and exactly that quantity.</summary>
+    private bool AttachThenReflexive(JsonElement effects, string kind)
+    {
+        if (!V.TryGetProperty("attachThenReflexive", out var m) || !InVersion(m) || !Has(m.GetProperty("kinds"), kind)) return false;
+        if (effects.ValueKind != JsonValueKind.Array || effects.GetArrayLength() != 2) return false;
+        static bool Only(JsonElement o, params string[] ks) => o.ValueKind == JsonValueKind.Object && o.EnumerateObject().Count() == ks.Length && ks.All(k => o.TryGetProperty(k, out _));
+        static bool StrList(JsonElement o, string k) => !o.TryGetProperty(k, out var a) || (a.ValueKind == JsonValueKind.Array && a.GetArrayLength() > 0 && a.EnumerateArray().All(x => x.ValueKind == JsonValueKind.String));
+        var at = effects[0]; var rf = effects[1];
+        if (!Only(at, "node", "attachment", "to") || Str(at, "node") != "attach") return false;
+        var ms = m.GetProperty("attachment"); var am = at.GetProperty("attachment");
+        if (am.ValueKind != JsonValueKind.Object || Str(am, "of") != Str(ms, "of") || Str(am, "mode") != Str(ms, "mode") || Str(am, "controller") != Str(ms, "controller")
+            || !am.EnumerateObject().All(x => Has(ms.GetProperty("fields"), x.Name)) || !StrList(am, "subtypes") || !StrList(am, "types")) return false;
+        if (!Prop(am, "quantity", out var aq) || aq.ValueKind != JsonValueKind.Object || Str(aq, "kind") is not string aqk || !Has(ms.GetProperty("quantity"), aqk)
+            || aq.EnumerateObject().Any(x => x.Name is not ("kind" or "n")) || (Prop(aq, "n", out var an) && (!an.TryGetInt32(out int anv) || anv < 1))) return false;
+        if (Str(m, "to") != "triggerTarget" || !TriggerTargetShape(at.GetProperty("to"), V.GetProperty("triggerTarget"))) return false;
+        if (!Only(rf, "node", "when", "ability") || Str(rf, "node") != "reflexive") return false;
+        var wh = rf.GetProperty("when");
+        if (wh.ValueKind != JsonValueKind.Object || wh.EnumerateObject().Count() != 1) return false;
+        var wk = wh.EnumerateObject().First();
+        if (!Has(m.GetProperty("when"), wk.Name) || !Only(wk.Value, "atLeast") || Canon(wk.Value.GetProperty("atLeast")) != Canon(m.GetProperty("atLeast"))) return false;
+        var ab = rf.GetProperty("ability");
+        if (!Only(ab, "effects") || ab.GetProperty("effects").ValueKind != JsonValueKind.Array || ab.GetProperty("effects").GetArrayLength() != 1) return false;
+        var d = ab.GetProperty("effects")[0]; var ds = m.GetProperty("damage");
+        if (!Only(d, "node", "source", "amount", "target") || Str(d, "node") != "damage") return false;
+        if (Canon(d.GetProperty("source")) != Canon(ds.GetProperty("source")) || Canon(d.GetProperty("amount")) != Canon(ds.GetProperty("amount"))) return false;
+        var t = d.GetProperty("target"); var ts = ds.GetProperty("target");
+        return t.ValueKind == JsonValueKind.Object && Str(t, "of") == Str(ts, "of") && Str(t, "mode") == Str(ts, "mode")
+               && t.EnumerateObject().All(x => Has(ts.GetProperty("fields"), x.Name)) && StrList(t, "subtypes") && StrList(t, "types")
+               && Prop(t, "quantity", out var tq) && Canon(tq) == Canon(ts.GetProperty("quantity"));
+    }
+
+    /// <summary>0.3.42 (manifest v06.grantAffected, §8): a grantAbility static's `affected` selector: of, mode and controller as
+    /// given, fields among `fields`, every `required` field present (subtypes: a non-empty array of strings).</summary>
+    private bool GrantAffected(JsonElement v, JsonElement owner)
+    {
+        if (!V.TryGetProperty("grantAffected", out var ga) || !InVersion(ga) || Str(owner, "static") is not string st || !Has(ga.GetProperty("nodes"), st)) return false;
+        if (Str(v, "of") != Str(ga, "of") || Str(v, "mode") != Str(ga, "mode") || Str(v, "controller") != Str(ga, "controller")) return false;
+        if (!v.EnumerateObject().All(x => Has(ga.GetProperty("fields"), x.Name))) return false;
+        if (!ga.GetProperty("required").EnumerateArray().All(r => Prop(v, r.GetString()!, out _))) return false;
+        return Prop(v, "subtypes", out var su) && su.ValueKind == JsonValueKind.Array && su.GetArrayLength() > 0 && su.EnumerateArray().All(x => x.ValueKind == JsonValueKind.String);
+    }
+
+    private bool GraveyardCard(JsonElement v, JsonElement owner)
+    {
+        if (!V.GetProperty("triggerTarget").TryGetProperty("graveyardCard", out var g) || !InVersion(g) || Str(owner, "node") is not string node) return false;
+        if (!Has(g.GetProperty("nodes"), node)) return false;
+        foreach (var k in new[] { "of", "mode", "controller", "zone" }) if (Str(v, k) != Str(g, k)) return false;
+        return v.EnumerateObject().All(x => Has(g.GetProperty("fields"), x.Name));
+    }
+
     private void ChosenEntry(JsonElement e, string field, string position)
     {
         if (!V.GetProperty("selector").TryGetProperty("chosen", out var ch) || !InVersion(ch)) { Bad("Vocabulary"); return; }
@@ -529,6 +599,16 @@ public sealed class ManifestOracle
                         && v.EnumerateObject().All(x => Has(tta.GetProperty("fields"), x.Name))) break;
                     // 0.3.38 (manifest v06.eachTarget / randomTarget): damage to each [selector], a [selector] chosen at random: no word.
                     if (ok && pos == "target" && kind != null && ModeTarget(v, owner, kind)) break;
+                    // 0.3.42 (manifest v06.combatTarget): an attacking / blocking creature chosen as a target of these nodes: no word.
+                    if (ok && pos == "target" && kind != null && CombatTarget(v, owner, kind)) break;
+                    // 0.3.42 (manifest v06.triggerTarget.graveyardCard): a triggered node's chosen card in your graveyard: no word.
+                    if (ok && pos == "target" && kind == "triggered" && GraveyardCard(v, owner)) break;
+                    // 0.3.42 (manifest v06.grantAffected): a grantAbility static's affected subtype selector: no word.
+                    if (ok && w == null && pos == "staticAffected" && GrantAffected(v, owner)) break;
+                    // 0.3.42 (manifest v06.playerAffected): a rule static's affected "you": exactly of + controller as given, for these nodes.
+                    if (ok && w == null && pos == "staticAffected" && V.TryGetProperty("playerAffected", out var pa) && InVersion(pa) && Str(owner, "static") is string pst
+                        && Has(pa.GetProperty("nodes"), pst) && Str(v, "of") == Str(pa, "of") && Str(v, "controller") == Str(pa, "controller")
+                        && v.EnumerateObject().All(x => Has(pa.GetProperty("fields"), x.Name))) break;
                     if (ok && w == null && !watcher && !trigTarget && pos is "target" or "staticAffected" or "triggerSource" or "attachment" or "damageRecipient" or "effectSource") Bad("Unimplemented");
                     if (ok && w != null && pos == "target" && kind != null) lastWord = w; // T1: by position, not field name (attach names its chosen target `to`)
                     break;
@@ -547,7 +627,14 @@ public sealed class ManifestOracle
                 break;
             case "ability": // 0.3.37 (C1; manifest field type "ability", 0.3.36 grantAbility): a granted ability, activated or triggered, judged as a card's
                 if (v.ValueKind != JsonValueKind.Object) { Bad("Structure"); break; }
-                if (Str(v, "kind") is not ("activated" or "triggered")) { Bad("Unimplemented"); break; }
+                // 0.3.42 (manifest v06.grantedKeywordAbility): from `since`, a keyword ability in `keywords` (its expansion is granted).
+                bool gkw = Str(v, "kind") == "keyword" && V.TryGetProperty("grantedKeywordAbility", out var gka) && InVersion(gka)
+                           && gka.TryGetProperty("keywords", out var gkl) && gkl.EnumerateArray().Any(x => x.GetString() == Str(v, "keyword"));
+                if (!gkw && Str(v, "kind") is not ("activated" or "triggered")) { Bad("Unimplemented"); break; }
+                // 0.3.42 (manifest v06.grantedManaAbility): a granted activated ability whose every effect adds mana (605.1a) from `since`.
+                if (Str(v, "kind") == "activated" && Prop(v, "effects", out var gme) && gme.ValueKind == JsonValueKind.Array && gme.GetArrayLength() > 0
+                    && gme.EnumerateArray().All(x => Str(x, "node") == "addMana")
+                    && !(V.TryGetProperty("grantedManaAbility", out var gma) && InVersion(gma))) { Bad("Unimplemented"); break; }
                 { var keep = lastWord; Ability(v, 1); lastWord = keep; }
                 break;
             default: Bad("Structure"); break;
@@ -802,6 +889,7 @@ public sealed class ManifestOracle
         var ak = V.GetProperty("abilityKinds").GetProperty(kind);
         int count = v.GetArrayLength();
         if (count == 0) { Bad("Structure"); return; }
+        if (AttachThenReflexive(v, kind)) return; // 0.3.42 (manifest v06.attachThenReflexive): Thorin's pair is checked whole
         if (count > ak.GetProperty("maxEffects").GetInt32()) Bad("Constraint");
         else if ((Prop(ak, "implementedEffectsMax", out var emx) ? count > emx.GetInt32() : count != ak.GetProperty("implementedEffects").GetInt32())
                  && !(kind == "triggered" && DeclaredSequence(v))) Bad("Unimplemented"); // 0.3.37: v06.triggerEffectSequences
@@ -871,6 +959,9 @@ public sealed class ManifestOracle
             if (Str(c, "scope") != scope) continue;
             bool all = c.GetProperty("if").EnumerateArray().All(m => Holds(m, obj));
             bool violated = Str(c, "kind") == "forbids" ? all : all && !c.GetProperty("then").EnumerateArray().All(m => Holds(m, obj));
+            // 0.3.42 (v0.28): `except` lifts the constraint from `exceptSince` on when all its matchers hold.
+            if (violated && Prop(c, "exceptSince", out var es) && int.Parse(es.GetString()!.Split('.')[1]) <= minor
+                && c.GetProperty("except").EnumerateArray().All(m => Holds(m, obj))) violated = false;
             if (violated) Bad("Constraint");
         }
     }

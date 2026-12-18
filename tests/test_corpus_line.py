@@ -103,8 +103,8 @@ def test_real_cards_end_to_end(entries):
     assert cl.status_of("Storm Crow", records["Storm Crow"]) == "fully-supported"
     # A hybrid mana cost is in the manifest since DSL 0.27 (`manaPatternHybrid`, engine 0.3.38).
     assert cl.status_of("Boros Recruit", records["Boros Recruit"]) == "fully-supported"
-    # A Phyrexian cost is still the oracle's to reject (O-14); the engine loader would refuse it too.
-    assert cl.status_of("Mutagenic Growth", records["Mutagenic Growth"]) == "compiler-unsupported"
+    # A Phyrexian mana cost is in the manifest since DSL 0.28 (`manaPatternPhyrexian`, engine 0.3.42).
+    assert cl.status_of("Mutagenic Growth", records["Mutagenic Growth"]) == "fully-supported"
 
 
 def test_each_worker_thread_judges_with_its_own_oracle(entries, monkeypatch):

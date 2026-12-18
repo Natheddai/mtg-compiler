@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.38",
-  "dsl": "0.27",
+  "engine": "0.3.42",
+  "dsl": "0.28",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -197,9 +197,7 @@
     {
       "name": "Eiganjo, Seat of the Empire",
       "count": 1,
-      "status": "residue",
-      "blocker": "Channel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Karn's Bastion",
@@ -257,8 +255,8 @@
     {
       "name": "Opal-Eye, Konda's Yojimbo",
       "count": 1,
-      "status": "residue",
-      "blocker": "{T}: The next time a source of your choice would deal damage this turn, that damage is dealt to ~ instead.",
+      "status": "checker_fail",
+      "blocker": "engine checker: fail",
       "refusal": null
     },
     {
@@ -381,9 +379,7 @@
     {
       "name": "Norika Yamazaki, the Poet",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a Samurai or Warrior you control attacks alone, you may cast target enchantment card from your graveyard this turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Auron, Venerated Guardian",
@@ -402,9 +398,7 @@
     {
       "name": "Grappling Hook",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature attacks, you may have target creature block it this turn if able.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Path to Exile",
@@ -451,9 +445,7 @@
     {
       "name": "Blade of Selves",
       "count": 1,
-      "status": "residue",
-      "blocker": "Equipped creature has myriad.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Imperial Oath",
@@ -1079,6 +1071,99 @@
       ]
     },
     {
+      "id": "eiganjo_seat_of_the_empire",
+      "oracleId": "7edb3d15-4f70-4ebe-8c5e-caf6a225076d",
+      "name": "Eiganjo, Seat of the Empire",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Land"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "{T}: Add {W}.\nChannel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "W",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}{W}"
+            },
+            {
+              "cost": "discard",
+              "selector": {
+                "self": true
+              }
+            }
+          ],
+          "effects": [
+            {
+              "node": "damage",
+              "amount": 4,
+              "target": {
+                "of": "permanent",
+                "mode": "target",
+                "types": [
+                  "Creature"
+                ],
+                "anyOf": [
+                  {
+                    "state": [
+                      "attacking"
+                    ]
+                  },
+                  {
+                    "state": [
+                      "blocking"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "zone": "hand",
+          "costModifier": {
+            "direction": "reduce",
+            "amount": {
+              "mana": "{1}",
+              "per": {
+                "of": "permanent",
+                "controller": "you",
+                "supertypes": [
+                  "Legendary"
+                ],
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "plains",
       "oracleId": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
       "name": "Plains",
@@ -1689,6 +1774,164 @@
               }
             ]
           }
+        }
+      ]
+    },
+    {
+      "id": "norika_yamazaki_the_poet",
+      "oracleId": "6f143c8f-cb5c-4abc-a01b-b6813f5a524c",
+      "name": "Norika Yamazaki, the Poet",
+      "manaCost": "{2}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 2,
+      "text": "Vigilance\nWhenever a Samurai or Warrior you control attacks alone, you may cast target enchantment card from your graveyard this turn.",
+      "keywords": [
+        "vigilance"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "anySubtypes": [
+                "Samurai",
+                "Warrior"
+              ]
+            },
+            "alone": true
+          },
+          "effects": [
+            {
+              "node": "castFromGraveyard",
+              "target": {
+                "of": "card",
+                "mode": "target",
+                "controller": "you",
+                "zone": "graveyard",
+                "types": [
+                  "Enchantment"
+                ]
+              },
+              "duration": "untilEndOfTurn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grappling_hook",
+      "oracleId": "24c193cc-3f83-4414-8cac-8b9f48d5bb6d",
+      "name": "Grappling Hook",
+      "manaCost": "{4}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature has double strike.\nWhenever equipped creature attacks, you may have target creature block it this turn if able.\nEquip {4}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "double_strike"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            }
+          },
+          "effects": [
+            {
+              "node": "mustBlock",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              },
+              "attacker": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              },
+              "duration": "untilEndOfTurn",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blade_of_selves",
+      "oracleId": "9c329f3d-4d0a-4012-8aa6-92afdd120a52",
+      "name": "Blade of Selves",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature has myriad. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\nEquip {4}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantAbility",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "ability": {
+            "kind": "keyword",
+            "keyword": "myriad"
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}"
+            }
+          ]
         }
       ]
     }

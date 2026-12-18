@@ -228,14 +228,14 @@ def test_an_unbuilt_shape_is_refused_by_name(text, name):
 @pytest.mark.parametrize("ablate,name", [
     (lambda m: m["v06"]["counterKindsImplemented"]["hone"].update(kinds=["activated"]), "trigger_counter_kind"),
     (lambda m: m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["on"]["valuesSince"].update(
-        becomesTapped="0.28"), "trigger_event"),
-    (lambda m: m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["by"].update(since="0.28"),
+        becomesTapped="0.29"), "trigger_event"),
+    (lambda m: m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["by"].update(since="0.29"),
      "trigger_event"),
-    (lambda m: m["v06"]["conditions"]["kinds"]["is"].update(since="0.28"), "trigger_condition"),
+    (lambda m: m["v06"]["conditions"]["kinds"]["is"].update(since="0.29"), "trigger_condition"),
     (lambda m: m["v06"]["conditions"]["kinds"]["controls"]["atLeastSince"].pop("interveningIf"), "trigger_condition"),
     (lambda m: m["v06"]["triggerTargetAny"]["nodes"].remove("addCounters"), "trigger_target"),
     (lambda m: m["v06"]["triggerGroups"]["nodes"].pop("addCounters"), "trigger_target"),
-    (lambda m: m["v06"]["amount"]["kinds"]["eventAmount"].update(since="0.28"), "trigger_amount"),
+    (lambda m: m["v06"]["amount"]["kinds"]["eventAmount"].update(since="0.29"), "trigger_amount"),
     (lambda m: m["v06"]["effectSlotKinds"]["damage"]["source"].remove("triggered"), "trigger_target"),
     (lambda m: m["cardTypes"].append("Battle"), "trigger_recipient_battle"),
 ])

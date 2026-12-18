@@ -275,6 +275,8 @@ CONDITIONS = {
     "opponents": lambda c: f"you have at least {c.get('atLeast')} opponents",
     "selfState": lambda c: f"~ is {' and '.join(c.get('state', []))}",
     "turn": lambda c: f"it's {c.get('whose')} turn",
+    "firstCombatPhase": lambda c: "it's the first combat phase of the turn",                 # 0.28
+    "step": lambda c: f"during the {'end of combat' if c.get('step') == 'endOfCombat' else c.get('step')} step",  # 0.28
     "not": lambda c: f"not ({render_condition(c.get('of', {}))})",
     "all": lambda c: " and ".join(render_condition(x) for x in c.get("of", [])),
     "any": lambda c: " or ".join(render_condition(x) for x in c.get("of", [])),
@@ -346,6 +348,19 @@ EFFECTS = {
     "search": lambda e: _render_search(e),
     # since 0.23 (engine 0.3.30): "roll a d20", "roll two d6" (706); only `you` rolls
     "rollDice": lambda e: _render_roll_dice(e),
+    # since 0.28 (engine 0.3.42, card batch 4)
+    "untap": lambda e: f"untap {render_selector(e['target'])}",
+    "additionalCombatPhase": lambda e: "after this phase, there is an additional combat phase",
+    "mustBlock": lambda e: f"{render_selector(e['target'])} blocks {render_selector(e['attacker'])} this turn if able",
+    "castFromGraveyard": lambda e: f"you may cast {render_selector(e['target'])} this turn",
+    "chooseSource": lambda e: "the next time a source of your choice would deal damage this turn, that damage is "
+                              f"dealt to {render_selector(e['target'])} instead",
+    "cantCast": lambda e: f"{e.get('players')} can't cast spells this turn",
+    "attackingCopies": lambda e: "for each opponent other than defending player, create a token copy that's tapped "
+                                 "and attacking that player" + (". exile the tokens at end of combat"
+                                                                if e.get("exileAtEndOfCombat") else ""),
+    "reflexive": lambda e: "when you do, " + ", then ".join(render_effect(x) for x in
+                                                           (e.get("ability") or {}).get("effects", [])),
 }
 
 
@@ -451,6 +466,10 @@ STATICS = {
                                 if a.get("removeTypes") or a.get("removeSubtypes") else ""),
     "changeColors": lambda a: "is " + "/".join(a.get("colors", [])),
     "setController": lambda a: f"{a.get('player', 'you')} control(s) it",
+    # since 0.28 (engine 0.3.42): rule statics
+    "attackCost": lambda a: f"can't attack {a.get('defender')} unless their controller pays {a.get('cost')} for each",
+    "cantCast": lambda a: f"{a.get('players')} can't cast more than {a.get('moreThan')} spell each turn",
+    "noMaximumHandSize": lambda a: "has no maximum hand size",
 }
 
 _DURATION = {"untilEndOfTurn": " until end of turn", "indefinite": "", "whileSourceRemains": "",

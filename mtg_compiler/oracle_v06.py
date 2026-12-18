@@ -467,7 +467,8 @@ class ManifestOracle:
         if pattern is _MISSING or not isinstance(cost, str) or cost == "":
             return
         # 0.3.38: a hybrid cost reads from `manaPatternHybrid`'s `since`; a symbol `_name_symbols` named is already its cause.
-        if not re.search(pattern, cost) and not self._hybrid_ok(cost) and not self._unknown_symbols(cost):
+        if not re.search(pattern, cost) and not self._hybrid_ok(cost) and not self._phyrexian_ok(cost, "manaCost") \
+                and not self._unknown_symbols(cost, "manaCost"):
             self._bad("Parameter")
 
     def _adventure(self, c, types) -> None:
@@ -848,7 +849,7 @@ class ManifestOracle:
         for sym in syms:
             if "{" + str(sym) + "}" in mc:
                 self._bad("Unimplemented")
-        self._name_symbols(mc)
+        self._name_symbols(mc, "manaCost")
 
     def _hybrid_in_version(self) -> bool:
         h = _prop(self.V, "manaPatternHybrid")
@@ -857,7 +858,20 @@ class ManifestOracle:
     def _hybrid_ok(self, text: str) -> bool:
         return self._hybrid_in_version() and isinstance(text, str) and re.search(_get(_get(self.V, "manaPatternHybrid"), "pattern"), text) is not None
 
-    def _unknown_symbols(self, text: str) -> list[str]:
+    def _phyrexian_where(self, where) -> dict | None:
+        """0.3.42 (manifest `v06.manaPatternPhyrexian`, 107.4f): its spec when ``where`` is one of its `where` places and
+        the stamp is at its `since`. Divergence from the C# reference, which does not read the key (O-14's reasoning:
+        the manifest declares where the loader accepts the symbol, C3)."""
+        ph = _prop(self.V, "manaPatternPhyrexian")
+        if ph is _MISSING or where is None or not self._in_version(ph) or not _has(_get(ph, "where"), where):
+            return None
+        return ph
+
+    def _phyrexian_ok(self, text, where) -> bool:
+        ph = self._phyrexian_where(where)
+        return ph is not None and isinstance(text, str) and re.search(_get(ph, "pattern"), text) is not None
+
+    def _unknown_symbols(self, text: str, where: str | None = None) -> list[str]:
         """0.3.38 (C# NameSymbols, manifest `v06.manaSymbolUnknown`, F1): the symbols of ``text`` that neither
         `manaPattern` nor (from its `since`) `manaPatternHybrid` reads, and that `manaCostUnimplementedSymbols` doesn't
         already name."""
@@ -873,12 +887,14 @@ class ManifestOracle:
                 continue
             if self._hybrid_in_version() and re.search(_get(_get(self.V, "manaPatternHybrid"), "pattern"), sym):
                 continue
+            if self._phyrexian_ok(sym, where):  # 0.3.42: Phyrexian symbols, only where the manifest lists
+                continue
             out.append(sym)
         return out
 
-    def _name_symbols(self, text: str) -> bool:
+    def _name_symbols(self, text: str, where: str | None = None) -> bool:
         """Each unknown symbol is the cause `manaSymbolUnknown` names. True when one was named."""
-        named = self._unknown_symbols(text)
+        named = self._unknown_symbols(text, where)
         for _ in named:
             self._bad(str(_get(self.V, "manaSymbolUnknown")))
         return bool(named)
@@ -1026,9 +1042,12 @@ class ManifestOracle:
         elif typ == "mana":
             if not isinstance(v, str):
                 self._bad("Structure")
-            elif not re.search(_get(self.V, "manaPattern"), v) and not self._name_symbols(v) \
-                    and not self._hybrid_ok(v):
-                self._bad("Parameter")
+            else:
+                # 0.3.42: `manaPatternPhyrexian.where` names a mana field by its static node, e.g. `attackCost.cost`.
+                where = f"{_str(owner, 'static')}.{name}" if _str(owner, "static") is not None else None
+                if not re.search(_get(self.V, "manaPattern"), v) and not self._name_symbols(v, where) \
+                        and not self._hybrid_ok(v) and not self._phyrexian_ok(v, where):
+                    self._bad("Parameter")
         elif typ == "colorCombos":
             # 0.3.38 (manifest field type "colorCombos"): a non-empty array of equal-length, non-empty lists of `values`.
             if _kind(v) != "Array":
@@ -1104,6 +1123,18 @@ class ManifestOracle:
             # 0.3.38 (manifest v06.eachTarget / randomTarget): damage to each [selector], a [selector] chosen at random.
             if ok and pos == "target" and kind is not None and self._mode_target(v, owner, kind):
                 return
+            # 0.3.42 (manifest v06.combatTarget): an attacking / blocking creature chosen as a target of these nodes.
+            if ok and pos == "target" and kind is not None and self._combat_target(v, owner, kind):
+                return
+            # 0.3.42 (manifest v06.triggerTarget.graveyardCard): a triggered node's chosen card in your graveyard.
+            if ok and pos == "target" and kind == "triggered" and self._graveyard_card(v, owner):
+                return
+            # 0.3.42 (manifest v06.grantAffected): a grantAbility static's affected subtype selector.
+            if ok and w is None and pos == "staticAffected" and self._grant_affected(v, owner):
+                return
+            # 0.3.42 (manifest v06.playerAffected): a rule static's affected "you" for the listed nodes.
+            if ok and w is None and pos == "staticAffected" and self._player_affected(v, owner):
+                return
             if ok and w is None and not self._watcher(v, pos) and not self._trigger_target(v, pos, kind) \
                     and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient",
                                 "effectSource"):
@@ -1147,7 +1178,19 @@ class ManifestOracle:
                 effects = _prop(v, "effects")
                 mana = _kind(effects) == "Array" and any(_str(e, "node") == "addMana" for e in effects
                                                          if _kind(e) == "Object")
-                if k not in ("activated", "triggered") or mana or _str(v, "zone") == "hand":
+                # 0.3.42 (manifest v06.grantedKeywordAbility): a keyword ability in `keywords` from `since`.
+                gka = _prop(self.V, "grantedKeywordAbility")
+                gkw = (k == "keyword" and gka is not _MISSING and self._in_version(gka)
+                       and _has(_prop(gka, "keywords"), _str(v, "keyword")))
+                # 0.3.42 (manifest v06.grantedManaAbility): a granted activated ability whose every effect adds mana
+                # (605.1a) from `since`. The compiler stays stricter than the reference otherwise: an activated ability
+                # that mixes mana and other effects is still Unimplemented (C4).
+                gma = _prop(self.V, "grantedManaAbility")
+                all_mana = (k == "activated" and _kind(effects) == "Array" and len(effects) > 0
+                            and all(_str(e, "node") == "addMana" for e in effects))
+                mana_ok = all_mana and gma is not _MISSING and self._in_version(gma)
+                if (not gkw and k not in ("activated", "triggered")) or (mana and not mana_ok) \
+                        or _str(v, "zone") == "hand":
                     self._bad("Unimplemented")
                 keep = self.last_word
                 self._ability(v, 1)
@@ -1171,6 +1214,129 @@ class ManifestOracle:
                     and all(_has(_get(sp, "fields"), x) for x in v):
                 return True
         return False
+
+    def _combat_target(self, v, owner, kind) -> bool:
+        """0.3.42 (C# CombatTarget; manifest `v06.combatTarget`, 506.4): of, mode and types as given, fields among
+        `fields`, and exactly one more field: `state` of `states` values, or `anyOf` of at least two members, each
+        ``{state: [one of states]}``."""
+        ct = _prop(self.V, "combatTarget")
+        node = _str(owner, "node")
+        if ct is _MISSING or not self._in_version(ct) or node is None or _kind(v) != "Object":
+            return False
+        kinds = _prop(_get(ct, "nodes"), node)
+        if kinds is _MISSING or not _has(kinds, kind):
+            return False
+        if _str(v, "of") != _str(ct, "of") or _str(v, "mode") != _str(ct, "mode") \
+                or not all(_has(_get(ct, "fields"), x) for x in v):
+            return False
+        if "types" not in v or _canon(v["types"]) != _canon(_get(ct, "types")):
+            return False
+        states = _get(ct, "states")
+        st, an = "state" in v, "anyOf" in v
+        if st == an:
+            return False
+        if st:
+            sv = v["state"]
+            return isinstance(sv, list) and len(sv) > 0 and all(isinstance(x, str) and _has(states, x) for x in sv)
+        av = v["anyOf"]
+        return isinstance(av, list) and len(av) >= 2 and all(
+            isinstance(m, dict) and len(m) == 1 and isinstance(m.get("state"), list) and len(m["state"]) == 1
+            and isinstance(m["state"][0], str) and _has(states, m["state"][0]) for m in av)
+
+    def _attach_then_reflexive(self, effects, kind) -> bool:
+        """0.3.42 (C# AttachThenReflexive; manifest `v06.attachThenReflexive`, 603.12): the whole two-effect shape:
+        attach target permanents (of, mode, controller as given, fields among `fields`, a quantity of a listed kind with
+        n absent or at least 1) to a triggerTarget-shaped `to`, then a reflexive node whose `when` is a listed key with
+        exactly `atLeast`, whose ability is one damage with the given source and amount and a target with of, mode,
+        fields as given and exactly that quantity."""
+        m = _prop(self.V, "attachThenReflexive")
+        if m is _MISSING or not self._in_version(m) or not _has(_get(m, "kinds"), kind):
+            return False
+        if not isinstance(effects, list) or len(effects) != 2:
+            return False
+
+        def only(o, *ks):
+            return isinstance(o, dict) and len(o) == len(ks) and all(k in o for k in ks)
+
+        def str_list(o, k):
+            a = o.get(k, _MISSING)
+            return a is _MISSING or (isinstance(a, list) and len(a) > 0 and all(isinstance(x, str) for x in a))
+
+        at, rf = effects
+        if not only(at, "node", "attachment", "to") or _str(at, "node") != "attach":
+            return False
+        ms, am = _get(m, "attachment"), at["attachment"]
+        if not isinstance(am, dict) or _str(am, "of") != _str(ms, "of") or _str(am, "mode") != _str(ms, "mode") \
+                or _str(am, "controller") != _str(ms, "controller") \
+                or not all(_has(_get(ms, "fields"), x) for x in am) or not str_list(am, "subtypes") \
+                or not str_list(am, "types"):
+            return False
+        aq = am.get("quantity", _MISSING)
+        if not isinstance(aq, dict) or not isinstance(aq.get("kind"), str) or not _has(_get(ms, "quantity"), aq["kind"]) \
+                or any(x not in ("kind", "n") for x in aq):
+            return False
+        if "n" in aq and not (_is_int32(aq["n"]) and aq["n"] >= 1):
+            return False
+        if _str(m, "to") != "triggerTarget" or not self._trigger_target_shape(at["to"], _get(self.V, "triggerTarget")):
+            return False
+        if not only(rf, "node", "when", "ability") or _str(rf, "node") != "reflexive":
+            return False
+        wh = rf["when"]
+        if not isinstance(wh, dict) or len(wh) != 1:
+            return False
+        (wk, wv), = wh.items()
+        if not _has(_get(m, "when"), wk) or not only(wv, "atLeast") or _canon(wv["atLeast"]) != _canon(_get(m, "atLeast")):
+            return False
+        ab = rf["ability"]
+        if not only(ab, "effects") or not isinstance(ab["effects"], list) or len(ab["effects"]) != 1:
+            return False
+        d, ds = ab["effects"][0], _get(m, "damage")
+        if not only(d, "node", "source", "amount", "target") or _str(d, "node") != "damage":
+            return False
+        if _canon(d["source"]) != _canon(_get(ds, "source")) or _canon(d["amount"]) != _canon(_get(ds, "amount")):
+            return False
+        t, ts = d["target"], _get(ds, "target")
+        return (isinstance(t, dict) and _str(t, "of") == _str(ts, "of") and _str(t, "mode") == _str(ts, "mode")
+                and all(_has(_get(ts, "fields"), x) for x in t) and str_list(t, "subtypes") and str_list(t, "types")
+                and "quantity" in t and _canon(t["quantity"]) == _canon(_get(ts, "quantity")))
+
+    def _grant_affected(self, v, owner) -> bool:
+        """0.3.42 (C# GrantAffected; manifest `v06.grantAffected`): a grantAbility static's `affected` selector: of, mode
+        and controller as given, fields among `fields`, every `required` field present (subtypes: a non-empty array of
+        strings)."""
+        ga = _prop(self.V, "grantAffected")
+        st = _str(owner, "static")
+        if ga is _MISSING or not self._in_version(ga) or st is None or not _has(_get(ga, "nodes"), st) \
+                or _kind(v) != "Object":
+            return False
+        if _str(v, "of") != _str(ga, "of") or _str(v, "mode") != _str(ga, "mode") \
+                or _str(v, "controller") != _str(ga, "controller"):
+            return False
+        if not all(_has(_get(ga, "fields"), x) for x in v) or not all(r in v for r in _get(ga, "required")):
+            return False
+        su = v.get("subtypes")
+        return isinstance(su, list) and len(su) > 0 and all(isinstance(x, str) for x in su)
+
+    def _player_affected(self, v, owner) -> bool:
+        """0.3.42 (manifest `v06.playerAffected`): a rule static's affected "you": exactly of + controller as given, for
+        the listed nodes."""
+        pa = _prop(self.V, "playerAffected")
+        st = _str(owner, "static")
+        return (pa is not _MISSING and self._in_version(pa) and st is not None and _has(_get(pa, "nodes"), st)
+                and _kind(v) == "Object" and _str(v, "of") == _str(pa, "of")
+                and _str(v, "controller") == _str(pa, "controller") and all(_has(_get(pa, "fields"), x) for x in v))
+
+    def _graveyard_card(self, v, owner) -> bool:
+        """0.3.42 (C# GraveyardCard; manifest `v06.triggerTarget.graveyardCard`): of, mode, controller and zone as
+        given, fields among `fields`, on a listed node, from `since`."""
+        g = _prop(_prop(self.V, "triggerTarget"), "graveyardCard")
+        node = _str(owner, "node")
+        if g is _MISSING or not self._in_version(g) or node is None or not _has(_get(g, "nodes"), node) \
+                or _kind(v) != "Object":
+            return False
+        if any(_str(v, k) != _str(g, k) for k in ("of", "mode", "controller", "zone")):
+            return False
+        return all(_has(_get(g, "fields"), x) for x in v)
 
     def _chosen_entry(self, e, field, position) -> None:
         """0.3.38 (C# ChosenEntry; manifest `v06.selector.chosen`): a `{"chosen": kind}` list entry: Vocabulary before
@@ -1659,6 +1825,8 @@ class ManifestOracle:
         if count == 0:
             self._bad("Structure")
             return
+        if self._attach_then_reflexive(v, kind):  # 0.3.42 (manifest v06.attachThenReflexive): the pair is checked whole
+            return
         imax = _prop(ak, "implementedEffectsMax")
         if count > _get(ak, "maxEffects"):
             self._bad("Constraint")
@@ -1779,6 +1947,11 @@ class ManifestOracle:
                 violated = every
             else:
                 violated = every and not all(_holds(m, obj) for m in _get(c, "then"))
+            # 0.3.42 (v0.28): `except` lifts the constraint from `exceptSince` on when all its matchers hold.
+            es = _str(c, "exceptSince")
+            if violated and es is not None and int(es.split(".")[1]) <= self._minor \
+                    and all(_holds(m, obj) for m in _get(c, "except")):
+                violated = False
             if violated:
                 self._bad("Constraint")
 
