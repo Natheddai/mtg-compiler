@@ -10,13 +10,14 @@ Replaced each slice, not appended. Finished items move to `reports/` (this repo'
 - Full text: archive block "2026-12-17, from 25ce404 — Version and head".
 
 ## Current ruling <!-- budget 900 -->
-`rulings/COMPILER-2026-12-18-batch5.md` (credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand); report `reports/2026-12-18-batch5.md`.
+`rulings/COMPILER-2026-12-18-card-status-list.md` (C6; batch 5 `rulings/COMPILER-2026-12-18-batch5.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand); report `reports/2026-12-18-card-status.md`. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`): per card status, pass, blockers, checker reason, decks. After merge the reviewer copies both to `relay/compiler-card-status-<sha>/`; this repo never writes to mtg-reviewer.
 
 Corpus (compiler + engine checker): **all Commander-legal 2998/32502, precon 110/652, own 139/280**.
 Decks (basics excluded): **Dain 45/79, Frodo 42/76, Slow Samurai 34/73, Vrondiss 36/77**.
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
+C6: `tools/corpus_line.py` (`status_rows`, `render_tsv`, `deck_membership`), CI `corpus-line` byte check, `tests/test_corpus_line.py`, `output/v06/card-status.*`. No pattern or pin change. (Older line below is batch 5.)
 Re-pin to 0.3.46 (manifest, schemas 0.29/0.30, checker pack, examples, `oracle_v06.py` ported to 0.3.43-0.3.46, `roundtrip_v06.py`); `mtg_compiler/batch5.py` (P098 static for-each, P099 Exile + life, trigger pieces, self-or-another marker, Planeswalker-condition and keyword-filter refusals), hooks in `batch2.py`, `batch4.py` (Torbran via `replacementSource`), `patterns.py`, `grants.py`, `tools/deck_report.py`; `data/blocker_triage.json` (13 phrases and `checker-probe` out); `tests/test_batch5.py`; `output/`.
 
 ## Open items <!-- budget 5000 -->
