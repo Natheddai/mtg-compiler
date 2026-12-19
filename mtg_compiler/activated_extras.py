@@ -78,9 +78,9 @@ def to_hand_ability(ability: dict, position: int) -> dict | None:
     return {**ability, "zone": "hand", "costs": costs}
 
 
-def second_effect_refusal(host: dict, manifest: dict, dsl: str) -> Refused | None:
-    """The gate for adding a `gainLife` on you as the second effect of an activated ability (`host`), or the named
-    refusal `activated_two_effects`."""
+def second_effect_refusal(host: dict, manifest: dict, dsl: str, node: str = "gainLife") -> Refused | None:
+    """The gate for adding a `gainLife` (card batch 7: or a `damage`) on you as the second effect of an activated ability
+    (`host`), or the named refusal `activated_two_effects`."""
     def no(why: str) -> Refused:
         return Refused("activated_two_effects", why)
 
@@ -89,10 +89,10 @@ def second_effect_refusal(host: dict, manifest: dict, dsl: str) -> Refused | Non
         return no("DSL is older than the second activated effect")
     if len(host.get("effects", [])) + 1 > activated.get("implementedEffectsMax", 1):
         return no("the pinned manifest implements fewer effects on an activated ability")
-    if "gainLife" not in activated.get("effectsImplemented", []):
-        return no("gainLife is not an implemented activated effect")
-    if "you" not in manifest["v06"].get("activatedTargets", {}).get("gainLife", []):
-        return no("gainLife on you is not in v06.activatedTargets")
+    if node not in activated.get("effectsImplemented", []):
+        return no(f"{node} is not an implemented activated effect")
+    if "you" not in manifest["v06"].get("activatedTargets", {}).get(node, []):
+        return no(f"{node} on you is not in v06.activatedTargets")
     return None
 
 

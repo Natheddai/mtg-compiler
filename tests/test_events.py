@@ -138,7 +138,7 @@ def test_a_computed_amount_rides_on_an_or_trigger():
     "Whenever ~ blocks or blocks, draw a card.",                       # the same event twice
     "Whenever ~ is dealt combat damage, draw a card.",                 # `combat` is dealsDamage-only
     "Whenever ~ blocks or becomes blocked, it gets +X/+X until end of turn.",   # a variable pump: not read
-    "Whenever ~ blocks or becomes blocked, it gets -1/-1 until end of turn.",   # a negative pump: not read
+    "Whenever ~ blocks or becomes blocked, it gets -X/-X until end of turn.",   # a variable negative pump: not read
     "Whenever ~ blocks or becomes blocked, it gets +1/+1.",            # no duration: not read
     "Whenever ~ blocks and becomes blocked, draw a card.",             # "and" is not "or"
 ])
