@@ -26,7 +26,7 @@ from deck_report import compile_card, judge_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.30.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.35.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 SELF = {"self": True}
@@ -144,7 +144,7 @@ def test_you_may_over_two_effects_is_refused_by_name():
 @pytest.mark.parametrize("mutate", [
     lambda m: m["v06"]["optionalEffects"]["kinds"]["optional"].remove("triggered"),
     lambda m: m["v06"]["effects"]["draw"]["slots"].pop("optional"),
-    lambda m: m["v06"]["optionalEffects"].__setitem__("since", "0.31"),
+    lambda m: m["v06"]["optionalEffects"].__setitem__("since", "0.36"),
     lambda m: m["v06"].pop("optionalEffects"),
 ])
 def test_ablation_the_manifest_entry_that_gates_optional_is_named_when_removed(mutate):
@@ -175,7 +175,7 @@ def test_if_you_do_after_an_activated_you_may_is_if_you_did_on_every_effect_of_t
     "{T}: Draw a card. If you do, draw a card.",                       # no earlier "you may": ifYouDid has no host
     "{T}: You may draw a card. If you don't, draw a card.",             # "If you don't" stays residue
     "{T}: You may draw a card. If you do, you frobnicate.",             # the sentence is not read: nothing is bound
-    "Whenever ~ attacks, you may draw a card. If you do, draw a card.",  # no ifYouDid in triggers yet (the engine's O-31)
+    "Whenever ~ attacks, you may draw a card. If you don't, draw a card.",  # "If you don't" stays residue
 ])
 def test_if_you_do_that_cannot_be_bound_stays_residue(text):
     card, residue = compiled(text)
@@ -264,9 +264,9 @@ def test_it_is_the_card_only_after_a_self_trigger():
 @pytest.mark.parametrize("mutate", [
     lambda m: m["v06"]["abilityKinds"]["triggered"]["effectsImplemented"].remove("attach"),
     lambda m: m["v06"]["triggerShapes"]["attach"].remove("self"),
-    lambda m: m["v06"]["abilityKinds"]["triggered"]["effectsImplementedSince"].__setitem__("attach", "0.31"),
+    lambda m: m["v06"]["abilityKinds"]["triggered"]["effectsImplementedSince"].__setitem__("attach", "0.36"),
     lambda m: m["v06"]["triggerTarget"].__setitem__("implements", {}),
-    lambda m: m["v06"]["triggerTarget"].__setitem__("since", "0.31"),
+    lambda m: m["v06"]["triggerTarget"].__setitem__("since", "0.36"),
     lambda m: m["v06"].pop("triggerTarget"),
 ])
 def test_ablation_the_manifest_entry_that_gates_a_triggered_attach_is_named_when_removed(mutate):

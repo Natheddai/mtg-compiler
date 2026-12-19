@@ -1,0 +1,20 @@
+{
+  "oldVersion": "0.32",
+  "newVersion": "0.33",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/abilityV06/oneOf/1/properties/zone/enum: \u002Bgraveyard",
+    "enum #/$defs/effectV06/properties/delayUntil/enum: \u002BendStep",
+    "enum #/$defs/effectV06/properties/under/enum: \u002Bowner",
+    "enum #/$defs/effectV06/properties/under/enum: \u002Byou",
+    "enum #/$defs/effectV06/properties/until/enum: \u002BsourceLeaves",
+    "enum #/$defs/spellTarget/enum: \u002BtargetCreatureYouControl",
+    "property #/$defs/effectV06: \u002BdelayUntil",
+    "property #/$defs/effectV06: \u002Bunder",
+    "property #/$defs/effectV06: \u002Buntil"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

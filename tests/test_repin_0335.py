@@ -23,7 +23,7 @@ from deck_report import compile_card, judge_card, parse_text  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 DSL = manifest_dsl()
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.30.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.35.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
 EQUIPMENT = "Artifact — Equipment"
 YOURS = {"of": "permanent", "controller": "you", "mode": "target", "types": ["Creature"]}
@@ -134,11 +134,15 @@ def test_a_computed_pump_is_refused_by_name():
     assert spell is None and residue and [x["construct"] for x in missing] == ["variable_x"]
 
 
-def test_a_group_pump_is_built_but_not_supported():
-    # P023 builds it; `spellTriples` has no group row for `pump`, so the oracle names it Constraint and it never
-    # reaches the engine checker (the README: group forms are not in this version).
+def test_a_group_pump_is_supported_from_the_spell_groups_entry():
+    # P023 builds it. Engine 0.3.35 to 0.3.50: `spellTriples` had no group row for `pump`, so the oracle named it
+    # Constraint. Engine 0.3.51 (DSL 0.35, `v06.spellGroups`, C6 batch 6) reads the group form: supported; with the entry
+    # removed the old verdict comes back (ablation).
     card = _compile("Creatures you control get +1/+1 until end of turn.", "Instant")
-    v = _supported(card)
+    assert _supported(card).supported
+    m = copy.deepcopy(MANIFEST)
+    del m["v06"]["spellGroups"]
+    v = _supported(card, ManifestOracle(m))
     assert not v.supported and v.cause == "Constraint"
 
 

@@ -1,0 +1,14 @@
+{
+  "oldVersion": "0.30",
+  "newVersion": "0.31",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/spellTarget/enum: \u002BtargetArtifact",
+    "enum #/$defs/spellTarget/enum: \u002BtargetEnchantment",
+    "enum #/$defs/spellTarget/enum: \u002BtargetPermanent"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

@@ -1206,6 +1206,13 @@
   }
  },
  "phrases": {
+  "if you do, draw a card.": [
+   "may-and-if-you-do",
+   "scry-draw-discard"
+  ],
+  "no residue: compiler unsupported (Slot)": [
+   "token-activated-or-spell"
+  ],
   "+N: exile up to one target artifact or creature.": [
    "destroy-nonCreature",
    "planeswalker"
@@ -1241,9 +1248,6 @@
   ],
   "all creatures your opponents control able to block that creature this turn do so.": [
    "attack-restrictions"
-  ],
-  "as an additional cost to cast this spell, discard a card.": [
-   "additional-cost"
   ],
   "as long as you have an enduring story, artifacts and creatures you control have ward {M}.": [
    "keywords-new",
@@ -1322,9 +1326,6 @@
   "convoke.": [
    "keywords-new"
   ],
-  "create N N/N white samurai creature tokens with vigilance.": [
-   "multi-effect"
-  ],
   "create a treasure token for each creature you control of that type.": [
    "token-activated-or-spell",
    "variable-amounts"
@@ -1344,9 +1345,6 @@
   ],
   "creatures that share a creature type with equipped creature get +N/+N.": [
    "shares-type-or-color"
-  ],
-  "creatures you control gain indestructible until end of turn.": [
-   "spell-continuous"
   ],
   "creatures you control of the chosen type get +N/+N and have first strike and trample.": [
    "choose-on-entry",
@@ -1369,25 +1367,11 @@
   "destroy each permanent chosen this way.": [
    "destroy-nonCreature"
   ],
-  "destroy target artifact.": [
-   "destroy-nonCreature"
-  ],
   "destroy target enchantment.": [
-   "destroy-nonCreature"
-  ],
-  "destroy target permanent.": [
    "destroy-nonCreature"
   ],
   "destroy up to one target artifact, enchantment, or tapped creature.": [
    "destroy-nonCreature"
-  ],
-  "draw N cards and create N treasure tokens.": [
-   "multi-effect",
-   "token-activated-or-spell"
-  ],
-  "draw N cards and create a treasure token.": [
-   "multi-effect",
-   "token-activated-or-spell"
   ],
   "draw x cards, where x is the number of cards discarded this way.": [
    "scry-draw-discard",
@@ -1436,14 +1420,8 @@
   "equipped creature gets +N/+N until end of turn.": [
    "spell-continuous"
   ],
-  "exile any number of target creatures you control.": [
-   "zone-return"
-  ],
   "exile target card from a graveyard.": [
    "destroy-nonCreature"
-  ],
-  "exile target creature you control, then return that card to the battlefield under your control.": [
-   "zone-return"
   ],
   "exile target creature you don't control.": [
    "destroy-nonCreature"
@@ -1484,10 +1462,6 @@
    "library-top",
    "may-and-if-you-do"
   ],
-  "if it's an artifact creature, it gets +N/+N until end of turn.": [
-   "multi-effect",
-   "spell-continuous"
-  ],
   "if one or more opponents had the highest result, ~ can't attack those players or planeswalkers they control this combat.": [
    "attack-restrictions",
    "dice"
@@ -1520,14 +1494,6 @@
    "token-activated-or-spell",
    "token-rich"
   ],
-  "if you do, discard a card.": [
-   "may-and-if-you-do",
-   "scry-draw-discard"
-  ],
-  "if you do, draw a card.": [
-   "may-and-if-you-do",
-   "scry-draw-discard"
-  ],
   "if you do, reveal the top x cards of your library, put all dwarf and vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order.": [
    "library-top",
    "may-and-if-you-do"
@@ -1559,10 +1525,6 @@
    "keywords-new",
    "multi-effect",
    "spell-continuous"
-  ],
-  "its controller creates a N/N green beast creature token.": [
-   "multi-effect",
-   "token-activated-or-spell"
   ],
   "its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.": [
    "may-and-if-you-do",
@@ -1612,9 +1574,6 @@
   "overload {M}.": [
    "additional-cost"
   ],
-  "permanents you control gain hexproof and indestructible until end of turn.": [
-   "spell-continuous"
-  ],
   "prevent all damage that sources of the color of your choice would deal this turn.": [
    "replacement-damage-rules"
   ],
@@ -1640,9 +1599,6 @@
    "modal"
   ],
   "return that card to the battlefield under its owner's control at the beginning of that player's next end step.": [
-   "zone-return"
-  ],
-  "return those cards to the battlefield under their owner's control at the beginning of the next end step.": [
    "zone-return"
   ],
   "reveal the top x plus one cards of your library.": [
@@ -1671,14 +1627,6 @@
   "sacrifice ~: another target creature you control gains indestructible until end of turn.": [
    "activated-target-filters"
   ],
-  "samurai creatures you control get +N/+N until end of turn.": [
-   "multi-effect",
-   "spell-continuous"
-  ],
-  "scry N.": [
-   "multi-effect",
-   "scry-draw-discard"
-  ],
   "smash relics — destroy up to x target artifacts and/or enchantments.": [
    "destroy-nonCreature",
    "modal",
@@ -1696,9 +1644,6 @@
   "storied.": [
    "storied"
   ],
-  "target artifact or creature gains hexproof and indestructible until end of turn.": [
-   "spell-continuous"
-  ],
   "target creature gets -N/-N until end of turn.": [
    "spell-continuous"
   ],
@@ -1706,20 +1651,9 @@
    "spell-continuous",
    "variable-amounts"
   ],
-  "target permanent gains hexproof and indestructible until end of turn.": [
-   "spell-continuous"
-  ],
   "that creature gains bushido N and becomes a samurai in addition to its other creature types.": [
    "effect-type-change",
    "previous-target-ref"
-  ],
-  "that creature gains trample until end of turn.": [
-   "multi-effect",
-   "spell-continuous"
-  ],
-  "that creature gets +x/+N until end of turn, where x is the result.": [
-   "dice",
-   "variable-amounts"
   ],
   "that token gains haste.": [
    "trigger-grant"
@@ -1728,10 +1662,6 @@
    "rules-effects"
   ],
   "then copy it.": [
-   "rules-effects"
-  ],
-  "then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card.": [
-   "dice",
    "rules-effects"
   ],
   "then if you control an artifact and an enchantment, create a N/N white samurai creature token with vigilance.": [
@@ -1755,9 +1685,6 @@
   ],
   "those players put those cards onto the battlefield tapped, then shuffle.": [
    "search-library"
-  ],
-  "untap all creatures you control.": [
-   "tap-untap"
   ],
   "until end of turn, you don't lose this mana as steps and phases end.": [
    "mana-restricted",
@@ -1811,32 +1738,8 @@
    "trigger-targets",
    "zone-return"
   ],
-  "when ~ enters, exile target nonland permanent an opponent controls until ~ leaves the battlefield.": [
-   "trigger-targets",
-   "zone-return"
-  ],
-  "when ~ enters, if you control N or more mountains, you may destroy target artifact.": [
-   "destroy-nonCreature",
-   "intervening-if",
-   "may-and-if-you-do",
-   "trigger-targets"
-  ],
-  "when ~ enters, if you control N or more plains, you may destroy target enchantment.": [
-   "destroy-nonCreature",
-   "intervening-if",
-   "may-and-if-you-do",
-   "trigger-targets"
-  ],
   "when ~ enters, look at the top N cards of your library.": [
    "library-top"
-  ],
-  "when ~ enters, return a land you control to its owner's hand.": [
-   "trigger-targets",
-   "zone-return"
-  ],
-  "when ~ enters, return target equipment card from your graveyard to the battlefield.": [
-   "trigger-targets",
-   "zone-return"
   ],
   "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control.": [
    "choose-on-entry"
@@ -1903,17 +1806,9 @@
    "trigger-events",
    "trigger-watcher-filters"
   ],
-  "whenever equipped creature attacks, destroy target permanent.": [
-   "destroy-nonCreature",
-   "trigger-targets"
-  ],
   "whenever equipped creature attacks, put a +N/+N counter on it.": [
    "trigger-counters",
    "trigger-targets"
-  ],
-  "whenever equipped creature attacks, roll a N-sided die.": [
-   "dice",
-   "trigger-events"
   ],
   "whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.": [
    "may-and-if-you-do",
@@ -2006,11 +1901,6 @@
   "whenever ~ enters or attacks, put a +N/+N counter on target creature.": [
    "trigger-targets"
   ],
-  "whenever ~ or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield.": [
-   "trigger-targets",
-   "trigger-watcher-filters",
-   "zone-return"
-  ],
   "whenever ~ or another dwarf you control enters and whenever an equipment you control enters, you may discard a card.": [
    "may-and-if-you-do",
    "scry-draw-discard",
@@ -2086,10 +1976,6 @@
    "activated-cost-kinds",
    "hybrid-mana"
   ],
-  "{M}, sacrifice a land: return this card from your graveyard to your hand.": [
-   "activated-cost-kinds",
-   "zone-return"
-  ],
   "{M}, {T}, exert ~: add {M}.": [
    "activated-cost-kinds"
   ],
@@ -2100,14 +1986,6 @@
   "{M}, {T}, sacrifice ~: draw N cards, then put N cards from your hand on top of your library in any order.": [
    "scry-draw-discard"
   ],
-  "{M}, {T}, sacrifice ~: return target artifact card from your graveyard to your hand.": [
-   "activated-other-effects",
-   "zone-return"
-  ],
-  "{M}, {T}, sacrifice ~: return target dragon creature card or ugin planeswalker card from your graveyard to your hand.": [
-   "activated-other-effects",
-   "zone-return"
-  ],
   "{M}, {T}, sacrifice ~: search your library for an artifact card, reveal it, put it into your hand, then shuffle.": [
    "search-library"
   ],
@@ -2116,9 +1994,6 @@
   ],
   "{M}, {T}: copy target triggered ability you control.": [
    "activated-other-effects"
-  ],
-  "{M}, {T}: create a N/N red dwarf creature token.": [
-   "token-activated-or-spell"
   ],
   "{M}, {T}: exile the top card of your library.": [
    "activated-other-effects",
@@ -2138,13 +2013,6 @@
   ],
   "{M}, {T}: you may play the exiled card without paying its mana cost if creatures you control have total power N or greater.": [
    "activated-other-effects"
-  ],
-  "{M}: create a N/N white soldier creature token with lifelink.": [
-   "token-activated-or-spell"
-  ],
-  "{M}: destroy target artifact.": [
-   "activated-other-effects",
-   "destroy-nonCreature"
   ],
   "{M}: level N.": [
    "activated-other-effects",
@@ -2184,9 +2052,6 @@
   "~ can be attached only to a legendary creature.": [
    "equip-restricted"
   ],
-  "~ deals N damage to target creature you control.": [
-   "damage-targets"
-  ],
   "~ deals x damage to each creature without flying and each planeswalker.": [
    "damage-targets",
    "variable-amounts"
@@ -2202,9 +2067,6 @@
   ],
   "~ gets +N/+N for each artifact you control.": [
    "static-counted"
-  ],
-  "~ gets +x/+N until end of turn, where x is that artifact's mana value.": [
-   "variable-amounts"
   ],
   "~ has lifelink as long as you control another dwarf.": [
    "static-conditional"

@@ -24,6 +24,7 @@ die, not each instruction), "an opponent rolls", "roll to visit your Attractions
 
 from __future__ import annotations
 
+import json
 import re
 
 from .search import Refused
@@ -105,6 +106,10 @@ def has_result_text(sentences: list[str]) -> bool:
 def has_roll(frag: dict) -> bool:
     """True when a built fragment contains a `rollDice` effect anywhere."""
     if isinstance(frag, dict):
+        if frag.get("node") == "rollDice" and "results" in frag:
+            return False                    # 0.35 (`rollDice.results`): the table is in the card
+        if frag.get("kind") == "triggered" and "diceResult" in json.dumps(frag):
+            return False                    # 0.35: its "X is the result" is read (`batch6.trigger_effect`)
         return frag.get("node") == "rollDice" or any(has_roll(v) for v in frag.values())
     if isinstance(frag, list):
         return any(has_roll(v) for v in frag)

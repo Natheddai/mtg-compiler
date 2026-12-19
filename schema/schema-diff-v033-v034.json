@@ -1,0 +1,12 @@
+{
+  "oldVersion": "0.33",
+  "newVersion": "0.34",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/effectV06/properties/node/enum: \u002Bscry"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

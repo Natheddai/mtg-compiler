@@ -1,49 +1,12 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 141,
+  "cardsNotFullySupported": 117,
   "engineGaps": [
     {
       "cardsBlocked": [
-        "Auron, Venerated Guardian",
-        "Banishing Light",
-        "Buried Ruin",
-        "Cadric, Soul Kindler",
-        "Cloudshift",
-        "Earthquake Dragon",
-        "Eerie Interlude",
-        "Forge Anew",
-        "Gruul Turf",
-        "Haven of the Spirit Dragon",
-        "Ironsoul Enforcer",
-        "Koll, the Forgemaster",
-        "Oathkeeper, Takeno's Daisho",
-        "Ossification",
-        "The Eternal Wanderer",
-        "Underdark Rift"
-      ],
-      "cardsUnblocked": [
-        "Cloudshift",
-        "Eerie Interlude"
-      ],
-      "id": "zone-return",
-      "proposedNodeShape": {
-        "node": "moveZone",
-        "target": {
-          "of": "card",
-          "zone": "graveyard"
-        },
-        "until": "<event>"
-      },
-      "title": "return, flicker or exile-until across zones"
-    },
-    {
-      "cardsBlocked": [
         "Barbarian Class",
-        "Buried Ruin",
         "Cori Mountain Monastery",
         "Glóin, Dwarf Emissary",
-        "Haven of the Spirit Dragon",
-        "Hoard-Smelter Dragon",
         "Karn's Bastion",
         "Mosswort Bridge",
         "Mystic Forge",
@@ -67,70 +30,9 @@
     },
     {
       "cardsBlocked": [
-        "Big Score",
-        "Dawn's Truce",
-        "Flawless Maneuver",
-        "Leonardo, Sewer Samurai",
-        "Prismatic Strands",
-        "Seize the Spoils",
-        "Thrill of Possibility",
-        "Tormenting Voice",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [
-        "Thrill of Possibility",
-        "Tormenting Voice"
-      ],
-      "id": "additional-cost",
-      "proposedNodeShape": {
-        "additionalCosts": [
-          {
-            "cost": "discard",
-            "count": 1
-          }
-        ]
-      },
-      "title": "additional or alternative casting costs"
-    },
-    {
-      "cardsBlocked": [
-        "Blacksmith's Skill",
-        "Brave the Elements",
-        "Call to Glory",
-        "Dawn's Truce",
-        "Feat of Resistance",
-        "Flawless Maneuver",
-        "Heroic Intervention",
-        "Loran's Escape",
-        "Rile",
-        "Tyvar's Stand",
-        "Umezawa's Jitte",
-        "You Look Upon the Tarrasque"
-      ],
-      "cardsUnblocked": [
-        "Heroic Intervention"
-      ],
-      "id": "spell-continuous",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword|pump"
-          }
-        ],
-        "kind": "spell"
-      },
-      "title": "spell effects that grant keywords or pump until end of turn"
-    },
-    {
-      "cardsBlocked": [
         "Banishing Slash",
-        "Beast Within",
-        "Big Score",
         "Cadric, Soul Kindler",
-        "Dawn of Hope",
         "Orcrist, Goblin-cleaver",
-        "Seize the Spoils",
         "The Eternal Wanderer",
         "The Lonely Mountain",
         "The Wandering Emperor"
@@ -151,13 +53,32 @@
     },
     {
       "cardsBlocked": [
+        "Dawn's Truce",
+        "Flawless Maneuver",
+        "Leonardo, Sewer Samurai",
+        "Prismatic Strands",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [
+        "Flawless Maneuver"
+      ],
+      "id": "additional-cost",
+      "proposedNodeShape": {
+        "additionalCosts": [
+          {
+            "cost": "discard",
+            "count": 1
+          }
+        ]
+      },
+      "title": "additional or alternative casting costs"
+    },
+    {
+      "cardsBlocked": [
         "Balin, Loremaster",
         "Brainstone",
         "Dawn of Hope",
         "Giott, King of the Dwarves",
-        "Imperial Oath",
-        "Loran's Escape",
-        "Mask of Memory",
         "Path of Ancestry"
       ],
       "cardsUnblocked": [
@@ -244,7 +165,6 @@
         "Esper Sentinel",
         "Excalibur, Sword of Eden",
         "Green Sun's Twilight",
-        "Hoard-Smelter Dragon",
         "Kentaro, the Smiling Cat",
         "Klauth's Will",
         "Klauth, Unrivaled Ancient",
@@ -252,7 +172,6 @@
         "Orcrist, Goblin-cleaver",
         "Ori, Plate Stacker",
         "Sphere of Safety",
-        "Strength-Testing Hammer",
         "Summon: Yojimbo",
         "Sword of Hours",
         "Three Tree City",
@@ -288,7 +207,6 @@
         "Helm of the Host",
         "Path of Ancestry",
         "Storm-Kiln Artist",
-        "Strength-Testing Hammer",
         "Taurean Mauler",
         "Vanquisher's Banner",
         "Vexing Puzzlebox"
@@ -311,7 +229,6 @@
         "Cadric, Soul Kindler",
         "Dawn of Hope",
         "Depala, Pilot Exemplar",
-        "Duergar Hedge-Mage",
         "Dwarven Vigilantes",
         "Dáin's Company",
         "Gathering Stone",
@@ -319,7 +236,6 @@
         "Hammer of Nazahn",
         "Herald's Horn",
         "Hero's Blade",
-        "Mask of Memory",
         "Path to Exile",
         "Sigarda's Aid",
         "Sword of the Animist",
@@ -334,78 +250,6 @@
         }
       },
       "title": "optional effects ('you may', 'if you do') and optional costs"
-    },
-    {
-      "cardsBlocked": [
-        "Argentum Armor",
-        "Auron, Venerated Guardian",
-        "Banishing Light",
-        "Bifur, Melodic Rider",
-        "Duergar Hedge-Mage",
-        "Dwarven Vigilantes",
-        "Forge Anew",
-        "Gruul Turf",
-        "Hammers of Moradin",
-        "Imperial Subduer",
-        "Ironsoul Enforcer",
-        "Kitsune Dawnblade",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho",
-        "Ori, Plate Stacker",
-        "Ossification",
-        "Summon: Yojimbo",
-        "Sword of Fire and Ice",
-        "Sword of Hours"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-targets",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "<effect>",
-            "target": {
-              "mode": "target"
-            }
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
-    },
-    {
-      "cardsBlocked": [
-        "Banishing Slash",
-        "Beast Within",
-        "Big Score",
-        "Bilbo's Ring",
-        "Blacksmith's Skill",
-        "Buster Sword",
-        "Call to Glory",
-        "Explore",
-        "Feat of Resistance",
-        "Imperial Oath",
-        "Loran's Escape",
-        "Path to Exile",
-        "Rile",
-        "Rishkar's Expertise",
-        "Seize the Spoils",
-        "Sword of Fire and Ice",
-        "The Eternal Wanderer",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "multi-effect",
-      "proposedNodeShape": {
-        "abilityKinds": {
-          "spell": {
-            "implementedEffects": 2
-          },
-          "triggered": {
-            "implementedEffects": 2
-          }
-        }
-      },
-      "title": "two or more effects in one spell or trigger"
     },
     {
       "cardsBlocked": [
@@ -469,6 +313,37 @@
     },
     {
       "cardsBlocked": [
+        "Auron, Venerated Guardian",
+        "Bifur, Melodic Rider",
+        "Dwarven Vigilantes",
+        "Hammers of Moradin",
+        "Imperial Subduer",
+        "Kitsune Dawnblade",
+        "Michiko Konda, Truth Seeker",
+        "Oathkeeper, Takeno's Daisho",
+        "Ori, Plate Stacker",
+        "Ossification",
+        "Summon: Yojimbo",
+        "Sword of Fire and Ice",
+        "Sword of Hours"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-targets",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "<effect>",
+            "target": {
+              "mode": "target"
+            }
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
+    },
+    {
+      "cardsBlocked": [
         "Ancestral Katana",
         "Balin, Loremaster",
         "Bilbo's Ring",
@@ -478,7 +353,6 @@
         "Hammer of Nazahn",
         "Hero's Blade",
         "Imperial Subduer",
-        "Ironsoul Enforcer",
         "Koll, the Forgemaster",
         "Michiko Konda, Truth Seeker",
         "Oathkeeper, Takeno's Daisho",
@@ -498,59 +372,6 @@
         }
       },
       "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
-    },
-    {
-      "cardsBlocked": [
-        "Argentum Armor",
-        "Banishing Slash",
-        "Beast Within",
-        "Druid of Purification",
-        "Duergar Hedge-Mage",
-        "Hoard-Smelter Dragon",
-        "Klauth's Will",
-        "Ori, Plate Stacker",
-        "Return to Nature",
-        "Summon: Yojimbo",
-        "The Eternal Wanderer",
-        "The Wandering Emperor",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "destroy-nonCreature",
-      "proposedNodeShape": {
-        "node": "destroy",
-        "target": {
-          "mode": "target",
-          "of": "permanent",
-          "types": [
-            "Artifact"
-          ]
-        }
-      },
-      "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
-    },
-    {
-      "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "Explore",
-        "Forge Anew",
-        "Leonardo, Sewer Samurai",
-        "Mystic Forge",
-        "Rhythm of the Wild",
-        "Rishkar's Expertise",
-        "Sigarda's Aid",
-        "Strength-Testing Hammer",
-        "Strionic Resonator",
-        "The Wandering Emperor",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "rules-effects",
-      "proposedNodeShape": {
-        "rule": "<id>",
-        "static": "ruleChange"
-      },
-      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
     },
     {
       "cardsBlocked": [
@@ -581,23 +402,25 @@
     },
     {
       "cardsBlocked": [
-        "Arena of Glory",
-        "Component Pouch",
-        "Crucible of the Spirit Dragon",
-        "Dragon's Hoard",
-        "Duergar Mine-Captain",
-        "Earthquake Dragon",
-        "Glóin, Dwarf Emissary",
-        "Magda, Brazen Outlaw",
-        "Underdark Rift",
-        "Vexing Puzzlebox"
+        "Cadric, Soul Kindler",
+        "Explore",
+        "Forge Anew",
+        "Leonardo, Sewer Samurai",
+        "Mystic Forge",
+        "Rhythm of the Wild",
+        "Rishkar's Expertise",
+        "Sigarda's Aid",
+        "Strionic Resonator",
+        "The Wandering Emperor",
+        "Wyll's Reversal"
       ],
       "cardsUnblocked": [],
-      "id": "activated-cost-kinds",
+      "id": "rules-effects",
       "proposedNodeShape": {
-        "cost": "exert|exile|sacrificeOther|removeCounters"
+        "rule": "<id>",
+        "static": "ruleChange"
       },
-      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
+      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
     },
     {
       "cardsBlocked": [
@@ -620,6 +443,78 @@
         "static": "modifyCost"
       },
       "title": "cost reductions, taxes and alternative equip costs"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash",
+        "Bilbo's Ring",
+        "Buster Sword",
+        "Explore",
+        "Feat of Resistance",
+        "Path to Exile",
+        "Rishkar's Expertise",
+        "Sword of Fire and Ice",
+        "The Eternal Wanderer",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "multi-effect",
+      "proposedNodeShape": {
+        "abilityKinds": {
+          "spell": {
+            "implementedEffects": 2
+          },
+          "triggered": {
+            "implementedEffects": 2
+          }
+        }
+      },
+      "title": "two or more effects in one spell or trigger"
+    },
+    {
+      "cardsBlocked": [
+        "Arena of Glory",
+        "Component Pouch",
+        "Crucible of the Spirit Dragon",
+        "Dragon's Hoard",
+        "Duergar Mine-Captain",
+        "Glóin, Dwarf Emissary",
+        "Magda, Brazen Outlaw",
+        "Underdark Rift",
+        "Vexing Puzzlebox"
+      ],
+      "cardsUnblocked": [],
+      "id": "activated-cost-kinds",
+      "proposedNodeShape": {
+        "cost": "exert|exile|sacrificeOther|removeCounters"
+      },
+      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash",
+        "Druid of Purification",
+        "Klauth's Will",
+        "Ori, Plate Stacker",
+        "Return to Nature",
+        "Summon: Yojimbo",
+        "The Eternal Wanderer",
+        "The Wandering Emperor",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "destroy-nonCreature",
+      "proposedNodeShape": {
+        "node": "destroy",
+        "target": {
+          "mode": "target",
+          "of": "permanent",
+          "types": [
+            "Artifact"
+          ]
+        }
+      },
+      "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
     },
     {
       "cardsBlocked": [
@@ -668,26 +563,6 @@
     },
     {
       "cardsBlocked": [
-        "Barbarian Class",
-        "Chaos Dragon",
-        "Component Pouch",
-        "Strength-Testing Hammer",
-        "Sword of Hours",
-        "Underdark Rift",
-        "Vexing Puzzlebox",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "dice",
-      "proposedNodeShape": {
-        "node": "rollDie",
-        "results": [],
-        "sides": 20
-      },
-      "title": "die rolls and result tables"
-    },
-    {
-      "cardsBlocked": [
         "Chaos Dragon",
         "Dwarven Vigilantes",
         "Dáin, Lord of the Iron Hills",
@@ -703,6 +578,25 @@
         "static": "attackTax|mustAttack|mustBlock"
       },
       "title": "attack taxes, must-attack, blocking restrictions"
+    },
+    {
+      "cardsBlocked": [
+        "Barbarian Class",
+        "Chaos Dragon",
+        "Component Pouch",
+        "Sword of Hours",
+        "Underdark Rift",
+        "Vexing Puzzlebox",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "dice",
+      "proposedNodeShape": {
+        "node": "rollDie",
+        "results": [],
+        "sides": 20
+      },
+      "title": "die rolls and result tables"
     },
     {
       "cardsBlocked": [
@@ -751,6 +645,28 @@
     },
     {
       "cardsBlocked": [
+        "Auron, Venerated Guardian",
+        "Cadric, Soul Kindler",
+        "Koll, the Forgemaster",
+        "Oathkeeper, Takeno's Daisho",
+        "Ossification",
+        "The Eternal Wanderer",
+        "Underdark Rift"
+      ],
+      "cardsUnblocked": [],
+      "id": "zone-return",
+      "proposedNodeShape": {
+        "node": "moveZone",
+        "target": {
+          "of": "card",
+          "zone": "graveyard"
+        },
+        "until": "<event>"
+      },
+      "title": "return, flicker or exile-until across zones"
+    },
+    {
+      "cardsBlocked": [
         "Inventors' Fair",
         "Magda, Brazen Outlaw",
         "Path to Exile",
@@ -767,6 +683,28 @@
         "shuffle": true
       },
       "title": "search a library"
+    },
+    {
+      "cardsBlocked": [
+        "Brave the Elements",
+        "Dawn's Truce",
+        "Feat of Resistance",
+        "Tyvar's Stand",
+        "Umezawa's Jitte",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [],
+      "id": "spell-continuous",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword|pump"
+          }
+        ],
+        "kind": "spell"
+      },
+      "title": "spell effects that grant keywords or pump until end of turn"
     },
     {
       "cardsBlocked": [
@@ -865,25 +803,6 @@
     },
     {
       "cardsBlocked": [
-        "Chain Reaction",
-        "Klauth's Will",
-        "Magmaquake",
-        "Rile"
-      ],
-      "cardsUnblocked": [],
-      "id": "damage-targets",
-      "proposedNodeShape": {
-        "node": "damage",
-        "target": {
-          "mode": "each|target",
-          "state": [],
-          "stats": []
-        }
-      },
-      "title": "damage to filtered targets or groups"
-    },
-    {
-      "cardsBlocked": [
         "Cathedral of Serra",
         "Dáin Ironfoot",
         "Iron Hills Blacksmith",
@@ -896,21 +815,6 @@
         "static": "grantAbility"
       },
       "title": "granting a quoted ability"
-    },
-    {
-      "cardsBlocked": [
-        "Call to Glory",
-        "Hammers of Moradin",
-        "Imperial Subduer",
-        "Kitsune Dawnblade"
-      ],
-      "cardsUnblocked": [],
-      "id": "tap-untap",
-      "proposedNodeShape": {
-        "node": "tap|untap",
-        "target": "<selector>"
-      },
-      "title": "tap or untap as an effect (tap target creature, untap all creatures you control)"
     },
     {
       "cardsBlocked": [
@@ -964,6 +868,24 @@
     },
     {
       "cardsBlocked": [
+        "Chain Reaction",
+        "Klauth's Will",
+        "Magmaquake"
+      ],
+      "cardsUnblocked": [],
+      "id": "damage-targets",
+      "proposedNodeShape": {
+        "node": "damage",
+        "target": {
+          "mode": "each|target",
+          "state": [],
+          "stats": []
+        }
+      },
+      "title": "damage to filtered targets or groups"
+    },
+    {
+      "cardsBlocked": [
         "Banishing Slash",
         "Dawn's Truce",
         "Oathkeeper, Takeno's Daisho"
@@ -978,19 +900,17 @@
     },
     {
       "cardsBlocked": [
-        "Crown of Gondor",
-        "Duergar Hedge-Mage",
-        "Koll, the Forgemaster"
+        "Hammers of Moradin",
+        "Imperial Subduer",
+        "Kitsune Dawnblade"
       ],
       "cardsUnblocked": [],
-      "id": "intervening-if",
+      "id": "tap-untap",
       "proposedNodeShape": {
-        "interveningIf": {
-          "atLeast": 3,
-          "condition": "controls"
-        }
+        "node": "tap|untap",
+        "target": "<selector>"
       },
-      "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
+      "title": "tap or untap as an effect (tap target creature, untap all creatures you control)"
     },
     {
       "cardsBlocked": [
@@ -1009,6 +929,21 @@
         }
       },
       "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
+    },
+    {
+      "cardsBlocked": [
+        "Crown of Gondor",
+        "Koll, the Forgemaster"
+      ],
+      "cardsUnblocked": [],
+      "id": "intervening-if",
+      "proposedNodeShape": {
+        "interveningIf": {
+          "atLeast": 3,
+          "condition": "controls"
+        }
+      },
+      "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
     },
     {
       "cardsBlocked": [
@@ -1274,7 +1209,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.46",
+  "engineVersion": "0.3.51",
   "groups": [
     {
       "capabilities": [
@@ -1361,11 +1296,10 @@
       ],
       "cards": [
         "Sensei Golden-Tail",
-        "The Lonely Mountain",
         "Underdark Rift"
       ],
       "class": "compiler-only",
-      "count": 3,
+      "count": 2,
       "phrase": "activate only as a sorcery."
     },
     {
@@ -1401,20 +1335,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "all creatures your opponents control able to block that creature this turn do so."
-    },
-    {
-      "capabilities": [
-        "additional-cost"
-      ],
-      "cards": [
-        "Big Score",
-        "Seize the Spoils",
-        "Thrill of Possibility",
-        "Tormenting Voice"
-      ],
-      "class": "engine-gap",
-      "count": 4,
-      "phrase": "as an additional cost to cast this spell, discard a card."
     },
     {
       "capabilities": [
@@ -1658,17 +1578,6 @@
     },
     {
       "capabilities": [
-        "multi-effect"
-      ],
-      "cards": [
-        "Imperial Oath"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "create N N/N white samurai creature tokens with vigilance."
-    },
-    {
-      "capabilities": [
         "token-activated-or-spell",
         "variable-amounts"
       ],
@@ -1734,17 +1643,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "creatures that share a creature type with equipped creature get +N/+N."
-    },
-    {
-      "capabilities": [
-        "spell-continuous"
-      ],
-      "cards": [
-        "Flawless Maneuver"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures you control gain indestructible until end of turn."
     },
     {
       "capabilities": [
@@ -1818,29 +1716,7 @@
       ],
       "class": "engine-gap",
       "count": 1,
-      "phrase": "destroy target artifact."
-    },
-    {
-      "capabilities": [
-        "destroy-nonCreature"
-      ],
-      "cards": [
-        "Return to Nature"
-      ],
-      "class": "engine-gap",
-      "count": 1,
       "phrase": "destroy target enchantment."
-    },
-    {
-      "capabilities": [
-        "destroy-nonCreature"
-      ],
-      "cards": [
-        "Beast Within"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "destroy target permanent."
     },
     {
       "capabilities": [
@@ -1852,30 +1728,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "destroy up to one target artifact, enchantment, or tapped creature."
-    },
-    {
-      "capabilities": [
-        "multi-effect",
-        "token-activated-or-spell"
-      ],
-      "cards": [
-        "Big Score"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "draw N cards and create N treasure tokens."
-    },
-    {
-      "capabilities": [
-        "multi-effect",
-        "token-activated-or-spell"
-      ],
-      "cards": [
-        "Seize the Spoils"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "draw N cards and create a treasure token."
     },
     {
       "capabilities": [
@@ -2031,17 +1883,6 @@
     },
     {
       "capabilities": [
-        "zone-return"
-      ],
-      "cards": [
-        "Eerie Interlude"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "exile any number of target creatures you control."
-    },
-    {
-      "capabilities": [
         "destroy-nonCreature"
       ],
       "cards": [
@@ -2050,17 +1891,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "exile target card from a graveyard."
-    },
-    {
-      "capabilities": [
-        "zone-return"
-      ],
-      "cards": [
-        "Cloudshift"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "exile target creature you control, then return that card to the battlefield under your control."
     },
     {
       "capabilities": [
@@ -2183,18 +2013,6 @@
     },
     {
       "capabilities": [
-        "multi-effect",
-        "spell-continuous"
-      ],
-      "cards": [
-        "Blacksmith's Skill"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if it's an artifact creature, it gets +N/+N until end of turn."
-    },
-    {
-      "capabilities": [
         "attack-restrictions",
         "dice"
       ],
@@ -2288,18 +2106,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "if you do, create a token that's a copy of it."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
-        "scry-draw-discard"
-      ],
-      "cards": [
-        "Mask of Memory"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you do, discard a card."
     },
     {
       "capabilities": [
@@ -2412,18 +2218,6 @@
     },
     {
       "capabilities": [
-        "multi-effect",
-        "token-activated-or-spell"
-      ],
-      "cards": [
-        "Beast Within"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "its controller creates a N/N green beast creature token."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "multi-effect",
         "search-library"
@@ -2519,6 +2313,17 @@
     },
     {
       "capabilities": [
+        "token-activated-or-spell"
+      ],
+      "cards": [
+        "The Lonely Mountain"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "no residue: compiler unsupported (Slot)"
+    },
+    {
+      "capabilities": [
         "keywords-new",
         "static-subtype-or-filter"
       ],
@@ -2574,17 +2379,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "overload {M}."
-    },
-    {
-      "capabilities": [
-        "spell-continuous"
-      ],
-      "cards": [
-        "Heroic Intervention"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "permanents you control gain hexproof and indestructible until end of turn."
     },
     {
       "capabilities": [
@@ -2679,17 +2473,6 @@
     },
     {
       "capabilities": [
-        "zone-return"
-      ],
-      "cards": [
-        "Eerie Interlude"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "return those cards to the battlefield under their owner's control at the beginning of the next end step."
-    },
-    {
-      "capabilities": [
         "library-top",
         "variable-amounts"
       ],
@@ -2772,31 +2555,6 @@
     },
     {
       "capabilities": [
-        "multi-effect",
-        "spell-continuous"
-      ],
-      "cards": [
-        "Call to Glory"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "samurai creatures you control get +N/+N until end of turn."
-    },
-    {
-      "capabilities": [
-        "multi-effect",
-        "scry-draw-discard"
-      ],
-      "cards": [
-        "Imperial Oath",
-        "Loran's Escape"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "scry N."
-    },
-    {
-      "capabilities": [
         "destroy-nonCreature",
         "modal",
         "variable-amounts"
@@ -2862,17 +2620,6 @@
         "spell-continuous"
       ],
       "cards": [
-        "Loran's Escape"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "target artifact or creature gains hexproof and indestructible until end of turn."
-    },
-    {
-      "capabilities": [
-        "spell-continuous"
-      ],
-      "cards": [
         "Umezawa's Jitte"
       ],
       "class": "engine-gap",
@@ -2893,17 +2640,6 @@
     },
     {
       "capabilities": [
-        "spell-continuous"
-      ],
-      "cards": [
-        "Blacksmith's Skill"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "target permanent gains hexproof and indestructible until end of turn."
-    },
-    {
-      "capabilities": [
         "effect-type-change",
         "previous-target-ref"
       ],
@@ -2913,30 +2649,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "that creature gains bushido N and becomes a samurai in addition to its other creature types."
-    },
-    {
-      "capabilities": [
-        "multi-effect",
-        "spell-continuous"
-      ],
-      "cards": [
-        "Rile"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "that creature gains trample until end of turn."
-    },
-    {
-      "capabilities": [
-        "dice",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Strength-Testing Hammer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "that creature gets +x/+N until end of turn, where x is the result."
     },
     {
       "capabilities": [
@@ -2971,18 +2683,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "then copy it."
-    },
-    {
-      "capabilities": [
-        "dice",
-        "rules-effects"
-      ],
-      "cards": [
-        "Strength-Testing Hammer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card."
     },
     {
       "capabilities": [
@@ -3054,17 +2754,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "those players put those cards onto the battlefield tapped, then shuffle."
-    },
-    {
-      "capabilities": [
-        "tap-untap"
-      ],
-      "cards": [
-        "Call to Glory"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "untap all creatures you control."
     },
     {
       "capabilities": [
@@ -3225,46 +2914,6 @@
     },
     {
       "capabilities": [
-        "trigger-targets",
-        "zone-return"
-      ],
-      "cards": [
-        "Banishing Light"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, exile target nonland permanent an opponent controls until ~ leaves the battlefield."
-    },
-    {
-      "capabilities": [
-        "destroy-nonCreature",
-        "intervening-if",
-        "may-and-if-you-do",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Duergar Hedge-Mage"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, if you control N or more mountains, you may destroy target artifact."
-    },
-    {
-      "capabilities": [
-        "destroy-nonCreature",
-        "intervening-if",
-        "may-and-if-you-do",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Duergar Hedge-Mage"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, if you control N or more plains, you may destroy target enchantment."
-    },
-    {
-      "capabilities": [
         "library-top"
       ],
       "cards": [
@@ -3273,30 +2922,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "when ~ enters, look at the top N cards of your library."
-    },
-    {
-      "capabilities": [
-        "trigger-targets",
-        "zone-return"
-      ],
-      "cards": [
-        "Gruul Turf"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, return a land you control to its owner's hand."
-    },
-    {
-      "capabilities": [
-        "trigger-targets",
-        "zone-return"
-      ],
-      "cards": [
-        "Forge Anew"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, return target equipment card from your graveyard to the battlefield."
     },
     {
       "capabilities": [
@@ -3485,18 +3110,6 @@
     },
     {
       "capabilities": [
-        "destroy-nonCreature",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Argentum Armor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature attacks, destroy target permanent."
-    },
-    {
-      "capabilities": [
         "trigger-counters",
         "trigger-targets"
       ],
@@ -3506,18 +3119,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever equipped creature attacks, put a +N/+N counter on it."
-    },
-    {
-      "capabilities": [
-        "dice",
-        "trigger-events"
-      ],
-      "cards": [
-        "Strength-Testing Hammer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature attacks, roll a N-sided die."
     },
     {
       "capabilities": [
@@ -3788,19 +3389,6 @@
     },
     {
       "capabilities": [
-        "trigger-targets",
-        "trigger-watcher-filters",
-        "zone-return"
-      ],
-      "cards": [
-        "Ironsoul Enforcer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "scry-draw-discard",
         "trigger-watcher-filters"
@@ -4037,18 +3625,6 @@
     },
     {
       "capabilities": [
-        "activated-cost-kinds",
-        "zone-return"
-      ],
-      "cards": [
-        "Earthquake Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, sacrifice a land: return this card from your graveyard to your hand."
-    },
-    {
-      "capabilities": [
         "activated-cost-kinds"
       ],
       "cards": [
@@ -4083,30 +3659,6 @@
     },
     {
       "capabilities": [
-        "activated-other-effects",
-        "zone-return"
-      ],
-      "cards": [
-        "Buried Ruin"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}, sacrifice ~: return target artifact card from your graveyard to your hand."
-    },
-    {
-      "capabilities": [
-        "activated-other-effects",
-        "zone-return"
-      ],
-      "cards": [
-        "Haven of the Spirit Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}, sacrifice ~: return target dragon creature card or ugin planeswalker card from your graveyard to your hand."
-    },
-    {
-      "capabilities": [
         "search-library"
       ],
       "cards": [
@@ -4137,17 +3689,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{M}, {T}: copy target triggered ability you control."
-    },
-    {
-      "capabilities": [
-        "token-activated-or-spell"
-      ],
-      "cards": [
-        "The Lonely Mountain"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}: create a N/N red dwarf creature token."
     },
     {
       "capabilities": [
@@ -4215,29 +3756,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{M}, {T}: you may play the exiled card without paying its mana cost if creatures you control have total power N or greater."
-    },
-    {
-      "capabilities": [
-        "token-activated-or-spell"
-      ],
-      "cards": [
-        "Dawn of Hope"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}: create a N/N white soldier creature token with lifelink."
-    },
-    {
-      "capabilities": [
-        "activated-other-effects",
-        "destroy-nonCreature"
-      ],
-      "cards": [
-        "Hoard-Smelter Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}: destroy target artifact."
     },
     {
       "capabilities": [
@@ -4367,17 +3885,6 @@
     },
     {
       "capabilities": [
-        "damage-targets"
-      ],
-      "cards": [
-        "Rile"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "~ deals N damage to target creature you control."
-    },
-    {
-      "capabilities": [
         "damage-targets",
         "variable-amounts"
       ],
@@ -4423,17 +3930,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "~ gets +N/+N for each artifact you control."
-    },
-    {
-      "capabilities": [
-        "variable-amounts"
-      ],
-      "cards": [
-        "Hoard-Smelter Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "~ gets +x/+N until end of turn, where x is that artifact's mana value."
     },
     {
       "capabilities": [
@@ -4497,18 +3993,8 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Cloudshift",
-      "gap": "zone-return"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Eerie Interlude",
-      "gap": "zone-return"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Heroic Intervention",
-      "gap": "spell-continuous"
+      "card": "Flawless Maneuver",
+      "gap": "additional-cost"
     },
     {
       "alsoNeedsCompilerWork": false,
@@ -4531,19 +4017,9 @@
       "gap": "activated-other-effects"
     },
     {
-      "alsoNeedsCompilerWork": true,
+      "alsoNeedsCompilerWork": false,
       "card": "The Lonely Mountain",
       "gap": "token-activated-or-spell"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Thrill of Possibility",
-      "gap": "additional-cost"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Tormenting Voice",
-      "gap": "additional-cost"
     }
   ]
 }

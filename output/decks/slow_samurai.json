@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.46",
-  "dsl": "0.30",
+  "engine": "0.3.51",
+  "dsl": "0.35",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -361,9 +361,7 @@
     {
       "name": "Ironsoul Enforcer",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever this creature or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Leonardo, Sewer Samurai",
@@ -444,16 +442,12 @@
     {
       "name": "Imperial Oath",
       "count": 1,
-      "status": "residue",
-      "blocker": "Create three 2/2 white Samurai creature tokens with vigilance.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Call to Glory",
       "count": 1,
-      "status": "residue",
-      "blocker": "Untap all creatures you control.",
-      "refusal": null
+      "status": "supported"
     }
   ],
   "cards": [
@@ -1894,6 +1888,62 @@
       ]
     },
     {
+      "id": "ironsoul_enforcer",
+      "oracleId": "a613b00e-d6e8-4470-a7dc-5eab5e48dce0",
+      "name": "Ironsoul Enforcer",
+      "manaCost": "{4}{W}",
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Whenever this creature or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "anyOf": [
+                {
+                  "self": true
+                },
+                {
+                  "of": "permanent",
+                  "controller": "you",
+                  "commander": true
+                }
+              ]
+            },
+            "alone": true
+          },
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "battlefield",
+              "target": {
+                "of": "card",
+                "mode": "target",
+                "controller": "you",
+                "zone": "graveyard",
+                "types": [
+                  "Artifact"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "norika_yamazaki_the_poet",
       "oracleId": "6f143c8f-cb5c-4abc-a01b-b6813f5a524c",
       "name": "Norika Yamazaki, the Poet",
@@ -2091,6 +2141,101 @@
           ]
         }
       ]
+    },
+    {
+      "id": "imperial_oath",
+      "oracleId": "4a4a061d-bc4e-49da-8d20-90fcb571b025",
+      "name": "Imperial Oath",
+      "manaCost": "{5}{W}",
+      "types": [
+        "Sorcery"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Create three 2/2 white Samurai creature tokens with vigilance. Scry 3.",
+      "spell": {
+        "targets": "none",
+        "effects": [
+          {
+            "node": "createToken",
+            "name": "Samurai",
+            "power": 2,
+            "toughness": 2,
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              "Samurai"
+            ],
+            "colors": [
+              "W"
+            ],
+            "keywords": [
+              "vigilance"
+            ],
+            "count": 3,
+            "target": {
+              "controller": "you",
+              "of": "player"
+            }
+          },
+          {
+            "node": "scry",
+            "target": {
+              "controller": "you",
+              "of": "player"
+            },
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "call_to_glory",
+      "oracleId": "b01d24d5-79d0-401f-99f5-da036628dd39",
+      "name": "Call to Glory",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Untap all creatures you control. Samurai creatures you control get +1/+1 until end of turn.",
+      "spell": {
+        "targets": "none",
+        "effects": [
+          {
+            "node": "untap",
+            "target": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ],
+              "mode": "each"
+            }
+          },
+          {
+            "node": "pump",
+            "power": 1,
+            "toughness": 1,
+            "duration": "untilEndOfTurn",
+            "target": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Samurai"
+              ],
+              "types": [
+                "Creature"
+              ],
+              "mode": "each"
+            }
+          }
+        ]
+      }
     }
   ]
 }

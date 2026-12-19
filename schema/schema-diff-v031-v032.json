@@ -1,0 +1,14 @@
+{
+  "oldVersion": "0.31",
+  "newVersion": "0.32",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/effectV06/properties/node/enum: \u002Bdiscard",
+    "property #/$defs/effectV06: \u002Btapped",
+    "property #/$defs/spellBody: \u002BadditionalCosts"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

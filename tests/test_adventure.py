@@ -112,8 +112,8 @@ def test_other_multi_face_layouts_stay_rejected():
 
 @pytest.mark.parametrize("text", [
     "Target creature gains hexproof.",       # "... until end of turn" is read since engine 0.3.35 (P065)
-    "Target creature you control gains hexproof until end of turn.",
-    "Target artifact or creature gains hexproof until end of turn.",
+    "Target creature you control gains hexproof for a while.",
+    "Target artifact or creature gains hexproof for a while.",
     "Target artifact, creature, or enchantment you control gains hexproof until end of turn.",
     "Target artifact or creature you control gains hexproof.",
     "Target artifact or creature you control gains protection from red until end of turn.",

@@ -352,6 +352,8 @@ def parse_head(head: str, man: dict, dsl: str) -> tuple[dict, dict] | Refused | 
             source, ctx = {"self": True}, {"self": True, "it": "self"}
         elif _HOST.fullmatch(subj):
             source, ctx = {"of": "permanent", "relation": "host"}, {"self": False, "it": None}
+        elif (anyof := batch6.trigger_source_anyof(subj, man, dsl)) is not None:   # 0.35: "this creature or a commander you control"
+            source, ctx = anyof, {"self": False, "it": "triggerObject"}
         elif (soa := batch5.self_or_another(subj, man, dsl)) is not None:
             if isinstance(soa, Refused):               # 0.30: the card itself counts only if it is that noun
                 return soa
@@ -387,7 +389,7 @@ def parse_head(head: str, man: dict, dsl: str) -> tuple[dict, dict] | Refused | 
             return refusal
         if battle and "Battle" in man.get("cardTypes", []):
             return Refused("trigger_recipient_battle", "the manifest knows battles: \"or battle\" needs a recipient for them")
-        if not source.get("self"):
+        if not source.get("self") and "anyOf" not in source:      # 0.35: the anyOf source is its own manifest entry
             refusal = _watcher_gate(source, evs, man, dsl)
             if refusal is not None:
                 return refusal
@@ -421,6 +423,8 @@ def parse_condition(text: str, man: dict, dsl: str) -> dict | Refused | None:
         m = re.fullmatch(rf"you control (?P<n>{_N}) or more (?P<np>.+)", text)
         if m:
             parsed = cost_modifiers.parse_permanents(m.group("np"), man, plural=True)
+            if parsed is None and m.group("np") == "Plains" and _since_ok(dsl, "0.35"):
+                parsed = ({"of": "permanent", "subtypes": ["Plains"]}, False)   # 0.35: the plural of Plains is Plains
             n = _num(m.group("n"))
             cond = None if parsed is None or parsed[1] or n is None else \
                 {"condition": "controls", "selector": parsed[0], "atLeast": n}
@@ -671,12 +675,19 @@ def build_trigger(sentence: str, man: dict, dsl: str) -> dict | Refused | None:
                 continue
             rest = m.group("body")
         eff = parse_effect(rest, ctx, man, dsl)
+        effs: list | None = None if eff is None or isinstance(eff, Refused) else [eff]
         if eff is None:
+            many = batch6.trigger_effects(rest, ctx, man, dsl)      # 0.35: destroy, zone returns, clauses in a row
+            if isinstance(many, Refused):
+                refusal = refusal or many
+                continue
+            effs = many
+        if effs is None and not isinstance(eff, Refused):
             continue
         if isinstance(eff, Refused):
             refusal = refusal or eff
             continue
-        ability: dict = {"kind": "triggered", "trigger": trigger, "effects": [eff]}
+        ability: dict = {"kind": "triggered", "trigger": trigger, "effects": effs}
         if cond is not None:
             ability["interveningIf"] = cond
         bad = _constraint_refusal(ability, man)
@@ -735,4 +746,4 @@ def read(sentence: str, dsl: str) -> tuple[str, dict] | None:
     return None
 
 
-from . import batch5  # noqa: E402  (batch 5 hooks into the trigger reader above; it imports this module back)
+from . import batch5, batch6  # noqa: E402  (batch 5 hooks into the trigger reader above; it imports this module back)

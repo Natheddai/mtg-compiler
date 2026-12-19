@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.46",
-  "dsl": "0.30",
+  "engine": "0.3.51",
+  "dsl": "0.35",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -27,9 +27,7 @@
     {
       "name": "Argentum Armor",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature attacks, destroy target permanent.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Authority of the Consuls",
@@ -39,9 +37,7 @@
     {
       "name": "Banishing Light",
       "count": 1,
-      "status": "residue",
-      "blocker": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Basilisk Collar",
@@ -63,9 +59,7 @@
     {
       "name": "Blacksmith's Skill",
       "count": 1,
-      "status": "residue",
-      "blocker": "Target permanent gains hexproof and indestructible until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Brave the Elements",
@@ -82,9 +76,7 @@
     {
       "name": "Buried Ruin",
       "count": 1,
-      "status": "residue",
-      "blocker": "{2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Buster Sword",
@@ -106,9 +98,7 @@
     {
       "name": "Cloudshift",
       "count": 1,
-      "status": "residue",
-      "blocker": "Exile target creature you control, then return that card to the battlefield under your control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Commander's Plate",
@@ -133,9 +123,7 @@
     {
       "name": "Eerie Interlude",
       "count": 1,
-      "status": "residue",
-      "blocker": "Exile any number of target creatures you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Ethereal Armor",
@@ -165,7 +153,7 @@
       "name": "Forge Anew",
       "count": 1,
       "status": "residue",
-      "blocker": "When this enchantment enters, return target Equipment card from your graveyard to the battlefield.",
+      "blocker": "During your turn, you may activate equip abilities any time you could cast an instant.",
       "refusal": null
     },
     {
@@ -267,9 +255,7 @@
     {
       "name": "Loran's Escape",
       "count": 1,
-      "status": "residue",
-      "blocker": "Target artifact or creature gains hexproof and indestructible until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Loxodon Warhammer",
@@ -279,9 +265,7 @@
     {
       "name": "Mask of Memory",
       "count": 1,
-      "status": "residue",
-      "blocker": "If you do, discard a card.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Mirror Shield",
@@ -534,6 +518,61 @@
       ]
     },
     {
+      "id": "argentum_armor",
+      "oracleId": "d0a1f39b-cda4-4925-83f8-2161f575edfb",
+      "name": "Argentum Armor",
+      "manaCost": "{6}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +6/+6.\nWhenever equipped creature attacks, destroy target permanent.\nEquip {6}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 6,
+          "toughness": 6
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            }
+          },
+          "effects": [
+            {
+              "node": "destroy",
+              "target": {
+                "mode": "target",
+                "of": "permanent"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{6}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "authority_of_the_consuls",
       "oracleId": "55f3c721-e13a-406e-bc8e-d6cdc91ac477",
       "name": "Authority of the Consuls",
@@ -584,6 +623,45 @@
                 "of": "player"
               },
               "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banishing_light",
+      "oracleId": "f28b21a6-f7ce-437a-8c5b-0423cb55cefb",
+      "name": "Banishing Light",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "until": "sourceLeaves",
+              "target": {
+                "of": "permanent",
+                "controller": "opponent",
+                "notTypes": [
+                  "Land"
+                ],
+                "mode": "target"
+              }
             }
           ]
         }
@@ -708,6 +786,57 @@
       ]
     },
     {
+      "id": "blacksmith_s_skill",
+      "oracleId": "5c5b308c-07d5-422a-8b45-b8b19cb967ca",
+      "name": "Blacksmith's Skill",
+      "manaCost": "{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Target permanent gains hexproof and indestructible until end of turn. If it's an artifact creature, it gets +2/+2 until end of turn.",
+      "spell": {
+        "targets": "targetPermanent",
+        "effects": [
+          {
+            "node": "grantKeyword",
+            "duration": "untilEndOfTurn",
+            "target": {
+              "of": "permanent",
+              "mode": "target"
+            },
+            "keywords": [
+              "hexproof",
+              "indestructible"
+            ]
+          },
+          {
+            "node": "pump",
+            "power": 2,
+            "toughness": 2,
+            "duration": "untilEndOfTurn",
+            "target": {
+              "of": "permanent",
+              "mode": "target"
+            },
+            "if": {
+              "condition": "is",
+              "of": "target",
+              "selector": {
+                "of": "permanent",
+                "types": [
+                  "Artifact",
+                  "Creature"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "brotherhood_regalia",
       "oracleId": "d169738e-af0b-4488-a399-3aa1d1933aa1",
       "name": "Brotherhood Regalia",
@@ -776,6 +905,69 @@
             {
               "cost": "mana",
               "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buried_ruin",
+      "oracleId": "3644f316-f9a3-46c9-9b1e-747f86cf4ead",
+      "name": "Buried Ruin",
+      "types": [
+        "Land"
+      ],
+      "text": "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "C",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            },
+            {
+              "cost": "tap"
+            },
+            {
+              "cost": "sacrifice",
+              "selector": {
+                "self": true
+              }
+            }
+          ],
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "hand",
+              "target": {
+                "of": "card",
+                "mode": "target",
+                "controller": "you",
+                "zone": "graveyard",
+                "types": [
+                  "Artifact"
+                ]
+              }
             }
           ]
         }
@@ -924,6 +1116,45 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cloudshift",
+      "oracleId": "6879f5ce-7a1b-4606-bad1-885779b0d456",
+      "name": "Cloudshift",
+      "manaCost": "{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Exile target creature you control, then return that card to the battlefield under your control.",
+      "spell": {
+        "targets": "targetCreatureYouControl",
+        "effects": [
+          {
+            "node": "moveZone",
+            "destination": "exile",
+            "target": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ],
+              "mode": "target"
+            }
+          },
+          {
+            "node": "moveZone",
+            "destination": "battlefield",
+            "under": "you",
+            "target": {
+              "of": "card",
+              "ref": "movedByPreviousEffect"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "commander_s_plate",
@@ -1102,6 +1333,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "eerie_interlude",
+      "oracleId": "0634091a-a74c-4cea-b6d1-7324a725554a",
+      "name": "Eerie Interlude",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Exile any number of target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.",
+      "spell": {
+        "targets": "targetCreatureYouControl",
+        "effects": [
+          {
+            "node": "moveZone",
+            "destination": "exile",
+            "target": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ],
+              "mode": "target",
+              "quantity": {
+                "kind": "upTo"
+              }
+            }
+          },
+          {
+            "node": "moveZone",
+            "destination": "battlefield",
+            "under": "owner",
+            "delayUntil": "endStep",
+            "target": {
+              "of": "card",
+              "ref": "movedByPreviousEffect"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "fireshrieker",
@@ -1687,6 +1961,48 @@
       ]
     },
     {
+      "id": "loran_s_escape",
+      "oracleId": "1a9048d6-f3fa-4f3b-9baa-35318177bc6e",
+      "name": "Loran's Escape",
+      "manaCost": "{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Target artifact or creature gains hexproof and indestructible until end of turn. Scry 1.",
+      "spell": {
+        "targets": "targetArtifactOrCreature",
+        "effects": [
+          {
+            "node": "grantKeyword",
+            "duration": "untilEndOfTurn",
+            "target": {
+              "of": "permanent",
+              "anyTypes": [
+                "Artifact",
+                "Creature"
+              ],
+              "mode": "target"
+            },
+            "keywords": [
+              "hexproof",
+              "indestructible"
+            ]
+          },
+          {
+            "node": "scry",
+            "target": {
+              "controller": "you",
+              "of": "player"
+            },
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
       "id": "loxodon_warhammer",
       "oracleId": "dba35ac5-7ad3-488a-a006-6b9a1d54eea5",
       "name": "Loxodon Warhammer",
@@ -1737,6 +2053,65 @@
             {
               "cost": "mana",
               "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mask_of_memory",
+      "oracleId": "d6b2c998-a226-426c-a40d-6e6007041bfe",
+      "name": "Mask of Memory",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Whenever equipped creature deals combat damage to a player, you may draw two cards. If you do, discard a card.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dealsDamage",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            },
+            "combat": true,
+            "recipient": {
+              "of": "player"
+            }
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 2,
+              "optional": true
+            },
+            {
+              "node": "discard",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1,
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{1}"
             }
           ]
         }
