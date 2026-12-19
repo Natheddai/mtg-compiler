@@ -590,6 +590,10 @@ NEGATIVE_CASES: dict[str, list[str]] = {
     "P104_trigger_effect_clauses": [
         "Whenever this creature attacks, draw a card.",
     ],
+    "P105_enters_tapped": [
+        "This land enters tapped unless you control two or more other lands.",
+        "This creature enters tapped and attacking.",
+    ],
 }
 
 

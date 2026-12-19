@@ -130,7 +130,7 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
                                   oracle_text, dsl)
     if stray:
         return None, stray
-    keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(oracle_text))
+    keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(oracle_text), dsl)
     card = build_card_dsl(norm, abilities, spell, modes, keywords)
     _printed_colors(card, scry, dsl, manifest)
     _expand_targets(card, manifest)
@@ -200,7 +200,7 @@ def _parse_half(face: dict, dsl: str):
     phrases += own_noun_phrases
     if missing and not phrases:
         phrases = [text]
-    keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(text))
+    keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(text), dsl)
     return abilities, spell, modes, keywords, phrases
 
 

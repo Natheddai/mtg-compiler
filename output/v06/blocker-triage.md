@@ -71,12 +71,12 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | aura | Auras (enchant, enchanted creature) | 0 | 3 | `{"keyword": "enchant", "kind": "keyword", "what": "<selector>"}` |
 | damage-targets | damage to filtered targets or groups | 0 | 3 | `{"node": "damage", "target": {"mode": "each\|target", "state": [], "stats": []}}` |
 | effect-condition | a condition on one effect of a resolving spell or ability ('then if you control ...', '... if it's a Samurai card') | 0 | 3 | `{"if": "<condition>", "node": "<effect>"}` |
+| planeswalker | Planeswalker card type and loyalty abilities (loyalty costs, one per turn at sorcery speed, damage to and attacks on planeswalkers) | 0 | 3 | `{"abilities": [{"costs": [{"amount": -2, "cost": "loyalty"}], "effects": ["<effect>"], "kind": "activated", "limit": "oncePerTurn", "timing": "sorcery"}], "loyalty": 3, "types": ["Planeswalker"]}` |
 | tap-untap | tap or untap as an effect (tap target creature, untap all creatures you control) | 0 | 3 | `{"node": "tap\|untap", "target": "<selector>"}` |
 | entry-other | entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy) | 0 | 2 | `{"replaces": {"affected": "<selector>", "event": "entersBattlefield"}, "unless": {"condition": "reveal\|opponents"}}` |
 | intervening-if | interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats) | 0 | 2 | `{"interveningIf": {"atLeast": 3, "condition": "controls"}}` |
 | mana-trigger | adding mana from a trigger | 0 | 2 | `{"effects": [{"node": "addMana"}], "kind": "triggered"}` |
 | once-per-turn-trigger | limit oncePerTurn on triggers | 0 | 2 | `{"kind": "triggered", "limit": "oncePerTurn"}` |
-| planeswalker | Planeswalker card type and loyalty abilities (loyalty costs, one per turn at sorcery speed, damage to and attacks on planeswalkers) | 0 | 2 | `{"abilities": [{"costs": [{"amount": -2, "cost": "loyalty"}], "effects": ["<effect>"], "kind": "activated", "limit": "oncePerTurn", "timing": "sorcery"}], "loyalty": 3, "types": ["Planeswalker"]}` |
 | previous-target-ref | a later effect on the object an earlier effect of the same ability targeted ('It gains ...', 'That creature ...') | 0 | 2 | `{"target": {"ref": "targetOfPreviousEffect"}}` |
 | replacement-damage-rules | damage prevention or modification with filters and rules-changing replacements | 0 | 2 | `{"instead": {"amount": 2, "mode": "plus"}, "replaces": {"event": "damage", "source": "<selector>"}}` |
 | sacrifice-players | a player other than the source's controller sacrifices (each player, that player, of their choice, all not chosen) | 0 | 2 | `{"chooser": "thatPlayer", "node": "sacrifice", "player": "<selector of players>", "target": "<selector>"}` |
@@ -112,6 +112,7 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | 2 | engine-gap | trigger-grant | that token gains haste. | Cadric, Soul Kindler; Helm of the Host |
 | 2 | engine-gap | once-per-turn-trigger | this ability triggers only once each turn. | Glóin, Dwarf Emissary; Kíli the Resourceful |
 | 2 | engine-gap | mana-restricted, trigger-grant | until end of turn, you don't lose this mana as steps and phases end. | Klauth, Unrivaled Ancient; Savage Ventmaw |
+| 2 | engine-gap | planeswalker | you gain N life. | The Wandering Emperor; Umezawa's Jitte |
 | 2 | engine-gap | rules-effects | you may choose new targets for the copy. | Strionic Resonator; Wyll's Reversal |
 | 1 | engine-gap | destroy-nonCreature, planeswalker | +N: exile up to one target artifact or creature. | The Eternal Wanderer |
 | 1 | engine-gap | planeswalker | +N: put a +N/+N counter on up to one target creature. | The Wandering Emperor |
@@ -195,7 +196,6 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | 1 | engine-gap | saga, variable-amounts | iv — create x treasure tokens, where x is the number of opponents who control a creature with power N or greater. | Summon: Yojimbo |
 | 1 | engine-gap | library-top, modal | khans — at the beginning of your upkeep, exile the top card of your library. | Outpost Siege |
 | 1 | engine-gap | multi-face | layout 'prepare' not implemented (multi-face card) | Lorehold Archivist // Restore Relic |
-| 1 | engine-gap | token-in-trigger, trigger-events | magecraft — whenever you cast or copy an instant or sorcery spell, create a treasure token. | Storm-Kiln Artist |
 | 1 | engine-gap | cost-modifiers, static-conditional | metalcraft — equipment you control have equip {M} as long as you control N or more artifacts. | Puresteel Paladin |
 | 1 | engine-gap | keywords-new | myriad. | Hammers of Moradin |
 | 1 | engine-gap | attack-restrictions, planeswalker | no more than one creature can attack ~ each combat. | The Eternal Wanderer |
@@ -223,7 +223,6 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | 1 | engine-gap | additional-cost | sneak {M}. | Leonardo, Sewer Samurai |
 | 1 | engine-gap | mana-restricted | spend this mana only to cast dragon spells or activate abilities of dragons. | Crucible of the Spirit Dragon |
 | 1 | engine-gap | mana-restricted | spend this mana only to cast spells. | Klauth, Unrivaled Ancient |
-| 1 | engine-gap | spell-continuous | target creature gets -N/-N until end of turn. | Umezawa's Jitte |
 | 1 | engine-gap | spell-continuous, variable-amounts | target creature you control gets +x/+x and gains hexproof and indestructible until end of turn. | Tyvar's Stand |
 | 1 | engine-gap | effect-type-change, previous-target-ref | that creature gains bushido N and becomes a samurai in addition to its other creature types. | Sensei Golden-Tail |
 | 1 | engine-gap | rules-effects | the "legend rule" doesn't apply to tokens you control. | Cadric, Soul Kindler |
@@ -274,6 +273,7 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | 1 | engine-gap | token-in-trigger, trigger-events | whenever you cast a historic spell, create a treasure token. | Glóin, Dwarf Emissary |
 | 1 | engine-gap | choose-on-entry, trigger-events | whenever you cast a spell of the chosen type, draw a card. | Chronicle of Victory |
 | 1 | engine-gap | choose-on-entry, trigger-counters, trigger-events | whenever you cast a spell of the chosen type, put a charge counter on ~. | Door of Destinies |
+| 1 | engine-gap | token-in-trigger, trigger-events | whenever you cast or copy an instant or sorcery spell, create a treasure token. | Storm-Kiln Artist |
 | 1 | engine-gap | may-and-if-you-do, trigger-events | whenever you gain life, you may pay {M}. | Dawn of Hope |
 | 1 | engine-gap | dice, trigger-events | whenever you roll one or more dice, put a number of charge counters on ~ equal to the result. | Vexing Puzzlebox |
 | 1 | engine-gap | class-levels, keywords-new, trigger-events, trigger-grant | whenever you roll one or more dice, target creature you control gets +N/+N and gains menace until end of turn. | Barbarian Class |
@@ -291,7 +291,6 @@ Unblocked = the card's only engine gap (it may still need compiler work).
 | 1 | engine-gap | granted-abilities, static-subtype-or-filter | white legendary creatures you control have "bands with other legendary creatures.". | Cathedral of Serra |
 | 1 | engine-gap | spell-continuous | you and permanents you control gain hexproof until end of turn. | Dawn's Truce |
 | 1 | engine-gap | variable-amounts | you gain N life for each permanent destroyed this way. | Ori, Plate Stacker |
-| 1 | engine-gap | planeswalker | you gain N life. | The Wandering Emperor |
 | 1 | engine-gap | cost-modifiers, multi-effect, rules-effects | you may cast a spell with mana value N or less from your hand without paying its mana cost. | Rishkar's Expertise |
 | 1 | engine-gap | library-top, rules-effects | you may cast artifact spells and colorless spells from the top of your library. | Mystic Forge |
 | 1 | engine-gap | rules-effects | you may cast aura and equipment spells as though they had flash. | Sigarda's Aid |

@@ -66,6 +66,10 @@ def build_card_dsl(
         raise ValueError("more than one self cost modifier: parse_sentences keeps at most one")
     if own:
         card["costModifier"] = own[0]
+    # P105's marker ("~ enters tapped.", card batch 7) is the card field `entersTapped`, not an ability.
+    if any("_entersTapped" in a for a in abilities):
+        abilities = [a for a in abilities if "_entersTapped" not in a]
+        card["entersTapped"] = True
     if abilities:
         card["abilities"] = abilities
     if spell is not None:

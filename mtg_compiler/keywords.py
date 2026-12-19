@@ -31,6 +31,17 @@ KEYWORD_PHRASES: dict[str, str] = {
     "cant block": "cant_block",
 }
 
+# Card batch 7 (read only at DSL 0.35 or later, so older stamps keep their output, I13): `shroud` as a keyword line, and
+# the host's own restriction as one, "This creature can't block." (tilde-normalised). Neither goes in KEYWORD_PHRASES,
+# which is also the table of what a sentence may grant ("gains can't block" is no sentence).
+BATCH7_SINCE = "0.35"
+BATCH7_LINES: dict[str, list[str]] = {"shroud": ["shroud"]}
+SELF_RESTRICTIONS: dict[str, list[str]] = {
+    "~ can't block": ["cant_block"],
+    "~ can't attack": ["cant_attack"],
+    "~ can't attack or block": ["cant_attack", "cant_block"],
+}
+
 WARD_RE = re.compile(r"^ward\s+(\{[^}]*\})\s*\.?$", re.IGNORECASE)
 
 # Constructs that look like keywords but have no schema representation.
@@ -87,6 +98,7 @@ MISSING_KEYWORD_PATTERNS: list[tuple[str, str, dict]] = [
 
 def extract_keywords(
     sentences: list[str],
+    dsl: str | None = None,
 ) -> tuple[list[str], list[dict], list[str], list[dict]]:
     """Extract keywords from normalised sentences.
 
@@ -94,6 +106,8 @@ def extract_keywords(
     `missing` entries are {construct, oraclePhrase, proposedNodeShape}.
     Matching is case-insensitive on already-tilde-substituted text.
     """
+    from .version import dsl_at_least
+    lines = {**BATCH7_LINES, **SELF_RESTRICTIONS} if dsl and dsl_at_least(dsl, BATCH7_SINCE) else {}
     keywords: list[str] = []
     ward_abilities: list[dict] = []
     remaining: list[str] = []
@@ -101,6 +115,8 @@ def extract_keywords(
 
     for s in sentences:
         low = s.strip().lower().rstrip(".")
+        if lines and low.startswith("this creature "):          # card batch 7: "this creature can't block" = "~ can't block"
+            low = "~" + low[len("this creature"):]
         # Ward with cost: 'Ward {2}.'
         m = WARD_RE.match(s.strip())
         if m:
@@ -119,6 +135,9 @@ def extract_keywords(
             continue
         if low in KEYWORD_PHRASES:
             keywords.append(KEYWORD_PHRASES[low])
+            continue
+        if low in lines:
+            keywords.extend(lines[low])
             continue
         # Missing-keyword detectors.
         hit_missing = False

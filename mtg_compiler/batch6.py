@@ -247,6 +247,9 @@ def _clause(c: str, low: str, st: State, man: dict, dsl: str) -> list[dict] | Re
         sel, kws = _group(m.group("np"), man), _keywords(m.group("kw"))
         if sel is not None and kws is not None and len(set(kws)) == len(kws):
             return [_grant(kws, sel)]
+    m = re.fullmatch(r"(?:~|this [a-z]+) (?P<verb>gains|gets) (?P<rest>.+?) until end of turn", low)
+    if m and st.kind in ("activated", "triggered"):      # card batch 7: the host itself (an activated or a triggered ability)
+        return _grant_or_pump(m.group("verb"), m.group("rest"), dict(SELF_SEL))
     m = re.fullmatch(r"target (?P<np>.+?) (?P<verb>gains|gets) (?P<rest>.+?) until end of turn", low)
     if m:
         sel = _chosen(m.group("np"), man, st)
@@ -263,6 +266,13 @@ def _clause(c: str, low: str, st: State, man: dict, dsl: str) -> list[dict] | Re
         if cond is None or not isinstance(eff, list) or cond.get("controller") or cond.get("mode"):
             return None
         return [dict(eff[0], **{"if": {"condition": "is", "of": "target", "selector": cond}})]
+    m = re.fullmatch(r"(?:~|this [a-z]+) deals (?P<n>\d+) damage to any target(?: and (?P<k>\d+) damage to you)?", low)
+    if m and st.kind == "activated":           # card batch 7: a pinger ("{T}: This creature deals 1 damage to any target.")
+        st.word, st.sel = "targetAny", dict(_ref_word("targetAny", man))
+        out = [{"node": "damage", "amount": int(m.group("n")), "target": dict(st.sel)}]
+        if m.group("k"):
+            out.append({"node": "damage", "amount": int(m.group("k")), "target": dict(YOU)})
+        return out
     m = re.fullmatch(r"~ deals (?P<n>\d+) damage to target (?P<np>.+)", low.replace("~", "~"))
     if m or re.fullmatch(r"~ deals (\d+) damage to target (.+)", c):
         mm = m or re.fullmatch(r"~ deals (?P<n>\d+) damage to target (?P<np>.+)", c)
@@ -278,17 +288,38 @@ def _grant(kws: list[str], sel: dict) -> dict:
             **({"keyword": kws[0]} if len(kws) == 1 else {"keywords": kws})}
 
 
+_PT = r"(?P<p>[+-]\d+)/(?P<t>[+-]\d+)"
+
+
+def _pump(p: str, t: str, sel: dict) -> dict:
+    """+N/-M style numbers, signed (card batch 7): "-0" is 0."""
+    return {"node": "pump", "power": int(p), "toughness": int(t), "duration": "untilEndOfTurn", "target": sel}
+
+
 def _grant_or_pump(verb: str, rest: str, sel: dict) -> list[dict] | None:
+    """`gets <+N/-M>`, `gains <keywords>`, and the two joined by " and " in either order (card batch 7): one effect per
+    half, both on the same target (the manifest's effect lists allow one chosen target, `effectLists.maxTargeted`)."""
     if verb == "gains":
+        m = re.fullmatch(rf"(?P<kw>.+?) and gets {_PT}", rest)
+        if m:
+            kws = _keywords(m.group("kw"))
+            if kws is None or len(set(kws)) != len(kws):
+                return None
+            return [_grant(kws, sel), _pump(m.group("p"), m.group("t"), dict(sel))]
         kws = _keywords(rest)
         if kws is None or len(set(kws)) != len(kws):
             return None
         return [_grant(kws, sel)]
-    m = re.fullmatch(r"\+(\d+)/\+(\d+)", rest)
+    m = re.fullmatch(rf"{_PT}(?: and gains (?P<kw>.+))?", rest)
     if not m:
         return None
-    return [{"node": "pump", "power": int(m.group(1)), "toughness": int(m.group(2)), "duration": "untilEndOfTurn",
-             "target": sel}]
+    pump = _pump(m.group("p"), m.group("t"), sel)
+    if m.group("kw") is None:
+        return [pump]
+    kws = _keywords(m.group("kw"))
+    if kws is None or len(set(kws)) != len(kws):
+        return None
+    return [pump, _grant(kws, dict(sel))]
 
 
 def split_clauses(sentence: str) -> list[str]:
@@ -430,7 +461,13 @@ def read(sentence: str, dsl: str, parse_one=None) -> tuple[str, dict] | None:
         if built is not None:
             return ACTIVATED_ID, (_missing(built, s) if isinstance(built, Refused) else {"ability": built})
         return None
-    if re.match(TRIGGER_REGEX, s) or re.match(r"^[^:]{1,80}: ", s):
+    if re.match(TRIGGER_REGEX, s):
+        # card batch 7: a triggered ability of one sentence with two or more clauses ("..., draw a card, then discard a card.")
+        built = batch2.build_trigger(s, man, dsl)
+        if isinstance(built, dict) and len(built.get("effects", [])) >= 2:
+            return TRIGGER_ID, {"ability": built}
+        return None
+    if re.match(r"^[^:]{1,80}: ", s):
         return None
     built = parse_spell(s, man, dsl)
     if built is None:
@@ -591,7 +628,7 @@ def trigger_effect(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | Re
                 "right": {"kind": "greatest", "stat": "power", "of": {"of": "permanent", "types": ["Creature"]}}}
         return [dict(inner[0], **{"if": cond})]
     got = parse_clause(b, st, man, dsl)
-    if isinstance(got, list) and all(e.get("node") in ("draw", "discard", "scry") for e in got):
+    if isinstance(got, list) and all(e.get("node") in ("draw", "discard", "scry", "pump", "grantKeyword") for e in got):
         return got
     return None
 

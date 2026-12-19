@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, dice, events, grants, mana_timing, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -1075,6 +1075,15 @@ PATTERNS: list[dict] = [
         "samples": ["Ironsoul Enforcer", "Strength-Testing Hammer"],
         "since": "0.35",
     },
+    {
+        "id": batch7.ENTERS_TAPPED_ID,
+        "description": "~ enters tapped. -> the card field `entersTapped` (the ability list carries the marker"
+                       " `_entersTapped`; `pipeline.build_card_dsl` moves it, DSL 0.35, card batch 7).",
+        "regex": batch7.ENTERS_TAPPED_REGEX,
+        "kind": "static",
+        "samples": ["Charcoal Diamond", "Carrion Crow"],
+        "since": "0.35",
+    },
 ]
 
 # Card batch 1 (engine 0.3.36, DSL 0.25): pattern id -> builder in `grants.py`.
@@ -1178,6 +1187,9 @@ MISSING_PATTERNS: list[dict] = [
     {
         "id": "M08_discard_cost",
         "regex": r"[Dd]iscard (a|~|your)",
+        # Card batch 7 (DSL 0.35): a triggered sentence whose "discard a card" is an effect clause ("..., then discard a card.")
+        # goes on to `batch6.read`; any other discard stays a missing cost.
+        "excepts": [(r"^(?:When|Whenever|At the beginning)\b[^:\"]*, (?:then )?discard (?:a|one|two|three) cards?\.?$", "0.35")],
         "construct": "cost_discard",
         "proposedNodeShape": {"cost": "discard", "params": {"what": "<card>"}},
     },
@@ -1855,6 +1867,9 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
     if pid in batch6.IDS:
         read = batch6.read(sentence, dsl, parse_activation_costs) or batch6.read_joined(sentence, dsl)
         return {} if read is None or read[0] != pid else read[1]
+    if pid == batch7.ENTERS_TAPPED_ID:
+        built = batch7.build_enters_tapped(events._manifest(), dsl)
+        return {} if built is None else {"ability": built}
     if pid in GRANT_BUILDERS:
         man = events._manifest()
         fn = GRANT_BUILDERS[pid]
@@ -2352,7 +2367,8 @@ def _bind_second_effect(marked: list[tuple[str, bool]], dsl: str, taken: dict[st
             index = len(hosts.setdefault(sentence, []))
             hosts[sentence].append(None)
             continue
-        effect = activated_extras.gain_life_effect(sentence)
+        effect = activated_extras.gain_life_effect(sentence) or (
+            batch7.damage_to_you_effect(sentence) if dsl_at_least(dsl, batch7.SINCE) else None)
         if host is None or done or effect is None or match_missing(sentence, dsl):
             continue
         text = marked[host][0]
@@ -2364,7 +2380,8 @@ def _bind_second_effect(marked: list[tuple[str, bool]], dsl: str, taken: dict[st
         if residue or spell is not None or len(abilities) != 1 or abilities[0].get("kind") != "activated" \
                 or len(abilities[0].get("effects", [])) != 1:
             continue
-        if activated_extras.second_effect_refusal(abilities[0], events._manifest(), dsl) is not None:
+        if activated_extras.second_effect_refusal(abilities[0], events._manifest(), dsl,
+                                                  effect["node"]) is not None:
             continue
         hosts[text][index] = [effect]
         consumed.add(i)
@@ -2441,7 +2458,7 @@ def parse_text(
     from .keywords import extract_keywords
     from .normalize import mark_after_activated
 
-    marked = mark_after_activated(oracle_text)
+    marked = batch7.strip_ability_words(mark_after_activated(oracle_text), dsl)   # card batch 7: 'Landfall — Whenever ...'
     if dsl_at_least(dsl, "0.25"):
         marked = grants.join_attach_then_grant(marked)     # P071: the attach trigger and its "That creature gains"
     marked = batch3.join(marked, dsl)                      # P079 / P086: two-sentence wordings read as one (0.27)
@@ -2457,7 +2474,7 @@ def parse_text(
         for i, extra in enumerate(extras):
             if extra is not None:
                 if_you_do.setdefault(host_text, [None] * len(extras))[i] = extra
-    keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound])
+    keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound], dsl)
     # A protection line P066/P067 read at this stamp is not a missing keyword (0.25, engine 0.3.36).
     kw_missing = [k for k in kw_missing if not grants.reads(k.get("oraclePhrase", ""), dsl)]
     abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs, if_you_do, restrictions)

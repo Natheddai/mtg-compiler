@@ -900,6 +900,38 @@
     },
     {
       "cardsBlocked": [
+        "The Eternal Wanderer",
+        "The Wandering Emperor",
+        "Umezawa's Jitte"
+      ],
+      "cardsUnblocked": [],
+      "id": "planeswalker",
+      "proposedNodeShape": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "amount": -2,
+                "cost": "loyalty"
+              }
+            ],
+            "effects": [
+              "<effect>"
+            ],
+            "kind": "activated",
+            "limit": "oncePerTurn",
+            "timing": "sorcery"
+          }
+        ],
+        "loyalty": 3,
+        "types": [
+          "Planeswalker"
+        ]
+      },
+      "title": "Planeswalker card type and loyalty abilities (loyalty costs, one per turn at sorcery speed, damage to and attacks on planeswalkers)"
+    },
+    {
+      "cardsBlocked": [
         "Hammers of Moradin",
         "Imperial Subduer",
         "Kitsune Dawnblade"
@@ -974,37 +1006,6 @@
         "limit": "oncePerTurn"
       },
       "title": "limit oncePerTurn on triggers"
-    },
-    {
-      "cardsBlocked": [
-        "The Eternal Wanderer",
-        "The Wandering Emperor"
-      ],
-      "cardsUnblocked": [],
-      "id": "planeswalker",
-      "proposedNodeShape": {
-        "abilities": [
-          {
-            "costs": [
-              {
-                "amount": -2,
-                "cost": "loyalty"
-              }
-            ],
-            "effects": [
-              "<effect>"
-            ],
-            "kind": "activated",
-            "limit": "oncePerTurn",
-            "timing": "sorcery"
-          }
-        ],
-        "loyalty": 3,
-        "types": [
-          "Planeswalker"
-        ]
-      },
-      "title": "Planeswalker card type and loyalty abilities (loyalty costs, one per turn at sorcery speed, damage to and attacks on planeswalkers)"
     },
     {
       "cardsBlocked": [
@@ -2266,18 +2267,6 @@
     },
     {
       "capabilities": [
-        "token-in-trigger",
-        "trigger-events"
-      ],
-      "cards": [
-        "Storm-Kiln Artist"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "magecraft — whenever you cast or copy an instant or sorcery spell, create a treasure token."
-    },
-    {
-      "capabilities": [
         "cost-modifiers",
         "static-conditional"
       ],
@@ -2614,17 +2603,6 @@
       "class": "engine-gap",
       "count": 6,
       "phrase": "storied."
-    },
-    {
-      "capabilities": [
-        "spell-continuous"
-      ],
-      "cards": [
-        "Umezawa's Jitte"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "target creature gets -N/-N until end of turn."
     },
     {
       "capabilities": [
@@ -3267,6 +3245,18 @@
     },
     {
       "capabilities": [
+        "token-in-trigger",
+        "trigger-events"
+      ],
+      "cards": [
+        "Storm-Kiln Artist"
+      ],
+      "class": "engine-gap",
+      "count": 1,
+      "phrase": "whenever you cast or copy an instant or sorcery spell, create a treasure token."
+    },
+    {
+      "capabilities": [
         "may-and-if-you-do",
         "trigger-events"
       ],
@@ -3477,10 +3467,11 @@
         "planeswalker"
       ],
       "cards": [
-        "The Wandering Emperor"
+        "The Wandering Emperor",
+        "Umezawa's Jitte"
       ],
       "class": "engine-gap",
-      "count": 1,
+      "count": 2,
       "phrase": "you gain N life."
     },
     {
