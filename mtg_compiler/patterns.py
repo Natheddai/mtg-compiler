@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, dice, events, grants, mana_timing, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -1043,6 +1043,38 @@ PATTERNS: list[dict] = [
         "samples": ["Swords to Plowshares"],
         "since": "0.30",
     },
+    {
+        "id": "P102_spell_effect_clauses",
+        "description": "A spell body of one to four effect clauses (draw, discard, scry, Treasure, tokens, destroy, exile,"
+                       " blink, untap, group pump or keyword, target gains/gets, `if you do`), with a discard additional"
+                       " cost where the text has one (spellGroups, effectLists, additionalCosts, DSL 0.35). Read by"
+                       " `batch6.read` and `batch6.join`, never by one regex.",
+        "regex": r"(?!x)x",
+        "kind": "spell",
+        "samples": ["Big Score", "Heroic Intervention"],
+        "since": "0.35",
+    },
+    {
+        "id": "P103_activated_effect_clauses",
+        "description": "An activated ability whose cost is read by the older cost parser (plus `Sacrifice a <noun>`) and whose"
+                       " effect is one or more of the batch 6 clauses, or `Return this card from your graveyard to your hand`"
+                       " (ability `zone: graveyard`, DSL 0.35). Read by `batch6`, never by one regex.",
+        "regex": r"(?!x)x",
+        "kind": "activated",
+        "samples": ["Earthquake Dragon", "Buried Ruin"],
+        "since": "0.35",
+    },
+    {
+        "id": "P104_trigger_effect_clauses",
+        "description": "A triggered ability whose body is two or more batch 6 clauses, or one clause the older readers lack"
+                       " (destroy with `may`, exile until the source leaves, return a land, roll a die and use the result),"
+                       " with `this creature or a commander you control` as the source (triggerSourceAnyOf, DSL 0.35)."
+                       " Read by `batch2.build_trigger` through `batch6.trigger_effects`, never by one regex.",
+        "regex": r"(?!x)x",
+        "kind": "triggered",
+        "samples": ["Ironsoul Enforcer", "Strength-Testing Hammer"],
+        "since": "0.35",
+    },
 ]
 
 # Card batch 1 (engine 0.3.36, DSL 0.25): pattern id -> builder in `grants.py`.
@@ -1820,6 +1852,9 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
     if pid in batch5.IDS:
         read = batch5.read(sentence, dsl, parse_activation_costs)
         return {} if read is None or read[0] != pid else read[1]
+    if pid in batch6.IDS:
+        read = batch6.read(sentence, dsl, parse_activation_costs) or batch6.read_joined(sentence, dsl)
+        return {} if read is None or read[0] != pid else read[1]
     if pid in GRANT_BUILDERS:
         man = events._manifest()
         fn = GRANT_BUILDERS[pid]
@@ -1957,6 +1992,9 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
     joined = batch5.read_joined(s, dsl)
     if joined is not None:                                 # P099: a sentence only `batch5.join` makes (DSL 0.30)
         return joined
+    joined = batch6.read_joined(s, dsl)
+    if joined is not None:                                 # P102-P104: a text only `batch6.join` makes (DSL 0.35)
+        return joined
     miss = match_missing(s, dsl)
     if miss:
         return None, {"missing_only": miss}
@@ -1981,6 +2019,10 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
             return alt
         # Card batch 5 (DSL 0.29, `batch5.py`): also only what no older reader read.
         alt = batch5.read(s, dsl, parse_activation_costs)
+        if alt is not None:
+            return alt
+        # Card batch 6 (DSL 0.35, `batch6.py`): also only what no older reader read.
+        alt = batch6.read(s, dsl, parse_activation_costs)
         if alt is not None:
             return alt
     if pat is None:
@@ -2405,6 +2447,7 @@ def parse_text(
     marked = batch3.join(marked, dsl)                      # P079 / P086: two-sentence wordings read as one (0.27)
     marked = batch4.join(marked, dsl)                      # P094 / P095: two-sentence wordings read as one (0.28)
     marked = batch5.join(marked, dsl)                      # P099: Exile target creature + its controller gains life (0.30)
+    marked = batch6.join(marked, dsl)                      # P102-P104: spell bodies, activations and triggers read whole (0.35)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)

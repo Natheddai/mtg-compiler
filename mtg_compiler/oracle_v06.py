@@ -558,6 +558,8 @@ class ManifestOracle:
             self._entry_rules(a)     # 0.3.38 (C# EntryRules)
             return
         self._body(a, kind)
+        if kind == "activated":
+            self._zr_activated(a)   # 0.3.49 (manifest v06.zoneReturns)
         if kind == "triggered":
             self._delayed(a)
         if kind == "keyword" and depth == 0:
@@ -1112,6 +1114,15 @@ class ManifestOracle:
                 self._fields(v, nested, kind, cond_pos, v, None)
         elif typ == "selector":
             pos = _str(spec, "position")
+            # 0.3.49 (manifest v06.zoneReturns): "this creature or a commander you control", and a zone return's target, ride whole.
+            zr = self._zr_on()
+            if pos == "triggerSource" and zr is not None and self._zr_self_or_commander(v, zr):
+                return
+            if pos == "target" and kind is not None and _str(owner, "node") == "moveZone" and zr is not None:
+                zk = self._zr_target_kind(v, kind, owner, zr)
+                if zk is not None:
+                    self.last_word = self._zr_word(v, zr) if zk == "word" else None
+                    return
             w, ok = self._selector(v, pos)
             # 0.3.21: a selector slot whose `implemented` list is empty is defined but not implemented
             # (cost modifier amounts, part 2).
@@ -1124,6 +1135,10 @@ class ManifestOracle:
                 return
             # 0.3.37 (C# GroupTarget; manifest v06.triggerGroups, B1): a triggered effect's group target needs no word.
             if ok and pos == "target" and kind == "triggered" and self._group_target(v, owner):
+                return
+            # 0.3.51 (manifest v06.spellGroups): a spell's group target; its list word is spellGroups.word.
+            if ok and pos == "target" and kind == "spell" and self._spell_group(v, _str(owner, "node")):
+                self.last_word = _get(_get(self.V, "spellGroups"), "word")
                 return
             # 0.3.37 (manifest v06.triggerTargetAny): a chosen target of any controller for the listed nodes.
             if ok and w is None and pos == "target" and kind == "triggered" and self._trigger_target_any(v, owner):
@@ -1170,8 +1185,14 @@ class ManifestOracle:
                     self._condition(e, cond_pos)
         elif typ == "costs":
             self._costs(v, kind)
+        elif typ == "additionalCosts":
+            self._additional_costs(v)   # 0.3.48 (manifest v06.spellAdditionalCosts)
         elif typ == "effects":
             self._effects(v, kind, owner)
+        elif typ == "results":
+            keep = self.last_word       # 0.3.51 (manifest v06.diceResults)
+            self._dice_results(v, kind, owner)
+            self.last_word = keep
         elif typ == "abilities":
             # 0.3.27 (manifest type "abilities"): a token's own abilities, judged as a card's.
             if _kind(v) != "Array":
@@ -1217,12 +1238,15 @@ class ManifestOracle:
         """0.3.38 (C# ModeTarget; manifest `v06.eachTarget` / `randomTarget`): ``v`` is that spec's selector (of, mode,
         fields) on one of its nodes for this ability kind, from its `since`."""
         node = _str(owner, "node")
-        for key in ("eachTarget", "randomTarget"):
+        for key in ("eachTarget", "randomTarget", "chosenObjects"):  # 0.3.48: chosenObjects (608.2c), its `destinations` too
             sp = _prop(self.V, key)
             if sp is _MISSING or not self._in_version(sp) or node is None:
                 continue
             kinds = _prop(_get(sp, "nodes"), node)
             if kinds is _MISSING or not _has(kinds, kind):
+                continue
+            dests = _prop(sp, "destinations")
+            if dests is not _MISSING and not (_str(owner, "destination") is not None and _has(dests, _str(owner, "destination"))):
                 continue
             if _str(v, "of") == _str(sp, "of") and _str(v, "mode") == _str(sp, "mode") \
                     and all(_has(_get(sp, "fields"), x) for x in v):
@@ -1652,7 +1676,12 @@ class ManifestOracle:
         self._constraints("selector", s)
         if len(self.bad) != before:
             return None, False
-        return self.word_of.get(position, {}).get(_canon(s)), True
+        w = self.word_of.get(position, {}).get(_canon(s))
+        if w is None:
+            return None, True
+        # 0.3.47 (manifest v06.targetWordsSince): a word from a later MINOR is no word before it.
+        tws = _prop(_prop(self.V, "targetWordsSince"), w)
+        return (None if tws is not _MISSING and int(str(tws).split(".")[1]) > self._minor else w), True
 
     def _nested_sel(self, v, position) -> None:
         if _kind(v) != "Object" or len(v) == 0:
@@ -1788,8 +1817,11 @@ class ManifestOracle:
             before = len(self.bad)
             self._fields(c, _get(ck, "params"), "cost", None, c, "cost")
             cs = _prop(c, "selector")
+            zrc = self._zr_on()
             if len(_get(ck, "objectScope")) > 0 and _kind(cs) == "Object" \
-                    and len(self.bad) == before and _canon(cs) != '{"self":true}':
+                    and len(self.bad) == before and _canon(cs) != '{"self":true}' \
+                    and not (cn == "sacrifice" and kind == "activated" and zrc is not None
+                             and self._zr_sacrifice_chosen(cs, zrc)):   # 0.3.49: "Sacrifice a land"
                 self._bad("Constraint")
             if not _has(_get(spec, "costsImplemented"), cn):
                 all_impl = False
@@ -1865,7 +1897,23 @@ class ManifestOracle:
         # effect below, with the spell targets its word needs); the count rules give way to the list's.
         el = _prop(V, "effectLists")
         lshapes = _prop(_prop(el, "shapes"), kind) if el is not _MISSING and self._in_version(el) else _MISSING
-        is_list = lshapes is not _MISSING and count == _get(el, "maxEffects")
+        # 0.3.51 (v0.35, E6b): lengths by MINOR (lengthsSince), and a one-effect spell of a `singles` shape is a list of one.
+        is_list = lshapes is not _MISSING and (2 <= count <= self._list_max_at(el)
+                                               or (count == 1 and self._list_single(el, kind, v[0])))
+        lss = _prop(el, "shapesSince") if el is not _MISSING else _MISSING
+
+        def l_shape(key) -> bool:
+            if lshapes is _MISSING or not _has(lshapes, key):
+                return False
+            sv = _prop(lss, key)
+            return not (sv is not _MISSING and int(str(sv).split(".")[1]) > self._minor)
+
+        true_list = is_list and all(
+            _kind(x) == "Object" and _str(x, "node") is not None and _prop(x, "target") is not _MISSING
+            and self._list_word(_str(x, "node"), _prop(x, "target"), kind) is not None
+            and l_shape(f"{_str(x, 'node')}.{self._list_word(_str(x, 'node'), _prop(x, 'target'), kind)}") for x in v)
+        shared_seen: set = set()
+        after_table = False
         list_words: list = []
         if is_list:
             pass
@@ -1943,9 +1991,30 @@ class ManifestOracle:
                                             for x, xv in eskn.items()):
                 self._bad("Unimplemented")
                 continue
+            # 0.3.49 (manifest v06.zoneReturns): a zone return is judged whole; its later slots exist only there.
+            zre = self._zr_on()
+            if node == "moveZone" and len(self.bad) == before and zre is not None:
+                zrv = self._zr_shape(e, kind, is_list, owner, v, zre)
+                if zrv is not None:
+                    if is_list:
+                        list_words.append(self.last_word if zrv else None)
+                    zt = _prop(e, "target")
+                    if zrv and zt is not _MISSING and (self._zr_target_kind(zt, kind, e, zre) in ("graveyardCard", "exileUntil")
+                                                       or self._zr_word(zt, zre) == self._zr_after_word(zre)):
+                        has_target = True
+                        zmt = _prop(ak, "maxTargetedEffects")
+                        targeted += 1
+                        if zmt is not _MISSING and targeted > zmt:
+                            self._bad("Unimplemented")
+                    continue
+            if node == "moveZone" and len(self.bad) == before and zre is not None and (
+                    _prop(e, "under") is not _MISSING or _prop(e, "until") is not _MISSING
+                    or _prop(e, "delayUntil") is not _MISSING):
+                self._bad("Unimplemented")
+                continue
             # 0.3.27 (abilityKinds.<kind>.effectsImplementedSince): implemented only from a later MINOR is Unimplemented before it.
             eis = _prop(_prop(ak, "effectsImplementedSince"), node)
-            if (not _has(_get(ak, "effectsImplemented"), node)
+            if ((not is_list and not _has(_get(ak, "effectsImplemented"), node))   # 0.3.48: a list effect is judged by its listed shape
                     or (eis is not _MISSING and int(str(eis).split(".")[1]) > self._minor)):
                 self._bad("Unimplemented")
                 continue
@@ -1965,6 +2034,14 @@ class ManifestOracle:
                     continue
             if is_list:
                 list_words.append(self.last_word if len(self.bad) == before else None)
+            if len(self.bad) == before:
+                self._effect_if(e, kind, true_list, spell_targets)   # 0.3.51 (manifest v06.effectIf)
+            iyd2 = _prop(e, "ifYouDid") is True
+            iydn2 = _prop(e, "ifYouDidNot") is True
+            if len(self.bad) == before and after_table and ((iyd2 and self._after_table_forbids("ifYouDid"))
+                                                            or (iydn2 and self._after_table_forbids("ifYouDidNot"))):
+                self._bad("Constraint")                              # 0.3.51 (diceResults.afterTableForbids)
+            after_table = node == "rollDice" and _prop(e, "results") is not _MISSING
             if len(self.bad) != before or self.last_word is None:
                 continue
             w = self.last_word
@@ -1972,7 +2049,14 @@ class ManifestOracle:
             # targetPlayer, ...) counts, once it has passed every check above; each one past
             # maxTargetedEffects is Unimplemented.
             tmax = _prop(ak, "maxTargetedEffects")
-            if w.startswith("target") and tmax is not _MISSING:
+            # 0.3.51 (manifest effectLists.sameTargetSince): list effects naming the spell's `targets` word share its one target.
+            sts = _prop(el, "sameTargetSince") if el is not _MISSING else _MISSING
+            shares_target = False
+            if true_list and kind == "spell" and sts is not _MISSING and int(str(sts).split(".")[1]) <= self._minor \
+                    and w == spell_targets:
+                shares_target = w in shared_seen
+                shared_seen.add(w)
+            if w.startswith("target") and not shares_target and tmax is not _MISSING:
                 targeted += 1
                 if targeted > tmax:
                     self._bad("Unimplemented")
@@ -2000,7 +2084,7 @@ class ManifestOracle:
                 has_target = True
         # 0.3.46: not every effect a listed shape: the ordinary count rules apply after all.
         if is_list and (len(list_words) != count or any(x is None for x in list_words)
-                        or any(not _has(lshapes, f"{_str(e, 'node')}.{lw}") for e, lw in zip(v, list_words))):
+                        or any(not l_shape(f"{_str(e, 'node')}.{lw}") for e, lw in zip(v, list_words))):
             if count > _get(ak, "maxEffects"):
                 self._bad("Constraint")
             elif (count > imax if imax is not _MISSING else count != _get(ak, "implementedEffects")) \
@@ -2010,6 +2094,7 @@ class ManifestOracle:
                 # 0.3.46 checker passes. Drop this exemption and test_declared_sequence_triggers_survive_the_effect_list_fallback fails.
                 self._bad("Unimplemented")
         self._computed_amounts(kind, v, has_target or (spell_targets is not None and spell_targets != "none"))
+        self._dice_result_amounts(v, False)   # 0.3.51 (manifest v06.diceResults.amount)
 
     @staticmethod
     def _list_shape(el, shapes, node, w, spell_targets) -> bool:
@@ -2023,6 +2108,400 @@ class ManifestOracle:
         if need is not _MISSING:
             return spell_targets == need
         return not w.startswith("target")
+
+    # ------------------------------------------------------------ 0.3.51 (v0.35, E6b): lists, `if`, results tables
+    def _list_max_at(self, el) -> int:
+        """manifest effectLists.lengthsSince: the longest list at this MINOR (maxEffects when the key is absent)."""
+        ls = _prop(el, "lengthsSince")
+        if ls is _MISSING:
+            return _get(el, "maxEffects")
+        return max([int(k) for k, x in ls.items() if int(str(x).split(".")[1]) <= self._minor] or [0])
+
+    def _list_single(self, el, kind, e) -> bool:
+        """manifest effectLists.singles: a one-effect list of a listed node.word, from singlesSince."""
+        sg = _prop(el, "singles")
+        sk = _prop(sg, kind)
+        ssn = _prop(el, "singlesSince")
+        if sg is _MISSING or sk is _MISSING or ssn is _MISSING or int(str(ssn).split(".")[1]) > self._minor:
+            return False
+        if _kind(e) != "Object" or _str(e, "node") is None or _prop(e, "target") is _MISSING:
+            return False
+        w = self._list_word(_str(e, "node"), _prop(e, "target"), kind)
+        return w is not None and _has(sk, f"{_str(e, 'node')}.{w}")
+
+    def _list_word(self, node, t, kind):
+        """A list effect's word: a spell's group (manifest spellGroups) is its `word`; a string is itself; a selector,
+        its target word."""
+        if kind == "spell" and self._spell_group(t, node):
+            return _get(_get(self.V, "spellGroups"), "word")
+        if isinstance(t, str):
+            return t
+        if _kind(t) != "Object":
+            return None
+        zr = self._zr_on()
+        if zr is not None:
+            return self._zr_word(t, zr)
+        w = self.word_of.get("target", {}).get(_canon(t))
+        if w is None:
+            return None
+        tws = _prop(_prop(self.V, "targetWordsSince"), w)
+        return None if tws is not _MISSING and int(str(tws).split(".")[1]) > self._minor else w
+
+    def _spell_group(self, t, node) -> bool:
+        """manifest spellGroups: a spell's node in `nodes` on a group (of, mode as given; only `fields`), from `since`."""
+        g = _prop(self.V, "spellGroups")
+        return (g is not _MISSING and self._in_version(g) and node is not None and _has(_get(g, "nodes"), node)
+                and _kind(t) == "Object" and _str(t, "of") == _str(g, "of") and _str(t, "mode") == _str(g, "mode")
+                and all(_has(_get(g, "fields"), x) for x in t))
+
+    def _after_table_forbids(self, flag) -> bool:
+        dr = _prop(self.V, "diceResults")
+        return dr is not _MISSING and self._in_version(dr) and _has(_prop(dr, "afterTableForbids"), flag)
+
+    def _effect_if(self, e, kind, true_list, spell_targets) -> None:
+        """manifest effectIf: an effect's `if` in a list of these kinds only; each condition's required and forbidden
+        fields; `is` with needsSpellTargets wants a spell with targets."""
+        c = _prop(e, "if")
+        if c is _MISSING or _kind(c) != "Object":
+            return
+        ei = _get(self.V, "effectIf")
+        if not _has(_get(ei, "kinds"), kind) or (_flag(ei, "listOnly") and not true_list):
+            self._bad("Unimplemented")
+            return
+        cs = _prop(_get(ei, "conditions"), _str(c, "condition") or "")
+        if cs is _MISSING:
+            self._bad("Structure")
+            return
+        if any(_prop(c, f) is _MISSING for f in _get(cs, "required")) or any(_prop(c, f) is not _MISSING for f in _get(cs, "forbidden")):
+            self._bad("Structure")
+            return
+        if _flag(cs, "needsSpellTargets") and (kind != "spell" or spell_targets is None or spell_targets == "none"):
+            self._bad("Constraint")
+
+    def _dice_results(self, v, kind, owner) -> None:
+        """manifest diceResults: a rollDice `results` table (the checker's order: the first failure decides)."""
+        if _kind(v) != "Array" or len(v) == 0:
+            self._bad("Structure")
+            return
+        dr = _get(self.V, "diceResults")
+        if kind is None or not _has(_get(dr, "kinds"), kind):
+            self._bad("Unimplemented")
+            return
+        sd = _prop(owner, "sides")
+        sides = sd if _is_int32(sd) else 0
+        cn = _prop(owner, "count")
+        if _is_int32(cn) and cn > _get(dr, "maxDice"):
+            self._bad("Unimplemented")
+            return
+        row_spec = _get(_get(_get(_get(_get(self.V, "effects"), "rollDice"), "slots"), "results"), "fields")
+        ak = _get(_get(self.V, "abilityKinds"), kind)
+        lsh = _get(_get(_get(self.V, "effectLists"), "shapes"), kind)
+        ranges: list = []
+        for row in v:
+            if _kind(row) != "Object":
+                self._bad("Structure")
+                return
+            if any(_prop(row_spec, k) is _MISSING for k in row):
+                self._bad("Structure")
+                return
+            mn, ef = _prop(row, "min"), _prop(row, "effects")
+            if not _is_int32(mn) or _kind(ef) != "Array":
+                self._bad("Structure")
+                return
+            lo = mn
+            mx = _prop(row, "max")
+            hi_v = None if mx is _MISSING else (mx if _is_int32(mx) else -1)
+            if lo < 1 or (hi_v is not None and hi_v < 1):
+                self._bad("Parameter")
+                return
+            if hi_v is not None and hi_v < lo:
+                self._bad("Constraint")
+                return
+            if lo > sides or (hi_v is not None and hi_v > sides):
+                self._bad("Constraint")
+                return
+            hi = hi_v if hi_v is not None else 2**31 - 1
+            if any(lo <= r1 and r0 <= hi for r0, r1 in ranges):
+                self._bad("Constraint")
+                return
+            ranges.append((lo, hi))
+            n = len(ef)
+            if n == 0 or n > _get(dr, "maxRowEffects"):
+                self._bad("Unimplemented")
+                return
+            for e in ef:
+                node = _str(e, "node") if _kind(e) == "Object" else None
+                if node is None:
+                    self._bad("Structure")
+                    return
+                en = _prop(_get(self.V, "effects"), node)
+                if en is _MISSING or not self._in_version(en):
+                    self._bad("Vocabulary")
+                    return
+                if not _has(_get(ak, "effects"), node):
+                    self._bad("Slot")
+                    return
+                b = len(self.bad)
+                keep = self.last_word
+                self._fields(e, _get(en, "slots"), kind, None, e, "node")
+                self.last_word = keep
+                if len(self.bad) != b:
+                    return
+                if node == "rollDice":
+                    self._bad("Unimplemented")
+                    return
+                if any(k in ("ifYouDid", "ifYouDidNot", "if") and not _has(_get(dr, "rowFlags"), k) for k in e):
+                    self._bad("Unimplemented")
+                    return
+                t = _prop(e, "target")
+                w = self._list_word(node, t, kind) if t is not _MISSING else None
+                ls_since = _prop(_prop(_get(self.V, "effectLists"), "shapesSince"), f"{node}.{w}")
+                listed = (w is not None and _has(lsh, f"{node}.{w}")
+                          and not (ls_since is not _MISSING and int(str(ls_since).split(".")[1]) > self._minor))
+                if w is None or (_str(dr, "rowTargets") == "none" and w.startswith("target")) or not listed:
+                    self._bad("Unimplemented")
+                    return
+            self._computed_amounts(kind, ef, False)
+            self._dice_result_amounts(ef, True)
+
+    def _dice_result_amounts(self, effects, in_row) -> None:
+        """manifest diceResults.amount (706.2): that amount kind needs a roll of one die before it in the same effects,
+        or the table's row it is in."""
+        dr = _prop(self.V, "diceResults")
+        if dr is _MISSING or not self._in_version(dr):
+            return
+        k = _get(dr, "amount")
+        max_dice = _get(dr, "maxDice")
+
+        def is_k(x) -> bool:
+            return _kind(x) == "Object" and _str(x, "kind") == k
+
+        rolled = in_row
+        for e in effects:
+            if _kind(e) != "Object":
+                continue
+            c = _prop(e, "if")
+            uses = any(is_k(x) for x in e.values()) or (_kind(c) == "Object" and any(is_k(x) for x in c.values()))
+            if uses and not rolled:
+                self._bad("Constraint")
+            if _str(e, "node") == "rollDice":
+                cn = _prop(e, "count")
+                rolled = not (_is_int32(cn) and cn > max_dice)
+
+    def _additional_costs(self, v) -> None:
+        """0.3.48 (manifest v06.spellAdditionalCosts): a spell's additional costs, each a known cost with its params;
+        implemented when its kind is in `costs`, its fields are among `fields` (plus `cost`), and there are at most `max`."""
+        if _kind(v) != "Array" or len(v) == 0:
+            self._bad("Structure")
+            return
+        sac = _get(self.V, "spellAdditionalCosts")
+        for c in v:
+            cn = _str(c, "cost") if _kind(c) == "Object" else None
+            if cn is None:
+                self._bad("Structure")
+                return
+            ck = _prop(_get(_get(self.V, "costs"), "kinds"), cn)
+            if ck is _MISSING:
+                self._bad("Vocabulary")
+                return
+            before = len(self.bad)
+            self._fields(c, _get(ck, "params"), "cost", None, c, "cost")
+            if len(self.bad) != before:
+                return
+            if not _has(_get(sac, "costs"), cn) or any(x != "cost" and not _has(_get(sac, "fields"), x) for x in c):
+                self._bad("Unimplemented")
+                return
+        if len(v) > _get(sac, "max"):
+            self._bad("Unimplemented")
+
+    # ------------------------------------------------------------ 0.3.49 (manifest v06.zoneReturns, D84): zone returns
+    def _zr_on(self):
+        zr = _prop(self.V, "zoneReturns")
+        return zr if zr is not _MISSING and self._in_version(zr) else None
+
+    @staticmethod
+    def _zr_after_word(zr) -> str:
+        return _str(_get(zr, "returnMoved"), "after").split(".")[1]
+
+    @staticmethod
+    def _zr_moved_word(zr) -> str:
+        return _str(_get(zr, "returnMoved"), "shape").split(".")[1]
+
+    @staticmethod
+    def _zr_any_number(q, zr) -> bool:
+        """"any number": a quantity of exactly {kind: k}, k listed in targetQuantity.kinds (no `n`)."""
+        return (_kind(q) == "Object" and len(q) == 1 and _str(q, "kind") is not None
+                and _has(_get(_get(zr, "targetQuantity"), "kinds"), _str(q, "kind")))
+
+    def _zr_word(self, t, zr):
+        """The target word of a selector, an "any number" quantity left out (the word a spell's list names)."""
+        if _kind(t) != "Object":
+            return None
+        c = _canon(t)
+        q = _prop(t, "quantity")
+        if q is not _MISSING and self._zr_any_number(q, zr):
+            c = _canon({k: x for k, x in t.items() if k != "quantity"})
+        w = self.word_of.get("target", {}).get(c)
+        if w is None:
+            return None
+        tws = _prop(_prop(self.V, "targetWordsSince"), w)
+        return None if tws is not _MISSING and int(str(tws).split(".")[1]) > self._minor else w
+
+    def _zr_graveyard_card(self, t, zr) -> bool:
+        """A card in your graveyard (the entry graveyardCard.shape names), with an optional `anyOf` of at least two
+        non-empty members over anyOfMemberFields."""
+        gc = _get(zr, "graveyardCard")
+        g = self.V
+        for part in _str(gc, "shape").split("."):
+            g = _get(g, part)
+        if _kind(t) != "Object":
+            return False
+        for k in ("of", "mode", "controller", "zone"):
+            if _str(t, k) != _str(g, k):
+                return False
+        for name, val in t.items():
+            if _has(_get(g, "fields"), name):
+                continue
+            if name != "anyOf" or _kind(val) != "Array" or len(val) < 2:
+                return False
+            if not all(_kind(mm) == "Object" and len(mm) > 0 and all(_has(_get(gc, "anyOfMemberFields"), x) for x in mm)
+                       for mm in val):
+                return False
+        return True
+
+    @staticmethod
+    def _zr_of_mode_fields(t, spec) -> bool:
+        return (_kind(t) == "Object" and _str(t, "of") == _str(spec, "of")
+                and (_prop(spec, "mode") is _MISSING or _str(t, "mode") == _str(spec, "mode"))
+                and (_prop(spec, "controller") is _MISSING or _str(t, "controller") == _str(spec, "controller"))
+                and all(_has(_get(spec, "fields"), x) for x in t))
+
+    def _zr_sacrifice_chosen(self, sel, zr) -> bool:
+        return self._zr_of_mode_fields(sel, _get(zr, "sacrificeChosen"))
+
+    @staticmethod
+    def _zr_self_or_commander(v, zr) -> bool:
+        want = _get(_get(zr, "triggerSourceAnyOf"), "members")
+        ao = _prop(v, "anyOf")
+        if _kind(v) != "Object" or len(v) != 1 or _kind(ao) != "Array" or len(ao) != len(want):
+            return False
+        return sorted((_canon(x) for x in ao), key=_ordinal) == sorted((_canon(x) for x in want), key=_ordinal)
+
+    def _zr_target_kind(self, t, kind, effect, zr):
+        """Which zone-return target this is: graveyardCard, self, word (the blink's two words) or exileUntil; None: none."""
+        if _kind(t) != "Object":
+            return None
+        if self._zr_graveyard_card(t, zr):
+            return "graveyardCard"
+        sfg = _get(zr, "selfFromGraveyard")
+        if kind == _str(sfg, "kind") and _canon(t) == _canon(_get(sfg, "target")):
+            return "self"
+        if kind == "spell":
+            w = self._zr_word(t, zr)
+            if w is not None and (w == self._zr_after_word(zr) or w == self._zr_moved_word(zr)):
+                return "word"
+        eu = _get(zr, "exileUntil")
+        if kind == _str(eu, "kind") and _prop(effect, "until") is not _MISSING \
+                and self._zr_of_mode_fields(t, _get(eu, "target")):
+            return "exileUntil"
+        return None
+
+    def _zr_shape(self, e, kind, is_list, owner, lst, zr):
+        """A moveZone that is a zone return: True (implemented), False (a zone-return target with a fault: Unimplemented),
+        None (not one)."""
+        t = _prop(e, "target")
+        if t is _MISSING:
+            return None
+        tk = self._zr_target_kind(t, kind, e, zr)
+        if tk is None:
+            return None
+        dest, under, until, delay = _str(e, "destination"), _str(e, "under"), _str(e, "until"), _str(e, "delayUntil")
+        flags = (_prop(e, "optional") is not _MISSING or _prop(e, "ifYouDid") is not _MISSING
+                 or _prop(e, "ifYouDidNot") is not _MISSING)
+
+        def no():
+            self._bad("Unimplemented")
+            return False
+
+        w = self._zr_word(t, zr) if tk == "word" else tk
+        if w == "graveyardCard":
+            gc = _get(zr, "graveyardCard")
+            gd = _prop(_get(_get(gc, "nodes"), "moveZone"), kind)
+            if gd is _MISSING or dest is None or not _has(gd, dest):
+                return no()
+            if until is not None or delay is not None or under is not None or flags:
+                return no()
+            if kind == "activated" and _str(owner, "zone") == _str(gc, "notFromZone"):
+                return no()
+            return True
+        if w == "self":
+            sfg = _get(zr, "selfFromGraveyard")
+            if _str(owner, "zone") != _str(sfg, "zone") or dest is None or not _has(_get(sfg, "destinations"), dest):
+                return no()
+            if until is not None or delay is not None or under is not None or flags:
+                return no()
+            return True
+        if w == "exileUntil":
+            eu = _get(zr, "exileUntil")
+            if kind != _str(eu, "kind") or dest != _str(eu, "destination") or until is None \
+                    or not _has(_get(eu, "until"), until):
+                return no()
+            if delay is not None or under is not None or flags:
+                return no()
+            return True
+        rm = _get(zr, "returnMoved")
+        if kind != "spell" or not is_list:
+            return no()
+        first, second = lst[0], lst[1]
+        ft, st2 = _prop(first, "target"), _prop(second, "target")
+        first_ok = (_str(first, "node") == "moveZone" and ft is not _MISSING
+                    and self._zr_word(ft, zr) == self._zr_after_word(zr)
+                    and _str(first, "destination") == _str(rm, "afterDestination"))
+        second_ok = (_str(second, "node") == "moveZone" and st2 is not _MISSING
+                     and self._zr_word(st2, zr) == self._zr_moved_word(zr))
+        if not first_ok or not second_ok or _str(owner, "targets") != self._zr_after_word(zr) or flags:
+            return no()
+        if w == self._zr_after_word(zr):
+            if under is not None or until is not None or delay is not None:
+                return no()
+            q = _prop(t, "quantity")
+            if q is not _MISSING and not self._zr_any_number(q, zr):
+                return no()
+            return True
+        if dest != _str(rm, "destination") or under is None or until is not None:
+            return no()
+        return True
+
+    def _zr_activated(self, a) -> None:
+        """An activated ability: a sacrifice-a-[selector] cost not with a mana effect (sacrificeChosen.notWithEffects);
+        with `zone` graveyard, exactly selfFromGraveyard.effects effect(s), the moveZone of the self target, and none
+        of the costs listed."""
+        zr = self._zr_on()
+        if zr is None:
+            return
+        cs, es = _prop(a, "costs"), _prop(a, "effects")
+        costs = [c for c in cs if _kind(c) == "Object"] if _kind(cs) == "Array" else []
+        effs = list(es) if _kind(es) == "Array" else []
+        sc = _get(zr, "sacrificeChosen")
+        if any(_str(c, "cost") == "sacrifice" and _prop(c, "selector") is not _MISSING
+               and self._zr_sacrifice_chosen(_prop(c, "selector"), zr) for c in costs) \
+                and any(_str(e, "node") is not None and _has(_get(sc, "notWithEffects"), _str(e, "node")) for e in effs):
+            self._bad("Unimplemented")
+        sfg = _get(zr, "selfFromGraveyard")
+        if _str(a, "zone") != _str(sfg, "zone"):
+            return
+
+        def self_sel(c) -> bool:
+            sl = _prop(c, "selector")
+            return sl is not _MISSING and _canon(sl) == '{"self":true}'
+
+        t0 = _prop(effs[0], "target") if effs else _MISSING
+        if (len(effs) != _get(sfg, "effects") or _str(effs[0], "node") != _str(sfg, "node") or t0 is _MISSING
+                or _canon(t0) != _canon(_get(sfg, "target"))
+                or any(_str(c, "cost") is not None and (_has(_get(sfg, "costsNot"), _str(c, "cost"))
+                                                      or (_has(_get(sfg, "selfCostsNot"), _str(c, "cost")) and self_sel(c)))
+                       for c in costs)):
+            self._bad("Unimplemented")
 
     # ------------------------------------------------------------ constraint grammar (data)
     def _constraints(self, scope, obj) -> None:

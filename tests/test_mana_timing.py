@@ -145,7 +145,7 @@ def _build(builder, regex, text, man):
      mana_timing.build_any_color, mana_timing.ANY_COLOR_REGEX, "{T}: Add one mana of any color.", "mana_any_color"),
     (lambda m: m["v06"]["activatedTargets"].update(addMana=[]),
      mana_timing.build_any_color, mana_timing.ANY_COLOR_REGEX, "{T}: Add one mana of any color.", "mana_any_color"),
-    (lambda m: m["v06"]["effects"]["addMana"]["slots"]["amount"].update(since="0.31"),
+    (lambda m: m["v06"]["effects"]["addMana"]["slots"]["amount"].update(since="0.36"),
      mana_timing.build_symbols, mana_timing.SYMBOLS_REGEX, "{T}: Add {R}{R}.", "mana_symbols"),
     (lambda m: m["v06"]["abilityKinds"]["activated"].update(implementedEffectsMax=1),
      mana_timing.build_symbols, mana_timing.SYMBOLS_REGEX, "{T}: Add {R}{G}.", "mana_symbols"),
@@ -220,7 +220,7 @@ def test_a_restriction_on_a_mana_ability_and_after_a_second_effect():
 
 
 def test_a_restriction_whose_host_is_residue_stays_residue_with_it():
-    host = "{4}{R}, {T}: Create a 2/2 red Dwarf creature token."
+    host = "{4}{R}, {T}: Frobnicate the Dwarf."
     abilities, residue, _missing = _out(f"{host} Activate only as a sorcery.")
     assert not abilities and residue == [host, "Activate only as a sorcery."]
 

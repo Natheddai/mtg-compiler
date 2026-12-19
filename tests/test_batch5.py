@@ -118,11 +118,11 @@ def test_a_keyword_value_the_manifest_cannot_say_is_not_built(text):
 @pytest.mark.parametrize("mutate,text,construct", [
     (lambda m: m["v06"]["staticAmountNodes"].update(nodes=[]),
      "Equipped creature gets +1/+1 for each land you control.", "static_amount"),
-    (lambda m: m["v06"]["abilityKinds"]["static"]["fields"]["power"].update(amountObjectSince="0.31"),
+    (lambda m: m["v06"]["abilityKinds"]["static"]["fields"]["power"].update(amountObjectSince="0.36"),
      "Equipped creature gets +1/+1 for each land you control.", "static_amount"),
     (lambda m: m["v06"]["amount"]["kinds"]["count"].pop("implementedPositionsSince"),
      "Equipped creature gets +1/+1 for each land you control.", "static_amount"),
-    (lambda m: m["v06"]["amount"]["kinds"]["keywordValue"].update(supportedSince="0.31"),
+    (lambda m: m["v06"]["amount"]["kinds"]["keywordValue"].update(supportedSince="0.36"),
      "Each other Samurai creature you control gets +1/+1 for each point of bushido it has.", "static_amount"),
     (lambda m: m["v06"]["filteredAffected"].update(nodes=[]),
      "Each other Samurai creature you control gets +1/+1 for each point of bushido it has.", "filtered_affected"),
@@ -172,7 +172,7 @@ def test_the_destroy_pair_is_left_unread_until_the_engine_checker_accepts_it():
     lambda m: m["v06"]["effectLists"].update(maxEffects=1),
     lambda m: m["v06"]["effectLists"]["spellTargets"].pop("gainLife.targetController"),
     lambda m: m["v06"]["amount"]["kinds"]["statOf"]["params"]["of"].update(implemented=[]),
-    lambda m: m["v06"]["effectLists"].update(since="0.31"),
+    lambda m: m["v06"]["effectLists"].update(since="0.36"),
 ])
 def test_ablation_each_effect_list_gate_is_named(mutate, monkeypatch):
     m = copy.deepcopy(MANIFEST)

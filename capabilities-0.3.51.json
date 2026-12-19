@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.46",
-  "dsl": "0.30",
+  "engine": "0.3.51",
+  "dsl": "0.35",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -31,7 +31,12 @@
     "0.27",
     "0.28",
     "0.29",
-    "0.30"
+    "0.30",
+    "0.31",
+    "0.32",
+    "0.33",
+    "0.34",
+    "0.35"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -389,9 +394,12 @@
     "eachOpponent",
     "eachPlayer",
     "targetAny",
+    "targetArtifact",
     "targetArtifactOrCreatureYouControl",
     "targetCreature",
+    "targetEnchantment",
     "targetOpponent",
+    "targetPermanent",
     "targetPlayer",
     "targetSpell",
     "you"
@@ -403,7 +411,12 @@
     "targetAny",
     "targetPlayer",
     "targetOpponent",
-    "targetArtifactOrCreatureYouControl"
+    "targetArtifactOrCreatureYouControl",
+    "targetPermanent",
+    "targetArtifact",
+    "targetEnchantment",
+    "targetCreatureYouControl",
+    "targetArtifactOrCreature"
   ],
   "spellTriples": [
     {
@@ -483,8 +496,23 @@
     },
     {
       "node": "destroy",
+      "target": "targetArtifact",
+      "targets": "targetArtifact"
+    },
+    {
+      "node": "destroy",
       "target": "targetCreature",
       "targets": "targetCreature"
+    },
+    {
+      "node": "destroy",
+      "target": "targetEnchantment",
+      "targets": "targetEnchantment"
+    },
+    {
+      "node": "destroy",
+      "target": "targetPermanent",
+      "targets": "targetPermanent"
     },
     {
       "node": "destroyAll",
@@ -3108,6 +3136,9 @@
           "triggerPlayer": "{\u0022of\u0022:\u0022player\u0022,\u0022ref\u0022:\u0022triggerPlayer\u0022}",
           "targetController": "{\u0022of\u0022:\u0022player\u0022,\u0022ref\u0022:\u0022targetController\u0022}",
           "equippedCreature": "{\u0022of\u0022:\u0022permanent\u0022,\u0022relation\u0022:\u0022host\u0022}",
+          "targetPermanent": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
+          "targetArtifact": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Artifact\u0022]}",
+          "targetEnchantment": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Enchantment\u0022]}",
           "targetSpell": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022spell\u0022}",
           "targetAny": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022any\u0022}",
           "targetPlayer": "{\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022player\u0022}",
@@ -3119,7 +3150,9 @@
           "self": "{\u0022self\u0022:true}",
           "creaturesYouControl": "{\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
           "targetCreatureYouControl": "{\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
+          "movedByPreviousEffect": "{\u0022of\u0022:\u0022card\u0022,\u0022ref\u0022:\u0022movedByPreviousEffect\u0022}",
           "targetArtifactOrCreatureYouControl": "{\u0022anyTypes\u0022:[\u0022Artifact\u0022,\u0022Creature\u0022],\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
+          "targetArtifactOrCreature": "{\u0022anyTypes\u0022:[\u0022Artifact\u0022,\u0022Creature\u0022],\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
           "eachCreatureOpponentsControl": "{\u0022controller\u0022:\u0022opponent\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}"
         },
         "attachment": {
@@ -3171,6 +3204,8 @@
           "chosenTarget",
           "eachCreatureOpponentsControl",
           "equippedCreature",
+          "movedByPreviousEffect",
+          "targetArtifactOrCreature",
           "targetArtifactOrCreatureYouControl",
           "targetController",
           "targetCreatureYouControl",
@@ -3370,6 +3405,18 @@
             "effect"
           ]
         },
+        "diceResult": {
+          "evaluatedAt": "roll",
+          "positions": [
+            "effect"
+          ],
+          "supported": false,
+          "since": "0.35",
+          "supportedSince": "0.35",
+          "implementedPositions": [
+            "effect"
+          ]
+        },
         "total": {
           "evaluatedAt": "resolve",
           "positions": [
@@ -3436,6 +3483,9 @@
         "pump": [
           "power",
           "toughness"
+        ],
+        "scry": [
+          "count"
         ]
       },
       "computedOwners": [
@@ -3774,6 +3824,12 @@
         "supported": true,
         "passthrough": false,
         "fields": {
+          "additionalCosts": {
+            "type": "additionalCosts",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.32"
+          },
           "effects": {
             "type": "effects",
             "required": true,
@@ -3785,19 +3841,32 @@
             "values": [
               "none",
               "targetAny",
+              "targetArtifact",
+              "targetArtifactOrCreature",
               "targetArtifactOrCreatureYouControl",
               "targetCreature",
+              "targetCreatureYouControl",
+              "targetEnchantment",
               "targetOpponent",
+              "targetPermanent",
               "targetPlayer",
               "targetSpell"
             ],
             "nonEmpty": false,
             "valuesSince": {
-              "targetArtifactOrCreatureYouControl": "0.14"
+              "targetArtifactOrCreatureYouControl": "0.14",
+              "targetPermanent": "0.31",
+              "targetArtifact": "0.31",
+              "targetEnchantment": "0.31",
+              "targetCreatureYouControl": "0.33",
+              "targetArtifactOrCreature": "0.35"
             }
           }
         },
         "effects": [
+          "untap",
+          "discard",
+          "scry",
           "addCounters",
           "attach",
           "cantCast",
@@ -3842,7 +3911,10 @@
         "costsImplemented": [],
         "implementedCosts": 0,
         "effectsSince": {
-          "cantCast": "0.28"
+          "cantCast": "0.28",
+          "discard": "0.32",
+          "scry": "0.34",
+          "untap": "0.35"
         }
       },
       "triggered": {
@@ -4018,6 +4090,9 @@
           }
         },
         "effects": [
+          "discard",
+          "scry",
+          "moveZone",
           "addCounters",
           "addMana",
           "attach",
@@ -4042,6 +4117,7 @@
           "reflexive"
         ],
         "effectsImplemented": [
+          "moveZone",
           "addCounters",
           "addMana",
           "attach",
@@ -4060,7 +4136,8 @@
           "untap",
           "additionalCombatPhase",
           "castFromGraveyard",
-          "search"
+          "search",
+          "scry"
         ],
         "maxEffects": 2,
         "implementedEffects": 1,
@@ -4068,6 +4145,9 @@
         "costsImplemented": [],
         "implementedCosts": 0,
         "effectsSince": {
+          "scry": "0.34",
+          "discard": "0.32",
+          "moveZone": "0.32",
           "pump": "0.19",
           "destroy": "0.25",
           "grantKeyword": "0.25",
@@ -4084,7 +4164,9 @@
           "rollDice": "0.23",
           "destroy": "0.25",
           "grantKeyword": "0.25",
-          "addCounters": "0.26"
+          "addCounters": "0.26",
+          "moveZone": "0.32",
+          "scry": "0.34"
         }
       },
       "activated": {
@@ -4188,16 +4270,22 @@
             "required": false,
             "values": [
               "battlefield",
+              "graveyard",
               "hand"
             ],
             "implemented": [
               "battlefield",
+              "graveyard",
               "hand"
             ],
-            "nonEmpty": false
+            "nonEmpty": false,
+            "valuesSince": {
+              "graveyard": "0.33"
+            }
           }
         },
         "effects": [
+          "moveZone",
           "addCounters",
           "addMana",
           "addManaIdentity",
@@ -4263,10 +4351,12 @@
         "effectsSince": {
           "destroy": "0.27",
           "chooseSource": "0.28",
-          "preventDamage": "0.28"
+          "preventDamage": "0.28",
+          "moveZone": "0.33"
         },
         "effectsImplementedSince": {
-          "rollDice": "0.23"
+          "rollDice": "0.23",
+          "moveZone": "0.33"
         }
       },
       "static": {
@@ -4832,6 +4922,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -4982,6 +5125,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5010,6 +5206,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.12"
@@ -5045,6 +5294,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5144,6 +5446,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5181,6 +5536,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5209,6 +5617,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.28"
@@ -5238,6 +5699,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5320,6 +5834,12 @@
             "nonEmpty": false,
             "since": "0.12"
           },
+          "tapped": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.32"
+          },
           "subtypes": {
             "type": "strlist",
             "required": false,
@@ -5373,6 +5893,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5415,6 +5988,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5443,6 +6069,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5485,6 +6164,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.28"
@@ -5514,6 +6246,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.28"
@@ -5537,6 +6322,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.28"
@@ -5570,6 +6408,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.28"
@@ -5606,6 +6497,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.28"
@@ -5643,6 +6587,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.28"
@@ -5682,6 +6679,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.28"
@@ -5711,6 +6761,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.20"
@@ -5740,6 +6843,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.27"
@@ -5769,6 +6925,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5804,8 +7013,238 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
+      },
+      "discard": {
+        "slots": {
+          "count": {
+            "type": "int",
+            "required": false,
+            "min": 1,
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          }
+        },
+        "since": "0.32"
+      },
+      "scry": {
+        "slots": {
+          "count": {
+            "type": "amount",
+            "required": true,
+            "position": "effect",
+            "min": 1,
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          }
+        },
+        "since": "0.34"
       },
       "enterTapped": {
         "slots": {
@@ -5826,6 +7265,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5863,6 +7355,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5898,6 +7443,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5933,6 +7531,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -5957,6 +7608,34 @@
             "position": "target",
             "nonEmpty": false
           },
+          "under": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "owner",
+              "you"
+            ],
+            "nonEmpty": false,
+            "since": "0.33"
+          },
+          "until": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "sourceLeaves"
+            ],
+            "nonEmpty": false,
+            "since": "0.33"
+          },
+          "delayUntil": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "endStep"
+            ],
+            "nonEmpty": false,
+            "since": "0.33"
+          },
           "optional": {
             "type": "bool",
             "required": false,
@@ -5974,6 +7653,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -6009,6 +7741,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -6031,6 +7816,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -6054,6 +7892,31 @@
             "position": "target",
             "nonEmpty": false
           },
+          "results": {
+            "type": "results",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "min": {
+                "type": "int",
+                "required": true,
+                "min": 1,
+                "nonEmpty": false
+              },
+              "max": {
+                "type": "int",
+                "required": false,
+                "min": 1,
+                "nonEmpty": false
+              },
+              "effects": {
+                "type": "effects",
+                "required": true,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          },
           "optional": {
             "type": "bool",
             "required": false,
@@ -6071,6 +7934,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.23"
@@ -6109,6 +8025,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.7"
@@ -6209,6 +8178,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.7"
@@ -6261,6 +8283,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.7"
@@ -6290,6 +8365,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         }
       },
@@ -6318,6 +8446,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.25"
@@ -6412,6 +8593,59 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
           }
         },
         "since": "0.15"
@@ -6588,6 +8822,9 @@
         "self"
       ],
       "destroy": [
+        "targetArtifact",
+        "targetEnchantment",
+        "targetPermanent",
         "triggerObject"
       ],
       "grantKeyword": [
@@ -6602,12 +8839,22 @@
       "transform": [
         "self"
       ],
+      "scry": [
+        "you"
+      ],
       "mustBlock": [
         "targetCreature"
       ],
       "untap": [
         "triggerObject"
       ]
+    },
+    "targetWordsSince": {
+      "movedByPreviousEffect": "0.33",
+      "targetArtifact": "0.31",
+      "targetArtifactOrCreature": "0.35",
+      "targetEnchantment": "0.31",
+      "targetPermanent": "0.31"
     },
     "triggerShapesSince": {
       "addCounters.equippedCreature": "0.26",
@@ -6617,11 +8864,15 @@
       "damage.targetAny": "0.27",
       "damage.targetCreature": "0.27",
       "damage.triggerPlayer": "0.26",
+      "destroy.targetArtifact": "0.31",
+      "destroy.targetEnchantment": "0.31",
+      "destroy.targetPermanent": "0.31",
       "destroy.triggerObject": "0.25",
       "grantKeyword.chosenTarget": "0.25",
       "grantKeyword.triggerObject": "0.25",
       "mustBlock.targetCreature": "0.28",
       "pump.triggerObject": "0.26",
+      "scry.you": "0.34",
       "transform.self": "0.27",
       "untap.triggerObject": "0.28"
     },
@@ -6651,7 +8902,10 @@
         "you"
       ],
       "destroy": [
-        "targetCreature"
+        "targetArtifact",
+        "targetCreature",
+        "targetEnchantment",
+        "targetPermanent"
       ],
       "draw": [
         "you"
@@ -8437,30 +10691,327 @@
     },
     "effectLists": {
       "since": "0.30",
-      "maxEffects": 2,
+      "maxEffects": 3,
       "maxTargeted": 1,
       "shapes": {
         "spell": [
+          "createToken.targetController",
+          "createToken.you",
           "damage.targetAny",
           "destroy.targetCreature",
+          "destroy.targetPermanent",
+          "discard.you",
           "draw.you",
           "gainLife.targetController",
           "gainLife.you",
           "loseLife.you",
-          "moveZone.targetCreature"
+          "moveZone.targetCreature",
+          "moveZone.targetCreatureYouControl",
+          "moveZone.movedByPreviousEffect",
+          "scry.you",
+          "damage.targetCreatureYouControl",
+          "grantKeyword.group",
+          "grantKeyword.targetArtifactOrCreature",
+          "grantKeyword.targetArtifactOrCreatureYouControl",
+          "grantKeyword.targetCreature",
+          "grantKeyword.targetCreatureYouControl",
+          "grantKeyword.targetPermanent",
+          "pump.group",
+          "pump.targetCreature",
+          "pump.targetCreatureYouControl",
+          "pump.targetPermanent",
+          "rollDice.you",
+          "untap.group"
         ],
         "triggered": [
+          "discard.you",
           "draw.you",
           "gainLife.you",
           "loseLife.you",
-          "sacrifice.self"
+          "sacrifice.self",
+          "scry.you",
+          "pump.triggerObject",
+          "rollDice.you"
         ]
       },
       "spellTargets": {
+        "createToken.targetController": "targetPermanent",
         "damage.targetAny": "targetAny",
+        "damage.targetCreatureYouControl": "targetCreatureYouControl",
         "destroy.targetCreature": "targetCreature",
+        "destroy.targetPermanent": "targetPermanent",
         "gainLife.targetController": "targetCreature",
-        "moveZone.targetCreature": "targetCreature"
+        "grantKeyword.targetArtifactOrCreature": "targetArtifactOrCreature",
+        "grantKeyword.targetArtifactOrCreatureYouControl": "targetArtifactOrCreatureYouControl",
+        "grantKeyword.targetCreature": "targetCreature",
+        "grantKeyword.targetCreatureYouControl": "targetCreatureYouControl",
+        "grantKeyword.targetPermanent": "targetPermanent",
+        "moveZone.targetCreature": "targetCreature",
+        "moveZone.targetCreatureYouControl": "targetCreatureYouControl",
+        "pump.targetCreature": "targetCreature",
+        "pump.targetCreatureYouControl": "targetCreatureYouControl",
+        "pump.targetPermanent": "targetPermanent"
+      },
+      "shapesSince": {
+        "createToken.targetController": "0.32",
+        "createToken.you": "0.32",
+        "damage.targetCreatureYouControl": "0.35",
+        "destroy.targetPermanent": "0.32",
+        "discard.you": "0.32",
+        "grantKeyword.group": "0.35",
+        "grantKeyword.targetArtifactOrCreature": "0.35",
+        "grantKeyword.targetArtifactOrCreatureYouControl": "0.35",
+        "grantKeyword.targetCreature": "0.35",
+        "grantKeyword.targetCreatureYouControl": "0.35",
+        "grantKeyword.targetPermanent": "0.35",
+        "moveZone.movedByPreviousEffect": "0.33",
+        "moveZone.targetCreatureYouControl": "0.33",
+        "pump.group": "0.35",
+        "pump.targetCreature": "0.35",
+        "pump.targetCreatureYouControl": "0.35",
+        "pump.targetPermanent": "0.35",
+        "pump.triggerObject": "0.35",
+        "rollDice.you": "0.35",
+        "scry.you": "0.34",
+        "untap.group": "0.35"
+      },
+      "lengthsSince": {
+        "2": "0.30",
+        "3": "0.35"
+      },
+      "singles": {
+        "spell": [
+          "grantKeyword.group",
+          "grantKeyword.targetArtifactOrCreature",
+          "grantKeyword.targetCreatureYouControl",
+          "grantKeyword.targetPermanent",
+          "pump.group",
+          "pump.targetCreatureYouControl",
+          "rollDice.you",
+          "untap.group"
+        ]
+      },
+      "singlesSince": "0.35",
+      "sameTargetSince": "0.35"
+    },
+    "spellGroups": {
+      "since": "0.35",
+      "of": "permanent",
+      "mode": "each",
+      "fields": [
+        "controller",
+        "mode",
+        "of",
+        "subtypes",
+        "types"
+      ],
+      "nodes": [
+        "grantKeyword",
+        "pump",
+        "untap"
+      ],
+      "word": "group"
+    },
+    "effectIf": {
+      "since": "0.35",
+      "kinds": [
+        "spell",
+        "triggered"
+      ],
+      "listOnly": true,
+      "conditions": {
+        "is": {
+          "required": [
+            "of",
+            "selector"
+          ],
+          "forbidden": [
+            "left",
+            "op",
+            "right"
+          ],
+          "needsSpellTargets": true
+        },
+        "compare": {
+          "required": [
+            "left",
+            "op",
+            "right"
+          ],
+          "forbidden": [
+            "of",
+            "selector"
+          ]
+        }
+      }
+    },
+    "diceResults": {
+      "since": "0.35",
+      "kinds": [
+        "spell",
+        "triggered"
+      ],
+      "maxRowEffects": 3,
+      "rowFlags": [
+        "optional"
+      ],
+      "amount": "diceResult",
+      "maxDice": 1,
+      "rowTargets": "none",
+      "afterTableForbids": [
+        "ifYouDid",
+        "ifYouDidNot"
+      ]
+    },
+    "spellAdditionalCosts": {
+      "since": "0.32",
+      "costs": [
+        "discard"
+      ],
+      "max": 1,
+      "fields": [
+        "count"
+      ]
+    },
+    "chosenObjects": {
+      "since": "0.32",
+      "mode": "chosen",
+      "of": "permanent",
+      "fields": [
+        "anyKeywords",
+        "anyTypes",
+        "attackedThisTurn",
+        "controller",
+        "mode",
+        "notKeywords",
+        "notSubtypes",
+        "notTypes",
+        "of",
+        "other",
+        "stats",
+        "subtypes",
+        "supertypes",
+        "types"
+      ],
+      "nodes": {
+        "moveZone": [
+          "triggered"
+        ]
+      },
+      "destinations": [
+        "hand"
+      ]
+    },
+    "zoneReturns": {
+      "since": "0.33",
+      "graveyardCard": {
+        "nodes": {
+          "moveZone": {
+            "activated": [
+              "battlefield",
+              "hand"
+            ],
+            "triggered": [
+              "battlefield",
+              "hand"
+            ]
+          }
+        },
+        "anyOfMemberFields": [
+          "subtypes",
+          "types"
+        ],
+        "shape": "triggerTarget.graveyardCard",
+        "notFromZone": "graveyard"
+      },
+      "selfFromGraveyard": {
+        "kind": "activated",
+        "zone": "graveyard",
+        "node": "moveZone",
+        "target": {
+          "self": true
+        },
+        "destinations": [
+          "hand"
+        ],
+        "effects": 1,
+        "costsNot": [
+          "removeCounters",
+          "tap",
+          "untap"
+        ],
+        "selfCostsNot": [
+          "discard",
+          "sacrifice"
+        ]
+      },
+      "sacrificeChosen": {
+        "of": "permanent",
+        "controller": "you",
+        "fields": [
+          "controller",
+          "of",
+          "subtypes",
+          "types"
+        ],
+        "max": 1,
+        "notWithEffects": [
+          "addMana",
+          "addManaIdentity"
+        ]
+      },
+      "exileUntil": {
+        "kind": "triggered",
+        "node": "moveZone",
+        "destination": "exile",
+        "until": [
+          "sourceLeaves"
+        ],
+        "target": {
+          "of": "permanent",
+          "mode": "target",
+          "fields": [
+            "controller",
+            "mode",
+            "notTypes",
+            "of",
+            "subtypes",
+            "types"
+          ]
+        }
+      },
+      "returnMoved": {
+        "shape": "moveZone.movedByPreviousEffect",
+        "destination": "battlefield",
+        "under": [
+          "owner",
+          "you"
+        ],
+        "delayUntil": [
+          "endStep"
+        ],
+        "after": "moveZone.targetCreatureYouControl",
+        "afterDestination": "exile"
+      },
+      "targetQuantity": {
+        "kinds": [
+          "upTo"
+        ],
+        "shapes": [
+          "moveZone.targetCreatureYouControl"
+        ]
+      },
+      "triggerSourceAnyOf": {
+        "members": [
+          {
+            "self": true
+          },
+          {
+            "of": "permanent",
+            "controller": "you",
+            "commander": true
+          }
+        ]
       }
     },
     "intrinsicLandMana": {

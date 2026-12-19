@@ -18,7 +18,7 @@ from deck_report import _expand_targets, compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 DSL = manifest_dsl()
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.30.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.35.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
 
 
@@ -54,11 +54,14 @@ def test_a_one_turn_team_pump_is_a_spell_effect_not_a_static():
     assert residue == [] and "abilities" not in card
     assert card["spell"]["effects"] == [{"node": "pump", "target": ANTHEM, "power": 1, "toughness": 0,
                                         "duration": "untilEndOfTurn"}]
-    # Since 0.3.35 the manifest lists a spell `pump`, but `spellTriples` has it only on target creature: the oracle
-    # names the group form `Constraint`, so the card is compiler-unsupported and never reaches the engine checker.
+    # Engine 0.3.35 to 0.3.50 had `pump` on target creature only (the oracle named the group form `Constraint`); engine 0.3.51
+    # (`v06.spellGroups`, DSL 0.35) reads it, so the card is supported, and `spellGroups` removed gives `Constraint` back.
     assert "pump" in MANIFEST["v06"]["abilityKinds"]["spell"]["effectsImplemented"]
-    assert not any(r["node"] == "pump" and r["targets"] == "none" for r in MANIFEST["spellTriples"])
     verdict = schema_first_verdicts(ORACLE, {"schemaVersion": DSL, "cards": [card]}, SCHEMA)[1][0]
+    assert verdict.supported
+    m = copy.deepcopy(MANIFEST)
+    del m["v06"]["spellGroups"]
+    verdict = schema_first_verdicts(ManifestOracle(m), {"schemaVersion": DSL, "cards": [card]}, SCHEMA)[1][0]
     assert not verdict.supported and verdict.cause == "Constraint"
 
 

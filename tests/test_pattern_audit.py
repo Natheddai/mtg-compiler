@@ -44,7 +44,9 @@ def test_p021_still_matches_bounce():
                                   "Create a 1/1 Goblin creature token with flying and haste.",
                                   "Create a 1/1 Goblin creature token with vigilance."])
 def test_p019_rejects_unconsumed_keywords(text):
-    assert _compiled(text, type_line="Sorcery") is None
+    # P019 itself still refuses them; at DSL 0.35 batch 6's token clause reads the keywords in full (`test_batch6.py`),
+    # so the premise is checked at the stamp before it.
+    assert compile_card(_card(text, type_line="Sorcery"), "0.34", CAPS)[0] is None
 
 
 def test_p019_flying_still_compiles():
@@ -578,6 +580,15 @@ NEGATIVE_CASES: dict[str, list[str]] = {
     "P099_exile_then_gain_life": [
         "Exile target creature. You gain 3 life.",
         "Destroy target creature. Its controller gains life equal to its power.",
+    ],
+    "P102_spell_effect_clauses": [
+        "Draw a card. Destroy target creature.",
+    ],
+    "P103_activated_effect_clauses": [
+        "{2}{G}, Sacrifice a land: Return this card from your graveyard to your hand.",
+    ],
+    "P104_trigger_effect_clauses": [
+        "Whenever this creature attacks, draw a card.",
     ],
 }
 

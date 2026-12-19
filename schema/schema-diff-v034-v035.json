@@ -1,0 +1,31 @@
+{
+  "oldVersion": "0.34",
+  "newVersion": "0.35",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/amount/oneOf/1/properties/kind/enum: \u002BdiceResult",
+    "enum #/$defs/effectV06/properties/if/properties/condition/enum: \u002Bcompare",
+    "enum #/$defs/effectV06/properties/if/properties/condition/enum: \u002Bis",
+    "enum #/$defs/effectV06/properties/if/properties/of/enum: \u002Btarget",
+    "enum #/$defs/effectV06/properties/if/properties/op/enum: \u002BatLeast",
+    "enum #/$defs/spellTarget/enum: \u002BtargetArtifactOrCreature",
+    "required(new) #/$defs/effectV06/properties/if: \u002Bcondition",
+    "required(new) #/$defs/effectV06/properties/results/items: \u002Beffects",
+    "required(new) #/$defs/effectV06/properties/results/items: \u002Bmin",
+    "property #/$defs/effectV06: \u002Bif",
+    "property #/$defs/effectV06: \u002Bresults",
+    "property #/$defs/effectV06/properties/if: \u002Bcondition",
+    "property #/$defs/effectV06/properties/if: \u002Bleft",
+    "property #/$defs/effectV06/properties/if: \u002Bof",
+    "property #/$defs/effectV06/properties/if: \u002Bop",
+    "property #/$defs/effectV06/properties/if: \u002Bright",
+    "property #/$defs/effectV06/properties/if: \u002Bselector",
+    "property #/$defs/effectV06/properties/results/items: \u002Beffects",
+    "property #/$defs/effectV06/properties/results/items: \u002Bmax",
+    "property #/$defs/effectV06/properties/results/items: \u002Bmin"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

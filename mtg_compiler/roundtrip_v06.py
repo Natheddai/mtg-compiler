@@ -244,6 +244,8 @@ def render_amount(a) -> str:
             stat = _STAT_WORD.get(a.get("stat"), a.get("stat", "stat"))
             of = render_selector(a.get("of", {}), plural=True)
             return f"the greatest {stat} among {of}" if k == "greatest" else f"the total {stat} of {of}"
+        if k == "diceResult":                                        # 0.35 (engine 0.3.51): "X is the result"
+            return "the result"
         if k == "eventAmount":                                       # 0.26: the damage actually dealt
             return "that much"
         if k == "keywordValue":                                      # 0.29: the sum of the affected creature's bushido
@@ -352,6 +354,9 @@ EFFECTS = {
     "rollDice": lambda e: _render_roll_dice(e),
     # since 0.28 (engine 0.3.42, card batch 4)
     "untap": lambda e: f"untap {render_selector(e['target'])}",
+    # since 0.32 / 0.34 (engine 0.3.48, 0.3.50, batch 6a): discard and scry
+    "discard": lambda e: f"{render_selector(e['target'])} discards {_cnt(e.get('count', 1), 'card')}",
+    "scry": lambda e: f"{render_selector(e['target'])} scries {render_amount(e.get('count', 1))}",
     "additionalCombatPhase": lambda e: "after this phase, there is an additional combat phase",
     "mustBlock": lambda e: f"{render_selector(e['target'])} blocks {render_selector(e['attacker'])} this turn if able",
     "castFromGraveyard": lambda e: f"you may cast {render_selector(e['target'])} this turn",

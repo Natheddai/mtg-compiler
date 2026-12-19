@@ -195,12 +195,12 @@ LATE_WITNESSES = [
       "abilities": [{"kind": "triggered", "trigger": {"on": "dealsDamage", "orOn": ["isDealtDamage"],
                                                       "source": {"self": True}, "combat": True},
                      "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
-     "0.30", (False, "Constraint")),
+     "0.35", (False, "Constraint")),
 ] + [
     # Engine 0.3.46 (v0.30): the `eventAmount` and `triggerPlayer` constraints, which the regenerated random corpus no
     # longer draws (each witness makes only the named constraint, or one more than the others, fire).
     ({"id": f"e{i}", "oracleId": f"o-e{i}", "name": f"E{i}", "types": ["Creature"], "power": 1, "toughness": 1,
-      "abilities": [ab]}, "0.30", (False, "Constraint"))
+      "abilities": [ab]}, "0.35", (False, "Constraint"))
     for i, ab in enumerate([
         {"kind": "triggered", "trigger": {"on": "attacks", "source": {"self": True}},                   # NeedsDamageEvent
          "effects": [{"node": "damage", "amount": {"kind": "eventAmount"}, "target": {"mode": "target", "of": "any"}}]},
@@ -276,7 +276,10 @@ def test_corpus_exercises_every_cause():
     # 0.3.38 re-pin (schema v0.27): 196 supported (was 223). The generator draws from the new lists (transform, the
     # dfc layout, hybrid symbols, the new selector fields), so the same seed draws other cards; the 2000 cards of the
     # 0.3.37 corpus re-judged by this oracle at their 0.26 stamp flip none (I13; checked in the re-pin's report).
-    assert sum(r["verdict"]["supported"] for r in ROWS) >= 190
+    # 0.3.51 re-pin (schema v0.35, C6): 169 supported (was 196). The generator draws from the new nodes, slots and
+    # lists (discard, scry, results tables, additional costs, zone returns), so the same seed draws other cards; the 2000
+    # cards of the 0.3.46 corpus re-judged by this oracle at their 0.30 stamp flip none (I13; checked in the report).
+    assert sum(r["verdict"]["supported"] for r in ROWS) >= 160
 
 
 def test_cross_check_is_still_pending():
@@ -382,6 +385,28 @@ SUPPORTED += [
               "effects": [{"node": "damage", "amount": 1, "source": sel("effectSource", "triggerObject"),
                            "target": sel("target", "you")}]}),
 ]
+# Engine 0.3.51 (v0.35, C6): entries the regenerated random corpus no longer draws: an activated `destroy` on each of its
+# words and an activated `search`, a triggered `moveZone` (a card in your graveyard, zoneReturns.graveyardCard), a spell
+# grantKeyword on `targetArtifactOrCreature`, and the blink pair with `movedByPreviousEffect` (zoneReturns.returnMoved).
+SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": "destroy", "target": sel("target", w)}))
+              for w in MANIFEST["v06"]["activatedTargets"].get("destroy", [])]
+SUPPORTED += [
+    creature(activated([{"cost": "tap"}], {"node": "search", "filter": {"of": "card", "types": ["Land"]},
+                                           "destination": "hand", "shuffle": "after"})),
+    creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "you")},
+              "effects": [{"node": "moveZone", "destination": "hand",
+                           "target": {"of": "card", "mode": "target", "controller": "you", "zone": "graveyard",
+                                      "types": ["Creature"]}}]}),
+    {"id": "w21", "oracleId": "o-w21", "name": "W21", "types": ["Instant"],
+     "spell": {"targets": "targetArtifactOrCreature", "effects": [
+         {"node": "grantKeyword", "keyword": "hexproof", "duration": "untilEndOfTurn",
+          "target": sel("target", "targetArtifactOrCreature")}]}},
+    {"id": "w22", "oracleId": "o-w22", "name": "W22", "types": ["Instant"],
+     "spell": {"targets": "targetCreatureYouControl", "effects": [
+         {"node": "moveZone", "destination": "exile", "target": sel("target", "targetCreatureYouControl")},
+         {"node": "moveZone", "destination": "battlefield", "under": "owner", "delayUntil": "endStep",
+          "target": sel("target", "movedByPreviousEffect")}]}},
+]
 # Engine 0.3.37 (v0.26): `triggerPlayer` needs a player event (constraint triggerPlayerNeedsPlayerEvent), so its
 # witness fires on castSpell (manifest castSource); `addCounters` takes a counter `kind` and a `count`.
 SUPPORTED += [creature({"kind": "triggered",
@@ -397,7 +422,7 @@ SUPPORTED += [creature({"kind": "triggered",
                                                    if n == "mustBlock" else
                                                    {"keyword": "flying"} if n == "grantKeyword" else
                                                    {"sides": 20} if n == "rollDice" else
-                                                   {("count" if n in ("draw",) else "amount"): 1}),
+                                                   {("count" if n in ("draw", "scry") else "amount"): 1}),   # scry: `count` from 0.3.50
                                     **({"color": "R"} if n == "addMana" else {}), "target": sel("target", w)}]})
               for n, words in MANIFEST["v06"]["triggerShapes"].items() if n != "attach" for w in words]
 # Engine 0.3.8 (E2): one witness per `damageRecipient` word, judged at the manifest's own DSL (0.10).
@@ -482,7 +507,11 @@ NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}
             'spellTriples[{"node": "damage", "target": "eachCreatureOpponentsControl", "targets": "none"}]',
             # A dfc card is judged by `v06.dfc` (C# Dfc) before the card's `layout` is read; the `layouts` entry is
             # read only by a dfc card stamped before dfc's `since` (Unimplemented, not Vocabulary).
-            'layouts["dfc"]'}
+            'layouts["dfc"]',
+            # Engine 0.3.49 (manifest v06.zoneReturns): a triggered moveZone is a zone return, judged whole by
+            # `v06.zoneReturns` before the effectsImplemented table is read (C# order), and no other triggered moveZone has
+            # a shape (triggerShapes lists none), so removing the entry flips nothing at the manifest's own DSL.
+            'v06.abilityKinds.triggered.effectsImplemented["moveZone"]'}
 
 
 def _entries(m):
@@ -767,7 +796,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.30"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.35"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 
