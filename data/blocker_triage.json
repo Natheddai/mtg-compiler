@@ -1542,7 +1542,7 @@
   "layout 'prepare' not implemented (multi-face card)": [
    "multi-face"
   ],
-  "magecraft — whenever you cast or copy an instant or sorcery spell, create a treasure token.": [
+  "whenever you cast or copy an instant or sorcery spell, create a treasure token.": [
    "token-in-trigger",
    "trigger-events"
   ],
@@ -1643,9 +1643,6 @@
   ],
   "storied.": [
    "storied"
-  ],
-  "target creature gets -N/-N until end of turn.": [
-   "spell-continuous"
   ],
   "target creature you control gets +x/+x and gains hexproof and indestructible until end of turn.": [
    "spell-continuous",

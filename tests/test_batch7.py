@@ -258,3 +258,60 @@ def test_second_damage_effect_ablation_each_manifest_gate_is_named_when_removed(
     mutate(m)
     refused = activated_extras.second_effect_refusal(m and host, m, DSL, "damage")
     assert isinstance(refused, Refused) and refused.construct == "activated_two_effects", refused
+
+
+# ---- a triggered ability of one sentence with two or more clauses (P104 for one sentence)
+TWO_CLAUSES = [
+    ("When this creature enters, draw a card, then discard a card.", ["draw", "discard"]),
+    ("When this creature enters, draw two cards, then discard two cards.", ["draw", "discard"]),
+    ("Whenever this creature attacks, scry 1, then draw a card.", ["scry", "draw"]),
+]
+
+
+@pytest.mark.parametrize("text,nodes", TWO_CLAUSES, ids=[t[:50] for t, _ in TWO_CLAUSES])
+def test_a_one_sentence_trigger_with_two_clauses_is_read(text, nodes):
+    abilities, _s = _read(text)
+    assert [e["node"] for e in abilities[0]["effects"]] == nodes
+
+
+def test_one_sentence_trigger_older_stamp_and_neighbours():
+    _a, _s, residue, missing = _parse("When this creature enters, draw a card, then discard a card.", OLD)
+    assert residue or missing
+    for text in ("When this creature enters, discard a card, then draw a card. If you do, scry 1.",
+                 "Whenever this creature attacks, you may discard a card. If you do, draw a card."):
+        _a, _s, residue, missing = _parse(text)
+        assert residue or missing, text
+
+
+def test_the_engine_checker_accepts_the_two_clause_trigger():
+    require_checker_or_skip()
+    assert _judge("When this creature enters, draw a card, then discard a card.", "Creature — Human")["fullySupported"]
+
+
+# ---- an activated pinger
+@pytest.mark.parametrize("text", [
+    "{T}: This creature deals 1 damage to any target.",
+    "{1}, {T}: This creature deals 2 damage to any target.",
+    "{T}: This creature deals 1 damage to any target and 1 damage to you.",
+])
+def test_an_activated_damage_to_any_target(text):
+    abilities, _s = _read(text)
+    effects = abilities[0]["effects"]
+    assert effects[0]["node"] == "damage" and effects[0]["target"] == {"mode": "target", "of": "any"}
+    assert len(effects) == (2 if "to you" in text else 1)
+
+
+@pytest.mark.parametrize("text", [
+    "{T}: This creature deals X damage to any target.",
+    "{T}: This creature deals 1 damage to any target and 1 damage to any target of an opponent's choice.",
+    "{T}: This creature deals 1 damage to target creature and 1 damage to you.",
+])
+def test_pinger_neighbours_stay_residue(text):
+    _a, _s, residue, missing = _parse(text)
+    assert residue or missing, text
+
+
+def test_the_engine_checker_accepts_a_pinger():
+    require_checker_or_skip()
+    assert _judge("{T}: This creature deals 1 damage to any target and 1 damage to you.", "Creature — Human")["fullySupported"]
+    assert _judge("{T}: This creature deals 1 damage to any target.", "Creature — Human")["fullySupported"]

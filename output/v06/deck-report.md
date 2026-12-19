@@ -113,7 +113,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Shadowspear | {1}: Permanents your opponents control lose hexproof and indestructible until end of turn. |  |  |
 | Spectator Seating |  | supported | pass |
 | Sram, Senior Edificer |  | supported | pass |
-| Storm-Kiln Artist | This creature gets +1/+0 for each artifact you control.; Magecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token. |  |  |
+| Storm-Kiln Artist | This creature gets +1/+0 for each artifact you control.; Whenever you cast or copy an instant or sorcery spell, create a Treasure token. |  |  |
 | Sunbillow Verge |  | supported | pass |
 | Sword of Vengeance |  | supported | pass |
 | Tarrian's Soulcleaver |  | supported | pass |
@@ -202,7 +202,7 @@ Check these: the removed parentheses contain `{T}:` or a whole cost sentence.
 | Swords to Plowshares |  | supported | pass |
 | Tarrian's Soulcleaver |  | supported | pass |
 | Thran Power Suit | Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}. |  |  |
-| Umezawa's Jitte | Whenever equipped creature deals combat damage, put two charge counters on ~.; Remove a charge counter from ~: Choose one —.; Equipped creature gets +2/+2 until end of turn.; Target creature gets -1/-1 until end of turn. |  |  |
+| Umezawa's Jitte | Whenever equipped creature deals combat damage, put two charge counters on ~.; Remove a charge counter from ~: Choose one —.; Equipped creature gets +2/+2 until end of turn.; You gain 2 life. |  |  |
 | Vulshok Morningstar |  | supported | pass |
 | Whispersilk Cloak |  | supported | pass |
 | Winds of Abandon | Exile target creature you don't control.; For each creature exiled this way, its controller searches their library for a basic land card.; Those players put those cards onto the battlefield tapped, then shuffle.; Overload {4}{W}{W}. |  |  |

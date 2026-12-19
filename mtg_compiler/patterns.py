@@ -1187,6 +1187,9 @@ MISSING_PATTERNS: list[dict] = [
     {
         "id": "M08_discard_cost",
         "regex": r"[Dd]iscard (a|~|your)",
+        # Card batch 7 (DSL 0.35): a triggered sentence whose "discard a card" is an effect clause ("..., then discard a card.")
+        # goes on to `batch6.read`; any other discard stays a missing cost.
+        "excepts": [(r"^(?:When|Whenever|At the beginning)\b[^:\"]*, (?:then )?discard (?:a|one|two|three) cards?\.?$", "0.35")],
         "construct": "cost_discard",
         "proposedNodeShape": {"cost": "discard", "params": {"what": "<card>"}},
     },

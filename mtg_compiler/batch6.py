@@ -266,6 +266,13 @@ def _clause(c: str, low: str, st: State, man: dict, dsl: str) -> list[dict] | Re
         if cond is None or not isinstance(eff, list) or cond.get("controller") or cond.get("mode"):
             return None
         return [dict(eff[0], **{"if": {"condition": "is", "of": "target", "selector": cond}})]
+    m = re.fullmatch(r"(?:~|this [a-z]+) deals (?P<n>\d+) damage to any target(?: and (?P<k>\d+) damage to you)?", low)
+    if m and st.kind == "activated":           # card batch 7: a pinger ("{T}: This creature deals 1 damage to any target.")
+        st.word, st.sel = "targetAny", dict(_ref_word("targetAny", man))
+        out = [{"node": "damage", "amount": int(m.group("n")), "target": dict(st.sel)}]
+        if m.group("k"):
+            out.append({"node": "damage", "amount": int(m.group("k")), "target": dict(YOU)})
+        return out
     m = re.fullmatch(r"~ deals (?P<n>\d+) damage to target (?P<np>.+)", low.replace("~", "~"))
     if m or re.fullmatch(r"~ deals (\d+) damage to target (.+)", c):
         mm = m or re.fullmatch(r"~ deals (?P<n>\d+) damage to target (?P<np>.+)", c)
@@ -454,7 +461,13 @@ def read(sentence: str, dsl: str, parse_one=None) -> tuple[str, dict] | None:
         if built is not None:
             return ACTIVATED_ID, (_missing(built, s) if isinstance(built, Refused) else {"ability": built})
         return None
-    if re.match(TRIGGER_REGEX, s) or re.match(r"^[^:]{1,80}: ", s):
+    if re.match(TRIGGER_REGEX, s):
+        # card batch 7: a triggered ability of one sentence with two or more clauses ("..., draw a card, then discard a card.")
+        built = batch2.build_trigger(s, man, dsl)
+        if isinstance(built, dict) and len(built.get("effects", [])) >= 2:
+            return TRIGGER_ID, {"ability": built}
+        return None
+    if re.match(r"^[^:]{1,80}: ", s):
         return None
     built = parse_spell(s, man, dsl)
     if built is None:

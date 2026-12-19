@@ -7,8 +7,11 @@ what is emitted (C3) and the oracle judges the finished card (C4).
                                          "enters tapped unless ..." and "enters tapped and ..." are other sentences, unread.
   second effect "<A>. ~ deals N damage to you."  -> the second effect of the activated ability before it on its line
                                          (a painland: `activated_extras.second_effect_refusal` gates it, `damage` on `you`).
-Also in this batch (not in this file): signed and joined pumps in `batch6._grant_or_pump`, the host's own pump or keyword grant
-in `batch6._clause`, the keyword lines in `keywords.py` (`shroud`, `~ can't block`, `~ can't attack`).
+Also in this batch (not in this file): signed and joined pumps in `batch6._grant_or_pump`; the host's own pump or keyword grant
+and an activated "deals N damage to any target[ and N damage to you]" in `batch6._clause`; a one-sentence trigger of two or
+more clauses in `batch6.read` (with the M08 exception for "..., then discard a card"); the keyword lines in `keywords.py`
+(`shroud`, `~ can't block`, `~ can't attack`, `~ can't attack or block`); the ability words dropped in front of a trigger
+(`strip_ability_words`, below).
 """
 
 from __future__ import annotations
