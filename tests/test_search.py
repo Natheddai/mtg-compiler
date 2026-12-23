@@ -26,7 +26,7 @@ from deck_report import compile_card, judge_card  # noqa: E402
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.39.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
-DSL = "0.38"
+DSL = "0.39"
 
 
 def _card(text, type_line="Sorcery", name="Search Probe"):

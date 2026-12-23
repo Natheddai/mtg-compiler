@@ -51,7 +51,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.55.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.56.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -137,7 +137,8 @@ Damage `source` (0.26):
 - `draw`: `count`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `gainControl`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `gainLife`: `amount`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
-- `grantKeyword`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `keyword`: one of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `storied`, `trample`, `vigilance`, `ward`; `keywords` (optional): list of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `storied`, `trample`, `vigilance`, `ward`; `optional` (optional): bool; `target`: a target word (see Target words)
+- `grantKeyword`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `from` (optional): object; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `keyword`: one of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `protection`, `reach`, `shroud`, `storied`, `trample`, `vigilance`, `ward`; `keywords` (optional): list of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `storied`, `trample`, `vigilance`, `ward`; `optional` (optional): bool; `target`: a target word (see Target words)
+- `lookTop`: `count`: whole number; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `rest`: one of `bottomRandom`, `top`, `topOrGraveyard`; `take`: object
 - `loseLife`: `amount`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `moveZone`: `delayUntil` (optional): one of `endStep`; `destination`: one of `battlefield`, `exile`, `graveyard`, `hand`, `libraryBottom`, `libraryTop`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words); `under` (optional): one of `owner`, `you`; `until` (optional): one of `sourceLeaves`
 - `mustBlock`: `attacker`: a target word (see Target words); `duration` (optional): one of `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
@@ -190,7 +191,7 @@ Exactly 1 effect. Allowed (node, target word, `spell.targets`):
 
 ### Triggered abilities (`"kind": "triggered"`)
 
-`trigger.on`: `attacks`, `becomesBlocked`, `becomesTapped`, `becomesTarget`, `blocks`, `castSpell`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `isDealtDamage`, `leavesBattlefield`, `rollsDice`, `upkeep`. `trigger.source`: a trigger source word.
+`trigger.on`: `attacks`, `becomesBlocked`, `becomesTapped`, `becomesTarget`, `blocks`, `castSpell`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `gainsLife`, `isDealtDamage`, `leavesBattlefield`, `rollsDice`, `upkeep`. `trigger.source`: a trigger source word.
 Exactly 1 effect. Allowed (node, target word):
 
 - `addCounters`: `equippedCreature`, `self`, `triggerObject`
