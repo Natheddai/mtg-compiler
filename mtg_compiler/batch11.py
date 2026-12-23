@@ -54,10 +54,88 @@ def _missing(built: Refused, s: str) -> tuple[str, dict]:
                                  "proposedNodeShape": {"note": built.reason}}}
 
 
+_STORY = re.compile(r"As long as you have an enduring story, (?P<rest>.+)", re.I)
+_GROUPS = {"creatures you control": {"types": ["Creature"]},
+           "artifacts and creatures you control": {"anyTypes": ["Artifact", "Creature"]},
+           "creature tokens you control that are enchanted or equipped":
+               {"types": ["Creature"], "token": True, "attachedBy": {"anySubtypes": ["Aura", "Equipment"]}}}
+_GROUP = re.compile(r"(?P<subj>" + "|".join(_GROUPS) + r") (?:get \+(?P<p>\d+)/\+(?P<t>\d+)|have (?P<kw>ward \{\d+\}))\.?",
+                    re.I)
+_EXTRA = re.compile(r"if a triggered ability of an? (?P<sub>[A-Z][a-z]+) you control triggers, that ability triggers an "
+                    r"additional time\.?", re.I)
+
+
+def _story(man: dict, dsl: str) -> dict | Refused:
+    spec = man["v06"]["conditions"]["kinds"].get("enduringStory")
+    if not spec or not dsl_at_least(dsl, spec.get("since", SINCE)):
+        return Refused("enduring_story", "the pinned manifest has no enduring story condition")
+    return {"condition": "enduringStory"}
+
+
+def _while(ability: dict, cond: dict | None) -> dict:
+    return dict(ability, duration="asLongAs", **{"while": cond}) if cond else ability
+
+
+def group_static(m: re.Match, cond: dict | None, man: dict, dsl: str) -> dict | Refused | None:
+    from . import grants
+    selector = _GROUPS[m.group("subj").lower()]
+    since = man["v06"]["filteredAffected"].get("fieldsSince", {})
+    if any(f in since and not dsl_at_least(dsl, since[f]) for f in selector):
+        return Refused("group_static", "the pinned manifest cannot filter a static's group this way")
+    if m.group("kw"):
+        item = grants.grant_item(m.group("kw"), man, dsl, [])
+        if item is None or isinstance(item, Refused):
+            return item
+    else:
+        item = {"static": "modifyPT", "power": int(m.group("p")), "toughness": int(m.group("t"))}
+    affected = {"of": "permanent", "controller": "you", "mode": "each", **selector}
+    return _while({"kind": "static", **item, "affected": affected, "duration": "indefinite"}, cond)
+
+
+def extra_trigger(m: re.Match, cond: dict | None, man: dict, dsl: str) -> dict | Refused | None:
+    v06 = man["v06"]
+    since = v06["abilityKinds"]["static"]["fields"]["static"].get("valuesSince", {}).get("extraTrigger")
+    if since is None or not dsl_at_least(dsl, since):
+        return Refused("extra_trigger", "the pinned manifest has no additional trigger")
+    sub = _subtype(m.group("sub"), man)
+    if sub is None:
+        return None
+    return _while({"kind": "static", "static": "extraTrigger", "duration": "whileSourceRemains",
+                   "affected": {"of": "permanent", "controller": "you", "mode": "each", "subtypes": [sub]}}, cond)
+
+
+def story_static(s: str, man: dict, dsl: str) -> dict | Refused | None:
+    """A static of a group, on its own or while you have an enduring story (which also gates `attackCost`)."""
+    story = _STORY.fullmatch(s)
+    body, cond = (story.group("rest") if story else s), None
+    if story:
+        cond = _story(man, dsl)
+        if isinstance(cond, Refused):
+            return cond
+    m = _GROUP.fullmatch(body)
+    if m:
+        # Without the condition, "creatures you control get ..." is an older reader's sentence.
+        if not story and m.group("subj").lower() == "creatures you control":
+            return None
+        return group_static(m, cond, man, dsl)
+    m = _EXTRA.fullmatch(body)
+    if m:
+        return extra_trigger(m, cond, man, dsl)
+    if story:
+        from .patterns import parse_text
+        abilities = parse_text(body[0].upper() + body[1:], dsl)[0]
+        if len(abilities) == 1 and abilities[0].get("static") == "attackCost":
+            return _while(abilities[0], cond)
+    return None
+
+
 def read(sentence: str, man: dict, dsl: str) -> tuple[str, dict] | None:
     if not dsl_at_least(dsl, SINCE):
         return None
     s = sentence.strip()
+    built = story_static(s, man, dsl)
+    if built is not None:
+        return _missing(built, s) if isinstance(built, Refused) else (ID, {"abilities": [built]})
     if _LAND.fullmatch(s):
         built = additional_land(man, dsl)
         return _missing(built, s) if isinstance(built, Refused) else (ID, {"spell": {"targets": "none", "effects": built}})

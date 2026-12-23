@@ -21,7 +21,8 @@ from mtg_compiler.version import manifest_dsl  # noqa: E402
 
 DSL = manifest_dsl()
 MAN = events._manifest()
-CARDS = ["Explore", "Sigarda's Aid", "Iron Hills Blacksmith"]
+CARDS = ["Explore", "Sigarda's Aid", "Iron Hills Blacksmith",
+         "Thorin Oakenshield", "Fíli the Pathfinder", "Dáin, Lord of the Iron Hills"]
 
 
 @pytest.fixture(scope="module")
@@ -53,3 +54,33 @@ def test_additional_land_refused_without_the_manifest_key():
 ])
 def test_flash_permission_refused_by_name(sentence, construct):
     assert batch11.read(sentence, MAN, DSL)[1]["missing_only"]["construct"] == construct
+
+
+def test_storied_group_shapes():
+    _, frag = batch11.read("As long as you have an enduring story, artifacts and creatures you control have ward {1}.",
+                           MAN, DSL)
+    ab, = frag["abilities"]
+    assert (ab["keyword"], ab["cost"], ab["affected"]["anyTypes"], ab["duration"], ab["while"]) == \
+        ("ward", "{1}", ["Artifact", "Creature"], "asLongAs", {"condition": "enduringStory"})
+    assert batch11.read("Creature tokens you control that are enchanted or equipped get +1/+1.", MAN, "0.37") is None
+
+
+def test_enduring_story_gates_attack_cost():
+    _, frag = batch11.read("As long as you have an enduring story, creatures can't attack you unless their controller "
+                           "pays {1} for each of those creatures.", MAN, DSL)
+    ab, = frag["abilities"]
+    assert (ab["static"], ab["duration"], ab["while"]) == ("attackCost", "asLongAs", {"condition": "enduringStory"})
+
+
+def test_enduring_story_refused_without_the_manifest_condition():
+    man = copy.deepcopy(MAN)
+    del man["v06"]["conditions"]["kinds"]["enduringStory"]
+    got = batch11.read("As long as you have an enduring story, creatures you control get +1/+1.", man, DSL)
+    assert got[1]["missing_only"]["construct"] == "enduring_story"
+
+
+def test_group_static_refused_when_the_filter_is_too_new():
+    man = copy.deepcopy(MAN)
+    man["v06"]["filteredAffected"]["fieldsSince"]["token"] = "0.99"
+    got = batch11.read("Creature tokens you control that are enchanted or equipped get +1/+1.", man, DSL)
+    assert got[1]["missing_only"]["construct"] == "group_static"
