@@ -1078,7 +1078,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.55",
+  "engineVersion": "0.3.56",
   "groups": [
     {
       "capabilities": [
