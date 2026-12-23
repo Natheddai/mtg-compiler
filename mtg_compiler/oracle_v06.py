@@ -426,6 +426,7 @@ class ManifestOracle:
                     self._ability(a, 0)
         if wards > _get(_get(M, "ward"), "maxPerCard"):
             self._bad("Unimplemented")
+        self._not_also_on_entry(c)
         sp = _prop(c, "spell")
         if sp is not _MISSING:
             if _kind(sp) != "Object":
@@ -1130,6 +1131,19 @@ class ManifestOracle:
                 if not re.search(_get(self.V, "manaPattern"), v) and not self._name_symbols(v, where) \
                         and not self._hybrid_ok(v) and not self._phyrexian_ok(v, where):
                     self._bad("Parameter")
+        elif typ == "chosenColors":
+            # 0.3.56 (manifest field type "chosenColors"): exactly one {"chosen": "color"}.
+            if _kind(v) != "Array" or len(v) == 0:
+                self._bad("Structure")
+                return
+            for cc in v:
+                if isinstance(cc, str):
+                    if not _has(_get(spec, "values"), cc):
+                        self._bad("Vocabulary")
+                elif not (_kind(cc) == "Object" and len(cc) == 1 and _str(cc, "chosen") == "color"):
+                    self._bad("Structure")
+            if len(v) != 1 or isinstance(v[0], str):
+                self._bad("Unimplemented")
         elif typ == "colorCombos":
             # 0.3.38 (manifest field type "colorCombos"): a non-empty array of equal-length, non-empty lists of `values`.
             if _kind(v) != "Array":
@@ -2060,6 +2074,8 @@ class ManifestOracle:
                     or (esv is not _MISSING and int(str(esv).split(".")[1]) > self._minor)):
                 self._bad("Slot")
                 continue
+            if self._put_back(e, node, kind):   # 0.3.56 (E8b)
+                continue
             before = len(self.bad)
             self.last_word = None
             self._fields(e, _get(en, "slots"), kind, None, e, "node")
@@ -2133,6 +2149,35 @@ class ManifestOracle:
                                             for x, xv in eskn.items()):
                 self._bad("Unimplemented")
                 continue
+            # 0.3.56 (E8b): resolutionPayment, whenPaid, lookTop and resolutionChoice.grant.
+            rp = self._on("resolutionPayment")
+            if len(self.bad) == before and rp is not None and node == _str(rp, "node") \
+                    and not (_flag(e, _str(rp, "needs"))
+                             and re.search(_str(rp, "pattern"), _str(e, _str(rp, "field")) or "")):
+                self._bad("Unimplemented")
+                continue
+            wp = self._on("whenPaid")
+            if is_list and len(self.bad) == before and wp is not None and node == _str(wp, "node") \
+                    and not self._when_paid(e, wp):
+                self._bad("Unimplemented")
+                continue
+            lt = self._on("lookTop")
+            if len(self.bad) == before and lt is not None and node == _str(lt, "node"):
+                tk = e["take"]
+                if tk["upTo"] > _get(lt, "maxTake") or _str(tk["filter"], "of") != _str(lt, "of") \
+                        or (_has(_get(lt, "restsOneCard"), _str(e, "rest")) and e["count"] > 1):
+                    self._bad("Unimplemented")
+                    continue
+            rc = self._on("resolutionChoice")
+            if len(self.bad) == before and rc is not None and node == _str(_get(rc, "grant"), "node"):
+                g = _get(rc, "grant")
+                chosen = _str(e, "keyword") == _str(g, "keyword")
+                if chosen != (_prop(e, _str(g, "param")) is not _MISSING):
+                    self._bad("Slot")
+                    continue
+                if chosen and (not is_list or _prop(e, "keywords") is not _MISSING):
+                    self._bad("Unimplemented")
+                    continue
             # 0.3.49 (manifest v06.zoneReturns): a zone return is judged whole; its later slots exist only there.
             zre = self._zr_on()
             if node == "moveZone" and len(self.bad) == before and zre is not None:
@@ -2176,7 +2221,8 @@ class ManifestOracle:
                     self._bad("Unimplemented")
                     continue
             if is_list:
-                list_words.append(self.last_word if len(self.bad) == before else None)
+                w = self._wordless(node)   # 0.3.56: `choose` and the like have no target
+                list_words.append(None if len(self.bad) != before else (self.last_word if w is None else w))
             if len(self.bad) == before:
                 self._effect_if(e, kind, true_list, spell_targets)   # 0.3.51 (manifest v06.effectIf)
             iyd2 = _prop(e, "ifYouDid") is True
@@ -2238,6 +2284,18 @@ class ManifestOracle:
                 self._bad("Unimplemented")
         self._computed_amounts(kind, v, has_target or (spell_targets is not None and spell_targets != "none"))
         self._dice_result_amounts(v, False)   # 0.3.51 (manifest v06.diceResults.amount)
+        rp = self._on("resolutionPayment")    # 0.3.56 (E8b)
+        if rp is not None and sum(1 for x in v if _kind(x) == "Object"
+                                  and _str(x, "node") == _str(rp, "node")) > _get(rp, "maxPerList"):
+            self._bad("Unimplemented")
+        if self._on("resolutionChoice") is not None:
+            self._resolution_choices(v, kind)
+        wp = self._on("whenPaid")
+        if is_list and wp is not None:        # a payment earlier in the list
+            nodes = [_str(x, "node") if _kind(x) == "Object" else None for x in v]
+            after = _str(wp, "after")
+            if _str(wp, "node") in nodes and (after not in nodes or nodes.index(after) > nodes.index(_str(wp, "node"))):
+                self._bad("Unimplemented")
 
     @staticmethod
     def _list_shape(el, shapes, node, w, spell_targets) -> bool:
@@ -2367,6 +2425,9 @@ class ManifestOracle:
 
     def _effect_word(self, node, e, kind):
         """A whole effect's list word: a triggered chosen target's, a search's `library`, else its target's."""
+        w = self._wordless(node)                              # 0.3.56 (E8b)
+        if w is not None:
+            return w
         if self._e7a_on():
             if kind == "spell" and node == "search":
                 return _str(e, "library")
@@ -2377,6 +2438,109 @@ class ManifestOracle:
                     return _str(tl, "word") if self._trigger_list_target_ok(e, node, t, tl) else None
         x = _prop(e, "target")
         return None if x is _MISSING else self._list_word(node, x, kind)
+
+    def _on(self, key):
+        """The v06.<key> entry when the file's version has it, else None."""
+        e = _prop(self.V, key)
+        return e if e is not _MISSING and self._in_version(e) else None
+
+    def _wordless(self, node):
+        """0.3.56 (C# Wordless): the list word of a node without a target (resolutionChoice, lookTop, ...), or None."""
+        for k in ("resolutionChoice", "lookTop", "resolutionPayment", "whenPaid"):
+            m = self._on(k)
+            if m is not None and node == _str(m, "node"):
+                return _str(m, "word")
+        return None
+
+    def _put_back(self, e, node, kind) -> bool:
+        """0.3.56 (manifest v06.putBack): the one shape of putting cards from hand on the library, judged whole."""
+        m = self._on("putBack")
+        if m is None or node != _str(m, "node") or not _has(_get(m, "kinds"), kind) or len(e) != 4 \
+                or _str(e, "destination") != _str(m, "destination"):
+            return False
+        n, t = _prop(e, "count"), _prop(e, "target")
+        return (n is not _MISSING and _is_int32(n) and 1 <= int(n) <= _get(m, "maxCount")
+                and t is not _MISSING and _kind(t) == "Object" and len(t) == 4
+                and all(_str(t, k) == v for k, v in _get(m, "target").items()))
+
+    def _when_paid(self, e, m) -> bool:
+        """0.3.56 (C# WhenPaidO; 603.12): exactly `when: {paid: true}` and an ability of one effect: attach this to
+        the trigger object."""
+        def exactly(o, *ks) -> bool:
+            return _kind(o) == "Object" and sorted(o) == sorted(ks)
+
+        if not exactly(e, "node", "when", "ability"):
+            return False
+        fx, flag = _get(m, "effect"), _str(m, "when")
+        if not exactly(e["when"], flag) or not _flag(e["when"], flag) or not exactly(e["ability"], "effects"):
+            return False
+        lst, own = e["ability"]["effects"], _str(fx, "attachment")
+        if _kind(lst) != "Array" or len(lst) != 1 or not exactly(lst[0], "node", "attachment", "to") \
+                or _str(lst[0], "node") != _str(fx, "node"):
+            return False
+        a, t = lst[0]["attachment"], lst[0]["to"]
+        return (exactly(a, own) and _flag(a, own) and exactly(t, "of", "ref")
+                and _str(t, "of") == "permanent" and _str(t, "ref") == _str(fx, "to"))
+
+    def _not_also_on_entry(self, c) -> None:
+        """0.3.56 (607.2d; manifest resolutionChoice.notAlsoOnEntry): the kind chosen as the card enters is not chosen
+        again in an effect list."""
+        rc, abs_ = self._on("resolutionChoice"), _prop(c, "abilities")
+        if rc is None or not _flag(rc, "notAlsoOnEntry") or _kind(abs_) != "Array":
+            return
+        on_entry = {_str(a["instead"], "choose") for a in abs_
+                    if _kind(a) == "Object" and _str(a, "kind") == "replacement"
+                    and _kind(_prop(a, "instead")) == "Object" and _str(a["instead"], "node") == "choose"}
+
+        def again(x) -> bool:
+            if _kind(x) == "Array":
+                return any(again(y) for y in x)
+            if _kind(x) != "Object":
+                return False
+            k = _str(x, _str(rc, "field"))
+            return ((_str(x, "node") == _str(rc, "node") and k is not None and k in on_entry)
+                    or any(n not in ("ability", "abilities") and again(y) for n, y in x.items()))
+
+        if again(abs_) or again(c):
+            self._bad("Unimplemented")
+
+    def _resolution_choices(self, effects, kind) -> None:
+        """0.3.56 (C# ResolutionChoiceO): every {"chosen": kind} has one earlier `choose` of its kind in the list;
+        no kind twice."""
+        lt, rc = _get(self.V, "lookTop"), _get(self.V, "resolutionChoice")
+        seen: set = set()
+
+        def nested(x, test) -> bool:
+            if _kind(x) == "Array":
+                return any(test(y) for y in x)
+            return _kind(x) == "Object" and any(
+                k not in ("ability", "abilities") and test(y) for k, y in x.items())
+
+        def any_chosen(x) -> bool:
+            return (_kind(x) == "Object" and "chosen" in x) or nested(x, any_chosen)
+
+        def aimed(x) -> bool:
+            if _kind(x) == "Object" and _str(x, "mode") == "target":
+                return any_chosen(x)
+            return nested(x, aimed)
+
+        def unbound(x) -> bool:
+            if _kind(x) == "Object" and len(x) == 1 and _str(x, "chosen") is not None:
+                return x["chosen"] not in seen
+            return nested(x, unbound)
+
+        for e in effects:
+            is_obj = _kind(e) == "Object"
+            bad = aimed(e) or (unbound(e) and not (is_obj and _str(e, "node") == _str(lt, "node")
+                                                   and _has(_get(lt, "entryChoiceKinds"), kind)))
+            if not bad and is_obj and _str(e, "node") == _str(rc, "node"):
+                c = _str(e, _str(rc, "field"))
+                if c is not None:
+                    bad = c in seen
+                    seen.add(c)
+            if bad:
+                self._bad("Unimplemented")
+                return
 
     def _list_word(self, node, t, kind):
         """A list effect's word: a spell's group (manifest spellGroups) is its `word`; a string is itself; a selector,
