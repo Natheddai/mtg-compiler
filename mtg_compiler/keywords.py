@@ -36,6 +36,8 @@ KEYWORD_PHRASES: dict[str, str] = {
 # which is also the table of what a sentence may grant ("gains can't block" is no sentence).
 BATCH7_SINCE = "0.35"
 BATCH7_LINES: dict[str, list[str]] = {"shroud": ["shroud"]}
+BATCH11_SINCE = "0.38"
+BATCH11_LINES: dict[str, list[str]] = {"storied": ["storied"]}
 SELF_RESTRICTIONS: dict[str, list[str]] = {
     "~ can't block": ["cant_block"],
     "~ can't attack": ["cant_attack"],
@@ -108,6 +110,8 @@ def extract_keywords(
     """
     from .version import dsl_at_least
     lines = {**BATCH7_LINES, **SELF_RESTRICTIONS} if dsl and dsl_at_least(dsl, BATCH7_SINCE) else {}
+    if dsl and dsl_at_least(dsl, BATCH11_SINCE):
+        lines = {**lines, **BATCH11_LINES}
     keywords: list[str] = []
     ward_abilities: list[dict] = []
     remaining: list[str] = []

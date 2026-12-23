@@ -265,9 +265,10 @@ def np_with_keyword(np: str, man: dict, dsl: str) -> dict | Refused | None:
     return {**base, "anyKeywords": [kw]}
 
 
-def self_or_another(subj: str, man: dict, dsl: str) -> tuple[dict, list[str]] | Refused | None:
-    """"this creature or another <noun> you control" -> (the selector of "a <noun> you control", [field, value]): the card
-    itself counts only when it is that noun, which `resolve_self_or_another` checks against the card (C4)."""
+def self_or_another(subj: str, man: dict, dsl: str) -> tuple[dict, dict] | Refused | None:
+    """"this creature or another <noun> you control" -> (the selector of "a <noun> you control", the marker). The marker
+    holds [field, value] of the noun and, where manifest `v06.selfOrAnother` can say it, the "another" selector.
+    `resolve_self_or_another` then picks the shape from the card and the event (C4)."""
     if not dsl_at_least(dsl, SINCE_LISTS):
         return None
     m = re.fullmatch(r"(?:this creature|~) or another (?P<np>.+)", subj)
@@ -279,12 +280,21 @@ def self_or_another(subj: str, man: dict, dsl: str) -> tuple[dict, list[str]] | 
     nouns = [(f, v) for f in ("types", "subtypes") for v in sel.get(f, [])]
     if len(nouns) != 1 or sel.get("anyKeywords") or sel.get("other") or sel.get("controller") != "you":
         return None
-    return sel, [nouns[0][0], nouns[0][1]]
+    marker: dict = {"noun": list(nouns[0])}
+    soa = _v(man).get("selfOrAnother")
+    another = {**sel, "other": True}
+    if soa and _since(dsl, soa.get("since")) and set(another) <= set(soa["fields"]):
+        marker["another"], marker["events"] = another, list(soa["events"])
+    return sel, marker
 
 
-def resolve_self_or_another(abilities: list[dict], types: list[str], subtypes: list[str]) -> tuple[list[dict], list[str]]:
-    """After parsing: strip the private marker from each trigger and check the card is itself the named noun. A card that
-    is not leaves its sentence unread -> (abilities, the phrases to report)."""
+def resolve_self_or_another(abilities: list[dict], types: list[str], subtypes: list[str],
+                            supertypes: list[str] = ()) -> tuple[list[dict], list[str]]:
+    """After parsing: strip the private marker from each trigger and choose its source. Where the card is itself the noun
+    and nothing else narrows the selector (a supertype the card has does not), "a <noun> you control" already takes the card in and stays. Otherwise (a
+    "nontoken" filter, a supertype the card lacks, or a card that is not the noun) the source is {anyOf: [{self}, another]}. Where
+    that shape cannot be used, a card that is the noun keeps the one selector (O-31) and any other card leaves the
+    sentence unread -> (abilities, the phrases to report)."""
     out: list[dict] = []
     phrases: list[str] = []
     for ab in abilities:
@@ -293,9 +303,15 @@ def resolve_self_or_another(abilities: list[dict], types: list[str], subtypes: l
         if marker is None:
             out.append(ab)
             continue
-        field, value = marker
-        if value in (subtypes if field == "subtypes" else types):
-            out.append({**ab, "trigger": {k: v for k, v in trig.items() if k != SELF_OR_ANOTHER}})
+        field, value = marker["noun"]
+        is_noun = value in (subtypes if field == "subtypes" else types)
+        trig = {k: v for k, v in trig.items() if k != SELF_OR_ANOTHER}
+        matches_self = (is_noun and set(trig["source"]) <= {"of", "controller", "types", "subtypes", "supertypes"}
+                        and set(trig["source"].get("supertypes", [])) <= set(supertypes))
+        if not matches_self and trig.get("on") in marker.get("events", []) and "orOn" not in trig:
+            out.append({**ab, "trigger": {**trig, "source": {"anyOf": [{"self": True}, marker["another"]]}}})
+        elif is_noun:
+            out.append({**ab, "trigger": trig})
         else:
             phrases.append(f"this creature or another {value} (the card is not itself a {value})")
     return out, phrases

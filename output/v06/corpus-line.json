@@ -1,16 +1,12 @@
 {
   "byStatus": {
-    "checker-fail": 9,
+    "checker-fail": 4,
     "checker-unsupported": 0,
     "compiler-unsupported": 187,
-    "fully-supported": 4112,
-    "residue": 28194
+    "fully-supported": 4144,
+    "residue": 28167
   },
   "checkerRejections": [
-    {
-      "cards": 5,
-      "reason": "live: 7c delta +0/+0 not reflected on the source"
-    },
     {
       "cards": 1,
       "reason": "activation: Steel Wrecking Ball #84 is not in your hand."
@@ -31,34 +27,34 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "ae01f9e066d82ae1da59976b9cd9ac29e0557ce124e8b95242eaeb83118fac18"
+      "sha256": "231cda7e466817f84d0db410e4d46e4adb62d15aa5bac9e2817adf6e44fa7753"
     },
-    "dsl": "0.37",
-    "engineVersion": "0.3.54",
+    "dsl": "0.38",
+    "engineVersion": "0.3.55",
     "manifest": {
-      "file": "capabilities-0.3.54.json",
-      "sha256": "6e098ce0324650f919750e9e6a089e954a8c30e3f1250cf422fab9f68bac3fc7"
+      "file": "capabilities-0.3.55.json",
+      "sha256": "9122c60a4b7fbdf6affabb2f0d2b73338854c71e3718eb62a45d4daf1100976e"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.37.json",
-      "sha256": "00757033c8db18da7b2afeee2be22430c4645369b202dbe648881c5d3b24ec05"
+      "file": "schema/card-dsl.v0.38.json",
+      "sha256": "84fc7dba30291b1cb3a6cddb1411a81b12142ef5cbf116963eb39a0f0f754f01"
     }
   },
   "line": {
     "all": [
-      4112,
+      4144,
       32502
     ],
     "own": [
-      187,
+      196,
       280
     ],
     "precon": [
-      149,
+      150,
       652
     ]
   },

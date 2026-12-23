@@ -562,8 +562,21 @@ class ManifestOracle:
             self._zr_activated(a)   # 0.3.49 (manifest v06.zoneReturns)
         if kind == "triggered":
             self._delayed(a)
+        if kind == "keyword":
+            self._protection_from(a)
         if kind == "keyword" and depth == 0:
             self._expand(a)
+
+    def _protection_from(self, a) -> None:
+        """Review f4da175 F2: a protection keyword (its own or granted by a static) names `from`, with exactly one of
+        colors/quality."""
+        if _str(a, "keyword") != "protection":
+            return
+        frm = _prop(a, "from")
+        if frm is _MISSING:
+            self._bad("Slot")
+        elif _kind(frm) == "Object" and (_prop(frm, "colors") is not _MISSING) == (_prop(frm, "quality") is not _MISSING):
+            self._bad("Parameter")
 
     # 0.3.31 (manifest `prevention`; C# `Prevention`): a replacement body is the loader's own shape and passes through,
     # except what the manifest states: the amount word "all" and the `turn` gate exist from `since`, and the gate only
@@ -912,6 +925,35 @@ class ManifestOracle:
             for pf in ("power", "toughness"):
                 if _kind(_prop(a, pf)) == "Object":
                     self._bad("Unimplemented")
+        # 0.3.55 (manifest v06.ruleStaticWhile): these nodes' `while` is one of the listed conditions, from `since`.
+        rsw = _prop(self.V, "ruleStaticWhile")
+        if rsw is not _MISSING and _has(_get(rsw, "nodes"), node):
+            rsc = _prop(a, "while")
+            if rsc is not _MISSING:
+                rcc = _str(rsc, "condition")
+                if not (self._in_version(rsw) and rcc is not None and _has(_get(rsw, "conditions"), rcc)):
+                    self._bad("Unimplemented")
+        # 0.3.55 (manifest v06.ruleStaticPlayers): a rule static's players, durations, and the fields it does not take.
+        rsp = _prop(self.V, "ruleStaticPlayers")
+        if rsp is not _MISSING and self._in_version(rsp):
+            players = _prop(_get(rsp, "players"), node)
+            rpv = _str(a, "players")
+            if players is not _MISSING and rpv is not None and not _has(players, rpv):
+                self._bad("Unimplemented")
+            spells = _prop(a, "spells")
+            if players is not _MISSING and _kind(spells) == "Object" and _str(spells, "of") != _str(rsp, "spellsOf"):
+                self._bad("Unimplemented")
+            durations = _prop(_get(rsp, "durations"), node)
+            rdv = _str(a, "duration")
+            if durations is not _MISSING and rdv is not None and not _has(durations, rdv):
+                self._bad("Unimplemented")
+            without = _prop(_get(rsp, "without"), node)
+            if without is not _MISSING and any(_prop(a, f) is not _MISSING for f in without):
+                self._bad("Unimplemented")
+        if node == "grantKeyword" and _str(a, "keyword") == "ward" and _prop(a, "cost") is _MISSING:
+            self._bad("Slot")   # 0.3.36: a granted ward names its cost
+        if node == "grantKeyword":
+            self._protection_from(a)
         allowed, required = _get(rule, "allowed"), _get(rule, "required")
         for f in _get(_get(_get(self.V, "abilityKinds"), "static"), "fields"):
             if f == "static":
@@ -980,6 +1022,10 @@ class ManifestOracle:
             s = specs[name]
             if not self._in_version(s):
                 continue
+            # 0.3.55 (`creatureOnlySince`): neither needed nor allowed when the sibling `types` has no Creature.
+            cos, types = _prop(s, "creatureOnlySince"), _prop(obj, "types")
+            noncreature = (cos is not _MISSING and self._since(cos) and _kind(types) == "Array"
+                           and "Creature" not in types)
             if name not in obj:
                 # 0.3.11 (schema 0.12): "requiredUnless" excuses a required field when the
                 # named sibling is present (and in version) -- e.g. a Treasure token's fixed
@@ -988,9 +1034,11 @@ class ManifestOracle:
                 # 0.3.38: the value may list several siblings with '|' (addMana color: couldProduce|combinations).
                 excused = ru is not None and any(u in obj and u in specs and self._in_version(specs[u])
                                                  for u in ru.split("|"))
-                if _flag(s, "required") and not excused:
+                if _flag(s, "required") and not excused and not noncreature:
                     self._bad("Structure")
                 continue
+            if noncreature:
+                self._bad("Unimplemented")
             self._value(name, s, obj[name], kind, cond_pos, obj)
 
     @property
@@ -1122,7 +1170,7 @@ class ManifestOracle:
                 if values is not None and ((self._norm_sub(e) if subs else e) not in values
                                            or self._value_later(spec, e)):  # 0.3.37: valuesSince
                     self._bad("Vocabulary")
-                elif isinstance(impl, list) and not _has(impl, e):
+                elif isinstance(impl, list) and not _has(impl, e) and not self._implemented_since(spec, e):
                     self._bad("Unimplemented")
             if every and _flag(spec, "nonEmpty") and n == 0:
                 self._bad("Parameter")
@@ -1140,6 +1188,10 @@ class ManifestOracle:
             pos = _str(spec, "position")
             # 0.3.49 (manifest v06.zoneReturns): "this creature or a commander you control", and a zone return's target, ride whole.
             zr = self._zr_on()
+            other = self._self_or_another(v, pos, owner)
+            if other is not None:
+                self._selector(other, pos)
+                return
             if pos == "triggerSource" and zr is not None and self._zr_self_or_commander(v, zr):
                 return
             if pos == "target" and kind is not None and _str(owner, "node") == "moveZone" and zr is not None:
@@ -1235,6 +1287,7 @@ class ManifestOracle:
                 for ab in v:
                     self._ability(ab, 0)
                 self.last_word = keep
+                self._constraints("card", owner)   # 0.3.55: the token loads like a card (equip needs Equipment)
         elif typ == "ability":
             # 0.3.36 (manifest type "ability", static grantAbility; COMPILER_README "Engine 0.3.36"): one whole activated
             # or triggered ability, judged as a card's (C# case "ability" since 0.3.37, C1). The compiler is stricter
@@ -1404,8 +1457,32 @@ class ManifestOracle:
         st = _str(owner, "static")
         return (fa is not _MISSING and self._in_version(fa) and st is not None and _has(_get(fa, "nodes"), st)
                 and _kind(v) == "Object" and _str(v, "of") == _str(fa, "of") and _str(v, "mode") == _str(fa, "mode")
-                and all(_has(_get(fa, "fields"), x) for x in v)
+                and all(_has(_get(fa, "fields"), x)
+                        or (_prop(_prop(fa, "fieldsSince"), x) is not _MISSING
+                            and self._since(_prop(_prop(fa, "fieldsSince"), x))) for x in v)
                 and any(_kind(_prop(v, r)) == "Array" and len(_prop(v, r)) > 0 for r in _get(fa, "requiredOneOf")))
+
+    def _implemented_since(self, spec, value) -> bool:
+        since = _prop(_prop(spec, "implementedSince"), value)
+        return since is not _MISSING and self._since(since)
+
+    def _self_or_another(self, v, pos, owner):
+        """0.3.55 (manifest `v06.selfOrAnother`): exactly {self: true} and a watcher source with other: true, on the
+        listed events alone. Returns that other member, or None."""
+        soa = _prop(self.V, "selfOrAnother")
+        if (pos != "triggerSource" or soa is _MISSING or not self._in_version(soa)
+                or not _has(_get(soa, "events"), _str(owner, "on") or "") or _prop(owner, "orOn") is not _MISSING
+                or _kind(v) != "Object" or len(v) != 1):
+            return None
+        som = _prop(v, "anyOf")
+        if _kind(som) != "Array" or len(som) != 2:
+            return None
+        if sum(1 for m in som if _kind(m) == "Object" and len(m) == 1 and _flag(m, "self")) != 1:
+            return None
+        if not any(_kind(m) == "Object" and _str(m, "of") == "permanent" and _flag(m, "other")
+                   and all(_has(_get(soa, "fields"), x) for x in m) for m in som):
+            return None
+        return next(m for m in som if _flag(m, "other"))
 
     def _player_or_planeswalker(self, v, pos) -> bool:
         """0.3.46 (manifest `v06.playerOrPlaneswalker`): a dealsDamage recipient "a player or planeswalker", exactly that
@@ -1995,6 +2072,12 @@ class ManifestOracle:
                     has_target = True
             if kind == "spell" and is_list and node == "search" and self._e7a_on():
                 self.last_word = _str(e, "library")                  # 0.3.53 (effectLists.searchTargets)
+            # Review f4da175 F2: a search looks for cards and says once where they go (destination or destinations).
+            if node == "search":
+                sfo = _str(_prop(e, "filter"), "of")
+                if (sfo is not None and sfo != "card") \
+                        or (_prop(e, "destination") is not _MISSING) == (_prop(e, "destinations") is not _MISSING):
+                    self._bad("Unimplemented")
             if node == "search" and _str(e, "library") == "targetController" and len(self.bad) == before \
                     and not (is_list and index > 0 and spell_targets is not None
                              and _has(_prop(el, "searchTargets"), spell_targets)):
@@ -2565,6 +2648,10 @@ class ManifestOracle:
             w = self._zr_word(t, zr)
             if w is not None and (w == self._zr_after_word(zr) or w == self._zr_moved_word(zr)):
                 return "word"
+        dc = _prop(zr, "diedCard")   # 0.3.55
+        if dc is not _MISSING and self._in_version(dc) and kind == _str(dc, "kind") \
+                and _canon(t) == _canon(_get(dc, "target")):
+            return "diedCard"
         eu = _get(zr, "exileUntil")
         if kind == _str(eu, "kind") and _prop(effect, "until") is not _MISSING \
                 and self._zr_of_mode_fields(t, _get(eu, "target")):
@@ -2606,6 +2693,17 @@ class ManifestOracle:
             if until is not None or delay is not None or under is not None or flags:
                 return no()
             return True
+        if w == "diedCard":
+            dc = _get(zr, "diedCard")
+            tr = _prop(owner, "trigger")
+            ts = _prop(tr, "source")
+            if (not is_list and tr is not _MISSING and _str(tr, "on") == _str(dc, "event")
+                    and _prop(tr, "orOn") is _MISSING and _prop(tr, "oneOrMore") is _MISSING
+                    and ts is not _MISSING and _str(ts, "of") == _str(dc, "sourceOf")
+                    and dest is not None and _has(_get(dc, "destinations"), dest)
+                    and all(x in ("node", "destination", "target") for x in e)):
+                return True
+            return no()
         if w == "exileUntil":
             eu = _get(zr, "exileUntil")
             if kind != _str(eu, "kind") or dest != _str(eu, "destination") or until is None \
@@ -2652,6 +2750,16 @@ class ManifestOracle:
                and self._zr_sacrifice_chosen(_prop(c, "selector"), zr) for c in costs) \
                 and any(_str(e, "node") is not None and _has(_get(sc, "notWithEffects"), _str(e, "node")) for e in effs):
             self._bad("Unimplemented")
+        if _prop(sc, "countOnlyCost") is not _MISSING:   # 0.3.55
+            for c in costs:
+                ct = _prop(c, "count")
+                if _str(c, "cost") != "sacrifice" or ct is _MISSING:
+                    continue
+                sl = _prop(c, "selector")
+                if not (sl is not _MISSING and self._zr_sacrifice_chosen(sl, zr)) \
+                        or (_is_int32(ct) and ct > 1 and len(costs) > 1):
+                    self._bad("Unimplemented")
+                    break
         sfg = _get(zr, "selfFromGraveyard")
         if _str(a, "zone") != _str(sfg, "zone"):
             return

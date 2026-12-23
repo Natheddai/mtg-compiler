@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 93,
+  "cardsNotFullySupported": 84,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -12,8 +12,7 @@
         "Obelisk of Urd",
         "Rhythm of the Wild",
         "Taurean Mauler",
-        "The Wandering Rescuer",
-        "Thorin Oakenshield"
+        "The Wandering Rescuer"
       ],
       "cardsUnblocked": [
         "Obelisk of Urd"
@@ -146,7 +145,6 @@
     {
       "cardsBlocked": [
         "Barbarian Class",
-        "Bifur, Melodic Rider",
         "Chaos Dragon",
         "Cyan, Vengeful Samurai",
         "Dawn of Hope",
@@ -168,31 +166,6 @@
         }
       },
       "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
-    },
-    {
-      "cardsBlocked": [
-        "Ancestral Katana",
-        "Balin, Loremaster",
-        "Buster Sword",
-        "Cadric, Soul Kindler",
-        "Dawn of Hope",
-        "Depala, Pilot Exemplar",
-        "Dwarven Vigilantes",
-        "Dáin's Company",
-        "Gathering Stone",
-        "Herald's Horn",
-        "Sigarda's Aid",
-        "Taurean Mauler"
-      ],
-      "cardsUnblocked": [],
-      "id": "may-and-if-you-do",
-      "proposedNodeShape": {
-        "effect": {
-          "optional": true,
-          "then": []
-        }
-      },
-      "title": "optional effects ('you may', 'if you do') and optional costs"
     },
     {
       "cardsBlocked": [
@@ -219,25 +192,27 @@
     },
     {
       "cardsBlocked": [
+        "Ancestral Katana",
+        "Balin, Loremaster",
+        "Buster Sword",
         "Cadric, Soul Kindler",
-        "Explore",
-        "Forge Anew",
-        "Leonardo, Sewer Samurai",
-        "Mystic Forge",
-        "Rhythm of the Wild",
-        "Rishkar's Expertise",
-        "Sigarda's Aid",
-        "Strionic Resonator",
-        "The Wandering Emperor",
-        "Wyll's Reversal"
+        "Dawn of Hope",
+        "Depala, Pilot Exemplar",
+        "Dwarven Vigilantes",
+        "Dáin's Company",
+        "Gathering Stone",
+        "Herald's Horn",
+        "Taurean Mauler"
       ],
       "cardsUnblocked": [],
-      "id": "rules-effects",
+      "id": "may-and-if-you-do",
       "proposedNodeShape": {
-        "rule": "<id>",
-        "static": "ruleChange"
+        "effect": {
+          "optional": true,
+          "then": []
+        }
       },
-      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
+      "title": "optional effects ('you may', 'if you do') and optional costs"
     },
     {
       "cardsBlocked": [
@@ -260,34 +235,6 @@
         "static": "modifyCost"
       },
       "title": "cost reductions, taxes and alternative equip costs"
-    },
-    {
-      "cardsBlocked": [
-        "Auron, Venerated Guardian",
-        "Bifur, Melodic Rider",
-        "Dwarven Vigilantes",
-        "Hammers of Moradin",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho",
-        "Ori, Plate Stacker",
-        "Ossification",
-        "Summon: Yojimbo",
-        "Sword of Hours"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-targets",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "<effect>",
-            "target": {
-              "mode": "target"
-            }
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
     },
     {
       "cardsBlocked": [
@@ -339,12 +286,58 @@
     },
     {
       "cardsBlocked": [
+        "Cadric, Soul Kindler",
+        "Forge Anew",
+        "Leonardo, Sewer Samurai",
+        "Mystic Forge",
+        "Rhythm of the Wild",
+        "Rishkar's Expertise",
+        "Strionic Resonator",
+        "The Wandering Emperor",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "rules-effects",
+      "proposedNodeShape": {
+        "rule": "<id>",
+        "static": "ruleChange"
+      },
+      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
+    },
+    {
+      "cardsBlocked": [
+        "Auron, Venerated Guardian",
+        "Dwarven Vigilantes",
+        "Hammers of Moradin",
+        "Michiko Konda, Truth Seeker",
+        "Oathkeeper, Takeno's Daisho",
+        "Ori, Plate Stacker",
+        "Ossification",
+        "Summon: Yojimbo",
+        "Sword of Hours"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-targets",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "<effect>",
+            "target": {
+              "mode": "target"
+            }
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
+    },
+    {
+      "cardsBlocked": [
         "Arena of Glory",
         "Component Pouch",
         "Crucible of the Spirit Dragon",
         "Duergar Mine-Captain",
         "Glóin, Dwarf Emissary",
-        "Magda, Brazen Outlaw",
         "Underdark Rift",
         "Vexing Puzzlebox"
       ],
@@ -354,74 +347,6 @@
         "cost": "exert|exile|sacrificeOther|removeCounters"
       },
       "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
-    },
-    {
-      "cardsBlocked": [
-        "Bruenor Battlehammer",
-        "Cathedral of Serra",
-        "Depala, Pilot Exemplar",
-        "Koll, the Forgemaster",
-        "Mountain Stronghold",
-        "Rhythm of the Wild",
-        "The Wandering Rescuer",
-        "Thorin Oakenshield"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-subtype-or-filter",
-      "proposedNodeShape": {
-        "affected": {
-          "mode": "each",
-          "subtypes": [
-            "Dwarf"
-          ]
-        },
-        "static": "modifyPT|grantKeyword"
-      },
-      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
-    },
-    {
-      "cardsBlocked": [
-        "Ancestral Katana",
-        "Balin, Loremaster",
-        "Dragonhawk, Fate's Tempest",
-        "Dáin Ironfoot",
-        "Koll, the Forgemaster",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho",
-        "Sigarda's Aid"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-watcher-filters",
-      "proposedNodeShape": {
-        "trigger": {
-          "source": {
-            "any": [
-              "<selector>"
-            ],
-            "state": [],
-            "stats": []
-          }
-        }
-      },
-      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
-    },
-    {
-      "cardsBlocked": [
-        "Chaos Dragon",
-        "Dwarven Vigilantes",
-        "Dáin, Lord of the Iron Hills",
-        "Sphere of Safety",
-        "Summon: Yojimbo",
-        "The Eternal Wanderer",
-        "You Look Upon the Tarrasque"
-      ],
-      "cardsUnblocked": [],
-      "id": "attack-restrictions",
-      "proposedNodeShape": {
-        "amount": "{2}",
-        "static": "attackTax|mustAttack|mustBlock"
-      },
-      "title": "attack taxes, must-attack, blocking restrictions"
     },
     {
       "cardsBlocked": [
@@ -441,52 +366,6 @@
         "sides": 20
       },
       "title": "die rolls and result tables"
-    },
-    {
-      "cardsBlocked": [
-        "Banishing Slash",
-        "Buster Sword",
-        "Explore",
-        "Feat of Resistance",
-        "Rishkar's Expertise",
-        "The Eternal Wanderer",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "multi-effect",
-      "proposedNodeShape": {
-        "abilityKinds": {
-          "spell": {
-            "implementedEffects": 2
-          },
-          "triggered": {
-            "implementedEffects": 2
-          }
-        }
-      },
-      "title": "two or more effects in one spell or trigger"
-    },
-    {
-      "cardsBlocked": [
-        "Bifur, Melodic Rider",
-        "Depala, Pilot Exemplar",
-        "Dáin's Company",
-        "Dáin, Lord of the Iron Hills",
-        "Fíli the Pathfinder",
-        "Puresteel Paladin",
-        "Thorin Oakenshield"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-conditional",
-      "proposedNodeShape": {
-        "affected": {
-          "self": true
-        },
-        "duration": "asLongAs",
-        "static": "grantKeyword",
-        "while": "<condition>"
-      },
-      "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
     },
     {
       "cardsBlocked": [
@@ -513,25 +392,43 @@
     },
     {
       "cardsBlocked": [
-        "Auron, Venerated Guardian",
-        "Cadric, Soul Kindler",
-        "Koll, the Forgemaster",
-        "Oathkeeper, Takeno's Daisho",
-        "Ossification",
+        "Chaos Dragon",
+        "Dwarven Vigilantes",
+        "Sphere of Safety",
+        "Summon: Yojimbo",
         "The Eternal Wanderer",
-        "Underdark Rift"
+        "You Look Upon the Tarrasque"
       ],
       "cardsUnblocked": [],
-      "id": "zone-return",
+      "id": "attack-restrictions",
       "proposedNodeShape": {
-        "node": "moveZone",
-        "target": {
-          "of": "card",
-          "zone": "graveyard"
-        },
-        "until": "<event>"
+        "amount": "{2}",
+        "static": "attackTax|mustAttack|mustBlock"
       },
-      "title": "return, flicker or exile-until across zones"
+      "title": "attack taxes, must-attack, blocking restrictions"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash",
+        "Buster Sword",
+        "Feat of Resistance",
+        "Rishkar's Expertise",
+        "The Eternal Wanderer",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "multi-effect",
+      "proposedNodeShape": {
+        "abilityKinds": {
+          "spell": {
+            "implementedEffects": 2
+          },
+          "triggered": {
+            "implementedEffects": 2
+          }
+        }
+      },
+      "title": "two or more effects in one spell or trigger"
     },
     {
       "cardsBlocked": [
@@ -557,20 +454,70 @@
     },
     {
       "cardsBlocked": [
-        "Balin, Loremaster",
-        "Bifur, Melodic Rider",
-        "Dáin, Lord of the Iron Hills",
-        "Fíli the Pathfinder",
-        "Kíli the Resourceful",
-        "Thorin Oakenshield"
+        "Bruenor Battlehammer",
+        "Cathedral of Serra",
+        "Depala, Pilot Exemplar",
+        "Mountain Stronghold",
+        "Rhythm of the Wild",
+        "The Wandering Rescuer"
       ],
       "cardsUnblocked": [],
-      "id": "storied",
+      "id": "static-subtype-or-filter",
       "proposedNodeShape": {
-        "condition": "enduringStory",
-        "keyword": "storied"
+        "affected": {
+          "mode": "each",
+          "subtypes": [
+            "Dwarf"
+          ]
+        },
+        "static": "modifyPT|grantKeyword"
       },
-      "title": "storied / enduring story"
+      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
+    },
+    {
+      "cardsBlocked": [
+        "Ancestral Katana",
+        "Balin, Loremaster",
+        "Dragonhawk, Fate's Tempest",
+        "Dáin Ironfoot",
+        "Michiko Konda, Truth Seeker",
+        "Oathkeeper, Takeno's Daisho"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-watcher-filters",
+      "proposedNodeShape": {
+        "trigger": {
+          "source": {
+            "any": [
+              "<selector>"
+            ],
+            "state": [],
+            "stats": []
+          }
+        }
+      },
+      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
+    },
+    {
+      "cardsBlocked": [
+        "Auron, Venerated Guardian",
+        "Cadric, Soul Kindler",
+        "Oathkeeper, Takeno's Daisho",
+        "Ossification",
+        "The Eternal Wanderer",
+        "Underdark Rift"
+      ],
+      "cardsUnblocked": [],
+      "id": "zone-return",
+      "proposedNodeShape": {
+        "node": "moveZone",
+        "target": {
+          "of": "card",
+          "zone": "graveyard"
+        },
+        "until": "<event>"
+      },
+      "title": "return, flicker or exile-until across zones"
     },
     {
       "cardsBlocked": [
@@ -626,37 +573,6 @@
         ]
       },
       "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
-    },
-    {
-      "cardsBlocked": [
-        "Cathedral of Serra",
-        "Dáin Ironfoot",
-        "Iron Hills Blacksmith",
-        "Mountain Stronghold"
-      ],
-      "cardsUnblocked": [],
-      "id": "granted-abilities",
-      "proposedNodeShape": {
-        "ability": {},
-        "static": "grantAbility"
-      },
-      "title": "granting a quoted ability"
-    },
-    {
-      "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "Dáin Ironfoot",
-        "Helm of the Host",
-        "Iron Hills Blacksmith"
-      ],
-      "cardsUnblocked": [],
-      "id": "token-rich",
-      "proposedNodeShape": {
-        "abilities": [],
-        "copyOf": "<selector>",
-        "node": "createToken"
-      },
-      "title": "tokens with granted text, copies of permanents, or other types"
     },
     {
       "cardsBlocked": [
@@ -727,6 +643,20 @@
     },
     {
       "cardsBlocked": [
+        "Cathedral of Serra",
+        "Dáin Ironfoot",
+        "Mountain Stronghold"
+      ],
+      "cardsUnblocked": [],
+      "id": "granted-abilities",
+      "proposedNodeShape": {
+        "ability": {},
+        "static": "grantAbility"
+      },
+      "title": "granting a quoted ability"
+    },
+    {
+      "cardsBlocked": [
         "The Eternal Wanderer",
         "The Wandering Emperor",
         "Umezawa's Jitte"
@@ -759,19 +689,21 @@
     },
     {
       "cardsBlocked": [
-        "Magda, Brazen Outlaw",
-        "Vexing Puzzlebox",
-        "Winds of Abandon"
+        "Depala, Pilot Exemplar",
+        "Dáin's Company",
+        "Puresteel Paladin"
       ],
       "cardsUnblocked": [],
-      "id": "search-library",
+      "id": "static-conditional",
       "proposedNodeShape": {
-        "destination": "hand|battlefield|libraryTop",
-        "filter": "<selector>",
-        "node": "searchLibrary",
-        "shuffle": true
+        "affected": {
+          "self": true
+        },
+        "duration": "asLongAs",
+        "static": "grantKeyword",
+        "while": "<condition>"
       },
-      "title": "search a library"
+      "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
     },
     {
       "cardsBlocked": [
@@ -792,39 +724,18 @@
     },
     {
       "cardsBlocked": [
+        "Cadric, Soul Kindler",
         "Dáin Ironfoot",
-        "Glóin, Dwarf Emissary",
-        "Iron Hills Blacksmith"
+        "Helm of the Host"
       ],
       "cardsUnblocked": [],
-      "id": "token-in-trigger",
+      "id": "token-rich",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "createToken"
-          }
-        ],
-        "kind": "triggered"
+        "abilities": [],
+        "copyOf": "<selector>",
+        "node": "createToken"
       },
-      "title": "createToken as a triggered effect"
-    },
-    {
-      "cardsBlocked": [
-        "Ancestral Katana",
-        "Dáin Ironfoot",
-        "Sigarda's Aid"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-attach",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "attach"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "attach as a triggered effect"
+      "title": "tokens with granted text, copies of permanents, or other types"
     },
     {
       "cardsBlocked": [
@@ -860,21 +771,6 @@
         }
       },
       "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
-    },
-    {
-      "cardsBlocked": [
-        "Crown of Gondor",
-        "Koll, the Forgemaster"
-      ],
-      "cardsUnblocked": [],
-      "id": "intervening-if",
-      "proposedNodeShape": {
-        "interveningIf": {
-          "atLeast": 3,
-          "condition": "controls"
-        }
-      },
-      "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
     },
     {
       "cardsBlocked": [
@@ -956,6 +852,68 @@
     },
     {
       "cardsBlocked": [
+        "Vexing Puzzlebox",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "search-library",
+      "proposedNodeShape": {
+        "destination": "hand|battlefield|libraryTop",
+        "filter": "<selector>",
+        "node": "searchLibrary",
+        "shuffle": true
+      },
+      "title": "search a library"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster",
+        "Kíli the Resourceful"
+      ],
+      "cardsUnblocked": [],
+      "id": "storied",
+      "proposedNodeShape": {
+        "condition": "enduringStory",
+        "keyword": "storied"
+      },
+      "title": "storied / enduring story"
+    },
+    {
+      "cardsBlocked": [
+        "Dáin Ironfoot",
+        "Glóin, Dwarf Emissary"
+      ],
+      "cardsUnblocked": [],
+      "id": "token-in-trigger",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "createToken"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "createToken as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
+        "Ancestral Katana",
+        "Dáin Ironfoot"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-attach",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "attach"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "attach as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
         "Barbarian Class"
       ],
       "cardsUnblocked": [],
@@ -1009,6 +967,20 @@
         "manaPattern": "allow {R/W} {W/P}"
       },
       "title": "hybrid and Phyrexian mana symbols"
+    },
+    {
+      "cardsBlocked": [
+        "Crown of Gondor"
+      ],
+      "cardsUnblocked": [],
+      "id": "intervening-if",
+      "proposedNodeShape": {
+        "interveningIf": {
+          "atLeast": 3,
+          "condition": "controls"
+        }
+      },
+      "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
     },
     {
       "cardsBlocked": [
@@ -1106,7 +1078,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.54",
+  "engineVersion": "0.3.55",
   "groups": [
     {
       "capabilities": [
@@ -1221,58 +1193,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "all creatures your opponents control able to block that creature this turn do so."
-    },
-    {
-      "capabilities": [
-        "keywords-new",
-        "static-conditional",
-        "static-subtype-or-filter",
-        "storied"
-      ],
-      "cards": [
-        "Thorin Oakenshield"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as long as you have an enduring story, artifacts and creatures you control have ward {M}."
-    },
-    {
-      "capabilities": [
-        "attack-restrictions",
-        "static-conditional",
-        "storied"
-      ],
-      "cards": [
-        "Dáin, Lord of the Iron Hills"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as long as you have an enduring story, creatures can't attack you unless their controller pays {M} for each of those creatures."
-    },
-    {
-      "capabilities": [
-        "static-conditional",
-        "storied"
-      ],
-      "cards": [
-        "Fíli the Pathfinder"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as long as you have an enduring story, creatures you control get +N/+N."
-    },
-    {
-      "capabilities": [
-        "static-conditional",
-        "storied",
-        "trigger-events"
-      ],
-      "cards": [
-        "Bifur, Melodic Rider"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as long as you have an enduring story, if a triggered ability of a dwarf you control triggers, that ability triggers an additional time."
     },
     {
       "capabilities": [
@@ -1484,17 +1404,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "creature spells you control can't be countered."
-    },
-    {
-      "capabilities": [
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Koll, the Forgemaster"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creature tokens you control that are enchanted or equipped get +N/+N."
     },
     {
       "capabilities": [
@@ -2269,18 +2178,6 @@
     },
     {
       "capabilities": [
-        "activated-cost-kinds",
-        "search-library"
-      ],
-      "cards": [
-        "Magda, Brazen Outlaw"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "sacrifice N treasures: search your library for an artifact or dragon card, put that card onto the battlefield, then shuffle."
-    },
-    {
-      "capabilities": [
         "rules-effects",
         "zone-return"
       ],
@@ -2336,22 +2233,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "spend this mana only to cast spells."
-    },
-    {
-      "capabilities": [
-        "storied"
-      ],
-      "cards": [
-        "Balin, Loremaster",
-        "Bifur, Melodic Rider",
-        "Dáin, Lord of the Iron Hills",
-        "Fíli the Pathfinder",
-        "Kíli the Resourceful",
-        "Thorin Oakenshield"
-      ],
-      "class": "engine-gap",
-      "count": 6,
-      "phrase": "storied."
     },
     {
       "capabilities": [
@@ -2604,19 +2485,6 @@
     },
     {
       "capabilities": [
-        "granted-abilities",
-        "token-in-trigger",
-        "token-rich"
-      ],
-      "cards": [
-        "Iron Hills Blacksmith"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}."
-    },
-    {
-      "capabilities": [
         "destroy-nonCreature",
         "trigger-targets"
       ],
@@ -2700,19 +2568,6 @@
     {
       "capabilities": [
         "may-and-if-you-do",
-        "trigger-attach",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Sigarda's Aid"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever an equipment you control enters, you may attach it to target creature you control."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
         "trigger-counters",
         "trigger-events"
       ],
@@ -2735,19 +2590,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {M}, where x is ~'s power."
-    },
-    {
-      "capabilities": [
-        "intervening-if",
-        "trigger-watcher-filters",
-        "zone-return"
-      ],
-      "cards": [
-        "Koll, the Forgemaster"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever another nontoken creature you control dies, if it was enchanted or equipped, return it to its owner's hand."
     },
     {
       "capabilities": [
@@ -2981,17 +2823,6 @@
     },
     {
       "capabilities": [
-        "trigger-targets"
-      ],
-      "cards": [
-        "Bifur, Melodic Rider"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ enters or attacks, put a +N/+N counter on target creature."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "scry-draw-discard",
         "trigger-watcher-filters"
@@ -3091,17 +2922,6 @@
         "rules-effects"
       ],
       "cards": [
-        "Sigarda's Aid"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may cast aura and equipment spells as though they had flash."
-    },
-    {
-      "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
         "Strionic Resonator",
         "Wyll's Reversal"
       ],
@@ -3153,18 +2973,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "you may pay {M} rather than pay the mana cost for samurai spells you cast, where x is that spell's mana value."
-    },
-    {
-      "capabilities": [
-        "multi-effect",
-        "rules-effects"
-      ],
-      "cards": [
-        "Explore"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may play an additional land this turn."
     },
     {
       "capabilities": [

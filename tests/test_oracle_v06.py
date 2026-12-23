@@ -495,6 +495,13 @@ SUPPORTED += [{"id": "w20", "oracleId": "o-w20", "name": "W20", "types": ["Insta
                    {"node": "moveZone", "target": sel("target", "targetCreature"), "destination": "exile"},
                    {"node": "gainLife", "target": sel("target", "targetController"),
                     "amount": {"kind": "statOf", "stat": "power", "of": "target"}}]}}]
+# Engine 0.3.55 (v0.38): entries the regenerated random corpus no longer draws: an activated `createToken` for you, and a
+# spell `search` of your library.
+SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": "createToken", "target": YOU, "name": "T", "power": 1,
+                                                     "toughness": 1, "types": ["Creature"]})),
+              {"id": "w23", "oracleId": "o-w23", "name": "W23", "types": ["Sorcery"],
+               "spell": {"targets": "none", "effects": [{"node": "search", "filter": {"of": "card", "types": ["Land"]},
+                                                         "destination": "hand", "shuffle": "beforePlacing"}]}}]
 _bad = [(c.get("name"), ORACLE.check(c, LATEST).cause) for c in SUPPORTED if not ORACLE.check(c, LATEST).supported]
 assert not _bad, _bad
 
@@ -814,7 +821,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.37"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.38"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.54",
-  "dsl": "0.37",
+  "engine": "0.3.55",
+  "dsl": "0.38",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -165,9 +165,7 @@
     {
       "name": "Explore",
       "count": 1,
-      "status": "residue",
-      "blocker": "You may play an additional land this turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Forest",
@@ -1472,6 +1470,40 @@
           ]
         }
       ]
+    },
+    {
+      "id": "explore",
+      "oracleId": "b8f566ea-8283-4afa-9ac8-737e26419283",
+      "name": "Explore",
+      "manaCost": "{1}{G}",
+      "types": [
+        "Sorcery"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "text": "You may play an additional land this turn.\nDraw a card.",
+      "spell": {
+        "targets": "none",
+        "effects": [
+          {
+            "node": "additionalLand",
+            "target": {
+              "controller": "you",
+              "of": "player"
+            },
+            "count": 1
+          },
+          {
+            "node": "draw",
+            "target": {
+              "controller": "you",
+              "of": "player"
+            },
+            "count": 1
+          }
+        ]
+      }
     },
     {
       "id": "forest",

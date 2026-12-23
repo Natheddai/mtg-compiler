@@ -20,6 +20,7 @@ from conftest import require_checker_or_skip
 from mtg_compiler import batch5
 from mtg_compiler.oracle_v06 import ManifestOracle
 from mtg_compiler.patterns import PATTERNS, parse_text
+from mtg_compiler.roundtrip_v06 import render_selector
 from mtg_compiler.search import Refused
 from mtg_compiler.version import ENGINE_VERSION, manifest_dsl
 
@@ -118,11 +119,11 @@ def test_a_keyword_value_the_manifest_cannot_say_is_not_built(text):
 @pytest.mark.parametrize("mutate,text,construct", [
     (lambda m: m["v06"]["staticAmountNodes"].update(nodes=[]),
      "Equipped creature gets +1/+1 for each land you control.", "static_amount"),
-    (lambda m: m["v06"]["abilityKinds"]["static"]["fields"]["power"].update(amountObjectSince="0.38"),
+    (lambda m: m["v06"]["abilityKinds"]["static"]["fields"]["power"].update(amountObjectSince="0.39"),
      "Equipped creature gets +1/+1 for each land you control.", "static_amount"),
     (lambda m: m["v06"]["amount"]["kinds"]["count"].pop("implementedPositionsSince"),
      "Equipped creature gets +1/+1 for each land you control.", "static_amount"),
-    (lambda m: m["v06"]["amount"]["kinds"]["keywordValue"].update(supportedSince="0.38"),
+    (lambda m: m["v06"]["amount"]["kinds"]["keywordValue"].update(supportedSince="0.39"),
      "Each other Samurai creature you control gets +1/+1 for each point of bushido it has.", "static_amount"),
     (lambda m: m["v06"]["filteredAffected"].update(nodes=[]),
      "Each other Samurai creature you control gets +1/+1 for each point of bushido it has.", "filtered_affected"),
@@ -172,7 +173,7 @@ def test_the_destroy_pair_is_left_unread_until_the_engine_checker_accepts_it():
     lambda m: m["v06"]["effectLists"].update(maxEffects=1),
     lambda m: m["v06"]["effectLists"]["spellTargets"].pop("gainLife.targetController"),
     lambda m: m["v06"]["amount"]["kinds"]["statOf"]["params"]["of"].update(implemented=[]),
-    lambda m: m["v06"]["effectLists"].update(since="0.38"),
+    lambda m: m["v06"]["effectLists"].update(since="0.39"),
 ])
 def test_ablation_each_effect_list_gate_is_named(mutate, monkeypatch):
     m = copy.deepcopy(MANIFEST)
@@ -228,8 +229,36 @@ def test_this_creature_or_another_noun_is_checked_against_the_card_itself():
     assert residue == [] and "_selfOrAnother" not in json.dumps(card)
     assert card["abilities"][0]["trigger"]["source"] == {"of": "permanent", "controller": "you", "subtypes": ["Dragon"]}
     # a card that is not itself a Dragon never reads it as "a Dragon you control" (C4)
+    card, residue = _compile(text.replace("Dragon you control", "nontoken Dragon you control"), "Creature — Wizard",
+                             dsl="0.37", power="4", toughness="4")
+    assert card is None
+    # from DSL 0.38 the self part has its own member, so the card need not be the noun (manifest v06.selfOrAnother)
     card, residue = _compile(text, "Creature — Wizard", power="4", toughness="4")
-    assert card is None and any("Dragon" in r for r in residue), residue
+    assert residue == [] and card["abilities"][0]["trigger"]["source"] == {"anyOf": [
+        {"self": True}, {"of": "permanent", "controller": "you", "subtypes": ["Dragon"], "other": True}]}
+
+
+@pytest.mark.parametrize("name,type_line,noun,extra", [
+    ("Fíli the Pathfinder", "Legendary Creature — Dwarf Scout", "Dwarf", {"token": False}),
+    ("Arahbo, the First Fang", "Legendary Creature — Cat Avatar", "Cat", {"token": False}),
+])
+def test_self_or_another_keeps_the_card_itself_past_a_narrowing_filter(name, type_line, noun, extra):
+    text = f"Whenever {name.split()[0].rstrip(',')} or another nontoken {noun} you control enters, create a 1/1 white {noun} creature token."
+    card, residue = compile_card(_scry(text, type_line, name=name, power="2", toughness="2"), DSL, MANIFEST)
+    assert residue == []
+    require_checker_or_skip()
+    rec = _supported(text, type_line, name=name, checker=True, power="2", toughness="2")
+    assert rec["fullySupported"], rec
+    source = card["abilities"][0]["trigger"]["source"]
+    assert source == {"anyOf": [{"self": True},
+                                {"of": "permanent", "controller": "you", "subtypes": [noun], **extra, "other": True}]}
+    assert render_selector(source).startswith("~ or ")
+    # without the manifest key, or before DSL 0.38, the old reading stays (O-31)
+    old = {**MANIFEST, "v06": {k: v for k, v in MANIFEST["v06"].items() if k != "selfOrAnother"}}
+    subj = f"~ or another nontoken {noun} you control"
+    for man, dsl in ((old, DSL), (MANIFEST, "0.37")):
+        assert "another" not in batch5.self_or_another(subj, man, dsl)[1]
+    assert "another" in batch5.self_or_another(subj, MANIFEST, DSL)[1]
     card, residue = _compile(text, "Enchantment")
     assert card is None and residue
 
@@ -438,3 +467,12 @@ def test_a_keyword_filter_on_a_watcher_is_read_on_attacks_and_enters_only():
     assert not abilities
     abilities, spell, residue, missing = _parse("Whenever a creature you control with flying attacks, draw a card.")
     assert len(abilities) == 1 and abilities[0]["trigger"]["source"]["anyKeywords"] == ["flying"]
+
+
+def test_self_or_another_legendary_card_that_is_legendary_keeps_the_one_selector():
+    # the filter does not drop the card, so no self member is needed (Loran, Disciple of History)
+    card, residue = compile_card(_scry("Whenever Loran or another legendary creature you control enters, create a 1/1 white Cat creature token.",
+                                       "Legendary Creature — Human Artificer", name="Loran", power="3", toughness="3"), DSL, MANIFEST)
+    assert residue == []
+    assert card["abilities"][0]["trigger"]["source"] == {
+        "of": "permanent", "controller": "you", "supertypes": ["Legendary"], "types": ["Creature"]}
