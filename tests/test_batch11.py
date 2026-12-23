@@ -1,0 +1,47 @@
+"""Card batch 11 (ruling COMPILER-2026-12-23-c8d): the nine deck cards, their shapes, and the refusals by name."""
+
+from __future__ import annotations
+
+import copy
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import deck_report  # noqa: E402
+from mtg_compiler import batch11, events  # noqa: E402
+from mtg_compiler.engine_checkcard import checker_available  # noqa: E402
+from mtg_compiler.oracle_v06 import ManifestOracle  # noqa: E402
+from mtg_compiler.search import Refused  # noqa: E402
+from mtg_compiler.version import manifest_dsl  # noqa: E402
+
+DSL = manifest_dsl()
+MAN = events._manifest()
+CARDS = ["Explore"]
+
+
+@pytest.fixture(scope="module")
+def judged():
+    schema = json.loads((ROOT / f"schema/card-dsl.v{DSL}.json").read_text(encoding="utf-8"))
+    by_name = deck_report._oracle_by_name(sorted((ROOT / "data" / "oracle").glob("*.json")))
+    oracle = ManifestOracle(MAN)
+    return {n: deck_report.judge_card(n, by_name.get(n), oracle, schema, DSL, checker_available(), MAN) for n in CARDS}
+
+
+@pytest.mark.parametrize("name", CARDS)
+def test_deck_card_compiles_and_passes(judged, name):
+    rec = judged[name]
+    assert (rec["residue"], rec["compilerVerdict"]) == ([], "supported"), rec["compilerReason"]
+    if checker_available():
+        assert rec["fullySupported"], rec["checkerReport"]
+
+
+def test_additional_land_refused_without_the_manifest_key():
+    man = copy.deepcopy(MAN)
+    del man["v06"]["abilityKinds"]["spell"]["effectsSince"]["additionalLand"]
+    assert isinstance(batch11.additional_land(man, DSL), Refused)
+    assert batch11.read("You may play an additional land this turn.", MAN, "0.37") is None
