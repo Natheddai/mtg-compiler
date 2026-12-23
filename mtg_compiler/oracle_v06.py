@@ -1129,6 +1129,9 @@ class ManifestOracle:
             if ok and isinstance(impl, list) and len(impl) == 0:
                 self._bad("Unimplemented")
                 return
+            # 0.3.53 (triggerListTarget, attachTriggerObject, qualifiedTarget, activatedGroups).
+            if ok and self._e7a_target(v, owner, name, pos, kind, w):
+                return
             # 0.3.35 (C# alsoTarget, triggerTarget.implementsAlso): the node's other slot holds the chosen target
             # when the named slot is {self: true}; it needs no word and sets none.
             if ok and self._also_target(v, name, kind, owner):
@@ -1909,9 +1912,10 @@ class ManifestOracle:
             return not (sv is not _MISSING and int(str(sv).split(".")[1]) > self._minor)
 
         true_list = is_list and all(
-            _kind(x) == "Object" and _str(x, "node") is not None and _prop(x, "target") is not _MISSING
-            and self._list_word(_str(x, "node"), _prop(x, "target"), kind) is not None
-            and l_shape(f"{_str(x, 'node')}.{self._list_word(_str(x, 'node'), _prop(x, 'target'), kind)}") for x in v)
+            _kind(x) == "Object" and _str(x, "node") is not None
+            and self._effect_word(_str(x, "node"), x, kind) is not None
+            and l_shape(f"{_str(x, 'node')}.{self._effect_word(_str(x, 'node'), x, kind)}") for x in v)
+        index = 0
         shared_seen: set = set()
         after_table = False
         list_words: list = []
@@ -1947,6 +1951,21 @@ class ManifestOracle:
             before = len(self.bad)
             self.last_word = None
             self._fields(e, _get(en, "slots"), kind, None, e, "node")
+            # 0.3.53 (manifest v06.triggerListTarget): the ability's one chosen target; in a list its word is `word`.
+            ce = self._chosen_target(e, node) if kind == "triggered" and len(self.bad) == before else None
+            if ce is not None:
+                tl = _get(V, "triggerListTarget")
+                if is_list:
+                    self.last_word = _str(tl, "word") if self._trigger_list_target_ok(e, node, ce, tl) else None
+                if is_list or _has(_get(tl, "singleNodes"), node):
+                    has_target = True
+            if kind == "spell" and is_list and node == "search" and self._e7a_on():
+                self.last_word = _str(e, "library")                  # 0.3.53 (effectLists.searchTargets)
+            if node == "search" and _str(e, "library") == "targetController" and len(self.bad) == before \
+                    and not (is_list and index > 0 and spell_targets is not None
+                             and _has(_prop(el, "searchTargets"), spell_targets)):
+                self._bad("Unimplemented")
+            index += 1
             # 0.3.29 (manifest v06.optionalEffects): kinds implementing each flag; an `ifYouDid` needs an earlier `optional`.
             oe = _prop(V, "optionalEffects")
             if oe is not _MISSING:
@@ -2028,6 +2047,7 @@ class ManifestOracle:
                 also_ok = (iaa is not _MISSING and _prop(e, str(_str(iaa, "slot"))) is not _MISSING
                            and self._trigger_target_shape(_prop(e, str(_str(iaa, "slot"))), tt)
                            and _also_slot(e, str(_str(iaa, "slot")), tt))
+                also_ok = also_ok or self._attach_trigger_object(e, kind) is not None
                 if tslot is not _MISSING and not (_prop(e, str(tslot)) is not _MISSING
                                                   and self._trigger_target_shape(_prop(e, str(tslot)), tt)) and not also_ok:
                     self._bad("Unimplemented")
@@ -2103,6 +2123,8 @@ class ManifestOracle:
         key = f"{node}.{w}"
         if not _has(shapes, key):
             return True                         # judged by the count rules after the loop
+        if node == "search" or w == "target":
+            return True                         # 0.3.53: judged above (effectLists.searchTargets, triggerListTarget)
         st = _prop(el, "spellTargets")
         need = _prop(st, key) if st is not _MISSING else _MISSING
         if need is not _MISSING:
@@ -2128,6 +2150,110 @@ class ManifestOracle:
             return False
         w = self._list_word(_str(e, "node"), _prop(e, "target"), kind)
         return w is not None and _has(sk, f"{_str(e, 'node')}.{w}")
+
+    # ------------------------------------------------------------ 0.3.53 (v0.36, E7a, D87)
+    def _e7a_on(self) -> bool:
+        tl = _prop(self.V, "triggerListTarget")
+        return tl is not _MISSING and self._in_version(tl)
+
+    def _chosen_target(self, e, node, slot: str = "target"):
+        """manifest triggerListTarget: the selector (a word's own, too) of a triggered effect's chosen target, or None."""
+        if not self._e7a_on() or _kind(e) != "Object":
+            return None
+        tl = self.V["triggerListTarget"]
+        t = _prop(e, slot)
+        if t is _MISSING or (slot == "target" and not _has(_get(tl, "listNodes"), node)):
+            return None
+        if isinstance(t, str):
+            canon = next((c for c, w in self.word_of.get("target", {}).items() if w == t), None)
+            if canon is None:
+                return None
+            t = json.loads(canon)
+        if (_kind(t) == "Object" and _str(t, "mode") == _str(tl, "mode") and _has(_get(tl, "damageOf"), _str(t, "of"))
+                and all(_has(_get(tl, "fields"), k) for k in t)):
+            return t
+        return None
+
+    @staticmethod
+    def _trigger_list_target_ok(e, node, t, tl) -> bool:
+        if node != "damage" and not _has(_get(tl, "of"), _str(t, "of")):
+            return False
+        if node == "damage" and (_prop(e, "source") is not _MISSING
+                                 or _str(_prop(e, "amount"), "kind") == "eventAmount"):
+            return False
+        if node == "addCounters" and not _has(_get(tl, "listCounterKinds"), _str(e, "kind")):
+            return False
+        return (node not in ("pump", "grantKeyword") or _prop(e, "duration") is _MISSING
+                or _has(_get(tl, "listDurations"), _str(e, "duration")))
+
+    def _attach_trigger_object(self, e, kind):
+        """manifest attachTriggerObject: the slot that names the trigger object ("to" or "attachment"), or None."""
+        m = _prop(self.V, "attachTriggerObject")
+        if m is _MISSING or not self._in_version(m) or not _has(_get(m, "kinds"), kind) or _kind(e) != "Object" \
+                or _str(e, "node") != "attach" or _prop(e, "attachment") is _MISSING or _prop(e, "to") is _MISSING:
+            return None
+        a, to = e["attachment"], e["to"]
+
+        def obj(s) -> bool:
+            return s == "triggerObject" if isinstance(s, str) else (
+                _kind(s) == "Object" and len(s) == 2 and _str(s, "of") == "permanent" and _str(s, "ref") == "triggerObject")
+
+        is_self = a == "self" if isinstance(a, str) else (_kind(a) == "Object" and len(a) == 1 and _prop(a, "self") is True)
+        if is_self and obj(to):
+            return "to"
+        t = self._chosen_target(e, "attach", "to")
+        return "attachment" if obj(a) and t is not None and _str(t, "of") == "permanent" else None
+
+    def _e7a_target(self, v, owner, name, pos, kind, w) -> bool:
+        """A 0.36 target or group that needs no word at this slot; sets last_word where the shape tables still judge it."""
+        node = _str(owner, "node")
+        if node is None or not self._e7a_on():
+            return False
+        if kind == "triggered" and node == "attach" and name in ("attachment", "to"):
+            slot = self._attach_trigger_object(owner, kind)
+            return slot is not None and (slot == "attachment" or name == "to")
+        if pos != "target" or name != "target":
+            return False
+        if kind == "triggered":
+            t = self._chosen_target(owner, node)
+            ws = _prop(_prop(self.V, "triggerShapes"), node)
+            if t is not None and not (w is not None and _has(ws, w)):
+                tl = self.V["triggerListTarget"]
+                single = _has(_get(tl, "singleNodes"), node)
+                if w is None and not single:
+                    return False                        # the older triggerTargetAny judges it
+                if (node != "damage" and not _has(_get(tl, "of"), _str(t, "of"))) \
+                        or (single and not self._trigger_list_target_ok(owner, node, t, tl)):
+                    self._bad("Unimplemented")
+                return True
+        if kind != "activated" or _kind(v) != "Object":
+            return False
+        g = _get(self.V, "activatedGroups")
+        if _has(_get(g, "nodes"), node) and _str(v, "of") == _str(g, "of") and _str(v, "mode") == _str(g, "mode") \
+                and all(_has(_get(g, "fields"), k) for k in v):
+            return True
+        q = _get(self.V, "qualifiedTarget")
+        ty = _prop(v, "types")
+        aws = _prop(_prop(self.V, "activatedTargets"), node)
+        if (not _has(_get(q, "nodes"), node) or _str(v, "of") != _str(q, "of") or _str(v, "mode") != _str(q, "mode")
+                or _kind(ty) != "Array" or _canon(ty) != _canon(_get(q, "types")) or len(v) <= 3
+                or not all(_has(_get(q, "fields"), k) for k in v) or (w is not None and _has(aws, w))):
+            return False
+        self.last_word = "targetCreature"
+        return True
+
+    def _effect_word(self, node, e, kind):
+        """A whole effect's list word: a triggered chosen target's, a search's `library`, else its target's."""
+        if self._e7a_on():
+            if kind == "spell" and node == "search":
+                return _str(e, "library")
+            if kind == "triggered":
+                t = self._chosen_target(e, node)
+                if t is not None:
+                    tl = self.V["triggerListTarget"]
+                    return _str(tl, "word") if self._trigger_list_target_ok(e, node, t, tl) else None
+        x = _prop(e, "target")
+        return None if x is _MISSING else self._list_word(node, x, kind)
 
     def _list_word(self, node, t, kind):
         """A list effect's word: a spell's group (manifest spellGroups) is its `word`; a string is itself; a selector,
