@@ -113,7 +113,8 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
     abilities, spell, modes, residue, missing = parse_text(oracle_text, dsl)
     phrases = list(residue) + [m.get("oraclePhrase", "") for m in missing if m.get("oraclePhrase")]
     abilities, own_noun_phrases = batch5.resolve_self_or_another(abilities, norm["faces"][0].get("types", []),
-                                                                 norm["faces"][0].get("subtypes", []))
+                                                                 norm["faces"][0].get("subtypes", []),
+                                                                 norm["faces"][0].get("supertypes", []))
     phrases += own_noun_phrases
     blocker = land_mana_blocker(norm["faces"][0], manifest)
     if blocker:
@@ -196,7 +197,8 @@ def _parse_half(face: dict, dsl: str):
     text = face["oracle_text"]
     abilities, spell, modes, residue, missing = parse_text(text, dsl)
     phrases = list(residue) + [m.get("oraclePhrase", "") for m in missing if m.get("oraclePhrase")]
-    abilities, own_noun_phrases = batch5.resolve_self_or_another(abilities, face.get("types", []), face.get("subtypes", []))
+    abilities, own_noun_phrases = batch5.resolve_self_or_another(abilities, face.get("types", []), face.get("subtypes", []),
+                                                                 face.get("supertypes", []))
     phrases += own_noun_phrases
     if missing and not phrases:
         phrases = [text]

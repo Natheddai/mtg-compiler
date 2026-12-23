@@ -288,10 +288,11 @@ def self_or_another(subj: str, man: dict, dsl: str) -> tuple[dict, dict] | Refus
     return sel, marker
 
 
-def resolve_self_or_another(abilities: list[dict], types: list[str], subtypes: list[str]) -> tuple[list[dict], list[str]]:
+def resolve_self_or_another(abilities: list[dict], types: list[str], subtypes: list[str],
+                            supertypes: list[str] = ()) -> tuple[list[dict], list[str]]:
     """After parsing: strip the private marker from each trigger and choose its source. Where the card is itself the noun
-    and nothing else narrows the selector, "a <noun> you control" already takes the card in and stays. Otherwise (a
-    "nontoken" or "legendary" filter, or a card that is not the noun) the source is {anyOf: [{self}, another]}. Where
+    and nothing else narrows the selector (a supertype the card has does not), "a <noun> you control" already takes the card in and stays. Otherwise (a
+    "nontoken" filter, a supertype the card lacks, or a card that is not the noun) the source is {anyOf: [{self}, another]}. Where
     that shape cannot be used, a card that is the noun keeps the one selector (O-31) and any other card leaves the
     sentence unread -> (abilities, the phrases to report)."""
     out: list[dict] = []
@@ -305,7 +306,8 @@ def resolve_self_or_another(abilities: list[dict], types: list[str], subtypes: l
         field, value = marker["noun"]
         is_noun = value in (subtypes if field == "subtypes" else types)
         trig = {k: v for k, v in trig.items() if k != SELF_OR_ANOTHER}
-        matches_self = is_noun and set(trig["source"]) <= {"of", "controller", "types", "subtypes"}
+        matches_self = (is_noun and set(trig["source"]) <= {"of", "controller", "types", "subtypes", "supertypes"}
+                        and set(trig["source"].get("supertypes", [])) <= set(supertypes))
         if not matches_self and trig.get("on") in marker.get("events", []) and "orOn" not in trig:
             out.append({**ab, "trigger": {**trig, "source": {"anyOf": [{"self": True}, marker["another"]]}}})
         elif is_noun:

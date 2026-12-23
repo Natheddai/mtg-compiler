@@ -467,3 +467,12 @@ def test_a_keyword_filter_on_a_watcher_is_read_on_attacks_and_enters_only():
     assert not abilities
     abilities, spell, residue, missing = _parse("Whenever a creature you control with flying attacks, draw a card.")
     assert len(abilities) == 1 and abilities[0]["trigger"]["source"]["anyKeywords"] == ["flying"]
+
+
+def test_self_or_another_legendary_card_that_is_legendary_keeps_the_one_selector():
+    # the filter does not drop the card, so no self member is needed (Loran, Disciple of History)
+    card, residue = compile_card(_scry("Whenever Loran or another legendary creature you control enters, create a 1/1 white Cat creature token.",
+                                       "Legendary Creature — Human Artificer", name="Loran", power="3", toughness="3"), DSL, MANIFEST)
+    assert residue == []
+    assert card["abilities"][0]["trigger"]["source"] == {
+        "of": "permanent", "controller": "you", "supertypes": ["Legendary"], "types": ["Creature"]}
