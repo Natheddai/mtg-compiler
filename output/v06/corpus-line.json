@@ -1,16 +1,12 @@
 {
   "byStatus": {
     "checker-fail": 4,
-    "checker-unsupported": 10,
+    "checker-unsupported": 0,
     "compiler-unsupported": 186,
     "fully-supported": 4068,
-    "residue": 28234
+    "residue": 28244
   },
   "checkerRejections": [
-    {
-      "cards": 10,
-      "reason": "a triggered effect list with more than 1 chosen target not implemented"
-    },
     {
       "cards": 1,
       "reason": "activation: Steel Wrecking Ball #84 is not in your hand."

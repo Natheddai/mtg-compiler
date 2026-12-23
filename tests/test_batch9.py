@@ -77,3 +77,9 @@ def test_nothing_is_read_before_dsl_0_36():
     assert batch9.trigger_effect("you may tap target creature", {}, man, "0.35") is None
     assert batch9.activated("Put a +1/+1 counter on each creature you control.", man, "0.35") is None
     assert batch9.read("When this creature enters, you may tap target creature.", man, "0.35") is None
+
+
+def test_two_effects_on_one_chosen_target_in_a_trigger_are_refused_by_name():
+    from test_batch7 import _compiled
+    _card, residue = _compiled("When this creature enters, target creature gets +2/+2 and gains flying until end of turn.")
+    assert residue

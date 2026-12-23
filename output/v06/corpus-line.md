@@ -10,9 +10,9 @@ Oracle `data/oracle/oracle-cards-20261127.jsonl.gz` sha256 `f641b253b3cdfd294af4
 
 | status | cards |
 |---|---:|
-| residue | 28234 |
+| residue | 28244 |
 | compiler-unsupported | 186 |
-| checker-unsupported | 10 |
+| checker-unsupported | 0 |
 | checker-fail | 4 |
 | fully-supported | 4068 |
 
@@ -20,7 +20,6 @@ Oracle `data/oracle/oracle-cards-20261127.jsonl.gz` sha256 `f641b253b3cdfd294af4
 
 | reason | cards |
 |---|---:|
-| a triggered effect list with more than 1 chosen target not implemented | 10 |
 | activation: Steel Wrecking Ball #84 is not in your hand. | 1 |
 | live: entry #2 (grantAbility) does not apply to its affected helper | 1 |
 | watcher trigger (DealsDamage) never placed on the stack (probe grizzly) | 1 |

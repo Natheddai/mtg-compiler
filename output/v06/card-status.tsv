@@ -1105,7 +1105,7 @@ Arbor Armament	residue	0	that creature gains reach until end of turn.
 Arbor Colossus	residue	0	when ~ becomes monstrous, destroy target creature with flying an opponent controls.;{M}: monstrosity N.		
 Arbor Elf	residue	0	{T}: untap target forest.		
 Arborback Stomper	fully-supported	1			
-Arborea Pegasus	checker-unsupported	0	no residue: checker unsupported	a triggered effect list with more than 1 chosen target not implemented	
+Arborea Pegasus	residue	0	when ~ enters, target creature gets +N/+N and gains flying until end of turn.		
 Arboreal Alliance	residue	0	when ~ enters, create an x/x green treefolk creature token.;whenever you attack with one or more elves, populate.		
 Arboreal Grazer	residue	0	when ~ enters, you may put a land card from your hand onto the battlefield tapped.		
 Arboretum Elemental	residue	0	convoke.		
@@ -2223,7 +2223,7 @@ Battlefield Raptor	fully-supported	1
 Battlefield Scavenger	residue	0	if you do, draw a card.;whenever you exert a creature, you may discard a card.;you may exert ~ as it attacks.		
 Battlefield Scrounger	residue	0	activate only once each turn and only if there are N or more cards in your graveyard.;threshold — put N cards from your graveyard on the bottom of your library: ~ gets +N/+N until end of turn.		
 Battlefield Thaumaturge	residue	0	each instant and sorcery spell you cast costs {M} less to cast for each creature it targets.;whenever you cast a spell that targets ~, ~ gains hexproof until end of turn.		
-Battleflight Eagle	checker-unsupported	0	no residue: checker unsupported	a triggered effect list with more than 1 chosen target not implemented	
+Battleflight Eagle	residue	0	when ~ enters, target creature gets +N/+N and gains flying until end of turn.		
 Battlefly Swarm	fully-supported	1			
 Battlefront Krushok	residue	0	each creature you control with a +N/+N counter on it can't be blocked by more than one creature.;~ can't be blocked by more than one creature.		
 Battlegate Mimic	residue	0	whenever you cast a spell that's both red and white, ~ has base power and toughness N/N until end of turn and gains first strike until end of turn.		
@@ -3659,7 +3659,7 @@ Burn from Within	residue	0	if a creature is dealt damage this way, it loses inde
 Burn the Accursed	residue	0	if that creature would die this turn, exile it instead.;~ deals N damage to target creature and N damage to that creature's controller.		
 Burn the Impure	residue	0	if that creature has infect, ~ deals N damage to that creature's controller.		
 Burn, Burn, Tree and Fern	residue	0	i — this saga deals N damage to target creature an opponent controls.;ii — destroy target artifact an opponent controls.;iii, iv — add {M}.		
-Burner Rocket	residue	0	crew N.		
+Burner Rocket	residue	0	crew N.;when this vehicle enters, target creature you control gets +N/+N and gains trample until end of turn.		
 Burning Anger	residue	0	enchant creature.;enchanted creature has "{T}: ~ deals damage equal to its power to any target.".		
 Burning Cloak	residue	0	~ deals N damage to that creature.		
 Burning Curiosity	residue	0	as an additional cost to cast this spell, you may blight N.;exile the top N cards of your library.;if this spell's additional cost was paid, exile the top N cards instead.;until the end of your next turn, you may play those cards.		
@@ -4182,7 +4182,7 @@ Cavalier of Flame	residue	0	when ~ dies, it deals x damage to each opponent and 
 Cavalier of Gales	residue	0	when ~ dies, shuffle it into its owner's library, then scry N.;when ~ enters, draw N cards, then put N cards from your hand on top of your library in any order.		
 Cavalier of Night	residue	0	when you do, destroy target creature an opponent controls.;when ~ dies, return target creature card with mana value N or less from your graveyard to the battlefield.;when ~ enters, you may sacrifice another creature.		
 Cavalier of Thorns	residue	0	if you do, put another target card from your graveyard on top of your library.;put a land card from among them onto the battlefield and the rest into your graveyard.;when ~ dies, you may exile it.;when ~ enters, reveal the top N cards of your library.		
-Cavalry Drillmaster	checker-unsupported	0	no residue: checker unsupported	a triggered effect list with more than 1 chosen target not implemented	
+Cavalry Drillmaster	residue	0	when ~ enters, target creature gets +N/+N and gains first strike until end of turn.		
 Cavalry Master	residue	0	flanking.;other creatures you control with flanking have flanking.		
 Cavalry Pegasus	residue	0	whenever ~ attacks, each attacking human gains flying until end of turn.		
 Cave People	residue	0	{M}, {T}: target creature gains mountainwalk until end of turn.		
@@ -13782,7 +13782,7 @@ Inner Fire	residue	0	add {M} for each card in your hand.
 Inner Sanctum	residue	0	cumulative upkeep—pay N life.;prevent all damage that would be dealt to creatures you control.		
 Inner Struggle	residue	0	target creature deals damage to itself equal to its power.		
 Inner-Chamber Guard	fully-supported	1			slow_samurai
-Inner-Flame Acolyte	residue	0	evoke {M}.		
+Inner-Flame Acolyte	residue	0	evoke {M}.;when ~ enters, target creature gets +N/+N and gains haste until end of turn.		
 Inner-Flame Igniter	residue	0	if this is the third time this ability has resolved this turn, creatures you control gain first strike until end of turn.		
 Inniaz, the Gale Force	residue	0	whenever N or more creatures you control with flying attack, each player gains control of a nonland permanent of your choice controlled by the player to their right.;{H}: attacking creatures with flying get +N/+N until end of turn.		
 Innkeeper's Talent	residue	0	at the beginning of combat on your turn, put a +N/+N counter on target creature you control.;if you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.;permanents you control with counters on them have ward {M}.;{M}: level N.		
@@ -16181,7 +16181,7 @@ Lookout's Dispersal	residue	0	counter target spell unless its controller pays {M
 Looming Altisaur	fully-supported	1			
 Looming Hoverguard	residue	0	when ~ enters, put target artifact on top of its owner's library.		
 Looming Shade	fully-supported	1			
-Looming Spires	checker-unsupported	0	no residue: checker unsupported	a triggered effect list with more than 1 chosen target not implemented	
+Looming Spires	residue	0	when ~ enters, target creature gets +N/+N and gains first strike until end of turn.		
 Loot Dispute	residue	0	loud ruckus — whenever you complete a dungeon, create a N/N red dragon creature token with flying.;when ~ enters, you take the initiative and create a treasure token.;whenever you attack the player who has the initiative, create a treasure token.		
 Loot, Exuberant Explorer	residue	0	put the rest on the bottom in a random order.;you may play an additional land on each of your turns.;you may reveal a creature card with mana value less than or equal to the number of lands you control from among them and put it onto the battlefield.;{M}, {T}: look at the top N cards of your library.		
 Loot, the Anomaly	residue	0	activate only if there are N or more cards in your graveyard.;if ~'s power is negative, he assigns combat damage as though his power were positive.;threshold — sacrifice another creature or planeswalker: ~ gets -N/-N until end of turn.		
@@ -21386,7 +21386,7 @@ Rage Thrower	residue	0	whenever another creature dies, ~ deals N damage to targe
 Rage Weaver	residue	0	{M}: target black or green creature gains haste until end of turn.		
 Rage into the Valley	residue	0	amass goblins N.;you draw a card and lose N life.		
 Rage of Purphoros	residue	0	it can't be regenerated this turn.;scry N.		
-Rage-Scarred Berserker	checker-unsupported	0	no residue: checker unsupported	a triggered effect list with more than 1 chosen target not implemented	
+Rage-Scarred Berserker	residue	0	when ~ enters, target creature you control gets +N/+N and gains indestructible until end of turn.		
 Rageblood Shaman	fully-supported	1			
 Ragefire	fully-supported	1			
 Ragefire Hellkite	residue	0	if you do, ~ gains double strike until end of turn.;whenever ~ attacks, you may sacrifice another creature.		
@@ -21556,7 +21556,7 @@ Rampaging Monument	residue	0	whenever you cast a multicolored spell, put a +N/+N
 Rampaging Raptor	residue	0	whenever ~ deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls or battle that player protects.		
 Rampaging Rendhorn	residue	0	riot.		
 Rampaging Soulrager	residue	0	~ gets +N/+N as long as there are N or more unlocked doors among rooms you control.		
-Rampaging Spiketail	residue	0	swampcycling {M}.		
+Rampaging Spiketail	residue	0	swampcycling {M}.;when ~ enters, target creature you control gets +N/+N and gains indestructible until end of turn.		
 Rampaging War Mammoth	residue	0	cycling {M}.;when you cycle this card, destroy up to x target artifacts.		
 Rampaging Yao Guai	residue	0	when ~ enters, destroy any number of target artifacts and/or enchantments with total mana value x or less.;~ enters with x +N/+N counters on it.		
 Rampant Elephant	residue	0	{M}: target creature blocks ~ this turn if able.		
@@ -21565,7 +21565,7 @@ Rampant Growth	fully-supported	1			vrondiss
 Rampant Rejuvenator	residue	0	when ~ dies, search your library for up to x basic land cards, where x is ~'s power, put them onto the battlefield, then shuffle.;~ enters with N +N/+N counters on it.		
 Rampart Architect	residue	0	whenever a creature you control with defender dies, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.		
 Rampart Crawler	residue	0	~ can't be blocked by walls.		
-Rampart Hunter	checker-unsupported	0	no residue: checker unsupported	a triggered effect list with more than 1 chosen target not implemented	
+Rampart Hunter	residue	0	when ~ enters, target creature gets +N/+N and gains deathtouch until end of turn.		
 Rampart Smasher	residue	0	~ can't be blocked by knights or walls.		
 Ramroller	residue	0	~ attacks each combat if able.;~ gets +N/+N as long as you control another artifact.		
 Ramses Overdark	residue	0	{T}: destroy target enchanted creature.		
@@ -22005,7 +22005,7 @@ Reidane, God of the Worthy // Valkmira, Protector's Shield	residue	0	layout 'mod
 Reign of Chaos	residue	0	choose one — ...;choose one —.;destroy target island and target blue creature.;destroy target plains and target white creature.		
 Reign of Terror	residue	0	destroy all green creatures or all white creatures.;they can't be regenerated.;you lose N life for each creature that died this way.		
 Reign of the Pit	residue	0	create an x/x black demon creature token with flying, where x is the total power of the creatures sacrificed this way.;each player sacrifices a creature of their choice.		
-Reigning Victor	residue	0	mobilize N.		
+Reigning Victor	residue	0	mobilize N.;when ~ enters, target creature gets +N/+N and gains indestructible until end of turn.		
 Reincarnation	residue	0	choose target creature.;when that creature dies this turn, return a creature card from its owner's graveyard to the battlefield under the control of that creature's owner.		
 Reinforced Bulwark	residue	0	{T}: prevent the next N damage that would be dealt to you this turn.		
 Reinforced Ronin	residue	0	at the beginning of your end step, return ~ to its owner's hand.		
@@ -22379,7 +22379,7 @@ Rhizome Lurcher	residue	0	undergrowth — ~ enters with a number of +N/+N counte
 Rhoda, Geist Avenger	residue	0	partner with timin, youthful geist.;whenever a creature an opponent controls becomes tapped, if it isn't being declared as an attacker, put a +N/+N counter on ~.		
 Rhonas the Indomitable	residue	0	{M}: another target creature gets +N/+N and gains trample until end of turn.;~ can't attack or block unless you control another creature with power N or greater.		
 Rhonas's Last Stand	residue	0	lands you control don't untap during your next untap step.		
-Rhonas's Monument	checker-unsupported	0	no residue: checker unsupported	a triggered effect list with more than 1 chosen target not implemented	
+Rhonas's Monument	residue	0	whenever you cast a creature spell, target creature you control gets +N/+N and gains trample until end of turn.		
 Rhonas's Stalwart	residue	0	when you do, it gets +N/+N until end of turn and can't be blocked by creatures with power N or less this turn.;you may exert ~ as it attacks.		
 Rhovanion Rampager	residue	0	if you do, put a number of +N/+N counters on ~ equal to the sacrificed creature's power.;when ~ dies, amass goblins x, where x is ~'s power.;whenever ~ attacks, you may sacrifice another creature.		
 Rhox	residue	0	you may have ~ assign its combat damage as though it weren't blocked.;{M}: regenerate ~.		
@@ -23342,7 +23342,7 @@ Sandsteppe Mastodon	residue	0	when ~ enters, bolster N.
 Sandsteppe Outcast	residue	0	put a +N/+N counter on ~.;when ~ enters, choose one —.		
 Sandsteppe Scavenger	residue	0	when ~ enters, bolster N.		
 Sandsteppe War Riders	residue	0	at the beginning of combat on your turn, bolster x, where x is the number of differently named artifact tokens you control.		
-Sandstone Bridge	checker-unsupported	0	no residue: checker unsupported	a triggered effect list with more than 1 chosen target not implemented	
+Sandstone Bridge	residue	0	when ~ enters, target creature gets +N/+N and gains vigilance until end of turn.		
 Sandstone Deadfall	residue	0	{T}, sacrifice N lands and ~: destroy target attacking creature.		
 Sandstone Needle	residue	0	if there are no depletion counters on ~, sacrifice it.;{T}, remove a depletion counter from ~: add {M}.;~ enters tapped with N depletion counters on it.		
 Sandstone Oracle	residue	0	if that player has more cards in hand than you, draw cards equal to the difference.;when ~ enters, choose an opponent.		
@@ -28218,7 +28218,7 @@ The Hunger Tide Rises	residue	0	i, ii, iii — create a N/N black and green inse
 The Hunter Maze	fully-supported	1			vrondiss
 The Huntsman's Redemption	residue	0	i — create a N/N green beast creature token.;if you do, search your library for a creature or basic land card, reveal it, put it into your hand, then shuffle.;ii — you may sacrifice a creature.;iii — up to N target creatures each get +N/+N and gain trample until end of turn.		
 The Immortal Sun	residue	0	at the beginning of your draw step, draw an additional card.;players can't activate planeswalkers' loyalty abilities.		
-The Immortal Weapons	residue	0	when ~ enter, return target instant or sorcery card from your graveyard to your hand.		
+The Immortal Weapons	residue	0	when ~ enter, return target instant or sorcery card from your graveyard to your hand.;whenever you cast a noncreature spell, target creature gets +N/+N and gains menace until end of turn.		
 The Indomitable	residue	0	crew N.;you may cast this card from your graveyard as long as you control N or more tapped pirates and/or vehicles.		
 The Infamous Cruelclaw	residue	0	whenever ~ deals combat damage to a player, exile cards from the top of your library until you exile a nonland card.;you may cast that card by discarding a card rather than paying its mana cost.		
 The Inner Light	residue	0	i — return target green or white creature card from your graveyard to the battlefield.;ii — choose target creature.;iii — you gain life equal to the greatest power among creatures you control.;whenever it deals combat damage to a player this turn, you draw that many cards.		
@@ -28571,7 +28571,7 @@ Thoughtseize	residue	0	target player reveals their hand.;that player discards th
 Thoughtweft Charge	residue	0	if a creature entered the battlefield under your control this turn, draw a card.		
 Thoughtweft Gambit	residue	0	tap all creatures your opponents control and untap all creatures you control.		
 Thoughtweft Imbuer	residue	0	whenever a creature you control attacks alone, it gets +x/+x until end of turn, where x is the number of kithkin you control.		
-Thoughtweft Lieutenant	checker-unsupported	0	no residue: checker unsupported	a triggered effect list with more than 1 chosen target not implemented	
+Thoughtweft Lieutenant	residue	0	whenever ~ or another kithkin you control enters, target creature you control gets +N/+N and gains trample until end of turn.		
 Thoughtweft Trio	residue	0	champion a kithkin.;~ can block any number of creatures.		
 Thousand Moons Crackshot	residue	0	when you do, tap target creature.;whenever ~ attacks, you may pay {M}.		
 Thousand Moons Infantry	residue	0	untap ~ during each other player's untap step.		
@@ -31469,7 +31469,7 @@ Weldfast Monitor	fully-supported	1
 Weldfast Wingsmith	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Welding Jar	residue	0	sacrifice ~: regenerate target artifact.		
 Welding Sparks	residue	0	~ deals x damage to target creature, where x is N plus the number of artifacts you control.		
-Welkin Guide	checker-unsupported	0	no residue: checker unsupported	a triggered effect list with more than 1 chosen target not implemented	
+Welkin Guide	residue	0	when ~ enters, target creature gets +N/+N and gains flying until end of turn.		
 Welkin Hawk	residue	0	when ~ dies, you may search your library for a card named ~, reveal that card, put it into your hand, then shuffle.		
 Welkin Tern	residue	0	~ can block only creatures with flying.		
 Well Rested	residue	0	enchant creature.;enchanted creature has "whenever ~ becomes untapped, put N +N/+N counters on it, then you gain N life and draw a card.;this ability triggers only once each turn.".		
