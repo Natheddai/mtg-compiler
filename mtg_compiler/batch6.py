@@ -519,7 +519,12 @@ def build_activated(text: str, man: dict, dsl: str, parse_one=None) -> dict | Re
     if ret:
         return {**ability, "zone": "graveyard",
                 "effects": [{"node": "moveZone", "destination": "hand", "target": dict(SELF_SEL)}]}
-    from . import batch9
+    from . import batch9, batch10
+    new = batch10.activated(body, man, dsl)
+    if isinstance(new, Refused):
+        return new
+    if new is not None:
+        return {**ability, "effects": new}
     new = batch9.activated(body, man, dsl)
     if isinstance(new, Refused):
         return new
