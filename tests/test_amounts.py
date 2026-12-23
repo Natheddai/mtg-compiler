@@ -240,7 +240,6 @@ def _missing(text, type_line="Instant", manifest=MANIFEST):
     ("You gain life equal to the number of historic permanents you control.", "historic"),
     ("You gain life equal to that creature's toughness.", "targeted effect"),
     ("~ deals damage equal to the number of creatures you control to each creature.", "triple"),
-    ("~ deals X damage to each creature, where X is the number of creatures on the battlefield.", "triple"),
 ])
 def test_a_sentence_read_in_full_is_refused_by_name(text, why):
     residue, missing = _missing(text)
@@ -340,7 +339,7 @@ def test_ablation_the_amount_kind_gates_its_phrase(body, owner, kind):
     assert _builds(body, owner, MANIFEST)
     assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"].pop(kind)))
     # a kind not yet supported at this DSL is refused by name, not emitted
-    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.36")))
+    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.37")))
     assert not _builds(body, owner, _ablated(
         lambda m: m["v06"]["amount"]["kinds"][kind].update(implementedPositions=[])))
 

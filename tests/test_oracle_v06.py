@@ -279,7 +279,7 @@ def test_corpus_exercises_every_cause():
     # 0.3.51 re-pin (schema v0.35, C6): 169 supported (was 196). The generator draws from the new nodes, slots and
     # lists (discard, scry, results tables, additional costs, zone returns), so the same seed draws other cards; the 2000
     # cards of the 0.3.46 corpus re-judged by this oracle at their 0.30 stamp flip none (I13; checked in the report).
-    assert sum(r["verdict"]["supported"] for r in ROWS) >= 160
+    assert sum(r["verdict"]["supported"] for r in ROWS) >= 143  # 0.3.53 re-pin (v0.36): the same seed draws other cards (was 169)
 
 
 def test_cross_check_is_still_pending():
@@ -503,6 +503,10 @@ SUPPORTED += [{**creature(), "layout": "adventure", "adventure": {
 # Entries the 0.3.3 oracle does not read, so no removal can flip a verdict: the
 # C# judges every activated node, addMana included, by activatedTargets only.
 NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]',
+            # Engine 0.3.53: a triggered damage on a chosen target is also a list of one (`triggerListTarget`), so
+            # removing the `triggerShapes` word alone refuses nothing.
+            'v06.triggerShapes.damage["targetAny"]',
+            'v06.triggerShapes.damage["targetCreature"]',
             # Engine 0.3.52: `scry` is in the spell effectsImplemented, but its only spell shape (`scry.you`) is in
             # `effectLists.singles`, so a scry spell is judged as a list of one and the entry is never consulted.
             'v06.abilityKinds.spell.effectsImplemented["scry"]',
@@ -544,6 +548,11 @@ def _entries(m):
     for p, words in V["selector"]["shorthands"].items():
         for w in words:
             yield f"v06.selector.shorthands.{p}.{w}", lambda mm, p=p, w=w: mm["v06"]["selector"]["shorthands"][p].pop(w)
+
+
+# Engine 0.3.53 (v0.36): entries the regenerated random corpus no longer draws, witnessed by cards from the previous
+# corpus plus the new triggered tap and targeted damage.
+SUPPORTED += json.loads((ROOT / "tests" / "fixtures" / "oracle_v06_witnesses.json").read_text(encoding="utf-8"))
 
 
 def test_removing_any_permissive_entry_flips_a_supported_card():

@@ -127,10 +127,10 @@ def test_the_engine_checker_accepts_the_host_pump_cards(text, type_line):
     assert rec["fullySupported"], rec
 
 
-def test_a_chosen_target_pump_in_a_trigger_is_refused_by_the_oracle_not_emitted():
-    # the manifest's triggerShapes.pump has `self` and `triggerObject` only: an engine ask, never a partial card
-    rec = _judge("When this creature enters, target creature gets -2/-2 until end of turn.", "Creature — Human", False)
-    assert not rec["fullySupported"] and rec["compilerVerdict"] in (None, "unsupported")
+def test_a_chosen_target_pump_in_a_trigger_is_read_since_0_3_53():
+    # engine 0.3.53 (C8b) takes a chosen target in a triggered pump; refused by the 0.3.52 manifest
+    card, residue = _compiled("When this creature enters, target creature gets -2/-2 until end of turn.")
+    assert not residue and card["abilities"][0]["effects"][0]["target"]["mode"] == "target"
 
 
 # ---- ability word in front of a trigger (CR 207.2c)

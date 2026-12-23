@@ -254,27 +254,6 @@
     ]
    }
   },
-  "activated-target-filters": {
-   "class": "engine-gap",
-   "title": "an activated effect on a target outside v06.activatedTargets (another target creature you control)",
-   "proposedNodeShape": {
-    "kind": "activated",
-    "effects": [
-     {
-      "node": "grantKeyword",
-      "target": {
-       "mode": "target",
-       "of": "permanent",
-       "types": [
-        "Creature"
-       ],
-       "controller": "you",
-       "other": true
-      }
-     }
-    ]
-   }
-  },
   "activated-two-effects": {
    "class": "compiler-only",
    "manifest": [

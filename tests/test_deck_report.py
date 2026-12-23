@@ -161,7 +161,7 @@ def test_a_quoted_mana_ability_is_not_the_lands_own():
 
 def test_residue_phrases_are_not_repeated():
     # parse_text reports a sentence in both `residue` and `missing[].oraclePhrase`.
-    for name in ("Shadowspear", "Rhythm of the Wild", "Chain Reaction"):  # Lightning Greaves compiles from 0.25,
+    for name in ("Shadowspear", "Rhythm of the Wild"):  # Lightning Greaves compiles from 0.25,
         # Blade of Selves from 0.28, Torbran from 0.30 (engine 0.3.46 reads a coloured replacement source)
         _card, residue = compile_card(BY_NAME[name], "0.36", MANIFEST)
         assert residue and len(residue) == len(set(residue)), (name, residue)

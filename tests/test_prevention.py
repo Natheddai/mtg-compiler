@@ -159,7 +159,7 @@ def _build(man, whose="your"):
 
 ABLATIONS = [
     ("prevention table", "your", lambda m: m.pop("prevention")),
-    ("prevention.since after the stamp", "your", lambda m: m["prevention"].update(since="0.36")),
+    ("prevention.since after the stamp", "your", lambda m: m["prevention"].update(since="0.37")),
     ("prevention.amountWords all", "your", lambda m: m["prevention"]["amountWords"].remove("all")),
     ("prevention.gateConditions turn", "your", lambda m: m["prevention"]["gateConditions"].remove("turn")),
     ("prevention.turnWhose you", "your", lambda m: m["prevention"]["turnWhose"].remove("you")),
