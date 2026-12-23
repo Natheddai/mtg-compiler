@@ -277,8 +277,8 @@ def test_a_one_sentence_trigger_with_two_clauses_is_read(text, nodes):
 def test_one_sentence_trigger_older_stamp_and_neighbours():
     _a, _s, residue, missing = _parse("When this creature enters, draw a card, then discard a card.", OLD)
     assert residue or missing
-    for text in ("When this creature enters, discard a card, then draw a card. If you do, scry 1.",
-                 "Whenever this creature attacks, you may discard a card. If you do, draw a card."):
+    # ("Whenever this creature attacks, you may discard a card. If you do, draw a card." is read since card batch 8.)
+    for text in ("When this creature enters, discard a card, then draw a card. If you do, scry 1.",):
         _a, _s, residue, missing = _parse(text)
         assert residue or missing, text
 

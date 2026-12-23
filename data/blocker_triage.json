@@ -1,16 +1,6 @@
 {
  "decks": ["dain", "frodo", "slow_samurai", "vrondiss"],
  "capabilities": {
-  "activate-if-any": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "activateIf": {
-     "condition": "any",
-     "of": []
-    }
-   },
-   "title": "activateIf beyond controls-a-named-definition (count, type or subtype filters, any) and combat-step timing"
-  },
   "activate-timing": {
    "class": "compiler-only",
    "manifest": [
