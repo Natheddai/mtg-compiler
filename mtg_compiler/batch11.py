@@ -22,14 +22,61 @@ def additional_land(man: dict, dsl: str) -> list[dict] | Refused:
     return [{"node": "additionalLand", "target": "you", "count": 1}]
 
 
+_FLASH = re.compile(r"(?P<cond>(?:as long as|if|during)\b[^,]+, )?(?P<who>.+?) may cast (?P<what>.+?) spells "
+                    r"as though (?:they|it) had flash\.?", re.I)
+
+
+def _subtype(word: str, man: dict) -> str | None:
+    listed = man["v06"]["subtypes"]
+    groups = listed.values() if isinstance(listed, dict) else [listed]
+    return next((w for g in groups for w in g if w.lower() == word.lower()), None)
+
+
+def flash_permission(m: re.Match, man: dict, dsl: str) -> dict | Refused:
+    v06 = man["v06"]
+    since = v06["abilityKinds"]["static"]["fields"]["static"].get("valuesSince", {}).get("castAsThoughFlash")
+    players = v06.get("ruleStaticPlayers", {}).get("players", {}).get("castAsThoughFlash", [])
+    if since is None or not dsl_at_least(dsl, since):
+        return Refused("flash_permission", "the pinned manifest has no permission to cast as though it had flash")
+    if m.group("who").lower() != "you" or "you" not in players:
+        return Refused("flash_permission_player", "flash permission is for you only")
+    if m.group("cond"):
+        return Refused("flash_permission_condition", "flash permission cannot have a condition")
+    subtypes = [_subtype(w, man) for w in re.split(r" and |, (?:and )?", m.group("what"))]
+    if None in subtypes:
+        return Refused("flash_permission_spells", "these spells are not read")
+    return {"kind": "static", "static": "castAsThoughFlash", "players": "you",
+            "spells": {"of": "spell", "anySubtypes": subtypes}, "duration": "whileSourceRemains"}
+
+
+def _missing(built: Refused, s: str) -> tuple[str, dict]:
+    return ID, {"missing_only": {"construct": built.construct, "oraclePhrase": s,
+                                 "proposedNodeShape": {"note": built.reason}}}
+
+
 def read(sentence: str, man: dict, dsl: str) -> tuple[str, dict] | None:
     if not dsl_at_least(dsl, SINCE):
         return None
     s = sentence.strip()
-    if not _LAND.fullmatch(s):
+    if _LAND.fullmatch(s):
+        built = additional_land(man, dsl)
+        return _missing(built, s) if isinstance(built, Refused) else (ID, {"spell": {"targets": "none", "effects": built}})
+    m = _FLASH.fullmatch(s)
+    if m:
+        built = flash_permission(m, man, dsl)
+        return _missing(built, s) if isinstance(built, Refused) else (ID, {"abilities": [built]})
+    return None
+
+
+_ATTACH_TARGET = re.compile(r"(?P<may>you may )?attach it to target creature you control", re.I)
+
+
+def trigger_effect(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | None:
+    """"Whenever an Equipment you control enters, you may attach it to target creature you control": "it" is the
+    entering Equipment. Same shape as batch 9's "attach that Equipment"."""
+    m = _ATTACH_TARGET.fullmatch(body.strip().rstrip("."))
+    if not m or ctx.get("it") != "triggerObject" or not dsl_at_least(dsl, SINCE):
         return None
-    built = additional_land(man, dsl)
-    if isinstance(built, Refused):
-        return ID, {"missing_only": {"construct": built.construct, "oraclePhrase": s,
-                                     "proposedNodeShape": {"note": built.reason}}}
-    return ID, {"spell": {"targets": "none", "effects": built}}
+    from . import batch9
+    return batch9.trigger_effect(f"{m.group('may') or ''}attach that equipment to target creature you control",
+                                 ctx, man, dsl)

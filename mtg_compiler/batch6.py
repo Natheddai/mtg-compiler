@@ -659,7 +659,10 @@ def trigger_effects(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | R
         return None
     ctx = dict(ctx)
     from . import batch8, batch9
-    new = batch9.trigger_effect(body, ctx, man, dsl)
+    from . import batch11
+    new = batch11.trigger_effect(body, ctx, man, dsl)
+    if new is None:
+        new = batch9.trigger_effect(body, ctx, man, dsl)
     if new is not None:
         return new
     whole = batch8.trigger_effect(body, ctx, man, dsl)      # card batch 8: a body read across its sentences

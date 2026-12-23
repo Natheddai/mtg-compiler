@@ -21,7 +21,7 @@ from mtg_compiler.version import manifest_dsl  # noqa: E402
 
 DSL = manifest_dsl()
 MAN = events._manifest()
-CARDS = ["Explore"]
+CARDS = ["Explore", "Sigarda's Aid"]
 
 
 @pytest.fixture(scope="module")
@@ -45,3 +45,11 @@ def test_additional_land_refused_without_the_manifest_key():
     del man["v06"]["abilityKinds"]["spell"]["effectsSince"]["additionalLand"]
     assert isinstance(batch11.additional_land(man, DSL), Refused)
     assert batch11.read("You may play an additional land this turn.", MAN, "0.37") is None
+
+
+@pytest.mark.parametrize("sentence, construct", [
+    ("Any player may cast Aura spells as though they had flash.", "flash_permission_player"),
+    ("As long as you control a Dwarf, you may cast Aura spells as though they had flash.", "flash_permission_condition"),
+])
+def test_flash_permission_refused_by_name(sentence, construct):
+    assert batch11.read(sentence, MAN, DSL)[1]["missing_only"]["construct"] == construct
