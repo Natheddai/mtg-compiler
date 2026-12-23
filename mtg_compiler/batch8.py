@@ -215,4 +215,4 @@ def two_enters_head(head: str, man: dict, dsl: str) -> tuple[dict, dict] | None:
         return None
     source = {"of": "permanent", "controller": "you", "anySubtypes": [a, b]}
     return ({"on": "entersBattlefield", "source": source},
-            {"self": False, "it": "triggerObject", "selfOrAnother": ["subtypes", a], "events": ["entersBattlefield"]})
+            {"self": False, "it": "triggerObject", "selfOrAnother": {"noun": ["subtypes", a]}, "events": ["entersBattlefield"]})

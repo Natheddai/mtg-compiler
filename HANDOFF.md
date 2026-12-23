@@ -11,6 +11,7 @@ Replaced each slice, not appended. Finished items move to `reports/` (this repo'
 
 ## Current ruling <!-- budget 900 -->
 `rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md` (C8d); report in `reports/2026-12-23-c8d.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
+**C8d fix (WIP):** selfOrAnother code + tests done (117 in batch5/8 pass). Left: regenerate outputs + golden, list changed cards, full pytest, tools/prepush.sh, narrow O-31, report note.
 
 Corpus (compiler + engine checker): **all Commander-legal 4144/32502, precon 150/652, own 196/280** (before C8d: 4112/32502).
 Decks (basics excluded): **Dain 59/79, Frodo 60/76, Slow Samurai 46/73, Vrondiss 52/77**.

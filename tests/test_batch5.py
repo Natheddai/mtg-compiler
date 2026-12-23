@@ -20,6 +20,7 @@ from conftest import require_checker_or_skip
 from mtg_compiler import batch5
 from mtg_compiler.oracle_v06 import ManifestOracle
 from mtg_compiler.patterns import PATTERNS, parse_text
+from mtg_compiler.roundtrip_v06 import render_selector
 from mtg_compiler.search import Refused
 from mtg_compiler.version import ENGINE_VERSION, manifest_dsl
 
@@ -228,8 +229,36 @@ def test_this_creature_or_another_noun_is_checked_against_the_card_itself():
     assert residue == [] and "_selfOrAnother" not in json.dumps(card)
     assert card["abilities"][0]["trigger"]["source"] == {"of": "permanent", "controller": "you", "subtypes": ["Dragon"]}
     # a card that is not itself a Dragon never reads it as "a Dragon you control" (C4)
+    card, residue = _compile(text.replace("Dragon you control", "nontoken Dragon you control"), "Creature — Wizard",
+                             dsl="0.37", power="4", toughness="4")
+    assert card is None
+    # from DSL 0.38 the self part has its own member, so the card need not be the noun (manifest v06.selfOrAnother)
     card, residue = _compile(text, "Creature — Wizard", power="4", toughness="4")
-    assert card is None and any("Dragon" in r for r in residue), residue
+    assert residue == [] and card["abilities"][0]["trigger"]["source"] == {"anyOf": [
+        {"self": True}, {"of": "permanent", "controller": "you", "subtypes": ["Dragon"], "other": True}]}
+
+
+@pytest.mark.parametrize("name,type_line,noun,extra", [
+    ("Fíli the Pathfinder", "Legendary Creature — Dwarf Scout", "Dwarf", {"token": False}),
+    ("Arahbo, the First Fang", "Legendary Creature — Cat Avatar", "Cat", {"token": False}),
+])
+def test_self_or_another_keeps_the_card_itself_past_a_narrowing_filter(name, type_line, noun, extra):
+    text = f"Whenever {name.split()[0].rstrip(',')} or another nontoken {noun} you control enters, create a 1/1 white {noun} creature token."
+    card, residue = compile_card(_scry(text, type_line, name=name, power="2", toughness="2"), DSL, MANIFEST)
+    assert residue == []
+    require_checker_or_skip()
+    rec = _supported(text, type_line, name=name, checker=True, power="2", toughness="2")
+    assert rec["fullySupported"], rec
+    source = card["abilities"][0]["trigger"]["source"]
+    assert source == {"anyOf": [{"self": True},
+                                {"of": "permanent", "controller": "you", "subtypes": [noun], **extra, "other": True}]}
+    assert render_selector(source).startswith("~ or ")
+    # without the manifest key, or before DSL 0.38, the old reading stays (O-31)
+    old = {**MANIFEST, "v06": {k: v for k, v in MANIFEST["v06"].items() if k != "selfOrAnother"}}
+    subj = f"~ or another nontoken {noun} you control"
+    for man, dsl in ((old, DSL), (MANIFEST, "0.37")):
+        assert "another" not in batch5.self_or_another(subj, man, dsl)[1]
+    assert "another" in batch5.self_or_another(subj, MANIFEST, DSL)[1]
     card, residue = _compile(text, "Enchantment")
     assert card is None and residue
 
