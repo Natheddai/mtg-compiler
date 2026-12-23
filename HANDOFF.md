@@ -11,7 +11,7 @@ Replaced each slice, not appended. Finished items move to `reports/` (this repo'
 
 ## Current ruling <!-- budget 900 -->
 `rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md` (C8d); report in `reports/2026-12-23-c8d.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
-**C8d fix (WIP, 3d1993c):** code + tests done (batch5/8: 118 pass). One regen run (before 3d1993c) lost Loran (checker cannot drive its targeted trigger); fixed, not re-run. Left: regenerate (deck_report, publish_decks, blocker_triage, corpus_line, golden --write), expect only Fíli in output/decks/dain.json to change and 4144; full pytest; prepush; narrow O-31; report note.
+**C8d fix done (PR 22):** outputs regenerated, only Fíli changed in the published decks; next: re-review of the fix.
 
 Corpus (compiler + engine checker): **all Commander-legal 4144/32502, precon 150/652, own 196/280** (before C8d: 4112/32502).
 Decks (basics excluded): **Dain 59/79, Frodo 60/76, Slow Samurai 46/73, Vrondiss 52/77**.
@@ -35,7 +35,7 @@ Reviewer to check: Bifur's shared targeting change (15 cards) and Koll's "enchan
 
 - **O-27, O-28, O-29 — moved whole to `docs/archive/handoff-archive.md`, block "2026-12-18, batch 5 trim".**
 - **O-30 — Batch 4 left over:** "target creature blocks it" after a self-trigger head: unread; "or planeswalkers" reads as "you" until `cardTypes` has Planeswalker. (Torbran, Reaver Cleaver, Dragonborn Champion, Opal-Eye: done in batch 5.)
-- **O-31 — Declared approximations (batch 5):** `oracle_v06` keeps the DeclaredSequence exemption in the 0.3.46 list fallback (Celestial Armor, Genji Glove, Silver Shroud Costume pass the real checker); keyword filters on watchers only for `attacks`/`entersBattlefield`; "as long as/unless you control a planeswalker" unread until `cardTypes` has it; "this creature or another X" is a marker resolved against the card's own types (C4). Drop each when the manifest says so.
+- **O-31 — Declared approximations (batch 5):** `oracle_v06` keeps the DeclaredSequence exemption in the 0.3.46 list fallback (Celestial Armor, Genji Glove, Silver Shroud Costume pass the real checker); keyword filters on watchers only for `attacks`/`entersBattlefield`; "as long as/unless you control a planeswalker" unread until `cardTypes` has it; "this creature or another X" is a marker resolved against the card's own types (C4); a card that is the noun, with a filter it passes itself (Loran, "legendary"), keeps the one-selector shape, as the checker cannot drive its targeted trigger, and so misses a nonlegendary copy of itself. Drop each when the manifest says so.
 - **O-32 — Engine asks of batch 7** (report 2026-12-19-batch7, ordered by precon then all cards): cycling, evoke, morph, flashback, convoke, prowess, crew, regenerate, surveil, exalted, `untap`/`counter` in spell effect lists, `pump`/`grantKeyword` with a chosen target in a trigger (92 cards now compiler-unsupported), target words land and "artifact or enchantment", modes, Auras, multi-face layouts (split 123, modal_dfc 98, prepare 67, flip 19). The reviewer relays.
 
 ## Next <!-- budget 1500 -->
