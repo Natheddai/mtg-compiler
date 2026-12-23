@@ -468,7 +468,19 @@ def _shape_ok(node: str, word: str, man: dict, dsl: str) -> bool:
     return grants._trigger_shape_ok(man, dsl, node, word)
 
 
+def _listed_counter_target(sel: dict, node: str, man: dict, dsl: str) -> bool:
+    """C8e section 5: `triggerListTarget` takes a qualified chosen permanent for counters, alone or in a list."""
+    spec = man["v06"].get("triggerListTarget") or {}
+    return (node == "addCounters" and node in spec.get("listNodes", []) and _since_ok(dsl, spec.get("since"))
+            and sel.get("mode") == "target" and sel.get("of") in spec.get("of", [])
+            and ("Creature" in sel.get("types", []) or bool(sel.get("subtypes")))
+            and all(f in spec.get("fields", []) and _field_at(f, "target", man, dsl) for f in sel)
+            and _nested_ok(sel, man, dsl))
+
+
 def _target_any(sel: dict, node: str, man: dict, dsl: str) -> Refused | None:
+    if _listed_counter_target(sel, node, man, dsl):
+        return None
     spec = man["v06"].get("triggerTargetAny")
     if spec is None or node not in spec.get("nodes", []) or not _since_ok(dsl, spec.get("since")) \
             or sel.get("of") not in spec.get("of", []) or sel.get("mode") != spec.get("mode") \
@@ -533,6 +545,14 @@ def effect_target(text: str, node: str, ctx: dict, man: dict, dsl: str) -> dict 
             if one is None:
                 return None
             sel["not" + one[0][0].upper() + one[0][1:]] = [one[1]]
+        refusal = _target_any(sel, node, man, dsl)
+        return refusal if refusal is not None else sel
+    m = re.fullmatch(r"another target (?P<np>.+)", text)
+    if m and node == "addCounters":
+        sel = parse_np(m.group("np"), man)
+        if sel is None:
+            return None
+        sel = {**sel, "mode": "target", "other": True}
         refusal = _target_any(sel, node, man, dsl)
         return refusal if refusal is not None else sel
     m = re.fullmatch(r"target (?P<np>.+)", text)

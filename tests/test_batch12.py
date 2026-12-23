@@ -97,3 +97,23 @@ def test_shape_needs_the_manifest_row(key, text):
     man = copy.deepcopy(MAN)
     del man["v06"][key]
     assert isinstance(batch12.trigger_effect(text, {}, man, DSL), Refused)
+
+
+# ------------------------------------------------------------------------------- section 5: qualified counter targets
+@pytest.mark.parametrize("words, target", [
+    ("target creature you control", {"controller": "you", "types": ["Creature"]}),
+    ("another target creature you control", {"controller": "you", "types": ["Creature"], "other": True}),
+    ("target Dwarf you control", {"controller": "you", "subtypes": ["Dwarf"]}),
+    ("target legendary creature you control", {"controller": "you", "supertypes": ["Legendary"], "types": ["Creature"]}),
+])
+def test_triggered_counters_on_a_qualified_target(words, target):
+    abilities, _s, _m, residue, _x = patterns.parse_text(f"When ~ enters, put a +1/+1 counter on {words}.", DSL)
+    assert not residue
+    assert abilities[0]["effects"][0]["target"] == {"of": "permanent", "mode": "target", **target}
+
+
+def test_qualified_counter_target_needs_the_manifest_row():
+    from mtg_compiler import batch2
+    man = copy.deepcopy(MAN)
+    del man["v06"]["triggerListTarget"]
+    assert isinstance(batch2.effect_target("another target creature you control", "addCounters", {}, man, DSL), Refused)
