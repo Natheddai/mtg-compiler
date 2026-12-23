@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.51",
+  "engine": "0.3.52",
   "dsl": "0.35",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
@@ -47,9 +47,7 @@
     {
       "name": "Bilbo's Ring",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature attacks alone, you draw a card and you lose 1 life.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Blackblade Reforged",
@@ -229,9 +227,7 @@
     {
       "name": "Inventors' Fair",
       "count": 1,
-      "status": "residue",
-      "blocker": "{4}, {T}, Sacrifice ~: Search your library for an artifact card, reveal it, put it into your hand, then shuffle.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "All That Glitters",
@@ -386,9 +382,7 @@
     {
       "name": "Sword of the Animist",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Sword of Vengeance",
@@ -707,6 +701,107 @@
             {
               "cost": "mana",
               "amount": "{2}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bilbo_s_ring",
+      "oracleId": "a7cc0f6b-6b17-4e76-b2a6-6a6ee2519b61",
+      "name": "Bilbo's Ring",
+      "manaCost": "{3}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "During your turn, equipped creature has hexproof and can't be blocked.\nWhenever equipped creature attacks alone, you draw a card and you lose 1 life.\nEquip Halfling {1} ({1}: Attach to target Halfling you control. Equip only as a sorcery.)\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "hexproof",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "turn",
+            "whose": "you"
+          }
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "cant_be_blocked",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "turn",
+            "whose": "you"
+          }
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            },
+            "alone": true
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            },
+            {
+              "node": "loseLife",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{1}"
+            }
+          ],
+          "target": {
+            "of": "permanent",
+            "subtypes": [
+              "Halfling"
+            ]
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}"
             }
           ]
         }
@@ -1916,6 +2011,111 @@
       ]
     },
     {
+      "id": "inventors_fair",
+      "oracleId": "91d4a5fe-fd6d-4b14-a63f-61b4d0ecd9c4",
+      "name": "Inventors' Fair",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Land"
+      ],
+      "text": "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.\n{T}: Add {C}.\n{4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "upkeep",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "gainLife",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": 1
+            }
+          ],
+          "interveningIf": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "types": [
+                "Artifact"
+              ]
+            },
+            "atLeast": 3
+          }
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "C",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}"
+            },
+            {
+              "cost": "tap"
+            },
+            {
+              "cost": "sacrifice",
+              "selector": {
+                "self": true
+              }
+            }
+          ],
+          "effects": [
+            {
+              "node": "search",
+              "filter": {
+                "of": "card",
+                "types": [
+                  "Artifact"
+                ]
+              },
+              "reveal": true,
+              "shuffle": "after",
+              "destination": "hand"
+            }
+          ],
+          "activateIf": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "types": [
+                "Artifact"
+              ]
+            },
+            "atLeast": 3
+          }
+        }
+      ]
+    },
+    {
       "id": "lightning_greaves",
       "oracleId": "ca204b66-8d0c-431a-8d34-282f7c2d17da",
       "name": "Lightning Greaves",
@@ -2633,6 +2833,72 @@
             {
               "cost": "mana",
               "amount": "{1}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sword_of_the_animist",
+      "oracleId": "d79cbc61-6c15-48ea-bbba-3cffb819ccba",
+      "name": "Sword of the Animist",
+      "manaCost": "{2}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +1/+1.\nWhenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nEquip {2}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 1,
+          "toughness": 1
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            }
+          },
+          "effects": [
+            {
+              "node": "search",
+              "filter": {
+                "of": "card",
+                "types": [
+                  "Land"
+                ],
+                "supertypes": [
+                  "Basic"
+                ]
+              },
+              "shuffle": "after",
+              "destination": "battlefieldTapped",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
             }
           ]
         }

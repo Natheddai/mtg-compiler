@@ -1239,9 +1239,6 @@
   "activate only as a sorcery.": [
    "activate-timing"
   ],
-  "activate only if you control N or more artifacts.": [
-   "activate-if-any"
-  ],
   "add an amount of mana of that color equal to the number of creatures you control of the chosen type.": [
    "choose-on-entry",
    "variable-amounts"
@@ -1561,13 +1558,6 @@
    "keywords-new",
    "static-subtype-or-filter"
   ],
-  "other dwarves you control get +N/+N for each artifact token you control.": [
-   "static-counted",
-   "static-subtype-or-filter"
-  ],
-  "other dwarves you control get +N/+N.": [
-   "static-subtype-or-filter"
-  ],
   "other tapped creatures you control have hexproof.": [
    "static-subtype-or-filter"
   ],
@@ -1798,18 +1788,9 @@
    "trigger-grant",
    "trigger-watcher-filters"
   ],
-  "whenever equipped creature attacks alone, you draw a card and you lose N life.": [
-   "multi-effect",
-   "trigger-events",
-   "trigger-watcher-filters"
-  ],
   "whenever equipped creature attacks, put a +N/+N counter on it.": [
    "trigger-counters",
    "trigger-targets"
-  ],
-  "whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.": [
-   "may-and-if-you-do",
-   "search-library"
   ],
   "whenever equipped creature deals combat damage to a player, choose a creature type.": [
    "choose-on-entry"
@@ -1898,11 +1879,6 @@
   "whenever ~ enters or attacks, put a +N/+N counter on target creature.": [
    "trigger-targets"
   ],
-  "whenever ~ or another dwarf you control enters and whenever an equipment you control enters, you may discard a card.": [
-   "may-and-if-you-do",
-   "scry-draw-discard",
-   "trigger-watcher-filters"
-  ],
   "whenever ~ or another dwarf you control enters, you may discard your hand.": [
    "may-and-if-you-do",
    "scry-draw-discard",
@@ -1982,9 +1958,6 @@
   ],
   "{M}, {T}, sacrifice ~: draw N cards, then put N cards from your hand on top of your library in any order.": [
    "scry-draw-discard"
-  ],
-  "{M}, {T}, sacrifice ~: search your library for an artifact card, reveal it, put it into your hand, then shuffle.": [
-   "search-library"
   ],
   "{M}, {T}: choose a color.": [
    "choose-on-entry"

@@ -3,8 +3,8 @@
     "checker-fail": 73,
     "checker-unsupported": 0,
     "compiler-unsupported": 248,
-    "fully-supported": 3901,
-    "residue": 28280
+    "fully-supported": 3924,
+    "residue": 28257
   },
   "checkerRejections": [
     {
@@ -58,7 +58,7 @@
   },
   "line": {
     "all": [
-      3901,
+      3924,
       32502
     ],
     "own": [
@@ -168,8 +168,8 @@
       "phrase": "it gains haste until end of turn"
     },
     {
-      "cards": 71,
-      "phrase": "draw a card"
+      "cards": 69,
+      "phrase": "flashback {M}{M}{M}"
     }
   ]
 }

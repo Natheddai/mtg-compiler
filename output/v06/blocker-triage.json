@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 117,
+  "cardsNotFullySupported": 112,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -75,24 +75,6 @@
     },
     {
       "cardsBlocked": [
-        "Balin, Loremaster",
-        "Brainstone",
-        "Dawn of Hope",
-        "Giott, King of the Dwarves",
-        "Path of Ancestry"
-      ],
-      "cardsUnblocked": [
-        "Brainstone"
-      ],
-      "id": "scry-draw-discard",
-      "proposedNodeShape": {
-        "count": 1,
-        "node": "scry|discard|putOnTop"
-      },
-      "title": "scry, discard, and putting cards back"
-    },
-    {
-      "cardsBlocked": [
         "Abandoned Air Temple",
         "Crucible of the Spirit Dragon",
         "Feat of Resistance",
@@ -110,6 +92,23 @@
         }
       },
       "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster",
+        "Brainstone",
+        "Dawn of Hope",
+        "Path of Ancestry"
+      ],
+      "cardsUnblocked": [
+        "Brainstone"
+      ],
+      "id": "scry-draw-discard",
+      "proposedNodeShape": {
+        "count": 1,
+        "node": "scry|discard|putOnTop"
+      },
+      "title": "scry, discard, and putting cards back"
     },
     {
       "cardsBlocked": [
@@ -193,7 +192,6 @@
       "cardsBlocked": [
         "Barbarian Class",
         "Bifur, Melodic Rider",
-        "Bilbo's Ring",
         "Chaos Dragon",
         "Chronicle of Victory",
         "Cyan, Vengeful Samurai",
@@ -220,36 +218,6 @@
         }
       },
       "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
-    },
-    {
-      "cardsBlocked": [
-        "Ancestral Katana",
-        "Balin, Loremaster",
-        "Buster Sword",
-        "Cadric, Soul Kindler",
-        "Dawn of Hope",
-        "Depala, Pilot Exemplar",
-        "Dwarven Vigilantes",
-        "Dáin's Company",
-        "Gathering Stone",
-        "Giott, King of the Dwarves",
-        "Hammer of Nazahn",
-        "Herald's Horn",
-        "Hero's Blade",
-        "Path to Exile",
-        "Sigarda's Aid",
-        "Sword of the Animist",
-        "Taurean Mauler"
-      ],
-      "cardsUnblocked": [],
-      "id": "may-and-if-you-do",
-      "proposedNodeShape": {
-        "effect": {
-          "optional": true,
-          "then": []
-        }
-      },
-      "title": "optional effects ('you may', 'if you do') and optional costs"
     },
     {
       "cardsBlocked": [
@@ -281,6 +249,34 @@
     },
     {
       "cardsBlocked": [
+        "Ancestral Katana",
+        "Balin, Loremaster",
+        "Buster Sword",
+        "Cadric, Soul Kindler",
+        "Dawn of Hope",
+        "Depala, Pilot Exemplar",
+        "Dwarven Vigilantes",
+        "Dáin's Company",
+        "Gathering Stone",
+        "Hammer of Nazahn",
+        "Herald's Horn",
+        "Hero's Blade",
+        "Path to Exile",
+        "Sigarda's Aid",
+        "Taurean Mauler"
+      ],
+      "cardsUnblocked": [],
+      "id": "may-and-if-you-do",
+      "proposedNodeShape": {
+        "effect": {
+          "optional": true,
+          "then": []
+        }
+      },
+      "title": "optional effects ('you may', 'if you do') and optional costs"
+    },
+    {
+      "cardsBlocked": [
         "Banner of Kinship",
         "Bruenor Battlehammer",
         "Cathedral of Serra",
@@ -288,14 +284,12 @@
         "Depala, Pilot Exemplar",
         "Door of Destinies",
         "Koll, the Forgemaster",
-        "Magda, Brazen Outlaw",
         "Mountain Stronghold",
         "Obelisk of Urd",
         "Patchwork Banner",
         "Rhythm of the Wild",
         "The Wandering Rescuer",
         "Thorin Oakenshield",
-        "Thorin, King of Durin's Folk",
         "Vanquisher's Banner"
       ],
       "cardsUnblocked": [],
@@ -341,37 +335,6 @@
         "kind": "triggered"
       },
       "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
-    },
-    {
-      "cardsBlocked": [
-        "Ancestral Katana",
-        "Balin, Loremaster",
-        "Bilbo's Ring",
-        "Dragonhawk, Fate's Tempest",
-        "Dáin Ironfoot",
-        "Giott, King of the Dwarves",
-        "Hammer of Nazahn",
-        "Hero's Blade",
-        "Imperial Subduer",
-        "Koll, the Forgemaster",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho",
-        "Sigarda's Aid"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-watcher-filters",
-      "proposedNodeShape": {
-        "trigger": {
-          "source": {
-            "any": [
-              "<selector>"
-            ],
-            "state": [],
-            "stats": []
-          }
-        }
-      },
-      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
     },
     {
       "cardsBlocked": [
@@ -424,6 +387,35 @@
     },
     {
       "cardsBlocked": [
+        "Ancestral Katana",
+        "Balin, Loremaster",
+        "Dragonhawk, Fate's Tempest",
+        "Dáin Ironfoot",
+        "Hammer of Nazahn",
+        "Hero's Blade",
+        "Imperial Subduer",
+        "Koll, the Forgemaster",
+        "Michiko Konda, Truth Seeker",
+        "Oathkeeper, Takeno's Daisho",
+        "Sigarda's Aid"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-watcher-filters",
+      "proposedNodeShape": {
+        "trigger": {
+          "source": {
+            "any": [
+              "<selector>"
+            ],
+            "state": [],
+            "stats": []
+          }
+        }
+      },
+      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
+    },
+    {
+      "cardsBlocked": [
         "Bruenor Battlehammer",
         "Buster Sword",
         "Crown of Gondor",
@@ -443,33 +435,6 @@
         "static": "modifyCost"
       },
       "title": "cost reductions, taxes and alternative equip costs"
-    },
-    {
-      "cardsBlocked": [
-        "Banishing Slash",
-        "Bilbo's Ring",
-        "Buster Sword",
-        "Explore",
-        "Feat of Resistance",
-        "Path to Exile",
-        "Rishkar's Expertise",
-        "Sword of Fire and Ice",
-        "The Eternal Wanderer",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "multi-effect",
-      "proposedNodeShape": {
-        "abilityKinds": {
-          "spell": {
-            "implementedEffects": 2
-          },
-          "triggered": {
-            "implementedEffects": 2
-          }
-        }
-      },
-      "title": "two or more effects in one spell or trigger"
     },
     {
       "cardsBlocked": [
@@ -540,6 +505,32 @@
     },
     {
       "cardsBlocked": [
+        "Banishing Slash",
+        "Buster Sword",
+        "Explore",
+        "Feat of Resistance",
+        "Path to Exile",
+        "Rishkar's Expertise",
+        "Sword of Fire and Ice",
+        "The Eternal Wanderer",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "multi-effect",
+      "proposedNodeShape": {
+        "abilityKinds": {
+          "spell": {
+            "implementedEffects": 2
+          },
+          "triggered": {
+            "implementedEffects": 2
+          }
+        }
+      },
+      "title": "two or more effects in one spell or trigger"
+    },
+    {
+      "cardsBlocked": [
         "All That Glitters",
         "Banner of Kinship",
         "Bruenor Battlehammer",
@@ -547,7 +538,6 @@
         "Ethereal Armor",
         "Stoneforge Masterwork",
         "Storm-Kiln Artist",
-        "Thorin, King of Durin's Folk",
         "Thran Power Suit"
       ],
       "cardsUnblocked": [],
@@ -664,25 +654,6 @@
         "until": "<event>"
       },
       "title": "return, flicker or exile-until across zones"
-    },
-    {
-      "cardsBlocked": [
-        "Inventors' Fair",
-        "Magda, Brazen Outlaw",
-        "Path to Exile",
-        "Sword of the Animist",
-        "Vexing Puzzlebox",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "search-library",
-      "proposedNodeShape": {
-        "destination": "hand|battlefield|libraryTop",
-        "filter": "<selector>",
-        "node": "searchLibrary",
-        "shuffle": true
-      },
-      "title": "search a library"
     },
     {
       "cardsBlocked": [
@@ -815,6 +786,23 @@
         "static": "grantAbility"
       },
       "title": "granting a quoted ability"
+    },
+    {
+      "cardsBlocked": [
+        "Magda, Brazen Outlaw",
+        "Path to Exile",
+        "Vexing Puzzlebox",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "search-library",
+      "proposedNodeShape": {
+        "destination": "hand|battlefield|libraryTop",
+        "filter": "<selector>",
+        "node": "searchLibrary",
+        "shuffle": true
+      },
+      "title": "search a library"
     },
     {
       "cardsBlocked": [
@@ -1076,20 +1064,6 @@
     },
     {
       "cardsBlocked": [
-        "Inventors' Fair"
-      ],
-      "cardsUnblocked": [],
-      "id": "activate-if-any",
-      "proposedNodeShape": {
-        "activateIf": {
-          "condition": "any",
-          "of": []
-        }
-      },
-      "title": "activateIf beyond controls-a-named-definition (count, type or subtype filters, any) and combat-step timing"
-    },
-    {
-      "cardsBlocked": [
         "Barbarian Class"
       ],
       "cardsUnblocked": [],
@@ -1210,7 +1184,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.51",
+  "engineVersion": "0.3.52",
   "groups": [
     {
       "capabilities": [
@@ -1302,17 +1276,6 @@
       "class": "compiler-only",
       "count": 2,
       "phrase": "activate only as a sorcery."
-    },
-    {
-      "capabilities": [
-        "activate-if-any"
-      ],
-      "cards": [
-        "Inventors' Fair"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "activate only if you control N or more artifacts."
     },
     {
       "capabilities": [
@@ -2114,11 +2077,10 @@
         "scry-draw-discard"
       ],
       "cards": [
-        "Dawn of Hope",
-        "Giott, King of the Dwarves"
+        "Dawn of Hope"
       ],
       "class": "engine-gap",
-      "count": 2,
+      "count": 1,
       "phrase": "if you do, draw a card."
     },
     {
@@ -2322,30 +2284,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "nontoken creatures you control have riot."
-    },
-    {
-      "capabilities": [
-        "static-counted",
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Thorin, King of Durin's Folk"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "other dwarves you control get +N/+N for each artifact token you control."
-    },
-    {
-      "capabilities": [
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Depala, Pilot Exemplar",
-        "Magda, Brazen Outlaw"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "other dwarves you control get +N/+N."
     },
     {
       "capabilities": [
@@ -3075,19 +3013,6 @@
     },
     {
       "capabilities": [
-        "multi-effect",
-        "trigger-events",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Bilbo's Ring"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature attacks alone, you draw a card and you lose N life."
-    },
-    {
-      "capabilities": [
         "trigger-counters",
         "trigger-targets"
       ],
@@ -3097,18 +3022,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever equipped creature attacks, put a +N/+N counter on it."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
-        "search-library"
-      ],
-      "cards": [
-        "Sword of the Animist"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
     },
     {
       "capabilities": [
@@ -3384,19 +3297,6 @@
         "trigger-watcher-filters"
       ],
       "cards": [
-        "Giott, King of the Dwarves"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ or another dwarf you control enters and whenever an equipment you control enters, you may discard a card."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
-        "scry-draw-discard",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
         "Balin, Loremaster"
       ],
       "class": "engine-gap",
@@ -3647,17 +3547,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{M}, {T}, sacrifice ~: draw N cards, then put N cards from your hand on top of your library in any order."
-    },
-    {
-      "capabilities": [
-        "search-library"
-      ],
-      "cards": [
-        "Inventors' Fair"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}, sacrifice ~: search your library for an artifact card, reveal it, put it into your hand, then shuffle."
     },
     {
       "capabilities": [

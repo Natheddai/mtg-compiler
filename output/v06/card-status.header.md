@@ -7,8 +7,8 @@ Engine pin 0.3.52, DSL stamp 0.35, 32502 rows, one per Commander-legal card in t
 - checker-fail: 73
 - checker-unsupported: 0
 - compiler-unsupported: 248
-- fully-supported: 3901
-- residue: 28280
+- fully-supported: 3924
+- residue: 28257
 
 Columns (tab-separated, UTF-8, LF, header row):
 - `name`: the card's Oracle name (NFC).
