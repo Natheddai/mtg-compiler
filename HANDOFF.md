@@ -10,17 +10,15 @@ Replaced each slice, not appended. Finished items move to `reports/` (this repo'
 - Full text of older heads: archive block "2026-12-17, from 25ce404 — Version and head".
 
 ## Current ruling <!-- budget 900 -->
-`rulings/COMPILER-2026-12-23-c8c-repin-0.3.54.md` (C8c); report in `reports/2026-12-23-c8c.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
+`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md` (C8d); report in `reports/2026-12-23-c8d.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
 
-Corpus (compiler + engine checker): **all Commander-legal 4112/32502, precon 149/652, own 187/280** (before C8c: 4068/32502).
-Decks (basics excluded): **Dain 52/79, Frodo 59/76, Slow Samurai 46/73, Vrondiss 51/77**.
+Corpus (compiler + engine checker): **all Commander-legal 4144/32502, precon 150/652, own 196/280** (before C8d: 4112/32502).
+Decks (basics excluded): **Dain 59/79, Frodo 60/76, Slow Samurai 46/73, Vrondiss 52/77**.
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-398bzw`. No PR yet.
-Done: section 1, all nine cards, outputs regenerated (13 stale triage entries dropped). vs main: none lost, 32 gained, Dain 59, Frodo 60, Samurai 46, Vrondiss 52, corpus 4144, precon 150, own 196; pass bar met.
-15 of the 32 need Bifur's targeting rule: Backup Agent, Bifur, Bond Beetle, Briarknit Kami, Dauntless Survivor, Generous Visitor, Iron Bully, Ironpaw Aspirant, Ironshell Beetle, Jeong Jeong's Deserters, Koth of the Homestead, Mm'menon, Satyr Grovedancer, Supply-Line Cranes, Timberland Guide.
-Left: full pytest (to a file), `tools/prepush.sh`, report, PR (section 3 uncovered; Bifur's shared change; Koll's "enchanted or equipped" filter untried in a game).
+C8d, branch `claude/project-thread-2zdv68`, PR open for review. All nine cards pass; 32 gained, 0 lost.
+Reviewer to check: Bifur's shared targeting change (15 cards) and Koll's "enchanted or equipped" filter, untried in a game (report).
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; no card is checker-unsupported (`corpus-line.md`). Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
@@ -40,5 +38,5 @@ Left: full pytest (to a file), `tools/prepush.sh`, report, PR (section 3 uncover
 - **O-32 — Engine asks of batch 7** (report 2026-12-19-batch7, ordered by precon then all cards): cycling, evoke, morph, flashback, convoke, prowess, crew, regenerate, surveil, exalted, `untap`/`counter` in spell effect lists, `pump`/`grantKeyword` with a chosen target in a trigger (92 cards now compiler-unsupported), target words land and "artifact or enchantment", modes, Auras, multi-face layouts (split 123, modal_dfc 98, prepare 67, flip 19). The reviewer relays.
 
 ## Next <!-- budget 1500 -->
-1. Reviewer: C8c PR.
-2. C8d, as ruled.
+1. Reviewer: C8d PR.
+2. The next re-pin, as ruled.
