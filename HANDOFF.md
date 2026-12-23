@@ -17,12 +17,13 @@ Decks (basics excluded): **Dain 50/79, Frodo 57/76, Slow Samurai 42/73, Vrondiss
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8c in progress (`rulings/COMPILER-2026-12-23-c8c-repin-0.3.54.md`, branch `claude/project-thread-v4zvca`, contains j405a1; no PR yet).
-Done: ruling; vendoring; oracle port; test markers "0.38"; renderers for `countersOn`, `attachedTo`, `sharesType`, `removeKeyword` (469f256).
-pytest at 469f256: 13 failed, 2564 passed, 144 skipped.
-- Regenerate (after the cards): golden and `test_oracle_v06` corpus (still 0.3.53/0.36), perchance vocabulary (`tools/perchance_vocab.py capabilities-0.3.54.json --write`), decks, blocker triage, corpus line. Then check constraint 21 and permissive-entry tests against `ManifestOracle.cs.txt`.
-- `test_batch5` sequence-triggers: needs .NET; install and rerun.
-Left: section 2 (nine cards, `batch10.py`, commit per shape); regeneration; section 3 if it fits; section 5 (O-1 line); `tools/prepush.sh`; report; PR.
+C8c in progress (`rulings/COMPILER-2026-12-23-c8c-repin-0.3.54.md`, branch `claude/project-thread-rk50f2`, contains v4zvca; no PR yet).
+Done: sections 1 (vendoring, oracle port, renderers) and 2 (all nine cards compile and pass the checker; `batch10.py`, `tests/test_batch10.py`).
+pytest: 13 failed, 2734 passed, all expected to clear on regeneration (not verified one by one).
+Left:
+- Regenerate: golden and `test_oracle_v06` corpus, perchance vocabulary (`tools/perchance_vocab.py capabilities-0.3.54.json --write`), decks, blocker triage, corpus line, `card-status.tsv`. Then check constraint 21 and permissive-entry tests against `ManifestOracle.cs.txt`.
+- Section 3 (its shapes are mostly read by `batch10.py`: recount, add tests where missing; group keyword loss by a spell or trigger is not built).
+- Section 5 (O-1 line), `tools/prepush.sh`, report, PR.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; 10 cards are checker-unsupported. Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
