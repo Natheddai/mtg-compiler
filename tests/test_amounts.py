@@ -498,12 +498,15 @@ def test_the_round_trip_renders_every_amount_kind_the_manifest_has():
                          "statOf": {"kind": "statOf", "stat": "power", "of": "source"},
                          "fixed": {"kind": "fixed", "n": 2}, "eventAmount": {"kind": "eventAmount"},
                          "keywordValue": {"kind": "keywordValue", "keyword": "bushido", "of": "affected"},
-                         "diceResult": {"kind": "diceResult"}}.items():
+                         "diceResult": {"kind": "diceResult"},
+                         "countersOn": {"kind": "countersOn", "counter": "charge", "of": "source"},
+                         "attachedTo": {"kind": "attachedTo", "of": {"anySubtypes": ["Aura", "Equipment"]}, "to": "affected"},
+                         "sharesType": {"kind": "sharesType", "of": YOU_CREATURES, "with": "affected"}}.items():
         assert render_amount(sample)
     assert "the greatest power among creature" in render_amount(
         {"kind": "greatest", "stat": "power", "of": YOU_CREATURES})
     assert render_amount({**COUNT, "times": 2}).startswith("2 times ")
-    assert set(MANIFEST["v06"]["amount"]["kinds"]) == {"fixed", "x", "count", "greatest", "statOf", "total", "eventAmount", "keywordValue", "diceResult"}
+    assert set(MANIFEST["v06"]["amount"]["kinds"]) == {"fixed", "x", "count", "greatest", "statOf", "total", "eventAmount", "keywordValue", "diceResult", "countersOn", "attachedTo", "sharesType"}
 
 
 def test_the_x_form_regex_only_names_the_four_effect_shapes():
