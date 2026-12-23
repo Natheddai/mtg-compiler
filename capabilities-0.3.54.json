@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.53",
-  "dsl": "0.36",
+  "engine": "0.3.54",
+  "dsl": "0.37",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -37,7 +37,8 @@
     "0.33",
     "0.34",
     "0.35",
-    "0.36"
+    "0.36",
+    "0.37"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -3119,7 +3120,12 @@
         },
         "positions": [
           "costAffected"
-        ]
+        ],
+        "positionsSince": {
+          "staticAffected": "0.37",
+          "triggerSource": "0.37"
+        },
+        "triggerSourceOf": "spell"
       },
       "nestedPositions": [
         "anyOfMember",
@@ -3311,6 +3317,116 @@
           },
           "since": "0.29",
           "supportedSince": "0.29"
+        },
+        "countersOn": {
+          "evaluatedAt": "layer",
+          "positions": [
+            "static"
+          ],
+          "supported": false,
+          "params": {
+            "counter": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "hone",
+                "p1p1"
+              ],
+              "nonEmpty": false,
+              "namedSince": "0.37"
+            },
+            "of": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "source"
+              ],
+              "nonEmpty": false
+            },
+            "times": {
+              "type": "int",
+              "required": false,
+              "min": 1,
+              "nonEmpty": false
+            }
+          },
+          "since": "0.37",
+          "supportedSince": "0.37"
+        },
+        "attachedTo": {
+          "evaluatedAt": "layer",
+          "positions": [
+            "static"
+          ],
+          "supported": false,
+          "params": {
+            "of": {
+              "type": "selector",
+              "required": true,
+              "position": "attachedBy",
+              "nonEmpty": false
+            },
+            "to": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "affected"
+              ],
+              "nonEmpty": false
+            },
+            "times": {
+              "type": "int",
+              "required": false,
+              "min": 1,
+              "nonEmpty": false
+            }
+          },
+          "since": "0.37",
+          "supportedSince": "0.37"
+        },
+        "sharesType": {
+          "evaluatedAt": "layer",
+          "positions": [
+            "static"
+          ],
+          "supported": false,
+          "params": {
+            "of": {
+              "type": "selector",
+              "required": true,
+              "position": "effectCount",
+              "nonEmpty": false
+            },
+            "with": {
+              "type": "enum",
+              "required": true,
+              "values": [
+                "affected"
+              ],
+              "nonEmpty": false
+            },
+            "times": {
+              "type": "int",
+              "required": false,
+              "min": 1,
+              "nonEmpty": false
+            }
+          },
+          "since": "0.37",
+          "supportedSince": "0.37",
+          "countFields": [
+            "attacking",
+            "controller",
+            "notSubtypes",
+            "notTypes",
+            "of",
+            "other",
+            "subtypes",
+            "supertypes",
+            "token",
+            "types"
+          ],
+          "countOf": "permanent"
         },
         "greatest": {
           "evaluatedAt": "resolve",
@@ -3587,7 +3703,8 @@
               "values": [
                 "p1p1"
               ],
-              "nonEmpty": false
+              "nonEmpty": false,
+              "namedSince": "0.37"
             },
             "count": {
               "type": "int",
@@ -4086,6 +4203,12 @@
                 "nonEmpty": false,
                 "since": "0.27"
               },
+              "orCopied": {
+                "type": "bool",
+                "required": false,
+                "nonEmpty": false,
+                "since": "0.37"
+              },
               "amountAtLeast": {
                 "type": "int",
                 "required": false,
@@ -4311,6 +4434,7 @@
           "loseLife",
           "preventDamage",
           "pump",
+          "removeKeyword",
           "rollDice",
           "search",
           "tap",
@@ -4334,7 +4458,8 @@
           "pump",
           "rollDice",
           "tap",
-          "search"
+          "search",
+          "removeKeyword"
         ],
         "maxEffects": 2,
         "implementedEffects": 1,
@@ -4362,6 +4487,7 @@
         "maxTargetedEffects": 1,
         "effectsSince": {
           "createToken": "0.36",
+          "removeKeyword": "0.37",
           "destroy": "0.27",
           "chooseSource": "0.28",
           "preventDamage": "0.28",
@@ -4910,7 +5036,8 @@
             "nonEmpty": false,
             "valuesSince": {
               "hone": "0.26"
-            }
+            },
+            "namedSince": "0.37"
           },
           "target": {
             "type": "selector",
@@ -8353,6 +8480,126 @@
         },
         "since": "0.7"
       },
+      "removeKeyword": {
+        "slots": {
+          "duration": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "untilEndOfTurn"
+            ],
+            "nonEmpty": false
+          },
+          "keywords": {
+            "type": "strlist",
+            "required": true,
+            "values": [
+              "cant_attack",
+              "cant_be_blocked",
+              "cant_block",
+              "deathtouch",
+              "defender",
+              "double_strike",
+              "first_strike",
+              "flash",
+              "flying",
+              "haste",
+              "hexproof",
+              "indestructible",
+              "lifelink",
+              "menace",
+              "reach",
+              "shroud",
+              "trample",
+              "vigilance",
+              "ward"
+            ],
+            "nonEmpty": true,
+            "valuesSince": {
+              "cant_be_blocked": "0.25",
+              "shroud": "0.25"
+            }
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          }
+        },
+        "since": "0.37"
+      },
       "unattach": {
         "slots": {
           "attachment": {
@@ -9372,6 +9619,23 @@
           {
             "path": "trigger.orOn",
             "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "orCopiedNeedsCastSpell",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.orCopied",
+            "op": "present"
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "castSpell"
           }
         ],
         "then": []
@@ -10547,6 +10811,57 @@
           "triggered"
         ]
       }
+    },
+    "namedCounters": {
+      "since": "0.37",
+      "pattern": "^[a-z]\u002B([ -][a-z]\u002B)*$",
+      "ruled": [
+        "deathtouch",
+        "decayed",
+        "defense",
+        "double strike",
+        "energy",
+        "exalted",
+        "experience",
+        "finality",
+        "first strike",
+        "flying",
+        "haste",
+        "hexproof",
+        "hone",
+        "indestructible",
+        "lifelink",
+        "lore",
+        "loyalty",
+        "m1m1",
+        "menace",
+        "p1p1",
+        "poison",
+        "rad",
+        "reach",
+        "shadow",
+        "shield",
+        "stun",
+        "ticket",
+        "trample",
+        "vigilance"
+      ],
+      "kinds": [
+        "triggered"
+      ]
+    },
+    "removeKeywordGroup": {
+      "since": "0.37",
+      "fields": [
+        "controller",
+        "mode",
+        "of",
+        "subtypes",
+        "types"
+      ],
+      "kinds": [
+        "activated"
+      ]
     },
     "counterKindsImplemented": {
       "hone": {

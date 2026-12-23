@@ -195,12 +195,12 @@ LATE_WITNESSES = [
       "abilities": [{"kind": "triggered", "trigger": {"on": "dealsDamage", "orOn": ["isDealtDamage"],
                                                       "source": {"self": True}, "combat": True},
                      "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]},
-     "0.36", (False, "Constraint")),
+     "0.37", (False, "Constraint")),
 ] + [
     # Engine 0.3.46 (v0.30): the `eventAmount` and `triggerPlayer` constraints, which the regenerated random corpus no
     # longer draws (each witness makes only the named constraint, or one more than the others, fire).
     ({"id": f"e{i}", "oracleId": f"o-e{i}", "name": f"E{i}", "types": ["Creature"], "power": 1, "toughness": 1,
-      "abilities": [ab]}, "0.36", (False, "Constraint"))
+      "abilities": [ab]}, "0.37", (False, "Constraint"))
     for i, ab in enumerate([
         {"kind": "triggered", "trigger": {"on": "attacks", "source": {"self": True}},                   # NeedsDamageEvent
          "effects": [{"node": "damage", "amount": {"kind": "eventAmount"}, "target": {"mode": "target", "of": "any"}}]},
@@ -811,7 +811,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.36"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.37"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

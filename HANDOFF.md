@@ -17,8 +17,9 @@ Decks (basics excluded): **Dain 50/79, Frodo 57/76, Slow Samurai 42/73, Vrondiss
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8b, done: re-pin, the ten deck cards (`mtg_compiler/batch9.py`), outputs regenerated, full suite green.
-Not done: section 3 (the same sentences on other cards, by phrase). Some were picked up along the way; batch 9 reads the deck wording. Next ruling may widen it.
+C8c in progress (`rulings/COMPILER-2026-12-23-c8c-repin-0.3.54.md`, branch `claude/project-thread-18fax4`, no PR yet).
+Done: ruling; section 1 vendoring (contract, checker, oracle files, sums, version bump, `0.36`→`0.37` in tests).
+Left: port the 0.3.54 changes of `schema/oracle/ManifestOracle.cs.txt` into `mtg_compiler/oracle_v06.py` (git diff it against origin/main); full pytest; section 2 (nine cards, a new `batch10.py`, one test per shape and refusal); section 3 if it fits; section 5 (O-1 line); regenerate outputs via `tools/prepush.sh`; update this file; report; PR.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; 10 cards are checker-unsupported. Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
