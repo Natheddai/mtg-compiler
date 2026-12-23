@@ -17,13 +17,12 @@ Decks (basics excluded): **Dain 52/79, Frodo 59/76, Slow Samurai 46/73, Vrondiss
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-rsiu93` (from `claude/project-thread-f36eli` 4e73e69). No PR yet.
-Done: section 1; Explore, Sigarda's Aid, Iron Hills Blacksmith, Thorin, Fíli, Dáin (`batch11.py`, `test_batch11.py` `CARDS`; checker needs dotnet). Full suite last run before card 1: 4 stale saved outputs fail.
+C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-b0uf3i` (from `claude/project-thread-rsiu93` eb2505f). No PR yet.
+Done: section 1; Explore, Sigarda's Aid, Iron Hills Blacksmith, Thorin, Fíli, Dáin, Koll (`batch11.py`, `test_batch11.py` `CARDS`; checker needs dotnet). Koll reads "if it was enchanted or equipped" as `attachedBy` on the dies source; passes the checker, not played. Full suite last run before card 1: 4 stale saved outputs fail.
 Left:
-1. Koll: group static works; dies trigger unread (try trigger source `attachedBy` + `token: false`, `moveZone` to hand on `triggerObject`; manifest `zoneReturns.diedCard`).
-2. Magda: cost sacrifice `count: 5`, search `anyOf`.
-3. Bifur: `extraTrigger` works; "enters or attacks ... +1/+1 counter on target creature" refused by `batch2._target_any` (see manifest `triggerListTarget`).
-4. Section 3, saved outputs once, PR.
+1. Magda: cost sacrifice `count: 5`, search `anyOf`; refuse count above 1 beside another cost.
+2. Bifur: `extraTrigger` works; "enters or attacks ... +1/+1 counter on target creature" refused by `batch2._target_any` (see manifest `triggerListTarget`).
+3. Section 3, saved outputs once, PR.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; no card is checker-unsupported (`corpus-line.md`). Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
