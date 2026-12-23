@@ -348,6 +348,10 @@ def parse_head(head: str, man: dict, dsl: str) -> tuple[dict, dict] | Refused | 
     both = batch8.two_enters_head(head, man, dsl)
     if both is not None:
         return both
+    if head == "Whenever you gain life":                  # 0.39 (C8e): `gainsLife`
+        since = man["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["on"]["valuesSince"]["gainsLife"]
+        if dsl_at_least(dsl, since):
+            return {"on": "gainsLife", "source": {"controller": "you", "of": "any"}}, {"self": False, "it": None}
     m = _UPKEEP.fullmatch(head)
     if m:
         source = {"controller": "you", "of": "any"} if m.group("whose") == "your" else {"of": "any"}
@@ -479,7 +483,7 @@ def _target_any(sel: dict, node: str, man: dict, dsl: str) -> Refused | None:
     # A chosen target creature for counters needs no word entry where the manifest lists addCounters as a node with one
     # chosen target (`triggerListTarget`, "alone or in an effect list").
     listed = man["v06"].get("triggerListTarget", {})
-    if word == "targetCreature" and node == "addCounters" and node in listed.get("listNodes", []) \
+    if word in ("targetCreature", "targetCreatureYouControl") and node == "addCounters" and node in listed.get("listNodes", []) \
             and _since_ok(dsl, listed.get("since")):
         return None
     if word is not None:
@@ -529,6 +533,14 @@ def effect_target(text: str, node: str, ctx: dict, man: dict, dsl: str) -> dict 
             if one is None:
                 return None
             sel["not" + one[0][0].upper() + one[0][1:]] = [one[1]]
+        refusal = _target_any(sel, node, man, dsl)
+        return refusal if refusal is not None else sel
+    m = re.fullmatch(r"another target (?P<np>.+)", text)
+    if m and node == "addCounters":
+        sel = parse_np(m.group("np"), man)
+        if sel is None:
+            return None
+        sel = {**sel, "mode": "target", "other": True}
         refusal = _target_any(sel, node, man, dsl)
         return refusal if refusal is not None else sel
     m = re.fullmatch(r"target (?P<np>.+)", text)

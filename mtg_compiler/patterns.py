@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, dice, events, grants, mana_timing, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -2024,6 +2024,9 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
     joined = batch6.read_joined(s, dsl)
     if joined is not None:                                 # P102-P104: a text only `batch6.join` makes (DSL 0.35)
         return joined
+    early = batch12.read_joined(s, events._manifest(), dsl)   # P130: a text `batch12.join` makes (DSL 0.39)
+    if early is not None:
+        return early
     early = batch9.read(s, events._manifest(), dsl)
     if early is not None:                                  # 0.36 shapes an older reader would refuse first
         return early
@@ -2492,6 +2495,7 @@ def parse_text(
     marked = batch4.join(marked, dsl)                      # P094 / P095: two-sentence wordings read as one (0.28)
     marked = batch5.join(marked, dsl)                      # P099: Exile target creature + its controller gains life (0.30)
     marked = batch6.join(marked, dsl)                      # P102-P104: spell bodies, activations and triggers read whole (0.35)
+    marked = batch12.join(marked, events._manifest(), dsl)   # P130/P131: a look and its continuation sentences (0.39)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)
@@ -2503,7 +2507,8 @@ def parse_text(
                 if_you_do.setdefault(host_text, [None] * len(extras))[i] = extra
     keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound], dsl)
     # A protection line P066/P067 read at this stamp is not a missing keyword (0.25, engine 0.3.36).
-    kw_missing = [k for k in kw_missing if not grants.reads(k.get("oraclePhrase", ""), dsl)]
+    kw_missing = [k for k in kw_missing if not grants.reads(k.get("oraclePhrase", ""), dsl)
+                  and not isinstance(batch12.spell(k.get("oraclePhrase", ""), events._manifest(), dsl), dict)]   # P135
     abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs, if_you_do, restrictions)
     # A sentence bound to an activated ability on its line is not parsed alone: no pattern joins it to
     # that ability, so it is residue (C4).

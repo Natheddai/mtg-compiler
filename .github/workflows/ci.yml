@@ -1,13 +1,14 @@
 name: ci
 on:
   push:
+    branches: [main]
   pull_request:
 permissions:
   contents: read
 jobs:
   corpus-line:
     # The all-cards progress line (ruling 2026-11-27-4537aa8): about 5 minutes on 2 cores, so it
-    # runs in full on every push, once (not per matrix entry).
+    # runs in full on every run, once (not per matrix entry).
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

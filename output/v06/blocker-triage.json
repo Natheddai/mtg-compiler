@@ -1,34 +1,7 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 84,
+  "cardsNotFullySupported": 75,
   "engineGaps": [
-    {
-      "cardsBlocked": [
-        "Barbarian Class",
-        "Brave the Elements",
-        "Feat of Resistance",
-        "Hammers of Moradin",
-        "Mosswort Bridge",
-        "Obelisk of Urd",
-        "Rhythm of the Wild",
-        "Taurean Mauler",
-        "The Wandering Rescuer"
-      ],
-      "cardsUnblocked": [
-        "Obelisk of Urd"
-      ],
-      "id": "keywords-new",
-      "proposedNodeShape": {
-        "keywords": [
-          "shroud",
-          "unblockable",
-          "protection",
-          "myriad",
-          "changeling"
-        ]
-      },
-      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
-    },
     {
       "cardsBlocked": [
         "Barbarian Class",
@@ -55,6 +28,31 @@
     },
     {
       "cardsBlocked": [
+        "Barbarian Class",
+        "Hammers of Moradin",
+        "Mosswort Bridge",
+        "Obelisk of Urd",
+        "Rhythm of the Wild",
+        "Taurean Mauler",
+        "The Wandering Rescuer"
+      ],
+      "cardsUnblocked": [
+        "Obelisk of Urd"
+      ],
+      "id": "keywords-new",
+      "proposedNodeShape": {
+        "keywords": [
+          "shroud",
+          "unblockable",
+          "protection",
+          "myriad",
+          "changeling"
+        ]
+      },
+      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
+    },
+    {
+      "cardsBlocked": [
         "Dawn's Truce",
         "Flawless Maneuver",
         "Leonardo, Sewer Samurai",
@@ -74,23 +72,6 @@
         ]
       },
       "title": "additional or alternative casting costs"
-    },
-    {
-      "cardsBlocked": [
-        "Balin, Loremaster",
-        "Brainstone",
-        "Dawn of Hope",
-        "Path of Ancestry"
-      ],
-      "cardsUnblocked": [
-        "Brainstone"
-      ],
-      "id": "scry-draw-discard",
-      "proposedNodeShape": {
-        "count": 1,
-        "node": "scry|discard|putOnTop"
-      },
-      "title": "scry, discard, and putting cards back"
     },
     {
       "cardsBlocked": [
@@ -122,7 +103,6 @@
         "Klauth's Will",
         "Klauth, Unrivaled Ancient",
         "Magmaquake",
-        "Orcrist, Goblin-cleaver",
         "Ori, Plate Stacker",
         "Sphere of Safety",
         "Summon: Yojimbo",
@@ -141,78 +121,6 @@
         }
       },
       "title": "X and counted amounts"
-    },
-    {
-      "cardsBlocked": [
-        "Barbarian Class",
-        "Chaos Dragon",
-        "Cyan, Vengeful Samurai",
-        "Dawn of Hope",
-        "Depala, Pilot Exemplar",
-        "Esper Sentinel",
-        "Gathering Stone",
-        "Glóin, Dwarf Emissary",
-        "Helm of the Host",
-        "Path of Ancestry",
-        "Taurean Mauler",
-        "Vexing Puzzlebox"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-events",
-      "proposedNodeShape": {
-        "trigger": {
-          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
-          "source": "<selector>"
-        }
-      },
-      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Brave the Elements",
-        "Druid of Purification",
-        "Gathering Stone",
-        "Herald's Horn",
-        "Klauth's Will",
-        "Orcrist, Goblin-cleaver",
-        "Outpost Siege",
-        "The Eternal Wanderer",
-        "Three Tree City",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "choose-on-entry",
-      "proposedNodeShape": {
-        "asEnters": {
-          "choose": "creatureType|color|mode"
-        }
-      },
-      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
-    },
-    {
-      "cardsBlocked": [
-        "Ancestral Katana",
-        "Balin, Loremaster",
-        "Buster Sword",
-        "Cadric, Soul Kindler",
-        "Dawn of Hope",
-        "Depala, Pilot Exemplar",
-        "Dwarven Vigilantes",
-        "Dáin's Company",
-        "Gathering Stone",
-        "Herald's Horn",
-        "Taurean Mauler"
-      ],
-      "cardsUnblocked": [],
-      "id": "may-and-if-you-do",
-      "proposedNodeShape": {
-        "effect": {
-          "optional": true,
-          "then": []
-        }
-      },
-      "title": "optional effects ('you may', 'if you do') and optional costs"
     },
     {
       "cardsBlocked": [
@@ -235,6 +143,29 @@
         "static": "modifyCost"
       },
       "title": "cost reductions, taxes and alternative equip costs"
+    },
+    {
+      "cardsBlocked": [
+        "Barbarian Class",
+        "Chaos Dragon",
+        "Cyan, Vengeful Samurai",
+        "Depala, Pilot Exemplar",
+        "Esper Sentinel",
+        "Glóin, Dwarf Emissary",
+        "Helm of the Host",
+        "Path of Ancestry",
+        "Taurean Mauler",
+        "Vexing Puzzlebox"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-events",
+      "proposedNodeShape": {
+        "trigger": {
+          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
+          "source": "<selector>"
+        }
+      },
+      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
     },
     {
       "cardsBlocked": [
@@ -261,28 +192,6 @@
         }
       },
       "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
-    },
-    {
-      "cardsBlocked": [
-        "Cori Mountain Monastery",
-        "Depala, Pilot Exemplar",
-        "Dragonhawk, Fate's Tempest",
-        "Dáin's Company",
-        "Gathering Stone",
-        "Green Sun's Twilight",
-        "Herald's Horn",
-        "Mystic Forge",
-        "Outpost Siege"
-      ],
-      "cardsUnblocked": [],
-      "id": "library-top",
-      "proposedNodeShape": {
-        "count": 4,
-        "node": "lookAtTop",
-        "rest": "bottomRandom",
-        "take": "<selector>"
-      },
-      "title": "look at, reveal, exile or play cards from the top of a library"
     },
     {
       "cardsBlocked": [
@@ -350,6 +259,25 @@
     },
     {
       "cardsBlocked": [
+        "Banner of Kinship",
+        "Druid of Purification",
+        "Klauth's Will",
+        "Outpost Siege",
+        "The Eternal Wanderer",
+        "Three Tree City",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "choose-on-entry",
+      "proposedNodeShape": {
+        "asEnters": {
+          "choose": "creatureType|color|mode"
+        }
+      },
+      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
+    },
+    {
+      "cardsBlocked": [
         "Barbarian Class",
         "Chaos Dragon",
         "Component Pouch",
@@ -409,48 +337,41 @@
     },
     {
       "cardsBlocked": [
-        "Banishing Slash",
-        "Buster Sword",
-        "Feat of Resistance",
-        "Rishkar's Expertise",
-        "The Eternal Wanderer",
-        "Winds of Abandon"
+        "Cori Mountain Monastery",
+        "Depala, Pilot Exemplar",
+        "Dragonhawk, Fate's Tempest",
+        "Green Sun's Twilight",
+        "Mystic Forge",
+        "Outpost Siege"
       ],
       "cardsUnblocked": [],
-      "id": "multi-effect",
+      "id": "library-top",
       "proposedNodeShape": {
-        "abilityKinds": {
-          "spell": {
-            "implementedEffects": 2
-          },
-          "triggered": {
-            "implementedEffects": 2
-          }
-        }
+        "count": 4,
+        "node": "lookAtTop",
+        "rest": "bottomRandom",
+        "take": "<selector>"
       },
-      "title": "two or more effects in one spell or trigger"
+      "title": "look at, reveal, exile or play cards from the top of a library"
     },
     {
       "cardsBlocked": [
-        "Brave the Elements",
-        "Dawn's Truce",
-        "Feat of Resistance",
-        "Tyvar's Stand",
-        "Umezawa's Jitte",
-        "You Look Upon the Tarrasque"
+        "Balin, Loremaster",
+        "Buster Sword",
+        "Cadric, Soul Kindler",
+        "Depala, Pilot Exemplar",
+        "Dwarven Vigilantes",
+        "Taurean Mauler"
       ],
       "cardsUnblocked": [],
-      "id": "spell-continuous",
+      "id": "may-and-if-you-do",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword|pump"
-          }
-        ],
-        "kind": "spell"
+        "effect": {
+          "optional": true,
+          "then": []
+        }
       },
-      "title": "spell effects that grant keywords or pump until end of turn"
+      "title": "optional effects ('you may', 'if you do') and optional costs"
     },
     {
       "cardsBlocked": [
@@ -473,30 +394,6 @@
         "static": "modifyPT|grantKeyword"
       },
       "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
-    },
-    {
-      "cardsBlocked": [
-        "Ancestral Katana",
-        "Balin, Loremaster",
-        "Dragonhawk, Fate's Tempest",
-        "Dáin Ironfoot",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-watcher-filters",
-      "proposedNodeShape": {
-        "trigger": {
-          "source": {
-            "any": [
-              "<selector>"
-            ],
-            "state": [],
-            "stats": []
-          }
-        }
-      },
-      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
     },
     {
       "cardsBlocked": [
@@ -557,8 +454,72 @@
     {
       "cardsBlocked": [
         "Banishing Slash",
+        "Buster Sword",
+        "Rishkar's Expertise",
+        "The Eternal Wanderer",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "multi-effect",
+      "proposedNodeShape": {
+        "abilityKinds": {
+          "spell": {
+            "implementedEffects": 2
+          },
+          "triggered": {
+            "implementedEffects": 2
+          }
+        }
+      },
+      "title": "two or more effects in one spell or trigger"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster",
+        "Dragonhawk, Fate's Tempest",
+        "Dáin Ironfoot",
+        "Michiko Konda, Truth Seeker",
+        "Oathkeeper, Takeno's Daisho"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-watcher-filters",
+      "proposedNodeShape": {
+        "trigger": {
+          "source": {
+            "any": [
+              "<selector>"
+            ],
+            "state": [],
+            "stats": []
+          }
+        }
+      },
+      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
+    },
+    {
+      "cardsBlocked": [
+        "Dawn's Truce",
+        "Tyvar's Stand",
+        "Umezawa's Jitte",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [],
+      "id": "spell-continuous",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword|pump"
+          }
+        ],
+        "kind": "spell"
+      },
+      "title": "spell effects that grant keywords or pump until end of turn"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash",
         "Cadric, Soul Kindler",
-        "Orcrist, Goblin-cleaver",
         "The Eternal Wanderer",
         "The Wandering Emperor"
       ],
@@ -609,23 +570,6 @@
         "what": "<selector>"
       },
       "title": "Auras (enchant, enchanted creature)"
-    },
-    {
-      "cardsBlocked": [
-        "Crucible of the Spirit Dragon",
-        "Feat of Resistance",
-        "Sensei Golden-Tail"
-      ],
-      "cardsUnblocked": [],
-      "id": "counters-targets",
-      "proposedNodeShape": {
-        "node": "addCounters",
-        "target": {
-          "controller": "you",
-          "mode": "each|target"
-        }
-      },
-      "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
     },
     {
       "cardsBlocked": [
@@ -689,24 +633,6 @@
     },
     {
       "cardsBlocked": [
-        "Depala, Pilot Exemplar",
-        "Dáin's Company",
-        "Puresteel Paladin"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-conditional",
-      "proposedNodeShape": {
-        "affected": {
-          "self": true
-        },
-        "duration": "asLongAs",
-        "static": "grantKeyword",
-        "while": "<condition>"
-      },
-      "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
-    },
-    {
-      "cardsBlocked": [
         "All That Glitters",
         "Bruenor Battlehammer",
         "Ethereal Armor"
@@ -736,6 +662,22 @@
         "node": "createToken"
       },
       "title": "tokens with granted text, copies of permanents, or other types"
+    },
+    {
+      "cardsBlocked": [
+        "Crucible of the Spirit Dragon",
+        "Sensei Golden-Tail"
+      ],
+      "cardsUnblocked": [],
+      "id": "counters-targets",
+      "proposedNodeShape": {
+        "node": "addCounters",
+        "target": {
+          "controller": "you",
+          "mode": "each|target"
+        }
+      },
+      "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
     },
     {
       "cardsBlocked": [
@@ -852,6 +794,19 @@
     },
     {
       "cardsBlocked": [
+        "Balin, Loremaster",
+        "Path of Ancestry"
+      ],
+      "cardsUnblocked": [],
+      "id": "scry-draw-discard",
+      "proposedNodeShape": {
+        "count": 1,
+        "node": "scry|discard|putOnTop"
+      },
+      "title": "scry, discard, and putting cards back"
+    },
+    {
+      "cardsBlocked": [
         "Vexing Puzzlebox",
         "Winds of Abandon"
       ],
@@ -864,6 +819,23 @@
         "shuffle": true
       },
       "title": "search a library"
+    },
+    {
+      "cardsBlocked": [
+        "Depala, Pilot Exemplar",
+        "Puresteel Paladin"
+      ],
+      "cardsUnblocked": [],
+      "id": "static-conditional",
+      "proposedNodeShape": {
+        "affected": {
+          "self": true
+        },
+        "duration": "asLongAs",
+        "static": "grantKeyword",
+        "while": "<condition>"
+      },
+      "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
     },
     {
       "cardsBlocked": [
@@ -894,23 +866,6 @@
         "kind": "triggered"
       },
       "title": "createToken as a triggered effect"
-    },
-    {
-      "cardsBlocked": [
-        "Ancestral Katana",
-        "Dáin Ironfoot"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-attach",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "attach"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "attach as a triggered effect"
     },
     {
       "cardsBlocked": [
@@ -1062,6 +1017,22 @@
     },
     {
       "cardsBlocked": [
+        "Dáin Ironfoot"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-attach",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "attach"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "attach as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
         "Esper Sentinel"
       ],
       "cardsUnblocked": [],
@@ -1078,7 +1049,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.55",
+  "engineVersion": "0.3.56",
   "groups": [
     {
       "capabilities": [
@@ -1268,17 +1239,6 @@
     },
     {
       "capabilities": [
-        "library-top"
-      ],
-      "cards": [
-        "Herald's Horn"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "at the beginning of your upkeep, look at the top card of your library."
-    },
-    {
-      "capabilities": [
         "damage-targets",
         "modal",
         "variable-amounts"
@@ -1300,18 +1260,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "changeling."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "keywords-new"
-      ],
-      "cards": [
-        "Brave the Elements"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "choose a color."
     },
     {
       "capabilities": [
@@ -1381,18 +1329,6 @@
       "class": "engine-gap",
       "count": 2,
       "phrase": "convoke."
-    },
-    {
-      "capabilities": [
-        "token-activated-or-spell",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Orcrist, Goblin-cleaver"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "create a treasure token for each creature you control of that type."
     },
     {
       "capabilities": [
@@ -1706,32 +1642,6 @@
     },
     {
       "capabilities": [
-        "choose-on-entry",
-        "library-top",
-        "may-and-if-you-do"
-      ],
-      "cards": [
-        "Gathering Stone"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if it's a card of the chosen type, you may reveal it and put it into your hand."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "library-top",
-        "may-and-if-you-do"
-      ],
-      "cards": [
-        "Herald's Horn"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if it's a creature card of the chosen type, you may reveal it and put it into your hand."
-    },
-    {
-      "capabilities": [
         "attack-restrictions",
         "dice"
       ],
@@ -1828,18 +1738,6 @@
     },
     {
       "capabilities": [
-        "may-and-if-you-do",
-        "scry-draw-discard"
-      ],
-      "cards": [
-        "Dawn of Hope"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you do, draw a card."
-    },
-    {
-      "capabilities": [
         "library-top",
         "may-and-if-you-do"
       ],
@@ -1861,18 +1759,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "if you do, ~ assigns no combat damage this turn."
-    },
-    {
-      "capabilities": [
-        "library-top",
-        "may-and-if-you-do"
-      ],
-      "cards": [
-        "Gathering Stone"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you don't put the card into your hand, you may put it into your graveyard."
     },
     {
       "capabilities": [
@@ -1920,19 +1806,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "it gains first strike until end of turn."
-    },
-    {
-      "capabilities": [
-        "keywords-new",
-        "multi-effect",
-        "spell-continuous"
-      ],
-      "cards": [
-        "Feat of Resistance"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "it gains protection from the color of your choice until end of turn."
     },
     {
       "capabilities": [
@@ -2051,17 +1924,6 @@
     },
     {
       "capabilities": [
-        "counters-targets"
-      ],
-      "cards": [
-        "Feat of Resistance"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "put a +N/+N counter on target creature you control."
-    },
-    {
-      "capabilities": [
         "dice",
         "variable-amounts",
         "zone-return"
@@ -2072,17 +1934,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "put target artifact, creature, or planeswalker into its owner's library just beneath the top x cards of that library, where x is the result."
-    },
-    {
-      "capabilities": [
-        "library-top"
-      ],
-      "cards": [
-        "Dáin's Company"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "put the rest on the bottom of your library in a random order."
     },
     {
       "capabilities": [
@@ -2449,17 +2300,6 @@
     },
     {
       "capabilities": [
-        "trigger-attach"
-      ],
-      "cards": [
-        "Ancestral Katana"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when you do, attach ~ to it."
-    },
-    {
-      "capabilities": [
         "trigger-targets",
         "variable-amounts",
         "zone-return"
@@ -2470,18 +2310,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "when you do, exile target creature defending player controls with power less than ~'s power until ~ leaves the battlefield."
-    },
-    {
-      "capabilities": [
-        "library-top",
-        "trigger-events"
-      ],
-      "cards": [
-        "Gathering Stone"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters and at the beginning of your upkeep, look at the top card of your library."
     },
     {
       "capabilities": [
@@ -2509,17 +2337,6 @@
     },
     {
       "capabilities": [
-        "library-top"
-      ],
-      "cards": [
-        "Dáin's Company"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, look at the top N cards of your library."
-    },
-    {
-      "capabilities": [
         "choose-on-entry"
       ],
       "cards": [
@@ -2539,18 +2356,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "when ~ is put into a graveyard from the battlefield, exile equipped creature."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Ancestral Katana"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a samurai or warrior you control attacks alone, you may pay {M}."
     },
     {
       "capabilities": [
@@ -2628,17 +2433,6 @@
     },
     {
       "capabilities": [
-        "choose-on-entry"
-      ],
-      "cards": [
-        "Orcrist, Goblin-cleaver"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature deals combat damage to a player, choose a creature type."
-    },
-    {
-      "capabilities": [
         "cost-modifiers",
         "may-and-if-you-do",
         "multi-effect"
@@ -2709,18 +2503,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever you cast a historic spell, create a treasure token."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
-        "trigger-events"
-      ],
-      "cards": [
-        "Dawn of Hope"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever you gain life, you may pay {M}."
     },
     {
       "capabilities": [
@@ -2833,18 +2615,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever ~ or another dwarf you control enters, you may discard your hand."
-    },
-    {
-      "capabilities": [
-        "keywords-new",
-        "spell-continuous"
-      ],
-      "cards": [
-        "Brave the Elements"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "white creatures you control gain protection from the chosen color until end of turn."
     },
     {
       "capabilities": [
@@ -2987,18 +2757,6 @@
     },
     {
       "capabilities": [
-        "library-top",
-        "may-and-if-you-do"
-      ],
-      "cards": [
-        "Dáin's Company"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may reveal a dwarf or equipment card from among them and put it into your hand."
-    },
-    {
-      "capabilities": [
         "activated-cost-kinds",
         "hybrid-mana"
       ],
@@ -3031,17 +2789,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{M}, {T}, exile ~: roll a d10."
-    },
-    {
-      "capabilities": [
-        "scry-draw-discard"
-      ],
-      "cards": [
-        "Brainstone"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}, sacrifice ~: draw N cards, then put N cards from your hand on top of your library in any order."
     },
     {
       "capabilities": [
@@ -3252,17 +2999,6 @@
     },
     {
       "capabilities": [
-        "static-conditional"
-      ],
-      "cards": [
-        "Dáin's Company"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "~ has lifelink as long as you control another dwarf."
-    },
-    {
-      "capabilities": [
         "planeswalker",
         "token-activated-or-spell"
       ],
@@ -3300,11 +3036,6 @@
   ],
   "oneCompilerOnlyGroupAway": [],
   "oneEngineGapAway": [
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Brainstone",
-      "gap": "scry-draw-discard"
-    },
     {
       "alsoNeedsCompilerWork": false,
       "card": "Flawless Maneuver",

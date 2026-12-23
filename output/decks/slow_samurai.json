@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.55",
-  "dsl": "0.38",
+  "engine": "0.3.56",
+  "dsl": "0.39",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -134,9 +134,7 @@
     {
       "name": "Dawn of Hope",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever you gain life, you may pay {2}.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Esper Sentinel",
@@ -265,9 +263,7 @@
     {
       "name": "Ancestral Katana",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a Samurai or Warrior you control attacks alone, you may pay {1}.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Eiganjo Exemplar",
@@ -297,16 +293,12 @@
     {
       "name": "Gathering Stone",
       "count": 1,
-      "status": "residue",
-      "blocker": "When this artifact enters and at the beginning of your upkeep, look at the top card of your library.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Herald's Horn",
       "count": 1,
-      "status": "residue",
-      "blocker": "At the beginning of your upkeep, look at the top card of your library.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Kentaro, the Smiling Cat",
@@ -318,9 +310,7 @@
     {
       "name": "Orcrist, Goblin-cleaver",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature deals combat damage to a player, choose a creature type.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Pearl Medallion",
@@ -1136,6 +1126,80 @@
                 "of": "player"
               },
               "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dawn_of_hope",
+      "oracleId": "d7a38484-2acc-49a6-b32d-d54dddb14d31",
+      "name": "Dawn of Hope",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Whenever you gain life, you may pay {2}. If you do, draw a card.\n{3}{W}: Create a 1/1 white Soldier creature token with lifelink.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "gainsLife",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "{2}",
+              "optional": true
+            },
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1,
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}{W}"
+            }
+          ],
+          "effects": [
+            {
+              "node": "createToken",
+              "name": "Soldier",
+              "power": 1,
+              "toughness": 1,
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Soldier"
+              ],
+              "colors": [
+                "W"
+              ],
+              "keywords": [
+                "lifelink"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
             }
           ]
         }
@@ -1998,6 +2062,87 @@
       ]
     },
     {
+      "id": "ancestral_katana",
+      "oracleId": "13a9b9fd-20fa-4734-9d95-3ab41ab9c7a0",
+      "name": "Ancestral Katana",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Whenever a Samurai or Warrior you control attacks alone, you may pay {1}. When you do, attach this Equipment to it.\nEquipped creature gets +2/+1.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "anySubtypes": [
+                "Samurai",
+                "Warrior"
+              ]
+            },
+            "alone": true
+          },
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "{1}",
+              "optional": true
+            },
+            {
+              "node": "reflexive",
+              "when": {
+                "paid": true
+              },
+              "ability": {
+                "effects": [
+                  {
+                    "node": "attach",
+                    "attachment": {
+                      "self": true
+                    },
+                    "to": {
+                      "of": "permanent",
+                      "ref": "triggerObject"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 2,
+          "toughness": 1
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "eiganjo_exemplar",
       "oracleId": "8e0f4e22-0677-4246-a4c5-6fcc74cb54a3",
       "name": "Eiganjo Exemplar",
@@ -2248,6 +2393,269 @@
                 "controller": "you",
                 "of": "player"
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gathering_stone",
+      "oracleId": "9f6d6e90-7462-46e5-bf2f-725b4badc394",
+      "name": "Gathering Stone",
+      "manaCost": "{4}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "As this artifact enters, choose a creature type.\nSpells you cast of the chosen type cost {1} less to cast.\nWhen this artifact enters and at the beginning of your upkeep, look at the top card of your library. If it's a card of the chosen type, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "creatureType"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "costModifier",
+          "appliesTo": "spell",
+          "direction": "reduce",
+          "amount": {
+            "mana": "{1}"
+          },
+          "affected": {
+            "of": "spell",
+            "controller": "you",
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "lookTop",
+              "count": 1,
+              "take": {
+                "filter": {
+                  "of": "card",
+                  "subtypes": [
+                    {
+                      "chosen": "creatureType"
+                    }
+                  ]
+                },
+                "upTo": 1
+              },
+              "rest": "topOrGraveyard"
+            }
+          ]
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "upkeep",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "lookTop",
+              "count": 1,
+              "take": {
+                "filter": {
+                  "of": "card",
+                  "subtypes": [
+                    {
+                      "chosen": "creatureType"
+                    }
+                  ]
+                },
+                "upTo": 1
+              },
+              "rest": "topOrGraveyard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herald_s_horn",
+      "oracleId": "c02c5547-b9c9-4b2d-9d12-e87bfba8f2d2",
+      "name": "Herald's Horn",
+      "manaCost": "{3}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "As this artifact enters, choose a creature type.\nCreature spells you cast of the chosen type cost {1} less to cast.\nAt the beginning of your upkeep, look at the top card of your library. If it's a creature card of the chosen type, you may reveal it and put it into your hand.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "creatureType"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "costModifier",
+          "appliesTo": "spell",
+          "direction": "reduce",
+          "amount": {
+            "mana": "{1}"
+          },
+          "affected": {
+            "of": "spell",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "upkeep",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "lookTop",
+              "count": 1,
+              "take": {
+                "filter": {
+                  "of": "card",
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    {
+                      "chosen": "creatureType"
+                    }
+                  ]
+                },
+                "upTo": 1
+              },
+              "rest": "top"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orcrist_goblin_cleaver",
+      "oracleId": "cc65821a-1893-4087-b461-35cf9fd26c71",
+      "name": "Orcrist, Goblin-cleaver",
+      "manaCost": "{3}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +2/+2 and has trample.\nWhenever equipped creature deals combat damage to a player, choose a creature type. Create a Treasure token for each creature you control of that type.\nEquip {3}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 2,
+          "toughness": 2
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "trample"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dealsDamage",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            },
+            "combat": true,
+            "recipient": {
+              "of": "player"
+            }
+          },
+          "effects": [
+            {
+              "node": "choose",
+              "choice": "creatureType"
+            },
+            {
+              "node": "createToken",
+              "predefined": "Treasure",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": {
+                "kind": "count",
+                "of": {
+                  "of": "permanent",
+                  "controller": "you",
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    {
+                      "chosen": "creatureType"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
             }
           ]
         }

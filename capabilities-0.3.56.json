@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.55",
-  "dsl": "0.38",
+  "engine": "0.3.56",
+  "dsl": "0.39",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -39,7 +39,8 @@
     "0.35",
     "0.36",
     "0.37",
-    "0.38"
+    "0.38",
+    "0.39"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -89,6 +90,7 @@
     "endStep",
     "entersBattlefield",
     "firstMainPhase",
+    "gainsLife",
     "isDealtDamage",
     "leavesBattlefield",
     "rollsDice",
@@ -2471,6 +2473,7 @@
             "attachedBy",
             "anyOfMember",
             "triggerSource",
+            "looked",
             "target",
             "spellSpent",
             "revealCard",
@@ -2482,6 +2485,7 @@
             "anyOfMember": "0.26",
             "attachedBy": "0.26",
             "conditionObject": "0.27",
+            "looked": "0.39",
             "revealCard": "0.27",
             "spellSpent": "0.27",
             "target": "0.26",
@@ -2507,6 +2511,7 @@
             "attachedBy",
             "anyOfMember",
             "triggerSource",
+            "looked",
             "spellSpent"
           ],
           "sub": null,
@@ -2514,6 +2519,7 @@
           "positionsSince": {
             "anyOfMember": "0.26",
             "attachedBy": "0.26",
+            "looked": "0.39",
             "spellSpent": "0.27",
             "staticAffected": "0.38",
             "triggerSource": "0.26"
@@ -2570,10 +2576,14 @@
           ],
           "valuesFrom": null,
           "positions": [
-            "costAffected"
+            "costAffected",
+            "target"
           ],
           "sub": null,
-          "since": "0.16"
+          "since": "0.16",
+          "positionsSince": {
+            "target": "0.39"
+          }
         },
         "commander": {
           "type": "bool",
@@ -2844,6 +2854,7 @@
             "equipTarget",
             "triggerBy",
             "effectSource",
+            "looked",
             "spellSpent",
             "anyOfMember",
             "couldProduce",
@@ -2859,6 +2870,7 @@
             "entryAffected": "0.27",
             "equipTarget": "0.25",
             "landwalk": "0.25",
+            "looked": "0.39",
             "spellSpent": "0.27",
             "triggerBy": "0.26",
             "triggerPartner": "0.25"
@@ -3044,6 +3056,7 @@
             "equipTarget",
             "attachedBy",
             "anyOfMember",
+            "looked",
             "spellSpent",
             "couldProduce",
             "revealCard",
@@ -3059,6 +3072,7 @@
             "entryAffected": "0.27",
             "equipTarget": "0.25",
             "landwalk": "0.25",
+            "looked": "0.39",
             "revealCard": "0.27",
             "spellSpent": "0.27",
             "triggerPartner": "0.25"
@@ -3087,6 +3101,7 @@
             "triggerPartner",
             "equipTarget",
             "anyOfMember",
+            "looked",
             "couldProduce",
             "revealCard",
             "copySource"
@@ -3098,6 +3113,7 @@
             "couldProduce": "0.27",
             "equipTarget": "0.25",
             "landwalk": "0.25",
+            "looked": "0.39",
             "revealCard": "0.27",
             "triggerPartner": "0.25"
           }
@@ -3149,6 +3165,7 @@
             "triggerPartner",
             "attachedBy",
             "anyOfMember",
+            "looked",
             "spellSpent",
             "couldProduce",
             "revealCard",
@@ -3163,6 +3180,7 @@
             "couldProduce": "0.27",
             "entryAffected": "0.27",
             "landwalk": "0.25",
+            "looked": "0.39",
             "revealCard": "0.27",
             "spellSpent": "0.27",
             "triggerPartner": "0.25"
@@ -3203,7 +3221,10 @@
         ],
         "positionsSince": {
           "staticAffected": "0.37",
-          "triggerSource": "0.37"
+          "triggerSource": "0.37",
+          "target": "0.39",
+          "effectCount": "0.39",
+          "looked": "0.39"
         },
         "triggerSourceOf": "spell"
       },
@@ -4080,6 +4101,7 @@
         },
         "effects": [
           "additionalLand",
+          "choose",
           "untap",
           "discard",
           "scry",
@@ -4129,6 +4151,7 @@
         "implementedCosts": 0,
         "effectsSince": {
           "additionalLand": "0.38",
+          "choose": "0.39",
           "cantCast": "0.28",
           "discard": "0.32",
           "scry": "0.34",
@@ -4196,6 +4219,7 @@
                   "endStep",
                   "entersBattlefield",
                   "firstMainPhase",
+                  "gainsLife",
                   "isDealtDamage",
                   "leavesBattlefield",
                   "rollsDice",
@@ -4210,7 +4234,8 @@
                   "rollsDice": "0.23",
                   "becomesTapped": "0.26",
                   "becomesTarget": "0.26",
-                  "castSpell": "0.26"
+                  "castSpell": "0.26",
+                  "gainsLife": "0.39"
                 }
               },
               "orOn": {
@@ -4317,6 +4342,9 @@
           }
         },
         "effects": [
+          "pay",
+          "choose",
+          "lookTop",
           "tap",
           "discard",
           "scry",
@@ -4366,7 +4394,8 @@
           "castFromGraveyard",
           "tap",
           "search",
-          "scry"
+          "scry",
+          "lookTop"
         ],
         "maxEffects": 2,
         "implementedEffects": 1,
@@ -4374,6 +4403,9 @@
         "costsImplemented": [],
         "implementedCosts": 0,
         "effectsSince": {
+          "pay": "0.39",
+          "choose": "0.39",
+          "lookTop": "0.39",
           "tap": "0.36",
           "scry": "0.34",
           "discard": "0.32",
@@ -8437,6 +8469,283 @@
         },
         "since": "0.7"
       },
+      "lookTop": {
+        "slots": {
+          "count": {
+            "type": "int",
+            "required": true,
+            "min": 1,
+            "nonEmpty": false
+          },
+          "rest": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "bottomRandom",
+              "top",
+              "topOrGraveyard"
+            ],
+            "nonEmpty": false
+          },
+          "take": {
+            "type": "object",
+            "required": true,
+            "nonEmpty": false,
+            "fields": {
+              "filter": {
+                "type": "selector",
+                "required": true,
+                "position": "looked",
+                "nonEmpty": false
+              },
+              "upTo": {
+                "type": "int",
+                "required": true,
+                "min": 1,
+                "nonEmpty": false
+              }
+            }
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          }
+        },
+        "since": "0.39"
+      },
+      "pay": {
+        "slots": {
+          "mana": {
+            "type": "mana",
+            "required": true,
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          }
+        },
+        "since": "0.39"
+      },
+      "choose": {
+        "slots": {
+          "choice": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "creatureType",
+              "color"
+            ],
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          }
+        },
+        "since": "0.39"
+      },
       "grantKeyword": {
         "slots": {
           "duration": {
@@ -8447,6 +8756,26 @@
               "untilEndOfTurn"
             ],
             "nonEmpty": false
+          },
+          "from": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "colors": {
+                "type": "chosenColors",
+                "required": true,
+                "values": [
+                  "B",
+                  "G",
+                  "R",
+                  "U",
+                  "W"
+                ],
+                "nonEmpty": false
+              }
+            },
+            "since": "0.39"
           },
           "keyword": {
             "type": "enum",
@@ -8466,6 +8795,7 @@
               "indestructible",
               "lifelink",
               "menace",
+              "protection",
               "reach",
               "shroud",
               "storied",
@@ -8478,7 +8808,8 @@
             "valuesSince": {
               "cant_be_blocked": "0.25",
               "shroud": "0.25",
-              "storied": "0.38"
+              "storied": "0.38",
+              "protection": "0.39"
             }
           },
           "keywords": {
@@ -10192,6 +10523,7 @@
               "endStep",
               "entersBattlefield",
               "firstMainPhase",
+              "gainsLife",
               "isDealtDamage",
               "rollsDice",
               "upkeep"
@@ -10326,6 +10658,7 @@
               "draw",
               "endStep",
               "firstMainPhase",
+              "gainsLife",
               "upkeep"
             ]
           }
@@ -10636,6 +10969,22 @@
           },
           {
             "path": "attackedThisTurn",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_colors",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "colors",
             "op": "present"
           }
         ],
@@ -11090,6 +11439,7 @@
     "removeKeywordGroup": {
       "since": "0.37",
       "fields": [
+        "colors",
         "controller",
         "mode",
         "of",
@@ -11415,7 +11765,10 @@
           "rollDice.you",
           "untap.group",
           "additionalLand.you",
-          "search.targetController"
+          "search.targetController",
+          "choose.you",
+          "addCounters.targetCreature",
+          "addCounters.targetCreatureYouControl"
         ],
         "triggered": [
           "discard.you",
@@ -11430,10 +11783,17 @@
           "damage.target",
           "grantKeyword.target",
           "pump.target",
-          "tap.target"
+          "tap.target",
+          "choose.you",
+          "createToken.you",
+          "lookTop.you",
+          "pay.you",
+          "reflexive.you"
         ]
       },
       "spellTargets": {
+        "addCounters.targetCreature": "targetCreature",
+        "addCounters.targetCreatureYouControl": "targetCreatureYouControl",
         "createToken.targetController": "targetPermanent",
         "damage.targetAny": "targetAny",
         "damage.targetCreatureYouControl": "targetCreatureYouControl",
@@ -11453,7 +11813,10 @@
       },
       "shapesSince": {
         "addCounters.target": "0.36",
+        "addCounters.targetCreature": "0.39",
+        "addCounters.targetCreatureYouControl": "0.39",
         "additionalLand.you": "0.38",
+        "choose.you": "0.39",
         "createToken.targetController": "0.32",
         "createToken.you": "0.32",
         "damage.target": "0.36",
@@ -11467,18 +11830,22 @@
         "grantKeyword.targetCreature": "0.35",
         "grantKeyword.targetCreatureYouControl": "0.35",
         "grantKeyword.targetPermanent": "0.35",
+        "lookTop.you": "0.39",
         "moveZone.movedByPreviousEffect": "0.33",
         "moveZone.targetCreatureYouControl": "0.33",
+        "pay.you": "0.39",
         "pump.group": "0.35",
         "pump.target": "0.36",
         "pump.targetCreature": "0.35",
         "pump.targetCreatureYouControl": "0.35",
         "pump.targetPermanent": "0.35",
         "pump.triggerObject": "0.35",
+        "reflexive.you": "0.39",
         "rollDice.you": "0.35",
         "scry.you": "0.34",
         "search.targetController": "0.36",
         "tap.target": "0.36",
+        "triggered:createToken.you": "0.39",
         "untap.group": "0.35"
       },
       "lengthsSince": {
@@ -11502,11 +11869,74 @@
       "singlesSince": "0.35",
       "sameTargetSince": "0.35"
     },
+    "lookTop": {
+      "since": "0.39",
+      "node": "lookTop",
+      "word": "you",
+      "maxTake": 1,
+      "of": "card",
+      "restsOneCard": [
+        "top",
+        "topOrGraveyard"
+      ],
+      "entryChoiceKinds": [
+        "triggered"
+      ]
+    },
+    "resolutionPayment": {
+      "since": "0.39",
+      "node": "pay",
+      "field": "mana",
+      "word": "you",
+      "needs": "optional",
+      "pattern": "^\\{[1-9][0-9]?\\}$|^(\\{[1-9][0-9]?\\})?(\\{[WUBRGC]\\})\u002B$",
+      "maxPerList": 1
+    },
+    "whenPaid": {
+      "since": "0.39",
+      "node": "reflexive",
+      "word": "you",
+      "after": "pay",
+      "when": "paid",
+      "effect": {
+        "node": "attach",
+        "attachment": "self",
+        "to": "triggerObject"
+      }
+    },
+    "putBack": {
+      "since": "0.39",
+      "kinds": [
+        "activated"
+      ],
+      "node": "moveZone",
+      "destination": "libraryTop",
+      "maxCount": 20,
+      "target": {
+        "of": "card",
+        "zone": "hand",
+        "mode": "chosen",
+        "controller": "you"
+      }
+    },
+    "resolutionChoice": {
+      "since": "0.39",
+      "node": "choose",
+      "field": "choice",
+      "word": "you",
+      "notAlsoOnEntry": true,
+      "grant": {
+        "node": "grantKeyword",
+        "keyword": "protection",
+        "param": "from"
+      }
+    },
     "spellGroups": {
       "since": "0.35",
       "of": "permanent",
       "mode": "each",
       "fields": [
+        "colors",
         "controller",
         "mode",
         "of",

@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from mtg_compiler import batch5  # noqa: E402
+from mtg_compiler import batch5, batch12  # noqa: E402
 from mtg_compiler.corpus import is_basic  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
 from mtg_compiler.engine_checkcard import EXIT_PASS, checker_available, run_checker  # noqa: E402
@@ -116,6 +116,7 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
                                                                  norm["faces"][0].get("subtypes", []),
                                                                  norm["faces"][0].get("supertypes", []))
     phrases += own_noun_phrases
+    phrases += batch12.chosen_type_without_choice(abilities, spell, split_sentences(oracle_text))   # C8e (C4)
     blocker = land_mana_blocker(norm["faces"][0], manifest)
     if blocker:
         phrases.append(blocker)

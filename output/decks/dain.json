@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.55",
-  "dsl": "0.38",
+  "engine": "0.3.56",
+  "dsl": "0.39",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -130,9 +130,7 @@
     {
       "name": "Dáin's Company",
       "count": 1,
-      "status": "residue",
-      "blocker": "This creature has lifelink as long as you control another Dwarf.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Depala, Pilot Exemplar",
@@ -327,9 +325,7 @@
     {
       "name": "Orcrist, Goblin-cleaver",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature deals combat damage to a player, choose a creature type.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Ori, Plate Stacker",
@@ -1195,6 +1191,73 @@
           "while": {
             "condition": "enduringStory"
           }
+        }
+      ]
+    },
+    {
+      "id": "dain_s_company",
+      "oracleId": "ae03782f-8f05-4ce2-a049-005b1b688faf",
+      "name": "Dáin's Company",
+      "manaCost": "{R}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Warrior"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "This creature has lifelink as long as you control another Dwarf.\nWhen this creature enters, look at the top four cards of your library. You may reveal a Dwarf or Equipment card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "lifelink",
+          "affected": {
+            "self": true
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "subtypes": [
+                "Dwarf"
+              ],
+              "other": true
+            }
+          }
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "lookTop",
+              "count": 4,
+              "take": {
+                "filter": {
+                  "of": "card",
+                  "anySubtypes": [
+                    "Dwarf",
+                    "Equipment"
+                  ]
+                },
+                "upTo": 1
+              },
+              "rest": "bottomRandom"
+            }
+          ]
         }
       ]
     },
@@ -2674,6 +2737,98 @@
       ],
       "colorIdentity": [
         "R"
+      ]
+    },
+    {
+      "id": "orcrist_goblin_cleaver",
+      "oracleId": "cc65821a-1893-4087-b461-35cf9fd26c71",
+      "name": "Orcrist, Goblin-cleaver",
+      "manaCost": "{3}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +2/+2 and has trample.\nWhenever equipped creature deals combat damage to a player, choose a creature type. Create a Treasure token for each creature you control of that type.\nEquip {3}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 2,
+          "toughness": 2
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "trample"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dealsDamage",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            },
+            "combat": true,
+            "recipient": {
+              "of": "player"
+            }
+          },
+          "effects": [
+            {
+              "node": "choose",
+              "choice": "creatureType"
+            },
+            {
+              "node": "createToken",
+              "predefined": "Treasure",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": {
+                "kind": "count",
+                "of": {
+                  "of": "permanent",
+                  "controller": "you",
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    {
+                      "chosen": "creatureType"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}"
+            }
+          ]
+        }
       ]
     },
     {
