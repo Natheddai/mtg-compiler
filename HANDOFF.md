@@ -4,25 +4,21 @@
 Replaced each slice, not appended. Finished items move to `reports/` (this repo's report history is its CHANGELOG).
 
 ## Version and head <!-- budget 600 -->
-- Engine pin `0.3.53` (`capabilities-0.3.53.json`); DSL stamp `0.36`, schema `schema/card-dsl.v0.36.json` (C6). One compile path.
-- Checker: `tools/engine-checkcard/` (0.3.53 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS`: none.
+- Engine pin `0.3.54` (`capabilities-0.3.54.json`); DSL stamp `0.37`, schema `schema/card-dsl.v0.37.json` (C6). One compile path.
+- Checker: `tools/engine-checkcard/` (0.3.54 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS`: none.
 - Branch protection: ruleset on `main` (PR required, no force-push, no deletion).
 - Full text of older heads: archive block "2026-12-17, from 25ce404 — Version and head".
 
 ## Current ruling <!-- budget 900 -->
-`rulings/COMPILER-2026-12-23-c8b-repin-0.3.53.md` (C8b); report in `reports/2026-12-23-c8b.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
+`rulings/COMPILER-2026-12-23-c8c-repin-0.3.54.md` (C8c); report in `reports/2026-12-23-c8c.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
 
-Corpus (compiler + engine checker): **all Commander-legal 4068/32502, precon 148/652, own 178/280** (before C8b: 3924/32502; C8a's notes said 3901, which was wrong).
-Decks (basics excluded): **Dain 50/79, Frodo 57/76, Slow Samurai 42/73, Vrondiss 49/77**.
+Corpus (compiler + engine checker): **all Commander-legal 4112/32502, precon 149/652, own 187/280** (before C8c: 4068/32502).
+Decks (basics excluded): **Dain 52/79, Frodo 59/76, Slow Samurai 46/73, Vrondiss 51/77**.
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8c (`rulings/COMPILER-2026-12-23-c8c-repin-0.3.54.md`), branch `claude/project-thread-yx2g61` (from rk50f2); **no PR yet**.
-Done: sections 1, 2, 5; outputs regenerated (deck gains Dain 50→52, Frodo 57→59, Samurai 42→46, Vrondiss 49→51; corpus 4068→4112, precon 148→149, own 178→187; 44 new, 0 lost).
-Last `tools/prepush.sh`: 2744 passed, 3 failed; batch-02 paste file fixed since. Left:
-1. `test_removing_any_permissive_entry...`: add witnesses to `tests/fixtures/oracle_v06_witnesses.json` for spell `addCounters` (+ its `spellTriples` targetCreature row) and activated `removeKeyword`.
-2. `test_corpus_exercises_every_cause`: 133 < 143 (redraw); confirm the old corpus still judges the same (I13), lower floor with a comment.
-3. `tools/prepush.sh`, report, PR (section 3 not done; list 5 checker-fails "7c delta +0/+0 not reflected on the source": Boneclub Berserker, Borderland Behemoth, Earth Servant, Guidelight Synergist, Tempest Djinn; Serum Sovereign compiler-unsupported (Slot)).
+C8c, done: re-pin, the nine deck cards (`mtg_compiler/batch10.py`), outputs regenerated, full suite green; report `reports/2026-12-23-c8c.md`.
+Not done: section 3. Checker-fails to relay ("7c delta +0/+0 not reflected on the source"): Boneclub Berserker, Borderland Behemoth, Earth Servant, Guidelight Synergist, Tempest Djinn.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; no card is checker-unsupported (`corpus-line.md`). Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
@@ -42,5 +38,5 @@ Last `tools/prepush.sh`: 2744 passed, 3 failed; batch-02 paste file fixed since.
 - **O-32 — Engine asks of batch 7** (report 2026-12-19-batch7, ordered by precon then all cards): cycling, evoke, morph, flashback, convoke, prowess, crew, regenerate, surveil, exalted, `untap`/`counter` in spell effect lists, `pump`/`grantKeyword` with a chosen target in a trigger (92 cards now compiler-unsupported), target words land and "artifact or enchantment", modes, Auras, multi-face layouts (split 123, modal_dfc 98, prepare 67, flip 19). The reviewer relays.
 
 ## Next <!-- budget 1500 -->
-1. Reviewer: C8b PR.
-2. Section 3 of the C8b ruling, if ruled next; refuse by name what the manifest does not take.
+1. Reviewer: C8c PR.
+2. C8d, as ruled.
