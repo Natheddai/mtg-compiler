@@ -1,12 +1,16 @@
 {
   "byStatus": {
-    "checker-fail": 4,
+    "checker-fail": 9,
     "checker-unsupported": 0,
-    "compiler-unsupported": 186,
-    "fully-supported": 4068,
-    "residue": 28244
+    "compiler-unsupported": 187,
+    "fully-supported": 4112,
+    "residue": 28194
   },
   "checkerRejections": [
+    {
+      "cards": 5,
+      "reason": "live: 7c delta +0/+0 not reflected on the source"
+    },
     {
       "cards": 1,
       "reason": "activation: Steel Wrecking Ball #84 is not in your hand."
@@ -27,34 +31,34 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "5a7c276d76b44bbaeed541ea35feabd81fd9903c0acab64912a7bf3b958b4518"
+      "sha256": "ae01f9e066d82ae1da59976b9cd9ac29e0557ce124e8b95242eaeb83118fac18"
     },
-    "dsl": "0.36",
-    "engineVersion": "0.3.53",
+    "dsl": "0.37",
+    "engineVersion": "0.3.54",
     "manifest": {
-      "file": "capabilities-0.3.53.json",
-      "sha256": "e72d71721b05c1b2da3105b2d03196b8d2bb0d1c401870c96dc6f42099064bf0"
+      "file": "capabilities-0.3.54.json",
+      "sha256": "6e098ce0324650f919750e9e6a089e954a8c30e3f1250cf422fab9f68bac3fc7"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.36.json",
-      "sha256": "3d401eb38f0e2abf306f055870b809eb686f081fecae448bdd17541cccf99554"
+      "file": "schema/card-dsl.v0.37.json",
+      "sha256": "00757033c8db18da7b2afeee2be22430c4645369b202dbe648881c5d3b24ec05"
     }
   },
   "line": {
     "all": [
-      4068,
+      4112,
       32502
     ],
     "own": [
-      178,
+      187,
       280
     ],
     "precon": [
-      148,
+      149,
       652
     ]
   },
@@ -64,7 +68,7 @@
       "phrase": "enchant creature"
     },
     {
-      "cards": 406,
+      "cards": 402,
       "phrase": "activate only as a sorcery"
     },
     {

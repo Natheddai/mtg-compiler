@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.53",
-  "dsl": "0.36",
+  "engine": "0.3.54",
+  "dsl": "0.37",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -116,9 +116,7 @@
     {
       "name": "Dragon's Hoard",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a Dragon you control enters, put a gold counter on this artifact.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dragonborn Champion",
@@ -276,9 +274,7 @@
     {
       "name": "Patchwork Banner",
       "count": 1,
-      "status": "residue",
-      "blocker": "Creatures you control of the chosen type get +1/+1.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Path of Ancestry",
@@ -1101,6 +1097,88 @@
               "source": {
                 "of": "permanent",
                 "ref": "triggerObject"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragon_s_hoard",
+      "oracleId": "8cf77dc4-763b-41b7-a5da-0ef2734f08e6",
+      "name": "Dragon's Hoard",
+      "manaCost": "{3}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "Whenever a Dragon you control enters, put a gold counter on this artifact.\n{T}, Remove a gold counter from this artifact: Draw a card.\n{T}: Add one mana of any color.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Dragon"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "gold",
+              "count": 1,
+              "target": {
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            },
+            {
+              "cost": "removeCounters",
+              "kind": "gold",
+              "count": 1
+            }
+          ],
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "W",
+              "orColors": [
+                "U",
+                "B",
+                "R",
+                "G"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
               }
             }
           ]
@@ -2101,6 +2179,74 @@
       ],
       "colorIdentity": [
         "R"
+      ]
+    },
+    {
+      "id": "patchwork_banner",
+      "oracleId": "4fb00dbe-1f82-4ba6-b18c-97e816d10d3a",
+      "name": "Patchwork Banner",
+      "manaCost": "{3}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "As this artifact enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1.\n{T}: Add one mana of any color.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "creatureType"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          },
+          "duration": "indefinite",
+          "power": 1,
+          "toughness": 1
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "W",
+              "orColors": [
+                "U",
+                "B",
+                "R",
+                "G"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
       ]
     },
     {

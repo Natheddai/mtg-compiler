@@ -1,7 +1,35 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 102,
+  "cardsNotFullySupported": 93,
   "engineGaps": [
+    {
+      "cardsBlocked": [
+        "Barbarian Class",
+        "Brave the Elements",
+        "Feat of Resistance",
+        "Hammers of Moradin",
+        "Mosswort Bridge",
+        "Obelisk of Urd",
+        "Rhythm of the Wild",
+        "Taurean Mauler",
+        "The Wandering Rescuer",
+        "Thorin Oakenshield"
+      ],
+      "cardsUnblocked": [
+        "Obelisk of Urd"
+      ],
+      "id": "keywords-new",
+      "proposedNodeShape": {
+        "keywords": [
+          "shroud",
+          "unblockable",
+          "protection",
+          "myriad",
+          "changeling"
+        ]
+      },
+      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
+    },
     {
       "cardsBlocked": [
         "Barbarian Class",
@@ -10,12 +38,10 @@
         "Karn's Bastion",
         "Mosswort Bridge",
         "Mystic Forge",
-        "Shadowspear",
         "Strionic Resonator"
       ],
       "cardsUnblocked": [
-        "Karn's Bastion",
-        "Shadowspear"
+        "Karn's Bastion"
       ],
       "id": "activated-other-effects",
       "proposedNodeShape": {
@@ -122,20 +148,15 @@
         "Barbarian Class",
         "Bifur, Melodic Rider",
         "Chaos Dragon",
-        "Chronicle of Victory",
         "Cyan, Vengeful Samurai",
         "Dawn of Hope",
         "Depala, Pilot Exemplar",
-        "Door of Destinies",
-        "Dragon's Hoard",
         "Esper Sentinel",
         "Gathering Stone",
         "Glóin, Dwarf Emissary",
         "Helm of the Host",
         "Path of Ancestry",
-        "Storm-Kiln Artist",
         "Taurean Mauler",
-        "Vanquisher's Banner",
         "Vexing Puzzlebox"
       ],
       "cardsUnblocked": [],
@@ -147,64 +168,6 @@
         }
       },
       "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Brave the Elements",
-        "Chronicle of Victory",
-        "Door of Destinies",
-        "Druid of Purification",
-        "Gathering Stone",
-        "Herald's Horn",
-        "Klauth's Will",
-        "Obelisk of Urd",
-        "Orcrist, Goblin-cleaver",
-        "Outpost Siege",
-        "Patchwork Banner",
-        "The Eternal Wanderer",
-        "Three Tree City",
-        "Vanquisher's Banner",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "choose-on-entry",
-      "proposedNodeShape": {
-        "asEnters": {
-          "choose": "creatureType|color|mode"
-        }
-      },
-      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Bruenor Battlehammer",
-        "Cathedral of Serra",
-        "Chronicle of Victory",
-        "Depala, Pilot Exemplar",
-        "Door of Destinies",
-        "Koll, the Forgemaster",
-        "Mountain Stronghold",
-        "Obelisk of Urd",
-        "Patchwork Banner",
-        "Rhythm of the Wild",
-        "The Wandering Rescuer",
-        "Thorin Oakenshield",
-        "Vanquisher's Banner"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-subtype-or-filter",
-      "proposedNodeShape": {
-        "affected": {
-          "mode": "each",
-          "subtypes": [
-            "Dwarf"
-          ]
-        },
-        "static": "modifyPT|grantKeyword"
-      },
-      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
     },
     {
       "cardsBlocked": [
@@ -233,30 +196,26 @@
     },
     {
       "cardsBlocked": [
-        "Barbarian Class",
+        "Banner of Kinship",
         "Brave the Elements",
-        "Feat of Resistance",
-        "Hammers of Moradin",
-        "Mosswort Bridge",
-        "Obelisk of Urd",
-        "Rhythm of the Wild",
-        "Taurean Mauler",
-        "The Wandering Rescuer",
-        "Thorin Oakenshield",
-        "Thran Power Suit"
+        "Druid of Purification",
+        "Gathering Stone",
+        "Herald's Horn",
+        "Klauth's Will",
+        "Orcrist, Goblin-cleaver",
+        "Outpost Siege",
+        "The Eternal Wanderer",
+        "Three Tree City",
+        "Wyll's Reversal"
       ],
       "cardsUnblocked": [],
-      "id": "keywords-new",
+      "id": "choose-on-entry",
       "proposedNodeShape": {
-        "keywords": [
-          "shroud",
-          "unblockable",
-          "protection",
-          "myriad",
-          "changeling"
-        ]
+        "asEnters": {
+          "choose": "creatureType|color|mode"
+        }
       },
-      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
+      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
     },
     {
       "cardsBlocked": [
@@ -332,25 +291,6 @@
     },
     {
       "cardsBlocked": [
-        "Arena of Glory",
-        "Component Pouch",
-        "Crucible of the Spirit Dragon",
-        "Dragon's Hoard",
-        "Duergar Mine-Captain",
-        "Glóin, Dwarf Emissary",
-        "Magda, Brazen Outlaw",
-        "Underdark Rift",
-        "Vexing Puzzlebox"
-      ],
-      "cardsUnblocked": [],
-      "id": "activated-cost-kinds",
-      "proposedNodeShape": {
-        "cost": "exert|exile|sacrificeOther|removeCounters"
-      },
-      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
-    },
-    {
-      "cardsBlocked": [
         "Banishing Slash",
         "Druid of Purification",
         "Klauth's Will",
@@ -399,25 +339,45 @@
     },
     {
       "cardsBlocked": [
-        "All That Glitters",
-        "Banner of Kinship",
-        "Bruenor Battlehammer",
-        "Door of Destinies",
-        "Ethereal Armor",
-        "Stoneforge Masterwork",
-        "Storm-Kiln Artist",
-        "Thran Power Suit"
+        "Arena of Glory",
+        "Component Pouch",
+        "Crucible of the Spirit Dragon",
+        "Duergar Mine-Captain",
+        "Glóin, Dwarf Emissary",
+        "Magda, Brazen Outlaw",
+        "Underdark Rift",
+        "Vexing Puzzlebox"
       ],
       "cardsUnblocked": [],
-      "id": "static-counted",
+      "id": "activated-cost-kinds",
       "proposedNodeShape": {
-        "power": {
-          "kind": "count",
-          "of": "<selector>"
-        },
-        "static": "modifyPT"
+        "cost": "exert|exile|sacrificeOther|removeCounters"
       },
-      "title": "statics scaled by a count"
+      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
+    },
+    {
+      "cardsBlocked": [
+        "Bruenor Battlehammer",
+        "Cathedral of Serra",
+        "Depala, Pilot Exemplar",
+        "Koll, the Forgemaster",
+        "Mountain Stronghold",
+        "Rhythm of the Wild",
+        "The Wandering Rescuer",
+        "Thorin Oakenshield"
+      ],
+      "cardsUnblocked": [],
+      "id": "static-subtype-or-filter",
+      "proposedNodeShape": {
+        "affected": {
+          "mode": "each",
+          "subtypes": [
+            "Dwarf"
+          ]
+        },
+        "static": "modifyPT|grantKeyword"
+      },
+      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
     },
     {
       "cardsBlocked": [
@@ -614,29 +574,6 @@
     },
     {
       "cardsBlocked": [
-        "Cyan, Vengeful Samurai",
-        "Door of Destinies",
-        "Dragon's Hoard",
-        "Sword of Hours",
-        "Taurean Mauler",
-        "Umezawa's Jitte"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-counters",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "kind": "p1p1|charge|hone|gold",
-            "node": "addCounters",
-            "target": "<selector>"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "addCounters as a triggered effect, including on a group or other counter kinds"
-    },
-    {
-      "cardsBlocked": [
         "Arena of Glory",
         "Crucible of the Spirit Dragon",
         "Klauth, Unrivaled Ancient",
@@ -707,25 +644,6 @@
     },
     {
       "cardsBlocked": [
-        "Dáin Ironfoot",
-        "Glóin, Dwarf Emissary",
-        "Iron Hills Blacksmith",
-        "Storm-Kiln Artist"
-      ],
-      "cardsUnblocked": [],
-      "id": "token-in-trigger",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "createToken"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "createToken as a triggered effect"
-    },
-    {
-      "cardsBlocked": [
         "Cadric, Soul Kindler",
         "Dáin Ironfoot",
         "Helm of the Host",
@@ -739,6 +657,27 @@
         "node": "createToken"
       },
       "title": "tokens with granted text, copies of permanents, or other types"
+    },
+    {
+      "cardsBlocked": [
+        "Cyan, Vengeful Samurai",
+        "Sword of Hours",
+        "Taurean Mauler",
+        "Umezawa's Jitte"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-counters",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "kind": "p1p1|charge|hone|gold",
+            "node": "addCounters",
+            "target": "<selector>"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "addCounters as a triggered effect, including on a group or other counter kinds"
     },
     {
       "cardsBlocked": [
@@ -833,6 +772,41 @@
         "shuffle": true
       },
       "title": "search a library"
+    },
+    {
+      "cardsBlocked": [
+        "All That Glitters",
+        "Bruenor Battlehammer",
+        "Ethereal Armor"
+      ],
+      "cardsUnblocked": [],
+      "id": "static-counted",
+      "proposedNodeShape": {
+        "power": {
+          "kind": "count",
+          "of": "<selector>"
+        },
+        "static": "modifyPT"
+      },
+      "title": "statics scaled by a count"
+    },
+    {
+      "cardsBlocked": [
+        "Dáin Ironfoot",
+        "Glóin, Dwarf Emissary",
+        "Iron Hills Blacksmith"
+      ],
+      "cardsUnblocked": [],
+      "id": "token-in-trigger",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "createToken"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "createToken as a triggered effect"
     },
     {
       "cardsBlocked": [
@@ -982,25 +956,6 @@
     },
     {
       "cardsBlocked": [
-        "Konda's Banner",
-        "Stoneforge Masterwork"
-      ],
-      "cardsUnblocked": [],
-      "id": "shares-type-or-color",
-      "proposedNodeShape": {
-        "affected": {
-          "mode": "each",
-          "of": "permanent",
-          "sharesWith": {
-            "relation": "host",
-            "what": "color|creatureType"
-          }
-        }
-      },
-      "title": "a filter relative to another object (shares a color or a creature type with equipped creature / with it)"
-    },
-    {
-      "cardsBlocked": [
         "Barbarian Class"
       ],
       "cardsUnblocked": [],
@@ -1105,6 +1060,24 @@
     },
     {
       "cardsBlocked": [
+        "Konda's Banner"
+      ],
+      "cardsUnblocked": [],
+      "id": "shares-type-or-color",
+      "proposedNodeShape": {
+        "affected": {
+          "mode": "each",
+          "of": "permanent",
+          "sharesWith": {
+            "relation": "host",
+            "what": "color|creatureType"
+          }
+        }
+      },
+      "title": "a filter relative to another object (shares a color or a creature type with equipped creature / with it)"
+    },
+    {
+      "cardsBlocked": [
         "Hammers of Moradin"
       ],
       "cardsUnblocked": [],
@@ -1133,7 +1106,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.53",
+  "engineVersion": "0.3.54",
   "groups": [
     {
       "capabilities": [
@@ -1559,58 +1532,6 @@
     },
     {
       "capabilities": [
-        "choose-on-entry",
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Chronicle of Victory"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures you control of the chosen type get +N/+N and have first strike and trample."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "static-counted",
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Door of Destinies"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures you control of the chosen type get +N/+N for each charge counter on ~."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "static-counted",
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Banner of Kinship"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures you control of the chosen type get +N/+N for each fellowship counter on ~."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Obelisk of Urd",
-        "Patchwork Banner",
-        "Vanquisher's Banner"
-      ],
-      "class": "engine-gap",
-      "count": 3,
-      "phrase": "creatures you control of the chosen type get +N/+N."
-    },
-    {
-      "capabilities": [
         "destroy-nonCreature"
       ],
       "cards": [
@@ -1758,30 +1679,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "enchanted creature gets +N/+N for each enchantment you control and has first strike."
-    },
-    {
-      "capabilities": [
-        "keywords-new",
-        "static-counted"
-      ],
-      "cards": [
-        "Thran Power Suit"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature gets +N/+N for each aura and equipment attached to it and has ward {M}."
-    },
-    {
-      "capabilities": [
-        "shares-type-or-color",
-        "static-counted"
-      ],
-      "cards": [
-        "Stoneforge Masterwork"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature gets +N/+N for each other creature you control that shares a creature type with it."
     },
     {
       "capabilities": [
@@ -2777,18 +2674,6 @@
     },
     {
       "capabilities": [
-        "trigger-counters",
-        "trigger-events"
-      ],
-      "cards": [
-        "Dragon's Hoard"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a dragon you control enters, put a gold counter on ~."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "trigger-watcher-filters"
       ],
@@ -2973,18 +2858,6 @@
     },
     {
       "capabilities": [
-        "choose-on-entry",
-        "trigger-events"
-      ],
-      "cards": [
-        "Vanquisher's Banner"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever you cast a creature spell of the chosen type, draw a card."
-    },
-    {
-      "capabilities": [
         "token-in-trigger",
         "trigger-events"
       ],
@@ -2994,43 +2867,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever you cast a historic spell, create a treasure token."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "trigger-events"
-      ],
-      "cards": [
-        "Chronicle of Victory"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever you cast a spell of the chosen type, draw a card."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "trigger-counters",
-        "trigger-events"
-      ],
-      "cards": [
-        "Door of Destinies"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever you cast a spell of the chosen type, put a charge counter on ~."
-    },
-    {
-      "capabilities": [
-        "token-in-trigger",
-        "trigger-events"
-      ],
-      "cards": [
-        "Storm-Kiln Artist"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever you cast or copy an instant or sorcery spell, create a treasure token."
     },
     {
       "capabilities": [
@@ -3491,17 +3327,6 @@
     },
     {
       "capabilities": [
-        "activated-other-effects"
-      ],
-      "cards": [
-        "Shadowspear"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}: permanents your opponents control lose hexproof and indestructible until end of turn."
-    },
-    {
-      "capabilities": [
         "activated-other-effects",
         "library-top"
       ],
@@ -3534,17 +3359,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{T}, remove a component counter from ~: add N mana of different colors."
-    },
-    {
-      "capabilities": [
-        "activated-cost-kinds"
-      ],
-      "cards": [
-        "Dragon's Hoard"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}, remove a gold counter from ~: draw a card."
     },
     {
       "capabilities": [
@@ -3630,17 +3444,6 @@
     },
     {
       "capabilities": [
-        "static-counted"
-      ],
-      "cards": [
-        "Storm-Kiln Artist"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "~ gets +N/+N for each artifact you control."
-    },
-    {
-      "capabilities": [
         "static-conditional"
       ],
       "cards": [
@@ -3711,8 +3514,8 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Shadowspear",
-      "gap": "activated-other-effects"
+      "card": "Obelisk of Urd",
+      "gap": "keywords-new"
     }
   ]
 }
