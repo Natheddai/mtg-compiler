@@ -18,9 +18,9 @@ Standing rules, triage, published decks and pre-push: archive block "2026-12-17,
 
 ## This slice touches <!-- budget 1200 -->
 C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-9y3f3c` (from `claude/project-thread-vzhptg` 220ffa1). No PR yet.
-Done: section 1 vendoring; oracle port; test failures fixed (c8cfd46). Full suite: 4 fail, all stale saved outputs (golden_v06, publish_decks, corpus_line, blocker_triage). Section 2: Explore only (`batch11.py` + `test_batch11.py`, add each card to `CARDS`).
+Done: section 1 vendoring; oracle port; test failures fixed (c8cfd46). Full suite: 4 fail, all stale saved outputs (golden_v06, publish_decks, corpus_line, blocker_triage). Section 2: Explore, Sigarda's Aid (`batch11.py` + `test_batch11.py`, add each card to `CARDS`; checker needs dotnet installed).
 Left:
-1. Section 2: Sigarda's Aid, Iron Hills Blacksmith, Thorin Oakenshield, Koll, Magda, Bifur, Fíli, Dáin. Renderers in `roundtrip_v06.py` exist for enduringStory, castAsThoughFlash, extraTrigger; check the wording per card.
+1. Section 2: Iron Hills Blacksmith, Thorin Oakenshield, Koll, Magda, Bifur, Fíli, Dáin. Renderers in `roundtrip_v06.py` exist for enduringStory, castAsThoughFlash, extraTrigger; check the wording per card.
 2. Section 3, then regenerate saved outputs once, then PR.
 
 ## Open items <!-- budget 5000 -->
