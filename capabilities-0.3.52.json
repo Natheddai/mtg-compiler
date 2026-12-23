@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.51",
+  "engine": "0.3.52",
   "dsl": "0.35",
   "dslAccepted": [
     "0.1",
@@ -3903,7 +3903,8 @@
           "loseLife",
           "moveZone",
           "pump",
-          "search"
+          "search",
+          "scry"
         ],
         "maxEffects": 1,
         "implementedEffects": 1,
@@ -3915,6 +3916,9 @@
           "discard": "0.32",
           "scry": "0.34",
           "untap": "0.35"
+        },
+        "effectsImplementedSince": {
+          "scry": "0.34"
         }
       },
       "triggered": {
@@ -10788,6 +10792,7 @@
           "pump.group",
           "pump.targetCreatureYouControl",
           "rollDice.you",
+          "scry.you",
           "untap.group"
         ]
       },
