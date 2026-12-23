@@ -279,7 +279,10 @@ def test_corpus_exercises_every_cause():
     # 0.3.51 re-pin (schema v0.35, C6): 169 supported (was 196). The generator draws from the new nodes, slots and
     # lists (discard, scry, results tables, additional costs, zone returns), so the same seed draws other cards; the 2000
     # cards of the 0.3.46 corpus re-judged by this oracle at their 0.30 stamp flip none (I13; checked in the report).
-    assert sum(r["verdict"]["supported"] for r in ROWS) >= 143  # 0.3.53 re-pin (v0.36): the same seed draws other cards (was 169)
+    # 0.3.54 re-pin (schema v0.37): 133 supported (was 143). The generator draws from the new lists, so the same seed
+    # draws other cards; the 2000 cards of the 0.3.53 corpus re-judged by this oracle at their 0.36 stamp flip none, in
+    # support or cause (I13; checked in the re-pin's report).
+    assert sum(r["verdict"]["supported"] for r in ROWS) >= 133
 
 
 def test_cross_check_is_still_pending():
