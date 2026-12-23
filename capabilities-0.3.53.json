@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.52",
-  "dsl": "0.35",
+  "engine": "0.3.53",
+  "dsl": "0.36",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -36,7 +36,8 @@
     "0.32",
     "0.33",
     "0.34",
-    "0.35"
+    "0.35",
+    "0.36"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -2837,11 +2838,13 @@
           ],
           "valuesFrom": null,
           "positions": [
+            "attachment",
             "effectSource",
             "target"
           ],
           "sub": null,
           "positionsSince": {
+            "attachment": "0.36",
             "effectSource": "0.26"
           },
           "valuesSince": {
@@ -4094,6 +4097,7 @@
           }
         },
         "effects": [
+          "tap",
           "discard",
           "scry",
           "moveZone",
@@ -4140,6 +4144,7 @@
           "untap",
           "additionalCombatPhase",
           "castFromGraveyard",
+          "tap",
           "search",
           "scry"
         ],
@@ -4149,6 +4154,7 @@
         "costsImplemented": [],
         "implementedCosts": 0,
         "effectsSince": {
+          "tap": "0.36",
           "scry": "0.34",
           "discard": "0.32",
           "moveZone": "0.32",
@@ -4289,6 +4295,7 @@
           }
         },
         "effects": [
+          "createToken",
           "moveZone",
           "addCounters",
           "addMana",
@@ -4315,6 +4322,7 @@
           "addManaIdentity",
           "attach",
           "chooseSource",
+          "createToken",
           "damage",
           "destroy",
           "draw",
@@ -4353,6 +4361,7 @@
         "implementedEffectsMax": 2,
         "maxTargetedEffects": 1,
         "effectsSince": {
+          "createToken": "0.36",
           "destroy": "0.27",
           "chooseSource": "0.28",
           "preventDamage": "0.28",
@@ -8556,9 +8565,13 @@
             "type": "enum",
             "required": false,
             "values": [
+              "targetController",
               "you"
             ],
-            "nonEmpty": false
+            "nonEmpty": false,
+            "valuesSince": {
+              "targetController": "0.36"
+            }
           },
           "reveal": {
             "type": "bool",
@@ -8823,7 +8836,8 @@
         "self"
       ],
       "attach": [
-        "self"
+        "self",
+        "triggerObject"
       ],
       "destroy": [
         "targetArtifact",
@@ -8864,6 +8878,7 @@
       "addCounters.equippedCreature": "0.26",
       "addCounters.self": "0.26",
       "addCounters.triggerObject": "0.26",
+      "attach.triggerObject": "0.36",
       "damage.self": "0.23",
       "damage.targetAny": "0.27",
       "damage.targetCreature": "0.27",
@@ -8895,6 +8910,9 @@
       ],
       "chooseSource": [
         "self"
+      ],
+      "createToken": [
+        "you"
       ],
       "damage": [
         "eachOpponent",
@@ -10693,7 +10711,125 @@
         "of": "any"
       }
     },
+    "triggerListTarget": {
+      "since": "0.36",
+      "word": "target",
+      "listNodes": [
+        "addCounters",
+        "damage",
+        "grantKeyword",
+        "pump",
+        "tap"
+      ],
+      "singleNodes": [
+        "grantKeyword",
+        "pump",
+        "tap"
+      ],
+      "mode": "target",
+      "fields": [
+        "anyOf",
+        "anySubtypes",
+        "anyTypes",
+        "attachedBy",
+        "controller",
+        "mode",
+        "notSubtypes",
+        "notTypes",
+        "of",
+        "other",
+        "stats",
+        "subtypes",
+        "supertypes",
+        "types"
+      ],
+      "of": [
+        "permanent"
+      ],
+      "damageOf": [
+        "any",
+        "permanent",
+        "player"
+      ],
+      "maxPerList": 1,
+      "listCounterKinds": [
+        "p1p1"
+      ],
+      "listDurations": [
+        "untilEndOfTurn"
+      ],
+      "listDamageSource": false,
+      "listEventAmount": false
+    },
+    "attachTriggerObject": {
+      "since": "0.36",
+      "kinds": [
+        "triggered"
+      ],
+      "slots": [
+        "attachment",
+        "to"
+      ],
+      "with": {
+        "attachment": "to is a chosen target permanent (triggerTargetAny)",
+        "to": "attachment is self"
+      }
+    },
+    "qualifiedTarget": {
+      "since": "0.36",
+      "kinds": [
+        "activated"
+      ],
+      "nodes": [
+        "addCounters",
+        "damage",
+        "destroy",
+        "grantKeyword",
+        "pump",
+        "tap"
+      ],
+      "of": "permanent",
+      "mode": "target",
+      "types": [
+        "Creature"
+      ],
+      "fields": [
+        "anySubtypes",
+        "controller",
+        "mode",
+        "notSubtypes",
+        "notTypes",
+        "of",
+        "other",
+        "stats",
+        "subtypes",
+        "supertypes",
+        "types"
+      ]
+    },
+    "activatedGroups": {
+      "since": "0.36",
+      "nodes": [
+        "addCounters"
+      ],
+      "of": "permanent",
+      "mode": "each",
+      "fields": [
+        "controller",
+        "mode",
+        "of",
+        "other",
+        "subtypes",
+        "types"
+      ]
+    },
     "effectLists": {
+      "searchTargets": [
+        "targetArtifact",
+        "targetCreature",
+        "targetEnchantment",
+        "targetPermanent"
+      ],
       "since": "0.30",
       "maxEffects": 3,
       "maxTargeted": 1,
@@ -10725,7 +10861,8 @@
           "pump.targetCreatureYouControl",
           "pump.targetPermanent",
           "rollDice.you",
-          "untap.group"
+          "untap.group",
+          "search.targetController"
         ],
         "triggered": [
           "discard.you",
@@ -10735,7 +10872,12 @@
           "sacrifice.self",
           "scry.you",
           "pump.triggerObject",
-          "rollDice.you"
+          "rollDice.you",
+          "addCounters.target",
+          "damage.target",
+          "grantKeyword.target",
+          "pump.target",
+          "tap.target"
         ]
       },
       "spellTargets": {
@@ -10757,12 +10899,15 @@
         "pump.targetPermanent": "targetPermanent"
       },
       "shapesSince": {
+        "addCounters.target": "0.36",
         "createToken.targetController": "0.32",
         "createToken.you": "0.32",
+        "damage.target": "0.36",
         "damage.targetCreatureYouControl": "0.35",
         "destroy.targetPermanent": "0.32",
         "discard.you": "0.32",
         "grantKeyword.group": "0.35",
+        "grantKeyword.target": "0.36",
         "grantKeyword.targetArtifactOrCreature": "0.35",
         "grantKeyword.targetArtifactOrCreatureYouControl": "0.35",
         "grantKeyword.targetCreature": "0.35",
@@ -10771,12 +10916,15 @@
         "moveZone.movedByPreviousEffect": "0.33",
         "moveZone.targetCreatureYouControl": "0.33",
         "pump.group": "0.35",
+        "pump.target": "0.36",
         "pump.targetCreature": "0.35",
         "pump.targetCreatureYouControl": "0.35",
         "pump.targetPermanent": "0.35",
         "pump.triggerObject": "0.35",
         "rollDice.you": "0.35",
         "scry.you": "0.34",
+        "search.targetController": "0.36",
+        "tap.target": "0.36",
         "untap.group": "0.35"
       },
       "lengthsSince": {

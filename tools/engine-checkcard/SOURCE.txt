@@ -1,1 +1,1 @@
-engine dist/engine-checkcard-0.3.52/ at e66301fb3630ac8b2bb77e5d7150bdc7cb939a0d (the merge of engine PR 28, tree equal to its reviewed head e6dc897; engine 0.3.52, Card DSL 0.35; built per BUILD.txt), copied byte-for-byte; reviewer checked SHA256SUMS
+engine dist/engine-checkcard-0.3.53/ at 3f9ea505c7496785d38575d958ce041d7862a3ab (the merge of engine PR 29, tree equal to its reviewed head f4da175; engine 0.3.53, Card DSL 0.36; built per BUILD.txt), copied byte-for-byte; reviewer checked SHA256SUMS
