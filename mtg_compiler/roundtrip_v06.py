@@ -250,6 +250,21 @@ def render_amount(a) -> str:
             return "that much"
         if k == "keywordValue":                                      # 0.29: the sum of the affected creature's bushido
             return f"the {a.get('keyword', 'keyword')} value of each affected creature"
+        if k == "countersOn":                                        # 0.37: named counters on the source
+            who = {"source": "~", "affected": "the affected permanent"}.get(a.get("of"))
+            if who is None:
+                raise Unrenderable(f"countersOn of {a.get('of')!r}")
+            return f"the number of {a.get('counter')} counters on {who}"
+        if k == "attachedTo":                                        # 0.37: permanents attached to the affected one
+            to = {"affected": "the affected permanent", "source": "~"}.get(a.get("to"))
+            if to is None:
+                raise Unrenderable(f"attachedTo to {a.get('to')!r}")
+            return f"the number of {render_selector(a.get('of', {}))} permanents attached to {to}"
+        if k == "sharesType":                                        # 0.37: the engine leaves that creature out
+            who = {"affected": "the affected creature", "source": "~"}.get(a.get("with"))
+            if who is None:
+                raise Unrenderable(f"sharesType with {a.get('with')!r}")
+            return f"the number of other {render_selector(a.get('of', {}), plural=True)} that share a type with {who}"
         if k == "statOf":
             of = a.get("of")
             who = {"source": "~'s", "target": "that creature's", "triggerObject": "the triggering object's"}.get(of)
@@ -343,6 +358,9 @@ EFFECTS = {
     "grantKeyword": lambda e: f"{render_selector(e['target'])} gains "
                               + " and ".join(k.replace('_', ' ') for k in _granted(e))
                               + _effect_duration(e),
+    "removeKeyword": lambda e: f"{render_selector(e['target'], plural=True)} lose "
+                               + " and ".join(k.replace('_', ' ') for k in _granted(e))
+                               + _effect_duration(e),
     "gainControl": lambda e: f"gain control of {render_selector(e['target'])}" + _effect_duration(e),
     # since 0.12 (engine 0.3.11, D1): commander-identity mana, activated abilities only.
     "addManaIdentity": lambda e: f"{render_selector(e['target'])} adds one mana of any color "

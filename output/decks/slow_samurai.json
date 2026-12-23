@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.53",
-  "dsl": "0.36",
+  "engine": "0.3.54",
+  "dsl": "0.37",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -22,9 +22,7 @@
     {
       "name": "Door of Destinies",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever you cast a spell of the chosen type, put a charge counter on this artifact.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Konda's Banner",
@@ -124,9 +122,7 @@
     {
       "name": "Chronicle of Victory",
       "count": 1,
-      "status": "residue",
-      "blocker": "Creatures you control of the chosen type get +2/+2 and have first strike and trample.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Crown of Gondor",
@@ -164,9 +160,7 @@
     {
       "name": "Vanquisher's Banner",
       "count": 1,
-      "status": "residue",
-      "blocker": "Creatures you control of the chosen type get +1/+1.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Araba Mothrider",
@@ -293,9 +287,7 @@
     {
       "name": "Stoneforge Masterwork",
       "count": 1,
-      "status": "residue",
-      "blocker": "Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Arcane Signet",
@@ -471,6 +463,83 @@
           "kind": "keyword",
           "keyword": "bushido",
           "n": 5
+        }
+      ]
+    },
+    {
+      "id": "door_of_destinies",
+      "oracleId": "9b6d3dcf-aa5a-4516-bd48-a0723e86bfd1",
+      "name": "Door of Destinies",
+      "manaCost": "{4}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "As this artifact enters, choose a creature type.\nWhenever you cast a spell of the chosen type, put a charge counter on this artifact.\nCreatures you control of the chosen type get +1/+1 for each charge counter on this artifact.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "creatureType"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "castSpell",
+            "source": {
+              "of": "spell",
+              "controller": "you",
+              "subtypes": [
+                {
+                  "chosen": "creatureType"
+                }
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "charge",
+              "count": 1,
+              "target": {
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "countersOn",
+            "counter": "charge",
+            "of": "source"
+          },
+          "toughness": {
+            "kind": "countersOn",
+            "counter": "charge",
+            "of": "source"
+          }
         }
       ]
     },
@@ -963,6 +1032,116 @@
       ]
     },
     {
+      "id": "chronicle_of_victory",
+      "oracleId": "e949b362-4988-4482-ac51-c1049af9040c",
+      "name": "Chronicle of Victory",
+      "manaCost": "{6}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "text": "As Chronicle of Victory enters, choose a creature type.\nCreatures you control of the chosen type get +2/+2 and have first strike and trample.\nWhenever you cast a spell of the chosen type, draw a card.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "creatureType"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          },
+          "duration": "indefinite",
+          "power": 2,
+          "toughness": 2
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "first_strike",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "trample",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "castSpell",
+            "source": {
+              "of": "spell",
+              "controller": "you",
+              "subtypes": [
+                {
+                  "chosen": "creatureType"
+                }
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "sram_senior_edificer",
       "oracleId": "7e00b0cd-d212-4604-ba07-da21f4fe00b0",
       "name": "Sram, Senior Edificer",
@@ -995,6 +1174,78 @@
                 "Aura",
                 "Equipment",
                 "Vehicle"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vanquisher_s_banner",
+      "oracleId": "8cf38025-5821-45a0-9483-266353b7e82d",
+      "name": "Vanquisher's Banner",
+      "manaCost": "{5}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "As this artifact enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1.\nWhenever you cast a creature spell of the chosen type, draw a card.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "creatureType"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          },
+          "duration": "indefinite",
+          "power": 1,
+          "toughness": 1
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "castSpell",
+            "source": {
+              "of": "spell",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                {
+                  "chosen": "creatureType"
+                }
               ]
             }
           },
@@ -1912,6 +2163,62 @@
                 ],
                 "mode": "each"
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stoneforge_masterwork",
+      "oracleId": "83db5c28-e172-4a4d-9324-ed5ade5255bc",
+      "name": "Stoneforge Masterwork",
+      "manaCost": "{1}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it.\nEquip {2}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "sharesType",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ]
+            },
+            "with": "affected"
+          },
+          "toughness": {
+            "kind": "sharesType",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ]
+            },
+            "with": "affected"
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
             }
           ]
         }

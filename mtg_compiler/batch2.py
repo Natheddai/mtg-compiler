@@ -291,7 +291,9 @@ def _cast_head(m: re.Match, man: dict, dsl: str) -> tuple[dict, dict] | Refused 
     who = {"you": "you", "a player": "any", "an opponent": "opponent"}[m.group("who").lower()]
     if (m.group("who").lower() == "you") != (m.group("verb") == "cast"):
         return None
-    np = m.group("np")
+    np = m.group("np") or ""
+    if not np and not m.group("chosen"):
+        return None
     sel: dict = {"of": "spell"}
     if who != "any":
         sel["controller"] = who
@@ -316,12 +318,25 @@ def _cast_head(m: re.Match, man: dict, dsl: str) -> tuple[dict, dict] | Refused 
         if "anyOf" in merged:
             return None                                # "an artifact or Dragon spell": no cast field says it
         sel.update(merged)
+    if m.group("chosen"):
+        from . import batch10
+        chosen = batch10.chosen_type(man, dsl, "triggerSource")
+        if isinstance(chosen, Refused):
+            return chosen
+        sel["subtypes"] = sel.get("subtypes", []) + [chosen]
     if cs is None or not _since_ok(dsl, cs.get("since")) or any(f not in cs.get("fields", []) for f in sel):
         return Refused("trigger_event", "the pinned manifest has no castSpell source with those fields")
-    return {"on": cs.get("event", "castSpell"), "source": sel}, {"self": False, "it": None}
+    trigger = {"on": cs.get("event", "castSpell"), "source": sel}
+    if m.group("copy"):
+        spec = man["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"].get("orCopied")
+        if not spec or not _since_ok(dsl, spec.get("since")):
+            return Refused("trigger_event", "the pinned manifest has no cast-or-copy trigger")
+        trigger["orCopied"] = True
+    return trigger, {"self": False, "it": None}
 
 
-_CAST = re.compile(r"Whenever (?P<who>you|a player|an opponent) (?P<verb>casts?) an? (?P<np>[A-Za-z, -]+?) spell")
+_CAST = re.compile(r"Whenever (?P<who>you|a player|an opponent) (?P<verb>casts?)(?P<copy> or cop(?:y|ies))? an?(?: (?P<np>[A-Za-z, -]+?))?"
+                   r" spell(?P<chosen> of the chosen type)?")
 _UPKEEP = re.compile(r"At the beginning of (?P<whose>your|each) upkeep")
 _EVENT_HEAD = re.compile(r"(?:When|Whenever) (?P<subj>.+?) (?P<ev>(?:enters|attacks|dies|is |leaves|blocks|becomes"
                          r"|deals).*)")
@@ -677,7 +692,9 @@ def build_trigger(sentence: str, man: dict, dsl: str) -> dict | Refused | None:
                 refusal = refusal or cond
                 continue
             rest = m.group("body")
-        eff = parse_effect(rest, ctx, man, dsl)
+        from . import batch10
+        named = batch10.trigger_effect(rest, man, dsl)              # 0.37: a named counter on ~
+        eff = parse_effect(rest, ctx, man, dsl) if named is None else (named if isinstance(named, Refused) else named[0])
         effs: list | None = None if eff is None or isinstance(eff, Refused) else [eff]
         if eff is None:
             many = batch6.trigger_effects(rest, ctx, man, dsl)      # 0.35: destroy, zone returns, clauses in a row

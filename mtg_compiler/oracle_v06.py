@@ -1001,6 +1001,23 @@ class ManifestOracle:
         since = _prop(entry, "since")
         return since is _MISSING or dsl_at_least(self.dsl, str(since))
 
+    def _since(self, v) -> bool:
+        return int(str(v).split(".")[1]) <= self._minor
+
+    def _named_counter(self, s: str) -> bool | None:
+        """Batch 7b (C# NamedCounter; manifest `v06.namedCounters`): a counter name without a rule of its own; None:
+        not a name at all; False: it has rules."""
+        nc = _prop(self.V, "namedCounters")
+        if nc is _MISSING:
+            return None
+        if _has(_get(nc, "ruled"), s):
+            return False
+        return True if re.search(str(_get(nc, "pattern")), s) else None
+
+    def _named_counter_on(self) -> bool:
+        nc = _prop(self.V, "namedCounters")
+        return nc is not _MISSING and self._since(_get(nc, "since"))
+
     def _value_set(self, spec):
         if _str(spec, "valuesFrom") == "subtypes":
             return [str(x) for x in self._subtypes]
@@ -1026,6 +1043,13 @@ class ManifestOracle:
             values = self._value_set(spec)
             if values is None:
                 raise OracleManifestError(f"enum spec for {name!r} has no values")
+            nms = _prop(spec, "namedSince")   # batch 7b
+            if nms is not _MISSING and self._since(nms) and v not in values:
+                plain = self._named_counter(v)
+                if plain is not None:
+                    if not plain:
+                        self._bad("Unimplemented")
+                    return
             # 0.3.14: `valuesSince` gates one value of an enum to a later schema MINOR.
             first = _prop(spec, "valuesSince")
             newer = first is not _MISSING and v in first and not dsl_at_least(self.dsl, str(first[v]))
@@ -1135,6 +1159,12 @@ class ManifestOracle:
             # 0.3.35 (C# alsoTarget, triggerTarget.implementsAlso): the node's other slot holds the chosen target
             # when the named slot is {self: true}; it needs no word and sets none.
             if ok and self._also_target(v, name, kind, owner):
+                return
+            # Batch 7b (manifest v06.removeKeywordGroup): "[group] lose [keywords]".
+            rkg = _prop(self.V, "removeKeywordGroup")
+            if ok and pos == "target" and kind is not None and rkg is not _MISSING and _str(owner, "node") == "removeKeyword" \
+                    and self._since(_get(rkg, "since")) and _has(_get(rkg, "kinds"), kind) and _str(v, "of") == "permanent" \
+                    and _str(v, "mode") == "each" and all(_has(_get(rkg, "fields"), k) for k in v):
                 return
             # 0.3.37 (C# GroupTarget; manifest v06.triggerGroups, B1): a triggered effect's group target needs no word.
             if ok and pos == "target" and kind == "triggered" and self._group_target(v, owner):
@@ -1396,7 +1426,7 @@ class ManifestOracle:
             return False
         return all(_has(_get(g, "fields"), x) for x in v)
 
-    def _chosen_entry(self, e, field, position) -> None:
+    def _chosen_entry(self, e, field, position, sel) -> None:
         """0.3.38 (C# ChosenEntry; manifest `v06.selector.chosen`): a `{"chosen": kind}` list entry: Vocabulary before
         `since`, Structure when it isn't exactly that, Parameter for a kind the field doesn't hold, Unimplemented outside
         `positions`."""
@@ -1410,6 +1440,10 @@ class ManifestOracle:
         want = _prop(_get(ch, "fields"), field)
         if want is _MISSING or want != e["chosen"]:
             self._bad("Parameter")
+            return
+        since = _prop(_prop(ch, "positionsSince"), position)   # batch 7b
+        if since is not _MISSING and self._since(since) \
+                and (position != "triggerSource" or _str(sel, "of") == _str(ch, "triggerSourceOf")):
             return
         if not _has(_get(ch, "positions"), position):
             self._bad("Unimplemented")
@@ -1630,7 +1664,7 @@ class ManifestOracle:
                     self._bad("Parameter")
                 for e in val:
                     if _kind(e) == "Object" and _prop(e, "chosen") is not _MISSING:
-                        self._chosen_entry(e, name, position)   # 0.3.38
+                        self._chosen_entry(e, name, position, s)   # 0.3.38
                     elif not isinstance(e, str):
                         self._bad("Structure")
                     else:
@@ -2004,6 +2038,11 @@ class ManifestOracle:
                 isinstance(_prop(e, "kind"), str) else _MISSING
             if ckv is not _MISSING and not _has(_get(ckv, "kinds"), kind or ""):
                 self._bad("Unimplemented")
+                continue
+            if node == "addCounters" and isinstance(_prop(e, "kind"), str) and self._named_counter_on() \
+                    and self._named_counter(_str(e, "kind")) is True \
+                    and not _has(_get(_get(V, "namedCounters"), "kinds"), kind or ""):
+                self._bad("Unimplemented")   # batch 7b
                 continue
             eskn = _prop(_prop(V, "effectSlotKinds"), node)
             if eskn is not _MISSING and any(_prop(e, x) is not _MISSING and not _has(xv, kind or "")

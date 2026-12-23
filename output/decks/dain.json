@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.53",
-  "dsl": "0.36",
+  "engine": "0.3.54",
+  "dsl": "0.37",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -383,9 +383,7 @@
     {
       "name": "Shadowspear",
       "count": 1,
-      "status": "residue",
-      "blocker": "{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Spectator Seating",
@@ -400,9 +398,7 @@
     {
       "name": "Storm-Kiln Artist",
       "count": 1,
-      "status": "residue",
-      "blocker": "This creature gets +1/+0 for each artifact you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Sunbillow Verge",
@@ -2603,6 +2599,89 @@
       ]
     },
     {
+      "id": "shadowspear",
+      "oracleId": "8b27326f-e7b8-4a4d-b589-df459246d19a",
+      "name": "Shadowspear",
+      "manaCost": "{1}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +1/+1 and has trample and lifelink.\n{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.\nEquip {2}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 1,
+          "toughness": 1
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "trample"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "lifelink"
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{1}"
+            }
+          ],
+          "effects": [
+            {
+              "node": "removeKeyword",
+              "keywords": [
+                "hexproof",
+                "indestructible"
+              ],
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "mode": "each",
+                "controller": "opponent"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "spectator_seating",
       "oracleId": "cf6d10ed-85c3-48f2-8ba0-2960e03b408b",
       "name": "Spectator Seating",
@@ -2692,6 +2771,72 @@
           "effects": [
             {
               "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storm_kiln_artist",
+      "oracleId": "a145ff8c-5812-4bcb-bd16-9839dc25121d",
+      "name": "Storm-Kiln Artist",
+      "manaCost": "{3}{R}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Shaman"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "This creature gets +1/+0 for each artifact you control.\nMagecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "self": true
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "count",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Artifact"
+              ]
+            }
+          },
+          "toughness": 0
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "castSpell",
+            "source": {
+              "of": "spell",
+              "controller": "you",
+              "anyTypes": [
+                "Instant",
+                "Sorcery"
+              ]
+            },
+            "orCopied": true
+          },
+          "effects": [
+            {
+              "node": "createToken",
+              "predefined": "Treasure",
               "target": {
                 "controller": "you",
                 "of": "player"

@@ -1309,24 +1309,6 @@
   "creatures that share a creature type with equipped creature get +N/+N.": [
    "shares-type-or-color"
   ],
-  "creatures you control of the chosen type get +N/+N and have first strike and trample.": [
-   "choose-on-entry",
-   "static-subtype-or-filter"
-  ],
-  "creatures you control of the chosen type get +N/+N for each charge counter on ~.": [
-   "choose-on-entry",
-   "static-counted",
-   "static-subtype-or-filter"
-  ],
-  "creatures you control of the chosen type get +N/+N for each fellowship counter on ~.": [
-   "choose-on-entry",
-   "static-counted",
-   "static-subtype-or-filter"
-  ],
-  "creatures you control of the chosen type get +N/+N.": [
-   "choose-on-entry",
-   "static-subtype-or-filter"
-  ],
   "destroy each permanent chosen this way.": [
    "destroy-nonCreature"
   ],
@@ -1370,14 +1352,6 @@
   ],
   "enchanted creature gets +N/+N for each enchantment you control and has first strike.": [
    "aura",
-   "static-counted"
-  ],
-  "equipped creature gets +N/+N for each aura and equipment attached to it and has ward {M}.": [
-   "keywords-new",
-   "static-counted"
-  ],
-  "equipped creature gets +N/+N for each other creature you control that shares a creature type with it.": [
-   "shares-type-or-color",
    "static-counted"
   ],
   "equipped creature gets +N/+N until end of turn.": [
@@ -1499,10 +1473,6 @@
   ],
   "layout 'prepare' not implemented (multi-face card)": [
    "multi-face"
-  ],
-  "whenever you cast or copy an instant or sorcery spell, create a treasure token.": [
-   "token-in-trigger",
-   "trigger-events"
   ],
   "metalcraft — equipment you control have equip {M} as long as you control N or more artifacts.": [
    "cost-modifiers",
@@ -1692,10 +1662,6 @@
   "when ~ is put into a graveyard from the battlefield, exile equipped creature.": [
    "zone-return"
   ],
-  "whenever a dragon you control enters, put a gold counter on ~.": [
-   "trigger-counters",
-   "trigger-events"
-  ],
   "whenever a samurai or warrior you control attacks alone, you may pay {M}.": [
    "may-and-if-you-do",
    "trigger-watcher-filters"
@@ -1760,21 +1726,8 @@
    "trigger-counters",
    "trigger-events"
   ],
-  "whenever you cast a creature spell of the chosen type, draw a card.": [
-   "choose-on-entry",
-   "trigger-events"
-  ],
   "whenever you cast a historic spell, create a treasure token.": [
    "token-in-trigger",
-   "trigger-events"
-  ],
-  "whenever you cast a spell of the chosen type, draw a card.": [
-   "choose-on-entry",
-   "trigger-events"
-  ],
-  "whenever you cast a spell of the chosen type, put a charge counter on ~.": [
-   "choose-on-entry",
-   "trigger-counters",
    "trigger-events"
   ],
   "whenever you gain life, you may pay {M}.": [
@@ -1920,9 +1873,6 @@
    "activated-other-effects",
    "class-levels"
   ],
-  "{M}: permanents your opponents control lose hexproof and indestructible until end of turn.": [
-   "activated-other-effects"
-  ],
   "{T}, pay N life: exile the top card of your library.": [
    "activated-other-effects",
    "library-top"
@@ -1932,9 +1882,6 @@
    "search-library"
   ],
   "{T}, remove a component counter from ~: add N mana of different colors.": [
-   "activated-cost-kinds"
-  ],
-  "{T}, remove a gold counter from ~: draw a card.": [
    "activated-cost-kinds"
   ],
   "{T}, remove x storage counters from ~: add x mana in any combination of colors.": [
@@ -1962,9 +1909,6 @@
    "choose-on-entry",
    "entry-other",
    "variable-amounts"
-  ],
-  "~ gets +N/+N for each artifact you control.": [
-   "static-counted"
   ],
   "~ has lifelink as long as you control another dwarf.": [
    "static-conditional"

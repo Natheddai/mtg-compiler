@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.53",
-  "dsl": "0.36",
+  "engine": "0.3.54",
+  "dsl": "0.37",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -326,9 +326,7 @@
     {
       "name": "Shadowspear",
       "count": 1,
-      "status": "residue",
-      "blocker": "{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Sigarda's Aid",
@@ -394,9 +392,7 @@
     {
       "name": "Thran Power Suit",
       "count": 1,
-      "status": "residue",
-      "blocker": "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Maul of the Skyclaves",
@@ -2933,6 +2929,89 @@
       ]
     },
     {
+      "id": "shadowspear",
+      "oracleId": "8b27326f-e7b8-4a4d-b589-df459246d19a",
+      "name": "Shadowspear",
+      "manaCost": "{1}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +1/+1 and has trample and lifelink.\n{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.\nEquip {2}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 1,
+          "toughness": 1
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "trample"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "lifelink"
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{1}"
+            }
+          ],
+          "effects": [
+            {
+              "node": "removeKeyword",
+              "keywords": [
+                "hexproof",
+                "indestructible"
+              ],
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "mode": "each",
+                "controller": "opponent"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "silence",
       "oracleId": "8aed54cb-d1bb-45ad-adbe-38e55d84ff31",
       "name": "Silence",
@@ -3337,6 +3416,71 @@
               }
             }
           ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thran_power_suit",
+      "oracleId": "3952c288-5633-4e40-abe6-18940d079644",
+      "name": "Thran Power Suit",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "attachedTo",
+            "of": {
+              "anySubtypes": [
+                "Aura",
+                "Equipment"
+              ]
+            },
+            "to": "affected"
+          },
+          "toughness": {
+            "kind": "attachedTo",
+            "of": {
+              "anySubtypes": [
+                "Aura",
+                "Equipment"
+              ]
+            },
+            "to": "affected"
+          }
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "ward",
+          "cost": "{2}",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite"
         },
         {
           "kind": "keyword",
