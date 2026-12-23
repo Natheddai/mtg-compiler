@@ -17,11 +17,9 @@ Decks (basics excluded): **Dain 52/79, Frodo 59/76, Slow Samurai 46/73, Vrondiss
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-tkm43t` (from `claude/project-thread-b0uf3i` 7a8e6a6). No PR yet.
-Done: section 1; Explore, Sigarda's Aid, Iron Hills Blacksmith, Thorin, Fíli, Dáin, Koll, Bifur (`batch11.py`, `batch2._target_any`, `test_batch11.py` `CARDS`; checker needs dotnet). Koll is not played. Bifur's rule may change other cards' verdicts: report it in the coverage delta. Full suite last run before card 1: 4 stale saved outputs fail.
-Left:
-1. Magda: cost sacrifice `count: 5`, search `anyOf`; refuse count above 1 beside another cost.
-2. Section 3, saved outputs once, PR.
+C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-v440jh` (from `claude/project-thread-tkm43t` 0408440). No PR yet.
+Done: section 1; all nine cards (`batch11.py`, `batch2._target_any`, `test_batch11.py` `CARDS`; checker needs dotnet). Koll is not played. Bifur's rule may change other cards' verdicts: report it in the coverage delta. Full suite last run before card 1: 4 stale saved outputs fail.
+Left: section 3, saved outputs once (compare card lists, none lost), PR.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; no card is checker-unsupported (`corpus-line.md`). Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
