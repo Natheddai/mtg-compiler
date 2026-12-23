@@ -8,7 +8,7 @@ from mtg_compiler.patterns import parse_text
 YOU = {"controller": "you", "of": "player"}
 
 
-def _read(text, dsl="0.35"):
+def _read(text, dsl="0.36"):
     abilities, spell, _modes, residue, missing = parse_text(text, dsl)
     return abilities, residue, missing
 
@@ -119,10 +119,10 @@ def test_sacrificing_something_else_is_still_a_missing_cost():
     ("You gain 6 life. Draw a card.", ["gainLife", "draw"]),
 ])
 def test_spell_then_draw_is_one_effect_list(text, nodes):
-    _, spell, _, residue, _ = parse_text(text, "0.35")
+    _, spell, _, residue, _ = parse_text(text, "0.36")
     assert not residue and [e["node"] for e in spell["effects"]] == nodes
 
 
 def test_spell_tail_stays_unread_when_the_manifest_has_no_shape():
-    _, spell, _, residue, _ = parse_text("Counter target spell. Draw a card.", "0.35")
+    _, spell, _, residue, _ = parse_text("Counter target spell. Draw a card.", "0.36")
     assert residue == ["Draw a card."] and len(spell["effects"]) == 1

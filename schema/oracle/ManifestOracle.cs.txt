@@ -606,6 +606,7 @@ public sealed class ManifestOracle
                     // needs no word and sets none (the pairing is the shape).
                     bool alsoTarget = kind != null && Has(tt.GetProperty("kinds"), kind) && int.Parse(tt.GetProperty("since").GetString()!.Split('.')[1]) <= minor
                         && TriggerTargetShape(v, tt) && AlsoSlot(owner, name, tt);
+                    if (ok && E7aTarget(v, owner, name, pos, kind, w)) break; // 0.3.53 (triggerListTarget, attachTriggerObject, qualifiedTarget, activatedGroups)
                     if (ok && alsoTarget) break;
                     // 0.3.37 (manifest v06.triggerGroups, B1): a triggered effect's group target needs no word (of, mode, fields, nodes' MINOR).
                     if (ok && pos == "target" && kind == "triggered" && GroupTarget(v, owner)) break;
@@ -952,8 +953,7 @@ public sealed class ManifestOracle
         var lsh = lshapes;
         bool LShape(string key) => Has(lsh, key) && !(Prop(el, "shapesSince", out var lss) && Prop(lss, key, out var lsv) && int.Parse(lsv.GetString()!.Split('.')[1]) > minor);
         // the list as the checker judges it: every effect a listed node.word at this MINOR
-        bool trueList = isList && v.EnumerateArray().All(x => x.ValueKind == JsonValueKind.Object && Str(x, "node") is string xn && Prop(x, "target", out var xt)
-            && ListWordO(xn, xt, kind) is string xw && LShape(xn + "." + xw));
+        bool trueList = isList && v.EnumerateArray().All(x => x.ValueKind == JsonValueKind.Object && Str(x, "node") is string xn && EffectWordO(xn, x, kind) is string xw && LShape(xn + "." + xw));
         var sharedSeen = new HashSet<string>(StringComparer.Ordinal);
         bool afterTable = false;
         var listWords = new List<string?>();
@@ -961,7 +961,7 @@ public sealed class ManifestOracle
         else if (count > ak.GetProperty("maxEffects").GetInt32()) Bad("Constraint");
         else if ((Prop(ak, "implementedEffectsMax", out var emx) ? count > emx.GetInt32() : count != ak.GetProperty("implementedEffects").GetInt32())
                  && !(kind == "triggered" && DeclaredSequence(v))) Bad("Unimplemented"); // 0.3.37: v06.triggerEffectSequences
-        int targeted = 0; bool hasTarget = false, sawOptional = false;
+        int targeted = 0, index = 0; bool hasTarget = false, sawOptional = false;
         string? spellTargets = Str(owner, "targets");
         string? costKind = null;
         if (kind == "activated" && Prop(owner, "costs", out var cs) && cs.ValueKind == JsonValueKind.Array && cs.GetArrayLength() == 1) costKind = Str(cs[0], "cost");
@@ -976,6 +976,16 @@ public sealed class ManifestOracle
                 || (Prop(ak, "effectsSince", out var esn) && Prop(esn, node, out var esv) && int.Parse(esv.GetString()!.Split('.')[1]) > minor)) { Bad("Slot"); continue; }
             int before = bad.Count; lastWord = null;
             Fields(e, en.GetProperty("slots"), kind, null, e, "node");
+            if (kind == "triggered" && bad.Count == before && ChosenTarget(e, node) is { } ce)
+            { // 0.3.53 (manifest v06.triggerListTarget): the ability's one chosen target; in a list its word is `word`, alone it has none
+                var tl = V.GetProperty("triggerListTarget");
+                if (isList) lastWord = TriggerListTargetOk(e, node, ce, tl) ? Str(tl, "word") : null;
+                if (isList || Has(tl.GetProperty("singleNodes"), node)) hasTarget = true;
+            }
+            if (kind == "spell" && isList && node == "search" && InVersionMinor("triggerListTarget")) lastWord = Str(e, "library"); // 0.3.53 (effectLists.searchTargets)
+            if (node == "search" && Str(e, "library") == "targetController" && bad.Count == before
+                && !(isList && index > 0 && spellTargets != null && Prop(el, "searchTargets", out var srt) && Has(srt, spellTargets))) Bad("Unimplemented");
+            index++;
             // 0.3.29 (manifest v06.optionalEffects): kinds implementing each flag; an `ifYouDid` needs an earlier `optional`.
             {
                 var oe = V.GetProperty("optionalEffects");
@@ -1017,7 +1027,7 @@ public sealed class ManifestOracle
                 bool alsoOk = tt.TryGetProperty("implementsAlso", out var ia) && Prop(ia, node, out var iaa) && Prop(e, Str(iaa, "slot")!, out var iav)
                     && TriggerTargetShape(iav, tt) && AlsoSlot(e, Str(iaa, "slot")!, tt); // 0.3.35
                 if (Has(tt.GetProperty("kinds"), kind) && Prop(tt.GetProperty("implements"), node, out var tslot)
-                    && !(Prop(e, tslot.GetString()!, out var tsv) && TriggerTargetShape(tsv, tt)) && !alsoOk) { Bad("Unimplemented"); continue; }
+                    && !(Prop(e, tslot.GetString()!, out var tsv) && TriggerTargetShape(tsv, tt)) && !alsoOk && AttachTriggerObject(e, kind) == null) { Bad("Unimplemented"); continue; }
             }
             if (isList) listWords.Add(bad.Count == before ? lastWord : null);
             if (bad.Count == before) EffectIfO(e, kind, trueList, spellTargets); // 0.3.51 (manifest v06.effectIf)
@@ -1063,6 +1073,73 @@ public sealed class ManifestOracle
     private bool ListSingle(JsonElement el, string kind, JsonElement e)
         => Prop(el, "singles", out var sg) && Prop(sg, kind, out var sk) && Prop(el, "singlesSince", out var ssn) && int.Parse(ssn.GetString()!.Split('.')[1]) <= minor
             && e.ValueKind == JsonValueKind.Object && Str(e, "node") is string n && Prop(e, "target", out var t) && ListWordO(n, t, kind) is string w && Has(sk, n + "." + w);
+    // ---------------------------------------------------------------- 0.3.53 (v0.36, E7a, D87)
+    private bool InVersionMinor(string key) => V.TryGetProperty(key, out var k) && InVersion(k);
+    /// <summary>manifest triggerListTarget: the selector (a word's own, too) of a triggered effect's chosen target: mode as given, `of` any of
+    /// damageOf, only `fields`; null = none.</summary>
+    private JsonElement? ChosenTarget(JsonElement e, string node, string slot = "target")
+    {
+        if (!V.TryGetProperty("triggerListTarget", out var tl) || !InVersion(tl) || slot == "target" && !Has(tl.GetProperty("listNodes"), node)
+            || !Prop(e, slot, out var t)) return null;
+        if (t.ValueKind == JsonValueKind.String)
+        {
+            if (!wordOf.TryGetValue("target", out var m) || m.FirstOrDefault(p => p.Value == t.GetString()).Key is not string canon) return null;
+            t = JsonDocument.Parse(canon).RootElement;
+        }
+        return t.ValueKind == JsonValueKind.Object && Str(t, "mode") == Str(tl, "mode") && Str(t, "of") is string of && Has(tl.GetProperty("damageOf"), of)
+            && t.EnumerateObject().All(x => Has(tl.GetProperty("fields"), x.Name)) ? t : null;
+    }
+    /// <summary>What a listed effect on that target may say (of, listCounterKinds, listDurations, listDamageSource, listEventAmount).</summary>
+    private static bool TriggerListTargetOk(JsonElement e, string node, JsonElement t, JsonElement tl)
+        => (node == "damage" || Has(tl.GetProperty("of"), Str(t, "of")!))
+           && !(node == "damage" && (Prop(e, "source", out _) || Prop(e, "amount", out var a) && Str(a, "kind") == "eventAmount"))
+           && (node != "addCounters" || Str(e, "kind") is string ck && Has(tl.GetProperty("listCounterKinds"), ck))
+           && (node is not ("pump" or "grantKeyword") || !Prop(e, "duration", out _) || Str(e, "duration") is string du && Has(tl.GetProperty("listDurations"), du));
+    /// <summary>manifest attachTriggerObject: the slot that names the trigger object ("to": this Equipment goes to it; "attachment": it goes to a
+    /// chosen target permanent); null = neither.</summary>
+    private string? AttachTriggerObject(JsonElement e, string kind)
+    {
+        if (!V.TryGetProperty("attachTriggerObject", out var m) || !InVersion(m) || !Has(m.GetProperty("kinds"), kind) || e.ValueKind != JsonValueKind.Object || Str(e, "node") != "attach"
+            || !Prop(e, "attachment", out var a) || !Prop(e, "to", out var to)) return null;
+        static bool Obj(JsonElement s) => s.ValueKind == JsonValueKind.String ? s.GetString() == "triggerObject"
+            : s.ValueKind == JsonValueKind.Object && s.EnumerateObject().Count() == 2 && Str(s, "of") == "permanent" && Str(s, "ref") == "triggerObject";
+        bool self = a.ValueKind == JsonValueKind.String ? a.GetString() == "self" : a.ValueKind == JsonValueKind.Object && a.EnumerateObject().Count() == 1 && Prop(a, "self", out var sf) && sf.ValueKind == JsonValueKind.True;
+        if (self && Obj(to)) return "to";
+        return Obj(a) && ChosenTarget(e, "attach", "to") is { } t && Str(t, "of") == "permanent" ? "attachment" : null;
+    }
+    /// <summary>A 0.36 target or group that needs no word at this slot; sets lastWord where the shape tables still judge it.</summary>
+    private bool E7aTarget(JsonElement v, JsonElement owner, string name, string pos, string? kind, string? w)
+    {
+        if (Str(owner, "node") is not string node || !InVersionMinor("triggerListTarget")) return false;
+        if (kind == "triggered" && node == "attach" && name is "attachment" or "to") return AttachTriggerObject(owner, kind) is string slot && (slot == "attachment" || name == "to");
+        if (pos != "target" || name != "target") return false;
+        if (kind == "triggered" && ChosenTarget(owner, node) is { } t && !(w != null && Prop(V.GetProperty("triggerShapes"), node, out var ws) && Has(ws, w)))
+        {
+            var tl = V.GetProperty("triggerListTarget"); bool single = Has(tl.GetProperty("singleNodes"), node);
+            if (w == null && !single) return false; // the older triggerTargetAny judges it
+            if (node != "damage" && !Has(tl.GetProperty("of"), Str(t, "of")!) || single && !TriggerListTargetOk(owner, node, t, tl)) Bad("Unimplemented");
+            return true;
+        }
+        if (kind != "activated") return false;
+        var g = V.GetProperty("activatedGroups");
+        if (Has(g.GetProperty("nodes"), node) && Str(v, "of") == Str(g, "of") && Str(v, "mode") == Str(g, "mode") && v.EnumerateObject().All(x => Has(g.GetProperty("fields"), x.Name))) return true;
+        var q = V.GetProperty("qualifiedTarget");
+        if (!Has(q.GetProperty("nodes"), node) || Str(v, "of") != Str(q, "of") || Str(v, "mode") != Str(q, "mode") || !Prop(v, "types", out var ty) || ty.ValueKind != JsonValueKind.Array || Canon(ty) != Canon(q.GetProperty("types"))
+            || v.EnumerateObject().Count() <= 3 || !v.EnumerateObject().All(x => Has(q.GetProperty("fields"), x.Name))
+            || w != null && Prop(V.GetProperty("activatedTargets"), node, out var at) && Has(at, w)) return false;
+        lastWord = "targetCreature";
+        return true;
+    }
+    /// <summary>A whole effect's list word: a triggered chosen target's, a search's `library`, else its target's.</summary>
+    private string? EffectWordO(string node, JsonElement e, string kind)
+    {
+        if (InVersionMinor("triggerListTarget"))
+        {
+            if (kind == "spell" && node == "search") return Str(e, "library");
+            if (kind == "triggered" && ChosenTarget(e, node) is { } t) { var tl = V.GetProperty("triggerListTarget"); return TriggerListTargetOk(e, node, t, tl) ? Str(tl, "word") : null; }
+        }
+        return Prop(e, "target", out var x) ? ListWordO(node, x, kind) : null;
+    }
     /// <summary>A list effect's word: a spell's group (manifest spellGroups) is its `word`; a string is itself; a selector, its target word.</summary>
     private string? ListWordO(string node, JsonElement t, string kind)
     {
@@ -1161,6 +1238,7 @@ public sealed class ManifestOracle
     {
         string key = node + "." + w;
         if (!Has(shapes, key)) return true; // judged by the count rules after the loop
+        if (node == "search" || w == "target") return true; // 0.3.53: judged above (effectLists.searchTargets, triggerListTarget)
         if (Prop(el, "spellTargets", out var st) && Prop(st, key, out var need)) return spellTargets == need.GetString();
         return !w.StartsWith("target", StringComparison.Ordinal);
     }

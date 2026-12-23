@@ -4,23 +4,24 @@
 Replaced each slice, not appended. Finished items move to `reports/` (this repo's report history is its CHANGELOG).
 
 ## Version and head <!-- budget 600 -->
-- Engine pin `0.3.52` (`capabilities-0.3.52.json`); DSL stamp `0.35`, schema `schema/card-dsl.v0.35.json` (C6). One compile path.
-- Checker: `tools/engine-checkcard/` (0.3.52 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS`: none.
+- Engine pin `0.3.53` (`capabilities-0.3.53.json`); DSL stamp `0.36`, schema `schema/card-dsl.v0.36.json` (C6). One compile path.
+- Checker: `tools/engine-checkcard/` (0.3.53 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS`: none.
 - Branch protection: ruleset on `main` (PR required, no force-push, no deletion).
 - Full text of older heads: archive block "2026-12-17, from 25ce404 — Version and head".
 
 ## Current ruling <!-- budget 900 -->
-`rulings/COMPILER-2026-12-23-c8a-repin-0.3.52.md` (C8a); report `reports/2026-12-23-c2b3dd8.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
+`rulings/COMPILER-2026-12-23-c8b-repin-0.3.53.md` (C8b); report in `reports/2026-12-23-c8b.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
 
-Corpus (compiler + engine checker): **all Commander-legal 3901/32502, precon 147/652, own 168/280**.
-Decks (basics excluded): **Dain 48/79, Frodo 53/76, Slow Samurai 37/73, Vrondiss 48/77**.
+Corpus (compiler + engine checker): **all Commander-legal 4068/32502, precon 148/652, own 178/280** (before C8b: 3924/32502; C8a's notes said 3901, which was wrong).
+Decks (basics excluded): **Dain 50/79, Frodo 57/76, Slow Samurai 42/73, Vrondiss 49/77**.
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8a: re-pin vendoring (manifest, sums, `schema/COMPILER_README.md`, checker); `mtg_compiler/batch8.py` (lords P106, "it gets" on a self trigger, loot, draw-and-lose, triggered search, two-enters head, "<spell>. Draw a card." tail); hooks in `batch2.py`, `batch6.py`, `patterns.py` (M07 exception: "Sacrifice ~" in a cost is the source); `data/blocker_triage.json`; `tests/test_batch8.py`; `output/`. All read at DSL 0.35 or later only (I13).
+C8b, done: re-pin, the ten deck cards (`mtg_compiler/batch9.py`), outputs regenerated, full suite green.
+Not done: section 3 (the same sentences on other cards, by phrase). Some were picked up along the way; batch 9 reads the deck wording. Next ruling may widen it.
 
 ## Open items <!-- budget 5000 -->
-- **O-1 — Engine findings for relay** (report 2026-12-23-c2b3dd8): F3, a nonlegendary lord of its own type fails the checker ("applies to a buddy outside its selector", 67 cards); F1, Keymaster Rogue and Storm Sculptor still fail; Sachi (grantAbility to affected helper) and Seshiro (dealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball unchanged. 0.3.52 fixed the rest of the earlier list.
+- **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; 10 cards are checker-unsupported. Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
 - **O-2 — Parked drafts D01a-D05** (X, kicker, protection, fight, tap): stay isolated under C7 until the manifest declares the exact capability. No manifest declares variable amounts, so D01a/D01b stay parked specifically.
 - **O-4 — Untested:** `fetch_oracle.py` on Windows/macOS (stdlib only, Python 3.10+).
 - **O-5 — Faces and modes.** Adventure and transforming double-faced cards (`dfc`) are compiled; modal DFCs, `prepare` (Lorehold Archivist, batch 5) and other layouts stay refused by layout name.
@@ -37,5 +38,5 @@ C8a: re-pin vendoring (manifest, sums, `schema/COMPILER_README.md`, checker); `m
 - **O-32 — Engine asks of batch 7** (report 2026-12-19-batch7, ordered by precon then all cards): cycling, evoke, morph, flashback, convoke, prowess, crew, regenerate, surveil, exalted, `untap`/`counter` in spell effect lists, `pump`/`grantKeyword` with a chosen target in a trigger (92 cards now compiler-unsupported), target words land and "artifact or enchantment", modes, Auras, multi-face layouts (split 123, modal_dfc 98, prepare 67, flip 19). The reviewer relays.
 
 ## Next <!-- budget 1500 -->
-Wait for the review (the review thread merges once approved and CI is green). Then C8b: the compiler half of E7a after it merges.
-No Play re-pin until the user asks.
+1. Reviewer: C8b PR.
+2. Section 3 of the C8b ruling, if ruled next; refuse by name what the manifest does not take.

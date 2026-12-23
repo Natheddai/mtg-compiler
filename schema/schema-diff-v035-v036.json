@@ -1,0 +1,12 @@
+{
+  "oldVersion": "0.35",
+  "newVersion": "0.36",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/effectV06/properties/library/enum: \u002BtargetController"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

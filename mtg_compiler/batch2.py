@@ -690,6 +690,9 @@ def build_trigger(sentence: str, man: dict, dsl: str) -> dict | Refused | None:
         if isinstance(eff, Refused):
             refusal = refusal or eff
             continue
+        if sum(isinstance(e.get("target"), dict) and e["target"].get("mode") == "target" for e in effs) > 1:
+            # C8b ruling section 3: the manifest takes one chosen target per triggered list
+            return Refused("trigger_one_target_two_effects", "one chosen target can't take two effects in a trigger")
         ability: dict = {"kind": "triggered", "trigger": trigger, "effects": effs}
         if cond is not None:
             ability["interveningIf"] = cond

@@ -1,24 +1,12 @@
 {
   "byStatus": {
-    "checker-fail": 73,
+    "checker-fail": 4,
     "checker-unsupported": 0,
-    "compiler-unsupported": 248,
-    "fully-supported": 3924,
-    "residue": 28257
+    "compiler-unsupported": 186,
+    "fully-supported": 4068,
+    "residue": 28244
   },
   "checkerRejections": [
-    {
-      "cards": 43,
-      "reason": "live: entry #1 (modifyPT) applies to a buddy outside its selector"
-    },
-    {
-      "cards": 24,
-      "reason": "live: entry #1 (grantKeyword) applies to a buddy outside its selector"
-    },
-    {
-      "cards": 2,
-      "reason": "DrawUntilHas(fleeing_scout): game over with 0/1"
-    },
     {
       "cards": 1,
       "reason": "activation: Steel Wrecking Ball #84 is not in your hand."
@@ -39,34 +27,34 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "c8fb16386feea917f88d7fe0f08004ad12d4bdc54e270f70a977097d1d36b815"
+      "sha256": "5a7c276d76b44bbaeed541ea35feabd81fd9903c0acab64912a7bf3b958b4518"
     },
-    "dsl": "0.35",
-    "engineVersion": "0.3.52",
+    "dsl": "0.36",
+    "engineVersion": "0.3.53",
     "manifest": {
-      "file": "capabilities-0.3.52.json",
-      "sha256": "ee6bbc88a9cdf41f6f34d4c30b66a50a2af1fb6c890dcdce1b2c3ab3c9bc5ecd"
+      "file": "capabilities-0.3.53.json",
+      "sha256": "e72d71721b05c1b2da3105b2d03196b8d2bb0d1c401870c96dc6f42099064bf0"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.35.json",
-      "sha256": "ba3b8a639c70be0fd76dc63798d4ec7242e4d4c9deb0c28ca74d14c154d6d11b"
+      "file": "schema/card-dsl.v0.36.json",
+      "sha256": "3d401eb38f0e2abf306f055870b809eb686f081fecae448bdd17541cccf99554"
     }
   },
   "line": {
     "all": [
-      3924,
+      4068,
       32502
     ],
     "own": [
-      168,
+      178,
       280
     ],
     "precon": [
-      147,
+      148,
       652
     ]
   },

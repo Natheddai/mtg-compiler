@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.52.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.53.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -157,7 +157,7 @@ Damage `source` (0.26):
 - `rollDice`: `count` (optional): whole number; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `results` (optional): results; `sides`: whole number; `target`: a target word (see Target words)
 - `sacrifice`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `scry`: `count`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
-- `search`: `anyNumber` (optional): bool; `count` (optional): whole number; `destination` (optional): one of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `destinations` (optional): list of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `filter`: a target word (see Target words); `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `library` (optional): one of `you`; `optional` (optional): bool; `reveal` (optional): bool; `shuffle`: one of `after`, `beforePlacing`, `none`; `upTo` (optional): bool
+- `search`: `anyNumber` (optional): bool; `count` (optional): whole number; `destination` (optional): one of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `destinations` (optional): list of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `filter`: a target word (see Target words); `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `library` (optional): one of `targetController`, `you`; `optional` (optional): bool; `reveal` (optional): bool; `shuffle`: one of `after`, `beforePlacing`, `none`; `upTo` (optional): bool
 - `tap`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `transform`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `untap`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
@@ -205,7 +205,7 @@ Exactly 1 effect. Allowed (node, target word):
 
 - `addCounters`: `equippedCreature`, `self`, `triggerObject`
 - `addMana`: `you`
-- `attach`: `self`
+- `attach`: `self`, `triggerObject`
 - `createToken`: `you`
 - `damage`: `eachOpponent`, `eachPlayer`, `self`, `targetAny`, `targetCreature`, `triggerPlayer`, `you`
 - `destroy`: `targetArtifact`, `targetEnchantment`, `targetPermanent`, `triggerObject`
@@ -265,6 +265,7 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `addManaIdentity`: `you`
 - `attach`: `targetCreatureYouControl`
 - `chooseSource`: `self`
+- `createToken`: `you`
 - `damage`: `eachOpponent`, `eachPlayer`, `targetAny`, `targetCreature`, `targetOpponent`, `targetPlayer`, `you`
 - `destroy`: `targetArtifact`, `targetCreature`, `targetEnchantment`, `targetPermanent`
 - `draw`: `you`

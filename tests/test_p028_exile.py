@@ -40,8 +40,8 @@ def test_does_not_over_match():
 def test_card_with_other_sentences_stays_unparseable_c4():
     # (The first sentence plus "Its controller gains life equal to its power." is Swords to Plowshares: read since 0.30 as
     # an effect list, P099, `tests/test_batch5.py`.)
-    for text in ("Exile target creature. Its controller may search their library for a basic land card, "
-                 "put that card onto the battlefield tapped, then shuffle.",):
+    # (Path to Exile's second sentence is read since engine 0.3.53, C8b.)
+    for text in ("Exile target creature. Its controller gets two poison counters.",):
         card, residue = compile_card(_card(text), ORACLE_STAMP, CAPS)
         assert card is None and residue
 

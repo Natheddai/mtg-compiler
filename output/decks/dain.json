@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.52",
-  "dsl": "0.35",
+  "engine": "0.3.53",
+  "dsl": "0.36",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -11,9 +11,7 @@
     {
       "name": "Abandoned Air Temple",
       "count": 1,
-      "status": "residue",
-      "blocker": "{3}{W}, {T}: Put a +1/+1 counter on each creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Aerial Responder",
@@ -424,9 +422,7 @@
     {
       "name": "The Lonely Mountain",
       "count": 1,
-      "status": "compiler_unsupported",
-      "blocker": "Slot",
-      "refusal": "Slot"
+      "status": "supported"
     },
     {
       "name": "The Reaver Cleaver",
@@ -477,6 +473,90 @@
     }
   ],
   "cards": [
+    {
+      "id": "abandoned_air_temple",
+      "oracleId": "9575d7ce-f26d-4b90-87a3-6329e9799572",
+      "name": "Abandoned Air Temple",
+      "types": [
+        "Land"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "This land enters tapped unless you control a basic land.\n{T}: Add {W}.\n{3}{W}, {T}: Put a +1/+1 counter on each creature you control.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterTapped"
+          },
+          "duration": "indefinite",
+          "unless": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "supertypes": [
+                "Basic"
+              ],
+              "types": [
+                "Land"
+              ]
+            },
+            "atLeast": 1
+          }
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "W",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}{W}"
+            },
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "p1p1",
+              "count": 1,
+              "target": {
+                "of": "permanent",
+                "mode": "each",
+                "controller": "you",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "aerial_responder",
       "oracleId": "69b1b0ec-9db0-48d1-a7b5-71281aca16fe",
@@ -2821,6 +2901,91 @@
               "amount": "{2}"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "the_lonely_mountain",
+      "oracleId": "3678c06f-8a33-4a6d-bf20-5b92d5c05a95",
+      "name": "The Lonely Mountain",
+      "types": [
+        "Land"
+      ],
+      "subtypes": [
+        "Mountain"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "({T}: Add {R}.)\nThis land enters tapped unless you control an Equipment.\n{4}{R}, {T}: Create a 2/2 red Dwarf creature token. This ability costs {1} less to activate for each Equipment you control. Activate only as a sorcery.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterTapped"
+          },
+          "duration": "indefinite",
+          "unless": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "subtypes": [
+                "Equipment"
+              ]
+            },
+            "atLeast": 1
+          }
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}{R}"
+            },
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "createToken",
+              "name": "Dwarf",
+              "power": 2,
+              "toughness": 2,
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Dwarf"
+              ],
+              "colors": [
+                "R"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "costModifier": {
+            "direction": "reduce",
+            "amount": {
+              "mana": "{1}",
+              "per": {
+                "of": "permanent",
+                "controller": "you",
+                "subtypes": [
+                  "Equipment"
+                ]
+              }
+            }
+          },
+          "timing": "sorcery"
         }
       ]
     },

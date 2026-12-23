@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.52",
-  "dsl": "0.35",
+  "engine": "0.3.53",
+  "dsl": "0.36",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -196,9 +196,7 @@
     {
       "name": "Hammer of Nazahn",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever ~ or another Equipment you control enters, you may attach that Equipment to target creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Hedron Archive",
@@ -215,9 +213,7 @@
     {
       "name": "Hero's Blade",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a legendary creature you control enters, you may attach this Equipment to it.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Hero's Heirloom",
@@ -239,9 +235,7 @@
     {
       "name": "Sword of Fire and Ice",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Lightning Greaves",
@@ -300,9 +294,7 @@
     {
       "name": "Path to Exile",
       "count": 1,
-      "status": "residue",
-      "blocker": "Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Pearl Medallion",
@@ -1878,6 +1870,86 @@
       ]
     },
     {
+      "id": "hammer_of_nazahn",
+      "oracleId": "e3955573-3db5-490e-903e-65e0172a9202",
+      "name": "Hammer of Nazahn",
+      "manaCost": "{4}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Whenever Hammer of Nazahn or another Equipment you control enters, you may attach that Equipment to target creature you control.\nEquipped creature gets +2/+0 and has indestructible.\nEquip {4}",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Equipment"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              },
+              "to": {
+                "controller": "you",
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 2,
+          "toughness": 0
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "indestructible"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "hedron_archive",
       "oracleId": "32263baa-d3f0-463f-92b3-4e9938476add",
       "name": "Hedron Archive",
@@ -1931,6 +2003,71 @@
                 "of": "player"
               },
               "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hero_s_blade",
+      "oracleId": "e6bcd25d-39b6-4619-8a27-9f3d87f4a17b",
+      "name": "Hero's Blade",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +3/+2.\nWhenever a legendary creature you control enters, you may attach this Equipment to it.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 3,
+          "toughness": 2
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "supertypes": [
+                "Legendary"
+              ],
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "self": true
+              },
+              "to": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              },
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}"
             }
           ]
         }
@@ -2112,6 +2249,90 @@
             },
             "atLeast": 3
           }
+        }
+      ]
+    },
+    {
+      "id": "sword_of_fire_and_ice",
+      "oracleId": "2ccdc60a-49a9-44b9-a7af-0ebf18b26785",
+      "name": "Sword of Fire and Ice",
+      "manaCost": "{3}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +2/+2 and has protection from red and from blue.\nWhenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card.\nEquip {2}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "power": 2,
+          "toughness": 2,
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "protection",
+          "from": {
+            "colors": [
+              "R",
+              "U"
+            ]
+          },
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dealsDamage",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            },
+            "combat": true,
+            "recipient": {
+              "of": "player"
+            }
+          },
+          "effects": [
+            {
+              "node": "damage",
+              "amount": 2,
+              "target": {
+                "mode": "target",
+                "of": "any"
+              }
+            },
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            }
+          ]
         }
       ]
     },
@@ -2525,6 +2746,51 @@
             "reveal": true,
             "shuffle": "after",
             "destination": "hand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "path_to_exile",
+      "oracleId": "d683d985-9888-4d21-8b5f-69e69ce4a03b",
+      "name": "Path to Exile",
+      "manaCost": "{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "spell": {
+        "targets": "targetCreature",
+        "effects": [
+          {
+            "node": "moveZone",
+            "destination": "exile",
+            "target": {
+              "mode": "target",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          {
+            "node": "search",
+            "filter": {
+              "of": "card",
+              "types": [
+                "Land"
+              ],
+              "supertypes": [
+                "Basic"
+              ]
+            },
+            "shuffle": "after",
+            "destination": "battlefieldTapped",
+            "library": "targetController",
+            "optional": true
           }
         ]
       }

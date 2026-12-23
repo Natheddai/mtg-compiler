@@ -332,6 +332,10 @@ def parse_spell(text: str, man: dict, dsl: str) -> dict | Refused | None:
     """The sentences of a spell -> {"spell": {...}}, a `Refused`, or None when any word is unread."""
     if not dsl_at_least(dsl, SINCE):
         return None
+    from . import batch9
+    new = batch9.spell(text, man, dsl)
+    if new is not None:
+        return new
     st = State("spell")
     effects: list[dict] = []
     costs: list[dict] = []
@@ -515,6 +519,12 @@ def build_activated(text: str, man: dict, dsl: str, parse_one=None) -> dict | Re
     if ret:
         return {**ability, "zone": "graveyard",
                 "effects": [{"node": "moveZone", "destination": "hand", "target": dict(SELF_SEL)}]}
+    from . import batch9
+    new = batch9.activated(body, man, dsl)
+    if isinstance(new, Refused):
+        return new
+    if new is not None:
+        return {**ability, "effects": new}
     st = State("activated")
     effects: list[dict] = []
     for sent in _sentences(body):
@@ -643,7 +653,10 @@ def trigger_effects(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | R
     if not dsl_at_least(dsl, SINCE):
         return None
     ctx = dict(ctx)
-    from . import batch8
+    from . import batch8, batch9
+    new = batch9.trigger_effect(body, ctx, man, dsl)
+    if new is not None:
+        return new
     whole = batch8.trigger_effect(body, ctx, man, dsl)      # card batch 8: a body read across its sentences
     if whole is not None:
         return whole
