@@ -74,16 +74,23 @@
       "strippedCostText": []
     },
     "Ancestral Katana": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.39",
+        "engine": "0.3.56",
+        "results": [
+          {
+            "card": "ancestral_katana",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Ancestral Katana",
-      "residue": [
-        "Whenever a Samurai or Warrior you control attacks alone, you may pay {1}.",
-        "When you do, attach this Equipment to it."
-      ],
+      "residue": [],
       "strippedCostText": [
         "({3}: Attach to target creature you control. Equip only as a sorcery.)"
       ]
@@ -565,28 +572,43 @@
       "strippedCostText": []
     },
     "Brainstone": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.39",
+        "engine": "0.3.56",
+        "results": [
+          {
+            "card": "brainstone",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Brainstone",
-      "residue": [
-        "{2}, {T}, Sacrifice this artifact: Draw three cards, then put two cards from your hand on top of your library in any order."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Brave the Elements": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.39",
+        "engine": "0.3.56",
+        "results": [
+          {
+            "card": "brave_the_elements",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Brave the Elements",
-      "residue": [
-        "Choose a color.",
-        "White creatures you control gain protection from the chosen color until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Brotherhood Regalia": {
@@ -1091,16 +1113,28 @@
       "strippedCostText": []
     },
     "Dawn of Hope": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.39",
+        "engine": "0.3.56",
+        "results": [
+          {
+            "card": "dawn_of_hope",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          },
+          {
+            "card": "dawn_of_hope::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dawn of Hope",
-      "residue": [
-        "Whenever you gain life, you may pay {2}.",
-        "If you do, draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dawn's Truce": {
@@ -1530,18 +1564,23 @@
       "strippedCostText": []
     },
     "Dáin's Company": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.39",
+        "engine": "0.3.56",
+        "results": [
+          {
+            "card": "dain_s_company",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; statics ok (1 created); live ok; another permanent meeting the gate removed; while gate closed"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Dáin's Company",
-      "residue": [
-        "This creature has lifelink as long as you control another Dwarf.",
-        "When this creature enters, look at the top four cards of your library.",
-        "You may reveal a Dwarf or Equipment card from among them and put it into your hand.",
-        "Put the rest on the bottom of your library in a random order."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Dáin, Lord of the Iron Hills": {
@@ -1804,16 +1843,23 @@
       "strippedCostText": []
     },
     "Feat of Resistance": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.39",
+        "engine": "0.3.56",
+        "results": [
+          {
+            "card": "feat_of_resistance",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Feat of Resistance",
-      "residue": [
-        "Put a +1/+1 counter on target creature you control.",
-        "It gains protection from the color of your choice until end of turn."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Fireshrieker": {
@@ -2009,17 +2055,23 @@
       "strippedCostText": []
     },
     "Gathering Stone": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.39",
+        "engine": "0.3.56",
+        "results": [
+          {
+            "card": "gathering_stone",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid; entry replacements ok (1 applied on entry)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Gathering Stone",
-      "residue": [
-        "When this artifact enters and at the beginning of your upkeep, look at the top card of your library.",
-        "If it's a card of the chosen type, you may reveal it and put it into your hand.",
-        "If you don't put the card into your hand, you may put it into your graveyard."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Genji Glove": {
@@ -2424,16 +2476,23 @@
       "strippedCostText": []
     },
     "Herald's Horn": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.39",
+        "engine": "0.3.56",
+        "results": [
+          {
+            "card": "herald_s_horn",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast); state valid; entry replacements ok (1 applied on entry)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Herald's Horn",
-      "residue": [
-        "At the beginning of your upkeep, look at the top card of your library.",
-        "If it's a creature card of the chosen type, you may reveal it and put it into your hand."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Hero's Blade": {
@@ -3292,16 +3351,28 @@
       "strippedCostText": []
     },
     "Orcrist, Goblin-cleaver": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.39",
+        "engine": "0.3.56",
+        "results": [
+          {
+            "card": "orcrist_goblin_cleaver",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          },
+          {
+            "card": "orcrist_goblin_cleaver::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Orcrist, Goblin-cleaver",
-      "residue": [
-        "Whenever equipped creature deals combat damage to a player, choose a creature type.",
-        "Create a Treasure token for each creature you control of that type."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Ori, Plate Stacker": {
@@ -5148,7 +5219,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 59,
+      "fullySupported": 61,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -5233,7 +5304,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 60,
+      "fullySupported": 62,
       "names": [
         "All That Glitters",
         "Ancient Den",
@@ -5315,7 +5386,7 @@
       "total": 76
     },
     "slow_samurai": {
-      "fullySupported": 46,
+      "fullySupported": 51,
       "names": [
         "Akroma's Memorial",
         "Ancestral Katana",
@@ -5394,7 +5465,7 @@
       "total": 73
     },
     "vrondiss": {
-      "fullySupported": 52,
+      "fullySupported": 53,
       "names": [
         "Anger",
         "Arcane Signet",

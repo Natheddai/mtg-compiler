@@ -1175,10 +1175,6 @@
   }
  },
  "phrases": {
-  "if you do, draw a card.": [
-   "may-and-if-you-do",
-   "scry-draw-discard"
-  ],
   "+N: exile up to one target artifact or creature.": [
    "destroy-nonCreature",
    "planeswalker"
@@ -1236,19 +1232,12 @@
    "library-top",
    "variable-amounts"
   ],
-  "at the beginning of your upkeep, look at the top card of your library.": [
-   "library-top"
-  ],
   "breathe flame — ~ deals x damage to each creature without flying.": [
    "damage-targets",
    "modal",
    "variable-amounts"
   ],
   "changeling.": [
-   "keywords-new"
-  ],
-  "choose a color.": [
-   "choose-on-entry",
    "keywords-new"
   ],
   "choose a creature card and/or a land card from among them.": [
@@ -1268,10 +1257,6 @@
   ],
   "convoke.": [
    "keywords-new"
-  ],
-  "create a treasure token for each creature you control of that type.": [
-   "token-activated-or-spell",
-   "variable-amounts"
   ],
   "creature spells you control can't be countered.": [
    "rules-effects"
@@ -1366,16 +1351,6 @@
    "mana-restricted",
    "trigger-grant"
   ],
-  "if it's a card of the chosen type, you may reveal it and put it into your hand.": [
-   "choose-on-entry",
-   "library-top",
-   "may-and-if-you-do"
-  ],
-  "if it's a creature card of the chosen type, you may reveal it and put it into your hand.": [
-   "choose-on-entry",
-   "library-top",
-   "may-and-if-you-do"
-  ],
   "if one or more opponents had the highest result, ~ can't attack those players or planeswalkers they control this combat.": [
    "attack-restrictions",
    "dice"
@@ -1416,10 +1391,6 @@
    "attack-restrictions",
    "may-and-if-you-do"
   ],
-  "if you don't put the card into your hand, you may put it into your graveyard.": [
-   "library-top",
-   "may-and-if-you-do"
-  ],
   "if you have an enduring story, ~ deals x damage to each opponent.": [
    "storied",
    "variable-amounts"
@@ -1434,11 +1405,6 @@
   ],
   "it gains first strike until end of turn.": [
    "previous-target-ref"
-  ],
-  "it gains protection from the color of your choice until end of turn.": [
-   "keywords-new",
-   "multi-effect",
-   "spell-continuous"
   ],
   "iv — create x treasure tokens, where x is the number of opponents who control a creature with power N or greater.": [
    "saga",
@@ -1475,16 +1441,10 @@
   "prevent all damage that sources of the color of your choice would deal this turn.": [
    "replacement-damage-rules"
   ],
-  "put a +N/+N counter on target creature you control.": [
-   "counters-targets"
-  ],
   "put target artifact, creature, or planeswalker into its owner's library just beneath the top x cards of that library, where x is the result.": [
    "dice",
    "variable-amounts",
    "zone-return"
-  ],
-  "put the rest on the bottom of your library in a random order.": [
-   "library-top"
   ],
   "put those cards into your hand and the rest on the bottom of your library in a random order.": [
    "library-top"
@@ -1598,17 +1558,10 @@
   "when you do, attach it to target creature you control.": [
    "trigger-attach"
   ],
-  "when you do, attach ~ to it.": [
-   "trigger-attach"
-  ],
   "when you do, exile target creature defending player controls with power less than ~'s power until ~ leaves the battlefield.": [
    "trigger-targets",
    "variable-amounts",
    "zone-return"
-  ],
-  "when ~ enters and at the beginning of your upkeep, look at the top card of your library.": [
-   "library-top",
-   "trigger-events"
   ],
   "when ~ enters, destroy all artifacts and enchantments your opponents control.": [
    "destroy-nonCreature",
@@ -1618,18 +1571,11 @@
    "trigger-targets",
    "zone-return"
   ],
-  "when ~ enters, look at the top N cards of your library.": [
-   "library-top"
-  ],
   "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control.": [
    "choose-on-entry"
   ],
   "when ~ is put into a graveyard from the battlefield, exile equipped creature.": [
    "zone-return"
-  ],
-  "whenever a samurai or warrior you control attacks alone, you may pay {M}.": [
-   "may-and-if-you-do",
-   "trigger-watcher-filters"
   ],
   "whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice.": [
    "sacrifice-players",
@@ -1657,9 +1603,6 @@
    "trigger-counters",
    "trigger-targets"
   ],
-  "whenever equipped creature deals combat damage to a player, choose a creature type.": [
-   "choose-on-entry"
-  ],
   "whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.": [
    "cost-modifiers",
    "may-and-if-you-do",
@@ -1683,10 +1626,6 @@
   ],
   "whenever you cast a historic spell, create a treasure token.": [
    "token-in-trigger",
-   "trigger-events"
-  ],
-  "whenever you gain life, you may pay {M}.": [
-   "may-and-if-you-do",
    "trigger-events"
   ],
   "whenever you roll one or more dice, put a number of charge counters on ~ equal to the result.": [
@@ -1729,10 +1668,6 @@
    "scry-draw-discard",
    "trigger-watcher-filters"
   ],
-  "white creatures you control gain protection from the chosen color until end of turn.": [
-   "keywords-new",
-   "spell-continuous"
-  ],
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"
@@ -1774,10 +1709,6 @@
   "you may play those cards until your next end step.": [
    "library-top"
   ],
-  "you may reveal a dwarf or equipment card from among them and put it into your hand.": [
-   "library-top",
-   "may-and-if-you-do"
-  ],
   "{H}, {Q}: attacking creatures get +N/+N until end of turn.": [
    "activated-cost-kinds",
    "hybrid-mana"
@@ -1788,9 +1719,6 @@
   "{M}, {T}, exile ~: roll a d10.": [
    "activated-cost-kinds",
    "dice"
-  ],
-  "{M}, {T}, sacrifice ~: draw N cards, then put N cards from your hand on top of your library in any order.": [
-   "scry-draw-discard"
   ],
   "{M}, {T}: choose a color.": [
    "choose-on-entry"
@@ -1854,9 +1782,6 @@
    "choose-on-entry",
    "entry-other",
    "variable-amounts"
-  ],
-  "~ has lifelink as long as you control another dwarf.": [
-   "static-conditional"
   ],
   "−N: create a N/N white samurai creature token with vigilance.": [
    "planeswalker",

@@ -2,9 +2,9 @@
   "byStatus": {
     "checker-fail": 4,
     "checker-unsupported": 0,
-    "compiler-unsupported": 187,
-    "fully-supported": 4144,
-    "residue": 28167
+    "compiler-unsupported": 192,
+    "fully-supported": 4244,
+    "residue": 28062
   },
   "checkerRejections": [
     {
@@ -27,34 +27,34 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "231cda7e466817f84d0db410e4d46e4adb62d15aa5bac9e2817adf6e44fa7753"
+      "sha256": "a05eee3ed887bd4244e78e8d3a3e663cc2c9949b47cd6d8d39baad3a769a18d5"
     },
-    "dsl": "0.38",
-    "engineVersion": "0.3.55",
+    "dsl": "0.39",
+    "engineVersion": "0.3.56",
     "manifest": {
-      "file": "capabilities-0.3.55.json",
-      "sha256": "9122c60a4b7fbdf6affabb2f0d2b73338854c71e3718eb62a45d4daf1100976e"
+      "file": "capabilities-0.3.56.json",
+      "sha256": "e79b7da328bbde46aae1fd9e4239d1df7fca4fd75fafc5856108f26e2d797332"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.38.json",
-      "sha256": "84fc7dba30291b1cb3a6cddb1411a81b12142ef5cbf116963eb39a0f0f754f01"
+      "file": "schema/card-dsl.v0.39.json",
+      "sha256": "1330b5c8dbd93b8081a094e7fcb35e6f61d99e32112b2db96dd003ddaeabb8a9"
     }
   },
   "line": {
     "all": [
-      4144,
+      4244,
       32502
     ],
     "own": [
-      196,
+      205,
       280
     ],
     "precon": [
-      150,
+      154,
       652
     ]
   },
@@ -80,7 +80,7 @@
       "phrase": "crew N"
     },
     {
-      "cards": 160,
+      "cards": 143,
       "phrase": "put the rest on the bottom of your library in a random order"
     },
     {
@@ -120,10 +120,6 @@
       "phrase": "kicker {M}{M}"
     },
     {
-      "cards": 95,
-      "phrase": "if you do, draw a card"
-    },
-    {
       "cards": 93,
       "phrase": "exile CARDNAME"
     },
@@ -146,6 +142,10 @@
     {
       "cards": 82,
       "phrase": "prowess"
+    },
+    {
+      "cards": 81,
+      "phrase": "if you do, draw a card"
     },
     {
       "cards": 80,

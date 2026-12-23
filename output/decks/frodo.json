@@ -62,9 +62,7 @@
     {
       "name": "Brave the Elements",
       "count": 1,
-      "status": "residue",
-      "blocker": "Choose a color.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Brotherhood Regalia",
@@ -133,9 +131,7 @@
     {
       "name": "Feat of Resistance",
       "count": 1,
-      "status": "residue",
-      "blocker": "Put a +1/+1 counter on target creature you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Fireshrieker",
@@ -918,6 +914,51 @@
       }
     },
     {
+      "id": "brave_the_elements",
+      "oracleId": "9d73a51a-1c8e-40cd-8124-aeff406a0884",
+      "name": "Brave the Elements",
+      "manaCost": "{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Choose a color. White creatures you control gain protection from the chosen color until end of turn.",
+      "spell": {
+        "targets": "none",
+        "effects": [
+          {
+            "node": "choose",
+            "choice": "color"
+          },
+          {
+            "node": "grantKeyword",
+            "duration": "untilEndOfTurn",
+            "target": {
+              "of": "permanent",
+              "controller": "you",
+              "colors": [
+                "W"
+              ],
+              "types": [
+                "Creature"
+              ],
+              "mode": "each"
+            },
+            "keyword": "protection",
+            "from": {
+              "colors": [
+                {
+                  "chosen": "color"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "brotherhood_regalia",
       "oracleId": "d169738e-af0b-4488-a399-3aa1d1933aa1",
       "name": "Brotherhood Regalia",
@@ -1453,6 +1494,61 @@
             "target": {
               "of": "card",
               "ref": "movedByPreviousEffect"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feat_of_resistance",
+      "oracleId": "2038f505-7b03-4c63-bc44-c5139729dd05",
+      "name": "Feat of Resistance",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Put a +1/+1 counter on target creature you control. It gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)",
+      "spell": {
+        "targets": "targetCreatureYouControl",
+        "effects": [
+          {
+            "node": "addCounters",
+            "kind": "p1p1",
+            "count": 1,
+            "target": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ],
+              "mode": "target"
+            }
+          },
+          {
+            "node": "choose",
+            "choice": "color"
+          },
+          {
+            "node": "grantKeyword",
+            "duration": "untilEndOfTurn",
+            "target": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ],
+              "mode": "target"
+            },
+            "keyword": "protection",
+            "from": {
+              "colors": [
+                {
+                  "chosen": "color"
+                }
+              ]
             }
           }
         ]

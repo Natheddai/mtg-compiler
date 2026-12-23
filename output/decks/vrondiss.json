@@ -43,9 +43,7 @@
     {
       "name": "Brainstone",
       "count": 1,
-      "status": "residue",
-      "blocker": "{2}, {T}, Sacrifice this artifact: Draw three cards, then put two cards from your hand on top of your library in any order.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Carnelian Orb of Dragonkind",
@@ -667,6 +665,57 @@
           }
         ]
       }
+    },
+    {
+      "id": "brainstone",
+      "oracleId": "ffac1923-99d0-48e6-b1e7-168e5c324a80",
+      "name": "Brainstone",
+      "manaCost": "{1}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "{2}, {T}, Sacrifice this artifact: Draw three cards, then put two cards from your hand on top of your library in any order.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            },
+            {
+              "cost": "tap"
+            },
+            {
+              "cost": "sacrifice",
+              "selector": {
+                "self": true
+              }
+            }
+          ],
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 3
+            },
+            {
+              "node": "moveZone",
+              "count": 2,
+              "destination": "libraryTop",
+              "target": {
+                "of": "card",
+                "zone": "hand",
+                "mode": "chosen",
+                "controller": "you"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "carnelian_orb_of_dragonkind",
