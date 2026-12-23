@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.52",
-  "dsl": "0.35",
+  "engine": "0.3.53",
+  "dsl": "0.36",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -87,9 +87,7 @@
     {
       "name": "Kitsune Dawnblade",
       "count": 1,
-      "status": "residue",
-      "blocker": "When this creature enters, you may tap target creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Konda's Hatamoto",
@@ -178,9 +176,7 @@
     {
       "name": "Imperial Subduer",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a Samurai or Warrior you control attacks alone, tap target creature you don't control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Sky-Blessed Samurai",
@@ -258,9 +254,7 @@
     {
       "name": "Selfless Samurai",
       "count": 1,
-      "status": "residue",
-      "blocker": "Sacrifice this creature: Another target creature you control gains indestructible until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Swiftfoot Boots",
@@ -289,9 +283,7 @@
     {
       "name": "Hero's Blade",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a legendary creature you control enters, you may attach this Equipment to it.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Nagao, Bound by Honor",
@@ -397,9 +389,7 @@
     {
       "name": "Path to Exile",
       "count": 1,
-      "status": "residue",
-      "blocker": "Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Summon: Yojimbo",
@@ -716,6 +706,54 @@
       ]
     },
     {
+      "id": "kitsune_dawnblade",
+      "oracleId": "cd954a2a-5799-4c65-af8a-47adb1ce5e91",
+      "name": "Kitsune Dawnblade",
+      "manaCost": "{4}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Fox",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 3,
+      "text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nWhen this creature enters, you may tap target creature.",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "tap",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "konda_s_hatamoto",
       "oracleId": "6c076776-f497-4abf-ab06-f551768cffae",
       "name": "Konda's Hatamoto",
@@ -999,6 +1037,55 @@
           "kind": "keyword",
           "keyword": "bushido",
           "n": 1
+        }
+      ]
+    },
+    {
+      "id": "imperial_subduer",
+      "oracleId": "bedf1dd5-b133-455b-bc3d-c7b1f469d91f",
+      "name": "Imperial Subduer",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 2,
+      "text": "Whenever a Samurai or Warrior you control attacks alone, tap target creature you don't control.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "anySubtypes": [
+                "Samurai",
+                "Warrior"
+              ]
+            },
+            "alone": true
+          },
+          "effects": [
+            {
+              "node": "tap",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "controller": "opponent"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1541,6 +1628,80 @@
       ]
     },
     {
+      "id": "selfless_samurai",
+      "oracleId": "20c9fb06-3941-456f-ba02-4fbde9deb1e2",
+      "name": "Selfless Samurai",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Fox",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "Whenever a Samurai or Warrior you control attacks alone, it gains lifelink until end of turn.\nSacrifice this creature: Another target creature you control gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "anySubtypes": [
+                "Samurai",
+                "Warrior"
+              ]
+            },
+            "alone": true
+          },
+          "effects": [
+            {
+              "node": "grantKeyword",
+              "keyword": "lifelink",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "sacrifice",
+              "selector": {
+                "self": true
+              }
+            }
+          ],
+          "effects": [
+            {
+              "node": "grantKeyword",
+              "keyword": "indestructible",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "controller": "you",
+                "other": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "swiftfoot_boots",
       "oracleId": "c8b143ad-43ec-4e0d-a440-e348daa31391",
       "name": "Swiftfoot Boots",
@@ -1629,6 +1790,71 @@
                 "of": "permanent",
                 "ref": "triggerObject"
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hero_s_blade",
+      "oracleId": "e6bcd25d-39b6-4619-8a27-9f3d87f4a17b",
+      "name": "Hero's Blade",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +3/+2.\nWhenever a legendary creature you control enters, you may attach this Equipment to it.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 3,
+          "toughness": 2
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "supertypes": [
+                "Legendary"
+              ],
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "self": true
+              },
+              "to": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              },
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}"
             }
           ]
         }
@@ -2062,6 +2288,51 @@
           ]
         }
       ]
+    },
+    {
+      "id": "path_to_exile",
+      "oracleId": "d683d985-9888-4d21-8b5f-69e69ce4a03b",
+      "name": "Path to Exile",
+      "manaCost": "{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "spell": {
+        "targets": "targetCreature",
+        "effects": [
+          {
+            "node": "moveZone",
+            "destination": "exile",
+            "target": {
+              "mode": "target",
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          {
+            "node": "search",
+            "filter": {
+              "of": "card",
+              "types": [
+                "Land"
+              ],
+              "supertypes": [
+                "Basic"
+              ]
+            },
+            "shuffle": "after",
+            "destination": "battlefieldTapped",
+            "library": "targetController",
+            "optional": true
+          }
+        ]
+      }
     },
     {
       "id": "swords_to_plowshares",

@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 112,
+  "cardsNotFullySupported": 102,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -30,29 +30,6 @@
     },
     {
       "cardsBlocked": [
-        "Banishing Slash",
-        "Cadric, Soul Kindler",
-        "Orcrist, Goblin-cleaver",
-        "The Eternal Wanderer",
-        "The Lonely Mountain",
-        "The Wandering Emperor"
-      ],
-      "cardsUnblocked": [
-        "The Lonely Mountain"
-      ],
-      "id": "token-activated-or-spell",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "createToken",
-            "target": "<player or its controller>"
-          }
-        ]
-      },
-      "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
-    },
-    {
-      "cardsBlocked": [
         "Dawn's Truce",
         "Flawless Maneuver",
         "Leonardo, Sewer Samurai",
@@ -75,26 +52,6 @@
     },
     {
       "cardsBlocked": [
-        "Abandoned Air Temple",
-        "Crucible of the Spirit Dragon",
-        "Feat of Resistance",
-        "Sensei Golden-Tail"
-      ],
-      "cardsUnblocked": [
-        "Abandoned Air Temple"
-      ],
-      "id": "counters-targets",
-      "proposedNodeShape": {
-        "node": "addCounters",
-        "target": {
-          "controller": "you",
-          "mode": "each|target"
-        }
-      },
-      "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
-    },
-    {
-      "cardsBlocked": [
         "Balin, Loremaster",
         "Brainstone",
         "Dawn of Hope",
@@ -109,33 +66,6 @@
         "node": "scry|discard|putOnTop"
       },
       "title": "scry, discard, and putting cards back"
-    },
-    {
-      "cardsBlocked": [
-        "Selfless Samurai"
-      ],
-      "cardsUnblocked": [
-        "Selfless Samurai"
-      ],
-      "id": "activated-target-filters",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "grantKeyword",
-            "target": {
-              "controller": "you",
-              "mode": "target",
-              "of": "permanent",
-              "other": true,
-              "types": [
-                "Creature"
-              ]
-            }
-          }
-        ],
-        "kind": "activated"
-      },
-      "title": "an activated effect on a target outside v06.activatedTargets (another target creature you control)"
     },
     {
       "cardsBlocked": [
@@ -158,7 +88,6 @@
         "Auron, Venerated Guardian",
         "Balin, Loremaster",
         "Banner of Kinship",
-        "Chain Reaction",
         "Crucible of the Spirit Dragon",
         "Dragonhawk, Fate's Tempest",
         "Esper Sentinel",
@@ -249,34 +178,6 @@
     },
     {
       "cardsBlocked": [
-        "Ancestral Katana",
-        "Balin, Loremaster",
-        "Buster Sword",
-        "Cadric, Soul Kindler",
-        "Dawn of Hope",
-        "Depala, Pilot Exemplar",
-        "Dwarven Vigilantes",
-        "Dáin's Company",
-        "Gathering Stone",
-        "Hammer of Nazahn",
-        "Herald's Horn",
-        "Hero's Blade",
-        "Path to Exile",
-        "Sigarda's Aid",
-        "Taurean Mauler"
-      ],
-      "cardsUnblocked": [],
-      "id": "may-and-if-you-do",
-      "proposedNodeShape": {
-        "effect": {
-          "optional": true,
-          "then": []
-        }
-      },
-      "title": "optional effects ('you may', 'if you do') and optional costs"
-    },
-    {
-      "cardsBlocked": [
         "Banner of Kinship",
         "Bruenor Battlehammer",
         "Cathedral of Serra",
@@ -307,34 +208,28 @@
     },
     {
       "cardsBlocked": [
-        "Auron, Venerated Guardian",
-        "Bifur, Melodic Rider",
+        "Ancestral Katana",
+        "Balin, Loremaster",
+        "Buster Sword",
+        "Cadric, Soul Kindler",
+        "Dawn of Hope",
+        "Depala, Pilot Exemplar",
         "Dwarven Vigilantes",
-        "Hammers of Moradin",
-        "Imperial Subduer",
-        "Kitsune Dawnblade",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho",
-        "Ori, Plate Stacker",
-        "Ossification",
-        "Summon: Yojimbo",
-        "Sword of Fire and Ice",
-        "Sword of Hours"
+        "Dáin's Company",
+        "Gathering Stone",
+        "Herald's Horn",
+        "Sigarda's Aid",
+        "Taurean Mauler"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-targets",
+      "id": "may-and-if-you-do",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "<effect>",
-            "target": {
-              "mode": "target"
-            }
-          }
-        ],
-        "kind": "triggered"
+        "effect": {
+          "optional": true,
+          "then": []
+        }
       },
-      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
+      "title": "optional effects ('you may', 'if you do') and optional costs"
     },
     {
       "cardsBlocked": [
@@ -387,35 +282,6 @@
     },
     {
       "cardsBlocked": [
-        "Ancestral Katana",
-        "Balin, Loremaster",
-        "Dragonhawk, Fate's Tempest",
-        "Dáin Ironfoot",
-        "Hammer of Nazahn",
-        "Hero's Blade",
-        "Imperial Subduer",
-        "Koll, the Forgemaster",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho",
-        "Sigarda's Aid"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-watcher-filters",
-      "proposedNodeShape": {
-        "trigger": {
-          "source": {
-            "any": [
-              "<selector>"
-            ],
-            "state": [],
-            "stats": []
-          }
-        }
-      },
-      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
-    },
-    {
-      "cardsBlocked": [
         "Bruenor Battlehammer",
         "Buster Sword",
         "Crown of Gondor",
@@ -435,6 +301,34 @@
         "static": "modifyCost"
       },
       "title": "cost reductions, taxes and alternative equip costs"
+    },
+    {
+      "cardsBlocked": [
+        "Auron, Venerated Guardian",
+        "Bifur, Melodic Rider",
+        "Dwarven Vigilantes",
+        "Hammers of Moradin",
+        "Michiko Konda, Truth Seeker",
+        "Oathkeeper, Takeno's Daisho",
+        "Ori, Plate Stacker",
+        "Ossification",
+        "Summon: Yojimbo",
+        "Sword of Hours"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-targets",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "<effect>",
+            "target": {
+              "mode": "target"
+            }
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
     },
     {
       "cardsBlocked": [
@@ -505,32 +399,6 @@
     },
     {
       "cardsBlocked": [
-        "Banishing Slash",
-        "Buster Sword",
-        "Explore",
-        "Feat of Resistance",
-        "Path to Exile",
-        "Rishkar's Expertise",
-        "Sword of Fire and Ice",
-        "The Eternal Wanderer",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "multi-effect",
-      "proposedNodeShape": {
-        "abilityKinds": {
-          "spell": {
-            "implementedEffects": 2
-          },
-          "triggered": {
-            "implementedEffects": 2
-          }
-        }
-      },
-      "title": "two or more effects in one spell or trigger"
-    },
-    {
-      "cardsBlocked": [
         "All That Glitters",
         "Banner of Kinship",
         "Bruenor Battlehammer",
@@ -550,6 +418,32 @@
         "static": "modifyPT"
       },
       "title": "statics scaled by a count"
+    },
+    {
+      "cardsBlocked": [
+        "Ancestral Katana",
+        "Balin, Loremaster",
+        "Dragonhawk, Fate's Tempest",
+        "Dáin Ironfoot",
+        "Koll, the Forgemaster",
+        "Michiko Konda, Truth Seeker",
+        "Oathkeeper, Takeno's Daisho",
+        "Sigarda's Aid"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-watcher-filters",
+      "proposedNodeShape": {
+        "trigger": {
+          "source": {
+            "any": [
+              "<selector>"
+            ],
+            "state": [],
+            "stats": []
+          }
+        }
+      },
+      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
     },
     {
       "cardsBlocked": [
@@ -587,6 +481,30 @@
         "sides": 20
       },
       "title": "die rolls and result tables"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash",
+        "Buster Sword",
+        "Explore",
+        "Feat of Resistance",
+        "Rishkar's Expertise",
+        "The Eternal Wanderer",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "multi-effect",
+      "proposedNodeShape": {
+        "abilityKinds": {
+          "spell": {
+            "implementedEffects": 2
+          },
+          "triggered": {
+            "implementedEffects": 2
+          }
+        }
+      },
+      "title": "two or more effects in one spell or trigger"
     },
     {
       "cardsBlocked": [
@@ -754,23 +672,23 @@
     },
     {
       "cardsBlocked": [
-        "Ancestral Katana",
-        "Dáin Ironfoot",
-        "Hammer of Nazahn",
-        "Hero's Blade",
-        "Sigarda's Aid"
+        "Banishing Slash",
+        "Cadric, Soul Kindler",
+        "Orcrist, Goblin-cleaver",
+        "The Eternal Wanderer",
+        "The Wandering Emperor"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-attach",
+      "id": "token-activated-or-spell",
       "proposedNodeShape": {
         "effects": [
           {
-            "node": "attach"
+            "node": "createToken",
+            "target": "<player or its controller>"
           }
-        ],
-        "kind": "triggered"
+        ]
       },
-      "title": "attach as a triggered effect"
+      "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
     },
     {
       "cardsBlocked": [
@@ -786,23 +704,6 @@
         "static": "grantAbility"
       },
       "title": "granting a quoted ability"
-    },
-    {
-      "cardsBlocked": [
-        "Magda, Brazen Outlaw",
-        "Path to Exile",
-        "Vexing Puzzlebox",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "search-library",
-      "proposedNodeShape": {
-        "destination": "hand|battlefield|libraryTop",
-        "filter": "<selector>",
-        "node": "searchLibrary",
-        "shuffle": true
-      },
-      "title": "search a library"
     },
     {
       "cardsBlocked": [
@@ -856,21 +757,20 @@
     },
     {
       "cardsBlocked": [
-        "Chain Reaction",
-        "Klauth's Will",
-        "Magmaquake"
+        "Crucible of the Spirit Dragon",
+        "Feat of Resistance",
+        "Sensei Golden-Tail"
       ],
       "cardsUnblocked": [],
-      "id": "damage-targets",
+      "id": "counters-targets",
       "proposedNodeShape": {
-        "node": "damage",
+        "node": "addCounters",
         "target": {
-          "mode": "each|target",
-          "state": [],
-          "stats": []
+          "controller": "you",
+          "mode": "each|target"
         }
       },
-      "title": "damage to filtered targets or groups"
+      "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
     },
     {
       "cardsBlocked": [
@@ -920,17 +820,54 @@
     },
     {
       "cardsBlocked": [
-        "Hammers of Moradin",
-        "Imperial Subduer",
-        "Kitsune Dawnblade"
+        "Magda, Brazen Outlaw",
+        "Vexing Puzzlebox",
+        "Winds of Abandon"
       ],
       "cardsUnblocked": [],
-      "id": "tap-untap",
+      "id": "search-library",
       "proposedNodeShape": {
-        "node": "tap|untap",
-        "target": "<selector>"
+        "destination": "hand|battlefield|libraryTop",
+        "filter": "<selector>",
+        "node": "searchLibrary",
+        "shuffle": true
       },
-      "title": "tap or untap as an effect (tap target creature, untap all creatures you control)"
+      "title": "search a library"
+    },
+    {
+      "cardsBlocked": [
+        "Ancestral Katana",
+        "Dáin Ironfoot",
+        "Sigarda's Aid"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-attach",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "attach"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "attach as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
+        "Klauth's Will",
+        "Magmaquake"
+      ],
+      "cardsUnblocked": [],
+      "id": "damage-targets",
+      "proposedNodeShape": {
+        "node": "damage",
+        "target": {
+          "mode": "each|target",
+          "state": [],
+          "stats": []
+        }
+      },
+      "title": "damage to filtered targets or groups"
     },
     {
       "cardsBlocked": [
@@ -1168,6 +1105,18 @@
     },
     {
       "cardsBlocked": [
+        "Hammers of Moradin"
+      ],
+      "cardsUnblocked": [],
+      "id": "tap-untap",
+      "proposedNodeShape": {
+        "node": "tap|untap",
+        "target": "<selector>"
+      },
+      "title": "tap or untap as an effect (tap target creature, untap all creatures you control)"
+    },
+    {
+      "cardsBlocked": [
         "Esper Sentinel"
       ],
       "cardsUnblocked": [],
@@ -1184,7 +1133,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.52",
+  "engineVersion": "0.3.53",
   "groups": [
     {
       "capabilities": [
@@ -2181,19 +2130,6 @@
     },
     {
       "capabilities": [
-        "may-and-if-you-do",
-        "multi-effect",
-        "search-library"
-      ],
-      "cards": [
-        "Path to Exile"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle."
-    },
-    {
-      "capabilities": [
         "saga",
         "variable-amounts"
       ],
@@ -2261,17 +2197,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "no more than one creature can attack ~ each combat."
-    },
-    {
-      "capabilities": [
-        "token-activated-or-spell"
-      ],
-      "cards": [
-        "The Lonely Mountain"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "no residue: compiler unsupported (Slot)"
     },
     {
       "capabilities": [
@@ -2468,17 +2393,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "sacrifice it at the beginning of the next end step."
-    },
-    {
-      "capabilities": [
-        "activated-target-filters"
-      ],
-      "cards": [
-        "Selfless Samurai"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "sacrifice ~: another target creature you control gains indestructible until end of turn."
     },
     {
       "capabilities": [
@@ -2852,18 +2766,6 @@
     },
     {
       "capabilities": [
-        "tap-untap",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Kitsune Dawnblade"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, you may tap target creature."
-    },
-    {
-      "capabilities": [
         "zone-return"
       ],
       "cards": [
@@ -2884,32 +2786,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever a dragon you control enters, put a gold counter on ~."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
-        "trigger-attach",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Hero's Blade"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a legendary creature you control enters, you may attach ~ to it."
-    },
-    {
-      "capabilities": [
-        "tap-untap",
-        "trigger-targets",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Imperial Subduer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a samurai or warrior you control attacks alone, tap target creature you don't control."
     },
     {
       "capabilities": [
@@ -3046,18 +2922,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost."
-    },
-    {
-      "capabilities": [
-        "multi-effect",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Sword of Fire and Ice"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature deals combat damage to a player, ~ deals N damage to any target and you draw a card."
     },
     {
       "capabilities": [
@@ -3302,19 +3166,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever ~ or another dwarf you control enters, you may discard your hand."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
-        "trigger-attach",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Hammer of Nazahn"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ or another equipment you control enters, you may attach that equipment to target creature you control."
     },
     {
       "capabilities": [
@@ -3598,17 +3449,6 @@
         "counters-targets"
       ],
       "cards": [
-        "Abandoned Air Temple"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}: put a +N/+N counter on each creature you control."
-    },
-    {
-      "capabilities": [
-        "counters-targets"
-      ],
-      "cards": [
         "Crucible of the Spirit Dragon"
       ],
       "class": "engine-gap",
@@ -3777,18 +3617,6 @@
     },
     {
       "capabilities": [
-        "damage-targets",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Chain Reaction"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "~ deals x damage to each creature, where x is the number of creatures on the battlefield."
-    },
-    {
-      "capabilities": [
         "choose-on-entry",
         "entry-other",
         "variable-amounts"
@@ -3863,11 +3691,6 @@
   "oneEngineGapAway": [
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Abandoned Air Temple",
-      "gap": "counters-targets"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Brainstone",
       "gap": "scry-draw-discard"
     },
@@ -3888,18 +3711,8 @@
     },
     {
       "alsoNeedsCompilerWork": false,
-      "card": "Selfless Samurai",
-      "gap": "activated-target-filters"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
       "card": "Shadowspear",
       "gap": "activated-other-effects"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "The Lonely Mountain",
-      "gap": "token-activated-or-spell"
     }
   ]
 }

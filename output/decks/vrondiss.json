@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.52",
-  "dsl": "0.35",
+  "engine": "0.3.53",
+  "dsl": "0.36",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -55,9 +55,7 @@
     {
       "name": "Chain Reaction",
       "count": 1,
-      "status": "residue",
-      "blocker": "~ deals X damage to each creature, where X is the number of creatures on the battlefield.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Chaos Dragon",
@@ -722,6 +720,43 @@
           ]
         }
       ]
+    },
+    {
+      "id": "chain_reaction",
+      "oracleId": "086b2564-9114-4ba2-94fd-b490f98f38a7",
+      "name": "Chain Reaction",
+      "manaCost": "{2}{R}{R}",
+      "types": [
+        "Sorcery"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "Chain Reaction deals X damage to each creature, where X is the number of creatures on the battlefield.",
+      "spell": {
+        "targets": "none",
+        "effects": [
+          {
+            "node": "damage",
+            "amount": {
+              "kind": "count",
+              "of": {
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            "target": {
+              "of": "permanent",
+              "mode": "each",
+              "types": [
+                "Creature"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "id": "cinder_glade",

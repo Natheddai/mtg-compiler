@@ -1200,9 +1200,6 @@
    "may-and-if-you-do",
    "scry-draw-discard"
   ],
-  "no residue: compiler unsupported (Slot)": [
-   "token-activated-or-spell"
-  ],
   "+N: exile up to one target artifact or creature.": [
    "destroy-nonCreature",
    "planeswalker"
@@ -1513,11 +1510,6 @@
    "multi-effect",
    "spell-continuous"
   ],
-  "its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.": [
-   "may-and-if-you-do",
-   "multi-effect",
-   "search-library"
-  ],
   "iv — create x treasure tokens, where x is the number of opponents who control a creature with power N or greater.": [
    "saga",
    "variable-amounts"
@@ -1603,9 +1595,6 @@
   "sacrifice it at the beginning of the next end step.": [
    "rules-effects",
    "zone-return"
-  ],
-  "sacrifice ~: another target creature you control gains indestructible until end of turn.": [
-   "activated-target-filters"
   ],
   "smash relics — destroy up to x target artifacts and/or enchantments.": [
    "destroy-nonCreature",
@@ -1721,26 +1710,12 @@
   "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control.": [
    "choose-on-entry"
   ],
-  "when ~ enters, you may tap target creature.": [
-   "tap-untap",
-   "trigger-targets"
-  ],
   "when ~ is put into a graveyard from the battlefield, exile equipped creature.": [
    "zone-return"
   ],
   "whenever a dragon you control enters, put a gold counter on ~.": [
    "trigger-counters",
    "trigger-events"
-  ],
-  "whenever a legendary creature you control enters, you may attach ~ to it.": [
-   "may-and-if-you-do",
-   "trigger-attach",
-   "trigger-watcher-filters"
-  ],
-  "whenever a samurai or warrior you control attacks alone, tap target creature you don't control.": [
-   "tap-untap",
-   "trigger-targets",
-   "trigger-watcher-filters"
   ],
   "whenever a samurai or warrior you control attacks alone, you may pay {M}.": [
    "may-and-if-you-do",
@@ -1789,10 +1764,6 @@
    "cost-modifiers",
    "may-and-if-you-do",
    "multi-effect"
-  ],
-  "whenever equipped creature deals combat damage to a player, ~ deals N damage to any target and you draw a card.": [
-   "multi-effect",
-   "trigger-targets"
   ],
   "whenever equipped creature deals combat damage, put N charge counters on ~.": [
    "trigger-counters"
@@ -1872,11 +1843,6 @@
   "whenever ~ or another dwarf you control enters, you may discard your hand.": [
    "may-and-if-you-do",
    "scry-draw-discard",
-   "trigger-watcher-filters"
-  ],
-  "whenever ~ or another equipment you control enters, you may attach that equipment to target creature you control.": [
-   "may-and-if-you-do",
-   "trigger-attach",
    "trigger-watcher-filters"
   ],
   "white creatures you control gain protection from the chosen color until end of turn.": [
@@ -1962,9 +1928,6 @@
   "{M}, {T}: proliferate.": [
    "activated-other-effects"
   ],
-  "{M}, {T}: put a +N/+N counter on each creature you control.": [
-   "counters-targets"
-  ],
   "{M}, {T}: put a storage counter on ~.": [
    "counters-targets"
   ],
@@ -2013,10 +1976,6 @@
    "equip-restricted"
   ],
   "~ deals x damage to each creature without flying and each planeswalker.": [
-   "damage-targets",
-   "variable-amounts"
-  ],
-  "~ deals x damage to each creature, where x is the number of creatures on the battlefield.": [
    "damage-targets",
    "variable-amounts"
   ],
