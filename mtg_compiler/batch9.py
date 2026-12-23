@@ -31,6 +31,7 @@ def _refused(construct: str, why: str) -> Refused:
 _ATTACH_IT = re.compile(r"(?P<may>you may )?attach (?:~|this equipment) to it", re.I)
 _ATTACH_THAT = re.compile(r"(?P<may>you may )?attach that equipment to target creature you control", re.I)
 _TAP = re.compile(r"(?P<may>you may )?tap target creature(?P<theirs> you don't control)?", re.I)
+_TAP_SENTENCE = re.compile(r"(?:When|Whenever) [^,]+, (?:you may )?tap target creature(?: you don't control)?\.$", re.I)
 _PING_DRAW = re.compile(r"(?:~|this equipment) deals (?P<n>\d+) damage to any target and you draw a card", re.I)
 
 
@@ -72,6 +73,24 @@ def _optional(effect: dict, m: re.Match) -> dict:
     return dict(effect, optional=True) if m.group("may") else effect
 
 
+def read(sentence: str, man: dict, dsl: str) -> tuple[str, dict] | None:
+    """A sentence an older reader would refuse first: a triggered chosen-target tap (the missing-construct detector for
+    "tap target") and X damage to each creature (P054's amount refusal) -> (pattern id, fragment), or None."""
+    if not dsl_at_least(dsl, SINCE):
+        return None
+    from . import batch2, batch6
+    s = sentence.strip()
+    if _X_EACH.fullmatch(s):
+        built = spell(s, man, dsl)
+        return (batch6.SPELL_ID, built) if isinstance(built, dict) else None
+    if not _TAP_SENTENCE.match(s):
+        return None
+    built = batch2.build_trigger(s, man, dsl)
+    if isinstance(built, dict) and [e.get("node") for e in built.get("effects", [])] == ["tap"]:
+        return batch6.TRIGGER_ID, {"ability": built}
+    return None
+
+
 # ------------------------------------------------------------------------------------------------- activated bodies
 _INDESTRUCTIBLE = re.compile(r"another target creature you control gains indestructible until end of turn", re.I)
 _COUNTERS_EACH = re.compile(r"put a \+1/\+1 counter on each creature you control", re.I)
@@ -109,7 +128,7 @@ def spell(text: str, man: dict, dsl: str) -> dict | Refused | None:
     s = text.strip()
     m = _X_EACH.fullmatch(s)
     if m:
-        spec = batch5._amount_kind(man, "count", dsl, "spell")
+        spec = batch5._amount_kind(man, "count", dsl, "effect")
         sel = None if spec is None else amounts._count_selector(m.group("np"), spec, man, dsl, plural=True)
         if sel is None or isinstance(sel, Refused):
             return sel

@@ -18,8 +18,10 @@ Standing rules, triage, published decks and pre-push: archive block "2026-12-17,
 
 ## This slice touches <!-- budget 1200 -->
 C8b (ruling `rulings/COMPILER-2026-12-23-c8b-repin-0.3.53.md`), **IN PROGRESS** on branch `claude/project-thread-vzgggo`.
-Done: section 1 vendoring (manifest, sums, schema v0.36, checker 0.3.53, version bump, test stamps `"0.35"`->`"0.36"`); `test_contract` + `test_engine_checkcard` pass.
-Not done: outputs not regenerated; remaining test failures; sections 2-3; report; PR.
+Done: section 1 vendoring; section 2: all ten deck cards compile, pass the compiler oracle (0.3.53 changes ported to
+`oracle_v06.py`) and the relayed checker (`batch9.py`, `tests/test_batch9.py`).
+Not done: outputs not regenerated (so `tools/prepush.sh` was skipped); whole suite not re-run (earlier run had stale-output
+and `test_ablation_*` failures); lord and Keymaster Rogue / Storm Sculptor counts; section 3; report; PR.
 The sections above and below still describe C8a's merged state until the slice finishes.
 
 ## Open items <!-- budget 5000 -->
@@ -40,6 +42,6 @@ The sections above and below still describe C8a's merged state until the slice f
 - **O-32 — Engine asks of batch 7** (report 2026-12-19-batch7, ordered by precon then all cards): cycling, evoke, morph, flashback, convoke, prowess, crew, regenerate, surveil, exalted, `untap`/`counter` in spell effect lists, `pump`/`grantKeyword` with a chosen target in a trigger (92 cards now compiler-unsupported), target words land and "artifact or enchantment", modes, Auras, multi-face layouts (split 123, modal_dfc 98, prepare 67, flip 19). The reviewer relays.
 
 ## Next <!-- budget 1500 -->
-1. `python -m pytest` (about 10 min): first full run had many `test_ablation_*` failures and stale-output failures. Check the blanket stamp edit in `tests/` first (some may mean DSL 0.35 on purpose).
-2. Section 2: new module (suggest `batch9.py`, gate 0.36; do not change the 0.35 gates), hooked like batch 8 (`batch6.trigger_effects`). Unread sentences today, one per card, match the ruling's table; The Lonely Mountain already compiles (check the checker verdict); Selfless Samurai's gap is only the activated line.
-3. Count lords and Keymaster Rogue / Storm Sculptor, regenerate `output/v06/`, report, PR; then section 3 if it fits.
+1. `python -m pytest` (about 10 min); check the blanket stamp edit in `tests/` first for stamp-related failures.
+2. Count lords and Keymaster Rogue / Storm Sculptor, regenerate `output/v06/`, check the pass bar, report, PR.
+3. Section 3 if it fits (batch 9 reads the deck wording only; widen its regexes, and refuse the named cases).

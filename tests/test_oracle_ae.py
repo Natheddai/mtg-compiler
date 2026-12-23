@@ -271,9 +271,9 @@ def test_the_attach_table_is_read_from_the_manifest():
 
 
 def test_a_target_named_field_is_still_checked():
-    # unchanged: damage names its chosen target `target`
+    # damage names its chosen target `target` (targetArtifact: not a damage target, and not a 0.3.53 qualified creature)
     ok = _attach_to("targetCreatureYouControl")
     dmg = {"id": "d", "oracleId": "o-d", "name": "D", "types": ["Creature"], "power": 1, "toughness": 1,
            "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}],
-                          "effects": [{"node": "damage", "amount": 1, "target": sel("target", "targetCreatureYouControl")}]}]}
+                          "effects": [{"node": "damage", "amount": 1, "target": sel("target", "targetArtifact")}]}]}
     assert verdict(ok) == (True, None) and verdict(dmg) == (False, "Constraint")
