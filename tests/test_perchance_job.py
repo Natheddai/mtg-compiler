@@ -247,7 +247,7 @@ def test_a_mana_cost_amount_in_the_doc_matches_the_manifests_mana_pattern():
 
 
 def _hypothetical(costs):
-    return {"schemaVersion": "0.38", "cards": [{
+    return {"schemaVersion": "0.39", "cards": [{
         "id": "cost_probe", "oracleId": "cost-probe-001", "name": "Cost Probe", "types": ["Creature"],
         "subtypes": ["Dwarf"], "power": 1, "toughness": 1,
         "abilities": [{"kind": "activated", "costs": costs,
