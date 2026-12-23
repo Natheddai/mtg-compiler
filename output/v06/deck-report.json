@@ -1951,7 +1951,7 @@
           {
             "card": "fili_the_pathfinder",
             "outcome": "pass",
-            "reason": "smoke scenario completed; state valid; enduring story ok; statics ok (1 created); buddy: a grizzly (legendary); live ok; watcher trigger(s) not driven (no probe creature matches their source)"
+            "reason": "smoke scenario completed; state valid; enduring story ok; statics ok (1 created); buddy: a grizzly (legendary); live ok; watcher trigger(s) driven by the card's own entry"
           },
           {
             "card": "fili_the_pathfinder::token::0",

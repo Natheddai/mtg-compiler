@@ -1838,11 +1838,19 @@
           "trigger": {
             "on": "entersBattlefield",
             "source": {
-              "of": "permanent",
-              "controller": "you",
-              "token": false,
-              "subtypes": [
-                "Dwarf"
+              "anyOf": [
+                {
+                  "self": true
+                },
+                {
+                  "of": "permanent",
+                  "controller": "you",
+                  "token": false,
+                  "subtypes": [
+                    "Dwarf"
+                  ],
+                  "other": true
+                }
               ]
             }
           },
