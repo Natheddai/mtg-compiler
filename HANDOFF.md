@@ -17,11 +17,13 @@ Decks (basics excluded): **Dain 52/79, Frodo 59/76, Slow Samurai 46/73, Vrondiss
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-f36eli` (from `claude/project-thread-9y3f3c` d801ef8). No PR yet.
-Done: section 1 vendoring; oracle port; test failures fixed (c8cfd46). Full suite: 4 fail, all stale saved outputs (golden_v06, publish_decks, corpus_line, blocker_triage). Section 2: Explore, Sigarda's Aid, Iron Hills Blacksmith (`batch11.py` + `test_batch11.py`, add each card to `CARDS`; checker needs dotnet installed).
+C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-rsiu93` (from `claude/project-thread-f36eli` 4e73e69). No PR yet.
+Done: section 1; Explore, Sigarda's Aid, Iron Hills Blacksmith, Thorin, Fíli, Dáin (`batch11.py`, `test_batch11.py` `CARDS`; checker needs dotnet). Full suite last run before card 1: 4 stale saved outputs fail.
 Left:
-1. Section 2: Thorin Oakenshield, Koll, Magda, Bifur, Fíli, Dáin. Renderers in `roundtrip_v06.py` exist for enduringStory, castAsThoughFlash, extraTrigger; check the wording per card.
-2. Section 3, then regenerate saved outputs once, then PR.
+1. Koll: group static works; dies trigger unread (try trigger source `attachedBy` + `token: false`, `moveZone` to hand on `triggerObject`; manifest `zoneReturns.diedCard`).
+2. Magda: cost sacrifice `count: 5`, search `anyOf`.
+3. Bifur: `extraTrigger` works; "enters or attacks ... +1/+1 counter on target creature" refused by `batch2._target_any` (see manifest `triggerListTarget`).
+4. Section 3, saved outputs once, PR.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; no card is checker-unsupported (`corpus-line.md`). Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
