@@ -1,6 +1,6 @@
 """The vendored engine card checker (R-5): `tools/engine-checkcard/`, a framework-dependent
 `dotnet publish` of the engine's own `src/MtgEngine.Tests` (SOURCE.txt), copied unchanged from
-`Natheddai/mtg-reviewer` `relay/engine-checkcard-0.3.54/`. Run it, never read or change it (CLAUDE.md).
+`Natheddai/mtg-reviewer` `relay/engine-checkcard-0.3.55/`. Run it, never read or change it (CLAUDE.md).
 
 This file only pins the vendored bytes against the engine's own SHA256SUMS (its own words: "SHA256SUMS
 is the engine's own"). Running the checker needs the .NET 10 runtime; `mtg_compiler.engine_checkcard`
@@ -66,8 +66,8 @@ def test_sha256sums_covers_every_file_except_its_own_metadata():
 
 def test_source_names_the_engine_commit_and_pin():
     source = (CHECKER_DIR / "SOURCE.txt").read_text(encoding="utf-8")
-    assert "engine-checkcard-0.3.54" in source
-    assert "6a955d2" in source  # the engine commit this re-pin names (merge of engine PR 30)
+    assert "engine-checkcard-0.3.55" in source
+    assert "5e743f6" in source  # the engine commit this re-pin names (merge of engine PR 31)
 
 
 def test_checker_runs_and_exits_cleanly_on_an_empty_card_list():

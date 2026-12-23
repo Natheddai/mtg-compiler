@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.54",
-  "dsl": "0.37",
+  "engine": "0.3.55",
+  "dsl": "0.38",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -38,7 +38,8 @@
     "0.34",
     "0.35",
     "0.36",
-    "0.37"
+    "0.37",
+    "0.38"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -110,13 +111,15 @@
     "menace",
     "reach",
     "shroud",
+    "storied",
     "trample",
     "vigilance",
     "ward"
   ],
   "keywordsSince": {
     "cant_be_blocked": "0.25",
-    "shroud": "0.25"
+    "shroud": "0.25",
+    "storied": "0.38"
   },
   "costs": [
     "mana",
@@ -1545,13 +1548,74 @@
         "types"
       ],
       "requiredOneOf": [
+        "anyTypes",
         "subtypes",
         "types"
       ],
       "nodes": [
+        "extraTrigger",
         "grantAbility",
         "grantKeyword",
         "modifyPT"
+      ],
+      "fieldsSince": {
+        "anyTypes": "0.38",
+        "attachedBy": "0.38",
+        "token": "0.38"
+      }
+    },
+    "selfOrAnother": {
+      "since": "0.38",
+      "events": [
+        "entersBattlefield"
+      ],
+      "fields": [
+        "controller",
+        "notSubtypes",
+        "notTypes",
+        "of",
+        "other",
+        "subtypes",
+        "supertypes",
+        "token",
+        "types"
+      ]
+    },
+    "ruleStaticPlayers": {
+      "since": "0.38",
+      "players": {
+        "cantCast": [
+          "eachPlayer"
+        ],
+        "castAsThoughFlash": [
+          "you"
+        ]
+      },
+      "durations": {
+        "castAsThoughFlash": [
+          "whileSourceRemains"
+        ]
+      },
+      "without": {
+        "castAsThoughFlash": [
+          "affected",
+          "while",
+          "zone"
+        ],
+        "extraTrigger": [
+          "zone"
+        ]
+      },
+      "spellsOf": "spell"
+    },
+    "ruleStaticWhile": {
+      "since": "0.38",
+      "nodes": [
+        "attackCost",
+        "extraTrigger"
+      ],
+      "conditions": [
+        "enduringStory"
       ]
     },
     "playerAffected": {
@@ -1759,6 +1823,7 @@
             "menace",
             "reach",
             "shroud",
+            "storied",
             "trample",
             "vigilance",
             "ward"
@@ -1772,7 +1837,8 @@
           "since": "0.27",
           "valuesSince": {
             "cant_be_blocked": "0.25",
-            "shroud": "0.25"
+            "shroud": "0.25",
+            "storied": "0.38"
           }
         },
         "anyOf": {
@@ -1783,6 +1849,7 @@
             "conditionObject",
             "target",
             "triggerSource",
+            "search",
             "spellSpent",
             "damageRecipient"
           ],
@@ -1794,6 +1861,7 @@
           "since": "0.26",
           "positionsSince": {
             "damageRecipient": "0.30",
+            "search": "0.38",
             "spellSpent": "0.27"
           }
         },
@@ -2435,6 +2503,7 @@
             "target",
             "search",
             "costAffected",
+            "staticAffected",
             "attachedBy",
             "anyOfMember",
             "triggerSource",
@@ -2446,6 +2515,7 @@
             "anyOfMember": "0.26",
             "attachedBy": "0.26",
             "spellSpent": "0.27",
+            "staticAffected": "0.38",
             "triggerSource": "0.26"
           }
         },
@@ -2456,14 +2526,18 @@
           "positions": [
             "conditionObject",
             "target",
-            "triggerSource"
+            "triggerSource",
+            "staticAffected"
           ],
           "sub": {
             "position": [
               "attachedBy"
             ]
           },
-          "since": "0.26"
+          "since": "0.26",
+          "positionsSince": {
+            "staticAffected": "0.38"
+          }
         },
         "attackedThisTurn": {
           "type": "bool",
@@ -2578,6 +2652,7 @@
             "menace",
             "reach",
             "shroud",
+            "storied",
             "trample",
             "vigilance",
             "ward"
@@ -2590,7 +2665,8 @@
           "since": "0.25",
           "valuesSince": {
             "cant_be_blocked": "0.25",
-            "shroud": "0.25"
+            "shroud": "0.25",
+            "storied": "0.38"
           }
         },
         "mode": {
@@ -2645,6 +2721,7 @@
             "menace",
             "reach",
             "shroud",
+            "storied",
             "trample",
             "vigilance",
             "ward"
@@ -2658,7 +2735,8 @@
           "since": "0.27",
           "valuesSince": {
             "cant_be_blocked": "0.25",
-            "shroud": "0.25"
+            "shroud": "0.25",
+            "storied": "0.38"
           }
         },
         "notSubtypes": {
@@ -3031,12 +3109,14 @@
           "positions": [
             "triggerSource",
             "effectCount",
+            "staticAffected",
             "entryAffected"
           ],
           "sub": null,
           "since": "0.9",
           "positionsSince": {
-            "entryAffected": "0.27"
+            "entryAffected": "0.27",
+            "staticAffected": "0.38"
           }
         },
         "types": {
@@ -3650,6 +3730,13 @@
               "required": true,
               "position": "costObject",
               "nonEmpty": false
+            },
+            "count": {
+              "type": "int",
+              "required": false,
+              "min": 1,
+              "nonEmpty": false,
+              "since": "0.38"
             }
           },
           "objectScope": [
@@ -3846,6 +3933,14 @@
           "supported": true,
           "since": "0.25"
         },
+        "enduringStory": {
+          "params": {},
+          "positions": [
+            "while"
+          ],
+          "supported": true,
+          "since": "0.38"
+        },
         "is": {
           "params": {
             "selector": {
@@ -3984,6 +4079,7 @@
           }
         },
         "effects": [
+          "additionalLand",
           "untap",
           "discard",
           "scry",
@@ -4032,6 +4128,7 @@
         "costsImplemented": [],
         "implementedCosts": 0,
         "effectsSince": {
+          "additionalLand": "0.38",
           "cantCast": "0.28",
           "discard": "0.32",
           "scry": "0.34",
@@ -4580,6 +4677,7 @@
               "protection",
               "reach",
               "shroud",
+              "storied",
               "trample",
               "vigilance",
               "ward"
@@ -4589,7 +4687,8 @@
               "landwalk": "0.25",
               "protection": "0.25",
               "cant_be_blocked": "0.25",
-              "shroud": "0.25"
+              "shroud": "0.25",
+              "storied": "0.38"
             }
           },
           "from": {
@@ -4674,9 +4773,11 @@
             "values": [
               "attackCost",
               "cantCast",
+              "castAsThoughFlash",
               "changeColors",
               "changeTypes",
               "definePT",
+              "extraTrigger",
               "grantAbility",
               "grantKeyword",
               "modifyPT",
@@ -4699,24 +4800,39 @@
               "modifyPT",
               "attackCost",
               "cantCast",
-              "noMaximumHandSize"
+              "noMaximumHandSize",
+              "castAsThoughFlash",
+              "extraTrigger"
             ],
             "nonEmpty": false,
             "valuesSince": {
               "grantAbility": "0.25",
               "attackCost": "0.28",
               "cantCast": "0.28",
-              "noMaximumHandSize": "0.28"
+              "noMaximumHandSize": "0.28",
+              "castAsThoughFlash": "0.38",
+              "extraTrigger": "0.38"
             }
           },
           "players": {
             "type": "enum",
             "required": false,
             "values": [
-              "eachPlayer"
+              "eachPlayer",
+              "you"
             ],
             "nonEmpty": false,
-            "since": "0.28"
+            "since": "0.28",
+            "valuesSince": {
+              "you": "0.38"
+            }
+          },
+          "spells": {
+            "type": "selector",
+            "required": false,
+            "position": "spellSpent",
+            "nonEmpty": false,
+            "since": "0.38"
           },
           "moreThan": {
             "type": "int",
@@ -5206,6 +5322,7 @@
                   "menace",
                   "reach",
                   "shroud",
+                  "storied",
                   "trample",
                   "vigilance",
                   "ward"
@@ -5213,7 +5330,8 @@
                 "nonEmpty": false,
                 "valuesSince": {
                   "cant_be_blocked": "0.25",
-                  "shroud": "0.25"
+                  "shroud": "0.25",
+                  "storied": "0.38"
                 }
               },
               "duration": {
@@ -5523,6 +5641,7 @@
                   "menace",
                   "reach",
                   "shroud",
+                  "storied",
                   "trample",
                   "vigilance",
                   "ward"
@@ -5530,7 +5649,8 @@
                 "nonEmpty": false,
                 "valuesSince": {
                   "cant_be_blocked": "0.25",
-                  "shroud": "0.25"
+                  "shroud": "0.25",
+                  "storied": "0.38"
                 }
               },
               "types": {
@@ -5943,6 +6063,7 @@
               "menace",
               "reach",
               "shroud",
+              "storied",
               "trample",
               "vigilance",
               "ward"
@@ -5950,7 +6071,8 @@
             "nonEmpty": false,
             "valuesSince": {
               "cant_be_blocked": "0.25",
-              "shroud": "0.25"
+              "shroud": "0.25",
+              "storied": "0.38"
             }
           },
           "name": {
@@ -5963,6 +6085,7 @@
             "type": "int",
             "required": true,
             "nonEmpty": false,
+            "creatureOnlySince": "0.38",
             "requiredUnless": "predefined"
           },
           "predefined": {
@@ -5996,6 +6119,7 @@
             "type": "int",
             "required": true,
             "nonEmpty": false,
+            "creatureOnlySince": "0.38",
             "requiredUnless": "predefined"
           },
           "types": {
@@ -6014,7 +6138,10 @@
             ],
             "nonEmpty": true,
             "implLen": 1,
-            "requiredUnless": "predefined"
+            "requiredUnless": "predefined",
+            "implementedSince": {
+              "Artifact": "0.38"
+            }
           },
           "optional": {
             "type": "bool",
@@ -7386,6 +7513,94 @@
         },
         "since": "0.34"
       },
+      "additionalLand": {
+        "slots": {
+          "count": {
+            "type": "int",
+            "required": true,
+            "min": 1,
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          }
+        },
+        "since": "0.38"
+      },
       "enterTapped": {
         "slots": {
           "optional": {
@@ -8253,6 +8468,7 @@
               "menace",
               "reach",
               "shroud",
+              "storied",
               "trample",
               "vigilance",
               "ward"
@@ -8261,7 +8477,8 @@
             "requiredUnless": "keywords",
             "valuesSince": {
               "cant_be_blocked": "0.25",
-              "shroud": "0.25"
+              "shroud": "0.25",
+              "storied": "0.38"
             }
           },
           "keywords": {
@@ -8284,6 +8501,7 @@
               "menace",
               "reach",
               "shroud",
+              "storied",
               "trample",
               "vigilance",
               "ward"
@@ -8292,7 +8510,8 @@
             "since": "0.14",
             "valuesSince": {
               "cant_be_blocked": "0.25",
-              "shroud": "0.25"
+              "shroud": "0.25",
+              "storied": "0.38"
             }
           },
           "target": {
@@ -8510,6 +8729,7 @@
               "menace",
               "reach",
               "shroud",
+              "storied",
               "trample",
               "vigilance",
               "ward"
@@ -8517,7 +8737,8 @@
             "nonEmpty": true,
             "valuesSince": {
               "cant_be_blocked": "0.25",
-              "shroud": "0.25"
+              "shroud": "0.25",
+              "storied": "0.38"
             }
           },
           "target": {
@@ -9037,6 +9258,22 @@
           "moreThan",
           "players"
         ],
+        "anyOf": false
+      },
+      "castAsThoughFlash": {
+        "allowed": [
+          "players",
+          "spells"
+        ],
+        "required": [
+          "players",
+          "spells"
+        ],
+        "anyOf": false
+      },
+      "extraTrigger": {
+        "allowed": [],
+        "required": [],
         "anyOf": false
       },
       "noMaximumHandSize": {
@@ -11177,6 +11414,7 @@
           "pump.targetPermanent",
           "rollDice.you",
           "untap.group",
+          "additionalLand.you",
           "search.targetController"
         ],
         "triggered": [
@@ -11215,6 +11453,7 @@
       },
       "shapesSince": {
         "addCounters.target": "0.36",
+        "additionalLand.you": "0.38",
         "createToken.targetController": "0.32",
         "createToken.you": "0.32",
         "damage.target": "0.36",
@@ -11256,7 +11495,8 @@
           "pump.targetCreatureYouControl",
           "rollDice.you",
           "scry.you",
-          "untap.group"
+          "untap.group",
+          "additionalLand.you"
         ]
       },
       "singlesSince": "0.35",
@@ -11423,6 +11663,7 @@
           "types"
         ],
         "max": 1,
+        "countOnlyCost": true,
         "notWithEffects": [
           "addMana",
           "addManaIdentity"
@@ -11467,6 +11708,20 @@
         ],
         "shapes": [
           "moveZone.targetCreatureYouControl"
+        ]
+      },
+      "diedCard": {
+        "since": "0.38",
+        "kind": "triggered",
+        "event": "dies",
+        "sourceOf": "permanent",
+        "node": "moveZone",
+        "target": {
+          "of": "permanent",
+          "ref": "triggerObject"
+        },
+        "destinations": [
+          "hand"
         ]
       },
       "triggerSourceAnyOf": {

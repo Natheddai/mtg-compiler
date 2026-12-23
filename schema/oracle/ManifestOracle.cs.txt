@@ -327,7 +327,16 @@ public sealed class ManifestOracle
         Body(a, kind);
         if (kind == "activated") ZrActivated(a); // 0.3.49 (manifest v06.zoneReturns)
         if (kind == "triggered") Delayed(a);
+        if (kind == "keyword") ProtectionFrom(a);
         if (kind == "keyword" && depth == 0) Expand(a);
+    }
+
+    /// <summary>Review f4da175 F2: a protection keyword (its own or granted by a static) names `from`, with exactly one of colors/quality.</summary>
+    private void ProtectionFrom(JsonElement a)
+    {
+        if (Str(a, "keyword") != "protection") return;
+        if (!Prop(a, "from", out var from)) Bad("Slot");
+        else if (from.ValueKind == JsonValueKind.Object && Prop(from, "colors", out _) == Prop(from, "quality", out _)) Bad("Parameter");
     }
 
     /// <summary>0.3.31 (manifest `prevention`): a replacement body is the loader's own shape and passes through, except what the
@@ -459,6 +468,19 @@ public sealed class ManifestOracle
         // 0.3.45 (manifest v06.staticAmountNodes): an amount object in power/toughness only on these nodes.
         if (V.TryGetProperty("staticAmountNodes", out var san) && !Has(san.GetProperty("nodes"), node))
             foreach (var pf in new[] { "power", "toughness" }) if (Prop(a, pf, out var pv) && pv.ValueKind == JsonValueKind.Object) Bad("Unimplemented");
+        // E8a row 2 (manifest v06.ruleStaticWhile): these nodes' `while` is one of the listed conditions, from `since`.
+        if (V.TryGetProperty("ruleStaticWhile", out var rsw) && Has(rsw.GetProperty("nodes"), node) && Prop(a, "while", out var rsc)
+            && !(InVersion(rsw) && Str(rsc, "condition") is string rcc && Has(rsw.GetProperty("conditions"), rcc))) Bad("Unimplemented");
+        // E8a row 7 (manifest v06.ruleStaticPlayers): the players of a rule static, its durations, the common fields it does not take.
+        if (V.TryGetProperty("ruleStaticPlayers", out var rsp) && InVersion(rsp))
+        {
+            if (Prop(rsp.GetProperty("players"), node, out var rpl) && Str(a, "players") is string rpv && !Has(rpl, rpv)) Bad("Unimplemented");
+            if (Prop(rsp.GetProperty("players"), node, out _) && Prop(a, "spells", out var rsv) && rsv.ValueKind == JsonValueKind.Object && Str(rsv, "of") != Str(rsp, "spellsOf")) Bad("Unimplemented");
+            if (Prop(rsp.GetProperty("durations"), node, out var rdl) && Str(a, "duration") is string rdv && !Has(rdl, rdv)) Bad("Unimplemented");
+            if (Prop(rsp.GetProperty("without"), node, out var rwl) && rwl.EnumerateArray().Any(f => Prop(a, f.GetString()!, out _))) Bad("Unimplemented");
+        }
+        if (node == "grantKeyword" && Str(a, "keyword") == "ward" && !Prop(a, "cost", out _)) Bad("Slot"); // 0.3.36: a granted ward names its cost
+        if (node == "grantKeyword") ProtectionFrom(a);
         var allowed = rule.GetProperty("allowed"); var required = rule.GetProperty("required");
         foreach (var f in V.GetProperty("abilityKinds").GetProperty("static").GetProperty("fields").EnumerateObject().Select(p => p.Name))
         {
@@ -501,15 +523,19 @@ public sealed class ManifestOracle
         foreach (var s in specs.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
         {
             if (!InVersion(s.Value)) continue;
+            // E8a row 9 (creatureOnlySince): neither needed nor allowed when the sibling `types` has no Creature
+            bool noncreature = Prop(s.Value, "creatureOnlySince", out var cos) && int.Parse(cos.GetString()!.Split('.')[1]) <= minor
+                && Prop(obj, "types", out var tys) && tys.ValueKind == JsonValueKind.Array && !tys.EnumerateArray().Any(t => t.ValueKind == JsonValueKind.String && t.GetString() == "Creature");
             if (!obj.TryGetProperty(s.Name, out var v))
             {
                 // 0.3.11 (schema 0.12): "requiredUnless": a required field is excused when the named sibling is present (and in version).
                 // 0.3.38: the value may list several siblings with '|' (addMana color: couldProduce|combinations).
                 bool excused = Prop(s.Value, "requiredUnless", out var ru) && ru.GetString()!.Split('|')
                     .Any(u => obj.TryGetProperty(u, out _) && specs.TryGetProperty(u, out var us) && InVersion(us));
-                if (Flag(s.Value, "required") && !excused) Bad("Structure");
+                if (Flag(s.Value, "required") && !excused && !noncreature) Bad("Structure");
                 continue;
             }
+            if (noncreature) Bad("Unimplemented");
             Value(s.Name, s.Value, v, kind, condPos, obj);
         }
     }
@@ -580,7 +606,8 @@ public sealed class ManifestOracle
                         if (e.ValueKind != JsonValueKind.String) { Bad("Structure"); all = false; continue; }
                         if (set != null && (!set.Contains(Str(spec, "valuesFrom") == "subtypes" ? NormSub(e.GetString()!) : e.GetString()!)
                             || (Prop(spec, "valuesSince", out var svs) && Prop(svs, e.GetString()!, out var svv) && int.Parse(svv.GetString()!.Split('.')[1]) > minor))) Bad("Vocabulary"); // 0.3.37
-                        else if (impl.ValueKind == JsonValueKind.Array && !Has(impl, e.GetString()!)) Bad("Unimplemented");
+                        else if (impl.ValueKind == JsonValueKind.Array && !Has(impl, e.GetString()!)
+                            && !(Prop(spec, "implementedSince", out var lis) && Prop(lis, e.GetString()!, out var liv) && int.Parse(liv.GetString()!.Split('.')[1]) <= minor)) Bad("Unimplemented"); // E8a row 9
                     }
                     if (all && Flag(spec, "nonEmpty") && len == 0) Bad("Parameter");
                     if (all && Prop(spec, "implLen", out var il) && len > 0 && len != il.GetInt32()) Bad("Unimplemented");
@@ -594,6 +621,12 @@ public sealed class ManifestOracle
                 {
                     string pos = Str(spec, "position")!;
                     // 0.3.49 (manifest v06.zoneReturns): "this creature or a commander you control", and a zone return's target, ride whole.
+                    // E8a row 2 (manifest v06.selfOrAnother): exactly {self: true} and a watcher source with other: true, on the listed events alone.
+                    if (pos == "triggerSource" && V.TryGetProperty("selfOrAnother", out var soa) && InVersion(soa) && Has(soa.GetProperty("events"), Str(owner, "on") ?? "") && !Prop(owner, "orOn", out _)
+                        && v.ValueKind == JsonValueKind.Object && v.EnumerateObject().Count() == 1 && Prop(v, "anyOf", out var som) && som.ValueKind == JsonValueKind.Array && som.GetArrayLength() == 2
+                        && som.EnumerateArray().Count(m => m.ValueKind == JsonValueKind.Object && m.EnumerateObject().Count() == 1 && Flag(m, "self")) == 1
+                        && som.EnumerateArray().Any(m => m.ValueKind == JsonValueKind.Object && Str(m, "of") == "permanent" && Flag(m, "other") && m.EnumerateObject().All(x => Has(soa.GetProperty("fields"), x.Name))))
+                    { Selector(som.EnumerateArray().First(m => Flag(m, "other")), pos, out _); break; }
                     if (pos == "triggerSource" && ZrOn(out var zrs) && ZrSelfOrCommander(v, zrs)) break;
                     if (pos == "target" && kind != null && Str(owner, "node") == "moveZone" && ZrOn(out var zrt) && ZrTargetKind(v, kind, owner, zrt) is string zk)
                     { lastWord = zk == "word" ? ZrWord(v, zrt) : null; break; }
@@ -649,7 +682,7 @@ public sealed class ManifestOracle
                     // you control": of and mode as given, only `fields`, at least one of `requiredOneOf` non-empty; no word.
                     if (ok && w == null && pos == "staticAffected" && V.TryGetProperty("filteredAffected", out var fa) && InVersion(fa) && Str(owner, "static") is string fst
                         && Has(fa.GetProperty("nodes"), fst) && Str(v, "of") == Str(fa, "of") && Str(v, "mode") == Str(fa, "mode")
-                        && v.EnumerateObject().All(x => Has(fa.GetProperty("fields"), x.Name))
+                        && v.EnumerateObject().All(x => Has(fa.GetProperty("fields"), x.Name) || Prop(fa, "fieldsSince", out var faf) && Prop(faf, x.Name, out var fav) && int.Parse(fav.GetString()!.Split('.')[1]) <= minor)
                         && fa.GetProperty("requiredOneOf").EnumerateArray().Any(r => Prop(v, r.GetString()!, out var rv) && rv.ValueKind == JsonValueKind.Array && rv.GetArrayLength() > 0)) break;
                     // 0.3.46 (manifest v06.playerOrPlaneswalker): a dealsDamage recipient "a player or planeswalker", exactly that selector.
                     if (ok && w == null && pos == "damageRecipient" && V.TryGetProperty("playerOrPlaneswalker", out var pp) && InVersion(pp)
@@ -671,6 +704,7 @@ public sealed class ManifestOracle
             case "abilities": // 0.3.27 (manifest type "abilities"): a token's own abilities, judged as a card's
                 if (v.ValueKind != JsonValueKind.Array) { Bad("Structure"); break; }
                 { var keep = lastWord; foreach (var ab in v.EnumerateArray()) Ability(ab, 0); lastWord = keep; }
+                Constraints("card", owner); // E8a row 9: the token loads like a card, so a card's constraints hold for it (equip needs the Equipment subtype)
                 break;
             case "ability": // 0.3.37 (C1; manifest field type "ability", 0.3.36 grantAbility): a granted ability, activated or triggered, judged as a card's
                 if (v.ValueKind != JsonValueKind.Object) { Bad("Structure"); break; }
@@ -999,6 +1033,9 @@ public sealed class ManifestOracle
                 if (isList || Has(tl.GetProperty("singleNodes"), node)) hasTarget = true;
             }
             if (kind == "spell" && isList && node == "search" && InVersionMinor("triggerListTarget")) lastWord = Str(e, "library"); // 0.3.53 (effectLists.searchTargets)
+            // Review f4da175 F2: a search looks for cards (filter `of: card`) and says once where they go (destination or destinations).
+            if (node == "search" && (Prop(e, "filter", out var sfl) && Str(sfl, "of") is string sfo && sfo != "card"
+                || Prop(e, "destination", out _) == Prop(e, "destinations", out _))) Bad("Unimplemented");
             if (node == "search" && Str(e, "library") == "targetController" && bad.Count == before
                 && !(isList && index > 0 && spellTargets != null && Prop(el, "searchTargets", out var srt) && Has(srt, spellTargets))) Bad("Unimplemented");
             index++;
@@ -1319,6 +1356,7 @@ public sealed class ManifestOracle
         var sfg = zr.GetProperty("selfFromGraveyard");
         if (kind == Str(sfg, "kind") && Canon(t) == Canon(sfg.GetProperty("target"))) return "self";
         if (kind == "spell" && ZrWord(t, zr) is string w && (w == ZrAfterWord(zr) || w == ZrMovedWord(zr))) return "word";
+        if (Prop(zr, "diedCard", out var dc) && InVersion(dc) && kind == Str(dc, "kind") && Canon(t) == Canon(dc.GetProperty("target"))) return "diedCard"; // E8a row 4
         var eu = zr.GetProperty("exileUntil");
         if (kind == Str(eu, "kind") && Prop(effect, "until", out _) && ZrOfModeFields(t, eu.GetProperty("target"))) return "exileUntil";
         return null;
@@ -1345,6 +1383,13 @@ public sealed class ManifestOracle
             if (Str(owner, "zone") != Str(sfg, "zone") || dest == null || !Has(sfg.GetProperty("destinations"), dest)) return No();
             if (until != null || delay != null || under != null || flags) return No();
             return true;
+        }
+        if (w == "diedCard")
+        {
+            var dc = zr.GetProperty("diedCard");
+            return !isList && Prop(owner, "trigger", out var tr) && Str(tr, "on") == Str(dc, "event") && !Prop(tr, "orOn", out _) && !Prop(tr, "oneOrMore", out _)
+                && Prop(tr, "source", out var ts) && Str(ts, "of") == Str(dc, "sourceOf") && dest != null && Has(dc.GetProperty("destinations"), dest)
+                && e.EnumerateObject().All(x => x.Name is "node" or "destination" or "target") || No();
         }
         if (w == "exileUntil")
         {
@@ -1378,6 +1423,8 @@ public sealed class ManifestOracle
         var sc = zr.GetProperty("sacrificeChosen");
         if (costs.Any(c => Str(c, "cost") == "sacrifice" && Prop(c, "selector", out var sl) && ZrSacrificeChosen(sl, zr))
             && effs.Any(e => Str(e, "node") is string n && Has(sc.GetProperty("notWithEffects"), n))) Bad("Unimplemented");
+        if (Prop(sc, "countOnlyCost", out _) && costs.Any(c => Str(c, "cost") == "sacrifice" && Prop(c, "count", out var ct) // E8a row 5
+                && (!(Prop(c, "selector", out var csl) && ZrSacrificeChosen(csl, zr)) || (ct.TryGetInt32(out int ctn) && ctn > 1 && costs.Count > 1)))) Bad("Unimplemented");
         var sfg = zr.GetProperty("selfFromGraveyard");
         if (Str(a, "zone") != Str(sfg, "zone")) return;
         bool SelfSel(JsonElement c) => Prop(c, "selector", out var sl) && Canon(sl) == "{\"self\":true}";
