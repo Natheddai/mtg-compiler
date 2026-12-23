@@ -332,8 +332,10 @@ def parse_spell(text: str, man: dict, dsl: str) -> dict | Refused | None:
     """The sentences of a spell -> {"spell": {...}}, a `Refused`, or None when any word is unread."""
     if not dsl_at_least(dsl, SINCE):
         return None
-    from . import batch9
-    new = batch9.spell(text, man, dsl)
+    from . import batch9, batch12
+    new = batch12.spell(text, man, dsl)
+    if new is None:
+        new = batch9.spell(text, man, dsl)
     if new is not None:
         return new
     st = State("spell")
@@ -659,7 +661,10 @@ def trigger_effects(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | R
         return None
     ctx = dict(ctx)
     from . import batch8, batch9
-    from . import batch11
+    from . import batch11, batch12
+    looked = batch12.trigger_effect(body, ctx, man, dsl)
+    if looked is not None:
+        return looked
     new = batch11.trigger_effect(body, ctx, man, dsl)
     if new is None:
         new = batch9.trigger_effect(body, ctx, man, dsl)

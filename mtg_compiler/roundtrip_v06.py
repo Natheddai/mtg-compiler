@@ -339,6 +339,10 @@ EFFECTS = {
     "gainLife": lambda e: f"{render_selector(e['target'])} gains {render_amount(e['amount'])} life",
     "loseLife": lambda e: f"{render_selector(e['target'])} loses {render_amount(e['amount'])} life",
     "counter": lambda e: f"counter {render_selector(e['target'])}",
+    "lookTop": lambda e: f"look at the top {_cnt(e.get('count', 1), 'card')} of your library, you may take up to "  # 0.39
+                         f"{e['take']['upTo']} {render_selector(e['take']['filter'])} into your hand, the rest: {e.get('rest')}",
+    "pay": lambda e: f"pay {e.get('mana')}",                                                 # 0.39
+    "choose": lambda e: f"choose a {'creature type' if e.get('choice') == 'creatureType' else e.get('choice')}",  # 0.39
     "addMana": lambda e: _render_add_mana(e),
     "createToken": lambda e: _render_create_token(e),
     "addCounters": lambda e: f"put {render_amount(e['count'])} {'+1/+1' if e.get('kind') == 'p1p1' else e.get('kind')} "
@@ -512,6 +516,7 @@ _TRIGGERS = {"attacks": "attacks", "dealsDamage": "deals damage", "dies": "dies"
              "upkeep": "upkeep", "firstMainPhase": "first main phase",
              "blocks": "blocks", "becomesBlocked": "becomes blocked", "isDealtDamage": "is dealt damage",
              "rollsDice": "rolls one or more dice",   # since 0.23 (engine 0.3.30): once per roll instruction
+             "gainsLife": "gains life",               # 0.39
              "becomesTapped": "becomes tapped", "becomesTarget": "becomes the target of a spell or ability",
              "castSpell": "is cast"}                  # since 0.26 (engine 0.3.37)
 

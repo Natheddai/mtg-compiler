@@ -348,6 +348,10 @@ def parse_head(head: str, man: dict, dsl: str) -> tuple[dict, dict] | Refused | 
     both = batch8.two_enters_head(head, man, dsl)
     if both is not None:
         return both
+    if head == "Whenever you gain life":                  # 0.39 (C8e): `gainsLife`
+        since = man["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["on"]["valuesSince"]["gainsLife"]
+        if dsl_at_least(dsl, since):
+            return {"on": "gainsLife", "source": {"controller": "you", "of": "any"}}, {"self": False, "it": None}
     m = _UPKEEP.fullmatch(head)
     if m:
         source = {"controller": "you", "of": "any"} if m.group("whose") == "your" else {"of": "any"}

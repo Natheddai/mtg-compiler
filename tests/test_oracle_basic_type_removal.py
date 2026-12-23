@@ -23,7 +23,7 @@ def _doc(subtype: str) -> dict:
                "removeSubtypes": [subtype]}
     card = {"id": "probe", "oracleId": "probe", "name": "Probe", "manaCost": "{1}",
             "types": ["Enchantment"], "colorIdentity": [], "abilities": [ability]}
-    return {"schemaVersion": "0.38", "cards": [card]}
+    return {"schemaVersion": "0.39", "cards": [card]}
 
 
 def _verdict(manifest: dict, subtype: str):
