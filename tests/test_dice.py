@@ -204,7 +204,7 @@ ABLATIONS = [
     ("activated rollDice: effectsImplemented", _roll("activated"), "dice_roll",
      lambda m: m["v06"]["abilityKinds"]["activated"]["effectsImplemented"].remove("rollDice")),
     ("activated rollDice: effectsImplementedSince", _roll("activated"), "dice_roll",
-     lambda m: m["v06"]["abilityKinds"]["activated"].setdefault("effectsImplementedSince", {}).update(rollDice="0.39")),
+     lambda m: m["v06"]["abilityKinds"]["activated"].setdefault("effectsImplementedSince", {}).update(rollDice="0.40")),
     ("activated rollDice: activatedTargets", _roll("activated"), "dice_roll",
      lambda m: m["v06"]["activatedTargets"]["rollDice"].remove("you")),
     ("triggered rollDice: effectsImplemented", _roll("triggered"), "dice_roll",
@@ -216,13 +216,13 @@ ABLATIONS = [
     ("rollsDice: trigger.on values", _trigger("Whenever you roll one or more dice, you gain 1 life."), "dice_trigger",
      lambda m: _on(m)["values"].remove("rollsDice")),
     ("rollsDice: trigger.on valuesSince", _trigger("Whenever you roll one or more dice, you gain 1 life."),
-     "dice_trigger", lambda m: _on(m).setdefault("valuesSince", {}).update(rollsDice="0.39")),
+     "dice_trigger", lambda m: _on(m).setdefault("valuesSince", {}).update(rollsDice="0.40")),
     ("rollsDice: triggerSource each", _trigger("Whenever a player rolls one or more dice, you gain 1 life."),
      "dice_trigger", lambda m: m["v06"]["selector"]["shorthands"]["triggerSource"].pop("each")),
     ("damage to itself: triggerShapes", _self_damage, "trigger_watcher_effect",
      lambda m: m["v06"]["triggerShapes"]["damage"].remove("self")),
     ("damage to itself: triggerShapesSince", _self_damage, "trigger_watcher_effect",
-     lambda m: m["v06"]["triggerShapesSince"].update({"damage.self": "0.39"})),
+     lambda m: m["v06"]["triggerShapesSince"].update({"damage.self": "0.40"})),
 ]
 
 
