@@ -14,7 +14,7 @@ from mtg_compiler.version import ENGINE_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.37.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.38.json").read_text(encoding="utf-8"))
 
 
 def _doc(subtype: str) -> dict:

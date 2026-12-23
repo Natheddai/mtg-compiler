@@ -4,8 +4,8 @@
 Replaced each slice, not appended. Finished items move to `reports/` (this repo's report history is its CHANGELOG).
 
 ## Version and head <!-- budget 600 -->
-- Engine pin `0.3.54` (`capabilities-0.3.54.json`); DSL stamp `0.37`, schema `schema/card-dsl.v0.37.json` (C6). One compile path.
-- Checker: `tools/engine-checkcard/` (0.3.54 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS`: none.
+- Engine pin `0.3.55` (`capabilities-0.3.55.json`); DSL stamp `0.38`, schema `schema/card-dsl.v0.38.json` (C6). One compile path.
+- Checker: `tools/engine-checkcard/` (0.3.55 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS`: none.
 - Branch protection: ruleset on `main` (PR required, no force-push, no deletion).
 - Full text of older heads: archive block "2026-12-17, from 25ce404 — Version and head".
 
@@ -17,8 +17,13 @@ Decks (basics excluded): **Dain 52/79, Frodo 59/76, Slow Samurai 46/73, Vrondiss
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8c, done: re-pin, the nine deck cards (`mtg_compiler/batch10.py`), outputs regenerated, full suite green; report `reports/2026-12-23-c8c.md`.
-Not done: section 3. Checker-fails to relay ("7c delta +0/+0 not reflected on the source"): Boneclub Berserker, Borderland Behemoth, Earth Servant, Guidelight Synergist, Tempest Djinn.
+C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-ukla36`. No PR yet.
+Done: section 1 vendoring; oracle port; random corpus golden + 2 witnesses; tests' schema path moved to v0.38.
+Full suite was 142 failed; after the path fix `pytest --lf`: 47 failed. Left:
+1. Ablation tests (batch1-5, dice, optional, tokens, amounts, prevention, ...): likely use 0.38 as "not yet"; move to the version after it.
+2. `test_intake_v06` render row for new manifest names; perchance, oracle_e1/e2 to check.
+3. Stale outputs (golden_v06, publish_decks, corpus_line, blocker_triage): regenerate once, after the cards.
+4. Section 2 (nine cards, not started), section 3, then PR.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; no card is checker-unsupported (`corpus-line.md`). Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.

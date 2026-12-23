@@ -27,7 +27,7 @@ from mtg_compiler.normalize import stripped_cost_text  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.37.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.38.json").read_text(encoding="utf-8"))
 PRE_INTRINSIC = {**MANIFEST, "v06": {k: v for k, v in MANIFEST["v06"].items() if k != "intrinsicLandMana"}}
 ORACLE_DOC = json.loads((ROOT / "data" / "oracle" / "corpus-oracle.json").read_text(encoding="utf-8"))
 BY_NAME = {c["name"]: c
