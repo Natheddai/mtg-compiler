@@ -24,7 +24,7 @@ from mtg_compiler.validate import load_schema  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = load_schema(ROOT / "schema" / "card-dsl.v0.38.json")
+SCHEMA = load_schema(ROOT / "schema" / "card-dsl.v0.39.json")
 BATCH_A = ROOT / "tests" / "fixtures" / "intake" / "batch-a"
 ORACLE = [str(ROOT / p) for p in iv.DEFAULT_ORACLE]
 INDEX = iv.load_oracle_index(ORACLE)
@@ -108,7 +108,7 @@ def test_cli_intake_matches_run_intake(tmp_path, capsys):
     out = tmp_path / "cli"
     rc = main(["intake", "--in", str(BATCH_A), "--batch", "t1", "--out", str(out), "--overrides", str(tmp_path / "none"),
                "--reviews", str(tmp_path / "none"), "--capabilities", str(ROOT / f"capabilities-{ENGINE_VERSION}.json"),
-               "--schema", str(ROOT / "schema" / "card-dsl.v0.38.json"), "--oracle", *ORACLE])
+               "--schema", str(ROOT / "schema" / "card-dsl.v0.39.json"), "--oracle", *ORACLE])
     assert rc == 0 and "'accepted': 8" in capsys.readouterr().out
     ref, _ = run(tmp_path / "ref", BATCH_A)
     assert tree_digest(out) == tree_digest(ref)

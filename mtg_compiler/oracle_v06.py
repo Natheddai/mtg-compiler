@@ -2019,7 +2019,8 @@ class ManifestOracle:
         def l_shape(key) -> bool:
             if lshapes is _MISSING or not _has(lshapes, key):
                 return False
-            sv = _prop(lss, key)
+            sv = _prop(lss, f"{kind}:{key}")   # 0.3.56: a per-kind entry wins
+            sv = _prop(lss, key) if sv is _MISSING else sv
             return not (sv is not _MISSING and int(str(sv).split(".")[1]) > self._minor)
 
         true_list = is_list and all(
@@ -2503,7 +2504,9 @@ class ManifestOracle:
                     return
                 t = _prop(e, "target")
                 w = self._list_word(node, t, kind) if t is not _MISSING else None
-                ls_since = _prop(_prop(_get(self.V, "effectLists"), "shapesSince"), f"{node}.{w}")
+                lsince = _prop(_get(self.V, "effectLists"), "shapesSince")
+                ls_since = _prop(lsince, f"{kind}:{node}.{w}")
+                ls_since = _prop(lsince, f"{node}.{w}") if ls_since is _MISSING else ls_since
                 listed = (w is not None and _has(lsh, f"{node}.{w}")
                           and not (ls_since is not _MISSING and int(str(ls_since).split(".")[1]) > self._minor))
                 if w is None or (_str(dr, "rowTargets") == "none" and w.startswith("target")) or not listed:
