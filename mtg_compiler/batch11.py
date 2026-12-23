@@ -164,12 +164,40 @@ def artifact_token(m: re.Match, man: dict, dsl: str) -> list[dict] | None:
              "abilities": abilities, "target": "you"}]
 
 
-def trigger_effect(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | None:
+_WAS_ATTACHED = "it was enchanted or equipped"
+_RETURN_DIED = re.compile(r"return (?:it|that card) to (?P<where>.+)", re.I)
+
+
+def died_attached(cond: str, trigger: dict) -> dict | None:
+    """"Whenever another nontoken creature you control dies, if it was enchanted or equipped, ...": the dead creature's
+    last known state, so it is part of the trigger's source (603.10a). None when the trigger is not such a watcher."""
+    source = trigger.get("source", {})
+    if cond.lower() != _WAS_ATTACHED or trigger.get("on") != "dies" or source.get("of") != "permanent" \
+            or "attachedBy" in source or "ref" in source:
+        return None
+    return dict(trigger, source=dict(source, attachedBy={"anySubtypes": ["Aura", "Equipment"]}))
+
+
+def died_return(m: re.Match, man: dict, dsl: str) -> list[dict] | Refused:
+    spec = man["v06"]["zoneReturns"].get("diedCard")
+    if not spec or not dsl_at_least(dsl, spec.get("since", SINCE)):
+        return Refused("died_card_return", "the pinned manifest cannot return the card of a creature that died")
+    where = {"its owner's hand": "hand"}.get(m.group("where").lower())
+    if where not in spec["destinations"]:
+        return Refused("died_card_destination", "a creature that died returns only to its owner's hand")
+    return [{"node": spec["node"], "destination": where, "target": {"of": "permanent", "ref": "triggerObject"}}]
+
+
+def trigger_effect(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | Refused | None:
     """"Whenever an Equipment you control enters, you may attach it to target creature you control": "it" is the
     entering Equipment. Same shape as batch 9's "attach that Equipment"."""
     token = _ARTIFACT_TOKEN.fullmatch(body.strip().rstrip("."))
     if token and dsl_at_least(dsl, SINCE):
         return artifact_token(token, man, dsl)
+    died = _RETURN_DIED.fullmatch(body.strip().rstrip("."))
+    if died and ctx.get("events") == ["dies"] and ctx.get("self") is False and ctx.get("it") == "triggerObject" \
+            and dsl_at_least(dsl, SINCE):
+        return died_return(died, man, dsl)
     m = _ATTACH_TARGET.fullmatch(body.strip().rstrip("."))
     if not m or ctx.get("it") != "triggerObject" or not dsl_at_least(dsl, SINCE):
         return None

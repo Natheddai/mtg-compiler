@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import deck_report  # noqa: E402
-from mtg_compiler import batch11, events  # noqa: E402
+from mtg_compiler import batch2, batch11, events  # noqa: E402
 from mtg_compiler.engine_checkcard import checker_available  # noqa: E402
 from mtg_compiler.oracle_v06 import ManifestOracle  # noqa: E402
 from mtg_compiler.search import Refused  # noqa: E402
@@ -22,7 +22,7 @@ from mtg_compiler.version import manifest_dsl  # noqa: E402
 DSL = manifest_dsl()
 MAN = events._manifest()
 CARDS = ["Explore", "Sigarda's Aid", "Iron Hills Blacksmith",
-         "Thorin Oakenshield", "Fíli the Pathfinder", "Dáin, Lord of the Iron Hills"]
+         "Thorin Oakenshield", "Fíli the Pathfinder", "Dáin, Lord of the Iron Hills", "Koll, the Forgemaster"]
 
 
 @pytest.fixture(scope="module")
@@ -84,3 +84,27 @@ def test_group_static_refused_when_the_filter_is_too_new():
     man["v06"]["filteredAffected"]["fieldsSince"]["token"] = "0.99"
     got = batch11.read("Creature tokens you control that are enchanted or equipped get +1/+1.", man, DSL)
     assert got[1]["missing_only"]["construct"] == "group_static"
+
+
+_DIED = "Whenever another nontoken creature you control dies, "
+
+
+def test_died_card_returns_to_hand():
+    ab = batch2.build_trigger(_DIED + "if it was enchanted or equipped, return it to its owner's hand.", MAN, DSL)
+    assert ab["trigger"]["source"]["attachedBy"] == {"anySubtypes": ["Aura", "Equipment"]}
+    assert ab["trigger"]["source"]["token"] is False and "interveningIf" not in ab
+    assert ab["effects"] == [{"node": "moveZone", "destination": "hand",
+                              "target": {"of": "permanent", "ref": "triggerObject"}}]
+
+
+@pytest.mark.parametrize("where", ["the battlefield", "your hand"])
+def test_died_card_refused_to_anywhere_but_hand(where):
+    got = batch2.build_trigger(_DIED + f"return it to {where}.", MAN, DSL)
+    assert isinstance(got, Refused) and got.construct == "died_card_destination"
+
+
+def test_died_card_refused_without_the_manifest_key():
+    man = copy.deepcopy(MAN)
+    del man["v06"]["zoneReturns"]["diedCard"]
+    got = batch2.build_trigger(_DIED + "return it to its owner's hand.", man, DSL)
+    assert isinstance(got, Refused) and got.construct == "died_card_return"

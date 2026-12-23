@@ -684,7 +684,13 @@ def build_trigger(sentence: str, man: dict, dsl: str) -> dict | Refused | None:
         trigger, ctx = parsed
         cond = None
         m = re.fullmatch(r"if (?P<c>[^,]+), (?P<body>.+)", rest)
-        if m:
+        attached = None
+        if m and dsl_at_least(dsl, "0.38"):
+            from . import batch11
+            attached = batch11.died_attached(m.group("c"), trigger)
+        if attached is not None:
+            trigger, rest = attached, m.group("body")
+        elif m:
             cond = parse_condition(m.group("c"), man, dsl)
             if cond is None:
                 continue
