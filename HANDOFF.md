@@ -17,16 +17,15 @@ Decks (basics excluded): **Dain 50/79, Frodo 57/76, Slow Samurai 42/73, Vrondiss
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8c in progress (`rulings/COMPILER-2026-12-23-c8c-repin-0.3.54.md`, branch `claude/project-thread-rk50f2`, contains v4zvca; no PR yet).
-Done: sections 1 (vendoring, oracle port, renderers) and 2 (all nine cards compile and pass the checker; `batch10.py`, `tests/test_batch10.py`).
-pytest: 13 failed, 2734 passed, all expected to clear on regeneration (not verified one by one).
-Left:
-- Regenerate: golden and `test_oracle_v06` corpus, perchance vocabulary (`tools/perchance_vocab.py capabilities-0.3.54.json --write`), decks, blocker triage, corpus line, `card-status.tsv`. Then check constraint 21 and permissive-entry tests against `ManifestOracle.cs.txt`.
-- Section 3 (its shapes are mostly read by `batch10.py`: recount, add tests where missing; group keyword loss by a spell or trigger is not built).
-- Section 5 (O-1 line), `tools/prepush.sh`, report, PR.
+C8c (`rulings/COMPILER-2026-12-23-c8c-repin-0.3.54.md`), branch `claude/project-thread-yx2g61` (from rk50f2); **no PR yet**.
+Done: sections 1, 2, 5; outputs regenerated (deck gains Dain 50→52, Frodo 57→59, Samurai 42→46, Vrondiss 49→51; corpus 4068→4112, precon 148→149, own 178→187; 44 new, 0 lost).
+Last `tools/prepush.sh`: 2744 passed, 3 failed; batch-02 paste file fixed since. Left:
+1. `test_removing_any_permissive_entry...`: add witnesses to `tests/fixtures/oracle_v06_witnesses.json` for spell `addCounters` (+ its `spellTriples` targetCreature row) and activated `removeKeyword`.
+2. `test_corpus_exercises_every_cause`: 133 < 143 (redraw); confirm the old corpus still judges the same (I13), lower floor with a comment.
+3. `tools/prepush.sh`, report, PR (section 3 not done; list 5 checker-fails "7c delta +0/+0 not reflected on the source": Boneclub Berserker, Borderland Behemoth, Earth Servant, Guidelight Synergist, Tempest Djinn; Serum Sovereign compiler-unsupported (Slot)).
 
 ## Open items <!-- budget 5000 -->
-- **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; 10 cards are checker-unsupported. Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
+- **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; no card is checker-unsupported (`corpus-line.md`). Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
 - **O-2 — Parked drafts D01a-D05** (X, kicker, protection, fight, tap): stay isolated under C7 until the manifest declares the exact capability. No manifest declares variable amounts, so D01a/D01b stay parked specifically.
 - **O-4 — Untested:** `fetch_oracle.py` on Windows/macOS (stdlib only, Python 3.10+).
 - **O-5 — Faces and modes.** Adventure and transforming double-faced cards (`dfc`) are compiled; modal DFCs, `prepare` (Lorehold Archivist, batch 5) and other layouts stay refused by layout name.
