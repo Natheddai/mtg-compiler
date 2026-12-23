@@ -296,6 +296,7 @@ CONDITIONS = {
     "turn": lambda c: f"it's {c.get('whose')} turn",
     "firstCombatPhase": lambda c: "it's the first combat phase of the turn",                 # 0.28
     "step": lambda c: f"during the {'end of combat' if c.get('step') == 'endOfCombat' else c.get('step')} step",  # 0.28
+    "enduringStory": lambda c: "you have an enduring story",                                # 0.38
     "not": lambda c: f"not ({render_condition(c.get('of', {}))})",
     "all": lambda c: " and ".join(render_condition(x) for x in c.get("of", [])),
     "any": lambda c: " or ".join(render_condition(x) for x in c.get("of", [])),
@@ -333,6 +334,7 @@ EFFECTS = {
     "tap": lambda e: f"tap {render_selector(e['target'])}",                                  # 0.25
     "destroyAll": lambda e: f"destroy all {render_selector(e['target'])}",
     "damage": lambda e: f"~ deals {render_amount(e['amount'])} damage to {render_selector(e['target'])}",
+    "additionalLand": lambda e: f"{render_selector(e['target'])} may play {e.get('count')} additional land(s) this turn",  # 0.38
     "gainLife": lambda e: f"{render_selector(e['target'])} gains {render_amount(e['amount'])} life",
     "loseLife": lambda e: f"{render_selector(e['target'])} loses {render_amount(e['amount'])} life",
     "counter": lambda e: f"counter {render_selector(e['target'])}",
@@ -497,6 +499,9 @@ STATICS = {
     "attackCost": lambda a: f"can't attack {a.get('defender')} unless their controller pays {a.get('cost')} for each",
     "cantCast": lambda a: f"{a.get('players')} can't cast more than {a.get('moreThan')} spell each turn",
     "noMaximumHandSize": lambda a: "has no maximum hand size",
+    # since 0.38 (engine 0.3.55)
+    "castAsThoughFlash": lambda a: f"{a.get('players')} may cast {render_selector(a.get('spells', {}))} as though they had flash",
+    "extraTrigger": lambda a: "has triggered abilities that trigger an additional time",
 }
 
 _DURATION = {"untilEndOfTurn": " until end of turn", "indefinite": "", "whileSourceRemains": "",
@@ -549,7 +554,9 @@ def render_ability(a: dict) -> str:
         node = a.get("static")
         if node not in STATICS:
             raise Unrenderable(f"static node {node!r}")
-        text = f"{render_selector(a['affected'])} {STATICS[node](a)}{_DURATION.get(a.get('duration'), '')}"
+        text = STATICS[node](a) + _DURATION.get(a.get('duration'), '')
+        if "affected" in a:                                          # rule statics have none
+            text = f"{render_selector(a['affected'])} {text}"
         if "while" in a:
             text += f" {render_condition(a['while'])}" if a.get("duration") == "asLongAs" else f" while {render_condition(a['while'])}"
         return text

@@ -62,11 +62,11 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.54.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.55.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
-**Keywords** (`keywords`, lower case, `_` for spaces): `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `trample`, `vigilance`, `ward`.
+**Keywords** (`keywords`, lower case, `_` for spaces): `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `storied`, `trample`, `vigilance`, `ward`.
 **Subtypes**: the creature/land types from the card's type line, spelled as printed.
 
 ### Target words
@@ -141,20 +141,20 @@ Damage `source` (0.26):
 - `copyPermanent`: `except` (optional): object; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `plusCounters` (optional): object; `target`: a target word (see Target words)
 - `copySpell`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `newTargets` (optional): one of `choose`, `same`; `optional` (optional): bool; `target`: a target word (see Target words)
 - `counter`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
-- `createToken`: `abilities` (optional): abilities; `colors` (optional): list of `B`, `G`, `R`, `U`, `W`; `count` (optional): whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `keywords` (optional): list of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `trample`, `vigilance`, `ward`; `name`: string; `optional` (optional): bool; `power`: whole number; `predefined` (optional): one of `Treasure`; `subtypes` (optional): list of card subtypes; `tapped` (optional): bool; `target`: a target word (see Target words); `toughness`: whole number; `types`: list of `Creature`
+- `createToken`: `abilities` (optional): abilities; `colors` (optional): list of `B`, `G`, `R`, `U`, `W`; `count` (optional): whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `keywords` (optional): list of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `storied`, `trample`, `vigilance`, `ward`; `name`: string; `optional` (optional): bool; `power`: whole number; `predefined` (optional): one of `Treasure`; `subtypes` (optional): list of card subtypes; `tapped` (optional): bool; `target`: a target word (see Target words); `toughness`: whole number; `types`: list of `Creature`
 - `damage`: `amount`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `source` (optional): a target word (see Target words); `target`: a target word (see Target words)
 - `destroy`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `destroyAll`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `draw`: `count`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `gainControl`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `gainLife`: `amount`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
-- `grantKeyword`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `keyword`: one of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `trample`, `vigilance`, `ward`; `keywords` (optional): list of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `trample`, `vigilance`, `ward`; `optional` (optional): bool; `target`: a target word (see Target words)
+- `grantKeyword`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `keyword`: one of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `storied`, `trample`, `vigilance`, `ward`; `keywords` (optional): list of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `storied`, `trample`, `vigilance`, `ward`; `optional` (optional): bool; `target`: a target word (see Target words)
 - `loseLife`: `amount`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `moveZone`: `delayUntil` (optional): one of `endStep`; `destination`: one of `battlefield`, `exile`, `graveyard`, `hand`, `libraryBottom`, `libraryTop`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words); `under` (optional): one of `owner`, `you`; `until` (optional): one of `sourceLeaves`
 - `mustBlock`: `attacker`: a target word (see Target words); `duration` (optional): one of `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `preventDamage`: `amount`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `pump`: `duration` (optional): one of `indefinite`, `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `power`: whole number; `target`: a target word (see Target words); `toughness`: whole number
-- `removeKeyword`: `duration`: one of `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `keywords`: list of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `trample`, `vigilance`, `ward`; `optional` (optional): bool; `target`: a target word (see Target words)
+- `removeKeyword`: `duration`: one of `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `keywords`: list of `cant_attack`, `cant_be_blocked`, `cant_block`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `storied`, `trample`, `vigilance`, `ward`; `optional` (optional): bool; `target`: a target word (see Target words)
 - `rollDice`: `count` (optional): whole number; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `results` (optional): results; `sides`: whole number; `target`: a target word (see Target words)
 - `sacrifice`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `scry`: `count`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
@@ -255,7 +255,7 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `mana`: `{"cost": "mana", "amount": "{1}{R}"}`
 - `payLife`: `{"cost": "payLife", "amount": 1}`
 - `removeCounters`: `{"cost": "removeCounters", "count": 1, "kind": "p1p1"}`
-- `sacrifice`: `{"cost": "sacrifice", "selector": {"self": true}}`
+- `sacrifice`: `{"cost": "sacrifice", "selector": {"self": true}}`; optional: `count`
 - `tap`: `{"cost": "tap"}`
 - `untap`: `{"cost": "untap"}`
 
@@ -297,6 +297,8 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `attackCost`: needs `cost`, `defender`
 - `cantCast`: needs `moreThan`, `players`
 - `noMaximumHandSize`: needs nothing else
+- `castAsThoughFlash`: needs `players`, `spells`
+- `extraTrigger`: needs nothing else
 
 <!-- END GENERATED VOCABULARY -->
 
