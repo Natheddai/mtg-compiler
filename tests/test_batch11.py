@@ -23,7 +23,7 @@ DSL = manifest_dsl()
 MAN = events._manifest()
 CARDS = ["Explore", "Sigarda's Aid", "Iron Hills Blacksmith",
          "Thorin Oakenshield", "Fíli the Pathfinder", "Dáin, Lord of the Iron Hills", "Koll, the Forgemaster",
-         "Bifur, Melodic Rider"]
+         "Bifur, Melodic Rider", "Magda, Brazen Outlaw"]
 
 
 @pytest.fixture(scope="module")
@@ -125,3 +125,35 @@ def test_counter_on_a_chosen_target_creature_refused_without_the_manifest_node()
     man["v06"]["triggerListTarget"]["listNodes"].remove("addCounters")
     got = batch2.build_trigger(_COUNTER, man, DSL)
     assert isinstance(got, Refused) and got.construct == "trigger_target"
+
+
+_SAC = "Sacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle."
+
+
+def test_sacrifice_many_and_search_either():
+    _, frag = batch11.read(_SAC, MAN, DSL)
+    assert frag["abilities"] == [{
+        "kind": "activated",
+        "costs": [{"cost": "sacrifice", "count": 5,
+                   "selector": {"of": "permanent", "subtypes": ["Treasure"], "controller": "you"}}],
+        "effects": [{"node": "search", "filter": {"of": "card", "anyOf": [{"types": ["Artifact"]}, {"subtypes": ["Dragon"]}]},
+                     "destination": "battlefield", "shuffle": "after"}]}]
+
+
+def test_sacrifice_many_beside_another_cost_refused():
+    _, frag = batch11.read("{T}, " + _SAC, MAN, DSL)
+    assert frag["missing_only"]["construct"] == "sacrifice_count_with_cost"
+
+
+@pytest.mark.parametrize("path,construct", [
+    (("costs", "kinds", "sacrifice", "params", "count"), "sacrifice_count"),
+    (("selector", "fields", "anyOf", "positionsSince", "search"), "search_any_of"),
+])
+def test_sacrifice_many_refused_without_the_manifest_key(path, construct):
+    man = copy.deepcopy(MAN)
+    node = man["v06"]
+    for key in path[:-1]:
+        node = node[key]
+    del node[path[-1]]
+    _, frag = batch11.read(_SAC, man, DSL)
+    assert frag["missing_only"]["construct"] == construct

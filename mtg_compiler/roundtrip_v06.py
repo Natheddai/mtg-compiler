@@ -279,7 +279,8 @@ COSTS = {
     "mana": lambda c: c.get("amount", ""),
     "tap": lambda c: "{T}",
     "untap": lambda c: "{Q}",
-    "sacrifice": lambda c: f"sacrifice {render_selector(c.get('selector', {}))}",
+    "sacrifice": lambda c: (f"sacrifice {c['count']} " if c.get("count", 1) != 1 else "sacrifice ")
+                           + render_selector(c.get("selector", {}), plural=c.get("count", 1) != 1),
     "discard": lambda c: f"discard {c.get('count', 1)} card" + ("s" if c.get("count", 1) != 1 else ""),
     "payLife": lambda c: f"pay {c.get('amount')} life",
     "removeCounters": lambda c: f"remove {c.get('count')} +1/+1 counter" + ("s" if c.get("count") != 1 else "") + " from ~",

@@ -131,11 +131,11 @@ def parse_filter(text: str | None) -> dict | None:
     return sel
 
 
-def build_search(m: re.Match) -> dict | Refused | None:
+def build_search(m: re.Match, read_filter=None) -> dict | Refused | None:
     """The `search` effect for a CLAUSE match (named groups of CLAUSE), a `Refused`, or None when unread."""
     qty = m.group("qty").lower()
     effect: dict = {"node": "search"}
-    flt = parse_filter(m.group("filter"))
+    flt = (read_filter or parse_filter)(m.group("filter"))
     if flt is None:
         return None
     effect["filter"] = flt

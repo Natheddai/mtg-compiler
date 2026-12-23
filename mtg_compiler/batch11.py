@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from .search import Refused
+from .search import CLAUSE, Refused, build_search, parse_filter
 from .version import dsl_at_least
 
 SINCE = "0.38"
@@ -129,6 +129,55 @@ def story_static(s: str, man: dict, dsl: str) -> dict | Refused | None:
     return None
 
 
+_SACRIFICE_MANY = re.compile(r"(?P<costs>[^:]{0,80}?[Ss]acrifice (?:two|three|four|five|six|seven|eight|nine|ten) [^:]{1,40}): "
+                             r"(?P<body>.+)")
+_ONE_SACRIFICE = re.compile(r"Sacrifice (?P<n>[a-z]+) (?P<noun>[A-Z][a-z]+)s")
+_COUNTS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+_SEARCH = re.compile(rf"Search your library for {CLAUSE}\.?")
+
+
+def _either(text: str | None, man: dict) -> dict | None:
+    """A search filter; "artifact or Dragon" (a card type or a subtype) is an `anyOf` of the two."""
+    got = parse_filter(text)
+    if got is not None or not text:
+        return got
+    types = {t.lower(): t for t in man["v06"]["selector"]["fields"]["types"]["values"]}
+    members = []
+    for word in text.split(" or "):
+        sub = _subtype(word, man)
+        if word not in types and sub is None:
+            return None
+        members.append({"types": [types[word]]} if word in types else {"subtypes": [sub]})
+    return {"of": "card", "anyOf": members} if len(members) > 1 else None
+
+
+def sacrifice_many(m: re.Match, man: dict, dsl: str) -> dict | Refused | None:
+    """"Sacrifice five Treasures: Search your library for ...": a sacrifice cost with a `count` above 1."""
+    v06 = man["v06"]
+    since = v06["costs"]["kinds"]["sacrifice"]["params"].get("count", {}).get("since")
+    if since is None or not dsl_at_least(dsl, since):
+        return Refused("sacrifice_count", "the pinned manifest cannot sacrifice more than one permanent as a cost")
+    cost = _ONE_SACRIFICE.fullmatch(m.group("costs"))
+    if not cost:
+        if ", " in m.group("costs"):
+            return Refused("sacrifice_count_with_cost", "a sacrifice of more than one must be the ability's only cost")
+        return None
+    noun = _subtype(cost.group("noun"), man)
+    found = _SEARCH.fullmatch(m.group("body"))
+    if noun is None or cost.group("n") not in _COUNTS or not found:
+        return None
+    effect = build_search(found, lambda text: _either(text, man))
+    if effect is None or isinstance(effect, Refused):
+        return effect
+    if "anyOf" in effect["filter"]:
+        where = v06["selector"]["fields"]["anyOf"].get("positionsSince", {}).get("search")
+        if where is None or not dsl_at_least(dsl, where):
+            return Refused("search_any_of", "the pinned manifest cannot search for either of two kinds of card")
+    selector = {"of": "permanent", "subtypes": [noun], "controller": "you"}
+    return {"kind": "activated", "costs": [{"cost": "sacrifice", "selector": selector, "count": _COUNTS[cost.group("n")]}],
+            "effects": [effect]}
+
+
 def read(sentence: str, man: dict, dsl: str) -> tuple[str, dict] | None:
     if not dsl_at_least(dsl, SINCE):
         return None
@@ -139,6 +188,11 @@ def read(sentence: str, man: dict, dsl: str) -> tuple[str, dict] | None:
     if _LAND.fullmatch(s):
         built = additional_land(man, dsl)
         return _missing(built, s) if isinstance(built, Refused) else (ID, {"spell": {"targets": "none", "effects": built}})
+    m = _SACRIFICE_MANY.fullmatch(s)
+    if m:
+        built = sacrifice_many(m, man, dsl)
+        if built is not None:
+            return _missing(built, s) if isinstance(built, Refused) else (ID, {"abilities": [built]})
     m = _FLASH.fullmatch(s)
     if m:
         built = flash_permission(m, man, dsl)
