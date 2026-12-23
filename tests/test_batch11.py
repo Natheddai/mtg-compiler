@@ -22,7 +22,8 @@ from mtg_compiler.version import manifest_dsl  # noqa: E402
 DSL = manifest_dsl()
 MAN = events._manifest()
 CARDS = ["Explore", "Sigarda's Aid", "Iron Hills Blacksmith",
-         "Thorin Oakenshield", "Fíli the Pathfinder", "Dáin, Lord of the Iron Hills", "Koll, the Forgemaster"]
+         "Thorin Oakenshield", "Fíli the Pathfinder", "Dáin, Lord of the Iron Hills", "Koll, the Forgemaster",
+         "Bifur, Melodic Rider"]
 
 
 @pytest.fixture(scope="module")
@@ -108,3 +109,19 @@ def test_died_card_refused_without_the_manifest_key():
     del man["v06"]["zoneReturns"]["diedCard"]
     got = batch2.build_trigger(_DIED + "return it to its owner's hand.", man, DSL)
     assert isinstance(got, Refused) and got.construct == "died_card_return"
+
+
+_COUNTER = "Whenever ~ enters or attacks, put a +1/+1 counter on target creature."
+
+
+def test_counter_on_a_chosen_target_creature():
+    ab = batch2.build_trigger(_COUNTER, MAN, DSL)
+    assert ab["effects"] == [{"node": "addCounters", "kind": "p1p1", "count": 1,
+                              "target": {"mode": "target", "of": "permanent", "types": ["Creature"]}}]
+
+
+def test_counter_on_a_chosen_target_creature_refused_without_the_manifest_node():
+    man = copy.deepcopy(MAN)
+    man["v06"]["triggerListTarget"]["listNodes"].remove("addCounters")
+    got = batch2.build_trigger(_COUNTER, man, DSL)
+    assert isinstance(got, Refused) and got.construct == "trigger_target"

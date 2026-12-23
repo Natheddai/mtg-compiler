@@ -476,6 +476,12 @@ def _target_any(sel: dict, node: str, man: dict, dsl: str) -> Refused | None:
     # v06.triggerShapes[node] (with triggerShapesSince).
     words = man["v06"]["selector"]["shorthands"].get("target", {})
     word = next((w for w, j in words.items() if json.loads(j) == sel), None)
+    # A chosen target creature for counters needs no word entry where the manifest lists addCounters as a node with one
+    # chosen target (`triggerListTarget`, "alone or in an effect list").
+    listed = man["v06"].get("triggerListTarget", {})
+    if word == "targetCreature" and node == "addCounters" and node in listed.get("listNodes", []) \
+            and _since_ok(dsl, listed.get("since")):
+        return None
     if word is not None:
         later = man["v06"].get("triggerShapesSince", {}).get(f"{node}.{word}")
         if word not in man["v06"].get("triggerShapes", {}).get(node, []) or not _since_ok(dsl, later):
