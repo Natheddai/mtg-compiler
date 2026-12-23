@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.54",
-  "dsl": "0.37",
+  "engine": "0.3.55",
+  "dsl": "0.38",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -331,9 +331,7 @@
     {
       "name": "Sigarda's Aid",
       "count": 1,
-      "status": "residue",
-      "blocker": "You may cast Aura and Equipment spells as though they had flash.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Silence",
@@ -3006,6 +3004,65 @@
             {
               "cost": "mana",
               "amount": "{2}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sigarda_s_aid",
+      "oracleId": "4f5f2792-0cc4-4caa-b798-2ee9597f2524",
+      "name": "Sigarda's Aid",
+      "manaCost": "{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "You may cast Aura and Equipment spells as though they had flash.\nWhenever an Equipment you control enters, you may attach it to target creature you control.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "castAsThoughFlash",
+          "players": "you",
+          "spells": {
+            "of": "spell",
+            "anySubtypes": [
+              "Aura",
+              "Equipment"
+            ]
+          },
+          "duration": "whileSourceRemains"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Equipment"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              },
+              "to": {
+                "controller": "you",
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              },
+              "optional": true
             }
           ]
         }

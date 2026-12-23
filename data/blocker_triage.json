@@ -1212,26 +1212,6 @@
   "all creatures your opponents control able to block that creature this turn do so.": [
    "attack-restrictions"
   ],
-  "as long as you have an enduring story, artifacts and creatures you control have ward {M}.": [
-   "keywords-new",
-   "static-conditional",
-   "static-subtype-or-filter",
-   "storied"
-  ],
-  "as long as you have an enduring story, creatures can't attack you unless their controller pays {M} for each of those creatures.": [
-   "attack-restrictions",
-   "static-conditional",
-   "storied"
-  ],
-  "as long as you have an enduring story, creatures you control get +N/+N.": [
-   "static-conditional",
-   "storied"
-  ],
-  "as long as you have an enduring story, if a triggered ability of a dwarf you control triggers, that ability triggers an additional time.": [
-   "static-conditional",
-   "storied",
-   "trigger-events"
-  ],
   "as long as you have an enduring story, you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn.": [
    "cost-modifiers",
    "storied"
@@ -1295,9 +1275,6 @@
   ],
   "creature spells you control can't be countered.": [
    "rules-effects"
-  ],
-  "creature tokens you control that are enchanted or equipped get +N/+N.": [
-   "static-subtype-or-filter"
   ],
   "creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures, where x is the number of enchantments you control.": [
    "attack-restrictions",
@@ -1537,10 +1514,6 @@
    "modal",
    "replacement-damage-rules"
   ],
-  "sacrifice N treasures: search your library for an artifact or dragon card, put that card onto the battlefield, then shuffle.": [
-   "activated-cost-kinds",
-   "search-library"
-  ],
   "sacrifice it at the beginning of the next end step.": [
    "rules-effects",
    "zone-return"
@@ -1558,9 +1531,6 @@
   ],
   "spend this mana only to cast spells.": [
    "mana-restricted"
-  ],
-  "storied.": [
-   "storied"
   ],
   "target creature you control gets +x/+x and gains hexproof and indestructible until end of turn.": [
    "spell-continuous",
@@ -1640,11 +1610,6 @@
    "library-top",
    "trigger-events"
   ],
-  "when ~ enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}.": [
-   "granted-abilities",
-   "token-in-trigger",
-   "token-rich"
-  ],
   "when ~ enters, destroy all artifacts and enchantments your opponents control.": [
    "destroy-nonCreature",
    "trigger-targets"
@@ -1671,11 +1636,6 @@
    "trigger-targets",
    "trigger-watcher-filters"
   ],
-  "whenever an equipment you control enters, you may attach it to target creature you control.": [
-   "may-and-if-you-do",
-   "trigger-attach",
-   "trigger-watcher-filters"
-  ],
   "whenever an opponent casts a spell, you may put a +N/+N counter on ~.": [
    "may-and-if-you-do",
    "trigger-counters",
@@ -1685,11 +1645,6 @@
    "trigger-events",
    "unless-pays",
    "variable-amounts"
-  ],
-  "whenever another nontoken creature you control dies, if it was enchanted or equipped, return it to its owner's hand.": [
-   "intervening-if",
-   "trigger-watcher-filters",
-   "zone-return"
   ],
   "whenever another nontoken legendary permanent you control enters, you may pay {M}.": [
    "may-and-if-you-do"
@@ -1769,9 +1724,6 @@
    "trigger-watcher-filters",
    "variable-amounts"
   ],
-  "whenever ~ enters or attacks, put a +N/+N counter on target creature.": [
-   "trigger-targets"
-  ],
   "whenever ~ or another dwarf you control enters, you may discard your hand.": [
    "may-and-if-you-do",
    "scry-draw-discard",
@@ -1803,9 +1755,6 @@
    "library-top",
    "rules-effects"
   ],
-  "you may cast aura and equipment spells as though they had flash.": [
-   "rules-effects"
-  ],
   "you may choose new targets for the copy.": [
    "rules-effects"
   ],
@@ -1821,10 +1770,6 @@
   "you may pay {M} rather than pay the mana cost for samurai spells you cast, where x is that spell's mana value.": [
    "cost-modifiers",
    "variable-amounts"
-  ],
-  "you may play an additional land this turn.": [
-   "multi-effect",
-   "rules-effects"
   ],
   "you may play those cards until your next end step.": [
    "library-top"
