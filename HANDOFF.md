@@ -17,9 +17,10 @@ Decks (basics excluded): **Dain 52/79, Frodo 59/76, Slow Samurai 46/73, Vrondiss
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-v440jh` (from `claude/project-thread-tkm43t` 0408440). No PR yet.
-Done: section 1; all nine cards (`batch11.py`, `batch2._target_any`, `test_batch11.py` `CARDS`; checker needs dotnet). Koll is not played. Bifur's rule may change other cards' verdicts: report it in the coverage delta. Full suite last run before card 1: 4 stale saved outputs fail.
-Left: section 3, saved outputs once (compare card lists, none lost), PR.
+C8d (`rulings/COMPILER-2026-12-23-c8d-repin-0.3.55.md`), branch `claude/project-thread-398bzw`. No PR yet.
+Done: section 1, all nine cards, outputs regenerated (13 stale triage entries dropped). vs main: none lost, 32 gained, Dain 59, Frodo 60, Samurai 46, Vrondiss 52, corpus 4144, precon 150, own 196; pass bar met.
+15 of the 32 need Bifur's targeting rule: Backup Agent, Bifur, Bond Beetle, Briarknit Kami, Dauntless Survivor, Generous Visitor, Iron Bully, Ironpaw Aspirant, Ironshell Beetle, Jeong Jeong's Deserters, Koth of the Homestead, Mm'menon, Satyr Grovedancer, Supply-Line Cranes, Timberland Guide.
+Left: full pytest (to a file), `tools/prepush.sh`, report, PR (section 3 uncovered; Bifur's shared change; Koll's "enchanted or equipped" filter untried in a game).
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; no card is checker-unsupported (`corpus-line.md`). Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
