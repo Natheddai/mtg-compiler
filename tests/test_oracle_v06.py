@@ -362,6 +362,9 @@ SUPPORTED += [
      "spell": {"targets": "targetCreature", "effects": [{"node": "grantKeyword", "keywords": ["indestructible"],
                                                          "duration": "untilEndOfTurn",
                                                          "target": sel("target", "targetCreature")}]}},
+    # Engine 0.3.52: `scry` is in the spell effectsImplemented (new; no corpus row is pinned to it yet).
+    {"id": "w16", "oracleId": "o-w16", "name": "W16", "types": ["Sorcery"],
+     "spell": {"targets": "none", "effects": [{"node": "scry", "target": {"controller": "you", "of": "player"}, "count": 2}]}},
 ]
 SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "target": sel("target", w)}))
               for n in ("damage", "gainLife", "loseLife") for w in MANIFEST["v06"]["activatedTargets"][n]]
@@ -500,6 +503,9 @@ SUPPORTED += [{**creature(), "layout": "adventure", "adventure": {
 # Entries the 0.3.3 oracle does not read, so no removal can flip a verdict: the
 # C# judges every activated node, addMana included, by activatedTargets only.
 NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]',
+            # Engine 0.3.52: `scry` is in the spell effectsImplemented, but its only spell shape (`scry.you`) is in
+            # `effectLists.singles`, so a scry spell is judged as a list of one and the entry is never consulted.
+            'v06.abilityKinds.spell.effectsImplemented["scry"]',
             # Engine 0.3.38 (v0.27): `eachCreatureOpponentsControl` is an alias (v06.selector.aliases) of the `each`
             # selector, which `v06.eachTarget` reads with no word from 0.27; the word and its spell triple are read only
             # in older files (README "Alias"), so removing them flips nothing at the manifest's own DSL.

@@ -1,51 +1,23 @@
 {
   "byStatus": {
-    "checker-fail": 18,
-    "checker-unsupported": 7,
-    "compiler-unsupported": 243,
-    "fully-supported": 3765,
-    "residue": 28469
+    "checker-fail": 73,
+    "checker-unsupported": 0,
+    "compiler-unsupported": 248,
+    "fully-supported": 3924,
+    "residue": 28257
   },
   "checkerRejections": [
     {
-      "cards": 6,
-      "reason": "spell effect node 'scry' unknown"
+      "cards": 43,
+      "reason": "live: entry #1 (modifyPT) applies to a buddy outside its selector"
+    },
+    {
+      "cards": 24,
+      "reason": "live: entry #1 (grantKeyword) applies to a buddy outside its selector"
     },
     {
       "cards": 2,
-      "reason": "draw count mismatch (hand 7, want 9)"
-    },
-    {
-      "cards": 1,
-      "reason": "Cast announce failed: Demystify needs a legal target but none exist; cannot cast (601.2)."
-    },
-    {
-      "cards": 1,
-      "reason": "Cast announce failed: Quiet Purity needs a legal target but none exist; cannot cast (601.2)."
-    },
-    {
-      "cards": 1,
-      "reason": "Cast announce failed: Shatter needs a legal target but none exist; cannot cast (601.2)."
-    },
-    {
-      "cards": 1,
-      "reason": "Cast announce failed: Smelt needs a legal target but none exist; cannot cast (601.2)."
-    },
-    {
-      "cards": 1,
-      "reason": "Cast announce failed: Verdigris needs a legal target but none exist; cannot cast (601.2)."
-    },
-    {
-      "cards": 1,
-      "reason": "activation: Phyrexian Reclamation: no legal target; cannot activate (602.2, 601.2c)."
-    },
-    {
-      "cards": 1,
-      "reason": "activation: Protomatter Powder: no legal target; cannot activate (602.2, 601.2c)."
-    },
-    {
-      "cards": 1,
-      "reason": "activation: Skull of Orm: no legal target; cannot activate (602.2, 601.2c)."
+      "reason": "DrawUntilHas(fleeing_scout): game over with 0/1"
     },
     {
       "cards": 1,
@@ -53,27 +25,7 @@
     },
     {
       "cards": 1,
-      "reason": "adventure: Cast announce failed: Battle Display needs a legal target but none exist; cannot cast (601.2)."
-    },
-    {
-      "cards": 1,
-      "reason": "adventure: spell effect node 'scry' unknown"
-    },
-    {
-      "cards": 1,
-      "reason": "draw count mismatch (hand 5, want 7)"
-    },
-    {
-      "cards": 1,
-      "reason": "keymaster_rogue did not enter."
-    },
-    {
-      "cards": 1,
-      "reason": "shrieking_drake did not enter."
-    },
-    {
-      "cards": 1,
-      "reason": "storm_sculptor did not enter."
+      "reason": "live: entry #2 (grantAbility) does not apply to its affected helper"
     },
     {
       "cards": 1,
@@ -81,19 +33,19 @@
     },
     {
       "cards": 1,
-      "reason": "whitemane_lion did not enter."
+      "reason": "watcher trigger (DealsDamage) never placed on the stack (probe smoke_affected__seshiro_the_anointed)"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "a80fd106cc054f69e1886684461226e0862249c69c21b8eba46e2cea61523911"
+      "sha256": "c8fb16386feea917f88d7fe0f08004ad12d4bdc54e270f70a977097d1d36b815"
     },
     "dsl": "0.35",
-    "engineVersion": "0.3.51",
+    "engineVersion": "0.3.52",
     "manifest": {
-      "file": "capabilities-0.3.51.json",
-      "sha256": "8092afbb09a973953c749778e6674196ba600af290b3baff92e6ced76f6caf26"
+      "file": "capabilities-0.3.52.json",
+      "sha256": "ee6bbc88a9cdf41f6f34d4c30b66a50a2af1fb6c890dcdce1b2c3ab3c9bc5ecd"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
@@ -106,15 +58,15 @@
   },
   "line": {
     "all": [
-      3765,
+      3924,
       32502
     ],
     "own": [
-      163,
+      168,
       280
     ],
     "precon": [
-      140,
+      147,
       652
     ]
   },
@@ -152,10 +104,6 @@
       "phrase": "enchanted creature gets +N/+N"
     },
     {
-      "cards": 125,
-      "phrase": "if you do, draw a card"
-    },
-    {
       "cards": 123,
       "phrase": "layout 'split' not implemented"
     },
@@ -182,6 +130,10 @@
     {
       "cards": 96,
       "phrase": "kicker {M}{M}"
+    },
+    {
+      "cards": 95,
+      "phrase": "if you do, draw a card"
     },
     {
       "cards": 93,
@@ -216,8 +168,8 @@
       "phrase": "it gains haste until end of turn"
     },
     {
-      "cards": 71,
-      "phrase": "draw a card"
+      "cards": 69,
+      "phrase": "flashback {M}{M}{M}"
     }
   ]
 }

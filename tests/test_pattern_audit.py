@@ -594,6 +594,10 @@ NEGATIVE_CASES: dict[str, list[str]] = {
         "This land enters tapped unless you control two or more other lands.",
         "This creature enters tapped and attacking.",
     ],
+    "P106_lords": [
+        "Creatures your opponents control get -1/-1.",
+        "Other Goblins you control get +1/+1 until end of turn.",
+    ],
 }
 
 

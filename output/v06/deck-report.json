@@ -15,7 +15,7 @@
     "Aerial Responder": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "aerial_responder",
@@ -35,7 +35,7 @@
     "Akroma's Memorial": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "akroma_s_memorial",
@@ -83,7 +83,7 @@
     "Ancient Den": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "ancient_den",
@@ -103,7 +103,7 @@
     "Anger": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "anger",
@@ -123,7 +123,7 @@
     "Araba Mothrider": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "araba_mothrider",
@@ -143,7 +143,7 @@
     "Arcane Encyclopedia": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "arcane_encyclopedia",
@@ -163,7 +163,7 @@
     "Arcane Signet": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "arcane_signet",
@@ -196,7 +196,7 @@
     "Argentum Armor": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "argentum_armor",
@@ -216,7 +216,7 @@
     "Arid Mesa": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "arid_mesa",
@@ -236,7 +236,7 @@
     "Atarka, World Render": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "atarka_world_render",
@@ -268,7 +268,7 @@
     "Authority of the Consuls": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "authority_of_the_consuls",
@@ -303,7 +303,7 @@
     "Banishing Light": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "banishing_light",
@@ -364,7 +364,7 @@
     "Basilisk Collar": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "basilisk_collar",
@@ -386,7 +386,7 @@
     "Beast Within": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "beast_within",
@@ -425,7 +425,7 @@
     "Big Score": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "big_score",
@@ -450,15 +450,23 @@
       ]
     },
     "Bilbo's Ring": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.35",
+        "engine": "0.3.52",
+        "results": [
+          {
+            "card": "bilbo_s_ring",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip x2); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Bilbo's Ring",
-      "residue": [
-        "Whenever equipped creature attacks alone, you draw a card and you lose 1 life."
-      ],
+      "residue": [],
       "strippedCostText": [
         "({1}: Attach to target Halfling you control. Equip only as a sorcery.)",
         "({4}: Attach to target creature you control. Equip only as a sorcery.)"
@@ -467,7 +475,7 @@
     "Blackblade Reforged": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "blackblade_reforged",
@@ -487,7 +495,7 @@
     "Blacksmith's Skill": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "blacksmith_s_skill",
@@ -507,7 +515,7 @@
     "Blade of Selves": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "blade_of_selves",
@@ -527,7 +535,7 @@
     "Bofur, Reliable Guardian // Concerted Care": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "bofur_reliable_guardian",
@@ -572,7 +580,7 @@
     "Brotherhood Regalia": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "brotherhood_regalia",
@@ -607,7 +615,7 @@
     "Buried Ruin": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "buried_ruin",
@@ -655,7 +663,7 @@
     "Call to Glory": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "call_to_glory",
@@ -675,7 +683,7 @@
     "Carnelian Orb of Dragonkind": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "carnelian_orb_of_dragonkind",
@@ -695,7 +703,7 @@
     "Cathars' Crusade": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "cathars_crusade",
@@ -727,7 +735,7 @@
     "Celestial Armor": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "celestial_armor",
@@ -761,7 +769,7 @@
     "Champion's Helm": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "champion_s_helm",
@@ -808,7 +816,7 @@
     "Cinder Glade": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "cinder_glade",
@@ -830,7 +838,7 @@
     "Clifftop Retreat": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "clifftop_retreat",
@@ -850,7 +858,7 @@
     "Cloudshift": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "cloudshift",
@@ -870,7 +878,7 @@
     "Colossal Majesty": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "colossal_majesty",
@@ -890,7 +898,7 @@
     "Command Tower": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "command_tower",
@@ -910,7 +918,7 @@
     "Commander's Plate": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "commander_s_plate",
@@ -930,7 +938,7 @@
     "Commander's Sphere": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "commander_s_sphere",
@@ -1005,7 +1013,7 @@
     "Cultivate": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "cultivate",
@@ -1038,7 +1046,7 @@
     "Darksteel Plate": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "darksteel_plate",
@@ -1090,7 +1098,6 @@
       "fullySupported": false,
       "name": "Depala, Pilot Exemplar",
       "residue": [
-        "Other Dwarves you control get +1/+1.",
         "Each Vehicle you control gets +1/+1 as long as it's a creature.",
         "Whenever ~ becomes tapped, you may pay {X}.",
         "If you do, reveal the top X cards of your library, put all Dwarf and Vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order."
@@ -1100,7 +1107,7 @@
     "Desert": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "desert",
@@ -1120,7 +1127,7 @@
     "Devoted Retainer": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "devoted_retainer",
@@ -1153,7 +1160,7 @@
     "Dragon Tempest": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dragon_tempest",
@@ -1186,7 +1193,7 @@
     "Dragonborn Champion": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dragonborn_champion",
@@ -1220,7 +1227,7 @@
     "Dragonlord's Servant": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dragonlord_s_servant",
@@ -1240,7 +1247,7 @@
     "Dragonmaster Outcast": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dragonmaster_outcast",
@@ -1265,7 +1272,7 @@
     "Dragonspeaker Shaman": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dragonspeaker_shaman",
@@ -1298,7 +1305,7 @@
     "Duergar Hedge-Mage": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "duergar_hedge_mage",
@@ -1330,7 +1337,7 @@
     "Dwalin, Weaponmaster": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dwalin_weaponmaster",
@@ -1350,7 +1357,7 @@
     "Dwarven Mauler": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dwarven_mauler",
@@ -1370,7 +1377,7 @@
     "Dwarven Mine": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dwarven_mine",
@@ -1397,7 +1404,7 @@
     "Dwarven Provisioner": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dwarven_provisioner",
@@ -1417,7 +1424,7 @@
     "Dwarven Recruiter": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dwarven_recruiter",
@@ -1464,7 +1471,7 @@
     "Dáin of the Ancient Halls": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dain_of_the_ancient_halls",
@@ -1512,7 +1519,7 @@
     "Dúnedain Blade": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "dunedain_blade",
@@ -1534,7 +1541,7 @@
     "Earthquake Dragon": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "earthquake_dragon",
@@ -1554,7 +1561,7 @@
     "Eerie Interlude": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "eerie_interlude",
@@ -1574,7 +1581,7 @@
     "Eiganjo Exemplar": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "eiganjo_exemplar",
@@ -1594,7 +1601,7 @@
     "Eiganjo, Seat of the Empire": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "eiganjo_seat_of_the_empire",
@@ -1614,7 +1621,7 @@
     "Electrostatic Infantry": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "electrostatic_infantry",
@@ -1634,7 +1641,7 @@
     "Embercleave": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "embercleave",
@@ -1654,7 +1661,7 @@
     "Erebor Flamesmith": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "erebor_flamesmith",
@@ -1711,7 +1718,7 @@
     "Exotic Orchard": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "exotic_orchard",
@@ -1756,7 +1763,7 @@
     "Fireshrieker": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "fireshrieker",
@@ -1790,7 +1797,7 @@
     "Forebear's Blade": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "forebear_s_blade",
@@ -1823,7 +1830,7 @@
     "Frodo, Determined Hero": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "frodo_determined_hero",
@@ -1843,7 +1850,7 @@
     "Furycalm Snarl": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "furycalm_snarl",
@@ -1863,7 +1870,7 @@
     "Fíli and Kíli, Joyous": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "fili_and_kili_joyous",
@@ -1896,7 +1903,7 @@
     "Game Trail": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "game_trail",
@@ -1916,7 +1923,7 @@
     "Garruk's Uprising": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "garruk_s_uprising",
@@ -1950,7 +1957,7 @@
     "Genji Glove": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "genji_glove",
@@ -1970,7 +1977,7 @@
     "Ghostly Prison": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "ghostly_prison",
@@ -1990,7 +1997,7 @@
     "Gimli of the Glittering Caves": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "gimli_of_the_glittering_caves",
@@ -2015,7 +2022,7 @@
     "Gimli, Counter of Kills": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "gimli_counter_of_kills",
@@ -2033,22 +2040,29 @@
       "strippedCostText": []
     },
     "Giott, King of the Dwarves": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.35",
+        "engine": "0.3.52",
+        "results": [
+          {
+            "card": "giott_king_of_the_dwarves",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; watcher trigger(s) not driven (no probe creature matches their source)"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Giott, King of the Dwarves",
-      "residue": [
-        "Whenever ~ or another Dwarf you control enters and whenever an Equipment you control enters, you may discard a card.",
-        "If you do, draw a card."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Glóin the Mighty // Easy Pickings": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "gloin_the_mighty",
@@ -2082,7 +2096,7 @@
     "Goblin Anarchomancer": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "goblin_anarchomancer",
@@ -2102,7 +2116,7 @@
     "Gold Pan": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "gold_pan",
@@ -2130,7 +2144,7 @@
     "Goldspan Dragon": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "goldspan_dragon",
@@ -2155,7 +2169,7 @@
     "Goldvein Pick": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "goldvein_pick",
@@ -2183,7 +2197,7 @@
     "Grappling Hook": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "grappling_hook",
@@ -2218,7 +2232,7 @@
     "Gruul Turf": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "gruul_turf",
@@ -2263,7 +2277,7 @@
     "Hand of Honor": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "hand_of_honor",
@@ -2283,7 +2297,7 @@
     "Haven of the Spirit Dragon": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "haven_of_the_spirit_dragon",
@@ -2303,7 +2317,7 @@
     "Hedron Archive": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "hedron_archive",
@@ -2363,7 +2377,7 @@
     "Hero's Heirloom": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "hero_s_heirloom",
@@ -2383,7 +2397,7 @@
     "Heroic Intervention": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "heroic_intervention",
@@ -2403,7 +2417,7 @@
     "Hoard-Smelter Dragon": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "hoard_smelter_dragon",
@@ -2423,7 +2437,7 @@
     "Imperial Oath": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "imperial_oath",
@@ -2460,7 +2474,7 @@
     "Indebted Samurai": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "indebted_samurai",
@@ -2480,7 +2494,7 @@
     "Inner-Chamber Guard": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "inner_chamber_guard",
@@ -2498,16 +2512,23 @@
       "strippedCostText": []
     },
     "Inventors' Fair": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.35",
+        "engine": "0.3.52",
+        "results": [
+          {
+            "card": "inventors_fair",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; mana: {C}"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Inventors' Fair",
-      "residue": [
-        "{4}, {T}, Sacrifice ~: Search your library for an artifact card, reveal it, put it into your hand, then shuffle.",
-        "Activate only if you control three or more artifacts."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Iron Hills Blacksmith": {
@@ -2525,7 +2546,7 @@
     "Ironsoul Enforcer": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "ironsoul_enforcer",
@@ -2569,7 +2590,7 @@
     "Kitsune Blademaster": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "kitsune_blademaster",
@@ -2657,7 +2678,7 @@
     "Konda's Hatamoto": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "konda_s_hatamoto",
@@ -2677,7 +2698,7 @@
     "Konda, Lord of Eiganjo": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "konda_lord_of_eiganjo",
@@ -2725,7 +2746,7 @@
     "Lightning Greaves": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "lightning_greaves",
@@ -2745,7 +2766,7 @@
     "Loran's Escape": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "loran_s_escape",
@@ -2777,7 +2798,7 @@
     "Loxodon Warhammer": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "loxodon_warhammer",
@@ -2802,7 +2823,6 @@
       "fullySupported": false,
       "name": "Magda, Brazen Outlaw",
       "residue": [
-        "Other Dwarves you control get +1/+0.",
         "Sacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle."
       ],
       "strippedCostText": []
@@ -2822,7 +2842,7 @@
     "Mask of Memory": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "mask_of_memory",
@@ -2844,7 +2864,7 @@
     "Masterwork of Ingenuity": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "masterwork_of_ingenuity",
@@ -2864,7 +2884,7 @@
     "Maul of the Skyclaves": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "maul_of_the_skyclaves",
@@ -2896,7 +2916,7 @@
     "Mirror Shield": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "mirror_shield",
@@ -2918,7 +2938,7 @@
     "Mithril Coat": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "mithril_coat",
@@ -2938,7 +2958,7 @@
     "Mossfire Valley": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "mossfire_valley",
@@ -2971,7 +2991,7 @@
     "Mothrider Samurai": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "mothrider_samurai",
@@ -3017,7 +3037,7 @@
     "Nagao, Bound by Honor": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "nagao_bound_by_honor",
@@ -3037,7 +3057,7 @@
     "Norika Yamazaki, the Poet": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "norika_yamazaki_the_poet",
@@ -3057,7 +3077,7 @@
     "Norn's Annex": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "norn_s_annex",
@@ -3103,7 +3123,7 @@
     "Opal-Eye, Konda's Yojimbo": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "opal_eye_konda_s_yojimbo",
@@ -3123,7 +3143,7 @@
     "Open the Armory": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "open_the_armory",
@@ -3220,7 +3240,7 @@
     "Path of Mettle // Metzali, Tower of Triumph": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "path_of_mettle",
@@ -3257,7 +3277,7 @@
     "Pearl Medallion": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "pearl_medallion",
@@ -3277,7 +3297,7 @@
     "Plateau": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "plateau",
@@ -3324,7 +3344,7 @@
     "Quick-Draw Katana": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "quick_draw_katana",
@@ -3346,7 +3366,7 @@
     "Radiant Summit": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "radiant_summit",
@@ -3368,7 +3388,7 @@
     "Rampant Growth": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "rampant_growth",
@@ -3388,7 +3408,7 @@
     "Reliquary Tower": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "reliquary_tower",
@@ -3423,7 +3443,7 @@
     "Reyav, Master Smith": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "reyav_master_smith",
@@ -3456,7 +3476,7 @@
     "Rile": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "rile",
@@ -3488,7 +3508,7 @@
     "Rugged Prairie": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "rugged_prairie",
@@ -3508,7 +3528,7 @@
     "Rule of Law": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "rule_of_law",
@@ -3528,7 +3548,7 @@
     "Samurai Enforcers": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "samurai_enforcers",
@@ -3561,7 +3581,7 @@
     "Scourge of Valkas": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "scourge_of_valkas",
@@ -3581,7 +3601,7 @@
     "Seize the Spoils": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "seize_the_spoils",
@@ -3634,7 +3654,7 @@
     "Seven-Tail Mentor": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "seven_tail_mentor",
@@ -3679,7 +3699,7 @@
     "Silence": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "silence",
@@ -3699,7 +3719,7 @@
     "Silver Shroud Costume": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "silver_shroud_costume",
@@ -3719,7 +3739,7 @@
     "Silverstorm Samurai": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "silverstorm_samurai",
@@ -3739,7 +3759,7 @@
     "Sky-Blessed Samurai": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "sky_blessed_samurai",
@@ -3759,7 +3779,7 @@
     "Skyship Stalker": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "skyship_stalker",
@@ -3779,7 +3799,7 @@
     "Sol Ring": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "sol_ring",
@@ -3799,7 +3819,7 @@
     "Spectator Seating": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "spectator_seating",
@@ -3831,7 +3851,7 @@
     "Spire Garden": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "spire_garden",
@@ -3851,7 +3871,7 @@
     "Sram, Senior Edificer": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "sram_senior_edificer",
@@ -3871,7 +3891,7 @@
     "Steelshaper's Gift": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "steelshaper_s_gift",
@@ -3918,7 +3938,7 @@
     "Strength-Testing Hammer": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "strength_testing_hammer",
@@ -3965,7 +3985,7 @@
     "Sunbillow Verge": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "sunbillow_verge",
@@ -3985,7 +4005,7 @@
     "Sunblade Samurai": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "sunblade_samurai",
@@ -4005,7 +4025,7 @@
     "Swiftfoot Boots": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "swiftfoot_boots",
@@ -4055,7 +4075,7 @@
     "Sword of Vengeance": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "sword_of_vengeance",
@@ -4073,21 +4093,29 @@
       "strippedCostText": []
     },
     "Sword of the Animist": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.35",
+        "engine": "0.3.52",
+        "results": [
+          {
+            "card": "sword_of_the_animist",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, equip); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Sword of the Animist",
-      "residue": [
-        "Whenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Swords to Plowshares": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "swords_to_plowshares",
@@ -4107,7 +4135,7 @@
     "Sylvan Tutor": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "sylvan_tutor",
@@ -4127,7 +4155,7 @@
     "Takeno, Samurai General": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "takeno_samurai_general",
@@ -4147,7 +4175,7 @@
     "Tarrian's Soulcleaver": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "tarrian_s_soulcleaver",
@@ -4180,7 +4208,7 @@
     "Temple of the False God": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "temple_of_the_false_god",
@@ -4200,7 +4228,7 @@
     "The Autonomous Furnace": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "the_autonomous_furnace",
@@ -4237,7 +4265,7 @@
     "The Hunter Maze": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "the_hunter_maze",
@@ -4269,7 +4297,7 @@
     "The Reaver Cleaver": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "the_reaver_cleaver",
@@ -4337,7 +4365,7 @@
     "Thorin, Company's Leader": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "thorin_company_s_leader",
@@ -4362,21 +4390,34 @@
       ]
     },
     "Thorin, King of Durin's Folk": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.35",
+        "engine": "0.3.52",
+        "results": [
+          {
+            "card": "thorin_king_of_durin_s_folk",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; statics ok (1 created); buddy: a grizzly (legendary); affected helper ok; live ok; watcher trigger(s) driven with probe smoke_affected__thorin_king_of_durin_s_folk"
+          },
+          {
+            "card": "thorin_king_of_durin_s_folk::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Thorin, King of Durin's Folk",
-      "residue": [
-        "Other Dwarves you control get +1/+0 for each artifact token you control."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Thorin, Mountain-king": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "thorin_mountain_king",
@@ -4423,7 +4464,7 @@
     "Thrill of Possibility": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "thrill_of_possibility",
@@ -4443,7 +4484,7 @@
     "Thunderbreak Regent": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "thunderbreak_regent",
@@ -4463,7 +4504,7 @@
     "Torbran, Thane of Red Fell": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "torbran_thane_of_red_fell",
@@ -4483,7 +4524,7 @@
     "Tormenting Voice": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "tormenting_voice",
@@ -4503,7 +4544,7 @@
     "Trailblazer's Boots": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "trailblazer_s_boots",
@@ -4523,7 +4564,7 @@
     "Twinscroll Shaman": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "twinscroll_shaman",
@@ -4584,7 +4625,7 @@
     "Urza's Incubator": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "urza_s_incubator",
@@ -4631,7 +4672,7 @@
     "Vrondiss, Rage of Ancients": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "vrondiss_rage_of_ancients",
@@ -4656,7 +4697,7 @@
     "Vulshok Morningstar": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "vulshok_morningstar",
@@ -4678,7 +4719,7 @@
     "Warchanter Skald": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "warchanter_skald",
@@ -4703,7 +4744,7 @@
     "Warstorm Surge": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "warstorm_surge",
@@ -4723,7 +4764,7 @@
     "Whispersilk Cloak": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "whispersilk_cloak",
@@ -4758,7 +4799,7 @@
     "Withstand Death": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "withstand_death",
@@ -4778,7 +4819,7 @@
     "Worship": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "worship",
@@ -4798,7 +4839,7 @@
     "Wrathful Red Dragon": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "wrathful_red_dragon",
@@ -4818,7 +4859,7 @@
     "Wrench": {
       "checkerReport": {
         "dsl": "0.35",
-        "engine": "0.3.51",
+        "engine": "0.3.52",
         "results": [
           {
             "card": "wrench",
@@ -4872,7 +4913,7 @@
   "checkerAvailable": true,
   "decks": {
     "dain": {
-      "fullySupported": 46,
+      "fullySupported": 48,
       "names": [
         "Abandoned Air Temple",
         "Aerial Responder",
@@ -4957,7 +4998,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 50,
+      "fullySupported": 53,
       "names": [
         "All That Glitters",
         "Ancient Den",
@@ -5202,5 +5243,5 @@
     }
   },
   "dsl": "0.35",
-  "engineVersion": "0.3.51"
+  "engineVersion": "0.3.52"
 }

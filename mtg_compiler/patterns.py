@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, dice, events, grants, mana_timing, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -1084,6 +1084,15 @@ PATTERNS: list[dict] = [
         "samples": ["Charcoal Diamond", "Carrion Crow"],
         "since": "0.35",
     },
+    {
+        "id": batch8.LORD_ID,
+        "description": "[Other] <Subtype>s / <Subtype> creatures / artifact creatures you control get +N/+M[ for each ...]"
+                       " and/or have <keywords>. -> statics on a filtered group (`filteredAffected`, card batch 8).",
+        "regex": batch8.LORD_REGEX.pattern,
+        "kind": "static",
+        "samples": ["Goblin Chieftain", "Elvish Archdruid"],
+        "since": "0.35",
+    },
 ]
 
 # Card batch 1 (engine 0.3.36, DSL 0.25): pattern id -> builder in `grants.py`.
@@ -1181,7 +1190,9 @@ MISSING_PATTERNS: list[dict] = [
         "regex": r"[Ss]acrifice (a|an|~|target)",
         "construct": "cost_sacrifice",
         # "When|Whenever ~ <event>, sacrifice ~." is a triggered `sacrifice` on self (0.20, P058), not a cost
-        "excepts": [(r"^(?:When|Whenever) ~ [^,.\"]+, sacrifice ~\.?$", "0.20")],
+        "excepts": [(r"^(?:When|Whenever) ~ [^,.\"]+, sacrifice ~\.?$", "0.20"),
+                    # "~" as the only thing sacrificed, in an activated ability's cost, is the source (batch 8, 0.35)
+                    (r"^(?![^\"]*[Ss]acrifice (?!~[,:]))[^:\"]*\bSacrifice ~(?:, [^:\"]*)?: [^\"]*$", "0.35")],
         "proposedNodeShape": {"cost": "sacrifice", "params": {"what": "<object>"}},
     },
     {
@@ -1867,6 +1878,9 @@ def build_from_match(pid: str, m: re.Match, sentence: str, dsl: str = "0.1") -> 
     if pid in batch6.IDS:
         read = batch6.read(sentence, dsl, parse_activation_costs) or batch6.read_joined(sentence, dsl)
         return {} if read is None or read[0] != pid else read[1]
+    if pid == batch8.LORD_ID:
+        read = batch8.read(sentence, dsl)
+        return read[1] if read else {}
     if pid == batch7.ENTERS_TAPPED_ID:
         built = batch7.build_enters_tapped(events._manifest(), dsl)
         return {} if built is None else {"ability": built}
@@ -2038,6 +2052,10 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
             return alt
         # Card batch 6 (DSL 0.35, `batch6.py`): also only what no older reader read.
         alt = batch6.read(s, dsl, parse_activation_costs)
+        if alt is not None:
+            return alt
+        # Card batch 8 (DSL 0.35, `batch8.py`): also only what no older reader read.
+        alt = batch8.read(s, dsl)
         if alt is not None:
             return alt
     if pat is None:
@@ -2509,6 +2527,8 @@ def parse_text(
                                 "proposedNodeShape": {"note": "this card's text depends on the result of the roll"}})
         order = {s: i for i, s in enumerate(sentences)}
         residue = sorted(residue, key=lambda r: order.get(r, len(order)))
+    # Card batch 8: "<a spell already read>. Draw a card." as one effect list.
+    spell, residue = batch8.append_spell_tail(spell, sentences, residue, dsl, lambda t: parse_sentences([t], dsl)[1])
     abilities = batch5.drop_unsatisfiable_planeswalker_conditions(abilities, sentences, residue, missing, _manifest_for_conditions())
     # Dedupe missing records (keyword extraction and sentence parsing can
     # flag the same sentence twice).

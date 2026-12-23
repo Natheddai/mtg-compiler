@@ -4,23 +4,23 @@
 Replaced each slice, not appended. Finished items move to `reports/` (this repo's report history is its CHANGELOG).
 
 ## Version and head <!-- budget 600 -->
-- Engine pin `0.3.51` (`capabilities-0.3.51.json`); DSL stamp `0.35`, schema `schema/card-dsl.v0.35.json` (C6). One compile path.
-- Checker: `tools/engine-checkcard/` (0.3.51 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS`: none.
+- Engine pin `0.3.52` (`capabilities-0.3.52.json`); DSL stamp `0.35`, schema `schema/card-dsl.v0.35.json` (C6). One compile path.
+- Checker: `tools/engine-checkcard/` (0.3.52 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS`: none.
 - Branch protection: ruleset on `main` (PR required, no force-push, no deletion).
 - Full text of older heads: archive block "2026-12-17, from 25ce404 — Version and head".
 
 ## Current ruling <!-- budget 900 -->
-`rulings/COMPILER-2026-12-19-long-tail-ordering.md` (C7: long-tail order, precon cards first; batch 7); report `reports/2026-12-19-batch7.md`. Earlier: batch 6 `rulings/COMPILER-2026-12-19-batch6.md`, card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
+`rulings/COMPILER-2026-12-23-c8a-repin-0.3.52.md` (C8a); report `reports/2026-12-23-c2b3dd8.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
 
-Corpus (compiler + engine checker): **all Commander-legal 3765/32502, precon 140/652, own 163/280**.
-Decks (basics excluded): **Dain 46/79, Frodo 50/76, Slow Samurai 37/73, Vrondiss 48/77** (unchanged: their blockers are engine gaps).
+Corpus (compiler + engine checker): **all Commander-legal 3901/32502, precon 147/652, own 168/280**.
+Decks (basics excluded): **Dain 48/79, Frodo 53/76, Slow Samurai 37/73, Vrondiss 48/77**.
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C7 batch 7: `mtg_compiler/batch7.py` (P105 `~ enters tapped.` as the card field `entersTapped`; `~ deals N damage to you.` as an activated second effect; ability words dropped before a trigger); hooks in `batch6.py` (signed and joined pumps, the host's own pump or grant, activated damage to any target, a one-sentence trigger of two or more clauses), `keywords.py` (`shroud`, `~ can't block`, `~ can't attack`; `extract_keywords` takes `dsl`), `activated_extras.py`, `pipeline.py`, `patterns.py` (M08 exception); `data/blocker_triage.json` (two entries); `tests/test_batch7.py`; `output/`. All read at DSL 0.35 or later only (I13).
+C8a: re-pin vendoring (manifest, sums, `schema/COMPILER_README.md`, checker); `mtg_compiler/batch8.py` (lords P106, "it gets" on a self trigger, loot, draw-and-lose, triggered search, two-enters head, "<spell>. Draw a card." tail); hooks in `batch2.py`, `batch6.py`, `patterns.py` (M07 exception: "Sacrifice ~" in a cost is the source); `data/blocker_triage.json`; `tests/test_batch8.py`; `output/`. All read at DSL 0.35 or later only (I13).
 
 ## Open items <!-- budget 5000 -->
-- **O-1 — Engine findings for relay** (report 2026-12-19-batch6): spell `scry` is in `effects` but not `effectsImplemented` (7 cards: Opt, Preordain, Deliberate, Foresee, Introduction to Prophecy, Tamiyo's Epiphany, Sand Augury; checker "node 'scry' unknown"); the smoke cannot cast a destroy spell with no target in play (Shatter, Smelt, Demystify, Verdigris, Quiet Purity, Battle Display) or activate Skull of Orm, Protomatter Powder, Phyrexian Reclamation; "draw N then discard N" fails the hand-count check (Careful Study, Prying Eyes, Thoughtflare); "return a creature you control" on enter makes the probe creature bounce itself ("did not enter": Keymaster Rogue, Shrieking Drake, Storm Sculptor, Whitemane Lion); Old Gnawbone's `dealsDamage` watcher and Steel Wrecking Ball unchanged. Earlier O-1 text: archive block "2026-12-19, batch 6 trim".
+- **O-1 — Engine findings for relay** (report 2026-12-23-c2b3dd8): F3, a nonlegendary lord of its own type fails the checker ("applies to a buddy outside its selector", 67 cards); F1, Keymaster Rogue and Storm Sculptor still fail; Sachi (grantAbility to affected helper) and Seshiro (dealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball unchanged. 0.3.52 fixed the rest of the earlier list.
 - **O-2 — Parked drafts D01a-D05** (X, kicker, protection, fight, tap): stay isolated under C7 until the manifest declares the exact capability. No manifest declares variable amounts, so D01a/D01b stay parked specifically.
 - **O-4 — Untested:** `fetch_oracle.py` on Windows/macOS (stdlib only, Python 3.10+).
 - **O-5 — Faces and modes.** Adventure and transforming double-faced cards (`dfc`) are compiled; modal DFCs, `prepare` (Lorehold Archivist, batch 5) and other layouts stay refused by layout name.
@@ -37,5 +37,5 @@ C7 batch 7: `mtg_compiler/batch7.py` (P105 `~ enters tapped.` as the card field 
 - **O-32 — Engine asks of batch 7** (report 2026-12-19-batch7, ordered by precon then all cards): cycling, evoke, morph, flashback, convoke, prowess, crew, regenerate, surveil, exalted, `untap`/`counter` in spell effect lists, `pump`/`grantKeyword` with a chosen target in a trigger (92 cards now compiler-unsupported), target words land and "artifact or enchantment", modes, Auras, multi-face layouts (split 123, modal_dfc 98, prepare 67, flip 19). The reviewer relays.
 
 ## Next <!-- budget 1500 -->
-Wait for the review (the review thread merges once approved and CI is green). Then the next long-tail batch per C7's rule (re-rank from `card-status.tsv`; most of what is left needs the engine asks in O-32 first), or the next engine slice's compiler half.
-No Play re-pin until the user asks (decks unchanged since batch 6).
+Wait for the review (the review thread merges once approved and CI is green). Then C8b: the compiler half of E7a after it merges.
+No Play re-pin until the user asks.

@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.51",
+  "engine": "0.3.52",
   "dsl": "0.35",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
@@ -144,7 +144,7 @@
       "name": "Depala, Pilot Exemplar",
       "count": 1,
       "status": "residue",
-      "blocker": "Other Dwarves you control get +1/+1.",
+      "blocker": "Each Vehicle you control gets +1/+1 as long as it's a creature.",
       "refusal": null
     },
     {
@@ -248,9 +248,7 @@
     {
       "name": "Giott, King of the Dwarves",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever ~ or another Dwarf you control enters and whenever an Equipment you control enters, you may discard a card.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Glóin the Mighty // Easy Pickings",
@@ -315,7 +313,7 @@
       "name": "Magda, Brazen Outlaw",
       "count": 1,
       "status": "residue",
-      "blocker": "Other Dwarves you control get +1/+0.",
+      "blocker": "Sacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle.",
       "refusal": null
     },
     {
@@ -450,9 +448,7 @@
     {
       "name": "Thorin, King of Durin's Folk",
       "count": 1,
-      "status": "residue",
-      "blocker": "Other Dwarves you control get +1/+0 for each artifact token you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Thorin, Mountain-king",
@@ -1863,6 +1859,68 @@
       ]
     },
     {
+      "id": "giott_king_of_the_dwarves",
+      "oracleId": "c629fa91-e13c-494b-a95f-a91b7c52035a",
+      "name": "Giott, King of the Dwarves",
+      "manaCost": "{R}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Noble"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "power": 1,
+      "toughness": 1,
+      "text": "Double strike\nWhenever Giott or another Dwarf you control enters and whenever an Equipment you control enters, you may discard a card. If you do, draw a card.",
+      "keywords": [
+        "double_strike"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "anySubtypes": [
+                "Dwarf",
+                "Equipment"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "discard",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1,
+              "optional": true
+            },
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1,
+              "ifYouDid": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "gloin_the_mighty",
       "oracleId": "6505a53b-00db-44c4-8eaa-09a1a01451a4",
       "name": "Glóin the Mighty",
@@ -2937,6 +2995,81 @@
               "duration": "untilEndOfTurn"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "thorin_king_of_durin_s_folk",
+      "oracleId": "6aabead3-3c81-40b8-8a8d-8f817094d84d",
+      "name": "Thorin, King of Durin's Folk",
+      "manaCost": "{3}{R}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Noble"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Whenever Thorin or another Dwarf you control enters, create a Treasure token.\nOther Dwarves you control get +1/+0 for each artifact token you control.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Dwarf"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "createToken",
+              "predefined": "Treasure",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "power": {
+            "kind": "count",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "token": true,
+              "types": [
+                "Artifact"
+              ]
+            }
+          },
+          "toughness": 0,
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "subtypes": [
+              "Dwarf"
+            ],
+            "other": true
+          },
+          "duration": "indefinite"
         }
       ]
     },

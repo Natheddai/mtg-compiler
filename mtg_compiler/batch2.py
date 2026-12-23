@@ -330,6 +330,9 @@ _EVENT_HEAD = re.compile(r"(?:When|Whenever) (?P<subj>.+?) (?P<ev>(?:enters|atta
 def parse_head(head: str, man: dict, dsl: str) -> tuple[dict, dict] | Refused | None:
     """The trigger phrase -> (trigger, context), a `Refused`, or None. The context says what "it" means and whether the
     ability's source is the card itself (`self`)."""
+    both = batch8.two_enters_head(head, man, dsl)
+    if both is not None:
+        return both
     m = _UPKEEP.fullmatch(head)
     if m:
         source = {"controller": "you", "of": "any"} if m.group("whose") == "your" else {"of": "any"}
@@ -746,4 +749,4 @@ def read(sentence: str, dsl: str) -> tuple[str, dict] | None:
     return None
 
 
-from . import batch5, batch6  # noqa: E402  (batch 5 hooks into the trigger reader above; it imports this module back)
+from . import batch5, batch6, batch8  # noqa: E402  (batch 5 hooks into the trigger reader above; it imports this module back)
