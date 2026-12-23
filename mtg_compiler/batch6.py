@@ -581,6 +581,10 @@ def trigger_effect(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | Re
         return None
     b = body.strip().rstrip(".")
     low = b[0].lower() + b[1:] if b else b
+    from . import batch8
+    new = batch8.trigger_effect(low, ctx, man, dsl)
+    if new is not None:
+        return new
     st = State("triggered")
     obj = ctx.get("it") == "triggerObject" or ctx.get("self") is False   # a host trigger's "that creature" is the triggering one
     st.sel = {"of": "permanent", "ref": "triggerObject"} if obj else None
@@ -639,6 +643,10 @@ def trigger_effects(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | R
     if not dsl_at_least(dsl, SINCE):
         return None
     ctx = dict(ctx)
+    from . import batch8
+    whole = batch8.trigger_effect(body, ctx, man, dsl)      # card batch 8: a body read across its sentences
+    if whole is not None:
+        return whole
     effects: list[dict] = []
     for sent in _sentences(body):
         for clause in split_clauses(sent):
