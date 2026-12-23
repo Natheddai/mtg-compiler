@@ -116,4 +116,4 @@ def test_qualified_counter_target_needs_the_manifest_row():
     from mtg_compiler import batch2
     man = copy.deepcopy(MAN)
     del man["v06"]["triggerListTarget"]
-    assert isinstance(batch2.effect_target("another target creature you control", "addCounters", {}, man, DSL), Refused)
+    assert isinstance(batch2.effect_target("target creature you control", "addCounters", {}, man, DSL), Refused)

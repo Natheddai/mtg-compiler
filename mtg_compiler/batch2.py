@@ -468,19 +468,7 @@ def _shape_ok(node: str, word: str, man: dict, dsl: str) -> bool:
     return grants._trigger_shape_ok(man, dsl, node, word)
 
 
-def _listed_counter_target(sel: dict, node: str, man: dict, dsl: str) -> bool:
-    """C8e section 5: `triggerListTarget` takes a qualified chosen permanent for counters, alone or in a list."""
-    spec = man["v06"].get("triggerListTarget") or {}
-    return (node == "addCounters" and node in spec.get("listNodes", []) and _since_ok(dsl, spec.get("since"))
-            and sel.get("mode") == "target" and sel.get("of") in spec.get("of", [])
-            and ("Creature" in sel.get("types", []) or bool(sel.get("subtypes")))
-            and all(f in spec.get("fields", []) and _field_at(f, "target", man, dsl) for f in sel)
-            and _nested_ok(sel, man, dsl))
-
-
 def _target_any(sel: dict, node: str, man: dict, dsl: str) -> Refused | None:
-    if _listed_counter_target(sel, node, man, dsl):
-        return None
     spec = man["v06"].get("triggerTargetAny")
     if spec is None or node not in spec.get("nodes", []) or not _since_ok(dsl, spec.get("since")) \
             or sel.get("of") not in spec.get("of", []) or sel.get("mode") != spec.get("mode") \
@@ -495,7 +483,7 @@ def _target_any(sel: dict, node: str, man: dict, dsl: str) -> Refused | None:
     # A chosen target creature for counters needs no word entry where the manifest lists addCounters as a node with one
     # chosen target (`triggerListTarget`, "alone or in an effect list").
     listed = man["v06"].get("triggerListTarget", {})
-    if word == "targetCreature" and node == "addCounters" and node in listed.get("listNodes", []) \
+    if word in ("targetCreature", "targetCreatureYouControl") and node == "addCounters" and node in listed.get("listNodes", []) \
             and _since_ok(dsl, listed.get("since")):
         return None
     if word is not None:
