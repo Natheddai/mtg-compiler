@@ -71,9 +71,27 @@ def read(sentence: str, man: dict, dsl: str) -> tuple[str, dict] | None:
 _ATTACH_TARGET = re.compile(r"(?P<may>you may )?attach it to target creature you control", re.I)
 
 
+_ARTIFACT_TOKEN = re.compile(r'create a colorless (?P<sub>[A-Z][a-z]+) artifact token named (?P<name>[A-Z][a-z]+) with '
+                             r'"(?P<static>[^"]+?)\.?" and (?P<equip>equip \{\d+\})', re.I)
+
+
+def artifact_token(m: re.Match, man: dict, dsl: str) -> list[dict] | None:
+    """A named artifact token: no power or toughness, and it carries its own abilities."""
+    from . import tokens
+    sub = _subtype(m.group("sub"), man)
+    abilities = [tokens.read_token_ability(t, dsl) for t in (m.group("static"), m.group("equip"))]
+    if sub is None or any(a is None or isinstance(a, Refused) for a in abilities):
+        return None
+    return [{"node": "createToken", "name": m.group("name"), "types": ["Artifact"], "subtypes": [sub],
+             "abilities": abilities, "target": "you"}]
+
+
 def trigger_effect(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | None:
     """"Whenever an Equipment you control enters, you may attach it to target creature you control": "it" is the
     entering Equipment. Same shape as batch 9's "attach that Equipment"."""
+    token = _ARTIFACT_TOKEN.fullmatch(body.strip().rstrip("."))
+    if token and dsl_at_least(dsl, SINCE):
+        return artifact_token(token, man, dsl)
     m = _ATTACH_TARGET.fullmatch(body.strip().rstrip("."))
     if not m or ctx.get("it") != "triggerObject" or not dsl_at_least(dsl, SINCE):
         return None

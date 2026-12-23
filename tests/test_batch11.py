@@ -21,7 +21,7 @@ from mtg_compiler.version import manifest_dsl  # noqa: E402
 
 DSL = manifest_dsl()
 MAN = events._manifest()
-CARDS = ["Explore", "Sigarda's Aid"]
+CARDS = ["Explore", "Sigarda's Aid", "Iron Hills Blacksmith"]
 
 
 @pytest.fixture(scope="module")
