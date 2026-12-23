@@ -17,14 +17,12 @@ Decks (basics excluded): **Dain 50/79, Frodo 57/76, Slow Samurai 42/73, Vrondiss
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C8c in progress (`rulings/COMPILER-2026-12-23-c8c-repin-0.3.54.md`, branch `claude/project-thread-j405a1`, contains 98wmwe; no PR yet).
-Done: ruling; vendoring; oracle port; after-the-stamp test markers moved "0.37"->"0.38" (f07f984).
-pytest at f07f984: 15 failed, 2562 passed, 144 skipped. Causes:
-- `roundtrip_v06.py` lacks amount kinds `countersOn`, `attachedTo`, `sharesType` and effect `removeKeyword` (also update the kind set at the end of the amounts round-trip test).
-- golden and `test_oracle_v06` corpus still stamped 0.3.53/0.36: regenerate, then check constraint 21 (`test_removing_any_reachable_constraint...`) against `ManifestOracle.cs.txt`.
-- stale outputs: perchance vocabulary (`tools/perchance_vocab.py capabilities-0.3.54.json --write`), decks, blocker triage, corpus line.
-- `test_batch5` sequence-triggers test failed only for lack of .NET: install it and rerun.
-Left: the above; section 2 (nine cards, `batch10.py`); section 3 if it fits; section 5 (O-1 line); `tools/prepush.sh`; report; PR.
+C8c in progress (`rulings/COMPILER-2026-12-23-c8c-repin-0.3.54.md`, branch `claude/project-thread-v4zvca`, contains j405a1; no PR yet).
+Done: ruling; vendoring; oracle port; test markers "0.38"; renderers for `countersOn`, `attachedTo`, `sharesType`, `removeKeyword` (469f256).
+pytest at 469f256: 13 failed, 2564 passed, 144 skipped.
+- Regenerate (after the cards): golden and `test_oracle_v06` corpus (still 0.3.53/0.36), perchance vocabulary (`tools/perchance_vocab.py capabilities-0.3.54.json --write`), decks, blocker triage, corpus line. Then check constraint 21 and permissive-entry tests against `ManifestOracle.cs.txt`.
+- `test_batch5` sequence-triggers: needs .NET; install and rerun.
+Left: section 2 (nine cards, `batch10.py`, commit per shape); regeneration; section 3 if it fits; section 5 (O-1 line); `tools/prepush.sh`; report; PR.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; 10 cards are checker-unsupported. Nonlegendary lords, Keymaster Rogue and Storm Sculptor now pass.
