@@ -27,6 +27,7 @@ SINCE = "0.39"
 TRIGGER_ID = "P130_look_top_trigger"
 WHILE_ID = "P132_keyword_while_another"
 _WHILE_ANOTHER = re.compile(r"(?:this creature|~) has (?P<kw>[a-z ]+) as long as you control another (?P<sub>[A-Z][a-z]+)\.", re.I)
+SPELL_ID = "P135_protection_spell"
 _NUM = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7}
 
 _LOOK_MANY = re.compile(
@@ -34,14 +35,18 @@ _LOOK_MANY = re.compile(
     r"you may reveal (?P<take>an?|up to [a-z]+) (?P<what>[a-z ]+?) cards? from among them and put (?:it|them) into your hand\. "
     r"put the rest on the bottom of your library in a random order", re.I)
 _LOOK_ONE = re.compile(
-    r"look at the top card of your library\. if it's a (?P<creature>creature )?card of the chosen type, "
+    r"look at the top card of your library\. if it's an? (?:(?P<what>[a-z ]+?) )?card(?P<chosen> of the chosen type)?, "
     r"you may reveal it and put it into your hand"
     r"(?P<gy>\. if you don't put the card into your hand, you may put it into your graveyard)?", re.I)
+_LOOK_OTHER_REST = re.compile(
+    r"look at the top [a-z]+ cards of your library\. you may (?:reveal )?.+? from among them .+?"
+    r"put the rest (?:on the bottom of your library in any order|into your graveyard)", re.I)
 _PAY = re.compile(r"you (?P<may>may )?pay (?P<mana>(?:\{[^}]+\})+)\. (?P<link>if|when) you do, (?P<rest>.+)", re.I)
 _ATTACH_IT = re.compile(r"attach (?:~|this equipment) to it", re.I)
 _TOKEN_PER_TYPE = re.compile(r"choose a creature type\. create (?P<tok>an? .+? token) for each creature you control of that type",
                              re.I)
-_PROT_GROUP = re.compile(r"Choose a color\. (?P<subj>.+?) gain protection from the chosen color until end of turn\.", re.I)
+_PROT_GROUP = re.compile(r"(?:Choose a color\. (?P<subj>.+?) gain protection from the chosen color"
+                         r"|(?P<subj2>Creatures you control) gain protection from the color of your choice) until end of turn\.", re.I)
 _PROT_ONE = re.compile(r"(?P<counter>Put a \+1/\+1 counter on target creature you control\. It|Target creature(?: you control)?)"
                        r" gains protection from the color of your choice until end of turn\.", re.I)
 _PUT_BACK = re.compile(r"(?P<costs>[^:]+): Draw (?P<n>two|three|four|five) cards, then put (?P<m>two|three) cards from your "
@@ -78,14 +83,21 @@ def _look_one(m: re.Match, man: dict, dsl: str) -> list[dict] | Refused | None:
     spec = _spec(man, dsl)
     if isinstance(spec, Refused):
         return spec
-    from . import batch10
-    chosen = batch10.chosen_type(man, dsl, "looked")
-    if isinstance(chosen, Refused):
-        return chosen
-    flt: dict = {"of": "card"}
-    if m.group("creature"):
-        flt["types"] = ["Creature"]
-    flt["subtypes"] = [chosen]
+    chosen = None
+    if m.group("chosen"):
+        from . import batch10
+        chosen = batch10.chosen_type(man, dsl, "looked")
+        if isinstance(chosen, Refused):
+            return chosen
+    what = m.group("what")
+    if m.group("chosen"):
+        if what and what.lower() != "creature":
+            return None
+        flt: dict = {"of": "card", **({"types": ["Creature"]} if what else {}), "subtypes": [chosen]}
+    else:
+        flt = _filter(what) if what else None
+        if flt is None:
+            return None
     return [{"node": "lookTop", "count": 1, "take": {"filter": flt, "upTo": 1},
              "rest": "topOrGraveyard" if m.group("gy") else "top"}]
 
@@ -172,7 +184,7 @@ def spell(text: str, man: dict, dsl: str) -> dict | Refused | None:
     if isinstance(choose, Refused):
         return choose
     if group:
-        got = _grant_from_chosen(f"{group.group('subj')} gain flying until end of turn.", dsl)
+        got = _grant_from_chosen(f"{group.group('subj') or group.group('subj2')} gain flying until end of turn.", dsl)
         if got is None or got[1]["target"].get("mode") != "each":
             return None
         return {"spell": {"targets": got[0], "effects": [choose, got[1]]}}
@@ -217,6 +229,8 @@ def trigger_effect(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | Re
         m = regex.fullmatch(b)
         if m:
             return build(m, man, dsl)
+    if _LOOK_OTHER_REST.fullmatch(b):
+        return Refused("look_top_rest", "lookTop puts the rest on the bottom at random, or one card back or in the graveyard")
     return None
 
 
@@ -266,6 +280,9 @@ def read_joined(sentence: str, man: dict, dsl: str) -> tuple[str, dict] | None:
     m = _WHILE_ANOTHER.fullmatch(sentence.strip())
     if m:
         return _while_another(m, man, dsl)
+    got = spell(sentence, man, dsl) if "color of your choice" in sentence else None
+    if isinstance(got, dict):
+        return SPELL_ID, got
     m = _PUT_BACK.fullmatch(sentence.strip())
     if m:
         return _put_back(m, man, dsl)
