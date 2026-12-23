@@ -20,5 +20,4 @@ The other test files were not rerun after the port.
 
 Left:
 1. The two real failures above.
-, `_effect_word`).
 2. Section 2 cards (lookTop first: Dáin's Company, Herald's Horn, Gathering Stone), sections 3 and 5, outputs, full tests, report, PR.
