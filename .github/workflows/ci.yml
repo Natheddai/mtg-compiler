@@ -27,6 +27,8 @@ jobs:
           git diff --exit-code output/v06/corpus-line.md output/v06/corpus-line.json output/v06/card-status.tsv output/v06/card-status.header.md
           test -z "$(git status --porcelain output/v06/)" || { git status --porcelain output/v06/; exit 1; }
           cat output/v06/corpus-line.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Text check (every fully supported card against its official text)
+        run: python tools/text_check.py
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
