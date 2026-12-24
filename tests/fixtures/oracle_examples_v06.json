@@ -419,7 +419,7 @@
       "card": {
         "id": "fireball",
         "manaCost": "{1}{R}",
-        "name": "Fireball",
+        "name": "Made-up Fireball",
         "oracleId": "fb",
         "spell": {
           "effects": [
@@ -1764,7 +1764,7 @@
       "card": {
         "id": "wrath",
         "manaCost": "{2}{W}{W}",
-        "name": "Wrath of God",
+        "name": "Made-up Wrath",
         "oracleId": "w",
         "spell": {
           "effects": [

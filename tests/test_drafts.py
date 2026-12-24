@@ -184,7 +184,7 @@ def test_tap_cost_vs_effect_disjoint():
     effect_tap = build_draft("D05_tap", m)["spell"]["effects"][0]
     assert "node" in effect_tap and "cost" not in effect_tap
     schema = json.loads((ROOT / "schema" / "card-dsl.v0.1.json").read_text(encoding="utf-8"))
-    card = {"id": "x", "oracleId": "x", "name": "X", "types": ["Sorcery"],
+    card = {"id": "x", "oracleId": "x", "name": "Made-up Spell", "types": ["Sorcery"],
             "spell": {"targets": "targetCreature", "effects": [effect_tap]}}
     assert validate_against_schema({"schemaVersion": "0.1", "cards": [card]}, schema) != []
 

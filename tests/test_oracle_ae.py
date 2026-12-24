@@ -204,7 +204,7 @@ def test_vocabulary_without_the_key_marks_nothing():
 # =================================================================== engine 0.3.6: plain Enchantment, T1 target by position
 
 def _card(types, subtypes=(), abilities=(), **extra):
-    c = {"id": "x", "oracleId": "o-x", "name": "X", "types": list(types), "abilities": list(abilities), **extra}
+    c = {"id": "x", "oracleId": "o-x", "name": "Made-up Card", "types": list(types), "abilities": list(abilities), **extra}
     if subtypes:
         c["subtypes"] = list(subtypes)
     return c
