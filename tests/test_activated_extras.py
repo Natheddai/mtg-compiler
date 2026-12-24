@@ -220,7 +220,7 @@ def test_a_lone_gain_life_sentence_is_still_a_spell():
 
 HAND_ABLATIONS = [
     ("zone hand not implemented", lambda m: m["v06"]["abilityKinds"]["activated"]["fields"]["zone"]["implemented"].remove("hand")),
-    ("zone since after the stamp", lambda m: m["v06"]["abilityKinds"]["activated"]["fields"]["zone"].update(since="0.44")),
+    ("zone since after the stamp", lambda m: m["v06"]["abilityKinds"]["activated"]["fields"]["zone"].update(since="0.45")),
     ("discard cost not implemented", lambda m: m["v06"]["abilityKinds"]["activated"]["costsImplemented"].remove("discard")),
     ("discard scope self", lambda m: m["v06"]["costs"]["kinds"]["discard"]["objectScope"].remove("self")),
     ("discard position activated", lambda m: m["v06"]["costs"]["kinds"]["discard"]["positions"].remove("activated")),

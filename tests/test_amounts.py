@@ -339,7 +339,7 @@ def test_ablation_the_amount_kind_gates_its_phrase(body, owner, kind):
     assert _builds(body, owner, MANIFEST)
     assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"].pop(kind)))
     # a kind not yet supported at this DSL is refused by name, not emitted
-    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.44")))
+    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.45")))
     assert not _builds(body, owner, _ablated(
         lambda m: m["v06"]["amount"]["kinds"][kind].update(implementedPositions=[])))
 
