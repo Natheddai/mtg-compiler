@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from deck_report import compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.41.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.42.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
 DSL = "0.42"
 

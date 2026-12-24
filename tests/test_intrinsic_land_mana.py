@@ -24,7 +24,7 @@ def _load(path: str):
 
 
 MANIFEST = _load(f"capabilities-{ENGINE_VERSION}.json")
-SCHEMA = _load("schema/card-dsl.v0.41.json")
+SCHEMA = _load("schema/card-dsl.v0.42.json")
 _DOC = _load("data/oracle/corpus-oracle.json")
 BY_NAME = {c["name"]: c for c in (_DOC.get("data", _DOC) if isinstance(_DOC, dict) else _DOC)}
 

@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.58.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.60.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -249,11 +249,12 @@ Exactly 1 effect. Allowed (node, target word):
 
 ### Activated abilities (`"kind": "activated"`)
 
-Costs (`costs`, 1 to 7, each kind once): `discard`, `mana`, `payLife`, `removeCounters`, `sacrifice`, `tap`, `untap`.
+Costs (`costs`, 1 to 8, each kind once): `discard`, `exert`, `mana`, `payLife`, `removeCounters`, `sacrifice`, `tap`, `untap`.
 
 Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is never written inside a `mana` amount: a cost like `{1}{R}, {T}` is two cost objects, `mana` and `tap` together, in the `costs` list. A `mana` amount is only digits and the letters W, U, B, R, G, C, each in braces.
 
 - `discard`: `{"cost": "discard"}`; optional: `count`, `selector`
+- `exert`: `{"cost": "exert"}`
 - `mana`: `{"cost": "mana", "amount": "{1}{R}"}`
 - `payLife`: `{"cost": "payLife", "amount": 1}`
 - `removeCounters`: `{"cost": "removeCounters", "count": 1, "kind": "p1p1"}`

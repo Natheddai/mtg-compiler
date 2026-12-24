@@ -513,13 +513,6 @@
    },
    "title": "granting a quoted ability"
   },
-  "hybrid-mana": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "manaPattern": "allow {R/W} {W/P}"
-   },
-   "title": "hybrid and Phyrexian mana symbols"
-  },
   "intervening-if": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -968,14 +961,6 @@
     ]
    }
   },
-  "storied": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "condition": "enduringStory",
-    "keyword": "storied"
-   },
-   "title": "storied / enduring story"
-  },
   "token-activated-or-spell": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -1087,19 +1072,6 @@
     }
    },
    "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
-  },
-  "unless-pays": {
-   "class": "engine-gap",
-   "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')",
-   "proposedNodeShape": {
-    "node": "<effect>",
-    "unlessPays": {
-     "player": "<selector>",
-     "costs": [
-      "<cost>"
-     ]
-    }
-   }
   },
   "variable-amounts": {
    "class": "engine-gap",
