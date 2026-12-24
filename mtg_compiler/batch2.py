@@ -345,6 +345,10 @@ _EVENT_HEAD = re.compile(r"(?:When|Whenever) (?P<subj>.+?) (?P<ev>(?:enters|atta
 def parse_head(head: str, man: dict, dsl: str) -> tuple[dict, dict] | Refused | None:
     """The trigger phrase -> (trigger, context), a `Refused`, or None. The context says what "it" means and whether the
     ability's source is the card itself (`self`)."""
+    from . import batch13
+    new = batch13.head(head, man, dsl)                    # 0.40/0.41 (C9a)
+    if new is not None:
+        return new
     both = batch8.two_enters_head(head, man, dsl)
     if both is not None:
         return both

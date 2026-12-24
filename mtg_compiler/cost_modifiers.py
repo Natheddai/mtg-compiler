@@ -244,9 +244,13 @@ def _count_selector(phrase: str, kind: str, manifest: dict, dsl: str, *, plural:
     def no(why: str) -> Refused:
         return Refused("cost_modifier_counted", why)
 
-    if re.search(r"\bhistoric\b", phrase, re.IGNORECASE):
-        return no("historic is in v06.costModifier.notExpressible (700.6)")
     spec = manifest["v06"].get("costModifier", {})
+    historic = bool(re.search(r"\bhistoric\b", phrase, re.IGNORECASE))
+    if historic:                                   # 700.6; engine 0.3.57: only `true`, only in `totalManaValue`
+        rule = spec.get("historic")
+        if not rule or not dsl_at_least(dsl, rule["since"]) or kind != rule["at"]:
+            return no("historic is read only in a total mana value (700.6)")
+        phrase = re.sub(r"\bhistoric ", "", phrase, flags=re.IGNORECASE)
     if kind not in manifest["costModifiers"].get("amountKinds", []) or "countFields" not in spec:
         return no(f"the pinned manifest does not count amount {kind}")
     read = parse_permanents(phrase, manifest, plural=plural)
@@ -260,7 +264,7 @@ def _count_selector(phrase: str, kind: str, manifest: dict, dsl: str, *, plural:
     for field in sorted(sel):
         if not _field_ok(field, "effectCount", set(spec["countFields"]), manifest, dsl):
             return no(f"{field}: not a count field in the pinned manifest")
-    return sel
+    return {**sel, "historic": True} if historic else sel
 
 
 AFFINITY_REGEX = r"^Affinity for (?!(?:[A-Za-z' -]* )?(?:you|your|opponents?|controls?|battlefield)\b)(?P<np>[A-Za-z' -]+)\.$"
@@ -462,6 +466,19 @@ def _turn(pre: str, tail: str) -> tuple[str | None, bool] | Refused | None:
     return turn
 
 
+def _graveyard_count(subj: str, amount: str, tail: str, manifest: dict, dsl: str) -> dict | None:
+    """"This spell costs {1} less to cast for each creature card in your graveyard." (manifest graveyardCount)."""
+    spec = manifest["v06"].get("costModifier", {}).get("graveyardCount")
+    m = re.fullmatch(r" for each (?:(?P<type>artifact|creature|enchantment|land|instant|sorcery) )?card in your "
+                     r"graveyard\.?", tail, re.IGNORECASE)
+    if not m or not spec or not dsl_at_least(dsl, spec["since"]) or subj.lower() != "this spell" or "X" in amount:
+        return None
+    per = {"of": spec["of"], "zone": spec["zone"], "controller": spec["controller"]}
+    if m.group("type"):
+        per["types"] = [m.group("type").capitalize()]
+    return {"mana": amount, "per": per}
+
+
 def build_cost_modifier(m: re.Match, manifest: dict | None = None,
                         dsl: str | None = None) -> dict | Refused | None:
     """A REGEX match -> {"ability": ...}, {"self": ...} (the card field) or {"abilityCost": ...} (an activated
@@ -484,7 +501,10 @@ def build_cost_modifier(m: re.Match, manifest: dict | None = None,
     turn = _turn(m.group("pre"), "" if counted else tail)
     if turn is None or isinstance(turn, Refused):
         return turn
-    if counted:
+    graveyard = _graveyard_count(subj, amount, tail, man, dsl) if counted else None
+    if graveyard is not None:
+        amount_body = graveyard
+    elif counted:
         amount_body = _counted_amount(tail, amount, man, dsl)
         if isinstance(amount_body, Refused):
             return amount_body

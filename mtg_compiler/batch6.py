@@ -662,6 +662,10 @@ def trigger_effects(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | R
     ctx = dict(ctx)
     from . import batch8, batch9
     from . import batch11, batch12
+    from . import batch13
+    new13 = batch13.trigger_effect(body, ctx, man, dsl)
+    if new13 is not None:
+        return new13
     looked = batch12.trigger_effect(body, ctx, man, dsl)
     if looked is not None:
         return looked

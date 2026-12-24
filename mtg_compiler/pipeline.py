@@ -66,6 +66,13 @@ def build_card_dsl(
         raise ValueError("more than one self cost modifier: parse_sentences keeps at most one")
     if own:
         card["costModifier"] = own[0]
+    # P141's marker is the card field `alternativeCost` (0.40).
+    alt = [a["_alternativeCost"] for a in abilities if "_alternativeCost" in a]
+    abilities = [a for a in abilities if "_alternativeCost" not in a]
+    if len(alt) > 1:
+        raise ValueError("more than one alternative cost")
+    if alt:
+        card["alternativeCost"] = alt[0]
     # P105's marker ("~ enters tapped.", card batch 7) is the card field `entersTapped`, not an ability.
     if any("_entersTapped" in a for a in abilities):
         abilities = [a for a in abilities if "_entersTapped" not in a]
