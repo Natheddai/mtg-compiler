@@ -2478,6 +2478,23 @@ def _manifest_for_conditions() -> dict:
     return events._manifest()
 
 
+def _refuse_shared_target(spell: dict | None, sentences: list[str], residue: list[str],
+                          missing: list[dict]) -> tuple[dict | None, list[str]]:
+    """C9a (CR 601.2c; Agony Warp ruling 2017-03-14): each "target" in a spell picks its own. The engine asks once for a
+    spell, so one that says "target <noun>" twice is refused, never compiled with one shared target (C4)."""
+    if spell is None:
+        return spell, residue
+    text = [s for s in sentences if ":" not in s]
+    nouns = [n.lower() for s in text for n in re.findall(r"\btarget ([a-z]+)", s, re.IGNORECASE) if n.lower() != "of"]
+    if len(nouns) == len(set(nouns)):
+        return spell, residue
+    bad = [s for s in text if re.search(r"\btarget [a-z]", s, re.IGNORECASE)]
+    for s in bad:
+        missing.append({"construct": "shared_target", "oraclePhrase": s.strip(),
+                        "proposedNodeShape": {"note": "a spell with two \"target\"s of one noun needs two choices"}})
+    return None, residue + [s for s in bad if s not in residue]
+
+
 def parse_text(
     oracle_text: str,
     dsl: str = "0.1",
@@ -2548,6 +2565,7 @@ def parse_text(
         residue = sorted(residue, key=lambda r: order.get(r, len(order)))
     # Card batch 8: "<a spell already read>. Draw a card." as one effect list.
     spell, residue = batch8.append_spell_tail(spell, sentences, residue, dsl, lambda t: parse_sentences([t], dsl)[1])
+    spell, residue = _refuse_shared_target(spell, sentences, residue, missing)
     abilities = batch5.drop_unsatisfiable_planeswalker_conditions(abilities, sentences, residue, missing, _manifest_for_conditions())
     # Dedupe missing records (keyword extraction and sentence parsing can
     # flag the same sentence twice).
