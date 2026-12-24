@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 35,
+  "cardsNotFullySupported": 30,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -24,7 +24,6 @@
         "Leonardo, Sewer Samurai",
         "Mystic Forge",
         "Rhythm of the Wild",
-        "Rishkar's Expertise",
         "Strionic Resonator",
         "The Wandering Emperor",
         "Wyll's Reversal"
@@ -36,49 +35,6 @@
         "static": "ruleChange"
       },
       "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Crucible of the Spirit Dragon",
-        "Kentaro, the Smiling Cat",
-        "Klauth, Unrivaled Ancient",
-        "Summon: Yojimbo",
-        "Underdark Rift",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "variable-amounts",
-      "proposedNodeShape": {
-        "amount": {
-          "kind": "count",
-          "of": "<selector>"
-        }
-      },
-      "title": "X and counted amounts"
-    },
-    {
-      "cardsBlocked": [
-        "Banishing Slash",
-        "Druid of Purification",
-        "Summon: Yojimbo",
-        "The Eternal Wanderer",
-        "The Wandering Emperor",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "destroy-nonCreature",
-      "proposedNodeShape": {
-        "node": "destroy",
-        "target": {
-          "mode": "target",
-          "of": "permanent",
-          "types": [
-            "Artifact"
-          ]
-        }
-      },
-      "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
     },
     {
       "cardsBlocked": [
@@ -98,6 +54,25 @@
         }
       },
       "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
+    },
+    {
+      "cardsBlocked": [
+        "Banner of Kinship",
+        "Crucible of the Spirit Dragon",
+        "Klauth, Unrivaled Ancient",
+        "Summon: Yojimbo",
+        "Underdark Rift",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "variable-amounts",
+      "proposedNodeShape": {
+        "amount": {
+          "kind": "count",
+          "of": "<selector>"
+        }
+      },
+      "title": "X and counted amounts"
     },
     {
       "cardsBlocked": [
@@ -121,43 +96,25 @@
     },
     {
       "cardsBlocked": [
-        "Buster Sword",
-        "Cadric, Soul Kindler",
-        "Depala, Pilot Exemplar",
-        "Dwarven Vigilantes",
-        "Taurean Mauler"
-      ],
-      "cardsUnblocked": [],
-      "id": "may-and-if-you-do",
-      "proposedNodeShape": {
-        "effect": {
-          "optional": true,
-          "then": []
-        }
-      },
-      "title": "optional effects ('you may', 'if you do') and optional costs"
-    },
-    {
-      "cardsBlocked": [
         "Banishing Slash",
-        "Buster Sword",
-        "Rishkar's Expertise",
+        "Druid of Purification",
+        "Summon: Yojimbo",
         "The Eternal Wanderer",
-        "Winds of Abandon"
+        "The Wandering Emperor"
       ],
       "cardsUnblocked": [],
-      "id": "multi-effect",
+      "id": "destroy-nonCreature",
       "proposedNodeShape": {
-        "abilityKinds": {
-          "spell": {
-            "implementedEffects": 2
-          },
-          "triggered": {
-            "implementedEffects": 2
-          }
+        "node": "destroy",
+        "target": {
+          "mode": "target",
+          "of": "permanent",
+          "types": [
+            "Artifact"
+          ]
         }
       },
-      "title": "two or more effects in one spell or trigger"
+      "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
     },
     {
       "cardsBlocked": [
@@ -213,22 +170,6 @@
     },
     {
       "cardsBlocked": [
-        "Buster Sword",
-        "Crown of Gondor",
-        "Kentaro, the Smiling Cat",
-        "Rishkar's Expertise"
-      ],
-      "cardsUnblocked": [],
-      "id": "cost-modifiers",
-      "proposedNodeShape": {
-        "amount": "-1",
-        "applies": "<selector>",
-        "static": "modifyCost"
-      },
-      "title": "cost reductions, taxes and alternative equip costs"
-    },
-    {
-      "cardsBlocked": [
         "Barbarian Class",
         "Chaos Dragon",
         "Underdark Rift",
@@ -262,6 +203,23 @@
         ]
       },
       "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
+    },
+    {
+      "cardsBlocked": [
+        "Cadric, Soul Kindler",
+        "Depala, Pilot Exemplar",
+        "Dwarven Vigilantes",
+        "Taurean Mauler"
+      ],
+      "cardsUnblocked": [],
+      "id": "may-and-if-you-do",
+      "proposedNodeShape": {
+        "effect": {
+          "optional": true,
+          "then": []
+        }
+      },
+      "title": "optional effects ('you may', 'if you do') and optional costs"
     },
     {
       "cardsBlocked": [
@@ -314,24 +272,6 @@
         "cost": "exert|exile|sacrificeOther|removeCounters"
       },
       "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
-    },
-    {
-      "cardsBlocked": [
-        "Leonardo, Sewer Samurai",
-        "Prismatic Strands",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "additional-cost",
-      "proposedNodeShape": {
-        "additionalCosts": [
-          {
-            "cost": "discard",
-            "count": 1
-          }
-        ]
-      },
-      "title": "additional or alternative casting costs"
     },
     {
       "cardsBlocked": [
@@ -445,6 +385,25 @@
     },
     {
       "cardsBlocked": [
+        "Banishing Slash",
+        "The Eternal Wanderer"
+      ],
+      "cardsUnblocked": [],
+      "id": "multi-effect",
+      "proposedNodeShape": {
+        "abilityKinds": {
+          "spell": {
+            "implementedEffects": 2
+          },
+          "triggered": {
+            "implementedEffects": 2
+          }
+        }
+      },
+      "title": "two or more effects in one spell or trigger"
+    },
+    {
+      "cardsBlocked": [
         "The Eternal Wanderer",
         "The Wandering Emperor"
       ],
@@ -527,6 +486,22 @@
     },
     {
       "cardsBlocked": [
+        "Leonardo, Sewer Samurai"
+      ],
+      "cardsUnblocked": [],
+      "id": "additional-cost",
+      "proposedNodeShape": {
+        "additionalCosts": [
+          {
+            "cost": "discard",
+            "count": 1
+          }
+        ]
+      },
+      "title": "additional or alternative casting costs"
+    },
+    {
+      "cardsBlocked": [
         "Barbarian Class"
       ],
       "cardsUnblocked": [],
@@ -540,6 +515,19 @@
         ]
       },
       "title": "Class levels"
+    },
+    {
+      "cardsBlocked": [
+        "Crown of Gondor"
+      ],
+      "cardsUnblocked": [],
+      "id": "cost-modifiers",
+      "proposedNodeShape": {
+        "amount": "-1",
+        "applies": "<selector>",
+        "static": "modifyCost"
+      },
+      "title": "cost reductions, taxes and alternative equip costs"
     },
     {
       "cardsBlocked": [
@@ -649,24 +637,6 @@
     },
     {
       "cardsBlocked": [
-        "Prismatic Strands"
-      ],
-      "cardsUnblocked": [],
-      "id": "replacement-damage-rules",
-      "proposedNodeShape": {
-        "instead": {
-          "amount": 2,
-          "mode": "plus"
-        },
-        "replaces": {
-          "event": "damage",
-          "source": "<selector>"
-        }
-      },
-      "title": "damage prevention or modification with filters and rules-changing replacements"
-    },
-    {
-      "cardsBlocked": [
         "The Eternal Wanderer"
       ],
       "cardsUnblocked": [],
@@ -703,20 +673,6 @@
         ]
       },
       "title": "Saga chapters (lore counters, chapter abilities, sacrifice after the last chapter)"
-    },
-    {
-      "cardsBlocked": [
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "search-library",
-      "proposedNodeShape": {
-        "destination": "hand|battlefield|libraryTop",
-        "filter": "<selector>",
-        "node": "searchLibrary",
-        "shuffle": true
-      },
-      "title": "search a library"
     },
     {
       "cardsBlocked": [
@@ -806,7 +762,7 @@
       "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
     }
   ],
-  "engineVersion": "0.3.65",
+  "engineVersion": "0.3.67",
   "groups": [
     {
       "capabilities": [
@@ -1027,40 +983,6 @@
     },
     {
       "capabilities": [
-        "destroy-nonCreature"
-      ],
-      "cards": [
-        "Winds of Abandon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "exile target creature you don't control."
-    },
-    {
-      "capabilities": [
-        "additional-cost"
-      ],
-      "cards": [
-        "Prismatic Strands"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "flashback—tap an untapped white creature you control."
-    },
-    {
-      "capabilities": [
-        "multi-effect",
-        "search-library"
-      ],
-      "cards": [
-        "Winds of Abandon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "for each creature exiled this way, its controller searches their library for a basic land card."
-    },
-    {
-      "capabilities": [
         "keywords-new"
       ],
       "cards": [
@@ -1225,28 +1147,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "nontoken creatures you control have riot."
-    },
-    {
-      "capabilities": [
-        "additional-cost"
-      ],
-      "cards": [
-        "Winds of Abandon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "overload {M}."
-    },
-    {
-      "capabilities": [
-        "replacement-damage-rules"
-      ],
-      "cards": [
-        "Prismatic Strands"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "prevent all damage that sources of the color of your choice would deal this turn."
     },
     {
       "capabilities": [
@@ -1425,17 +1325,6 @@
     },
     {
       "capabilities": [
-        "search-library"
-      ],
-      "cards": [
-        "Winds of Abandon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "those players put those cards onto the battlefield tapped, then shuffle."
-    },
-    {
-      "capabilities": [
         "mana-restricted",
         "trigger-grant"
       ],
@@ -1531,19 +1420,6 @@
     },
     {
       "capabilities": [
-        "cost-modifiers",
-        "may-and-if-you-do",
-        "multi-effect"
-      ],
-      "cards": [
-        "Buster Sword"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost."
-    },
-    {
-      "capabilities": [
         "token-in-trigger",
         "trigger-events"
       ],
@@ -1630,19 +1506,6 @@
     },
     {
       "capabilities": [
-        "cost-modifiers",
-        "multi-effect",
-        "rules-effects"
-      ],
-      "cards": [
-        "Rishkar's Expertise"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may cast a spell with mana value N or less from your hand without paying its mana cost."
-    },
-    {
-      "capabilities": [
         "library-top",
         "rules-effects"
       ],
@@ -1675,18 +1538,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "you may look at the top card of your library any time."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Kentaro, the Smiling Cat"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may pay {M} rather than pay the mana cost for samurai spells you cast, where x is that spell's mana value."
     },
     {
       "capabilities": [

@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, other_casts, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -2048,6 +2048,12 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
     joined = batch6.read_joined(s, dsl)
     if joined is not None:                                 # P102-P104: a text only `batch6.join` makes (DSL 0.35)
         return joined
+    cast = other_casts.read(" ".join(s.split()), events._manifest(), dsl, batch14.parse_costs)   # P177-P179 (0.44)
+    if isinstance(cast, Refused):
+        return None, {"missing_only": {"construct": cast.construct, "oraclePhrase": s.strip(),
+                                       "proposedNodeShape": {"note": cast.reason}}}
+    if cast is not None:
+        return "P177_cast", cast
     early = _read_043(s, dsl)                              # P164-P175 (DSL 0.43)
     if early is not None:
         return early
@@ -2541,7 +2547,8 @@ def parse_text(
     chosen = choices.read_text(oracle_text, events._manifest(), dsl, parse_text)   # P160-P163: bullets and gift (0.43)
     if chosen is not None:
         return chosen
-    marked = batch7.strip_ability_words(mark_after_activated(oracle_text), dsl)   # card batch 7: 'Landfall — Whenever ...'
+    lines, ways = other_casts.split_ways(mark_after_activated(oracle_text), dsl)     # P176: overload, flashback (0.44)
+    marked = batch7.strip_ability_words(lines, dsl)        # card batch 7: 'Landfall — Whenever ...'
     if dsl_at_least(dsl, "0.25"):
         marked = grants.join_attach_then_grant(marked)     # P071: the attach trigger and its "That creature gains"
     marked = batch3.join(marked, dsl)                      # P079 / P086: two-sentence wordings read as one (0.27)
@@ -2554,6 +2561,7 @@ def parse_text(
     marked = x_costs.join(marked) if dsl_at_least(dsl, "0.43") else marked   # P168
     marked = exile_play.join(marked, dsl)                  # P169/P170
     marked = auras.join(marked, dsl)                       # P175
+    marked = other_casts.join(marked, dsl)                 # P179
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)
@@ -2604,7 +2612,10 @@ def parse_text(
         residue = sorted(residue, key=lambda r: order.get(r, len(order)))
     # Card batch 8: "<a spell already read>. Draw a card." as one effect list.
     spell, residue = batch8.append_spell_tail(spell, sentences, residue, dsl, lambda t: parse_sentences([t], dsl)[1])
+    spell, residue = other_casts.append_free_cast(spell, sentences, residue, events._manifest(), dsl, batch8._shape_key)
     spell, residue = _refuse_shared_target(spell, sentences, residue, missing)
+    spell, residue, way_missing = other_casts.apply_ways(ways, spell, modes, residue, events._manifest(), dsl)
+    missing.extend(way_missing)
     abilities = batch5.drop_unsatisfiable_planeswalker_conditions(abilities, sentences, residue, missing, _manifest_for_conditions())
     # Dedupe missing records (keyword extraction and sentence parsing can
     # flag the same sentence twice).

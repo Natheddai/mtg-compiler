@@ -400,6 +400,9 @@ EFFECTS = {
     "chooseSource": lambda e: "the next time a source of your choice would deal damage this turn, that damage is "
                               f"dealt to {render_selector(e['target'])} instead",
     "cantCast": lambda e: f"{e.get('players')} can't cast spells this turn",
+    "castFree": lambda e: "you may cast " + (render_selector(e["filter"]) if e.get("filter") else "a spell")   # 0.44
+                          + (f" with mana value {e.get('compare')} {render_amount(e['manaValue'])}" if "manaValue" in e else "")
+                          + " from your hand without paying its mana cost",
     "exileTop": lambda e: f"exile the top {render_amount(e.get('count', 1))} of your library, you may play it "   # 0.43
                           f"({e.get('play')})",
     "delayed": lambda e: f"at {e.get('at')}: " + ", ".join(render_effect(x) for x in e['ability']['effects']),    # 0.43
@@ -508,6 +511,8 @@ STATICS = {
     "grantKeyword": lambda a: f"has {str(a.get('keyword', '')).replace('_', ' ')}",
     "removeKeyword": lambda a: f"loses {str(a.get('keyword', '')).replace('_', ' ')}",
     "removeAllAbilities": lambda a: "loses all abilities",
+    "castForManaValue": lambda a: "you may pay {X} rather than pay the mana cost for "            # 0.44
+                                  f"{render_selector(a['spells'])} you cast, X being its mana value",
     "freeFirstEquip": lambda a: "you may pay {0} for the first equip ability you activate each turn",   # 0.40
     "equipAtInstantSpeed": lambda a: "you may activate equip abilities as an instant",                  # 0.40
     "grantAbility": lambda a: "has an ability (" + str((a.get("ability") or {}).get("kind")) + ")",   # 0.25
@@ -723,7 +728,13 @@ def _oracle_cost_keys(low: str) -> tuple[set[str], str]:
 
 
 def render_spell(sp: dict) -> str:
-    return ", then ".join(render_effect(e) for e in sp.get("effects", []))
+    text = ", then ".join(render_effect(e) for e in sp.get("effects", []))
+    if sp.get("overload"):                                             # 0.44
+        text += f". overload {sp['overload']}"
+    if "flashback" in sp:
+        cost = sp["flashback"]
+        text += ". flashback " + (cost.get("mana") or "tap an untapped " + render_selector(cost["tap"]))
+    return text
 
 
 # ------------------------------------------------------------------ DSL inventory

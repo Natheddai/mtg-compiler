@@ -721,7 +721,7 @@ Ambuscade	residue	0	it deals damage equal to its power to target creature an opp
 Ambuscade Shaman	residue	0	dash {M}.		
 Ambush	residue	0	blocking creatures gain first strike until end of turn.		
 Ambush Commander	residue	0	forests you control are N/N green elf creatures that are still lands.;{M}, sacrifice an elf: target creature gets +N/+N until end of turn.		
-Ambush Gigapede	residue	0	when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Ambush Gigapede	fully-supported	1			
 Ambush Krotiq	residue	0	when ~ enters, return another creature you control to its owner's hand.		
 Ambush Paratrooper	fully-supported	1			
 Ambush Party	fully-supported	1			
@@ -818,7 +818,7 @@ Ancient Den	fully-supported	1			dain,frodo
 Ancient Excavation	residue	0	basic landcycling {M}.;draw cards equal to the number of cards in your hand, then discard a card for each card drawn this way.		
 Ancient Gold Dragon	residue	0	whenever ~ deals combat damage to a player, roll a d20.;you create a number of N/N blue faerie dragon creature tokens with flying equal to the result.		
 Ancient Greenwarden	residue	0	if a land entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.;you may play lands from your graveyard.		
-Ancient Grudge	residue	0	flashback {M}.		
+Ancient Grudge	checker-fail	0	no residue: checker fail	Assert.True failed: answer: Ancient Grudge needs a legal target but none exist; cannot cast (601.2).	
 Ancient Hellkite	residue	0	activate only if ~ is attacking.;{M}: ~ deals N damage to target creature defending player controls.		
 Ancient Hydra	residue	0	fading N.;{M}, remove a fade counter from ~: it deals N damage to any target.		
 Ancient Imperiosaur	residue	0	trample, ward {M}.;~ enters with N +N/+N counters on it for each creature that convoked it.		
@@ -1150,7 +1150,7 @@ Arcanist's Owl	fully-supported	1
 Arcanum Wings	residue	0	aura swap {M}.;enchanted creature has flying.		
 Arcbond	residue	0	choose target creature.;whenever that creature is dealt damage this turn, it deals that much damage to each other creature and each player.		
 Arcbound Bruiser	residue	0	modular N.		
-Arcbound Condor	residue	0	modular N.;whenever another artifact you control enters, target creature an opponent controls gets -N/-N until end of turn.		
+Arcbound Condor	residue	0	modular N.		
 Arcbound Crusher	residue	0	modular N.		
 Arcbound Fiend	residue	0	at the beginning of your upkeep, you may move a +N/+N counter from target creature onto ~.;fear.;modular N.		
 Arcbound Hybrid	residue	0	modular N.		
@@ -1665,7 +1665,7 @@ Auriok Transfixer	residue	0	{M}, {T}: tap target artifact.
 Auriok Windwalker	residue	0	{T}: attach target equipment you control to target creature you control.		
 Aurochs	residue	0	whenever ~ attacks, it gets +N/+N until end of turn for each other attacking ~.		
 Aurochs Herd	residue	0	whenever ~ attacks, it gets +N/+N until end of turn for each other attacking aurochs.		
-Auron's Inspiration	residue	0	flashback {M}.		
+Auron's Inspiration	compiler-unsupported	0	no residue: compiler unsupported (Position)		
 Auron, Venerated Guardian	fully-supported	1			slow_samurai
 Aurora Awakener	residue	0	put any number of those permanent cards onto the battlefield, then put the rest of the revealed cards on the bottom of your library in a random order.;vivid — when ~ enters, reveal cards from the top of your library until you reveal x permanent cards, where x is the number of colors among permanents you control.		
 Aurora Champion	residue	0	whenever ~ attacks, if your team controls another warrior, tap target creature.		
@@ -2035,7 +2035,7 @@ Bar the Door	fully-supported	1
 Bar the Gate	residue	0	counter target creature or planeswalker spell.;venture into the dungeon.		
 Barad-dûr	residue	0	activate only if a creature died this turn.;{M}, {T}: amass orcs x.		
 Baral and Kari Zev	residue	0	if you don't, create first mate ragavan, a legendary N/N red monkey pirate creature token.;it gains haste until end of turn.;whenever you cast your first instant or sorcery spell each turn, you may cast a spell with lesser mana value that shares a card type with it from your hand without paying its mana cost.		
-Baral's Expertise	residue	0	return up to N target artifacts and/or creatures to their owners' hands.;you may cast a spell with mana value N or less from your hand without paying its mana cost.		
+Baral's Expertise	residue	0	return up to N target artifacts and/or creatures to their owners' hands.		
 Baral, Chief of Compliance	residue	0	if you do, discard a card.;whenever a spell or ability you control counters a spell, you may draw a card.		
 Barbara Wright	residue	0	doctor's companion.;history teacher — sagas you control have read ahead.		
 Barbarian Bully	residue	0	activate only once each turn.;discard a card at random: ~ gets +N/+N until end of turn unless a player has ~ deal N damage to them.		
@@ -2136,7 +2136,7 @@ Basalt Ravager	residue	0	when ~ enters, it deals x damage to any target, where x
 Basandra, Battle Seraph	residue	0	players can't cast spells during combat.;{M}: target creature attacks this turn if able.		
 Base Camp	residue	0	spend this mana only to cast a cleric, rogue, warrior, or wizard spell or to activate an ability of a cleric, rogue, warrior, or wizard.		
 Baseball Bat	residue	0	whenever equipped creature attacks, tap up to one target creature.		
-Bash to Bits	residue	0	flashback {M}.		
+Bash to Bits	checker-fail	0	no residue: checker fail	Assert.True failed: answer: Bash to Bits needs a legal target but none exist; cannot cast (601.2).	
 Bashful Beastie	residue	0	when ~ dies, manifest dread.		
 Basic Conjuration	residue	0	look at the top N cards of your library.;put the rest on the bottom of your library in a random order.;you may reveal a creature card from among them and put it into your hand.		
 Basilica Bell-Haunt	residue	0	when ~ enters, each opponent discards a card and you gain N life.		
@@ -2167,7 +2167,7 @@ Bastion Protector	residue	0	commander creatures you control get +N/+N and have i
 Bastion of Remembrance	residue	0	whenever a creature you control dies, each opponent loses N life and you gain N life.		
 Bat Colony	residue	0	when ~ enters, create a N/N black bat creature token with flying for each mana from a cave spent to cast it.		
 Bat Whisperer	residue	0	when ~ enters, if an opponent lost life this turn, create a N/N black bat creature token with flying.		
-Bat'leth	residue	0	when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Bat'leth	fully-supported	1			
 Bathe in Dragonfire	fully-supported	1			
 Bathe in Light	residue	0	radiance — choose a color.;target creature and each other creature that shares a color with it gain protection from the chosen color until end of turn.		
 Baton of Courage	residue	0	remove a charge counter from ~: target creature gets +N/+N until end of turn.;sunburst.		
@@ -2279,7 +2279,7 @@ Bearer of Memory	residue	0	it gains trample until end of turn.;{M}: put a +N/+N 
 Bearer of Silence	residue	0	devoid.;if you do, target opponent sacrifices a creature.;when you cast this spell, you may pay {M}.		
 Bearer of the Heavens	residue	0	when ~ dies, destroy all permanents at the beginning of the next end step.		
 Bearscape	residue	0	{M}, exile N cards from your graveyard: create a N/N green bear creature token.		
-Beast Attack	residue	0	flashback {M}.		
+Beast Attack	fully-supported	1			
 Beast Hunt	residue	0	put all creature cards revealed this way into your hand and the rest into your graveyard.;reveal the top N cards of your library.		
 Beast Mode	residue	0	also put a +N/+N counter on that creature if this spell was cast using teamwork.;teamwork N.		
 Beast Walkers	residue	0	{M}: ~ gains banding until end of turn.		
@@ -2438,7 +2438,7 @@ Bess, Soul Nourisher	residue	0	whenever one or more other creatures you control 
 Bessie, the Doctor's Roadster	residue	0	crew N.;whenever ~ attacks, another target legendary creature can't be blocked this turn.		
 Bestial Bloodline	residue	0	enchanted creature gets +N/+N.		
 Bestial Fury	residue	0	when ~ enters, draw a card at the beginning of the next turn's upkeep.		
-Bestial Incursion	residue	0	flashback {M}.		
+Bestial Incursion	fully-supported	1			
 Bestial Menace	residue	0	create a N/N green snake creature token, a N/N green wolf creature token, and a N/N green elephant creature token.		
 Bestow Greatness	fully-supported	1			
 Betor, Ancestor's Voice	residue	0	at the beginning of your end step, put a number of +N/+N counters on up to one other target creature you control equal to the amount of life you gained this turn.;return up to one target creature card with mana value less than or equal to the amount of life you lost this turn from your graveyard to the battlefield.		
@@ -2496,7 +2496,7 @@ Billowing Shriekmass	residue	0	threshold — ~ gets +N/+N as long as there are N
 Bind	residue	0	counter target activated ability.		
 Bind the Monster	residue	0	enchanted creature doesn't untap during its controller's untap step.;it deals damage to you equal to its power.;when ~ enters, tap enchanted creature.		
 Binding Agony	residue	0	whenever enchanted creature is dealt damage, ~ deals that much damage to that creature's controller.		
-Binding Geist // Spectral Binding	residue	0	disturb {M}.;enchanted creature gets -N/-N.;if ~ would be put into a graveyard from anywhere, exile it instead.;whenever ~ attacks, target creature an opponent controls gets -N/-N until end of turn.		
+Binding Geist // Spectral Binding	residue	0	disturb {M}.;enchanted creature gets -N/-N.;if ~ would be put into a graveyard from anywhere, exile it instead.		
 Binding Grasp	residue	0	at the beginning of your upkeep, sacrifice ~ unless you pay {M}.;enchanted creature gets +N/+N.;you control enchanted creature.		
 Binding Mummy	residue	0	whenever another zombie you control enters, you may tap target artifact or creature.		
 Binding Negotiation	residue	0	if you do, they discard it.;otherwise, you may put a face-up exiled card they own into their graveyard.;target opponent reveals their hand.;you may choose a nonland card from it.		
@@ -2568,7 +2568,7 @@ Black Bolt, Inhuman King	residue	0	lethal voice — whenever ~ becomes the targe
 Black Carriage	residue	0	activate only during your upkeep.;sacrifice a creature: untap ~.;~ doesn't untap during your untap step.		
 Black Cat	residue	0	when ~ dies, target opponent discards a card at random.		
 Black Cat, Cunning Thief	residue	0	mana of any type can be spent to cast spells this way.;when ~ enters, look at the top N cards of target opponent's library, exile N of them face down, then put the rest on the bottom of their library in a random order.;you may play the exiled cards for as long as they remain exiled.		
-Black Dragon	residue	0	acid breath — when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Black Dragon	fully-supported	1			
 Black Dragon Gate	residue	0	as ~ enters, choose a color other than black.;{T}: add {M} or one mana of the chosen color.		
 Black Knight	fully-supported	1			
 Black Mage's Rod	residue	0	equipped creature gets +N/+N, has "whenever you cast a noncreature spell, ~ deals N damage to each opponent," and is a wizard in addition to its other types.;job select.		
@@ -2691,7 +2691,7 @@ Blessed Ghoul	fully-supported	1
 Blessed Hippogriff // Tyr's Blessing	residue	0	whenever ~ attacks, target attacking creature without flying gains flying until end of turn.		
 Blessed Light	residue	0	exile target creature or enchantment.		
 Blessed Orator	fully-supported	1			
-Blessed Reincarnation	residue	0	exile target creature an opponent controls.;rebound.;that player reveals cards from the top of their library until a creature card is revealed.;the player puts that card onto the battlefield, then shuffles the rest into their library.		
+Blessed Reincarnation	residue	0	rebound.;that player reveals cards from the top of their library until a creature card is revealed.;the player puts that card onto the battlefield, then shuffles the rest into their library.		
 Blessed Respite	residue	0	prevent all combat damage that would be dealt this turn.;target player shuffles their graveyard into their library.		
 Blessed Reversal	residue	0	you gain N life for each creature attacking you.		
 Blessed Sanctuary	residue	0	prevent all noncombat damage that would be dealt to you and creatures you control.		
@@ -2777,7 +2777,7 @@ Blisterspit Gremlin	residue	0	whenever you cast a noncreature spell, untap ~.
 Blisterstick Shaman	fully-supported	1			
 Blitz Automaton	residue	0	prototype {M} — N/N.		
 Blitz Hellion	residue	0	at the beginning of the end step, ~'s owner shuffles it into their library.		
-Blitz Leech	residue	0	remove all counters from that creature.;when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Blitz Leech	residue	0	remove all counters from that creature.		
 Blitz of the Thunder-Raptor	residue	0	if that creature or planeswalker would die this turn, exile it instead.;~ deals damage to target creature or planeswalker equal to the number of instant and sorcery cards in your graveyard.		
 Blitzball	residue	0	activate only if an opponent was dealt combat damage by a legendary creature this turn.;gooooaaaalll! — {T}, sacrifice ~: draw N cards.		
 Blitzball Shot	fully-supported	1			
@@ -3422,7 +3422,7 @@ Briar Hydra	residue	0	whenever ~ deals combat damage to a player, put x +N/+N co
 Briar Patch	residue	0	whenever a creature attacks you, it gets -N/-N until end of turn.		
 Briar Shield	residue	0	enchanted creature gets +N/+N.;sacrifice ~: enchanted creature gets +N/+N until end of turn.		
 Briarberry Cohort	residue	0	~ gets +N/+N as long as you control another blue creature.		
-Briarblade Adept	residue	0	encore {M}.;whenever ~ attacks, target creature an opponent controls gets -N/-N until end of turn.		
+Briarblade Adept	residue	0	encore {M}.		
 Briarbridge Patrol	residue	0	at the beginning of each end step, if you sacrificed N or more clues this turn, you may put a creature card from your hand onto the battlefield.;whenever ~ deals damage to one or more creatures, investigate.		
 Briarbridge Tracker	residue	0	when ~ enters, investigate.		
 Briarhorn	residue	0	evoke {M}.;when ~ enters, target creature gets +N/+N until end of turn.		
@@ -3477,7 +3477,7 @@ Brine Giant	fully-supported	1
 Brine Hag	residue	0	when ~ dies, the base power and toughness of each creature that dealt damage to it this turn become N/N.		
 Brine Seer	residue	0	counter target spell unless its controller pays {M} for each card revealed this way.;{M}, {T}: reveal any number of blue cards in your hand.		
 Brine Shaman	residue	0	{M}, sacrifice a creature: counter target creature spell.;{T}, sacrifice a creature: target creature gets +N/+N until end of turn.		
-Brinebarrow Intruder	residue	0	when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Brinebarrow Intruder	fully-supported	1			
 Brineborn Cutthroat	residue	0	whenever you cast a spell during an opponent's turn, put a +N/+N counter on ~.		
 Brinelin, the Moon Kraken	residue	0	partner.;when ~ enters and whenever you cast a spell with mana value N or greater, you may return target nonland permanent to its owner's hand.		
 Bring Down	residue	0	assist.;destroy target creature with power N or greater.		
@@ -3696,7 +3696,7 @@ Burrenton Forge-Tender	residue	0	sacrifice ~: prevent all damage a red source of
 Burrenton Shield-Bearers	residue	0	whenever ~ attacks, target creature gets +N/+N until end of turn.		
 Burrog Banemaker	fully-supported	1			
 Burrog Barrage	residue	0	target creature you control gets +N/+N until end of turn if you've cast another instant or sorcery spell this turn.;then it deals damage equal to its power to up to one target creature an opponent controls.		
-Burrog Befuddler	residue	0	when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Burrog Befuddler	fully-supported	1			
 Burrowguard Mentor	residue	0	~'s power and toughness are each equal to the number of creatures you control.		
 Burrowing	residue	0	enchanted creature has mountainwalk.		
 Burrowing Razormaw	residue	0	when ~ dies, mill N cards.		
@@ -3710,7 +3710,7 @@ Bushmaster, Coiled Henchman	residue	0	each other creature you control with a +N/
 Bushmeat Poacher	residue	0	draw a card.;{M}, {T}, sacrifice another creature: you gain life equal to the sacrificed creature's toughness.		
 Bushwhack	residue	0	choose one — ...;choose one —.;target creature you control fights target creature you don't control.		
 Bushy Bodyguard	residue	0	if you do, put N +N/+N counters on it.;offspring {M}.;when ~ enters, you may forage.		
-Buster Sword	residue	0	whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.		frodo,slow_samurai
+Buster Sword	fully-supported	1			frodo,slow_samurai
 Butch DeLoria, Tunnel Snake	residue	0	it becomes a rogue in addition to its other types.;tunnel snakes rule! — whenever ~ attacks, it gets +N/+N until end of turn for each other rogue and/or snake you control.;{M}: put a menace counter on another target creature.		
 Butcher Ghoul	residue	0	undying.		
 Butcher Orgg	residue	0	you may assign ~'s combat damage divided as you choose among defending player and/or any number of creatures they control.		
@@ -3821,7 +3821,7 @@ Call for Unity	residue	0	at the beginning of your end step, if a permanent left 
 Call of the Conclave	fully-supported	1			
 Call of the Death-Dweller	residue	0	put a deathtouch counter on either of them.;return up to N target creature cards with total mana value N or less from your graveyard to the battlefield.;then put a menace counter on either of them.		
 Call of the Full Moon	residue	0	at the beginning of each upkeep, if a player cast N or more spells last turn, sacrifice ~.;enchanted creature gets +N/+N and has trample.		
-Call of the Herd	residue	0	flashback {M}.		
+Call of the Herd	fully-supported	1			
 Call of the Nightwing	residue	0	cipher.		
 Call of the Ring	residue	0	at the beginning of your upkeep, the ring tempts you.;if you do, draw a card.;whenever you choose a creature as your ring-bearer, you may pay N life.		
 Call of the Wild	residue	0	if it's a creature card, put it onto the battlefield.;otherwise, put it into your graveyard.;{M}: reveal the top card of your library.		
@@ -4523,7 +4523,7 @@ Chasm Drake	fully-supported	1
 Chasm Guide	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Chasm Skulker	residue	0	when ~ dies, create x N/N blue squid creature tokens with islandwalk, where x is the number of +N/+N counters on ~.;whenever you draw a card, put a +N/+N counter on ~.		
 Chastise	residue	0	destroy target attacking creature.;you gain life equal to its power.		
-Chatter of the Squirrel	residue	0	flashback {M}.		
+Chatter of the Squirrel	fully-supported	1			
 Chatterfang, Squirrel General	residue	0	if one or more tokens would be created under your control, those tokens plus that many N/N green squirrel creature tokens are created instead.;{M}, sacrifice x squirrels: target creature gets +x/-x until end of turn.		
 Chatterstorm	residue	0	storm.		
 Check for Traps	residue	0	exile that card.;if an instant card or a card with flash is exiled this way, they lose N life.;otherwise, you lose N life.;target opponent reveals their hand.;you choose a nonland card from it.		
@@ -4991,7 +4991,7 @@ Cogwork Grinder	residue	0	as you draft a card, you may remove it from the draft 
 Cogwork Librarian	residue	0	as you draft a card, you may draft an additional card from that booster pack.;draft this card face up.;if you do, put this card into that booster pack.		
 Cogwork Spy	residue	0	reveal this card as you draft it.;you may look at the next card drafted from this booster pack.		
 Cogwork Tracker	residue	0	reveal this card as you draft it and note the player who passed it to you.;~ attacks a player you noted for cards named ~ each combat if able.;~ attacks each combat if able.		
-Cogwork Wrestler	residue	0	when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Cogwork Wrestler	fully-supported	1			
 Cogworker's Puzzleknot	residue	0	when ~ enters, create a N/N colorless servo artifact creature token.;{M}, sacrifice ~: create a N/N colorless servo artifact creature token.		
 Coiled Tinviper	fully-supported	1			
 Coiling Oracle	residue	0	if it's a land card, put it onto the battlefield.;otherwise, put that card into your hand.;when ~ enters, reveal the top card of your library.		
@@ -5749,7 +5749,7 @@ Crush Contraband	residue	0	choose one or both —.;exile target enchantment.
 Crush Dissent	residue	0	amass zombies N.;counter target spell unless its controller pays {M}.		
 Crush Underfoot	residue	0	choose a giant creature you control.;it deals damage equal to its power to target creature.		
 Crush of Tentacles	residue	0	if this spell's surge cost was paid, create an N/N blue octopus creature token.;return all nonland permanents to their owners' hands.;surge {M}.		
-Crush of Wurms	residue	0	flashback {M}.		
+Crush of Wurms	fully-supported	1			
 Crush the Weak	residue	0	foretell {M}.;if a creature dealt damage this way would die this turn, exile it instead.;~ deals N damage to each creature.		
 Crusher Zendikon	residue	0	enchanted land is a N/N red beast creature with trample.;it's still a land.;when enchanted land dies, return that card to its owner's hand.		
 Crushing Canopy	residue	0	choose one — ...;choose one —.;destroy target creature with flying.		
@@ -6351,7 +6351,7 @@ Deadly Cover-Up	residue	0	as an additional cost to cast this spell, you may coll
 Deadly Derision	residue	0	destroy target creature or planeswalker.		
 Deadly Designs	residue	0	any player may activate this ability.;if you do, destroy up to N target creatures.;when there are N or more plot counters on ~, sacrifice it.;{M}: put a plot counter on ~.		
 Deadly Dispute	residue	0	as an additional cost to cast this spell, sacrifice an artifact or creature.		
-Deadly Embrace	residue	0	destroy target creature an opponent controls.;then draw a card for each creature that died this turn.		
+Deadly Embrace	residue	0	then draw a card for each creature that died this turn.		
 Deadly Grub	residue	0	vanishing N.;when ~ dies, if it had no time counters on it, create a N/N green insect creature token with shroud.		
 Deadly Insect	fully-supported	1			
 Deadly Plot	residue	0	choose one — ...;choose one —.;destroy target creature or planeswalker.;return target zombie creature card from your graveyard to the battlefield tapped.		
@@ -6512,7 +6512,7 @@ Deep Forest Hermit	residue	0	vanishing N.
 Deep Freeze	residue	0	enchanted creature has base power and toughness N/N, has defender, loses all other abilities, and is a blue wall in addition to its other colors and types.		
 Deep Gnome Terramancer	residue	0	do this only once each turn.;mold earth — whenever one or more lands enter under an opponent's control without being played, you may search your library for a plains card, put it onto the battlefield tapped, then shuffle.		
 Deep Goblin Skulltaker	residue	0	at the beginning of your end step, if you descended this turn, put a +N/+N counter on ~.		
-Deep Reconnaissance	residue	0	flashback {M}.		
+Deep Reconnaissance	fully-supported	1			
 Deep Space 9	residue	0	N+ | creatures you control get +N/+N.;put all permanent cards exiled this way onto the battlefield.;station.;when ~ enters and at the beginning of your upkeep, exile the top N cards of your library.		
 Deep Space Scan	residue	0	strange new worlds — draw x cards, where x is the number of differently named lands you control.;you have no maximum hand size until your next turn.		
 Deep Spawn	residue	0	at the beginning of your upkeep, sacrifice ~ unless you mill N cards.;tap ~.;{M}: ~ gains shroud until end of turn and doesn't untap during your next untap step.		
@@ -6602,7 +6602,7 @@ Deft Dismissal	residue	0	~ deals N damage divided as you choose among one, N, or
 Deft Duelist	fully-supported	1			
 Deftblade Elite	residue	0	provoke.;{M}: prevent all combat damage that would be dealt to and dealt by ~ this turn.		
 Defy Death	residue	0	if it's an angel, put N +N/+N counters on it.;return target creature card from your graveyard to the battlefield.		
-Defy Gravity	residue	0	flashback {M}.		
+Defy Gravity	fully-supported	1			
 Dega Disciple	residue	0	{M}, {T}: target creature gets +N/+N until end of turn.		
 Dega Sanctuary	residue	0	at the beginning of your upkeep, if you control a black or red permanent, you gain N life.;if you control a black permanent and a red permanent, you gain N life instead.		
 Degavolver	residue	0	if ~ was kicked with its {M} kicker, it enters with N +N/+N counters on it and with "pay N life: regenerate ~.".;if ~ was kicked with its {M} kicker, it enters with a +N/+N counter on it and with first strike.;kicker {M} and/or {M}.		
@@ -7845,7 +7845,7 @@ Dyfed, the Guiding Hand	residue	0	+N: create N tapped powerstone tokens.;~ can b
 Dying Wail	residue	0	when enchanted creature dies, target player discards N cards.		
 Dying Wish	residue	0	when enchanted creature dies, target player loses x life and you gain x life, where x is its power.		
 Dying to Serve	residue	0	this ability triggers only once each turn.;whenever you discard one or more cards, create a tapped N/N black zombie creature token.		
-Dynacharge	residue	0	overload {M}.		
+Dynacharge	fully-supported	1			
 Dynaheir, Invoker Adept	residue	0	you may activate abilities of other creatures you control as though those creatures had haste.;you may choose new targets for the copy.;{T}: when you next activate an ability that isn't a mana ability this turn by spending N or more mana to activate it, copy that ability.		
 Dynamite Diver	residue	0	~ saddles mounts and crews vehicles as though its power were N greater.		
 Dynavolt Tower	residue	0	whenever you cast an instant or sorcery spell, you get {E}{E}.;{T}, pay {E}{E}{E}{E}{E}: ~ deals N damage to any target.		
@@ -8086,7 +8086,7 @@ Eldritch Evolution	residue	0	as an additional cost to cast this spell, sacrifice
 Eldritch Immunity	residue	0	overload {M}.;target creature you control gains protection from each color until end of turn.		
 Eldritch Pact	residue	0	target player draws x cards and loses x life, where x is the number of cards in their graveyard.		
 Electric Eel	residue	0	{M}: ~ gets +N/+N until end of turn and deals N damage to you.		
-Electric Revelation	residue	0	flashback {M}.		
+Electric Revelation	fully-supported	1			
 Electric Seaweed	residue	0	when ~ enters, until end of turn, whenever another creature dies, ~ deals N damage to each non-wall creature.		
 Electrickery	residue	0	overload {M}.;~ deals N damage to target creature you don't control.		
 Electrify	fully-supported	1			
@@ -8129,7 +8129,7 @@ Elenda and Azor	residue	0	at the beginning of each end step, you may pay N life.
 Elenda's Hierophant	residue	0	when ~ dies, create x N/N white vampire creature tokens with lifelink, where x is its power.		
 Elenda, Saint of Dusk	residue	0	as long as your life total is greater than your starting life total, ~ gets +N/+N and has menace.;lifelink, hexproof from instants.;~ gets an additional +N/+N as long as your life total is at least N greater than your starting life total.		
 Elenda, the Dusk Rose	residue	0	when ~ dies, create x N/N white vampire creature tokens with lifelink, where x is ~'s power.		
-Elephant Ambush	residue	0	flashback {M}.		
+Elephant Ambush	fully-supported	1			
 Elephant Grass	residue	0	black creatures can't attack you.;cumulative upkeep {M}.;nonblack creatures can't attack you unless their controller pays {M} for each creature they control that's attacking you.		
 Elephant Graveyard	residue	0	{T}: regenerate target elephant.		
 Elephant Guide	residue	0	enchanted creature gets +N/+N.		
@@ -8994,7 +8994,7 @@ Eye of Ugin	residue	0	colorless eldrazi spells you cast cost {M} less to cast.;{
 Eye of Vecna	residue	0	at the beginning of your upkeep, you may pay {M}.;if you do, you draw a card and you lose N life.		
 Eye of Yawgmoth	residue	0	put one into your hand and exile the rest.;{M}, {T}, sacrifice a creature: reveal a number of cards from the top of your library equal to the sacrificed creature's power.		
 Eye of the Storm	residue	0	for each copy, the player may cast the copy without paying its mana cost.;then that player copies each instant or sorcery card exiled with ~.;whenever a player casts an instant or sorcery card, exile it.		
-Eyeblight Assassin	residue	0	when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Eyeblight Assassin	fully-supported	1			
 Eyeblight Cullers	residue	0	when ~ dies, create N N/N green elf warrior creature tokens, then mill N cards.		
 Eyeblight Massacre	residue	0	non-elf creatures get -N/-N until end of turn.		
 Eyeblight's Ending	residue	0	destroy target non-elf creature.		
@@ -9053,7 +9053,7 @@ Faerie Artisans	residue	0	then exile all other tokens created with ~.;whenever a
 Faerie Bladecrafter	residue	0	when ~ dies, each opponent loses x life and you gain x life, where x is its power.;whenever one or more faeries you control deal combat damage to a player, put a +N/+N counter on ~.		
 Faerie Conclave	residue	0	it's still a land.;{M}: ~ becomes a N/N blue faerie creature with flying until end of turn.		
 Faerie Dreamthief	residue	0	when ~ enters, surveil N.;{M}, exile this card from your graveyard: you draw a card and you lose N life.		
-Faerie Duelist	residue	0	when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Faerie Duelist	fully-supported	1			
 Faerie Fencing	residue	0	target creature gets -x/-x until end of turn.;that creature gets an additional -N/-N until end of turn if you controlled a faerie as you cast this spell.		
 Faerie Formation	residue	0	draw a card.		
 Faerie Guidemother // Gift of the Fae	fully-supported	1			
@@ -9093,7 +9093,7 @@ Faithful Mending	residue	0	flashback {M}.;you gain N life, draw N cards, then di
 Faithful Pikemaster	residue	0	as long as it's your turn, ~ has first strike.		
 Faithful Squire // Kaiso, Memory of Loyalty	residue	0	layout 'flip' not implemented (multi-face card)		
 Faithful Watchdog	residue	0	~ enters with N +N/+N counters on it.		
-Faithless Looting	residue	0	flashback {M}.		
+Faithless Looting	fully-supported	1			
 Faithless Salvaging	residue	0	discard a card, then draw a card.;rebound.		
 Fake Your Own Death	residue	0	until end of turn, target creature gets +N/+N and gains "when ~ dies, return it to the battlefield tapped under its owner's control and you create a treasure token.".		
 Falco Spara, Pactweaver	residue	0	you may cast spells from the top of your library by removing a counter from a creature you control in addition to paying their other costs.;you may look at the top card of your library any time.;~ enters with a shield counter on it.		
@@ -9450,7 +9450,7 @@ Fertilid's Favor	residue	0	put N +N/+N counters on up to one target artifact or 
 Fervent Cathar	residue	0	when ~ enters, target creature can't block this turn.		
 Fervent Champion	residue	0	whenever ~ attacks, another target attacking knight you control gets +N/+N until end of turn.		
 Fervent Charge	fully-supported	1			
-Fervent Denial	residue	0	flashback {M}.		
+Fervent Denial	checker-fail	0	no residue: checker fail	Cast announce failed: Can't cast Fervent Denial: it costs {3}{U}{U}, your pool has {U}{U}{U}, and you have no untapped mana source the engine can use. If you have another way to make mana, make it first.	
 Fervent Mastery	residue	0	if the {M} cost was paid, an opponent discards any number of cards, then draws that many cards.;search your library for up to N cards, put them into your hand, shuffle, then discard N cards at random.;you may pay {M} rather than pay this spell's mana cost.		
 Fervent Paincaster	residue	0	{T}, exert ~: it deals N damage to target creature.;{T}: ~ deals N damage to target player or planeswalker.		
 Fervent Strike	fully-supported	1			
@@ -9463,7 +9463,7 @@ Festering Goblin	fully-supported	1
 Festering Gulch	residue	0	when ~ enters, it deals N damage to target opponent.		
 Festering March	residue	0	creatures your opponents control get -N/-N until end of turn.;exile ~ with N time counters on it.;suspend N—{M}.		
 Festering Mummy	residue	0	when ~ dies, you may put a -N/-N counter on target creature.		
-Festering Newt	residue	0	that creature gets -N/-N instead if you control a creature named bogbrew witch.;when ~ dies, target creature an opponent controls gets -N/-N until end of turn.		
+Festering Newt	residue	0	that creature gets -N/-N instead if you control a creature named bogbrew witch.		
 Festering Thicket	residue	0	cycling {M}.		
 Festering Wound	residue	0	at the beginning of the upkeep of enchanted creature's controller, ~ deals x damage to that player, where x is the number of infection counters on ~.;at the beginning of your upkeep, you may put an infection counter on ~.		
 Festerleech	residue	0	whenever ~ deals combat damage to a player, you mill N cards.		
@@ -9648,7 +9648,7 @@ Firebird, Blazing Ranger	residue	0	whenever ~ attacks, other attacking creatures
 Fireblade Artist	residue	0	at the beginning of your upkeep, you may sacrifice a creature.;when you do, ~ deals N damage to target opponent or planeswalker.		
 Fireblade Charger	residue	0	as long as ~ is equipped, it has haste.;when ~ dies, it deals damage equal to its power to any target.		
 Fireblast	residue	0	you may sacrifice N mountains rather than pay this spell's mana cost.		
-Firebolt	residue	0	flashback {M}.		
+Firebolt	fully-supported	1			
 Fireborn Knight	fully-supported	1			
 Firebrand Archer	fully-supported	1			
 Firebrand Ranger	residue	0	{M}, {T}: you may put a basic land card from your hand onto the battlefield.		
@@ -9675,7 +9675,7 @@ Firemind's Foresight	residue	0	search your library for an instant card with mana
 Firemind's Research	residue	0	{M}, remove N charge counters from ~: it deals N damage to any target.		
 Fires of Invention	residue	0	you can cast spells only during your turn and you can cast no more than N spells each turn.;you may cast spells with mana value less than or equal to the number of lands you control without paying their mana costs.		
 Fires of Mount Doom	residue	0	destroy all equipment attached to that creature.;when you play a card this way, ~ deals N damage to each player.;you may play that card this turn.;{M}: exile the top card of your library.		
-Fires of Undeath	residue	0	flashback {M}.		
+Fires of Undeath	fully-supported	1			
 Fires of Victory	residue	0	if this spell was kicked, draw a card.;kicker {M}.;~ deals damage to target creature or planeswalker equal to the number of cards in your hand.		
 Fires of Yavimaya	residue	0	sacrifice ~: target creature gets +N/+N until end of turn.		
 Firescreamer	fully-supported	1			
@@ -9772,7 +9772,7 @@ Flamekin Village	fully-supported	1
 Flamerush Rider	residue	0	dash {M}.;exile the token at end of combat.;whenever ~ attacks, create a token that's a copy of another target attacking creature and that's tapped and attacking.		
 Flames of the Blood Hand	residue	0	if that player or that planeswalker's controller would gain life this turn, that player gains no life instead.;the damage can't be prevented.;~ deals N damage to target player or planeswalker.		
 Flames of the Firebrand	residue	0	~ deals N damage divided as you choose among one, N, or N targets.		
-Flames of the Raze-Boar	residue	0	then ~ deals N damage to each other creature that player controls if you control a creature with power N or greater.;~ deals N damage to target creature an opponent controls.		
+Flames of the Raze-Boar	residue	0	then ~ deals N damage to each other creature that player controls if you control a creature with power N or greater.		
 Flamescroll Celebrant // Revel in Silence	residue	0	layout 'modal_dfc' not implemented (multi-face card)		
 Flameshadow Conjuring	residue	0	exile it at the beginning of the next end step.;if you do, create a token that's a copy of that creature.;that token gains haste.;whenever a nontoken creature you control enters, you may pay {M}.		
 Flameshot	residue	0	you may discard a mountain card rather than pay this spell's mana cost.;~ deals N damage divided as you choose among one, N, or N target creatures.		
@@ -10004,7 +10004,7 @@ Foil	residue	0	you may discard an island card and another card rather than pay t
 Fold into Aether	residue	0	if that spell is countered this way, its controller may put a creature card from their hand onto the battlefield.		
 Folio of Fancies	residue	0	players have no maximum hand size.;{M}, {T}: each opponent mills cards equal to the number of cards in their hand.;{M}, {T}: each player draws x cards.		
 Folk Hero	residue	0	commander creatures you own have "whenever you cast a spell that shares a creature type with ~, draw a card.;this ability triggers only once each turn.".		
-Folk Medicine	residue	0	flashback {M}.		
+Folk Medicine	fully-supported	1			
 Folk of An-Havva	fully-supported	1			
 Folk of the Pines	fully-supported	1			
 Follow the Bodies	residue	0	gravestorm.;investigate.		
@@ -10306,7 +10306,7 @@ From the Ashes	residue	0	destroy all nonbasic lands.;for each land destroyed thi
 From the Catacombs	residue	0	escape—{M}, exile N other cards from your graveyard.;if that creature would leave the battlefield, exile it instead of putting it anywhere else.;put target creature card from a graveyard onto the battlefield under your control with a corpse counter on it.;you take the initiative.		
 From the Rubble	residue	0	at the beginning of your end step, return target creature card of the chosen type from your graveyard to the battlefield with a finality counter on it.		
 Frondland Felidar	residue	0	creatures you control with vigilance have "{M}, {T}: tap target creature.".		
-Front Porch Sentries	residue	0	when ~ dies, target creature an opponent controls gets -N/-N until end of turn.		
+Front Porch Sentries	fully-supported	1			
 Frontier Bivouac	fully-supported	1			
 Frontier Guide	fully-supported	1			
 Frontier Mastodon	residue	0	ferocious — ~ enters with a +N/+N counter on it if you control a creature with power N or greater.		
@@ -10687,7 +10687,7 @@ Geist-Fueled Scarecrow	fully-supported	1
 Geist-Honored Monk	residue	0	~'s power and toughness are each equal to the number of creatures you control.		
 Geistblast	residue	0	you may choose new targets for the copy.;{M}, exile this card from your graveyard: copy target instant or sorcery spell you control.		
 Geistcatcher's Rig	residue	0	when ~ enters, you may have it deal N damage to target creature with flying.		
-Geistflame	residue	0	flashback {M}.		
+Geistflame	fully-supported	1			
 Geistflame Reservoir	residue	0	you may play that card this turn.;{M}, {T}, remove any number of charge counters from ~: it deals that much damage to any target.;{M}, {T}: exile the top card of your library.		
 Geistlight Snare	residue	0	counter target spell unless its controller pays {M}.;it also costs {M} less to cast if you control an enchantment.;this spell costs {M} less to cast if you control a spirit.		
 Geistwave	residue	0	if you controlled that permanent, draw a card.;return target nonland permanent to its owner's hand.		
@@ -11083,7 +11083,7 @@ Glademuse	residue	0	whenever a player casts a spell, if it's not their turn, tha
 Gladewalker Ritualist	residue	0	changeling.;whenever another creature you control named ~ enters, draw a card.		
 Gladiolus Amicitia	residue	0	whenever a land you control enters, another target creature you control gets +N/+N and gains trample until end of turn.		
 Glaive of the Guildpact	residue	0	equipped creature gets +N/+N for each gate you control and has vigilance and menace.		
-Glamdring	residue	0	equipped creature has first strike and gets +N/+N for each instant and sorcery card in your graveyard.;whenever equipped creature deals combat damage to a player, you may cast an instant or sorcery spell from your hand with mana value less than or equal to that damage without paying its mana cost.		
+Glamdring	residue	0	equipped creature has first strike and gets +N/+N for each instant and sorcery card in your graveyard.		
 Glamdring, Foe-hammer // Gleam of Death	residue	0	instant and sorcery spells you cast cost {M} less to cast, where x is equipped creature's power.;mill N cards, then put all instant and sorcery cards from among them into your hand.		
 Glamer Gifter	residue	0	until end of turn, that creature has base power and toughness N/N and gains all creature types.;when ~ enters, choose up to one other target creature.		
 Glamer Spinners	residue	0	when ~ enters, attach all auras enchanting target permanent to another permanent with the same controller.		
@@ -11873,7 +11873,7 @@ Grifter's Blade	residue	0	as ~ enters, choose a creature you control it could be
 Grilka, Widowed Warrior	residue	0	untap it.;until end of turn, it gains trample, haste, and "whenever ~ deals combat damage to a player, create that many tapped treasure tokens.".;when ~ enters, gain control of target creature an opponent controls until end of turn.		
 Grim Affliction	residue	0	put a -N/-N counter on target creature, then proliferate.		
 Grim Backwoods	residue	0	{M}, {T}, sacrifice a creature: draw a card.		
-Grim Bauble	residue	0	when ~ enters, target creature an opponent controls gets -N/-N until end of turn.;{M}, {T}, sacrifice ~: surveil N.		
+Grim Bauble	residue	0	{M}, {T}, sacrifice ~: surveil N.		
 Grim Bounty	residue	0	destroy target creature or planeswalker.		
 Grim Captain's Call	residue	0	return a pirate card from your graveyard to your hand, then do the same for vampire, dinosaur, and merfolk.		
 Grim Contest	residue	0	choose target creature you control and target creature an opponent controls.;each of those creatures deals damage equal to its toughness to the other.		
@@ -11891,7 +11891,7 @@ Grim Initiate	residue	0	when ~ dies, amass zombies N.
 Grim Javelineer	residue	0	when that creature dies this turn, surveil N.;whenever you attack, target attacking creature gets +N/+N until end of turn.		
 Grim Lavamancer	residue	0	{M}, {T}, exile N cards from your graveyard: ~ deals N damage to any target.		
 Grim Monolith	residue	0	{M}: untap ~.;{T}: add {M}.;~ doesn't untap during your untap step.		
-Grim Physician	residue	0	when ~ dies, target creature an opponent controls gets -N/-N until end of turn.		
+Grim Physician	fully-supported	1			
 Grim Poppet	residue	0	remove a -N/-N counter from ~: put a -N/-N counter on another target creature.;~ enters with N -N/-N counters on it.		
 Grim Reaper's Scythe	residue	0	activate only as a sorcery.;{M}, {T}, sacrifice N creatures: return target creature card from your graveyard to the battlefield with a finality counter on it.		
 Grim Reaper's Sprint	residue	0	enchanted creature gets +N/+N and has haste.;if it's your main phase, there is an additional combat phase after this phase.;morbid — this spell costs {M} less to cast if a creature died this turn.;when ~ enters, untap each creature you control.		
@@ -12165,7 +12165,7 @@ Gyre Engineer	fully-supported	1
 Gyre Sage	residue	0	evolve.;{T}: add {M} for each +N/+N counter on ~.		
 Gyruda, Doom of Depths	residue	0	companion — your starting deck contains only cards with even mana values.;put a creature card with an even mana value from among the milled cards onto the battlefield under your control.;when ~ enters, each player mills N cards.		
 Gyrus, Waker of Corpses	residue	0	exile the token at end of combat.;if you do, create a token that's a copy of that card and that's tapped and attacking.;whenever ~ attacks, you may exile target creature card with lesser power from your graveyard.;~ enters with a number of +N/+N counters on it equal to the amount of mana spent to cast it.		
-Gysahl Greens	residue	0	flashback {M}.		
+Gysahl Greens	fully-supported	1			
 H.E.R.B.I.E. Scout Unit	residue	0	when ~ enters, draw a card, then you may put a land card from your hand onto the battlefield tapped.		
 H.E.R.B.I.E., Lovable Robot	residue	0	at the beginning of combat on your turn, if you've cast a noncreature spell this turn, surveil N.		
 H.M.S. Bounty, Unlikely Timeship	residue	0	N+ | flying.;if you control a whale and haven't begun an extra turn this game, take an extra turn after this one.;station.		
@@ -13209,7 +13209,7 @@ Humble Defector	residue	0	activate only during your turn.;target opponent gains 
 Humble Naturalist	fully-supported	1			
 Humble the Brute	residue	0	destroy target creature with power N or greater.;investigate.		
 Humbler of Mortals	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
-Humbling Elder	residue	0	when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Humbling Elder	fully-supported	1			
 Humiliate	residue	0	put a +N/+N counter on a creature you control.;target opponent reveals their hand.;that player discards that card.;you choose a nonland card from it.		
 Humility	residue	0	all creatures lose all abilities and have base power and toughness N/N.		
 Humongulus	fully-supported	1			
@@ -13951,7 +13951,7 @@ Invasion of Ergamon // Truga Cliffcharger	residue	0	if you do, draw a card.;if y
 Invasion of Fiora // Marchesa, Resolute Monarch	residue	0	at the beginning of your upkeep, if you haven't been dealt combat damage since your last turn, you draw a card and you lose N life.;destroy all legendary creatures.;destroy all nonlegendary creatures.;when this siege enters, choose one or both —.;whenever ~ attacks, remove all counters from up to one target permanent.		
 Invasion of Gobakhan // Lightshield Array	residue	0	a spell cast this way costs {M} more to cast.;at the beginning of your end step, put a +N/+N counter on each creature that attacked this turn.;for as long as that card remains exiled, its owner may play it.;when this siege enters, look at target opponent's hand.;you may exile a nonland card from it.		
 Invasion of Ikoria // Zilortha, Apex of Ikoria	residue	0	for each non-human creature you control, you may have that creature assign its combat damage as though it weren't blocked.;if you search your library this way, shuffle.;when this siege enters, search your library and/or graveyard for a non-human creature card with mana value x or less and put it onto the battlefield.		
-Invasion of Innistrad // Deluge of the Dead	residue	0	if it was a creature card, create a N/N black zombie creature token.;when this siege enters, target creature an opponent controls gets -N/-N until end of turn.;{M}: exile target card from a graveyard.		
+Invasion of Innistrad // Deluge of the Dead	residue	0	if it was a creature card, create a N/N black zombie creature token.;{M}: exile target card from a graveyard.		
 Invasion of Ixalan // Belligerent Regisaur	residue	0	put the rest on the bottom of your library in a random order.;when this siege enters, look at the top N cards of your library.;whenever you cast a spell, ~ gains indestructible until end of turn.;you may reveal a permanent card from among them and put it into your hand.		
 Invasion of Kaladesh // Aetherwing, Golden-Scale Flagship	residue	0	crew N.;when this siege enters, create a N/N colorless thopter artifact creature token with flying.;~'s power is equal to the number of artifacts you control.		
 Invasion of Kaldheim // Pyre of the World Tree	residue	0	discard a land card: ~ deals N damage to any target.;until the end of your next turn, you may play cards exiled this way.;when this siege enters, exile all cards from your hand, then draw that many cards.;whenever you discard a land card, exile the top card of your library.;you may play that card this turn.		
@@ -14422,7 +14422,7 @@ Johtull Wurm	residue	0	whenever ~ becomes blocked, it gets -N/-N until end of tu
 Join Forces	residue	0	they each get +N/+N until end of turn.;untap up to N target creatures.		
 Join Shields	residue	0	they gain hexproof and indestructible until end of turn.		
 Join the Collective	residue	0	create x N/N colorless borg artifact creature tokens, where x is the number of nonartifact creatures destroyed this way.		
-Join the Dance	residue	0	flashback {M}.		
+Join the Dance	fully-supported	1			
 Join the Dead	residue	0	descend N — that creature gets -N/-N until end of turn instead if there are N or more permanent cards in your graveyard.		
 Join the Maestros	residue	0	casualty N.		
 Join the Ranks	fully-supported	1			
@@ -14677,7 +14677,7 @@ Kargan Dragonlord	residue	0	N/N.;level N+.;level N-N.;level up {M}.
 Kargan Dragonrider	fully-supported	1			
 Kargan Intimidator	residue	0	cowards can't block warriors.;target creature becomes a coward until end of turn.;target warrior gains trample until end of turn.;{M}: choose one that hasn't been chosen this turn —.;~ gets +N/+N until end of turn.		
 Kargan Warleader	fully-supported	1			
-Kari Zev's Expertise	residue	0	gain control of target creature or vehicle until end of turn.;it gains haste until end of turn.;untap it.;you may cast a spell with mana value N or less from your hand without paying its mana cost.		
+Kari Zev's Expertise	residue	0	gain control of target creature or vehicle until end of turn.;it gains haste until end of turn.;untap it.		
 Kari Zev, Skyship Raider	residue	0	exile that token at end of combat.;ragavan enters tapped and attacking.;whenever ~ attacks, create ragavan, a legendary N/N red monkey creature token.		
 Karlach, Fury of Avernus	residue	0	after this phase, there is an additional combat phase.;choose a background.;they gain first strike until end of turn.;whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures.		
 Karlov Watchdog	residue	0	permanents your opponents control can't be turned face up during your turn.;whenever you attack with N or more creatures, creatures you control get +N/+N until end of turn.		
@@ -14879,7 +14879,7 @@ Kenessos, Priest of Thassa	residue	0	if it's a kraken, leviathan, octopus, or se
 Kenku Artificer	residue	0	homunculus servant — when ~ enters, put N +N/+N counters on up to one target noncreature artifact.;that artifact becomes a N/N homunculus artifact creature with flying.		
 Kenrith's Transformation	residue	0	enchanted creature loses all abilities and is a green elk creature with base power and toughness N/N.		
 Kenrith, the Returned King	residue	0	{M}: all creatures gain trample and haste until end of turn.;{M}: put a +N/+N counter on target creature.;{M}: put target creature card from a graveyard onto the battlefield under its owner's control.;{M}: target player draws a card.;{M}: target player gains N life.		
-Kentaro, the Smiling Cat	residue	0	you may pay {M} rather than pay the mana cost for samurai spells you cast, where x is that spell's mana value.		slow_samurai
+Kentaro, the Smiling Cat	fully-supported	1			slow_samurai
 Keral Keep Disciples	residue	0	whenever you activate a loyalty ability of a chandra planeswalker, ~ deals N damage to each opponent.		
 Keranos, God of Storms	residue	0	as long as your devotion to blue and red is less than N, ~ isn't a creature.;reveal the first card you draw on each of your turns.;whenever you reveal a land card this way, draw a card.;whenever you reveal a nonland card this way, ~ deals N damage to any target.		
 Keruga, the Macrosage	residue	0	companion — your starting deck contains only cards with mana value N or greater and land cards.;when ~ enters, draw a card for each other permanent you control with mana value N or greater.		
@@ -15577,7 +15577,7 @@ Lattice-Blade Mantis	residue	0	if you do, untap it and it gets +N/+N until end o
 Latulla's Orders	residue	0	whenever enchanted creature deals combat damage to defending player, you may destroy target artifact that player controls.		
 Latulla, Keldon Overseer	residue	0	{M}, {T}, discard N cards: ~ deals x damage to any target.		
 Laughing Jasper Flint	residue	0	at the beginning of your upkeep, exile the top x cards of target opponent's library, where x is the number of outlaws you control.;creatures you control but don't own are mercenaries in addition to their other types.;until end of turn, you may cast spells from among those cards, and mana of any type can be spent to cast those spells.		
-Laughing Mad	residue	0	flashback {M}.		
+Laughing Mad	fully-supported	1			
 Launch	residue	0	enchanted creature has flying.;when ~ is put into a graveyard from the battlefield, return it to its owner's hand.		
 Launch Mishap	residue	0	counter target creature or planeswalker spell.;create a N/N colorless thopter artifact creature token with flying.		
 Launch Party	residue	0	as an additional cost to cast this spell, sacrifice a creature.;its controller loses N life.		
@@ -15998,7 +15998,7 @@ Linessa, Zephyr Mage	residue	0	grandeur — discard another card named ~: target
 Lingering Death	residue	0	at the beginning of the end step of enchanted creature's controller, that player sacrifices that creature.		
 Lingering Mirage	residue	0	cycling {M}.;enchanted land is an island.		
 Lingering Phantom	residue	0	if you do, return this card from your graveyard to your hand.;whenever you cast a historic spell, you may pay {M}.		
-Lingering Souls	residue	0	flashback {M}.		
+Lingering Souls	fully-supported	1			
 Lingering Tormentor	residue	0	fear.;persist.		
 Linvala, Keeper of Silence	residue	0	activated abilities of creatures your opponents control can't be activated.		
 Linvala, Shield of Sea Gate	residue	0	at the beginning of combat on your turn, if you have a full party, choose target nonland permanent an opponent controls.;creatures you control gain that ability until end of turn.;sacrifice ~: choose hexproof or indestructible.;until your next turn, it can't attack or block, and its activated abilities can't be activated.		
@@ -16104,7 +16104,7 @@ Loamcrafter Faun	residue	0	when you do, return up to that many target nonland pe
 Loamdragger Giant	fully-supported	1			
 Loaming Shaman	residue	0	when ~ enters, target player shuffles any number of target cards from their graveyard into their library.		
 Loan Shark	residue	0	plot {M}.;when ~ enters, if you've cast N or more spells this turn, draw a card.		
-Loathsome Catoblepas	residue	0	when ~ dies, target creature an opponent controls gets -N/-N until end of turn.;{M}: ~ must be blocked this turn if able.		
+Loathsome Catoblepas	residue	0	{M}: ~ must be blocked this turn if able.		
 Loathsome Chimera	residue	0	escape—{M}, exile N other cards from your graveyard.;~ escapes with a +N/+N counter on it.		
 Loathsome Curator	residue	0	exploit.;when ~ exploits a creature, destroy target creature you don't control with mana value N or less.		
 Loathsome Troll	residue	0	N | return this card to the battlefield tapped.;N—N | put this card on top of your library.;N—N | return this card to your hand.;activate only if this card is in your graveyard.;{M}: roll a d20.		
@@ -16487,7 +16487,7 @@ Maddening Hex	residue	0	enchant player.;then attach ~ to another one of your opp
 Maddening Imp	residue	0	activate only during an opponent's turn and only before combat.;at the beginning of the next end step, destroy each of those creatures that didn't attack this turn.;{T}: non-wall creatures the active player controls attack this turn if able.		
 Maddening Wind	residue	0	at the beginning of the upkeep of enchanted creature's controller, ~ deals N damage to that player.;cumulative upkeep {M}.		
 Madrush Cyclops	fully-supported	1			
-Maelstrom Archangel	residue	0	whenever ~ deals combat damage to a player, you may cast a spell from your hand without paying its mana cost.		
+Maelstrom Archangel	fully-supported	1			
 Maelstrom Artisan // Rocket Volley	residue	0	layout 'prepare' not implemented (multi-face card)		
 Maelstrom Colossus	residue	0	cascade.		
 Maelstrom Djinn	residue	0	morph {M}.;when ~ is turned face up, put N time counters on it and it gains vanishing.		
@@ -17741,7 +17741,7 @@ Mitotic Manipulation	residue	0	look at the top N cards of your library.;put the 
 Mitotic Slime	residue	0	they have "when this token dies, create N N/N green ooze creature tokens.".		
 Mizzium Meddler	residue	0	when ~ enters, you may change a target of target spell or ability to ~.		
 Mizzium Mortars	residue	0	overload {M}.;~ deals N damage to target creature you don't control.		
-Mizzium Skin	residue	0	overload {M}.		
+Mizzium Skin	fully-supported	1			
 Mizzium Tank	residue	0	crew N.;whenever you cast a noncreature spell, this vehicle becomes an artifact creature and gets +N/+N until end of turn.		
 Mizzium Transreliquat	residue	0	{M}: ~ becomes a copy of target artifact until end of turn.;{M}: ~ becomes a copy of target artifact, except it has this ability.		
 Mizzix of the Izmagnus	residue	0	instant and sorcery spells you cast cost {M} less to cast for each experience counter you have.;whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.		
@@ -17758,7 +17758,7 @@ Mnemonic Nexus	residue	0	each player shuffles their graveyard into their library
 Mnemonic Sliver	residue	0	all slivers have "{M}, sacrifice this permanent: draw a card.".		
 Mnemonic Sphere	fully-supported	1			
 Mnemonic Wall	residue	0	when ~ enters, you may return target instant or sorcery card from your graveyard to your hand.		
-Moan of the Unhallowed	residue	0	flashback {M}.		
+Moan of the Unhallowed	fully-supported	1			
 Moaning Spirit	fully-supported	1			
 Moaning Wall	residue	0	cycling {M}.		
 Moat	residue	0	creatures without flying can't attack.		
@@ -17993,7 +17993,7 @@ Moratorium Stone	residue	0	{M}, {T}, sacrifice ~: exile target nonland card from
 Moraug, Fury of Akoum	residue	0	at the beginning of that combat, untap all creatures you control.;each creature you control gets +N/+N for each time it has attacked this turn.;whenever a land you control enters, if it's your main phase, there's an additional combat phase after this phase.		
 Morbid Bloom	residue	0	exile target creature card from a graveyard, then create x N/N green saproling creature tokens, where x is the exiled card's toughness.		
 Morbid Curiosity	residue	0	as an additional cost to cast this spell, sacrifice an artifact or creature.;draw cards equal to the mana value of the sacrificed permanent.		
-Morbid Hunger	residue	0	flashback {M}.;you gain N life.		
+Morbid Hunger	fully-supported	1			
 Morbid Opportunist	residue	0	this ability triggers only once each turn.;whenever one or more other creatures die, draw a card.		
 Morbid Plunder	residue	0	return up to N target creature cards from your graveyard to your hand.		
 Morbius the Living Vampire	residue	0	put one of them into your hand and the rest on the bottom of your library in any order.;{M}, exile this card from your graveyard: look at the top N cards of your library.		
@@ -18972,7 +18972,7 @@ Novice Occultist	fully-supported	1
 Novijen Sages	residue	0	graft N.;{M}, remove N +N/+N counters from among creatures you control: draw a card.		
 Novijen, Heart of Progress	residue	0	{M}, {T}: put a +N/+N counter on each creature that entered this turn.		
 Now for Wrath, Now for Ruin!	residue	0	put a +N/+N counter on each creature you control.;the ring tempts you.;they gain vigilance until end of turn.		
-Nowhere to Run	residue	0	creatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof.;ward abilities of those creatures don't trigger.;when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Nowhere to Run	residue	0	creatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof.;ward abilities of those creatures don't trigger.		
 Noxious Assault	residue	0	whenever a creature blocks this turn, its controller gets a poison counter.		
 Noxious Dragon	residue	0	when ~ dies, you may destroy target creature with mana value N or less.		
 Noxious Field	residue	0	enchanted land has "{T}: ~ deals N damage to each creature and each player.".		
@@ -19324,7 +19324,7 @@ Omni-Cheese Pizza	residue	0	{M}, {T}, sacrifice ~: you gain N life.
 Omnibian	residue	0	{T}: target creature becomes a frog with base power and toughness N/N until end of turn.		
 Omnipresence	residue	0	you may cast spells with mana value less than or equal to the number of creatures you control from your hand without paying their mana costs.		
 Omniscience	residue	0	you may cast spells from your hand without paying their mana costs.		
-Omnispell Adept	residue	0	{M}, {T}: you may cast an instant or sorcery spell from your hand without paying its mana cost.		
+Omnispell Adept	checker-fail	0	no residue: checker fail	Assert.True failed: answer: Omnispell Adept #117 has summoning sickness (302.6, 602.5a).	
 Omnivorous Flytrap	residue	0	then if there are N or more card types among cards in your graveyard, double the number of +N/+N counters on those creatures.;whenever ~ enters or attacks, if there are N or more card types among cards in your graveyard, distribute N +N/+N counters among one or N target creatures.		
 Omo, Queen of Vesuva	residue	0	each land with an everything counter on it is every land type in addition to its other types.;each nonland creature with an everything counter on it is every creature type.;whenever ~ enters or attacks, put an everything counter on each of up to one target land and up to one target creature.		
 On Serra's Wings	residue	0	enchanted creature is legendary, gets +N/+N, and has flying, vigilance, and lifelink.		
@@ -19452,7 +19452,7 @@ Orbital Plunge	residue	0	if excess damage was dealt this way, create a lander to
 Orbs of Warding	residue	0	if a creature would deal damage to you, prevent N of that damage.;you have hexproof.		
 Orbweaver Kumo	residue	0	whenever you cast a spirit or arcane spell, ~ gains forestwalk until end of turn.		
 Orc General	residue	0	{T}, sacrifice another orc or goblin: other orc creatures get +N/+N until end of turn.		
-Orc Sureshot	residue	0	whenever another creature you control enters, target creature an opponent controls gets -N/-N until end of turn.		
+Orc Sureshot	checker-fail	0	no residue: checker fail	watcher trigger (EntersBattlefield) never placed on the stack (probe grizzly)	
 Orca, Siege Demon	residue	0	when ~ dies, ~ deals damage equal to its power divided as you choose among any number of targets.		
 Orchard Elemental	residue	0	council's dilemma — when ~ enters, starting with you, each player votes for sprout or harvest.;put N +N/+N counters on ~ for each sprout vote.;you gain N life for each harvest vote.		
 Orchard Spirit	residue	0	~ can't be blocked except by creatures with flying or reach.		
@@ -20825,7 +20825,7 @@ Prismatic Geoscope	residue	0	domain — {T}: add x mana in any combination of co
 Prismatic Lace	residue	0	target permanent becomes the color or colors of your choice.		
 Prismatic Lens	fully-supported	1			
 Prismatic Omen	residue	0	lands you control are every basic land type in addition to their other types.		
-Prismatic Strands	residue	0	flashback—tap an untapped white creature you control.;prevent all damage that sources of the color of your choice would deal this turn.		frodo
+Prismatic Strands	fully-supported	1			frodo
 Prismatic Undercurrents	residue	0	reveal those cards, put them into your hand, then shuffle.;vivid — when ~ enters, search your library for up to x basic land cards, where x is the number of colors among permanents you control.;you may play an additional land on each of your turns.		
 Prismatic Vista	fully-supported	1			
 Prismatic Ward	residue	0	as ~ enters, choose a color.;prevent all damage that would be dealt to enchanted creature by sources of the chosen color.		
@@ -21021,7 +21021,7 @@ Pterodon Knight	residue	0	~ has flying as long as you control a dinosaur.
 Pteron Ghost	residue	0	sacrifice ~: regenerate target artifact.		
 PuPu UFO	residue	0	{M}: until end of turn, ~'s base power becomes equal to the number of towns you control.;{T}: you may put a land card from your hand onto the battlefield.		
 Public Enemy	residue	0	all creatures attack enchanted creature's controller each combat if able.		
-Public Execution	residue	0	destroy target creature an opponent controls.;each other creature that player controls gets -N/-N until end of turn.		
+Public Execution	residue	0	each other creature that player controls gets -N/-N until end of turn.		
 Public Thoroughfare	residue	0	when ~ enters, sacrifice it unless you tap an untapped artifact or land you control.		
 Puca's Covenant	residue	0	do this only once each turn.;whenever a creature you control with a counter on it dies, you may return another target permanent card with mana value less than or equal to the number of counters on that creature from your graveyard to your hand.		
 Puca's Eye	residue	0	activate only if there are N colors among permanents you control.;when ~ enters, draw a card, then choose a color.;~ becomes the chosen color.		
@@ -21519,7 +21519,7 @@ Rally the Forces	residue	0	attacking creatures get +N/+N and gain first strike u
 Rally the Galadhrim	residue	0	conspire.;create a token that's a copy of target creature you control.		
 Rally the Horde	residue	0	create a N/N red warrior creature token for each nonland card exiled this way.;exile the top card of your library.;if the last card exiled isn't a land card, repeat this process.		
 Rally the Monastery	residue	0	choose one — ...;choose one —.;create N N/N white monk creature tokens with prowess.;destroy target creature with power N or greater.;this spell costs {M} less to cast if you've cast another spell this turn.;up to N target creatures you control each get +N/+N until end of turn.		
-Rally the Peasants	residue	0	flashback {M}.		
+Rally the Peasants	fully-supported	1			
 Rally the Ranks	fully-supported	1			
 Rally the Righteous	residue	0	radiance — untap target creature and each other creature that shares a color with it.;those creatures get +N/+N until end of turn.		
 Rally the Troops	residue	0	cast this spell only during the declare attackers step and only if you've been attacked this step.		
@@ -21722,11 +21722,11 @@ Ray Fillet, Man Ray	residue	0	when ~ enters, create a mutagen token.;{M}, remove
 Ray Fillet, Wave Warrior	residue	0	evolve.;whenever a creature you control with a counter on it deals combat damage to a player, draw a card.		
 Ray of Command	residue	0	that creature gains haste until end of turn.;untap target creature an opponent controls and gain control of it until end of turn.;when you lose control of the creature, tap it.		
 Ray of Dissolution	residue	0	you gain N life.		
-Ray of Distortion	residue	0	flashback {M}.		
+Ray of Distortion	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Ray of Enfeeblement	residue	0	if that creature is white, it gets -N/-N until end of turn instead.		
 Ray of Erasure	residue	0	draw a card at the beginning of the next turn's upkeep.;target player mills a card.		
 Ray of Frost	residue	0	as long as enchanted creature is red, it loses all abilities.;enchanted creature doesn't untap during its controller's untap step.;when ~ enters, if enchanted creature is red, tap it.		
-Ray of Revelation	residue	0	flashback {M}.		
+Ray of Revelation	checker-fail	0	no residue: checker fail	Assert.True failed: answer: Ray of Revelation needs a legal target but none exist; cannot cast (601.2).	
 Ray of Ruin	residue	0	exile target creature, vehicle, or nonbasic land.		
 Rayami, First of the Fallen	residue	0	as long as an exiled creature card with a blood counter on it has flying, ~ has flying.;if a nontoken creature would die, exile that card with a blood counter on it instead.;the same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance.		
 Rayblade Trooper	residue	0	warp {M}.;whenever a nontoken creature you control with a +N/+N counter on it dies, create a N/N white human soldier creature token.		
@@ -21804,7 +21804,7 @@ Reap Intellect	residue	0	for each card exiled this way, search that player's gra
 Reap What Is Sown	residue	0	put a +N/+N counter on each of up to N target creatures.		
 Reap and Sow	residue	0	choose one — ...;choose one —.;destroy target land.;entwine {M}.		
 Reap the Past	residue	0	exile ~.;return x cards at random from your graveyard to your hand.		
-Reap the Seagraf	residue	0	flashback {M}.		
+Reap the Seagraf	fully-supported	1			
 Reaper King	fully-supported	1			
 Reaper from the Abyss	residue	0	at the beginning of each end step, if a creature died this turn, destroy target non-demon creature.		
 Reaper of Flight Moonsilver	residue	0	activate only if there are N or more card types among cards in your graveyard.;delirium — sacrifice another creature: ~ gets +N/+N until end of turn.		
@@ -21850,7 +21850,7 @@ Reckless Barbarian	fully-supported	1
 Reckless Blaze	residue	0	whenever a creature you control dealt damage this way dies this turn, add {M}.;~ deals N damage to each creature.		
 Reckless Brute	residue	0	~ attacks each combat if able.		
 Reckless Bushwhacker	residue	0	surge {M}.;when ~ enters, if its surge cost was paid, other creatures you control get +N/+N and gain haste until end of turn.		
-Reckless Charge	residue	0	flashback {M}.		
+Reckless Charge	fully-supported	1			
 Reckless Cohort	residue	0	~ attacks each combat if able unless you control another ally.		
 Reckless Crew	residue	0	create x N/N red dwarf berserker creature tokens, where x is the number of vehicles you control plus the number of equipment you control.;for each of those tokens, you may attach an equipment you control to it.		
 Reckless Detective	residue	0	if you do, draw a card and ~ gets +N/+N until end of turn.;whenever ~ attacks, you may sacrifice an artifact or discard a card.		
@@ -22506,7 +22506,7 @@ Rings of Brighthearth	residue	0	if you do, copy that ability.;whenever you activ
 Ringsight	residue	0	search your library for a card that shares a color with a legendary creature you control, reveal it, put it into your hand, then shuffle.;the ring tempts you.		
 Ringskipper	residue	0	if you win, return this card to its owner's hand.;when ~ dies, clash with an opponent.		
 Ringwarden Owl	residue	0	prowess.		
-Ringwraiths	residue	0	if that creature is legendary, its controller loses N life.;when the ring tempts you, return this card from your graveyard to your hand.;when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Ringwraiths	residue	0	if that creature is legendary, its controller loses N life.;when the ring tempts you, return this card from your graveyard to your hand.		
 Rinoa Heartilly	residue	0	angelo cannon — whenever ~ attacks, another target creature you control gets +N/+N until end of turn for each creature you control.;when ~ enters, create angelo, a legendary N/N green and white dog creature token.		
 Rinoa, Angel Wing	residue	0	at the beginning of combat on your turn, creatures you control with flying get +N/+N and gain vigilance until end of turn.;do this only once each turn.;whenever one or more attacking creatures you control die, you may return one of them to the battlefield tapped under its owner's control with a flying counter on it.		
 Rionya, Fire Dancer	residue	0	at the beginning of combat on your turn, create x tokens that are copies of another target creature you control, where x is one plus the number of instant and sorcery spells you've cast this turn.;exile them at the beginning of the next end step.;they gain haste.		
@@ -22550,7 +22550,7 @@ Rise from the Tides	residue	0	create a tapped N/N black zombie creature token fo
 Rise from the Wreck	residue	0	return up to one target creature card, up to one target mount card, up to one target vehicle card, and up to one target creature card with no abilities from your graveyard to your hand.		
 Rise of Eagles	residue	0	create N N/N blue bird enchantment creature tokens with flying.		
 Rise of Extus	residue	0	exile up to one target instant or sorcery card from a graveyard.;learn.		
-Rise of the Ants	residue	0	flashback {M}.;you gain N life.		
+Rise of the Ants	fully-supported	1			
 Rise of the Dark Realms	residue	0	put all creature cards from all graveyards onto the battlefield under your control.		
 Rise of the Deathbringer	residue	0	all creatures get -N/-N until end of turn.;choose one — ...;choose one —.;you lose life equal to the number of cards drawn this way.		
 Rise of the Dread Marn	residue	0	create x N/N black zombie berserker creature tokens, where x is the number of nontoken creatures that died this turn.;foretell {M}.		
@@ -22572,7 +22572,7 @@ Rishadan Dockhand	residue	0	{M}, {T}: tap target land.
 Rishadan Footpad	residue	0	when ~ enters, each opponent sacrifices a permanent of their choice unless they pay {M}.		
 Rishadan Pawnshop	residue	0	{M}, {T}: shuffle target nontoken permanent you control into its owner's library.		
 Rishadan Port	residue	0	{M}, {T}: tap target land.		
-Rishkar's Expertise	residue	0	you may cast a spell with mana value N or less from your hand without paying its mana cost.		vrondiss
+Rishkar's Expertise	fully-supported	1			vrondiss
 Rishkar, Peema Renegade	residue	0	each creature you control with a counter on it has "{T}: add {M}.".;when ~ enters, put a +N/+N counter on each of up to N target creatures.		
 Rising Miasma	residue	0	all creatures get -N/-N until end of turn.;awaken N—{M}.		
 Rising Populace	fully-supported	1			
@@ -22679,7 +22679,7 @@ Roar of Reclamation	residue	0	each player returns all artifact cards from their 
 Roar of Resistance	residue	0	creature tokens you control have haste.;if you do, creatures attacking your opponents and/or planeswalkers they control get +N/+N until end of turn.;whenever one or more creatures attack, you may pay {M}.		
 Roar of the Crowd	residue	0	choose a creature type.;~ deals damage to any target equal to the number of permanents you control of the chosen type.		
 Roar of the Kha	residue	0	entwine {M}.		
-Roar of the Wurm	residue	0	flashback {M}.		
+Roar of the Wurm	fully-supported	1			
 Roaring Earth	residue	0	channel — {M}, discard this card: put x +N/+N counters on target land you control.;it becomes a N/N green spirit creature with haste.;it's still a land.		
 Roaring Furnace // Steaming Sauna	residue	0	layout 'split' not implemented (multi-face card)		
 Roaring Primadox	fully-supported	1			
@@ -23682,7 +23682,7 @@ Scorpion, Seething Striker	residue	0	at the beginning of your end step, if a cre
 Scotty, Chief Engineer	residue	0	tap an untapped artifact you control: target creature can't be blocked this turn.		
 Scotty, Miracle Worker	residue	0	during your main phase, each card in your graveyard has beam me up.;the beam me up cost is equal to that spell's mana cost.;~ can't be beamed up to cast a spell this way.		
 Scour	residue	0	search its controller's graveyard, hand, and library for all cards with the same name as that enchantment and exile them.;then that player shuffles.		
-Scour All Possibilities	residue	0	flashback {M}.		
+Scour All Possibilities	fully-supported	1			
 Scour for Scrap	residue	0	choose one or both —.;return target artifact card from your graveyard to your hand.		
 Scour from Existence	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Scour the Desert	residue	0	create x N/N white bird creature tokens with flying, where x is the exiled card's toughness.;exile target creature card from your graveyard.		
@@ -24236,7 +24236,7 @@ Sever Soul	residue	0	destroy target nonblack creature.;it can't be regenerated.;
 Sever the Bloodline	residue	0	exile target creature and all other creatures with the same name as that creature.;flashback {M}.		
 Severance Priest	residue	0	if you do, exile that card.;when ~ enters, target opponent reveals their hand.;when ~ leaves the battlefield, the exiled card's owner creates an x/x white spirit creature token, where x is the mana value of the exiled card.;you may choose a nonland card from it.		
 Severed Legion	residue	0	fear.		
-Severed Strands	residue	0	as an additional cost to cast this spell, sacrifice a creature.;destroy target creature an opponent controls.;you gain life equal to the sacrificed creature's toughness.		
+Severed Strands	residue	0	as an additional cost to cast this spell, sacrifice a creature.;you gain life equal to the sacrificed creature's toughness.		
 Sevinne's Reclamation	residue	0	flashback {M}.;if this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy.;return target permanent card with mana value N or less from your graveyard to the battlefield.		
 Sevinne, the Chronoclasm	residue	0	prevent all damage that would be dealt to ~.;whenever you cast your first instant or sorcery spell from your graveyard each turn, copy that spell.;you may choose new targets for the copy.		
 Sewer Crocodile	residue	0	this ability costs {M} less to activate if there are N or more mana values among cards in your graveyard.;{M}: ~ can't be blocked this turn.		
@@ -24282,7 +24282,7 @@ Shadow the Hedgehog	residue	0	chaos control — each spell you cast has split se
 Shadow, Mysterious Assassin	residue	0	if you do, draw N cards and each opponent loses life equal to the mana value of the sacrificed permanent.;throw — whenever ~ deals combat damage to a player, you may sacrifice another nonland permanent.		
 Shadow-Rite Priest	residue	0	{M}, {T}, sacrifice another cleric: search your library for a black creature card, put it onto the battlefield, then shuffle.		
 Shadowbane	residue	0	if damage from a black source is prevented this way, you gain that much life.;the next time a source of your choice would deal damage to you and/or creatures you control this turn, prevent that damage.		
-Shadowbeast Sighting	residue	0	flashback {M}.		
+Shadowbeast Sighting	fully-supported	1			
 Shadowblood Egg	residue	0	draw a card.		
 Shadowblood Ridge	fully-supported	1			
 Shadowborn Apostle	residue	0	a deck can have any number of cards named ~.;{M}, sacrifice N creatures named ~: search your library for a demon creature card, put it onto the battlefield, then shuffle.		
@@ -24325,9 +24325,9 @@ Shamble Back	residue	0	exile target creature card from a graveyard.;you gain N l
 Shambleshark	residue	0	evolve.		
 Shambling Attendants	residue	0	delve.		
 Shambling Cie'th	residue	0	if you do, return this card from your graveyard to your hand.;whenever you cast a noncreature spell, you may pay {M}.		
-Shambling Ghast	residue	0	target creature an opponent controls gets -N/-N until end of turn.;when ~ dies, choose one —.		
+Shambling Ghast	residue	0	create a treasure token.;when ~ dies, choose one —.		
 Shambling Ghoul	fully-supported	1			
-Shambling Goblin	residue	0	when ~ dies, target creature an opponent controls gets -N/-N until end of turn.		
+Shambling Goblin	fully-supported	1			
 Shambling Remains	residue	0	unearth {M}.		
 Shambling Shell	residue	0	dredge N.;sacrifice ~: put a +N/+N counter on target creature.		
 Shambling Strider	fully-supported	1			
@@ -24788,7 +24788,7 @@ Silent Assassin	residue	0	{M}: destroy target blocking creature at end of combat
 Silent Attendant	residue	0	{T}: you gain N life.		
 Silent Clearing	fully-supported	1			
 Silent Dart	residue	0	{M}, {T}, sacrifice ~: it deals N damage to target creature.		
-Silent Departure	residue	0	flashback {M}.		
+Silent Departure	fully-supported	1			
 Silent Gravestone	residue	0	cards in graveyards can't be the targets of spells or abilities.;draw a card.;{M}, {T}: exile ~ and all cards from all graveyards.		
 Silent Hallcreeper	residue	0	put N +N/+N counters on ~.;whenever ~ deals combat damage to a player, choose one that hasn't been chosen —.;~ becomes a copy of another target creature you control.		
 Silent Observer	fully-supported	1			
@@ -24919,7 +24919,7 @@ Single Combat	residue	0	each player chooses a creature or planeswalker they cont
 Singularity Rupture	residue	0	destroy all creatures, then any number of target players each mill half their library, rounded down.		
 Sinister Concierge	residue	0	each card exiled this way that doesn't have suspend gains suspend.;if you do, exile up to one target creature and put N time counters on it.;when ~ dies, you may exile it and put N time counters on it.		
 Sinister Concoction	residue	0	{M}, pay N life, mill a card, discard a card, sacrifice ~: destroy target creature.		
-Sinister Cryologist	residue	0	warp {M}.;when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Sinister Cryologist	residue	0	warp {M}.		
 Sinister Gnarlbark	residue	0	at the beginning of your end step, draw a card and blight N.		
 Sinister Hideout	residue	0	{M}, {T}: surveil N.		
 Sinister Monolith	residue	0	at the beginning of combat on your turn, each opponent loses N life and you gain N life.		
@@ -26133,7 +26133,7 @@ Spitting Spider	residue	0	sacrifice a land: ~ deals N damage to each creature wi
 Splash Lasher	residue	0	offspring {M}.;when ~ enters, tap up to one target creature and put a stun counter on it.		
 Splash Portal	residue	0	exile target creature you control, then return it to the battlefield under its owner's control.;if that creature is a bird, frog, otter, or rat, draw a card.		
 Splashy Spellcaster	residue	0	whenever you cast an instant or sorcery spell, create a sorcerer role token attached to up to one other target creature you control.		
-Splatter Goblin	residue	0	when ~ dies, target creature an opponent controls gets -N/-N until end of turn.		
+Splatter Goblin	fully-supported	1			
 Splatter Technique	residue	0	choose one — ...;choose one —.;~ deals N damage to each creature and planeswalker.		
 Splatter Thug	residue	0	unleash.		
 Splendid Agony	residue	0	distribute N -N/-N counters among one or N target creatures.		
@@ -26276,7 +26276,7 @@ Squirrel Sanctuary	residue	0	if you do, return ~ to its owner's hand.;whenever a
 Squirrel Sovereign	fully-supported	1			
 Squirrel Wrangler	residue	0	{M}, sacrifice a land: create N N/N green squirrel creature tokens.;{M}, sacrifice a land: squirrel creatures get +N/+N until end of turn.		
 Squirrelanoids	fully-supported	1			
-Sram's Expertise	residue	0	create N N/N colorless servo artifact creature tokens.;you may cast a spell with mana value N or less from your hand without paying its mana cost.		
+Sram's Expertise	residue	0	create N N/N colorless servo artifact creature tokens.		
 Sram, Senior Edificer	fully-supported	1			dain,slow_samurai
 Stab	fully-supported	1			
 Stab Wound	residue	0	at the beginning of the upkeep of enchanted creature's controller, that player loses N life.;enchanted creature gets -N/-N.		
@@ -26561,7 +26561,7 @@ Stir the Grave	residue	0	return target creature card with mana value x or less f
 Stir the Pride	residue	0	choose one — ...;choose one —.;entwine {M}.;until end of turn, creatures you control gain "whenever ~ deals damage, you gain that much life.".		
 Stir the Sands	residue	0	cycling {M}.;when you cycle this card, create a N/N black zombie creature token.		
 Stirge	residue	0	blood drain — {M}, pay N life, sacrifice ~: draw a card.		
-Stirring Address	residue	0	overload {M}.		
+Stirring Address	fully-supported	1			
 Stirring Bard	residue	0	mantle of inspiration — {T}: target creature gains menace and haste until end of turn.;when ~ enters, you take the initiative.		
 Stirring Honormancer	residue	0	put one of those cards into your hand and the rest into your graveyard.;when ~ enters, look at the top x cards of your library, where x is the number of creatures you control.		
 Stirring Hopesinger	residue	0	repartee — whenever you cast an instant or sorcery spell that targets a creature, put a +N/+N counter on each creature you control.		
@@ -26809,7 +26809,7 @@ Strider Harness	fully-supported	1
 Strider, Ranger of the North	residue	0	then if that creature has power N or greater, it gains first strike until end of turn.;whenever a land you control enters, target creature gets +N/+N until end of turn.		
 Striding Shotcaller // Run the Play	residue	0	layout 'prepare' not implemented (multi-face card)		
 Strife Scholar // Awaken the Ages	residue	0	layout 'prepare' not implemented (multi-face card)		
-Strike It Rich	residue	0	flashback {M}.		
+Strike It Rich	fully-supported	1			
 Striking Sliver	fully-supported	1			
 String of Disappearances	residue	0	if the player does, they may copy this spell and may choose a new target for that copy.;then that creature's controller may pay {M}.		
 Strionic Resonator	residue	0	you may choose new targets for the copy.;{M}, {T}: copy target triggered ability you control.		frodo
@@ -27193,7 +27193,7 @@ Surrakar Marauder	residue	0	whenever a land you control enters, ~ gains intimida
 Surrakar Spellblade	residue	0	whenever ~ deals combat damage to a player, you may draw x cards, where x is the number of charge counters on it.		
 Surreal Memoir	residue	0	rebound.;return an instant card at random from your graveyard to your hand.		
 Surrounded by Orcs	residue	0	amass orcs N, then target player mills x cards, where x is the amassed army's power.		
-Surtland Elementalist	residue	0	as an additional cost to cast this spell, reveal a giant card from your hand or pay {M}.;whenever ~ attacks, you may cast an instant or sorcery spell from your hand without paying its mana cost.		
+Surtland Elementalist	residue	0	as an additional cost to cast this spell, reveal a giant card from your hand or pay {M}.		
 Surtland Flinger	residue	0	if the sacrificed creature was a giant, ~ deals twice that much damage instead.;when you do, ~ deals damage equal to the sacrificed creature's power to any target.;whenever ~ attacks, you may sacrifice another creature.		
 Surtland Frostpyre	residue	0	~ deals N damage to each creature.		
 Surtr, Fiery Jötun	residue	0	whenever you cast a historic spell, ~ deals N damage to any target.		
@@ -27215,7 +27215,7 @@ Survivors' Encampment	residue	0	{T}, tap an untapped creature you control: add o
 Susan Foreman	residue	0	doctor's companion.;if you would planeswalk, instead look at the top N cards of your planar deck, put one on the bottom of your planar deck and the other on top, then planeswalk.		
 Suspend	residue	0	exile target creature and put N time counters on it.;if it doesn't have ~, it gains ~.		
 Suspend Aggression	residue	0	exile target nonland permanent and the top card of your library.;for each of those cards, its owner may play it until the end of their next turn.		
-Suspended Sentence	residue	0	destroy target creature an opponent controls.;exile ~ with N time counters on it.;suspend N—{M}.;that player loses N life.		
+Suspended Sentence	residue	0	exile ~ with N time counters on it.;suspend N—{M}.;that player loses N life.		
 Suspension Field	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
 Suspicious Bookcase	residue	0	{M}, {T}: target creature can't be blocked this turn.		
 Suspicious Detonation	residue	0	this spell can't be countered.;this spell costs {M} less to cast if you've sacrificed an artifact this turn.		
@@ -27357,7 +27357,7 @@ Sylvan Echoes	residue	0	whenever you clash and win, you may draw a card.
 Sylvan Hierophant	residue	0	when ~ dies, exile it, then return another target creature card from your graveyard to your hand.		
 Sylvan Library	residue	0	at the beginning of your draw step, you may draw N additional cards.;for each of those cards, pay N life or put the card on top of your library.;if you do, choose N cards in your hand drawn this turn.		
 Sylvan Messenger	residue	0	put all elf cards revealed this way into your hand and the rest on the bottom of your library in any order.;when ~ enters, reveal the top N cards of your library.		
-Sylvan Might	residue	0	flashback {M}.		
+Sylvan Might	fully-supported	1			
 Sylvan Offering	residue	0	choose an opponent.;you and that player each create an x/x green treefolk creature token.;you and that player each create x N/N green elf warrior creature tokens.		
 Sylvan Paradise	residue	0	one or more target creatures become green until end of turn.		
 Sylvan Ranger	fully-supported	1			
@@ -28465,7 +28465,7 @@ Thing Swing	residue	0	target creature you control deals damage equal to twice it
 Thing from the Deep	residue	0	whenever ~ attacks, sacrifice it unless you sacrifice an island.		
 Thing in the Ice // Awoken Horror	residue	0	then if it has no ice counters on it, transform it.;when ~ transforms into ~, return all non-horror creatures to their owners' hands.;whenever you cast an instant or sorcery spell, remove an ice counter from ~.;~ enters with N ice counters on it.		
 Think Tank	residue	0	at the beginning of your upkeep, surveil N.		
-Think Twice	residue	0	flashback {M}.		
+Think Twice	fully-supported	1			
 Thinking Cap	fully-supported	1			
 Third Path Iconoclast	residue	0	whenever you cast a noncreature spell, create a N/N colorless soldier artifact creature token.		
 Third Path Savant	fully-supported	1			
@@ -28650,7 +28650,7 @@ Threnody Singer	residue	0	when ~ enters, target creature an opponent controls ge
 Thresher Beast	residue	0	whenever ~ becomes blocked, defending player sacrifices a land of their choice.		
 Thresher Lizard	residue	0	~ gets +N/+N as long as you have one or fewer cards in hand.		
 Thrill of Possibility	fully-supported	1			vrondiss
-Thrill of the Hunt	residue	0	flashback {M}.		
+Thrill of the Hunt	fully-supported	1			
 Thrill-Kill Assassin	residue	0	unleash.		
 Thrill-Kill Disciple	residue	0	squad—{M}, discard a card.;when ~ dies, create a junk token.		
 Thrilling Discovery	residue	0	if you do, draw N cards.;then you may discard N cards.		
@@ -29002,7 +29002,7 @@ Tombstalker	residue	0	delve.
 Tombstone Stairwell	residue	0	at the beginning of each end step and when ~ leaves the battlefield, destroy all tokens created with ~.;at the beginning of each upkeep, if ~ is on the battlefield, each player creates a N/N black zombie creature token with haste named tombspawn for each creature card in their graveyard.;cumulative upkeep {M}.;they can't be regenerated.		
 Tombstone, Career Criminal	fully-supported	1			
 Tome Anima	residue	0	~ can't be blocked as long as you've drawn N or more cards this turn.		
-Tome Blast	residue	0	flashback {M}.		
+Tome Blast	fully-supported	1			
 Tome Raider	fully-supported	1			
 Tome Scour	residue	0	target player mills N cards.		
 Tome Shredder	residue	0	{T}, exile an instant or sorcery card from your graveyard: put a +N/+N counter on ~.		
@@ -29021,7 +29021,7 @@ Too Evil to Stay Dead	residue	0	choose target creature card in your graveyard wi
 Too Greedily, Too Deep	residue	0	put target creature card from a graveyard onto the battlefield under your control.;that creature deals damage equal to its power to each other creature.		
 Took Reaper	residue	0	when ~ dies, the ring tempts you.		
 Toolcraft Exemplar	residue	0	at the beginning of combat on your turn, if you control an artifact, ~ gets +N/+N until end of turn.;if you control N or more artifacts, it also gains first strike until end of turn.		
-Tooth Collector	residue	0	at the beginning of each opponent's upkeep, if there are N or more card types among cards in your graveyard, target creature that player controls gets -N/-N until end of turn.;when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Tooth Collector	residue	0	at the beginning of each opponent's upkeep, if there are N or more card types among cards in your graveyard, target creature that player controls gets -N/-N until end of turn.		
 Tooth and Claw	residue	0	sacrifice N creatures: create a N/N red beast creature token named carnivore.		
 Tooth and Nail	residue	0	choose one — ...;choose one —.;entwine {M}.;put up to N creature cards from your hand onto the battlefield.		
 Tooth of Chiss-Goria	residue	0	{T}: target creature gets +N/+N until end of turn.		
@@ -29172,7 +29172,7 @@ Tradewind Rider	residue	0	{T}, tap N untapped creatures you control: return targ
 Trading Post	residue	0	{M}, {T}, discard a card: you gain N life.;{M}, {T}, sacrifice a creature: return target artifact card from your graveyard to your hand.;{M}, {T}, sacrifice an artifact: draw a card.		
 Tragedy Feaster	residue	0	infusion — at the beginning of your end step, sacrifice a permanent unless you gained life this turn.;ward—discard a card.		
 Tragic Arrogance	residue	0	for each player, you choose from among the permanents that player controls an artifact, a creature, an enchantment, and a planeswalker.;then each player sacrifices all other nonland permanents they control.		
-Tragic Banshee	residue	0	if a creature died this turn, that creature gets -N/-N until end of turn instead.;when ~ enters, target creature an opponent controls gets -N/-N until end of turn.		
+Tragic Banshee	residue	0	if a creature died this turn, that creature gets -N/-N until end of turn instead.		
 Tragic Fall	residue	0	hellbent — that creature gets -N/-N until end of turn instead if you have no cards in hand.		
 Tragic Lesson	residue	0	then discard a card unless you return a land you control to its owner's hand.		
 Tragic Poet	fully-supported	1			
@@ -29687,7 +29687,7 @@ U.S.S. Reliant, From Hell's Heart	residue	0	N+ | flying.;station.;whenever ~ ent
 U.S.S. Stargazer, Here and There	residue	0	N+ | flying.;exile that token at end of combat.;picard maneuver — whenever ~ attacks, create a tapped and attacking N/N colorless spacecraft illusion artifact creature token with flying.;station.		
 U.S.S. Voyager, Lone Wanderer	residue	0	N+ | flying, vigilance.;put those land cards onto the battlefield tapped and the rest on the bottom of your library in a random order.;station.;when ~ enters, reveal cards from the top of your library until you reveal N land cards.		
 Uba Mask	residue	0	each player may play lands and cast spells from among cards they exiled with ~ this turn.;if a player would draw a card, that player exiles that card face up instead.		
-Ubul Sar Gatekeepers	residue	0	when ~ enters, if you control N or more gates, target creature an opponent controls gets -N/-N until end of turn.		
+Ubul Sar Gatekeepers	fully-supported	1			
 Uchbenbak, the Great Mistake	residue	0	activate only if there are N or more permanent cards in your graveyard and only as a sorcery.;descend N — {M}: return this card from your graveyard to the battlefield with a finality counter on it.		
 Uchuulon	residue	0	horrific symbiosis — at the beginning of your end step, exile up to one target creature card from an opponent's graveyard.;if you do, create a token that's a copy of ~.;~'s power is equal to the number of crabs, oozes, and/or horrors you control.		
 Ugin's Binding	residue	0	devoid.;return target nonland permanent you don't control to its owner's hand.;when you do, return each nonland permanent you don't control to its owner's hand.;whenever you cast a colorless spell with mana value N or greater, you may exile this card from your graveyard.		
@@ -30322,7 +30322,7 @@ Vedalken Humiliator	residue	0	whenever ~ attacks, if you control N or more artif
 Vedalken Infiltrator	residue	0	metalcraft — ~ gets +N/+N as long as you control N or more artifacts.		
 Vedalken Infuser	residue	0	at the beginning of your upkeep, you may put a charge counter on target artifact.		
 Vedalken Mastermind	residue	0	{M}, {T}: return target permanent you control to its owner's hand.		
-Vedalken Mesmerist	residue	0	whenever ~ attacks, target creature an opponent controls gets -N/-N until end of turn.		
+Vedalken Mesmerist	fully-supported	1			
 Vedalken Orrery	residue	0	you may cast spells as though they had flash.		
 Vedalken Outlander	fully-supported	1			
 Vedalken Plotter	residue	0	when ~ enters, exchange control of target land you control and target land an opponent controls.		
@@ -31147,7 +31147,7 @@ Wanderlight Spirit	residue	0	~ can block only creatures with flying.
 Wanderlust	residue	0	at the beginning of the upkeep of enchanted creature's controller, ~ deals N damage to that player.		
 Wandermare	residue	0	whenever you cast a creature spell that has an adventure, put a +N/+N counter on ~.		
 Wandertale Mentor	residue	0	whenever you expend N, put a +N/+N counter on ~.		
-Wanderwine Distracter	residue	0	whenever ~ becomes tapped, target creature an opponent controls gets -N/-N until end of turn.		
+Wanderwine Distracter	fully-supported	1			
 Wanderwine Farewell	residue	0	return one or N target nonland permanents to their owners' hands.;then if you control a merfolk, create a N/N white and blue merfolk creature token for each permanent returned to its owner's hand this way.		
 Wanderwine Hub	fully-supported	1			
 Wanderwine Prophets	residue	0	champion a merfolk.;if you do, take an extra turn after this one.;whenever ~ deals combat damage to a player, you may sacrifice a merfolk.		
@@ -31392,7 +31392,7 @@ Weakness	residue	0	enchanted creature gets -N/-N.
 Weakstone	residue	0	attacking creatures get -N/-N.		
 Weakstone's Subjugation	residue	0	enchant artifact or creature.;enchanted permanent doesn't untap during its controller's untap step.;if you do, tap enchanted permanent.;when ~ enters, you may pay {M}.		
 Weapon Rack	residue	0	activate only as a sorcery.;{T}: move a +N/+N counter from ~ onto target creature.;~ enters with N +N/+N counters on it.		
-Weapon Surge	residue	0	overload {M}.		
+Weapon Surge	fully-supported	1			
 Weaponcraft Enthusiast	residue	0	fabricate N.		
 Weaponize the Monsters	residue	0	{M}, sacrifice a creature: ~ deals N damage to any target.		
 Weapons Manufacturing	residue	0	whenever a nontoken artifact you control enters, create a colorless artifact token named munitions with "when this token leaves the battlefield, it deals N damage to any target.".		
@@ -31636,7 +31636,7 @@ Wild Evocation	residue	0	at the beginning of each player's upkeep, that player r
 Wild Griffin	fully-supported	1			
 Wild Growth	residue	0	whenever enchanted land is tapped for mana, its controller adds an additional {M}.		
 Wild Guess	fully-supported	1			
-Wild Hunger	residue	0	flashback {M}.		
+Wild Hunger	fully-supported	1			
 Wild Hypothesis	residue	0	put x +N/+N counters on it.;surveil N.		
 Wild Instincts	residue	0	it fights target creature an opponent controls.;target creature you control gets +N/+N until end of turn.		
 Wild Jhovall	fully-supported	1			
@@ -31756,7 +31756,7 @@ Windreaver	residue	0	{M}: return ~ to its owner's hand.;{M}: switch ~'s power an
 Windrider Eel	fully-supported	1			
 Windrider Patrol	fully-supported	1			
 Windrider Wizard	residue	0	if you do, discard a card.;whenever you cast an instant, sorcery, or wizard spell, you may draw a card.		
-Winds of Abandon	residue	0	exile target creature you don't control.;for each creature exiled this way, its controller searches their library for a basic land card.;overload {M}.;those players put those cards onto the battlefield tapped, then shuffle.		frodo,slow_samurai
+Winds of Abandon	fully-supported	1			frodo,slow_samurai
 Winds of Change	residue	0	each player shuffles the cards from their hand into their library, then draws that many cards.		
 Winds of Qal Sisma	residue	0	ferocious — if you control a creature with power N or greater, instead prevent all combat damage that would be dealt this turn by creatures your opponents control.;prevent all combat damage that would be dealt this turn.		
 Winds of Rath	residue	0	destroy all creatures that aren't enchanted.;they can't be regenerated.		
@@ -32172,7 +32172,7 @@ Xun Yu, Wei Advisor	residue	0	activate only during your turn, before attackers a
 Xyris, the Writhing Storm	residue	0	whenever an opponent draws a card except the first one they draw in each of their draw steps, create a N/N green snake creature token.;whenever ~ deals combat damage to a player, you and that player each draw that many cards.		
 Y'shtola Rhul	residue	0	at the beginning of your end step, exile target creature you control, then return it to the battlefield under its owner's control.;then if it's the first end step of the turn, there is an additional end step after this step.		
 Y'shtola, Night's Blessed	residue	0	at the beginning of each end step, if a player lost N or more life this turn, you draw a card.;whenever you cast a noncreature spell with mana value N or greater, ~ deals N damage to each opponent and you gain N life.		
-Yahenni's Expertise	residue	0	all creatures get -N/-N until end of turn.;you may cast a spell with mana value N or less from your hand without paying its mana cost.		
+Yahenni's Expertise	residue	0	all creatures get -N/-N until end of turn.		
 Yahenni, Undying Partisan	residue	0	sacrifice another creature: ~ gains indestructible until end of turn.		
 Yamabushi's Flame	residue	0	if a creature dealt damage this way would die this turn, exile it instead.		
 Yamabushi's Storm	residue	0	if a creature dealt damage this way would die this turn, exile it instead.;~ deals N damage to each creature.		

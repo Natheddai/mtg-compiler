@@ -51,7 +51,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.65.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.67.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -81,6 +81,7 @@ Effect `target`:
 - `targetController`: `{"of": "player", "ref": "targetController"}` (files stamped 0.6 or later only)
 - `targetCreature`: `{"mode": "target", "of": "permanent", "types": ["Creature"]}`
 - `targetCreatureYouControl`: `{"controller": "you", "mode": "target", "of": "permanent", "types": ["Creature"]}` (files stamped 0.6 or later only)
+- `targetCreatureYouDontControl`: `{"controller": "opponent", "mode": "target", "of": "permanent", "types": ["Creature"]}` (files stamped 0.6 or later only)
 - `targetEnchantment`: `{"mode": "target", "of": "permanent", "types": ["Enchantment"]}`
 - `targetOpponent`: `{"controller": "opponent", "mode": "target", "of": "player"}`
 - `targetPermanent`: `{"mode": "target", "of": "permanent"}`
@@ -126,6 +127,7 @@ Damage `source` (0.26):
 - `additionalCombatPhase`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool
 - `attach`: `attachment`: a target word (see Target words); `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `to`: a target word (see Target words)
 - `cantCast`: `duration`: one of `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `players`: one of `opponents`
+- `castFree`: `compare` (optional): one of `<=`, `=`; `filter` (optional): a target word (see Target words); `from`: one of `hand`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `manaValue` (optional): whole number >= 0; `optional` (optional): bool; `target`: a target word (see Target words)
 - `castFromGraveyard`: `duration`: one of `untilEndOfTurn`; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `chooseSource`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `copyPermanent`: `except` (optional): object; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `plusCounters` (optional): object; `target`: a target word (see Target words)
@@ -151,7 +153,7 @@ Damage `source` (0.26):
 - `rollDice`: `count` (optional): whole number; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `results` (optional): results; `sides`: whole number; `target`: a target word (see Target words)
 - `sacrifice`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `scry`: `count`: whole number >= 1; `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
-- `search`: `anyNumber` (optional): bool; `count` (optional): whole number; `destination` (optional): one of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `destinations` (optional): list of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `filter`: a target word (see Target words); `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `library` (optional): one of `targetController`, `you`; `optional` (optional): bool; `reveal` (optional): bool; `shuffle`: one of `after`, `beforePlacing`, `none`; `upTo` (optional): bool
+- `search`: `anyNumber` (optional): bool; `count` (optional): whole number; `destination` (optional): one of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `destinations` (optional): list of `battlefield`, `battlefieldTapped`, `exile`, `graveyard`, `hand`, `libraryTop`; `filter`: a target word (see Target words); `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `library` (optional): one of `exiledControllers`, `targetController`, `you`; `optional` (optional): bool; `reveal` (optional): bool; `shuffle`: one of `after`, `beforePlacing`, `none`; `upTo` (optional): bool
 - `tap`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `transform`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
 - `untap`: `if` (optional): object; `ifYouDid` (optional): bool; `ifYouDidNot` (optional): bool; `optional` (optional): bool; `target`: a target word (see Target words)
@@ -200,6 +202,7 @@ Exactly 1 effect. Allowed (node, target word):
 - `addCounters`: `equippedCreature`, `self`, `triggerObject`
 - `addMana`: `you`
 - `attach`: `self`, `triggerObject`
+- `castFree`: `you`
 - `createToken`: `you`
 - `damage`: `eachOpponent`, `eachPlayer`, `self`, `targetAny`, `targetCreature`, `triggerPlayer`, `you`
 - `destroy`: `targetArtifact`, `targetEnchantment`, `targetPermanent`, `triggerObject`
@@ -260,6 +263,7 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `addMana`: `you`
 - `addManaIdentity`: `you`
 - `attach`: `targetCreatureYouControl`
+- `castFree`: `you`
 - `chooseSource`: `self`
 - `createToken`: `you`
 - `damage`: `eachOpponent`, `eachPlayer`, `targetAny`, `targetCreature`, `targetOpponent`, `targetPlayer`, `you`
@@ -294,6 +298,7 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `cantCast`: needs `moreThan`, `players`
 - `noMaximumHandSize`: needs nothing else
 - `castAsThoughFlash`: needs `players`, `spells`
+- `castForManaValue`: needs `players`, `spells`
 - `extraTrigger`: needs nothing else
 - `freeFirstEquip`: needs `players`
 - `equipAtInstantSpeed`: needs `players`

@@ -635,6 +635,24 @@ def effect(e, ctx):
         need(e, "node target", n)
         if e["target"] != you: raise Unread("whose hand")
         return "discard your hand"
+    if n == "castFree":   # 0.44 ("you may" is added from `optional`)
+        need(e, "node from target manaValue compare filter", n)
+        if e["from"] != "hand" or e["target"] not in ("you", you): raise Unread("free cast from where, or whose")
+        what = "a spell"
+        if e.get("filter"):
+            f = e["filter"]; need(f, "of types anyTypes subtypes", "spell filter")
+            words = [t.lower() for t in f.get("types", []) + f.get("anyTypes", []) + f.get("subtypes", [])]
+            what = article(lst(words, "or") + " spell")
+        v = e.get("manaValue"); mv = None
+        if v is not None:
+            x = "that damage" if v == {"kind": "eventAmount"} else num(v)
+            if e.get("compare") == "<=":
+                mv = "with mana value " + (f"less than or equal to {x}" if v == {"kind": "eventAmount"}
+                                           else alt(f"{x} or less", f"less than or equal to {x}"))
+            elif e.get("compare") == "=" and v != {"kind": "eventAmount"}: mv = f"with mana value equal to {x}"
+            else: raise Unread("free cast mana value")
+        where = "from your hand" if mv is None else alt(f"{mv} from your hand", f"from your hand {mv}")
+        return f"cast {what} {where} without paying its mana cost"
     if n == "doubleCounters":
         need(e, "node kind target", n)
         if e["kind"] != "p1p1": raise Unread("double counters")
@@ -762,8 +780,25 @@ def effect(e, ctx):
 
 def group_key(e):
     return e["node"] in ("pump", "grantKeyword") and not isinstance(e.get("if"), dict)
+_BASIC = {"of": "card", "supertypes": ["Basic"], "types": ["Land"]}
+SPELL_SHAPES = [
+    ([{"node": "moveZone", "destination": "exile",
+       "target": {"of": "permanent", "mode": "target", "controller": "opponent", "types": ["Creature"]}},
+      {"node": "search", "library": "exiledControllers", "filter": _BASIC, "destination": "battlefieldTapped",
+       "shuffle": "after"}],
+     r"exile target creature you don't control\. for each creature exiled this way, its controller searches their "
+     r"library for a basic land card\. those players put those cards onto the battlefield tapped, then shuffle"),
+    ([{"node": "choose", "choice": "color"},
+      {"node": "preventDamage", "amount": "all", "duration": "untilEndOfTurn",
+       "source": {"of": "any", "colors": [{"chosen": "color"}]}}],
+     "prevent all damage that sources of the color of your choice would deal this turn"),
+]
+
+
 def effects(es, ctx):
     """All effects in order. Sentence joins may be '. ', ', then ', ' and ', ', '."""
+    for shape, text in SPELL_SHAPES:   # 0.44: two spells the engine takes whole
+        if es == shape: return text
     es = [dict(e) for e in es]; out = []; i = 0; seen_target = None; ctx = dict(ctx)
     colour = {"node": "choose", "choice": "color"}
     if colour in es and any(e.get("from") == {"colors": [{"chosen": "color"}]} for e in es):
@@ -1090,6 +1125,13 @@ def ability(a, ctx0):
     if k == "static":
         s = a["static"]
         if s in ("modifyPT", "grantKeyword", "grantAbility", "changeTypes"): return [static_group([a], ctx)]
+        if s == "castForManaValue":   # 0.44
+            need(a, "kind static players spells duration", s); f = a["spells"]; need(f, "of types subtypes", "spells")
+            if a["players"] != "you" or a["duration"] != "whileSourceRemains" or f["of"] != "spell": raise Unread(s)
+            words = [w.lower() for w in f.get("types", []) + f.get("subtypes", [])]
+            if len(words) != 1: raise Unread("castForManaValue spells")
+            return ["you may pay " + E("{x}") + f" rather than pay the mana cost for {words[0]} spells you cast, "
+                    "where x is that spell's mana value"]
         if s in ("freeFirstEquip", "equipAtInstantSpeed"):
             need(a, "kind static players duration while", s); w = a.get("while")
             if a["players"] != "you": raise Unread("equip players")
@@ -1296,7 +1338,7 @@ def check_face(d, printed, name, typeline):
     if d.get("spell") is not None:
         sp = d["spell"]; 
         try:
-            need(sp, "targets effects additionalCosts modes gift", "spell")
+            need(sp, "targets effects additionalCosts modes gift overload flashback", "spell")
             def body(x, c):
                 if (x.get("targets") == "none") != (not any('"mode": "target"' in json.dumps(e) for e in x["effects"])): raise Unread(f"targets word {x.get('targets')}")
                 return effects(x["effects"], dict(c))
@@ -1308,6 +1350,8 @@ def check_face(d, printed, name, typeline):
             if sp.get("gift"):
                 if sp["gift"] != "card": raise Unread("gift")
                 p = r"gift a card\. " + p
+            if sp.get("overload"): p += r"\. overload " + E(sp["overload"].lower())
+            if sp.get("flashback"): p += r"\. " + flashback(sp["flashback"])
             txt = ". ".join(left)
             for x in ac: p = x + r"\. " + p
             if re.fullmatch(p, txt): left = []
@@ -1317,6 +1361,16 @@ def check_face(d, printed, name, typeline):
     if set(d) - known: unread.append(f"card fields {sorted(set(d)-known)}")
     for l in left: probs.append(("missing", l))
     return probs, unread
+
+def flashback(f):
+    need(f, "mana tap", "flashback")
+    if len(f) != 1: raise Unread("flashback cost")
+    if "mana" in f: return "flashback " + E(f["mana"].lower())
+    t = f["tap"]; need(t, "of controller types subtypes colors", "flashback tap")
+    if t["of"] != "permanent" or t["controller"] != "you": raise Unread("flashback tap whose")
+    colours = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
+    words = [colours[c] for c in t.get("colors", [])] + [w.lower() for w in t.get("types", []) + t.get("subtypes", [])]
+    return "flashback—tap an untapped " + " ".join(words) + " you control"
 
 def facts(d, name, mc, tl, p, t, ci=None, loy=None):
     out = []

@@ -731,20 +731,6 @@
     }
    }
   },
-  "replacement-damage-rules": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "instead": {
-     "amount": 2,
-     "mode": "plus"
-    },
-    "replaces": {
-     "event": "damage",
-     "source": "<selector>"
-    }
-   },
-   "title": "damage prevention or modification with filters and rules-changing replacements"
-  },
   "rules-effects": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -783,16 +769,6 @@
      }
     ]
    }
-  },
-  "search-library": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "destination": "hand|battlefield|libraryTop",
-    "filter": "<selector>",
-    "node": "searchLibrary",
-    "shuffle": true
-   },
-   "title": "search a library"
   },
   "self-cost-per-count": {
    "class": "compiler-only",
@@ -1140,16 +1116,6 @@
    "static-conditional",
    "static-subtype-or-filter"
   ],
-  "exile target creature you don't control.": [
-   "destroy-nonCreature"
-  ],
-  "flashback—tap an untapped white creature you control.": [
-   "additional-cost"
-  ],
-  "for each creature exiled this way, its controller searches their library for a basic land card.": [
-   "multi-effect",
-   "search-library"
-  ],
   "hideaway N.": [
    "keywords-new"
   ],
@@ -1205,12 +1171,6 @@
    "keywords-new",
    "static-subtype-or-filter"
   ],
-  "overload {M}.": [
-   "additional-cost"
-  ],
-  "prevent all damage that sources of the color of your choice would deal this turn.": [
-   "replacement-damage-rules"
-  ],
   "put target artifact, creature, or planeswalker into its owner's library just beneath the top x cards of that library, where x is the result.": [
    "dice",
    "variable-amounts",
@@ -1265,9 +1225,6 @@
   "this ability triggers only once each turn.": [
    "once-per-turn-trigger"
   ],
-  "those players put those cards onto the battlefield tapped, then shuffle.": [
-   "search-library"
-  ],
   "until end of turn, you don't lose this mana as steps and phases end.": [
    "mana-restricted",
    "trigger-grant"
@@ -1299,11 +1256,6 @@
    "trigger-grant",
    "trigger-watcher-filters"
   ],
-  "whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.": [
-   "cost-modifiers",
-   "may-and-if-you-do",
-   "multi-effect"
-  ],
   "whenever you cast a historic spell, create a treasure token.": [
    "token-in-trigger",
    "trigger-events"
@@ -1334,11 +1286,6 @@
   "you gain N life.": [
    "planeswalker"
   ],
-  "you may cast a spell with mana value N or less from your hand without paying its mana cost.": [
-   "cost-modifiers",
-   "multi-effect",
-   "rules-effects"
-  ],
   "you may cast artifact spells and colorless spells from the top of your library.": [
    "library-top",
    "rules-effects"
@@ -1348,10 +1295,6 @@
   ],
   "you may look at the top card of your library any time.": [
    "library-top"
-  ],
-  "you may pay {M} rather than pay the mana cost for samurai spells you cast, where x is that spell's mana value.": [
-   "cost-modifiers",
-   "variable-amounts"
   ],
   "{M}, {T}, exile ~: roll a d10.": [
    "activated-cost-kinds",

@@ -66,7 +66,7 @@ sealed class Game(CardDatabase db, JsonElement script)
         {
             engine = GameEngine.NewGame(new NewGameOptions
             {
-                PlayerCount = 2, Decklists = decks, Seed = seed, PlayerNames = ["A", "B"], Cards = db, StartingLife = 40,
+                PlayerCount = seats.Count, Decklists = decks, Seed = seed, PlayerNames = [.. "ABCD".Take(seats.Count).Select(x => x.ToString())], Cards = db, StartingLife = 40,
                 CommandZone = script.TryGetProperty("commandZone", out var cz) ? cz.EnumerateArray().Select(Strings).ToList() : null,
                 CommanderDefIds = script.TryGetProperty("commanders", out var cm) ? Strings(cm) : null,
             });
@@ -149,7 +149,7 @@ sealed class Game(CardDatabase db, JsonElement script)
                     if (cast != null)
                     {
                         Send(new PriorityActionResponse(req.RequestId, seat, cast.Type, cast.CardObjectId, 0));
-                        while (engine.Pending is ChooseXRequest or ChooseModesRequest or ManaSourcesRequest) Default();
+                        while (engine.Pending is ChooseXRequest or ChooseModesRequest or ManaSourcesRequest or AlternativeCostRequest) Default();
                         var ask = engine.Pending as TargetSelectionRequest ?? throw new Exception($"{s[2]} asks for no target");
                         var want = Aim(s[3]);
                         found = ask.Options.Any(o => o.Type == want.Type && o.Id == want.Id);
@@ -232,12 +232,13 @@ sealed class Game(CardDatabase db, JsonElement script)
                     Settle();
                     break;
                 }
-            case "block":   // ["block", seat, blocker, attacker]
+            case "block":   // ["block", seat, blocker or [blockers], attacker]
                 {
                     var req = Until<DeclareBlockersRequest>(s[1].GetInt32());
-                    var b = Perm(s[2].GetString()!, s[1].GetInt32());
                     var a = engine.ViewFor(0).Battlefield.First(x => x.DefinitionId == s[3].GetString() && x.AttackingPlayer != null);
-                    Send(new DeclareBlockersResponse(req.RequestId, req.PlayerIndex, [new BlockAssignment(b.ObjectId, a.ObjectId)]));
+                    var blockers = s[2].ValueKind == JsonValueKind.Array ? Ids(s[2], s[1].GetInt32())
+                        : [Perm(s[2].GetString()!, s[1].GetInt32()).ObjectId];
+                    Send(new DeclareBlockersResponse(req.RequestId, req.PlayerIndex, [.. blockers.Select(b => new BlockAssignment(b, a.ObjectId))]));
                     Settle();
                     break;
                 }
@@ -475,6 +476,14 @@ sealed class Game(CardDatabase db, JsonElement script)
                     break;
                 }
             case AbilityManaPaymentRequest: Send(new AbilityManaPaymentResponse(id, p, 0)); break;
+            case AbilityCostChoiceRequest c when answers.Count > 0 && answers.Peek().TryGetProperty("tap", out var tap):
+                {
+                    answers.Dequeue();
+                    var at = Ids(JsonSerializer.SerializeToElement(new[] { tap.GetString() }), p)[0];
+                    int pick = Enumerable.Range(0, c.Options.Length).First(i => c.Options[i].Contains(at));
+                    Send(new AbilityCostChoiceResponse(id, p, pick));
+                    break;
+                }
             case AbilityCostChoiceRequest: Send(new AbilityCostChoiceResponse(id, p, 0)); break;
             case ManaPaymentRequest m: Send(new ManaPaymentResponse(id, p, Generic(m.Cost, m.Available))); break;
             case ManaChoiceRequest m:
@@ -501,6 +510,24 @@ sealed class Game(CardDatabase db, JsonElement script)
                 }
             case EntryChoiceRequest e: Send(new EntryChoiceResponse(id, p, Answer("word")?.GetString() ?? e.Options[0])); break;
             case ChooseWordRequest e: Send(new ChooseWordResponse(id, p, Answer("word")?.GetString() ?? e.Options[0])); break;
+            case FreeCastRequest f:   // "free": the card to cast, none when the answer names none; the cards offered are noted
+                {
+                    asked.Add($"free {string.Join(",", f.Options.Select(o => o.DefinitionId).Order())}");
+                    var want = Answer("free")?.GetString();
+                    int? at = want == null ? null : f.Options.ToList().FindIndex(o => o.DefinitionId == want);
+                    Expect(at != -1, $"{want} is not offered for free");
+                    Send(new FreeCastResponse(id, p, at));
+                    break;
+                }
+            case AlternativeCostRequest a:   // "way": the kind of cost chosen; the kinds offered are noted
+                {
+                    asked.Add($"ways {string.Join(",", a.Options.Select(o => o.Kind + (o.Affordable ? "" : "(no)")))}");
+                    var want = Answer("way")?.GetString();
+                    int at = want == null ? Enumerable.Range(0, a.Options.Length).First(i => a.Options[i].Affordable)
+                        : Enumerable.Range(0, a.Options.Length).First(i => a.Options[i].Kind == want);
+                    Send(new AlternativeCostResponse(id, p, at));
+                    break;
+                }
             case SearchLibraryRequest s:
                 asked.Add($"search seat={p}");
                 Send(new SearchLibraryResponse(id, p, [.. s.Eligible.Take(s.Max)]));
