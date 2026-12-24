@@ -250,7 +250,7 @@ def test_an_unbuilt_shape_is_refused_by_name(text, name):
      "You may have this artifact enter as a copy of any artifact on the battlefield.", "entry_copy_source"),
     (lambda m: m["entryReplacements"]["chooseKinds"].remove("color"),
      "As this enchantment enters, choose a color.", "entry_choose"),
-    (lambda m: m["v06"]["eachTarget"].update(since="0.43"),
+    (lambda m: m["v06"]["eachTarget"].update(since="0.44"),
      "When this enchantment enters, it deals 2 damage to each creature without flying.", "each_target"),
     (lambda m: m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"].pop("atLeast"),
      "Whenever you attack with at least two creatures with menace, transform ~.", "attack_count_trigger"),

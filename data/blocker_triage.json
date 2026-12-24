@@ -336,15 +336,6 @@
    },
    "title": "attack taxes, must-attack, blocking restrictions"
   },
-  "aura": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "keyword": "enchant",
-    "kind": "keyword",
-    "what": "<selector>"
-   },
-   "title": "Auras (enchant, enchanted creature)"
-  },
   "choose-on-entry": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -385,18 +376,6 @@
     }
    },
    "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
-  },
-  "damage-targets": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "node": "damage",
-    "target": {
-     "mode": "each|target",
-     "state": [],
-     "stats": []
-    }
-   },
-   "title": "damage to filtered targets or groups"
   },
   "destroy-nonCreature": {
    "class": "engine-gap",
@@ -666,16 +645,6 @@
    },
    "title": "optional effects ('you may', 'if you do') and optional costs"
   },
-  "modal": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "modes": {
-     "choose": 1,
-     "options": []
-    }
-   },
-   "title": "modal spells and abilities"
-  },
   "monarch": {
    "class": "engine-gap",
    "title": "the monarch (become the monarch, 'if you're the monarch', 'if there is no monarch')",
@@ -815,14 +784,6 @@
     ]
    }
   },
-  "scry-draw-discard": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "count": 1,
-    "node": "scry|discard|putOnTop"
-   },
-   "title": "scry, discard, and putting cards back"
-  },
   "search-library": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -879,19 +840,6 @@
     }
    }
   },
-  "spell-continuous": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "effects": [
-     {
-      "duration": "untilEndOfTurn",
-      "node": "grantKeyword|pump"
-     }
-    ],
-    "kind": "spell"
-   },
-   "title": "spell effects that grant keywords or pump until end of turn"
-  },
   "static-conditional": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -903,17 +851,6 @@
     "while": "<condition>"
    },
    "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
-  },
-  "static-counted": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "power": {
-     "kind": "count",
-     "of": "<selector>"
-    },
-    "static": "modifyPT"
-   },
-   "title": "statics scaled by a count"
   },
   "static-subtype-or-filter": {
    "class": "engine-gap",
@@ -1159,16 +1096,9 @@
   "activate only as a sorcery.": [
    "activate-timing"
   ],
-  "all creatures your opponents control able to block that creature this turn do so.": [
-   "attack-restrictions"
-  ],
   "as long as ~ entered this turn, you may activate her loyalty abilities any time you could cast an instant.": [
    "planeswalker",
    "rules-effects"
-  ],
-  "as ~ enters, choose khans or dragons.": [
-   "choose-on-entry",
-   "modal"
   ],
   "at the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary.": [
    "token-rich",
@@ -1178,35 +1108,11 @@
    "dice",
    "trigger-events"
   ],
-  "at the beginning of your next end step, ~ deals N damage to each opponent for each of those cards that are still exiled.": [
-   "library-top",
-   "variable-amounts"
-  ],
-  "breathe flame — ~ deals x damage to each creature without flying.": [
-   "damage-targets",
-   "modal",
-   "variable-amounts"
-  ],
   "changeling.": [
    "keywords-new"
   ],
-  "choose a creature card and/or a land card from among them.": [
-   "library-top"
-  ],
-  "choose one — ...": [
-   "modal"
-  ],
-  "choose one —.": [
-   "modal"
-  ],
-  "choose one.": [
-   "modal"
-  ],
   "choose target spell or ability with one or more targets.": [
    "choose-on-entry"
-  ],
-  "convoke.": [
-   "keywords-new"
   ],
   "creature spells you control can't be countered.": [
    "rules-effects"
@@ -1218,9 +1124,6 @@
    "shares-type-or-color"
   ],
   "destroy each permanent chosen this way.": [
-   "destroy-nonCreature"
-  ],
-  "destroy target enchantment.": [
    "destroy-nonCreature"
   ],
   "destroy up to one target artifact, enchantment, or tapped creature.": [
@@ -1237,26 +1140,6 @@
    "static-conditional",
    "static-subtype-or-filter"
   ],
-  "enchant basic land you control.": [
-   "aura"
-  ],
-  "enchant creature.": [
-   "aura"
-  ],
-  "enchanted creature gets +N/+N for each artifact and/or enchantment you control.": [
-   "aura",
-   "static-counted"
-  ],
-  "enchanted creature gets +N/+N for each enchantment you control and has first strike.": [
-   "aura",
-   "static-counted"
-  ],
-  "equipped creature gets +N/+N until end of turn.": [
-   "spell-continuous"
-  ],
-  "exile target card from a graveyard.": [
-   "destroy-nonCreature"
-  ],
   "exile target creature you don't control.": [
    "destroy-nonCreature"
   ],
@@ -1266,13 +1149,6 @@
   "for each creature exiled this way, its controller searches their library for a basic land card.": [
    "multi-effect",
    "search-library"
-  ],
-  "gather your courage — target creature gets +N/+N and gains indestructible until end of turn.": [
-   "modal",
-   "spell-continuous"
-  ],
-  "gift a card.": [
-   "additional-cost"
   ],
   "hideaway N.": [
    "keywords-new"
@@ -1286,21 +1162,9 @@
    "attack-restrictions",
    "dice"
   ],
-  "if the gift was promised, permanents you control also gain indestructible until end of turn.": [
-   "effect-condition",
-   "spell-continuous"
-  ],
-  "if x is N or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.": [
-   "library-top",
-   "variable-amounts"
-  ],
   "if you cast a spell this way, that creature enters with a finality counter on it.": [
    "entry-other",
    "rules-effects"
-  ],
-  "if you control a commander as you cast this spell, you may choose both instead.": [
-   "choose-on-entry",
-   "modal"
   ],
   "if you do, create a token that's a copy of it.": [
    "may-and-if-you-do",
@@ -1330,10 +1194,6 @@
    "saga",
    "variable-amounts"
   ],
-  "khans — at the beginning of your upkeep, exile the top card of your library.": [
-   "library-top",
-   "modal"
-  ],
   "layout 'prepare' not implemented (multi-face card)": [
    "multi-face"
   ],
@@ -1343,9 +1203,6 @@
   ],
   "nontoken creatures you control have riot.": [
    "keywords-new",
-   "static-subtype-or-filter"
-  ],
-  "other tapped creatures you control have hexproof.": [
    "static-subtype-or-filter"
   ],
   "overload {M}.": [
@@ -1359,39 +1216,20 @@
    "variable-amounts",
    "zone-return"
   ],
-  "put those cards into your hand and the rest on the bottom of your library in a random order.": [
-   "library-top"
-  ],
   "red legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"
   ],
-  "remove a charge counter from ~: choose one —.": [
-   "modal"
-  ],
   "return that card to the battlefield under its owner's control at the beginning of that player's next end step.": [
    "zone-return"
-  ],
-  "reveal the top x plus one cards of your library.": [
-   "library-top",
-   "variable-amounts"
   ],
   "roll a d20 and add the greatest power among creatures you control.": [
    "dice",
    "variable-amounts"
   ],
-  "run and hide — prevent all combat damage that would be dealt to you and creatures you control this turn.": [
-   "modal",
-   "replacement-damage-rules"
-  ],
   "sacrifice it at the beginning of the next end step.": [
    "rules-effects",
    "zone-return"
-  ],
-  "smash relics — destroy up to x target artifacts and/or enchantments.": [
-   "destroy-nonCreature",
-   "modal",
-   "variable-amounts"
   ],
   "sneak {M}.": [
    "additional-cost"
@@ -1401,10 +1239,6 @@
   ],
   "spend this mana only to cast spells.": [
    "mana-restricted"
-  ],
-  "target creature you control gets +x/+x and gains hexproof and indestructible until end of turn.": [
-   "spell-continuous",
-   "variable-amounts"
   ],
   "that creature gains bushido N and becomes a samurai in addition to its other creature types.": [
    "effect-type-change",
@@ -1438,12 +1272,6 @@
    "mana-restricted",
    "trigger-grant"
   ],
-  "until end of turn, you may play that card.": [
-   "library-top"
-  ],
-  "until the end of your next turn, you may play that card.": [
-   "library-top"
-  ],
   "when a legendary creature you control enters, if there is no monarch, you become the monarch.": [
    "intervening-if",
    "monarch"
@@ -1453,17 +1281,8 @@
    "token-in-trigger",
    "token-rich"
   ],
-  "when that mana is spent to cast a creature spell that shares a creature type with your commander, scry N.": [
-   "mana-restricted",
-   "scry-draw-discard",
-   "trigger-events"
-  ],
   "when you do, attach it to target creature you control.": [
    "trigger-attach"
-  ],
-  "when ~ enters, exile target creature or planeswalker an opponent controls until ~ leaves the battlefield.": [
-   "trigger-targets",
-   "zone-return"
   ],
   "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control.": [
    "choose-on-entry"
@@ -1484,9 +1303,6 @@
    "cost-modifiers",
    "may-and-if-you-do",
    "multi-effect"
-  ],
-  "whenever equipped creature deals combat damage, put N charge counters on ~.": [
-   "trigger-counters"
   ],
   "whenever you cast a historic spell, create a treasure token.": [
    "token-in-trigger",
@@ -1511,17 +1327,9 @@
    "may-and-if-you-do",
    "trigger-events"
   ],
-  "whenever ~ enters or attacks, exile the top x cards of your library, where x is the number of creatures you control with power N or greater.": [
-   "library-top",
-   "trigger-watcher-filters",
-   "variable-amounts"
-  ],
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"
-  ],
-  "you and permanents you control gain hexproof until end of turn.": [
-   "spell-continuous"
   ],
   "you gain N life.": [
    "planeswalker"
@@ -1545,19 +1353,12 @@
    "cost-modifiers",
    "variable-amounts"
   ],
-  "you may play those cards until your next end step.": [
-   "library-top"
-  ],
   "{M}, {T}, exile ~: roll a d10.": [
    "activated-cost-kinds",
    "dice"
   ],
   "{M}, {T}: copy target triggered ability you control.": [
    "activated-other-effects"
-  ],
-  "{M}, {T}: exile the top card of your library.": [
-   "activated-other-effects",
-   "library-top"
   ],
   "{M}, {T}: put a storage counter on ~.": [
    "counters-targets"
@@ -1589,10 +1390,6 @@
   ],
   "~ can be attached only to a legendary creature.": [
    "equip-restricted"
-  ],
-  "~ deals x damage to each creature without flying and each planeswalker.": [
-   "damage-targets",
-   "variable-amounts"
   ],
   "~ enters with a fellowship counter on it for each creature you control of the chosen type.": [
    "choose-on-entry",

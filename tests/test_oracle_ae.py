@@ -219,8 +219,9 @@ def test_a_plain_enchantment_is_supported_and_a_multi_type_enchantment_follows_t
 
 
 def test_the_enchantment_subtypes_the_manifest_lists_are_unimplemented():
-    listed = V["unimplementedSubtypes"]
-    assert {"Aura", "Saga", "Class"} <= set(listed)
+    # 0.43 (v06.subtypesImplementedSince): a listed subtype the manifest gives a version is implemented from it
+    listed = [s for s in V["unimplementedSubtypes"] if s not in V.get("subtypesImplementedSince", {})]
+    assert {"Saga", "Class"} <= set(listed)
     for sub in listed:
         assert verdict(_card(["Enchantment"], [sub])) == (False, "Unimplemented"), sub
 
@@ -229,7 +230,7 @@ def test_the_subtype_rule_follows_the_manifest_and_the_enchantment_type():
     m = copy.deepcopy(MANIFEST)
     m["v06"]["unimplementedSubtypes"] = [s for s in V["unimplementedSubtypes"] if s != "Saga"]
     assert verdict(_card(["Enchantment"], ["Saga"]), m) == (True, None)
-    assert verdict(_card(["Enchantment"], ["Aura"]), m) == (False, "Unimplemented")
+    assert verdict(_card(["Enchantment"], ["Class"]), m) == (False, "Unimplemented")
     # negative: the rule is about Enchantment cards only
     assert verdict(_card(["Creature"], ["Saga"], power=1, toughness=1)) != (False, "Unimplemented")
 

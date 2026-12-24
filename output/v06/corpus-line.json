@@ -1,10 +1,10 @@
 {
   "byStatus": {
-    "checker-fail": 5,
+    "checker-fail": 2,
     "checker-unsupported": 0,
-    "compiler-unsupported": 193,
-    "fully-supported": 4290,
-    "residue": 28014
+    "compiler-unsupported": 216,
+    "fully-supported": 4383,
+    "residue": 27901
   },
   "checkerRejections": [
     {
@@ -14,65 +14,49 @@
     {
       "cards": 1,
       "reason": "live: entry #2 (grantAbility) does not apply to its affected helper"
-    },
-    {
-      "cards": 1,
-      "reason": "watcher trigger (DealsDamage) never placed on the stack (probe grizzly)"
-    },
-    {
-      "cards": 1,
-      "reason": "watcher trigger (DealsDamage) never placed on the stack (probe smoke_affected__seshiro_the_anointed)"
-    },
-    {
-      "cards": 1,
-      "reason": "watcher trigger placed 0 times on entry 1 of a matching permanent, expected 1"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "2b47544dea48916431963dce98a190e59d57d69a5a782a43ef8d8d63a74bdd24"
+      "sha256": "439290849e2c94d36e678a04da818444fc89f52350e3d1a878f7278b86e9a9a1"
     },
-    "dsl": "0.42",
-    "engineVersion": "0.3.60",
+    "dsl": "0.43",
+    "engineVersion": "0.3.65",
     "manifest": {
-      "file": "capabilities-0.3.60.json",
-      "sha256": "bcd3c49f66dab46beee563f47bcf741071c249e404790c1608edbb06cf1345bf"
+      "file": "capabilities-0.3.65.json",
+      "sha256": "a4c405c723535489e76fdc12e1ab626cce6ca5e253d8a143d1044140ec87525d"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.42.json",
-      "sha256": "6e7e9b2da507515f3509397f11810d50a2cc85346eecc1ef42f3350e2e3386bf"
+      "file": "schema/card-dsl.v0.43.json",
+      "sha256": "65babe3752e81956ba373b2317f2a7f5a24d17771ca22d7292eb81527149ecf8"
     }
   },
   "line": {
     "all": [
-      4290,
+      4383,
       32502
     ],
     "own": [
-      228,
+      245,
       280
     ],
     "precon": [
-      157,
+      163,
       652
     ]
   },
   "topResidue": [
     {
-      "cards": 891,
-      "phrase": "enchant creature"
-    },
-    {
-      "cards": 402,
+      "cards": 400,
       "phrase": "activate only as a sorcery"
     },
     {
-      "cards": 340,
+      "cards": 319,
       "phrase": "choose one —"
     },
     {
@@ -104,12 +88,8 @@
       "phrase": "you may choose new targets for the copy"
     },
     {
-      "cards": 118,
+      "cards": 117,
       "phrase": "this ability triggers only once each turn"
-    },
-    {
-      "cards": 102,
-      "phrase": "convoke"
     },
     {
       "cards": 102,
@@ -141,14 +121,10 @@
     },
     {
       "cards": 82,
-      "phrase": "enchant land"
-    },
-    {
-      "cards": 82,
       "phrase": "prowess"
     },
     {
-      "cards": 81,
+      "cards": 80,
       "phrase": "if you do, draw a card"
     },
     {
@@ -162,6 +138,18 @@
     {
       "cards": 69,
       "phrase": "flashback {M}{M}{M}"
+    },
+    {
+      "cards": 67,
+      "phrase": "layout 'prepare' not implemented"
+    },
+    {
+      "cards": 67,
+      "phrase": "when this creature enters, choose one —"
+    },
+    {
+      "cards": 66,
+      "phrase": "morph {M}{M}"
     }
   ]
 }

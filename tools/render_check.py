@@ -14,7 +14,7 @@ import json, re, sys, unicodedata, itertools, collections
 
 NUM = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
 COLOR = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green", "C": "colorless"}
-KW = "flying trample vigilance reach defender haste flash lifelink deathtouch menace hexproof indestructible storied shroud fear intimidate prowess wither infect skulk shadow horsemanship".split()
+KW = "flying trample vigilance reach defender haste flash lifelink deathtouch menace hexproof indestructible storied shroud fear intimidate prowess wither infect skulk shadow horsemanship convoke improvise".split()
 KWN = {k: k for k in KW}; KWN.update(first_strike="first strike", double_strike="double strike", cant_be_blocked="can't be blocked", cant_block="can't block")
 IRREG = {"plains": "plains", "elf": "elves", "dwarf": "dwarves", "wolf": "wolves", "werewolf": "werewolves", "mercenary": "mercenaries", "ally": "allies", "faerie": "faeries",
          "equipment": "equipment", "sorcery": "sorceries", "enchantment": "enchantments", "merfolk": "merfolk", "samurai": "samurai", "treefolk": "treefolk", "phyrexian": "phyrexians",
@@ -67,7 +67,8 @@ def types_sub(sel, pl, card):
     st = sel.get("supertypes", [])
     if sel.get("attacking") or sel.get("state") == ["attacking"]: adj.append("attacking")
     if sel.get("state") == ["blocking"]: adj.append("blocking")
-    if sel.get("state") and sel["state"] not in (["attacking"], ["blocking"]): raise Unread(f"state {sel['state']}")
+    if sel.get("state") == ["tapped"]: adj.append("tapped")
+    if sel.get("state") and sel["state"] not in (["attacking"], ["blocking"], ["tapped"]): raise Unread(f"state {sel['state']}")
     if sel.get("token") is False: adj.append("nontoken")
     if sel.get("historic"): adj.append("historic")
     for s in sel.get("notSupertypes", []): adj.append("non" + s.lower())
@@ -248,6 +249,7 @@ def obj(sel, ctx, plural_ok=True):
             if q.get("kind") != "upTo": raise Unread("quantity")
             n = q.get("n")
             if n is None: return f"any number of (?:other )?target {noun(s2, True)}" if not other else f"any number of other target {noun(s2, True)}"
+            if n == {"kind": "x"}: return f"up to x {'other ' if other else ''}target {noun(s2, True)}"
             return f"up to {num(n)} {'other ' if other else ''}target {noun(s2, n > 1)}"
         return f"{o}target {noun(s2)}"
     if m == "each":
@@ -286,6 +288,7 @@ def count_of(a, ctx, plural_noun=True, singular=False):
 def amount_x(a, ctx):
     """'the number of ...' style text for X"""
     k = a["kind"]
+    if k == "x": need(a, "kind", "x"); return "x"
     if k in ("count", "attachedTo", "countersOn"):
         t = a.get("times", 1); c = f"the number of {count_of(a, ctx)}"
         return {1: c, 2: f"twice {c}", 3: f"three times {c}", 4: f"four times {c}"}[t]
@@ -420,7 +423,7 @@ def pump_group(es, ctx):
             dyn = p if not isinstance(p, int) else q
             if not isinstance(p, int) and not isinstance(q, int) and p != q: raise Unread("pump amounts")
             g = E(("+x" if not isinstance(p, int) else signed(p)) + "/" + ("+x" if not isinstance(q, int) else signed(q)))
-            wherex = ", where x is " + amount_x(dyn, ctx)
+            wherex = "" if dyn == {"kind": "x"} else ", where x is " + amount_x(dyn, ctx)
         parts.append(("gets", "get", g))
     if kws:
         kk = ["protection from " + ctx["chosen"] if k == "chosen_protection" else kwtext(k) for k in kws]
@@ -507,8 +510,12 @@ def damage(e, ctx):
         src = obj(s, ctx) if s.get("ref") or s.get("mode") else (alt("equipped creature", "it", "that creature") if s.get("relation") == "host" else None)
         if src is None: raise Unread("damage source")
         if s.get("ref") == "triggerObject": src = alt(src, "it")
-    t = obj(e["target"], ctx)
-    if e["target"].get("self"): t = alt(t, "itself")
+    tg = e["target"]
+    if tg.get("mode") == "each" and tg.get("anyOf") and set(tg) == {"of", "mode", "anyOf"}:   # "each A and each B"
+        t = " and ".join("each " + noun({"of": tg["of"], **x}) for x in tg["anyOf"])
+    else: t = obj(tg, ctx)
+    if tg.get("self"): t = alt(t, "itself")
+    if e["amount"] == {"kind": "x"}: return f"{src} deals x damage to {t}"
     if ctx.get("dmg2") and isinstance(e["amount"], int): return alt(f"{src} deals {num(e['amount'])} damage to {t}", f"{num(e['amount'])} damage to {t}")
     if isinstance(e["amount"], int): return f"{src} deals {num(e['amount'])} damage to {t}"
     if e["amount"] == {"kind": "discardedThisWay"}: return f"{src} deals x damage to {t}"
@@ -556,11 +563,28 @@ def mana(e, ctx):
             xs.append("activate abilities" + ("" if not s or s is True else " of " + alt(noun({**s, "of": "permanent"}, True), article(noun({**s, "of": "permanent"})), noun({**s, "of": "any"}, True))))
         r += r"\. spend this mana only to " + " or ".join(xs)
     if e.get("rider"):
-        q = e["rider"]; need(q, "spentOn grantKeyword duration", "rider")
-        r += rf"\. if (?:any of )?that mana is spent on {article(noun(q['spentOn']))}, it gains {kwtext(q['grantKeyword'])} until end of turn"
+        r += rider_text(e["rider"])
     return r
 
+def rider_text(q):
+    if "effects" in q:      # 106.6: a delayed trigger on the mana being spent
+        need(q, "spentOn effects", "rider"); s = dict(q["spentOn"])
+        if s.pop("sharesTypeWith", None) != "commander": raise Unread("rider spell")
+        return rf"\. when that mana is spent to cast {article(noun(s))} that shares a creature type with your commander, " + effects(q["effects"], {})
+    need(q, "spentOn grantKeyword duration", "rider")
+    return rf"\. if (?:any of )?that mana is spent on {article(noun(q['spentOn']))}, it gains {kwtext(q['grantKeyword'])} until end of turn"
+
 def look_top(e, ctx):
+    if "destination" in e:     # reveal X plus N, one card of each kind, and an "instead" destination
+        need(e, "node count reveal take destination alternative rest", "lookTop"); c = e["count"]; take = e["take"]; alt_ = e["alternative"]
+        need(c, "kind plus", "count"); need(take, "each atLeast", "take"); need(alt_, "destination if", "alternative")
+        need(alt_["if"], "condition left op right", "compare")
+        if (c["kind"], e["reveal"], e["destination"], alt_["destination"], e["rest"], take["atLeast"]) != ("x", True, "hand", "battlefield", "bottomRandom", 1): raise Unread("lookTop shape")
+        if (alt_["if"]["condition"], alt_["if"]["left"], alt_["if"]["op"]) != ("compare", {"kind": "x"}, "atLeast"): raise Unread("alternative if")
+        kinds = " and/or ".join(article(noun(x)) for x in take["each"])
+        rest = "the rest on the bottom of your library in a random order"
+        return (f"reveal the top x plus {num(c['plus'])} cards of your library\\. choose {kinds} from among them\\. put those cards into your hand and {rest}\\. "
+                f"if x is {alt_['if']['right']} or more, instead put the chosen cards onto the battlefield or into your hand and {rest}")
     need(e, "node count take rest", "lookTop"); take = e["take"]; need(take, "filter upTo", "lookTop take")
     if take["upTo"] != 1: raise Unread("lookTop upTo")
     what = noun(take["filter"]); c = e["count"]; reveal = "you may reveal it and put it into your hand"
@@ -654,9 +678,9 @@ def effect(e, ctx):
     if n == "damage": return damage(e, ctx)
     if n == "addMana": return mana(e, ctx)
     if n == "addManaIdentity":
-        need(e, "node target", n)
+        need(e, "node target rider", n)
         if e["target"] != you: raise Unread("mana player")
-        return "add one mana of any color in your commander's color identity"
+        return "add one mana of any color in your commander's color identity" + (rider_text(e["rider"]) if e.get("rider") else "")
     if n == "createToken": return tokens(e, ctx)
     if n == "search": return search(e, ctx)
     if n == "moveZone": return move(e, ctx)
@@ -682,12 +706,41 @@ def effect(e, ctx):
         return "sacrifice " + obj({k: v for k, v in t.items() if k != "controller"} if t.get("controller") == "you" else t, ctx)
     if n == "transform": return "transform " + obj(e["target"], ctx)
     if n == "additionalLand": need(e, "node target count", n); return "you may play an additional land this turn"
-    if n == "preventDamage":
+    if n == "preventDamage" and e["amount"] != "all":
         need(e, "node amount target", n)
         if e["amount"] == 1: return f"prevent the next 1 damage that would be dealt to {obj(e['target'], ctx)} this turn"
         raise Unread("prevent")
     if n == "removeKeyword":
         need(e, "node keywords duration target", n); return grp_subject(e["target"], ctx, "loses", "lose") + " " + perm([kwtext(k) for k in e["keywords"]], "and") + " until end of turn"
+    if n == "exileTop":
+        need(e, "node count play target", n)
+        if e["target"] != you: raise Unread("whose library")
+        c = e["count"]; wherex = ""
+        if isinstance(c, int): what = "the top card" if c == 1 else f"the top {num(c)} cards"
+        else: what = "the top x cards"; wherex = ", where x is " + amount_x(c, ctx)
+        it = alt("that card", "it") if c == 1 else alt("those cards", "them")
+        may = {"untilEndOfTurn": rf"\. until end of turn, you may play {it}",
+               "untilEndOfYourNextTurn": rf"\. until the end of your next turn, you may play {it}",
+               "untilYourNextEndStep": rf"\. you may play {it} until your next end step"}
+        return f"exile {what} of your library{wherex}{may[e['play']]}"
+    if n == "delayed" and e.get("at") == "yourNextEndStep":
+        need(e, "node at ability", n); need(e["ability"], "effects", "delayed ability"); d = e["ability"]["effects"]
+        if len(d) != 1 or d[0]["node"] != "damage": raise Unread("delayed ability")
+        a = d[0]["amount"]; need(a, "kind times", "stillExiled")
+        if a["kind"] != "stillExiled": raise Unread("delayed amount")
+        need(d[0], "node amount target", "delayed damage")
+        return (f"at the beginning of your next end step, ~ deals {num(a.get('times', 1))} damage to {obj(d[0]['target'], ctx)} "
+                "for each of those cards that are still exiled")
+    if n == "preventDamage" and e["amount"] == "all":
+        need(e, "node amount damageScope duration target also", n)
+        if e["damageScope"] != "combat" or e["duration"] != "untilEndOfTurn" or e["target"] != you: raise Unread("prevention")
+        also = {**e["also"]}
+        if also.pop("mode", None) != "each": raise Unread("also")
+        return f"prevent all combat damage that would be dealt to you and {noun(also, True)} this turn"
+    if n == "mustBlock" and "by" in e:
+        need(e, "node duration by target", n); b = dict(e["by"])
+        if b.pop("mode", None) != "each" or b.pop("controller", None) != "opponent" or e["duration"] != "untilEndOfTurn": raise Unread("by")
+        return f"all {noun(b, True)} your opponents control able to block {obj(e['target'], ctx)} this turn do so"
     if n == "cantCast": return {"opponents": "your opponents can't cast spells this turn"}[e["players"]]
     if n == "rollDice":
         r = "roll a six-sided die" if e["sides"] == 6 else f"roll a d{e['sides']}"
@@ -718,6 +771,16 @@ def effects(es, ctx):
         if len(rest) != len(es) - 1: raise Unread("two colour choices")
         return alt(r"choose a color\. " + effects(rest, {**ctx, "chosen": "the chosen color"}),
                    effects(rest, {**ctx, "chosen": "the color of your choice"}))
+    yours = {"controller": "you", "mode": "each", "of": "permanent"}
+    # hexproof for a player is not in a permanent group: "you and permanents you control gain ..." is one sentence
+    if len(es) >= 2 and es[0]["node"] == es[1]["node"] == "grantKeyword" and es[0]["target"] == {"controller": "you", "of": "player"} \
+            and es[1]["target"] == yours and {k: v for k, v in es[0].items() if k != "target"} == {k: v for k, v in es[1].items() if k != "target"}:
+        out = f"you and permanents you control gain {kwtext(es[0]['keyword'])} {DUR[es[0]['duration']]}"
+        for x in es[2:]:
+            need(x, "node keyword duration target if", "gift rider")
+            if x["node"] != "grantKeyword" or x["target"] != yours or x.get("if") != {"condition": "giftPromised"}: raise Unread("after a player grant")
+            out += rf"\. if the gift was promised, permanents you control also gain {kwtext(x['keyword'])} {DUR[x['duration']]}"
+        return out
     units = []
     while i < len(es):
         e = es[i]; j = i + 1
@@ -968,15 +1031,30 @@ def cmod(m, ctx, own):
     if m.get("while") or m.get("if"): r += " if " + cond(m.get("while") or m.get("if"), ctx)
     return alt(r, affinity) if affinity else r
 
+def bullets(m, ctx, render):
+    """"choose one" with its bulleted modes, a named mode after its name"""
+    need(m, "least most list mostIf", "modes")
+    if (m["least"], m["most"]) != (1, 1): raise Unread("how many modes")
+    head = "choose one —"
+    if m.get("mostIf"):
+        if m["mostIf"] != {"most": 2, "if": {"condition": "controlsCommander"}}: raise Unread("mostIf")
+        head = r"choose one\. if you control a commander as you cast ~, you may choose both instead"
+    out = head
+    for x in m["list"]:
+        need(x, "name targets effects", "mode")
+        out += " • " + (E(x["name"].lower() + " — ") if x.get("name") else "") + render(x, ctx)
+    return out
+
 def ability(a, ctx0):
     """list of alternative full-ability patterns"""
     ctx = dict(ctx0); k = a.get("kind")
     if k == "activated":
-        need(a, "kind costs effects limit zone timing activateIf costModifier", k)
+        need(a, "kind costs effects modes limit zone timing activateIf costModifier", k)
 
         ctx["zone"] = a.get("zone")
         ctx["sacself"] = any(c["cost"] in ("sacrifice", "discard") and (c.get("selector") or {}).get("self") for c in a["costs"])
-        cs = ", ".join(cost(c, ctx) for c in a["costs"]); e = effects(a["effects"], ctx); 
+        cs = ", ".join(cost(c, ctx) for c in a["costs"])
+        e = bullets(a["modes"], ctx, lambda x, c: effects(x["effects"], dict(c))) if "modes" in a else effects(a["effects"], ctx)
         r = f"{cs}: {e}"
         riders = []
         if a.get("timing") == "sorcery": riders.append("only as a sorcery")
@@ -990,11 +1068,14 @@ def ability(a, ctx0):
             r += rf"\. this ability costs {E(m['amount']['mana'].lower())} {dict(reduce='less', increase='more')[m['direction']]} to activate for each {count_of({'kind': 'count', 'of': m['amount']['per']}, ctx, singular=True)}"
         if riders: r += r"\.? activate " + perm(riders, "and")
         z = a.get("zone")
-        if z == "graveyard" and not any(e["node"] == "moveZone" and e["target"].get("self") for e in a["effects"]): raise Unread("graveyard ability")
+        if z == "graveyard" and not any(e["node"] == "moveZone" and e["target"].get("self") for e in a.get("effects", [])): raise Unread("graveyard ability")
         if z == "hand" and not any(c["cost"] == "discard" and (c.get("selector") or {}).get("self") for c in a["costs"]): raise Unread("hand ability")
         return [r]
     if k == "triggered":
-        need(a, "kind trigger effects interveningIf limit", k); h = trig(a["trigger"], ctx)
+        need(a, "kind trigger effects interveningIf limit ifChosen", k)
+        if a.get("ifChosen"):   # a line of its own after "choose Khans or Dragons"
+            return [E("• " + a["ifChosen"].lower() + " — ") + o for o in ability({x: y for x, y in a.items() if x != "ifChosen"}, ctx0)]
+        h = trig(a["trigger"], ctx)
         if a.get("interveningIf"): h += ", if " + cond(a["interveningIf"], ctx)
         e = effects(a["effects"], ctx); out = [h + ", " + e]
         src = a["trigger"]["source"]
@@ -1039,6 +1120,9 @@ def ability(a, ctx0):
         raise Unread(f"static {s}")
     if k == "keyword":
         w = a["keyword"]
+        if w == "enchant":
+            need(a, "kind keyword selector", w); s = a["selector"]
+            return ["enchant " + noun({x: y for x, y in s.items()})]
         if w == "equip":
             need(a, "kind keyword costs target", w)
             if len(a["costs"]) != 1: raise Unread("equip cost")
@@ -1084,6 +1168,8 @@ def replacement(a, ctx):
                     c = o["card"]; return f"as ~ enters, you may reveal {article(noun({**c, 'of': 'card'}))} from your hand" + r"\. if you don't, (?:~|it) enters tapped"
                 raise Unread("optionalCost")
             return "~ enters tapped" + (f" unless {cond(a['unless'], ctx)}" if a.get("unless") else "")
+        if i["node"] == "choose" and i.get("choose") == "word":
+            need(i, "node choose options", "choose"); return "as ~ enters, choose " + " or ".join(E(o.lower()) for o in i["options"])
         if i["node"] == "choose": return "as ~ enters, choose a creature type"
         if i["node"] == "enterAsCopy": return ("you may have ~ enter" if i.get("optional") else "~ enters") + f" as a copy of (?:a|an|any) {noun(i['of'])} on the battlefield"
         raise Unread(f"instead {i['node']}")
@@ -1126,6 +1212,7 @@ def check_face(d, printed, name, typeline):
     rows = []
     for l in lines:   # a die's results table is one ability with the line that rolls
         if re.match(r"\d+(?:—\d+)? \| ", l) and rows: rows[-1] += " " + l
+        elif l.startswith("• ") and rows and re.search(r"\bchoose one\b", rows[-1]): rows[-1] += " " + l   # its modes
         else: rows.append(l)
     for l in rows:
         k = split_kw(l)
@@ -1209,13 +1296,19 @@ def check_face(d, printed, name, typeline):
     if d.get("spell") is not None:
         sp = d["spell"]; 
         try:
-            need(sp, "targets effects additionalCosts modes", "spell")
-            T = [t for t in (e.get("target") for e in sp["effects"]) if isinstance(t, dict) and t.get("mode") == "target" and t.get("of") != "player"]
-            want = sp.get("targets")
-            if (want == "none") != (not any('"mode": "target"' in json.dumps(e) for e in sp["effects"])): raise Unread(f"targets word {want}")
-            if sp.get("modes"): raise Unread("modes")
+            need(sp, "targets effects additionalCosts modes gift", "spell")
+            def body(x, c):
+                if (x.get("targets") == "none") != (not any('"mode": "target"' in json.dumps(e) for e in x["effects"])): raise Unread(f"targets word {x.get('targets')}")
+                return effects(x["effects"], dict(c))
             ac = [("as an additional cost to cast ~, " + cost(c, {})) for c in sp.get("additionalCosts", [])]
-            p = effects(sp["effects"], {}); txt = ". ".join(left)
+            if sp.get("modes"):
+                if "effects" in sp or "targets" in sp: raise Unread("modes beside effects")
+                p = bullets(sp["modes"], {}, body)
+            else: p = body(sp, {})
+            if sp.get("gift"):
+                if sp["gift"] != "card": raise Unread("gift")
+                p = r"gift a card\. " + p
+            txt = ". ".join(left)
             for x in ac: p = x + r"\. " + p
             if re.fullmatch(p, txt): left = []
             else: probs.append(("extra", "spell " + json.dumps(sp, ensure_ascii=False)[:600] + " => " + p[:900]))

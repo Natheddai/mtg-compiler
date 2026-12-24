@@ -48,7 +48,8 @@ SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quant
                    "keywords", "notSupertypes", "commander",              # 0.25 (engine 0.3.36)
                    "attachedBy", "anyOf",                                 # 0.26 (engine 0.3.37)
                    "anyKeywords", "notKeywords", "attackedThisTurn",      # 0.27 (engine 0.3.38)
-                   "historic")                                            # 0.40 (engine 0.3.57)
+                   "historic",                                            # 0.40 (engine 0.3.57)
+                   "sharesTypeWith")                                      # 0.43 (engine 0.3.65)
 _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
@@ -132,6 +133,8 @@ def render_selector(s: dict, plural: bool = False) -> str:
     words += [x.lower() for x in s.get("supertypes", [])]
     if s.get("historic"):                                            # 0.40: "historic permanents"
         words.append("historic")
+    if s.get("sharesTypeWith"):                                      # 0.43
+        words.append(f"sharing a type with your {s['sharesTypeWith']}")
     words += [f"non{x.lower()}" for x in s.get("notSupertypes", [])]  # 0.25: "nonbasic"
     words += [x for x in s.get("state", [])]
     if s.get("attacking"):                                           # 0.17, effectCount position
@@ -239,6 +242,8 @@ def render_amount(a) -> str:
             return str(a.get("n"))
         if k == "x":
             return "X"
+        if k == "stillExiled":                                       # 0.43
+            return f"{a.get('times', 1)} for each card still exiled, that much"
         if k == "count":
             times = a.get("times")
             return (f"{times} times " if times not in (None, 1) else "") + \
@@ -395,6 +400,9 @@ EFFECTS = {
     "chooseSource": lambda e: "the next time a source of your choice would deal damage this turn, that damage is "
                               f"dealt to {render_selector(e['target'])} instead",
     "cantCast": lambda e: f"{e.get('players')} can't cast spells this turn",
+    "exileTop": lambda e: f"exile the top {render_amount(e.get('count', 1))} of your library, you may play it "   # 0.43
+                          f"({e.get('play')})",
+    "delayed": lambda e: f"at {e.get('at')}: " + ", ".join(render_effect(x) for x in e['ability']['effects']),    # 0.43
     "attackingCopies": lambda e: "for each opponent other than defending player, create a token copy that's tapped "
                                  "and attacking that player" + (". exile the tokens at end of combat"
                                                                 if e.get("exileAtEndOfCombat") else ""),

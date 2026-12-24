@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.60",
-  "dsl": "0.42",
+  "engine": "0.3.65",
+  "dsl": "0.43",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -100,9 +100,7 @@
     {
       "name": "Cori Mountain Monastery",
       "count": 1,
-      "status": "residue",
-      "blocker": "{3}{R}, {T}: Exile the top card of your library.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dáin Ironfoot",
@@ -740,10 +738,18 @@
           "trigger": {
             "on": "entersBattlefield",
             "source": {
-              "of": "permanent",
-              "controller": "you",
-              "subtypes": [
-                "Dwarf"
+              "anyOf": [
+                {
+                  "self": true
+                },
+                {
+                  "of": "permanent",
+                  "controller": "you",
+                  "subtypes": [
+                    "Dwarf"
+                  ],
+                  "other": true
+                }
               ]
             }
           },
@@ -1289,6 +1295,104 @@
             {
               "cost": "mana",
               "amount": "{5}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cori_mountain_monastery",
+      "oracleId": "35c60b66-8c85-432e-90fe-99c19d21ed15",
+      "name": "Cori Mountain Monastery",
+      "types": [
+        "Land"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "This land enters tapped unless you control a Plains or an Island.\n{T}: Add {R}.\n{3}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterTapped"
+          },
+          "duration": "indefinite",
+          "unless": {
+            "condition": "any",
+            "of": [
+              {
+                "condition": "controls",
+                "selector": {
+                  "of": "permanent",
+                  "types": [
+                    "Land"
+                  ],
+                  "subtypes": [
+                    "Plains"
+                  ]
+                },
+                "atLeast": 1
+              },
+              {
+                "condition": "controls",
+                "selector": {
+                  "of": "permanent",
+                  "types": [
+                    "Land"
+                  ],
+                  "subtypes": [
+                    "Island"
+                  ]
+                },
+                "atLeast": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "R",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{3}{R}"
+            },
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "exileTop",
+              "count": 1,
+              "play": "untilEndOfYourNextTurn",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
             }
           ]
         }
@@ -4468,10 +4572,18 @@
           "trigger": {
             "on": "entersBattlefield",
             "source": {
-              "of": "permanent",
-              "controller": "you",
-              "subtypes": [
-                "Dwarf"
+              "anyOf": [
+                {
+                  "self": true
+                },
+                {
+                  "of": "permanent",
+                  "controller": "you",
+                  "subtypes": [
+                    "Dwarf"
+                  ],
+                  "other": true
+                }
               ]
             }
           },

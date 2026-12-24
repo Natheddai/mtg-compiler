@@ -46,10 +46,93 @@ public sealed class ManifestOracle
         var o = new ManifestOracle(this) { minor = int.Parse(version.Split('.')[1]) };
         o.BuildWords();
         using var d = JsonDocument.Parse(cardJson);
-        if (!o.Dfc(d.RootElement)) o.Card(d.RootElement);
+        if (!o.Modes(d.RootElement) && !o.Dfc(d.RootElement)) o.Card(d.RootElement);
+        o.XAmountsO(d.RootElement); // D96
         if (o.bad.Count == 0) return new Result(true, null, o.bad);
         string top = o.bad.OrderBy(c => Array.IndexOf(Ranks, c)).First();
         return new Result(false, top, o.bad);
+    }
+
+    private bool asMode; // this card is one mode of another (manifest v06.modes): its spell is judged as an effect list, of one effect too
+
+    /// <summary>Manifest v06.modes: a card with `modes` on its spell or one activated ability, or a spell with `gift`, is judged as one ordinary card
+    /// for each mode. False: neither, or an older file.</summary>
+    private bool Modes(JsonElement c)
+    {
+        if (!V.TryGetProperty("modes", out var mm) || !InVersion(mm) || c.ValueKind != JsonValueKind.Object) return false;
+        bool isSpell = Prop(c, "spell", out var sp) && sp.ValueKind == JsonValueKind.Object, hasGift = isSpell && sp.TryGetProperty("gift", out _);
+        var hosts = new List<(string Where, int At, JsonElement Host)>();
+        if (isSpell && sp.TryGetProperty("modes", out _)) hosts.Add(("spell", -1, sp));
+        if (Prop(c, "abilities", out var abs) && abs.ValueKind == JsonValueKind.Array)
+            for (int i = 0; i < abs.GetArrayLength(); i++) if (abs[i].ValueKind == JsonValueKind.Object && abs[i].TryGetProperty("modes", out _)) hosts.Add((Str(abs[i], "kind") ?? "", i, abs[i]));
+        bool promised = isSpell && Conditions(sp).Contains(Str(mm, "giftCondition"));
+        if (hosts.Count == 0 && !hasGift && !promised) return false;
+        if (!hasGift && promised) { Bad("Constraint"); return true; }
+        if (hasGift && Str(sp, "gift") is not string g) { Bad("Structure"); return true; } else if (hasGift && !Has(mm.GetProperty("gifts"), Str(sp, "gift")!)) { Bad("Unimplemented"); return true; }
+        if (hosts.Count > mm.GetProperty("perCard").GetInt32()) { Bad("Unimplemented"); return true; }
+        var cards = new List<System.Text.Json.Nodes.JsonObject>();
+        System.Text.Json.Nodes.JsonObject Copy() { var o = System.Text.Json.Nodes.JsonNode.Parse(c.GetRawText())!.AsObject(); if (isSpell) o["spell"]!.AsObject().Remove("gift"); return o; }
+        if (hosts.Count == 0) cards.Add(Copy());
+        else
+        {
+            var (kind, at, host) = hosts[0];
+            if (!Has(mm.GetProperty("kinds"), kind)) { Bad(kind == "triggered" ? "Unimplemented" : "Structure"); return true; }
+            bool Known(JsonElement o, JsonElement fields) // false: judged
+            {
+                foreach (var f in o.EnumerateObject())
+                    if (mm.GetProperty("refused").TryGetProperty(f.Name, out _)) { Bad("Unimplemented"); return false; }
+                    else if (!Has(fields, f.Name)) { Bad("Structure"); return false; }
+                return true;
+            }
+            if (kind == "spell" ? host.EnumerateObject().Any(f => !Has(mm.GetProperty("besideSpellModes"), f.Name)) : host.TryGetProperty("effects", out _)) { Bad("Structure"); return true; }
+            var ms = host.GetProperty("modes");
+            if (ms.ValueKind != JsonValueKind.Object) { Bad("Structure"); return true; }
+            if (!Known(ms, mm.GetProperty("fields"))) return true;
+            if (!Prop(ms, "list", out var list) || list.ValueKind != JsonValueKind.Array || list.GetArrayLength() < 2) { Bad("Structure"); return true; }
+            int N(JsonElement o, string f) => Prop(o, f, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out int n) ? n : 0;
+            int least = N(ms, "least"), most = N(ms, "most"), count = list.GetArrayLength();
+            if (least < 1 || most < least || most > count) { Bad("Parameter"); return true; }
+            bool higher = Prop(ms, "mostIf", out var mi);
+            if (higher)
+            {
+                if (mi.ValueKind != JsonValueKind.Object || mi.EnumerateObject().Any(f => f.Name is not ("most" or "if")) || N(mi, "most") <= most || N(mi, "most") > count) { Bad("Parameter"); return true; }
+                if (!Prop(mi, "if", out var cond) || cond.ValueKind != JsonValueKind.Object || cond.EnumerateObject().Count() != 1 || Str(cond, "condition") is not string cn || !Has(mm.GetProperty("mostIfConditions"), cn)) { Bad("Unimplemented"); return true; }
+            }
+            if (kind == "activated" && (least != 1 || most != mm.GetProperty("activatedLeastMost").GetInt32() || higher)) { Bad("Unimplemented"); return true; }
+            foreach (var m in list.EnumerateArray())
+            {
+                if (m.ValueKind != JsonValueKind.Object) { Bad("Structure"); return true; }
+                if (!Known(m, mm.GetProperty(kind + "ModeFields"))) return true;
+                if (m.TryGetProperty("name", out var nm) && nm.ValueKind != JsonValueKind.String) { Bad("Structure"); return true; }
+                var o = Copy(); var h = kind == "spell" ? o["spell"]!.AsObject() : o["abilities"]![at]!.AsObject();
+                h.Remove("modes");
+                foreach (var f in new[] { "targets", "effects" }) if (m.TryGetProperty(f, out var v)) h[f] = System.Text.Json.Nodes.JsonNode.Parse(v.GetRawText());
+                cards.Add(o);
+            }
+        }
+        foreach (var card in cards)
+        {
+            var one = new ManifestOracle(this) { minor = minor, asMode = true };
+            one.BuildWords();
+            using var cd = JsonDocument.Parse(card.ToJsonString());
+            if (!one.Dfc(cd.RootElement)) one.Card(cd.RootElement);
+            one.XAmountsO(cd.RootElement); // D96
+            bad.AddRange(one.bad);
+        }
+        return true;
+    }
+    private static IEnumerable<string> Conditions(JsonElement v) => v.ValueKind switch
+    {
+        JsonValueKind.Array => v.EnumerateArray().SelectMany(Conditions),
+        JsonValueKind.Object => v.EnumerateObject().SelectMany(p => p.Name == "condition" && p.Value.ValueKind == JsonValueKind.String ? new[] { p.Value.GetString()! } : Conditions(p.Value)),
+        _ => Enumerable.Empty<string>(),
+    };
+
+    /// <summary>Manifest v06.replacementFields: the fields a replacement ability takes, at each level.</summary>
+    private void ReplacementFields(JsonElement a)
+    {
+        foreach (var level in V.GetProperty("replacementFields").EnumerateObject())
+            if ((level.Name == "ability" ? a : Prop(a, level.Name, out var o) ? o : default) is { ValueKind: JsonValueKind.Object } at && at.EnumerateObject().Any(f => !Has(level.Value, f.Name))) Bad("Structure");
     }
 
     private void BuildWords()
@@ -198,6 +281,8 @@ public sealed class ManifestOracle
         if (Prop(c, "colorIdentity", out var ci)) front["colorIdentity"] = System.Text.Json.Nodes.JsonNode.Parse(ci.GetRawText());
         string sfx = Str(spec, "backIdSuffix")!;
         back["id"] = Str(c, "id") + sfx; back["oracleId"] = Str(c, "oracleId") + sfx; back["manaCost"] = "";
+        if (V.TryGetProperty("enchant", out var ens) && InVersion(ens) && Has(ens.GetProperty("notWithLayouts"), Str(spec, "layout")!)
+            && faces.EnumerateArray().Any(f => OwnEnchants(f, Str(ens, "keyword")!).Count > 0)) Bad("Unimplemented"); // D98
         foreach (var face in new[] { front, back }) { using var fd = JsonDocument.Parse(face.ToJsonString()); Card(fd.RootElement.Clone()); }
         return true;
     }
@@ -224,7 +309,8 @@ public sealed class ManifestOracle
             }
         }
         if (types != null && types.Contains("Enchantment"))
-            foreach (var s in Strings(c, "subtypes", false) ?? new()) if (Has(V.GetProperty("unimplementedSubtypes"), NormSub(s))) Bad("Unimplemented"); // 0.3.6 fix (ruling 4ff86d6): the key is under v06
+            foreach (var s in Strings(c, "subtypes", false) ?? new()) if (Has(V.GetProperty("unimplementedSubtypes"), NormSub(s))
+                && !(V.TryGetProperty("subtypesImplementedSince", out var sis) && Prop(sis, NormSub(s), out var sisv) && Since(sisv))) Bad("Unimplemented"); // 0.3.6 fix (ruling 4ff86d6): the key is under v06
         foreach (var s in Strings(c, "supertypes", false) ?? new()) if (!Has(M.GetProperty("supertypes"), s)) Bad("Vocabulary");
         foreach (var s in Strings(c, "subtypes", false) ?? new()) if (!Has(Subtypes, NormSub(s))) Bad("Vocabulary");
         foreach (var k in Strings(c, "keywords", false) ?? new())
@@ -282,6 +368,7 @@ public sealed class ManifestOracle
             }
         }
         if (wards > M.GetProperty("ward").GetProperty("maxPerCard").GetInt32()) Bad("Unimplemented");
+        if (M.GetProperty("entryReplacements").GetProperty("chooseWord") is var cwm && Since(cwm.GetProperty("since")) && !ChosenWordsO(c, cwm)) Bad("Unimplemented"); // D99
         if (InVersionMinor("resolutionChoice") && Flag(V.GetProperty("resolutionChoice"), "notAlsoOnEntry") && abs.ValueKind == JsonValueKind.Array)
         { // E8b (607.2d): the kind chosen as the card enters is not chosen again in an effect list
             var rc = V.GetProperty("resolutionChoice");
@@ -293,8 +380,51 @@ public sealed class ManifestOracle
         }
         if (Prop(c, "spell", out var sp)) { if (sp.ValueKind != JsonValueKind.Object) Bad("Structure"); else Body(sp, "spell"); }
         Adventure(c, types ?? new());
+        Enchant(c);
         if (bad.Count == 0 && Flag(V.GetProperty("selector").GetProperty("chosen"), "needsChoice") && Unchosen(c)) Bad("Constraint"); // E9a (607.2d)
     }
+
+    /// <summary>D98 (manifest `v06.enchant`): an Aura and its one enchant ability.</summary>
+    private void Enchant(JsonElement c)
+    {
+        if (!V.TryGetProperty("enchant", out var spec) || !InVersion(spec)) return;
+        string word = Str(spec, "keyword")!, field = Str(spec, "field")!, sub = Str(spec, "subtype")!;
+        static bool In(JsonElement o, string list, string x) => Prop(o, list, out var l) && l.ValueKind == JsonValueKind.Array && l.EnumerateArray().Any(e => e.ValueKind == JsonValueKind.String && e.GetString() == x);
+        int everywhere = 0;
+        void Walk(JsonElement x)
+        {
+            if (x.ValueKind == JsonValueKind.Array) foreach (var e in x.EnumerateArray()) Walk(e);
+            if (x.ValueKind != JsonValueKind.Object) return;
+            if (Str(x, "kind") == "keyword")
+            {
+                bool it = Str(x, "keyword") == word;
+                if (it) everywhere++;
+                if (Prop(x, field, out _) != it) Bad("Slot");
+                if (it && spec.GetProperty("withoutFields").EnumerateArray().Any(f => Prop(x, f.GetString()!, out _))) Bad("Slot");
+            }
+            foreach (var made in spec.GetProperty("notMadeBy").EnumerateObject())
+                if ((Str(x, "node") == made.Name || Str(x, "static") == made.Name) && In(x, made.Value.GetString()!, sub)) Bad("Unimplemented");
+            foreach (var p in x.EnumerateObject()) Walk(p.Value);
+        }
+        Walk(c);
+        var own = OwnEnchants(c, word);
+        if (Flag(spec, "ownAbilitiesOnly") && everywhere != own.Count) Bad("Unimplemented");
+        bool aura = In(c, "types", Str(spec, "type")!) && In(c, "subtypes", sub);
+        if (aura != own.Count > 0) Bad("Constraint");
+        if (own.Count > spec.GetProperty("maxPerCard").GetInt32()) Bad("Unimplemented");
+        if (!aura) return;
+        if (spec.GetProperty("notWithTypes").EnumerateArray().Any(t => In(c, "types", t.GetString()!))) Bad("Unimplemented");
+        if (Str(c, "layout") is string lay && Has(spec.GetProperty("notWithLayouts"), lay)) Bad("Unimplemented");
+        var htc = spec.GetProperty("hostTypesChange");
+        foreach (var e in own)
+            if (Prop(e, field, out var sel) && sel.ValueKind == JsonValueKind.Object)
+            {
+                if (Str(sel, "of") != Str(spec, "of")) Bad("Unimplemented");
+                if (!In(sel, "types", Str(htc, "needsType")!) && c.GetProperty("abilities").EnumerateArray().Any(a => Str(a, "static") == Str(htc, "static") && Prop(a, "affected", out var af) && Str(af, "relation") == "host")) Bad("Unimplemented");
+            }
+    }
+    private static List<JsonElement> OwnEnchants(JsonElement c, string word) => Prop(c, "abilities", out var abs) && abs.ValueKind == JsonValueKind.Array
+        ? abs.EnumerateArray().Where(a => Str(a, "kind") == "keyword" && Str(a, "keyword") == word).ToList() : new();
 
     /// <summary>0.3.13 (CR 716): `v06.adventure`: the card field and the layout go together; the card is a nonland permanent
     /// card; the object has only `fields`, all of `required`, types one of `types`, subtypes exactly `subtypes`, and a spell.</summary>
@@ -338,7 +468,7 @@ public sealed class ManifestOracle
         if (kind == null) { Bad("Structure"); return; }
         if (!V.GetProperty("abilityKinds").TryGetProperty(kind, out var spec) || !InVersion(spec)) { Bad("Vocabulary"); return; } // 0.3.21: a kind's `since`
         if (!Flag(spec, "supported")) { Bad("Unimplemented"); return; }
-        if (Flag(spec, "passthrough")) { Prevention(a); EntryRules(a); return; }
+        if (Flag(spec, "passthrough")) { ReplacementFields(a); Prevention(a); EntryRules(a); return; }
         Body(a, kind);
         if (depth == 0 && WrittenOutEquip(a)) Bad("Unimplemented"); // E9a (depth 1: the keyword's own expansion)
         if (kind == "activated") ZrActivated(a); // 0.3.49 (manifest v06.zoneReturns)
@@ -460,9 +590,44 @@ public sealed class ManifestOracle
         if (!V.TryGetProperty("manaCostUnimplementedSymbols", out var syms)) return;
         var mc = Str(o, "manaCost");
         if (mc == null) return;
-        foreach (var sym in syms.EnumerateArray()) if (mc.Contains("{" + sym.GetString() + "}", StringComparison.Ordinal)) Bad("Unimplemented");
+        if (XOk(mc, "manaCost")) return; // D96 (manifest manaPatternX)
+        bool xRead = V.TryGetProperty("manaPatternX", out var mx) && InVersion(mx);
+        if (!xRead) foreach (var sym in syms.EnumerateArray()) if (mc.Contains("{" + sym.GetString() + "}", StringComparison.Ordinal)) Bad("Unimplemented");
         if (PhyrexianOk(mc, "manaCost")) return;
-        NameSymbols(mc);
+        NameSymbols(mc, xOk: xRead);
+    }
+
+    /// <summary>D96 (manifest `manaPatternX`): {X} is read here (`where`), from its `since`.</summary>
+    private bool XOk(string text, string where) => V.TryGetProperty("manaPatternX", out var x) && InVersion(x) && Has(x.GetProperty("where"), where)
+        && System.Text.RegularExpressions.Regex.IsMatch(text, x.GetProperty("pattern").GetString()!);
+    /// <summary>D96 (manifest `xAmounts`, 107.3i-m): the amount kind x stands only in the spell of a card, or in an activated ability, whose own cost has {X}; what
+    /// `ownCosts` names (an ability or a token made by an effect) never shares it.</summary>
+    private void XAmountsO(JsonElement card)
+    {
+        if (!V.TryGetProperty("xAmounts", out var xa) || !InVersion(xa)) return;
+        bool HasX(JsonElement v, bool chosen)
+        {
+            if (v.ValueKind == JsonValueKind.Array) return v.EnumerateArray().Any(e => HasX(e, chosen));
+            if (v.ValueKind != JsonValueKind.Object) return false;
+            if (!chosen && Str(v, "kind") == Str(xa, "kind")) return true;
+            return v.EnumerateObject().Any(p => HasX(p.Value, chosen && !Has(xa.GetProperty("ownCosts"), p.Name)));
+        }
+        bool Face(JsonElement c)
+        {
+            if (c.ValueKind == JsonValueKind.Array) return c.EnumerateArray().Any(Face);
+            if (c.ValueKind != JsonValueKind.Object) return false;
+            string sym = Str(xa, "symbol")!;
+            foreach (var p in c.EnumerateObject())
+                if (p.Name == "spell" ? HasX(p.Value, Str(c, "manaCost")?.Contains(sym, StringComparison.Ordinal) == true)
+                    : p.Name == "abilities" && p.Value.ValueKind == JsonValueKind.Array ? p.Value.EnumerateArray().Any(a => HasX(a, Str(a, "kind") == "activated" && Prop(a, "costs", out var cs) && cs.ValueKind == JsonValueKind.Array
+                        && cs.EnumerateArray().Any(k => Str(k, "amount")?.Contains(sym, StringComparison.Ordinal) == true)))
+                    : Has(xa.GetProperty("faces"), p.Name) ? Face(p.Value) : HasX(p.Value, false)) return true;
+            return false;
+        }
+        bool Elsewhere(JsonElement v) => v.ValueKind == JsonValueKind.Array ? v.EnumerateArray().Any(Elsewhere) : v.ValueKind == JsonValueKind.Object
+            && (Prop(v, "costs", out var cs) && cs.ValueKind == JsonValueKind.Array && Str(v, "kind") != Str(xa, "symbolInCostsOf") && cs.EnumerateArray().Any(k => Str(k, "amount")?.Contains(Str(xa, "symbol")!, StringComparison.Ordinal) == true)
+                || v.EnumerateObject().Any(p => Elsewhere(p.Value)));
+        if (Elsewhere(card) || Face(card)) Bad("Unimplemented");
     }
 
     private bool HybridInVersion() => V.TryGetProperty("manaPatternHybrid", out var h) && InVersion(h);
@@ -475,10 +640,11 @@ public sealed class ManifestOracle
     /// <summary>0.3.38 (manifest `v06.manaSymbolUnknown`, F1): each symbol of <paramref name="text"/> that neither `manaPattern` nor
     /// (from its `since`) `manaPatternHybrid` reads, and that `manaCostUnimplementedSymbols` doesn't already name, is that cause by
     /// name. True when one was named.</summary>
-    private bool NameSymbols(string text)
+    private bool NameSymbols(string text, bool xOk = false)
     {
         if (!V.TryGetProperty("manaSymbolUnknown", out var cause)) return false;
         var known = V.TryGetProperty("manaCostUnimplementedSymbols", out var us) ? us.EnumerateArray().Select(x => x.GetString()!).ToHashSet() : new HashSet<string>();
+        if (!xOk && V.TryGetProperty("manaPatternX", out var xp) && InVersion(xp)) known.Clear(); // D96: {X} anywhere else is named too
         bool named = false;
         foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, "\\{([^}]*)\\}"))
         {
@@ -611,6 +777,7 @@ public sealed class ManifestOracle
                 break;
             case "mana":
                 if (v.ValueKind != JsonValueKind.String) Bad("Structure");
+                else if (name == "amount" && XOk(v.GetString()!, "amount")) { } // D96
                 else if (name == "cost" && Str(owner, "static") == "attackCost" && PhyrexianOk(v.GetString()!, "attackCost.cost")) { }
                 else if (!System.Text.RegularExpressions.Regex.IsMatch(v.GetString()!, V.GetProperty("manaPattern").GetString()!) && !NameSymbols(v.GetString()!)
                     && !(HybridInVersion() && System.Text.RegularExpressions.Regex.IsMatch(v.GetString()!, V.GetProperty("manaPatternHybrid").GetProperty("pattern").GetString()!))) Bad("Parameter");
@@ -659,6 +826,17 @@ public sealed class ManifestOracle
             case "object":
                 if (v.ValueKind != JsonValueKind.Object) { Bad("Structure"); break; }
                 if (Prop(spec, "fields", out var nested)) Fields(v, nested, kind, condPos, v, null);
+                if (nested.ValueKind == JsonValueKind.Object && Prop(nested, "spentOn", out _) && Prop(v, "effects", out _) && V.GetProperty("riderEffects").GetProperty("without").EnumerateArray().Any(w => Prop(v, w.GetString()!, out _))) Bad("Unimplemented"); // D97
+                break;
+            case "riderEffects": // D97 (manifest v06.riderEffects): `least` to `most` effects, each exactly its node, its number (1 or more) and target you
+                {
+                    if (v.ValueKind != JsonValueKind.Array) { Bad("Structure"); break; }
+                    var re = V.GetProperty("riderEffects");
+                    bool One(JsonElement x) => x.ValueKind == JsonValueKind.Object && Str(x, "node") is string rn && Prop(re.GetProperty("effects"), rn, out var num) && x.EnumerateObject().Count() == 3
+                        && Prop(x, num.GetString()!, out var cnt) && cnt.ValueKind == JsonValueKind.Number && cnt.TryGetInt32(out int ci) && ci >= 1
+                        && Prop(x, "target", out var tg) && tg.ValueKind == JsonValueKind.Object && tg.EnumerateObject().Count() == 2 && Str(tg, "of") == "player" && Str(tg, "controller") == Str(re, "target");
+                    if (v.GetArrayLength() < re.GetProperty("least").GetInt32() || v.GetArrayLength() > re.GetProperty("most").GetInt32() || !v.EnumerateArray().All(One)) Bad("Unimplemented");
+                }
                 break;
             case "selector":
                 {
@@ -743,6 +921,7 @@ public sealed class ManifestOracle
                     if (ok && w == null && pos == "staticAffected" && V.TryGetProperty("filteredAffected", out var fa) && InVersion(fa) && Str(owner, "static") is string fst
                         && Has(fa.GetProperty("nodes"), fst) && Str(v, "of") == Str(fa, "of") && Str(v, "mode") == Str(fa, "mode")
                         && v.EnumerateObject().All(x => Has(fa.GetProperty("fields"), x.Name) || Prop(fa, "fieldsSince", out var faf) && Prop(faf, x.Name, out var fav) && int.Parse(fav.GetString()!.Split('.')[1]) <= minor)
+                        && (!Prop(v, "state", out var fst2) || Has(fa.GetProperty("stateNodes"), fst) && fst2.ValueKind == JsonValueKind.Array && fst2.GetArrayLength() == 1 && fst2[0].ValueKind == JsonValueKind.String && Has(fa.GetProperty("states"), fst2[0].GetString()!)) // D97
                         && fa.GetProperty("requiredOneOf").EnumerateArray().Any(r => Prop(v, r.GetString()!, out var rv) && rv.ValueKind == JsonValueKind.Array && rv.GetArrayLength() > 0)) break;
                     // 0.3.46 (manifest v06.playerOrPlaneswalker): a dealsDamage recipient "a player or planeswalker", exactly that selector.
                     if (ok && w == null && pos == "damageRecipient" && V.TryGetProperty("playerOrPlaneswalker", out var pp) && InVersion(pp)
@@ -949,7 +1128,8 @@ public sealed class ManifestOracle
         {
             if (Str(sel, "of") != Str(kind, "countOf")) Bad("Unimplemented");
             var known = V.GetProperty("selector").GetProperty("fields");
-            foreach (var p in sel.EnumerateObject()) if (!Has(cf, p.Name) && known.TryGetProperty(p.Name, out _)) Bad("Unimplemented");
+            var more = V.GetProperty("amount").GetProperty("effectCountFieldsSince"); // D99: fields a count takes only as an effect is applied
+            foreach (var p in sel.EnumerateObject()) if (!Has(cf, p.Name) && !(Str(spec, "position") == "effect" && Prop(more, p.Name, out var mfs) && Since(mfs)) && known.TryGetProperty(p.Name, out _)) Bad("Unimplemented");
         }
         // 0.3.25: `supportedSince` turns a defined kind on from that MINOR; `implementedPositions` limits where.
         bool supported = Flag(kind, "supported") || (Prop(kind, "supportedSince", out var ss) && int.Parse(ss.GetString()!.Split('.')[1]) <= minor);
@@ -1052,8 +1232,9 @@ public sealed class ManifestOracle
     // ---------------------------------------------------------------- E10: whole effect lists and event references
     /// <summary>Manifest abilityShapes: these effects are one of the listed patterns of this ability kind. A pattern object matches with
     /// exactly the same fields, an array element by element, a string "$..." by the token's meaning (abilityShapes.tokens).</summary>
-    private bool AbilityShape(JsonElement v, string kind)
-        => V.TryGetProperty("abilityShapes", out var sh) && sh.GetProperty("shapes").EnumerateArray().Any(s => InVersion(s) && Str(s, "kind") == kind && Fits(s.GetProperty("effects"), v, v));
+    private bool AbilityShape(JsonElement v, string kind, JsonElement owner)
+        => V.TryGetProperty("abilityShapes", out var sh) && sh.GetProperty("shapes").EnumerateArray().Any(s => InVersion(s) && Str(s, "kind") == kind
+            && (kind != "spell" || Str(s, "targets") == (Str(owner, "targets") ?? "none")) && (asMode || !Flag(s, "modeOnly")) && Fits(s.GetProperty("effects"), v, v));
     private static bool Number(JsonElement v, int least) => v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out int n) && n >= least;
     private static List<string>? Strings(JsonElement v) => v.ValueKind == JsonValueKind.Array && v.GetArrayLength() > 0 && v.EnumerateArray().All(x => x.ValueKind == JsonValueKind.String)
         ? v.EnumerateArray().Select(x => x.GetString()!).ToList() : null;
@@ -1066,6 +1247,13 @@ public sealed class ManifestOracle
             {
                 case "$n": return Number(v, 1);
                 case "$nat": return Number(v, 0);
+                case "$x": return Str(v, "kind") == "x" && v.EnumerateObject().All(f => f.Name == "kind" || f.Name is "plus" or "times" && Number(f.Value, 1));
+                case "$amount": return Number(v, 1) || Str(v, "kind") == "x" && v.EnumerateObject().All(f => f.Name == "kind" || f.Name is "plus" or "times" && Number(f.Value, 1));
+                case "$cardFilters": return v.ValueKind == JsonValueKind.Array && v.GetArrayLength() > 0 && v.EnumerateArray().All(f => Str(f, "of") == "card" && f.EnumerateObject().Count() >= 2
+                    && f.EnumerateObject().All(x => x.Name == "of" || Strings(x.Value) is { } l && (x.Name == "types" && l.All(t => Has(M.GetProperty("cardTypes"), t)) || x.Name == "subtypes" && l.All(t => t.Length > 0))));
+                case "$damageEachAnyOf": return Str(v, "of") == "permanent" && Str(v, "mode") == "each" && v.EnumerateObject().Count() == 3 && Prop(v, "anyOf", out var any) && any.ValueKind == JsonValueKind.Array && any.GetArrayLength() >= 2
+                    && any.EnumerateArray().All(m => m.ValueKind == JsonValueKind.Object && m.EnumerateObject().Any() && m.EnumerateObject().All(x => Strings(x.Value) is { } l && (x.Name == "types" && l.All(t => t == "Planeswalker" || Has(M.GetProperty("cardTypes"), t))
+                        || x.Name == "subtypes" && l.All(t => t.Length > 0) || x.Name is "keywords" or "notKeywords" && l.All(k => Has(M.GetProperty("keywords"), k)))));
                 case "$die": return Number(v, 2);
                 case "$generic": return Number(v, 1) || v.ValueKind == JsonValueKind.Object && v.EnumerateObject().Count() == 3 && Str(v, "kind") == "statOf" && Str(v, "of") == "source"
                     && Str(v, "stat") is "power" or "toughness" or "manaValue";
@@ -1074,6 +1262,10 @@ public sealed class ManifestOracle
                 case "$otherColors": return Strings(v) is { } os && os.All(five.Contains) && os.Distinct().Count() == os.Count;
                 case "$counter": return v.ValueKind == JsonValueKind.String && (v.GetString() == "p1p1" || NamedCounter(v.GetString()!) == true);
                 case "$yourPermanents": return OwnPermanents(v);
+                case "$damageEach": { using var dn = JsonDocument.Parse("{\"node\":\"damage\"}"); return v.ValueKind == JsonValueKind.Object && ModeTarget(v, dn.RootElement, "spell") && Str(v, "mode") == "each" && !v.EnumerateObject().Any(p => p.Value.ValueKind == JsonValueKind.Array && p.Value.GetArrayLength() == 0); }
+                case "$graveyardCard": return Str(v, "of") == "card" && Str(v, "zone") == "graveyard" && Str(v, "mode") == "target" && v.EnumerateObject().All(f => f.Name is "of" or "zone" or "mode"
+                    || f.Name == "controller" && f.Value.ValueKind == JsonValueKind.String && f.Value.GetString() is "you" or "opponent" || f.Name == "types" && Strings(f.Value) is { } gts && gts.All(t => Has(M.GetProperty("cardTypes"), t)));
+                case "$keyword": return v.ValueKind == JsonValueKind.String && v.GetString() is string kw && Has(M.GetProperty("keywords"), kw) && !kw.Contains(':') && kw != "ward" && kw is not ("protection" or "landwalk");
                 case "$counterRows": return CounterRows(v, all[0]);
                 default: return false;
             }
@@ -1149,7 +1341,7 @@ public sealed class ManifestOracle
         var ak = V.GetProperty("abilityKinds").GetProperty(kind);
         int count = v.GetArrayLength();
         if (count == 0) { Bad("Structure"); return; }
-        if (AbilityShape(v, kind)) return; // E10 (manifest abilityShapes): judged whole
+        if (AbilityShape(v, kind, owner)) return; // E10 (manifest abilityShapes): judged whole
         if (kind == "triggered" && V.TryGetProperty("triggerAddManaNot", out var tam)
             && v.EnumerateArray().Any(e => Str(e, "node") == "addMana" && e.EnumerateObject().Any(f => Has(tam, f.Name)))) Bad("Unimplemented"); // E10
         if (V.TryGetProperty("counterThenExile", out var cte) && InVersion(cte) && Has(cte.GetProperty("kinds"), kind) && Canon(v) == Canon(cte.GetProperty("effects")))
@@ -1163,11 +1355,12 @@ public sealed class ManifestOracle
         JsonElement el = default, lshapes = default;
         // 0.3.51 (v0.35, E6b): lengths by MINOR (lengthsSince), and a one-effect spell of a `singles` shape is a list of one.
         bool isList = V.TryGetProperty("effectLists", out el) && InVersion(el) && Prop(el.GetProperty("shapes"), kind, out lshapes)
-            && (count >= 2 && count <= ListMaxAt(el) || count == 1 && ListSingle(el, kind, v[0]));
+            && (count >= 2 && count <= ListMaxAt(el) || count == 1 && (asMode && kind == "spell" || ListSingle(el, kind, v[0])));
         var lsh = lshapes;
         bool LShape(string key) => Has(lsh, key) && !(Prop(el, "shapesSince", out var lss) && (Prop(lss, kind + ":" + key, out var lsv) || Prop(lss, key, out lsv)) && int.Parse(lsv.GetString()!.Split('.')[1]) > minor);
         // the list as the checker judges it: every effect a listed node.word at this MINOR
         bool trueList = isList && v.EnumerateArray().All(x => x.ValueKind == JsonValueKind.Object && Str(x, "node") is string xn && EffectWordO(xn, x, kind) is string xw && LShape(xn + "." + xw));
+        if (asMode && kind == "spell" && !trueList) { Bad("Unimplemented"); return; }
         var sharedSeen = new HashSet<string>(StringComparer.Ordinal);
         bool afterTable = false;
         var listWords = new List<string?>();
@@ -1234,6 +1427,7 @@ public sealed class ManifestOracle
             if (bad.Count == before && InVersionMinor("resolutionPayment") && V.GetProperty("resolutionPayment") is var rpm && node == Str(rpm, "node")
                 && !(Flag(e, Str(rpm, "needs")!) && System.Text.RegularExpressions.Regex.IsMatch(Str(e, Str(rpm, "field")!) ?? "", Str(rpm, "pattern")!))) { Bad("Unimplemented"); continue; } // E8b
             if (isList && bad.Count == before && InVersionMinor("whenPaid") && V.GetProperty("whenPaid") is var wpm && node == Str(wpm, "node") && !WhenPaidO(e, wpm)) { Bad("Unimplemented"); continue; } // E8b
+            if (bad.Count == before && InVersionMinor("delayedAfterExile") && V.GetProperty("delayedAfterExile") is var dax && node == Str(dax, "node") && !DelayedO(e, dax)) { Bad("Unimplemented"); continue; } // D99
             if (bad.Count == before && InVersionMinor("lookTop") && V.GetProperty("lookTop") is var lt && node == Str(lt, "node"))
             { // E8b (manifest lookTop)
                 var tk = e.GetProperty("take");
@@ -1302,6 +1496,12 @@ public sealed class ManifestOracle
         if (InVersionMinor("resolutionPayment") && V.GetProperty("resolutionPayment") is var rpl
             && v.EnumerateArray().Count(x => x.ValueKind == JsonValueKind.Object && Str(x, "node") == Str(rpl, "node")) > rpl.GetProperty("maxPerList").GetInt32()) Bad("Unimplemented"); // E8b
         if (InVersionMinor("resolutionChoice")) ResolutionChoiceO(v, kind);
+        if (InVersionMinor("delayedAfterExile") && V.GetProperty("delayedAfterExile") is var dal)
+        { // D99 (manifest delayedAfterExile.after): an exile earlier in the list
+            bool took = false, lone = false;
+            foreach (var e in v.EnumerateArray()) { took |= Str(e, "node") == Str(dal, "after"); lone |= Str(e, "node") == Str(dal, "node") && !took; }
+            if (lone) Bad("Unimplemented");
+        }
         if (isList && InVersionMinor("whenPaid") && V.GetProperty("whenPaid") is var wpl)
         { // E8b (manifest whenPaid.after): a payment earlier in the list
             var nodes = v.EnumerateArray().Select(x => x.ValueKind == JsonValueKind.Object ? Str(x, "node") : null).ToList();
@@ -1425,10 +1625,38 @@ public sealed class ManifestOracle
         lastWord = "targetCreature";
         return true;
     }
+    /// <summary>D99 (manifest delayedAfterExile): the delayed ability, exactly in its one shape.</summary>
+    private static bool DelayedO(JsonElement e, JsonElement spec)
+    {
+        static bool Only(JsonElement o, params string[] names) => o.ValueKind == JsonValueKind.Object && o.EnumerateObject().Select(p => p.Name).OrderBy(x => x, StringComparer.Ordinal).SequenceEqual(names.OrderBy(x => x, StringComparer.Ordinal));
+        var fx = spec.GetProperty("effect"); var ft = fx.GetProperty("target");
+        if (!Only(e, "node", "at", "ability") || !Only(e.GetProperty("ability"), "effects")) return false;
+        var list = e.GetProperty("ability").GetProperty("effects");
+        if (list.ValueKind != JsonValueKind.Array || list.GetArrayLength() != 1 || !Only(list[0], "node", "amount", "target") || Str(list[0], "node") != Str(fx, "node")) return false;
+        JsonElement am = list[0].GetProperty("amount"), to = list[0].GetProperty("target");
+        return Only(am, "kind", "times") && Str(am, "kind") == Str(fx, "amountKind") && am.GetProperty("times").ValueKind == JsonValueKind.Number && am.GetProperty("times").TryGetInt32(out int n) && n >= 1
+            && Only(to, ft.EnumerateObject().Select(p => p.Name).ToArray()) && ft.EnumerateObject().All(p => Str(to, p.Name) == p.Value.GetString());
+    }
+    /// <summary>D99 (manifest entryReplacements.chooseWord): one word choice, `ifChosen` on the card's own abilities of `kinds` with an offered word, every word used.</summary>
+    private bool ChosenWordsO(JsonElement c, JsonElement spec)
+    {
+        if (c.ValueKind != JsonValueKind.Object) return true;
+        string field = Str(spec, "field")!;
+        int Deep(JsonElement x) => x.ValueKind == JsonValueKind.Array ? x.EnumerateArray().Sum(Deep) : x.ValueKind == JsonValueKind.Object ? x.EnumerateObject().Sum(p => (p.Name == field ? 1 : 0) + Deep(p.Value)) : 0;
+        var own = Prop(c, "abilities", out var ab) && ab.ValueKind == JsonValueKind.Array ? ab.EnumerateArray().Where(a => a.ValueKind == JsonValueKind.Object).ToArray() : Array.Empty<JsonElement>();
+        var offers = own.Where(a => Str(a, "kind") == "replacement" && Prop(a, "instead", out var i) && i.ValueKind == JsonValueKind.Object && Str(i, "node") == "choose" && Str(i, "choose") == Str(spec, "choose")).ToArray();
+        var gated = own.Where(a => Prop(a, field, out _)).ToArray();
+        if (offers.Length > spec.GetProperty("maxPerCard").GetInt32() || gated.Length != Deep(c) || gated.Any(a => !Has(spec.GetProperty("kinds"), Str(a, "kind") ?? ""))) return false;
+        if (offers.Length == 0) return gated.Length == 0;
+        if (!Prop(offers[0].GetProperty("instead"), "options", out var ops) || ops.ValueKind != JsonValueKind.Array) return false; // `options`: two or more different words
+        var words = ops.EnumerateArray().Select(w => w.ValueKind == JsonValueKind.String ? w.GetString() : null).ToArray();
+        if (words.Length < 2 || words.Any(string.IsNullOrWhiteSpace) || words.Distinct().Count() != words.Length) return false;
+        return gated.All(a => Str(a, field) is string w && words.Contains(w)) && words.All(w => gated.Any(a => Str(a, field) == w));
+    }
     /// <summary>E8b: the list word of a node without a target (manifest resolutionChoice, lookTop), or null.</summary>
     private string? Wordless(string? node)
     {
-        foreach (var k in new[] { "resolutionChoice", "lookTop", "resolutionPayment", "whenPaid" }) if (InVersionMinor(k) && node == Str(V.GetProperty(k), "node")) return Str(V.GetProperty(k), "word");
+        foreach (var k in new[] { "resolutionChoice", "lookTop", "resolutionPayment", "whenPaid", "delayedAfterExile" }) if (InVersionMinor(k) && node == Str(V.GetProperty(k), "node")) return Str(V.GetProperty(k), "word");
         return null;
     }
     /// <summary>A whole effect's list word: a triggered chosen target's, a search's `library`, else its target's.</summary>
@@ -1599,10 +1827,10 @@ public sealed class ManifestOracle
         }
         return true;
     }
-    private static bool ZrOfModeFields(JsonElement t, JsonElement spec) => t.ValueKind == JsonValueKind.Object && Str(t, "of") == Str(spec, "of")
+    private bool ZrOfModeFields(JsonElement t, JsonElement spec) => t.ValueKind == JsonValueKind.Object && Str(t, "of") == Str(spec, "of")
         && (!Prop(spec, "mode", out _) || Str(t, "mode") == Str(spec, "mode")) && (!Prop(spec, "controller", out _) || Str(t, "controller") == Str(spec, "controller"))
-        && t.EnumerateObject().All(x => Has(spec.GetProperty("fields"), x.Name));
-    private static bool ZrSacrificeChosen(JsonElement sel, JsonElement zr) => ZrOfModeFields(sel, zr.GetProperty("sacrificeChosen"));
+        && t.EnumerateObject().All(x => Has(spec.GetProperty("fields"), x.Name) && !(Prop(spec, "fieldsSince", out var fs) && Prop(fs, x.Name, out var fv) && !Since(fv)));
+    private bool ZrSacrificeChosen(JsonElement sel, JsonElement zr) => ZrOfModeFields(sel, zr.GetProperty("sacrificeChosen"));
     private static bool ZrSelfOrCommander(JsonElement v, JsonElement zr)
     {
         var want = zr.GetProperty("triggerSourceAnyOf").GetProperty("members");

@@ -35,6 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from mtg_compiler import x_costs  # noqa: E402
 from mtg_compiler import batch5, batch12  # noqa: E402
 from mtg_compiler.corpus import is_basic  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
@@ -136,6 +137,8 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
     card = build_card_dsl(norm, abilities, spell, modes, keywords)
     _printed_colors(card, scry, dsl, manifest)
     _expand_targets(card, manifest)
+    if x_costs.amounts_without_cost(card):
+        return None, ["an amount is X but the mana cost has no {X}"]
     return card, []
 
 
@@ -238,6 +241,8 @@ def _compile_adventure(scry: dict, norm: dict, dsl: str, manifest: dict | None) 
         "subtypes": adventure["subtypes"], "text": adventure["oracle_text_raw"], "spell": a_spell,
     }
     _expand_targets(card, manifest)
+    if x_costs.amounts_without_cost(card):
+        return None, ["an amount is X but the mana cost has no {X}"]
     return card, []
 
 
@@ -279,6 +284,8 @@ def _compile_dfc(scry: dict, norm: dict, dsl: str, manifest: dict | None, spec: 
     card["layout"] = spec.get("layout", "dfc")
     card["faces"] = faces
     _expand_targets(card, manifest)
+    if x_costs.amounts_without_cost(card):
+        return None, ["an amount is X but the mana cost has no {X}"]
     return card, []
 
 
