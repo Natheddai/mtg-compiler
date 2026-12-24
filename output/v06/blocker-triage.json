@@ -1,35 +1,10 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 75,
+  "cardsNotFullySupported": 62,
   "engineGaps": [
     {
       "cardsBlocked": [
         "Barbarian Class",
-        "Cori Mountain Monastery",
-        "Glóin, Dwarf Emissary",
-        "Karn's Bastion",
-        "Mosswort Bridge",
-        "Mystic Forge",
-        "Strionic Resonator"
-      ],
-      "cardsUnblocked": [
-        "Karn's Bastion"
-      ],
-      "id": "activated-other-effects",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "destroy|copyAbility|goad|removeKeyword"
-          }
-        ],
-        "kind": "activated"
-      },
-      "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
-    },
-    {
-      "cardsBlocked": [
-        "Barbarian Class",
-        "Hammers of Moradin",
         "Mosswort Bridge",
         "Obelisk of Urd",
         "Rhythm of the Wild",
@@ -53,28 +28,6 @@
     },
     {
       "cardsBlocked": [
-        "Dawn's Truce",
-        "Flawless Maneuver",
-        "Leonardo, Sewer Samurai",
-        "Prismatic Strands",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [
-        "Flawless Maneuver"
-      ],
-      "id": "additional-cost",
-      "proposedNodeShape": {
-        "additionalCosts": [
-          {
-            "cost": "discard",
-            "count": 1
-          }
-        ]
-      },
-      "title": "additional or alternative casting costs"
-    },
-    {
-      "cardsBlocked": [
         "Lorehold Archivist // Restore Relic"
       ],
       "cardsUnblocked": [
@@ -91,19 +44,16 @@
     },
     {
       "cardsBlocked": [
-        "Auron, Venerated Guardian",
         "Balin, Loremaster",
         "Banner of Kinship",
         "Crucible of the Spirit Dragon",
         "Dragonhawk, Fate's Tempest",
         "Esper Sentinel",
-        "Excalibur, Sword of Eden",
         "Green Sun's Twilight",
         "Kentaro, the Smiling Cat",
         "Klauth's Will",
         "Klauth, Unrivaled Ancient",
         "Magmaquake",
-        "Ori, Plate Stacker",
         "Sphere of Safety",
         "Summon: Yojimbo",
         "Sword of Hours",
@@ -124,31 +74,8 @@
     },
     {
       "cardsBlocked": [
-        "Bruenor Battlehammer",
-        "Buster Sword",
-        "Crown of Gondor",
-        "Cyan, Vengeful Samurai",
-        "Excalibur, Sword of Eden",
-        "Forge Anew",
-        "Kentaro, the Smiling Cat",
-        "Kíli the Resourceful",
-        "Puresteel Paladin",
-        "Rishkar's Expertise"
-      ],
-      "cardsUnblocked": [],
-      "id": "cost-modifiers",
-      "proposedNodeShape": {
-        "amount": "-1",
-        "applies": "<selector>",
-        "static": "modifyCost"
-      },
-      "title": "cost reductions, taxes and alternative equip costs"
-    },
-    {
-      "cardsBlocked": [
         "Barbarian Class",
         "Chaos Dragon",
-        "Cyan, Vengeful Samurai",
         "Depala, Pilot Exemplar",
         "Esper Sentinel",
         "Glóin, Dwarf Emissary",
@@ -172,7 +99,6 @@
         "Banishing Slash",
         "Druid of Purification",
         "Klauth's Will",
-        "Ori, Plate Stacker",
         "Return to Nature",
         "Summon: Yojimbo",
         "The Eternal Wanderer",
@@ -196,7 +122,6 @@
     {
       "cardsBlocked": [
         "Cadric, Soul Kindler",
-        "Forge Anew",
         "Leonardo, Sewer Samurai",
         "Mystic Forge",
         "Rhythm of the Wild",
@@ -212,33 +137,6 @@
         "static": "ruleChange"
       },
       "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
-    },
-    {
-      "cardsBlocked": [
-        "Auron, Venerated Guardian",
-        "Dwarven Vigilantes",
-        "Hammers of Moradin",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho",
-        "Ori, Plate Stacker",
-        "Ossification",
-        "Summon: Yojimbo",
-        "Sword of Hours"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-targets",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "<effect>",
-            "target": {
-              "mode": "target"
-            }
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
     },
     {
       "cardsBlocked": [
@@ -320,6 +218,27 @@
     },
     {
       "cardsBlocked": [
+        "Barbarian Class",
+        "Cori Mountain Monastery",
+        "Glóin, Dwarf Emissary",
+        "Mosswort Bridge",
+        "Mystic Forge",
+        "Strionic Resonator"
+      ],
+      "cardsUnblocked": [],
+      "id": "activated-other-effects",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "destroy|copyAbility|goad|removeKeyword"
+          }
+        ],
+        "kind": "activated"
+      },
+      "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
+    },
+    {
+      "cardsBlocked": [
         "Chaos Dragon",
         "Dwarven Vigilantes",
         "Sphere of Safety",
@@ -372,49 +291,6 @@
         }
       },
       "title": "optional effects ('you may', 'if you do') and optional costs"
-    },
-    {
-      "cardsBlocked": [
-        "Bruenor Battlehammer",
-        "Cathedral of Serra",
-        "Depala, Pilot Exemplar",
-        "Mountain Stronghold",
-        "Rhythm of the Wild",
-        "The Wandering Rescuer"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-subtype-or-filter",
-      "proposedNodeShape": {
-        "affected": {
-          "mode": "each",
-          "subtypes": [
-            "Dwarf"
-          ]
-        },
-        "static": "modifyPT|grantKeyword"
-      },
-      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
-    },
-    {
-      "cardsBlocked": [
-        "Auron, Venerated Guardian",
-        "Cadric, Soul Kindler",
-        "Oathkeeper, Takeno's Daisho",
-        "Ossification",
-        "The Eternal Wanderer",
-        "Underdark Rift"
-      ],
-      "cardsUnblocked": [],
-      "id": "zone-return",
-      "proposedNodeShape": {
-        "node": "moveZone",
-        "target": {
-          "of": "card",
-          "zone": "graveyard"
-        },
-        "until": "<event>"
-      },
-      "title": "return, flicker or exile-until across zones"
     },
     {
       "cardsBlocked": [
@@ -475,26 +351,59 @@
     },
     {
       "cardsBlocked": [
-        "Balin, Loremaster",
-        "Dragonhawk, Fate's Tempest",
-        "Dáin Ironfoot",
-        "Michiko Konda, Truth Seeker",
-        "Oathkeeper, Takeno's Daisho"
+        "Cathedral of Serra",
+        "Depala, Pilot Exemplar",
+        "Mountain Stronghold",
+        "Rhythm of the Wild",
+        "The Wandering Rescuer"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-watcher-filters",
+      "id": "static-subtype-or-filter",
       "proposedNodeShape": {
-        "trigger": {
-          "source": {
-            "any": [
-              "<selector>"
-            ],
-            "state": [],
-            "stats": []
-          }
-        }
+        "affected": {
+          "mode": "each",
+          "subtypes": [
+            "Dwarf"
+          ]
+        },
+        "static": "modifyPT|grantKeyword"
       },
-      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
+      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
+    },
+    {
+      "cardsBlocked": [
+        "Dawn's Truce",
+        "Leonardo, Sewer Samurai",
+        "Prismatic Strands",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "additional-cost",
+      "proposedNodeShape": {
+        "additionalCosts": [
+          {
+            "cost": "discard",
+            "count": 1
+          }
+        ]
+      },
+      "title": "additional or alternative casting costs"
+    },
+    {
+      "cardsBlocked": [
+        "Buster Sword",
+        "Crown of Gondor",
+        "Kentaro, the Smiling Cat",
+        "Rishkar's Expertise"
+      ],
+      "cardsUnblocked": [],
+      "id": "cost-modifiers",
+      "proposedNodeShape": {
+        "amount": "-1",
+        "applies": "<selector>",
+        "static": "modifyCost"
+      },
+      "title": "cost reductions, taxes and alternative equip costs"
     },
     {
       "cardsBlocked": [
@@ -537,24 +446,44 @@
     },
     {
       "cardsBlocked": [
-        "Cyan, Vengeful Samurai",
-        "Sword of Hours",
-        "Taurean Mauler",
-        "Umezawa's Jitte"
+        "Dwarven Vigilantes",
+        "Ossification",
+        "Summon: Yojimbo",
+        "Sword of Hours"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-counters",
+      "id": "trigger-targets",
       "proposedNodeShape": {
         "effects": [
           {
-            "kind": "p1p1|charge|hone|gold",
-            "node": "addCounters",
-            "target": "<selector>"
+            "node": "<effect>",
+            "target": {
+              "mode": "target"
+            }
           }
         ],
         "kind": "triggered"
       },
-      "title": "addCounters as a triggered effect, including on a group or other counter kinds"
+      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
+    },
+    {
+      "cardsBlocked": [
+        "Cadric, Soul Kindler",
+        "Ossification",
+        "The Eternal Wanderer",
+        "Underdark Rift"
+      ],
+      "cardsUnblocked": [],
+      "id": "zone-return",
+      "proposedNodeShape": {
+        "node": "moveZone",
+        "target": {
+          "of": "card",
+          "zone": "graveyard"
+        },
+        "until": "<event>"
+      },
+      "title": "return, flicker or exile-until across zones"
     },
     {
       "cardsBlocked": [
@@ -570,20 +499,6 @@
         "what": "<selector>"
       },
       "title": "Auras (enchant, enchanted creature)"
-    },
-    {
-      "cardsBlocked": [
-        "Banishing Slash",
-        "Dawn's Truce",
-        "Oathkeeper, Takeno's Daisho"
-      ],
-      "cardsUnblocked": [],
-      "id": "effect-condition",
-      "proposedNodeShape": {
-        "if": "<condition>",
-        "node": "<effect>"
-      },
-      "title": "a condition on one effect of a resolving spell or ability ('then if you control ...', '... if it's a Samurai card')"
     },
     {
       "cardsBlocked": [
@@ -633,23 +548,6 @@
     },
     {
       "cardsBlocked": [
-        "All That Glitters",
-        "Bruenor Battlehammer",
-        "Ethereal Armor"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-counted",
-      "proposedNodeShape": {
-        "power": {
-          "kind": "count",
-          "of": "<selector>"
-        },
-        "static": "modifyPT"
-      },
-      "title": "statics scaled by a count"
-    },
-    {
-      "cardsBlocked": [
         "Cadric, Soul Kindler",
         "Dáin Ironfoot",
         "Helm of the Host"
@@ -662,6 +560,47 @@
         "node": "createToken"
       },
       "title": "tokens with granted text, copies of permanents, or other types"
+    },
+    {
+      "cardsBlocked": [
+        "Sword of Hours",
+        "Taurean Mauler",
+        "Umezawa's Jitte"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-counters",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "kind": "p1p1|charge|hone|gold",
+            "node": "addCounters",
+            "target": "<selector>"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "addCounters as a triggered effect, including on a group or other counter kinds"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster",
+        "Dragonhawk, Fate's Tempest",
+        "Dáin Ironfoot"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-watcher-filters",
+      "proposedNodeShape": {
+        "trigger": {
+          "source": {
+            "any": [
+              "<selector>"
+            ],
+            "state": [],
+            "stats": []
+          }
+        }
+      },
+      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
     },
     {
       "cardsBlocked": [
@@ -695,6 +634,19 @@
         }
       },
       "title": "damage to filtered targets or groups"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash",
+        "Dawn's Truce"
+      ],
+      "cardsUnblocked": [],
+      "id": "effect-condition",
+      "proposedNodeShape": {
+        "if": "<condition>",
+        "node": "<effect>"
+      },
+      "title": "a condition on one effect of a resolving spell or ability ('then if you control ...', '... if it's a Samurai card')"
     },
     {
       "cardsBlocked": [
@@ -733,19 +685,6 @@
     },
     {
       "cardsBlocked": [
-        "Glóin, Dwarf Emissary",
-        "Kíli the Resourceful"
-      ],
-      "cardsUnblocked": [],
-      "id": "once-per-turn-trigger",
-      "proposedNodeShape": {
-        "kind": "triggered",
-        "limit": "oncePerTurn"
-      },
-      "title": "limit oncePerTurn on triggers"
-    },
-    {
-      "cardsBlocked": [
         "Sensei Golden-Tail",
         "The Wandering Emperor"
       ],
@@ -779,21 +718,6 @@
     },
     {
       "cardsBlocked": [
-        "Michiko Konda, Truth Seeker",
-        "The Eternal Wanderer"
-      ],
-      "cardsUnblocked": [],
-      "id": "sacrifice-players",
-      "proposedNodeShape": {
-        "chooser": "thatPlayer",
-        "node": "sacrifice",
-        "player": "<selector of players>",
-        "target": "<selector>"
-      },
-      "title": "a player other than the source's controller sacrifices (each player, that player, of their choice, all not chosen)"
-    },
-    {
-      "cardsBlocked": [
         "Balin, Loremaster",
         "Path of Ancestry"
       ],
@@ -822,33 +746,19 @@
     },
     {
       "cardsBlocked": [
-        "Depala, Pilot Exemplar",
-        "Puresteel Paladin"
+        "All That Glitters",
+        "Ethereal Armor"
       ],
       "cardsUnblocked": [],
-      "id": "static-conditional",
+      "id": "static-counted",
       "proposedNodeShape": {
-        "affected": {
-          "self": true
+        "power": {
+          "kind": "count",
+          "of": "<selector>"
         },
-        "duration": "asLongAs",
-        "static": "grantKeyword",
-        "while": "<condition>"
+        "static": "modifyPT"
       },
-      "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
-    },
-    {
-      "cardsBlocked": [
-        "Balin, Loremaster",
-        "Kíli the Resourceful"
-      ],
-      "cardsUnblocked": [],
-      "id": "storied",
-      "proposedNodeShape": {
-        "condition": "enduringStory",
-        "keyword": "storied"
-      },
-      "title": "storied / enduring story"
+      "title": "statics scaled by a count"
     },
     {
       "cardsBlocked": [
@@ -962,6 +872,32 @@
     },
     {
       "cardsBlocked": [
+        "Glóin, Dwarf Emissary"
+      ],
+      "cardsUnblocked": [],
+      "id": "once-per-turn-trigger",
+      "proposedNodeShape": {
+        "kind": "triggered",
+        "limit": "oncePerTurn"
+      },
+      "title": "limit oncePerTurn on triggers"
+    },
+    {
+      "cardsBlocked": [
+        "The Eternal Wanderer"
+      ],
+      "cardsUnblocked": [],
+      "id": "sacrifice-players",
+      "proposedNodeShape": {
+        "chooser": "thatPlayer",
+        "node": "sacrifice",
+        "player": "<selector of players>",
+        "target": "<selector>"
+      },
+      "title": "a player other than the source's controller sacrifices (each player, that player, of their choice, all not chosen)"
+    },
+    {
+      "cardsBlocked": [
         "Summon: Yojimbo"
       ],
       "cardsUnblocked": [],
@@ -1005,15 +941,31 @@
     },
     {
       "cardsBlocked": [
-        "Hammers of Moradin"
+        "Depala, Pilot Exemplar"
       ],
       "cardsUnblocked": [],
-      "id": "tap-untap",
+      "id": "static-conditional",
       "proposedNodeShape": {
-        "node": "tap|untap",
-        "target": "<selector>"
+        "affected": {
+          "self": true
+        },
+        "duration": "asLongAs",
+        "static": "grantKeyword",
+        "while": "<condition>"
       },
-      "title": "tap or untap as an effect (tap target creature, untap all creatures you control)"
+      "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
+    },
+    {
+      "cardsBlocked": [
+        "Balin, Loremaster"
+      ],
+      "cardsUnblocked": [],
+      "id": "storied",
+      "proposedNodeShape": {
+        "condition": "enduringStory",
+        "keyword": "storied"
+      },
+      "title": "storied / enduring story"
     },
     {
       "cardsBlocked": [
@@ -1049,7 +1001,7 @@
       "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.56",
+  "engineVersion": "0.3.58",
   "groups": [
     {
       "capabilities": [
@@ -1164,18 +1116,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "all creatures your opponents control able to block that creature this turn do so."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers",
-        "storied"
-      ],
-      "cards": [
-        "Kíli the Resourceful"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as long as you have an enduring story, you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn."
     },
     {
       "capabilities": [
@@ -1425,34 +1365,11 @@
         "rules-effects"
       ],
       "cards": [
-        "Forge Anew"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "during your turn, you may activate equip abilities any time you could cast an instant."
-    },
-    {
-      "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
         "Leonardo, Sewer Samurai"
       ],
       "class": "engine-gap",
       "count": 1,
       "phrase": "during your turn, you may cast creature spells with power or toughness N or less from your graveyard."
-    },
-    {
-      "capabilities": [
-        "static-counted",
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Bruenor Battlehammer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "each creature you control gets +N/+N for each equipment attached to it."
     },
     {
       "capabilities": [
@@ -1714,17 +1631,6 @@
     },
     {
       "capabilities": [
-        "additional-cost"
-      ],
-      "cards": [
-        "Flawless Maneuver"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you control a commander, you may cast this spell without paying its mana cost."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "token-activated-or-spell",
         "token-rich"
@@ -1841,29 +1747,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "layout 'prepare' not implemented (multi-face card)"
-    },
-    {
-      "capabilities": [
-        "cost-modifiers",
-        "static-conditional"
-      ],
-      "cards": [
-        "Puresteel Paladin"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "metalcraft — equipment you control have equip {M} as long as you control N or more artifacts."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Hammers of Moradin"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "myriad."
     },
     {
       "capabilities": [
@@ -2173,35 +2056,11 @@
         "once-per-turn-trigger"
       ],
       "cards": [
-        "Glóin, Dwarf Emissary",
-        "Kíli the Resourceful"
+        "Glóin, Dwarf Emissary"
       ],
       "class": "engine-gap",
-      "count": 2,
+      "count": 1,
       "phrase": "this ability triggers only once each turn."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers"
-      ],
-      "cards": [
-        "Cyan, Vengeful Samurai"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "this spell costs {M} less to cast for each creature card in your graveyard."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Excalibur, Sword of Eden"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "this spell costs {M} less to cast, where x is the total mana value of historic permanents you control."
     },
     {
       "capabilities": [
@@ -2301,31 +2160,6 @@
     {
       "capabilities": [
         "trigger-targets",
-        "variable-amounts",
-        "zone-return"
-      ],
-      "cards": [
-        "Auron, Venerated Guardian"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when you do, exile target creature defending player controls with power less than ~'s power until ~ leaves the battlefield."
-    },
-    {
-      "capabilities": [
-        "destroy-nonCreature",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Ori, Plate Stacker"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, destroy all artifacts and enchantments your opponents control."
-    },
-    {
-      "capabilities": [
-        "trigger-targets",
         "zone-return"
       ],
       "cards": [
@@ -2345,30 +2179,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control."
-    },
-    {
-      "capabilities": [
-        "zone-return"
-      ],
-      "cards": [
-        "Oathkeeper, Takeno's Daisho"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ is put into a graveyard from the battlefield, exile equipped creature."
-    },
-    {
-      "capabilities": [
-        "sacrifice-players",
-        "trigger-targets",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Michiko Konda, Truth Seeker"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice."
     },
     {
       "capabilities": [
@@ -2468,32 +2278,6 @@
     },
     {
       "capabilities": [
-        "effect-condition",
-        "trigger-targets",
-        "trigger-watcher-filters",
-        "zone-return"
-      ],
-      "cards": [
-        "Oathkeeper, Takeno's Daisho"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature dies, return that card to the battlefield under your control if it's a samurai card."
-    },
-    {
-      "capabilities": [
-        "trigger-counters",
-        "trigger-events"
-      ],
-      "cards": [
-        "Cyan, Vengeful Samurai"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever one or more creature cards leave your graveyard, put a +N/+N counter on ~."
-    },
-    {
-      "capabilities": [
         "token-in-trigger",
         "trigger-events"
       ],
@@ -2568,18 +2352,6 @@
     },
     {
       "capabilities": [
-        "tap-untap",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Hammers of Moradin"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ attacks, for each opponent, tap up to one target creature that player controls."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "trigger-events"
       ],
@@ -2641,17 +2413,6 @@
     },
     {
       "capabilities": [
-        "variable-amounts"
-      ],
-      "cards": [
-        "Ori, Plate Stacker"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you gain N life for each permanent destroyed this way."
-    },
-    {
-      "capabilities": [
         "planeswalker"
       ],
       "cards": [
@@ -2709,28 +2470,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "you may look at the top card of your library any time."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers"
-      ],
-      "cards": [
-        "Forge Anew"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may pay {M} rather than pay the equip cost of the first equip ability you activate during each of your turns."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers"
-      ],
-      "cards": [
-        "Bruenor Battlehammer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn."
     },
     {
       "capabilities": [
@@ -2823,17 +2562,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{M}, {T}: exile the top card of your library."
-    },
-    {
-      "capabilities": [
-        "activated-other-effects"
-      ],
-      "cards": [
-        "Karn's Bastion"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}: proliferate."
     },
     {
       "capabilities": [
@@ -3036,16 +2764,6 @@
   ],
   "oneCompilerOnlyGroupAway": [],
   "oneEngineGapAway": [
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Flawless Maneuver",
-      "gap": "additional-cost"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Karn's Bastion",
-      "gap": "activated-other-effects"
-    },
     {
       "alsoNeedsCompilerWork": false,
       "card": "Lorehold Archivist // Restore Relic",

@@ -1,10 +1,10 @@
 {
   "byStatus": {
-    "checker-fail": 4,
+    "checker-fail": 5,
     "checker-unsupported": 0,
-    "compiler-unsupported": 192,
-    "fully-supported": 4244,
-    "residue": 28062
+    "compiler-unsupported": 193,
+    "fully-supported": 4276,
+    "residue": 28028
   },
   "checkerRejections": [
     {
@@ -22,35 +22,39 @@
     {
       "cards": 1,
       "reason": "watcher trigger (DealsDamage) never placed on the stack (probe smoke_affected__seshiro_the_anointed)"
+    },
+    {
+      "cards": 1,
+      "reason": "watcher trigger placed 0 times on entry 1 of a matching permanent, expected 1"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "a05eee3ed887bd4244e78e8d3a3e663cc2c9949b47cd6d8d39baad3a769a18d5"
+      "sha256": "e74777e628df6044e0a5d15f0f4ceb282d9a9676494baccf79c0b72bd52cf1ad"
     },
-    "dsl": "0.39",
-    "engineVersion": "0.3.56",
+    "dsl": "0.41",
+    "engineVersion": "0.3.58",
     "manifest": {
-      "file": "capabilities-0.3.56.json",
-      "sha256": "e79b7da328bbde46aae1fd9e4239d1df7fca4fd75fafc5856108f26e2d797332"
+      "file": "capabilities-0.3.58.json",
+      "sha256": "b3210f2247db17976559aa923c66112b9224fb5b8c54fdcb11915e42a05732fd"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.39.json",
-      "sha256": "1330b5c8dbd93b8081a094e7fcb35e6f61d99e32112b2db96dd003ddaeabb8a9"
+      "file": "schema/card-dsl.v0.41.json",
+      "sha256": "732a60c6b56cc68d3bcb5e492e9ecc2a5aafc02f41e6470c768d37eb98724187"
     }
   },
   "line": {
     "all": [
-      4244,
+      4276,
       32502
     ],
     "own": [
-      205,
+      218,
       280
     ],
     "precon": [
@@ -97,11 +101,11 @@
     },
     {
       "cards": 122,
-      "phrase": "this ability triggers only once each turn"
+      "phrase": "you may choose new targets for the copy"
     },
     {
-      "cards": 122,
-      "phrase": "you may choose new targets for the copy"
+      "cards": 118,
+      "phrase": "this ability triggers only once each turn"
     },
     {
       "cards": 102,

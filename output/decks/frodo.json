@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.56",
-  "dsl": "0.39",
+  "engine": "0.3.58",
+  "dsl": "0.41",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -146,9 +146,7 @@
     {
       "name": "Forge Anew",
       "count": 1,
-      "status": "residue",
-      "blocker": "During your turn, you may activate equip abilities any time you could cast an instant.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Frodo, Determined Hero",
@@ -175,9 +173,7 @@
     {
       "name": "Flawless Maneuver",
       "count": 1,
-      "status": "residue",
-      "blocker": "If you control a commander, you may cast this spell without paying its mana cost.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Gold Pan",
@@ -1672,6 +1668,65 @@
       ]
     },
     {
+      "id": "forge_anew",
+      "oracleId": "4df579df-fdbb-418a-af2d-709e140ee569",
+      "name": "Forge Anew",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "When this enchantment enters, return target Equipment card from your graveyard to the battlefield.\nDuring your turn, you may activate equip abilities any time you could cast an instant.\nYou may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "battlefield",
+              "target": {
+                "of": "card",
+                "mode": "target",
+                "controller": "you",
+                "zone": "graveyard",
+                "subtypes": [
+                  "Equipment"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "equipAtInstantSpeed",
+          "players": "you",
+          "duration": "asLongAs",
+          "while": {
+            "condition": "turn",
+            "whose": "you"
+          }
+        },
+        {
+          "kind": "static",
+          "static": "freeFirstEquip",
+          "players": "you",
+          "duration": "asLongAs",
+          "while": {
+            "condition": "turn",
+            "whose": "you"
+          }
+        }
+      ]
+    },
+    {
       "id": "frodo_determined_hero",
       "oracleId": "ae50be07-c8bc-45db-b47d-701c5d9ee633",
       "name": "Frodo, Determined Hero",
@@ -1841,6 +1896,43 @@
           "duration": "whileSourceRemains"
         }
       ]
+    },
+    {
+      "id": "flawless_maneuver",
+      "oracleId": "4e183439-17d2-47ff-9d99-5e22821d91e3",
+      "name": "Flawless Maneuver",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "If you control a commander, you may cast this spell without paying its mana cost.\nCreatures you control gain indestructible until end of turn.",
+      "alternativeCost": {
+        "mana": "{0}",
+        "if": {
+          "condition": "controlsCommander"
+        }
+      },
+      "spell": {
+        "targets": "none",
+        "effects": [
+          {
+            "node": "grantKeyword",
+            "duration": "untilEndOfTurn",
+            "target": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ],
+              "mode": "each"
+            },
+            "keyword": "indestructible"
+          }
+        ]
+      }
     },
     {
       "id": "gold_pan",

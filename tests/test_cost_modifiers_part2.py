@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from mtg_compiler.version import manifest_dsl
+
 from conftest import require_checker_or_skip
 from mtg_compiler.cost_modifiers import REGEX, build_cost_modifier
 from mtg_compiler.oracle_v06 import ManifestOracle
@@ -190,9 +192,11 @@ def test_a_count_the_manifest_cannot_say_is_refused_by_name(text):
     assert isinstance(got, Refused) and got.construct == "cost_modifier_counted", got
 
 
-def test_historic_is_named_as_not_expressible():
-    got = _build("This spell costs {X} less to cast, where X is the total mana value of historic permanents you control.")
-    assert "notExpressible" in got.reason
+def test_historic_counts_from_engine_0_3_57_and_not_before():
+    text = "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control."
+    m = re.match(REGEX, text, re.IGNORECASE)
+    assert build_cost_modifier(m, MANIFEST, manifest_dsl())["self"]["amount"]["totalManaValue"]["historic"] is True
+    assert "700.6" in build_cost_modifier(m, MANIFEST, "0.39").reason
 
 
 @pytest.mark.parametrize("text", [

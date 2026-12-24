@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.56",
-  "dsl": "0.39",
+  "engine": "0.3.58",
+  "dsl": "0.41",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -46,9 +46,7 @@
     {
       "name": "Cyan, Vengeful Samurai",
       "count": 1,
-      "status": "residue",
-      "blocker": "This spell costs {1} less to cast for each creature card in your graveyard.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Sensei Golden-Tail",
@@ -146,9 +144,7 @@
     {
       "name": "Puresteel Paladin",
       "count": 1,
-      "status": "residue",
-      "blocker": "Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Sram, Senior Edificer",
@@ -188,9 +184,7 @@
     {
       "name": "Karn's Bastion",
       "count": 1,
-      "status": "residue",
-      "blocker": "{4}, {T}: Proliferate.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Plains",
@@ -222,9 +216,7 @@
     {
       "name": "Michiko Konda, Truth Seeker",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Mithril Coat",
@@ -234,9 +226,7 @@
     {
       "name": "Oathkeeper, Takeno's Daisho",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Opal-Eye, Konda's Yojimbo",
@@ -352,9 +342,7 @@
     {
       "name": "Auron, Venerated Guardian",
       "count": 1,
-      "status": "residue",
-      "blocker": "When you do, exile target creature defending player controls with power less than ~'s power until ~ leaves the battlefield.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Banishing Slash",
@@ -570,6 +558,72 @@
                   "Creature"
                 ],
                 "mode": "each"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cyan_vengeful_samurai",
+      "oracleId": "5a2fa420-c27f-4c14-b285-e0bb2828e053",
+      "name": "Cyan, Vengeful Samurai",
+      "manaCost": "{6}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "This spell costs {1} less to cast for each creature card in your graveyard.\nDouble strike\nWhenever one or more creature cards leave your graveyard, put a +1/+1 counter on Cyan.",
+      "keywords": [
+        "double_strike"
+      ],
+      "costModifier": {
+        "direction": "reduce",
+        "amount": {
+          "mana": "{1}",
+          "per": {
+            "of": "card",
+            "zone": "graveyard",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ]
+          }
+        }
+      },
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "leavesGraveyard",
+            "source": {
+              "of": "card",
+              "zone": "graveyard",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ]
+            },
+            "oneOrMore": true
+          },
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "p1p1",
+              "count": 1,
+              "target": {
+                "self": true
               }
             }
           ]
@@ -1206,6 +1260,85 @@
       ]
     },
     {
+      "id": "puresteel_paladin",
+      "oracleId": "74a62c7b-4753-4af2-b7a1-9a4ae8988801",
+      "name": "Puresteel Paladin",
+      "manaCost": "{W}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Knight"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "Whenever an Equipment you control enters, you may draw a card.\nMetalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Equipment"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1,
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "static",
+          "static": "grantAbility",
+          "ability": {
+            "kind": "keyword",
+            "keyword": "equip",
+            "costs": [
+              {
+                "cost": "mana",
+                "amount": "{0}"
+              }
+            ]
+          },
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "subtypes": [
+              "Equipment"
+            ]
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Artifact"
+              ]
+            },
+            "atLeast": 3
+          }
+        }
+      ]
+    },
+    {
       "id": "sram_senior_edificer",
       "oracleId": "7e00b0cd-d212-4604-ba07-da21f4fe00b0",
       "name": "Sram, Senior Edificer",
@@ -1610,6 +1743,53 @@
       ]
     },
     {
+      "id": "karn_s_bastion",
+      "oracleId": "9fb8cd81-403a-4988-8f1c-b8eccf8abd9c",
+      "name": "Karn's Bastion",
+      "types": [
+        "Land"
+      ],
+      "text": "{T}: Add {C}.\n{4}, {T}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "C",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}"
+            },
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "proliferate"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "plains",
       "oracleId": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
       "name": "Plains",
@@ -1807,6 +1987,55 @@
       ]
     },
     {
+      "id": "michiko_konda_truth_seeker",
+      "oracleId": "fbe190eb-fd4b-40e7-9a17-48c96b60f653",
+      "name": "Michiko Konda, Truth Seeker",
+      "manaCost": "{3}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Advisor"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "Whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dealsDamage",
+            "source": {
+              "of": "any",
+              "controller": "opponent"
+            },
+            "recipient": {
+              "of": "player",
+              "controller": "you"
+            },
+            "amountAtLeast": 1
+          },
+          "effects": [
+            {
+              "node": "sacrifice",
+              "target": {
+                "of": "permanent",
+                "mode": "chosen",
+                "controller": "triggerPlayer"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "mithril_coat",
       "oracleId": "3dc364f3-3094-4660-80ca-9418588c7fde",
       "name": "Mithril Coat",
@@ -1871,6 +2100,88 @@
             {
               "cost": "mana",
               "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oathkeeper_takeno_s_daisho",
+      "oracleId": "7d58b478-a64b-46e9-b62a-08c6c1ca7c13",
+      "name": "Oathkeeper, Takeno's Daisho",
+      "manaCost": "{3}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +3/+1.\nWhenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card.\nWhen Oathkeeper is put into a graveyard from the battlefield, exile equipped creature.\nEquip {2}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 3,
+          "toughness": 1
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dies",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            }
+          },
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "battlefield",
+              "under": "you",
+              "target": {
+                "of": "card",
+                "ref": "triggerObject",
+                "subtypes": [
+                  "Samurai"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dies",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "target": {
+                "of": "permanent",
+                "relation": "host"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
             }
           ]
         }
@@ -2936,6 +3247,87 @@
                 ]
               },
               "duration": "untilEndOfTurn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auron_venerated_guardian",
+      "oracleId": "5e166b42-252e-4f34-9610-dcddc04a62ff",
+      "name": "Auron, Venerated Guardian",
+      "manaCost": "{3}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Spirit",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 5,
+      "text": "Vigilance\nShooting Star — Whenever Auron attacks, put a +1/+1 counter on it. When you do, exile target creature defending player controls with power less than Auron's power until Auron leaves the battlefield.",
+      "keywords": [
+        "vigilance"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "p1p1",
+              "count": 1,
+              "target": {
+                "self": true
+              }
+            },
+            {
+              "node": "reflexive",
+              "when": {
+                "countersPut": true
+              },
+              "ability": {
+                "effects": [
+                  {
+                    "node": "moveZone",
+                    "destination": "exile",
+                    "until": "sourceLeaves",
+                    "target": {
+                      "mode": "target",
+                      "of": "permanent",
+                      "types": [
+                        "Creature"
+                      ],
+                      "controller": "defendingPlayer",
+                      "stats": [
+                        {
+                          "stat": "power",
+                          "op": "<",
+                          "value": {
+                            "kind": "statOf",
+                            "stat": "power",
+                            "of": "source"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
             }
           ]
         }
