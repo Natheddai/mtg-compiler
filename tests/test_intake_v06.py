@@ -76,7 +76,7 @@ def test_fixture_batch_all_accepted(tmp_path):
     for p in store:
         e = json.loads(p.read_text(encoding="utf-8"))
         assert e["provisional"] is True and p.stem == e["oracleTextSha256"] == INDEX[e["oracleId"]]["sha"]
-        assert e["file"]["schemaVersion"] == "0.41"
+        assert e["file"]["schemaVersion"] == "0.42"
     sample = (out / "sample-t1.md").read_text(encoding="utf-8")
     assert "**PROVISIONAL**" in sample.splitlines()[2]
     report = json.loads((out / "batches" / "t1.json").read_text(encoding="utf-8"))

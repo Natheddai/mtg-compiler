@@ -3,8 +3,8 @@
     "checker-fail": 5,
     "checker-unsupported": 0,
     "compiler-unsupported": 193,
-    "fully-supported": 4276,
-    "residue": 28028
+    "fully-supported": 4290,
+    "residue": 28014
   },
   "checkerRejections": [
     {
@@ -31,34 +31,34 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "e74777e628df6044e0a5d15f0f4ceb282d9a9676494baccf79c0b72bd52cf1ad"
+      "sha256": "2b47544dea48916431963dce98a190e59d57d69a5a782a43ef8d8d63a74bdd24"
     },
-    "dsl": "0.41",
-    "engineVersion": "0.3.58",
+    "dsl": "0.42",
+    "engineVersion": "0.3.60",
     "manifest": {
-      "file": "capabilities-0.3.58.json",
-      "sha256": "b3210f2247db17976559aa923c66112b9224fb5b8c54fdcb11915e42a05732fd"
+      "file": "capabilities-0.3.60.json",
+      "sha256": "bcd3c49f66dab46beee563f47bcf741071c249e404790c1608edbb06cf1345bf"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.41.json",
-      "sha256": "732a60c6b56cc68d3bcb5e492e9ecc2a5aafc02f41e6470c768d37eb98724187"
+      "file": "schema/card-dsl.v0.42.json",
+      "sha256": "6e7e9b2da507515f3509397f11810d50a2cc85346eecc1ef42f3350e2e3386bf"
     }
   },
   "line": {
     "all": [
-      4276,
+      4290,
       32502
     ],
     "own": [
-      218,
+      228,
       280
     ],
     "precon": [
-      154,
+      157,
       652
     ]
   },

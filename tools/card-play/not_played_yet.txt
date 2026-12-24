@@ -1,0 +1,217 @@
+# Deck cards that were fully supported before the card player existed (ruling COMPILER-2026-12-24-c10 goal 2): not
+# played yet. Never add a card here: a newly supported deck card needs a script in scripts.json.
+Abandoned Air Temple
+Aerial Responder
+Akroma's Memorial
+Ancestral Katana
+Ancient Den
+Anger
+Araba Mothrider
+Arcane Encyclopedia
+Arcane Signet
+Argentum Armor
+Arid Mesa
+Atarka, World Render
+Auron, Venerated Guardian
+Authority of the Consuls
+Banishing Light
+Basilisk Collar
+Beast Within
+Bifur, Melodic Rider
+Big Score
+Bilbo's Ring
+Blackblade Reforged
+Blacksmith's Skill
+Blade of Selves
+Bofur, Reliable Guardian // Concerted Care
+Brainstone
+Brave the Elements
+Brotherhood Regalia
+Bruenor Battlehammer
+Buried Ruin
+Call to Glory
+Carnelian Orb of Dragonkind
+Cathars' Crusade
+Celestial Armor
+Chain Reaction
+Champion's Helm
+Chronicle of Victory
+Cinder Glade
+Clifftop Retreat
+Cloudshift
+Colossal Majesty
+Command Tower
+Commander's Plate
+Commander's Sphere
+Cultivate
+Cyan, Vengeful Samurai
+Darksteel Plate
+Dawn of Hope
+Desert
+Devoted Retainer
+Door of Destinies
+Dragon Tempest
+Dragon's Hoard
+Dragonborn Champion
+Dragonlord's Servant
+Dragonmaster Outcast
+Dragonspeaker Shaman
+Duergar Hedge-Mage
+Dwalin, Weaponmaster
+Dwarven Mauler
+Dwarven Mine
+Dwarven Provisioner
+Dwarven Recruiter
+Dáin of the Ancient Halls
+Dáin's Company
+Dáin, Lord of the Iron Hills
+Dúnedain Blade
+Earthquake Dragon
+Eerie Interlude
+Eiganjo Exemplar
+Eiganjo, Seat of the Empire
+Electrostatic Infantry
+Embercleave
+Erebor Flamesmith
+Excalibur, Sword of Eden
+Exotic Orchard
+Explore
+Feat of Resistance
+Fireshrieker
+Flawless Maneuver
+Forebear's Blade
+Forge Anew
+Frodo, Determined Hero
+Furycalm Snarl
+Fíli and Kíli, Joyous
+Fíli the Pathfinder
+Game Trail
+Garruk's Uprising
+Gathering Stone
+Genji Glove
+Ghostly Prison
+Gimli of the Glittering Caves
+Gimli, Counter of Kills
+Giott, King of the Dwarves
+Glóin the Mighty // Easy Pickings
+Goblin Anarchomancer
+Gold Pan
+Goldspan Dragon
+Goldvein Pick
+Grappling Hook
+Gruul Turf
+Hammer of Nazahn
+Hammers of Moradin
+Hand of Honor
+Haven of the Spirit Dragon
+Hedron Archive
+Herald's Horn
+Hero's Blade
+Hero's Heirloom
+Heroic Intervention
+Hoard-Smelter Dragon
+Imperial Oath
+Imperial Subduer
+Indebted Samurai
+Inner-Chamber Guard
+Inventors' Fair
+Iron Hills Blacksmith
+Ironsoul Enforcer
+Karn's Bastion
+Kitsune Blademaster
+Kitsune Dawnblade
+Koll, the Forgemaster
+Konda's Hatamoto
+Konda, Lord of Eiganjo
+Kíli the Resourceful
+Lightning Greaves
+Loran's Escape
+Loxodon Warhammer
+Magda, Brazen Outlaw
+Mask of Memory
+Masterwork of Ingenuity
+Maul of the Skyclaves
+Michiko Konda, Truth Seeker
+Mirror Shield
+Mithril Coat
+Mossfire Valley
+Mothrider Samurai
+Nagao, Bound by Honor
+Norika Yamazaki, the Poet
+Norn's Annex
+Oathkeeper, Takeno's Daisho
+Opal-Eye, Konda's Yojimbo
+Open the Armory
+Orcrist, Goblin-cleaver
+Ori, Plate Stacker
+Patchwork Banner
+Path of Mettle // Metzali, Tower of Triumph
+Path to Exile
+Pearl Medallion
+Plateau
+Puresteel Paladin
+Quick-Draw Katana
+Radiant Summit
+Rampant Growth
+Reliquary Tower
+Reyav, Master Smith
+Rile
+Rugged Prairie
+Rule of Law
+Samurai Enforcers
+Scourge of Valkas
+Seize the Spoils
+Selfless Samurai
+Seven-Tail Mentor
+Shadowspear
+Sigarda's Aid
+Silence
+Silver Shroud Costume
+Silverstorm Samurai
+Sky-Blessed Samurai
+Skyship Stalker
+Sol Ring
+Spectator Seating
+Spire Garden
+Sram, Senior Edificer
+Steelshaper's Gift
+Stoneforge Masterwork
+Storm-Kiln Artist
+Strength-Testing Hammer
+Sunbillow Verge
+Sunblade Samurai
+Swiftfoot Boots
+Sword of Fire and Ice
+Sword of Vengeance
+Sword of the Animist
+Swords to Plowshares
+Sylvan Tutor
+Takeno, Samurai General
+Tarrian's Soulcleaver
+Temple of the False God
+The Autonomous Furnace
+The Hunter Maze
+The Lonely Mountain
+The Reaver Cleaver
+Thorin Oakenshield
+Thorin, Company's Leader
+Thorin, King of Durin's Folk
+Thorin, Mountain-king
+Thran Power Suit
+Thrill of Possibility
+Thunderbreak Regent
+Torbran, Thane of Red Fell
+Tormenting Voice
+Trailblazer's Boots
+Twinscroll Shaman
+Urza's Incubator
+Vanquisher's Banner
+Vrondiss, Rage of Ancients
+Vulshok Morningstar
+Warchanter Skald
+Warstorm Surge
+Whispersilk Cloak
+Withstand Death
+Worship
+Wrathful Red Dragon
+Wrench

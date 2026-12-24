@@ -102,7 +102,7 @@ def test_p054_spell_forms_compile_and_the_oracle_supports_them(text, type_line, 
 
 def test_p054_the_card_is_stamped_at_the_manifest_dsl():
     card, _ = compiled("You gain life equal to the number of creatures you control.", "Sorcery")
-    assert DSL == "0.41" and card["spell"]["effects"][0]["amount"]["kind"] == "count"
+    assert DSL == "0.42" and card["spell"]["effects"][0]["amount"]["kind"] == "count"
 
 
 TRIGGER_FORMS = [

@@ -11,6 +11,7 @@ python -m pytest | tail -n 1            # all tests, offline; addopts has -q, a 
 python tools/deck_report.py             # the decks: compiler + engine checker -> output/v06/deck-report.*
 python tools/blocker_triage.py
 python tools/corpus_line.py             # every Commander-legal card -> output/v06/corpus-line.* (a few minutes)
+python tools/play_cards.py              # play every scripted card on the pinned engine (tools/card-play/)
 python -m mtg_compiler.cli --help       # intake of external translations
 ```
 There is one compile pipeline. The engine pin is `ENGINE_VERSION` in `mtg_compiler/version.py`; it names the manifest `capabilities-<engine>.json`, and the manifest's `dsl` is the stamp. The checker half needs the .NET 10 runtime. CI runs on pull requests and on pushes to `main`: `pytest` and the byte-stability check (C5) of the deck reports in the `test` job, and the byte-stability check and the text check of the corpus line in the `corpus-line` job; a red run blocks review. Builders run the tests of what they changed; CI runs everything. A separate `docs-lint` job runs on the same events, but only checks this file and `docs/INVARIANTS.md` (see "Docs lint" below) — it never blocks the other two, and they never block it.
@@ -18,7 +19,7 @@ There is one compile pipeline. The engine pin is `ENGINE_VERSION` in `mtg_compil
 If you pass `--capabilities` to a tool, name a versioned file. There is no unversioned `capabilities.json`.
 
 ## Docs lint
-A CI workflow (`docs-lint`, `tools/docs_lint.py`) checks two things: this file has no version number and no commit hash outside a line marked `<!-- lint-ok -->` (for the rare legitimate case), and every "Hard rules" one-liner above exactly matches a non-retired heading in `docs/INVARIANTS.md`.
+A CI workflow (`docs-lint`, `tools/docs_lint.py`) checks two things: `CLAUDE.md` has no version number and no commit hash outside a line marked `<!-- lint-ok -->` (for the rare legitimate case), and every "Hard rules" one-liner in it exactly matches a non-retired heading in `docs/INVARIANTS.md`.
 
 ## Where everything else is
 - `HANDOFF.md` — **State**: current version, head, current ruling, "this slice touches", open items (`O-n`). Read every session, second. Replaced each slice, not appended.
