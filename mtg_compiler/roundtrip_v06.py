@@ -47,7 +47,8 @@ SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quant
                    "anyTypes", "anySubtypes", "name", "colors", "anyColors", "attacking",
                    "keywords", "notSupertypes", "commander",              # 0.25 (engine 0.3.36)
                    "attachedBy", "anyOf",                                 # 0.26 (engine 0.3.37)
-                   "anyKeywords", "notKeywords", "attackedThisTurn")      # 0.27 (engine 0.3.38)
+                   "anyKeywords", "notKeywords", "attackedThisTurn",      # 0.27 (engine 0.3.38)
+                   "historic")                                            # 0.40 (engine 0.3.57)
 _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
@@ -129,6 +130,8 @@ def render_selector(s: dict, plural: bool = False) -> str:
     if "token" in s:
         words.append("token" if s["token"] else "nontoken")
     words += [x.lower() for x in s.get("supertypes", [])]
+    if s.get("historic"):                                            # 0.40: "historic permanents"
+        words.append("historic")
     words += [f"non{x.lower()}" for x in s.get("notSupertypes", [])]  # 0.25: "nonbasic"
     words += [x for x in s.get("state", [])]
     if s.get("attacking"):                                           # 0.17, effectCount position
@@ -244,6 +247,8 @@ def render_amount(a) -> str:
             stat = _STAT_WORD.get(a.get("stat"), a.get("stat", "stat"))
             of = render_selector(a.get("of", {}), plural=True)
             return f"the greatest {stat} among {of}" if k == "greatest" else f"the total {stat} of {of}"
+        if k == "destroyedThisWay":                                  # 0.41: "for each permanent destroyed this way"
+            return "the number of permanents destroyed this way"
         if k == "diceResult":                                        # 0.35 (engine 0.3.51): "X is the result"
             return "the result"
         if k == "eventAmount":                                       # 0.26: the damage actually dealt
@@ -343,6 +348,7 @@ EFFECTS = {
                          f"{e['take']['upTo']} {render_selector(e['take']['filter'])} into your hand, the rest: {e.get('rest')}",
     "pay": lambda e: f"pay {e.get('mana')}",                                                 # 0.39
     "choose": lambda e: f"choose a {'creature type' if e.get('choice') == 'creatureType' else e.get('choice')}",  # 0.39
+    "proliferate": lambda e: "proliferate",                                                  # 0.41
     "addMana": lambda e: _render_add_mana(e),
     "createToken": lambda e: _render_create_token(e),
     "addCounters": lambda e: f"put {render_amount(e['count'])} {'+1/+1' if e.get('kind') == 'p1p1' else e.get('kind')} "
@@ -493,6 +499,8 @@ STATICS = {
     "grantKeyword": lambda a: f"has {str(a.get('keyword', '')).replace('_', ' ')}",
     "removeKeyword": lambda a: f"loses {str(a.get('keyword', '')).replace('_', ' ')}",
     "removeAllAbilities": lambda a: "loses all abilities",
+    "freeFirstEquip": lambda a: "you may pay {0} for the first equip ability you activate each turn",   # 0.40
+    "equipAtInstantSpeed": lambda a: "you may activate equip abilities as an instant",                  # 0.40
     "grantAbility": lambda a: "has an ability (" + str((a.get("ability") or {}).get("kind")) + ")",   # 0.25
     "changeTypes": lambda a: "is " + " ".join(list(a.get("addSubtypes", [])) + [t.lower() for t in a.get("addTypes", [])])
                              + (" and loses " + " ".join([t.lower() for t in a.get("removeTypes", [])]
@@ -517,6 +525,7 @@ _TRIGGERS = {"attacks": "attacks", "dealsDamage": "deals damage", "dies": "dies"
              "blocks": "blocks", "becomesBlocked": "becomes blocked", "isDealtDamage": "is dealt damage",
              "rollsDice": "rolls one or more dice",   # since 0.23 (engine 0.3.30): once per roll instruction
              "gainsLife": "gains life",               # 0.39
+             "leavesGraveyard": "leaves your graveyard",   # 0.41
              "becomesTapped": "becomes tapped", "becomesTarget": "becomes the target of a spell or ability",
              "castSpell": "is cast"}                  # since 0.26 (engine 0.3.37)
 

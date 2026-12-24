@@ -44,7 +44,7 @@ def test_the_manifest_declares_the_watcher_events_and_fields():
     assert WS["of"] == "permanent"
     assert WS["events"] == ["attacks", "becomesBlocked", "becomesTapped", "becomesTarget", "blocks", "castSpell",
                             "dealsDamage", "dies", "entersBattlefield", "isDealtDamage",
-                            "leavesBattlefield"]   # 0.3.8 added two, 0.3.26 three more, 0.3.37 three more
+                            "leavesBattlefield", "leavesGraveyard"]   # 0.3.57 one more; 0.3.8 added two, 0.3.26 three more, 0.3.37 three more
     assert {"token", "other", "controller", "types", "relation"} <= set(WS["fields"])
     assert "self" not in WS["fields"] and "state" not in WS["fields"]
 
@@ -56,6 +56,11 @@ def test_a_watcher_source_is_supported_on_every_watcher_event():
             c = card(on, ANOTHER_YOURS)
             c["abilities"][0]["trigger"]["combat"] = True
             assert verdict(c, dsl="0.10") == (True, None)
+        elif on == "leavesGraveyard":   # 0.3.57: its source is a card in your graveyard (v06.leavesGraveyard)
+            c = card(on, {"of": "card", "zone": "graveyard", "controller": "you"})
+            c["abilities"][0]["trigger"]["oneOrMore"] = True
+            assert verdict(c, dsl="0.40") == (True, None)
+            assert verdict(card(on, ANOTHER_YOURS), dsl="0.40") == (False, "Constraint")
         elif on == "castSpell":      # 0.3.37 (v0.26): its source is a spell (castSpellSourceIsSpell, v06.castSource)
             assert verdict(card(on, ANOTHER_YOURS), dsl="0.26") == (False, "Constraint")
             assert verdict(card(on, {"of": "spell", "controller": "you"}), dsl="0.26") == (True, None)

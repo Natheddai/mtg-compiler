@@ -976,14 +976,6 @@
    },
    "title": "storied / enduring story"
   },
-  "tap-untap": {
-   "class": "engine-gap",
-   "title": "tap or untap as an effect (tap target creature, untap all creatures you control)",
-   "proposedNodeShape": {
-    "node": "tap|untap",
-    "target": "<selector>"
-   }
-  },
   "token-activated-or-spell": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -1208,10 +1200,6 @@
   "all creatures your opponents control able to block that creature this turn do so.": [
    "attack-restrictions"
   ],
-  "as long as you have an enduring story, you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn.": [
-   "cost-modifiers",
-   "storied"
-  ],
   "as long as ~ entered this turn, you may activate her loyalty abilities any time you could cast an instant.": [
    "planeswalker",
    "rules-effects"
@@ -1284,15 +1272,8 @@
    "scry-draw-discard",
    "variable-amounts"
   ],
-  "during your turn, you may activate equip abilities any time you could cast an instant.": [
-   "rules-effects"
-  ],
   "during your turn, you may cast creature spells with power or toughness N or less from your graveyard.": [
    "rules-effects"
-  ],
-  "each creature you control gets +N/+N for each equipment attached to it.": [
-   "static-counted",
-   "static-subtype-or-filter"
   ],
   "each player sacrifices all creatures they control not chosen this way.": [
    "multi-effect",
@@ -1375,9 +1356,6 @@
    "choose-on-entry",
    "modal"
   ],
-  "if you control a commander, you may cast this spell without paying its mana cost.": [
-   "additional-cost"
-  ],
   "if you do, create a token that's a copy of it.": [
    "may-and-if-you-do",
    "token-activated-or-spell",
@@ -1416,13 +1394,6 @@
   ],
   "layout 'prepare' not implemented (multi-face card)": [
    "multi-face"
-  ],
-  "metalcraft — equipment you control have equip {M} as long as you control N or more artifacts.": [
-   "cost-modifiers",
-   "static-conditional"
-  ],
-  "myriad.": [
-   "keywords-new"
   ],
   "no more than one creature can attack ~ each combat.": [
    "attack-restrictions",
@@ -1521,13 +1492,6 @@
   "this ability triggers only once each turn.": [
    "once-per-turn-trigger"
   ],
-  "this spell costs {M} less to cast for each creature card in your graveyard.": [
-   "cost-modifiers"
-  ],
-  "this spell costs {M} less to cast, where x is the total mana value of historic permanents you control.": [
-   "cost-modifiers",
-   "variable-amounts"
-  ],
   "those players put those cards onto the battlefield tapped, then shuffle.": [
    "search-library"
   ],
@@ -1558,29 +1522,12 @@
   "when you do, attach it to target creature you control.": [
    "trigger-attach"
   ],
-  "when you do, exile target creature defending player controls with power less than ~'s power until ~ leaves the battlefield.": [
-   "trigger-targets",
-   "variable-amounts",
-   "zone-return"
-  ],
-  "when ~ enters, destroy all artifacts and enchantments your opponents control.": [
-   "destroy-nonCreature",
-   "trigger-targets"
-  ],
   "when ~ enters, exile target creature or planeswalker an opponent controls until ~ leaves the battlefield.": [
    "trigger-targets",
    "zone-return"
   ],
   "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control.": [
    "choose-on-entry"
-  ],
-  "when ~ is put into a graveyard from the battlefield, exile equipped creature.": [
-   "zone-return"
-  ],
-  "whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice.": [
-   "sacrifice-players",
-   "trigger-targets",
-   "trigger-watcher-filters"
   ],
   "whenever an opponent casts a spell, you may put a +N/+N counter on ~.": [
    "may-and-if-you-do",
@@ -1614,16 +1561,6 @@
   "whenever equipped creature deals combat damage, roll a d12.": [
    "dice"
   ],
-  "whenever equipped creature dies, return that card to the battlefield under your control if it's a samurai card.": [
-   "effect-condition",
-   "trigger-targets",
-   "trigger-watcher-filters",
-   "zone-return"
-  ],
-  "whenever one or more creature cards leave your graveyard, put a +N/+N counter on ~.": [
-   "trigger-counters",
-   "trigger-events"
-  ],
   "whenever you cast a historic spell, create a treasure token.": [
    "token-in-trigger",
    "trigger-events"
@@ -1650,10 +1587,6 @@
   "whenever ~ attacks, add {M}.": [
    "mana-trigger"
   ],
-  "whenever ~ attacks, for each opponent, tap up to one target creature that player controls.": [
-   "tap-untap",
-   "trigger-targets"
-  ],
   "whenever ~ becomes tapped, you may pay {M}.": [
    "may-and-if-you-do",
    "trigger-events"
@@ -1675,9 +1608,6 @@
   "you and permanents you control gain hexproof until end of turn.": [
    "spell-continuous"
   ],
-  "you gain N life for each permanent destroyed this way.": [
-   "variable-amounts"
-  ],
   "you gain N life.": [
    "planeswalker"
   ],
@@ -1695,12 +1625,6 @@
   ],
   "you may look at the top card of your library any time.": [
    "library-top"
-  ],
-  "you may pay {M} rather than pay the equip cost of the first equip ability you activate during each of your turns.": [
-   "cost-modifiers"
-  ],
-  "you may pay {M} rather than pay the equip cost of the first equip ability you activate each turn.": [
-   "cost-modifiers"
   ],
   "you may pay {M} rather than pay the mana cost for samurai spells you cast, where x is that spell's mana value.": [
    "cost-modifiers",
@@ -1729,9 +1653,6 @@
   "{M}, {T}: exile the top card of your library.": [
    "activated-other-effects",
    "library-top"
-  ],
-  "{M}, {T}: proliferate.": [
-   "activated-other-effects"
   ],
   "{M}, {T}: put a storage counter on ~.": [
    "counters-targets"

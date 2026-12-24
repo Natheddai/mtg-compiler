@@ -308,7 +308,11 @@ def resolve_self_or_another(abilities: list[dict], types: list[str], subtypes: l
         trig = {k: v for k, v in trig.items() if k != SELF_OR_ANOTHER}
         matches_self = (is_noun and set(trig["source"]) <= {"of", "controller", "types", "subtypes", "supertypes"}
                         and set(trig["source"].get("supertypes", [])) <= set(supertypes))
-        if not matches_self and trig.get("on") in marker.get("events", []) and "orOn" not in trig:
+        # 0.3.58 (ruling 2009-05-01, Mycoid Shepherd): the card's own power, toughness, keywords or supertype never
+        # matter for "this creature or another X", and `dies` has no two-part source yet: refused (C4).
+        if trig.get("on") == "dies" and {"stats", "anyKeywords", "supertypes"} & set(trig["source"]):
+            phrases.append(f"this creature or another {value} (the card itself needs no filter; dies has no two-part source)")
+        elif not matches_self and trig.get("on") in marker.get("events", []) and "orOn" not in trig:
             out.append({**ab, "trigger": {**trig, "source": {"anyOf": [{"self": True}, marker["another"]]}}})
         elif is_noun:
             out.append({**ab, "trigger": trig})
@@ -415,10 +419,17 @@ def drop_unsatisfiable_planeswalker_conditions(abilities: list[dict], sentences:
     bad = [a for a in abilities if _has_pw_condition(a)]
     if not bad:
         return abilities
-    for s in sentences:
-        if _PW_CONDITION_SENTENCE.search(s):
-            if s not in residue:
-                residue.append(s)
-            missing.append({"construct": "planeswalker_condition", "oraclePhrase": s.strip(),
-                            "proposedNodeShape": {"note": "a condition on a planeswalker; the manifest has no Planeswalker card type"}})
+    # Every dropped ability leaves residue (C4). An "Activate only ..." sentence was already taken out of the ability by
+    # `patterns._bind_activation_restriction`, so the ability's own sentence, the one before it, is reported.
+    reported = []
+    for i, s in enumerate(sentences):
+        if s.startswith("Activate only") and "planeswalker" in s.lower() and i:
+            reported.append(sentences[i - 1])
+        elif _PW_CONDITION_SENTENCE.search(s):
+            reported.append(s)
+    for s in reported or ["an ability with a planeswalker condition"]:
+        if s not in residue:
+            residue.append(s)
+        missing.append({"construct": "planeswalker_condition", "oraclePhrase": s.strip(),
+                        "proposedNodeShape": {"note": "a condition on a planeswalker; the manifest has no Planeswalker card type"}})
     return [a for a in abilities if a not in bad]

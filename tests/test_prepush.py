@@ -40,20 +40,22 @@ class TestPrepush:
         proc, calls = _run(tmp_path)
         assert proc.returncode == 0, proc.stderr
         for step in ("tools/deck_report.py",
-                     "tools/blocker_triage.py", "tools/corpus_line.py", "tools/docs_lint.py", "-m pytest"):
+                     "tools/blocker_triage.py", "tools/corpus_line.py", "tools/text_check.py",
+                     "tools/docs_lint.py"):
             assert step in calls, step
-        assert "-m pytest CI=1" in calls  # a missing checker fails instead of skipping
+        assert "tools/corpus_line.py CI=1" in calls  # a missing checker fails instead of skipping
+        assert "-m pytest" not in calls  # builders test what they changed; CI runs everything
         assert "git push" not in calls
 
     def test_a_failed_regeneration_stops_everything_after_it(self, tmp_path):
         proc, calls = _run(tmp_path, fail_on="tools/blocker_triage.py")
         assert proc.returncode != 0
-        assert "-m pytest" not in calls
+        assert "tools/corpus_line.py" not in calls
 
     def test_uncommitted_or_stale_files_fail_the_run(self, tmp_path):
         proc, calls = _run(tmp_path, dirty=" M output/v06/deck-report.md")
         assert proc.returncode != 0
-        assert "-m pytest" not in calls
+        assert "tools/docs_lint.py" not in calls
 
     def test_no_dotnet_runtime_fails_before_any_step(self, tmp_path):
         proc, calls = _run(tmp_path, dotnet=False)

@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.56",
-  "dsl": "0.39",
+  "engine": "0.3.58",
+  "dsl": "0.41",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -70,9 +70,7 @@
     {
       "name": "Bruenor Battlehammer",
       "count": 1,
-      "status": "residue",
-      "blocker": "Each creature you control gets +2/+0 for each Equipment attached to it.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Cadric, Soul Kindler",
@@ -201,9 +199,7 @@
     {
       "name": "Excalibur, Sword of Eden",
       "count": 1,
-      "status": "residue",
-      "blocker": "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Fíli and Kíli, Joyous",
@@ -255,9 +251,7 @@
     {
       "name": "Hammers of Moradin",
       "count": 1,
-      "status": "residue",
-      "blocker": "Myriad.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Helm of the Host",
@@ -274,9 +268,7 @@
     {
       "name": "Kíli the Resourceful",
       "count": 1,
-      "status": "residue",
-      "blocker": "As long as you have an enduring story, you may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Koll, the Forgemaster",
@@ -330,9 +322,7 @@
     {
       "name": "Ori, Plate Stacker",
       "count": 1,
-      "status": "residue",
-      "blocker": "When ~ enters, destroy all artifacts and enchantments your opponents control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Path of Mettle // Metzali, Tower of Triumph",
@@ -919,6 +909,61 @@
               "amount": "{3}"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "bruenor_battlehammer",
+      "oracleId": "ea7de96f-db69-421d-a951-ffaeac140379",
+      "name": "Bruenor Battlehammer",
+      "manaCost": "{2}{R}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Warrior"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "power": 5,
+      "toughness": 3,
+      "text": "Each creature you control gets +2/+0 for each Equipment attached to it.\nYou may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "controller": "you",
+            "mode": "each",
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "attachedTo",
+            "of": {
+              "anySubtypes": [
+                "Equipment"
+              ]
+            },
+            "to": "affected",
+            "times": 2
+          },
+          "toughness": 0
+        },
+        {
+          "kind": "static",
+          "static": "freeFirstEquip",
+          "players": "you",
+          "duration": "whileSourceRemains"
         }
       ]
     },
@@ -1798,6 +1843,71 @@
       ]
     },
     {
+      "id": "excalibur_sword_of_eden",
+      "oracleId": "9fb6bd72-031b-40a1-83c5-8a1c82f84e12",
+      "name": "Excalibur, Sword of Eden",
+      "manaCost": "{12}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control. (Artifacts, legendaries, and Sagas are historic.)\nEquipped creature gets +10/+0 and has vigilance.\nEquip legendary creature {2}",
+      "costModifier": {
+        "direction": "reduce",
+        "amount": {
+          "totalManaValue": {
+            "of": "permanent",
+            "controller": "you",
+            "historic": true
+          }
+        }
+      },
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": 10,
+          "toughness": 0
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "keyword": "vigilance"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            }
+          ],
+          "target": {
+            "of": "permanent",
+            "supertypes": [
+              "Legendary"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "fili_and_kili_joyous",
       "oracleId": "392f6cd3-3895-42b3-8bb9-6b0c6a689a29",
       "name": "Fíli and Kíli, Joyous",
@@ -2323,6 +2433,57 @@
       }
     },
     {
+      "id": "hammers_of_moradin",
+      "oracleId": "97e260c9-3e78-402b-8d97-af4b515b278b",
+      "name": "Hammers of Moradin",
+      "manaCost": "{2}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Cleric"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)\nWhenever this creature attacks, for each opponent, tap up to one target creature that player controls.",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "myriad"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "tap",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "controller": "eachOpponent",
+                "quantity": {
+                  "kind": "upTo",
+                  "n": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "iron_hills_blacksmith",
       "oracleId": "9febdfa8-8af2-4aba-b2e6-cb2baad7e02b",
       "name": "Iron Hills Blacksmith",
@@ -2391,6 +2552,68 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "kili_the_resourceful",
+      "oracleId": "840de40b-590e-4bf0-8d16-22b0eff61202",
+      "name": "Kíli the Resourceful",
+      "manaCost": "{1}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Scout"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 1,
+      "toughness": 2,
+      "text": "Storied (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\nAs long as you have an enduring story, you may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.\nWhenever another Dwarf or Equipment you control enters, draw a card. This ability triggers only once each turn.",
+      "keywords": [
+        "storied"
+      ],
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "freeFirstEquip",
+          "players": "you",
+          "duration": "asLongAs",
+          "while": {
+            "condition": "enduringStory"
+          }
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "anySubtypes": [
+                "Dwarf",
+                "Equipment"
+              ],
+              "other": true
+            }
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "count": 1
+            }
+          ],
+          "limit": "oncePerTurn"
         }
       ]
     },
@@ -2826,6 +3049,63 @@
             {
               "cost": "mana",
               "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ori_plate_stacker",
+      "oracleId": "7fc9f7e3-5347-4ea1-9bec-9e04ed78d16a",
+      "name": "Ori, Plate Stacker",
+      "manaCost": "{5}{W}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Bard"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "When Ori enters, destroy all artifacts and enchantments your opponents control. You gain 1 life for each permanent destroyed this way.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "destroy",
+              "target": {
+                "of": "permanent",
+                "anyTypes": [
+                  "Artifact",
+                  "Enchantment"
+                ],
+                "controller": "opponent",
+                "mode": "each"
+              }
+            },
+            {
+              "node": "gainLife",
+              "amount": {
+                "kind": "destroyedThisWay"
+              },
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
             }
           ]
         }

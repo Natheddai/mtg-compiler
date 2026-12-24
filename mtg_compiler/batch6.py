@@ -550,11 +550,19 @@ def graveyard_card(np: str, man: dict) -> dict | None:
         m = re.fullmatch(r"(?P<noun>.+?) card", part)
         if not m:
             return None
+        if m.group("noun").lower() == "permanent":      # 110.4a: a permanent card is one of these types, never a spell
+            members.append({"anyOf": [{"types": [t]} for t in ("Artifact", "Creature", "Enchantment", "Land")
+                                      if t in man.get("cardTypes", [])]})
+            continue
+        if "permanent" in m.group("noun").lower():
+            return None
         sel = _np_selector(m.group("noun"), man)
         if sel is None or sel.get("controller") or sel.keys() - {"of", "types", "subtypes"}:
             return None
         members.append({k: v for k, v in sel.items() if k != "of"})
     base = {"of": "card", "mode": "target", "controller": "you", "zone": "graveyard"}
+    if any("anyOf" in m for m in members) and len(members) != 1:
+        return None
     if len(members) == 1:
         return {**base, **members[0]}
     return {**base, "anyOf": members}
@@ -662,6 +670,10 @@ def trigger_effects(body: str, ctx: dict, man: dict, dsl: str) -> list[dict] | R
     ctx = dict(ctx)
     from . import batch8, batch9
     from . import batch11, batch12
+    from . import batch13
+    new13 = batch13.trigger_effect(body, ctx, man, dsl)
+    if new13 is not None:
+        return new13
     looked = batch12.trigger_effect(body, ctx, man, dsl)
     if looked is not None:
         return looked

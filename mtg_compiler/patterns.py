@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, dice, events, grants, mana_timing, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -2024,6 +2024,9 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
     joined = batch6.read_joined(s, dsl)
     if joined is not None:                                 # P102-P104: a text only `batch6.join` makes (DSL 0.35)
         return joined
+    early = batch13.read_joined(s, events._manifest(), dsl)   # P137-P145 (DSL 0.40, 0.41)
+    if early is not None:
+        return early
     early = batch12.read_joined(s, events._manifest(), dsl)   # P130: a text `batch12.join` makes (DSL 0.39)
     if early is not None:
         return early
@@ -2475,6 +2478,23 @@ def _manifest_for_conditions() -> dict:
     return events._manifest()
 
 
+def _refuse_shared_target(spell: dict | None, sentences: list[str], residue: list[str],
+                          missing: list[dict]) -> tuple[dict | None, list[str]]:
+    """C9a (CR 601.2c; Agony Warp ruling 2017-03-14): each "target" in a spell picks its own. The engine asks once for a
+    spell, so one that says "target <noun>" twice is refused, never compiled with one shared target (C4)."""
+    if spell is None:
+        return spell, residue
+    text = [s for s in sentences if ":" not in s]
+    nouns = [n.lower() for s in text for n in re.findall(r"\btarget ([a-z]+)", s, re.IGNORECASE) if n.lower() != "of"]
+    if len(nouns) == len(set(nouns)):
+        return spell, residue
+    bad = [s for s in text if re.search(r"\btarget [a-z]", s, re.IGNORECASE)]
+    for s in bad:
+        missing.append({"construct": "shared_target", "oraclePhrase": s.strip(),
+                        "proposedNodeShape": {"note": "a spell with two \"target\"s of one noun needs two choices"}})
+    return None, residue + [s for s in bad if s not in residue]
+
+
 def parse_text(
     oracle_text: str,
     dsl: str = "0.1",
@@ -2496,6 +2516,7 @@ def parse_text(
     marked = batch5.join(marked, dsl)                      # P099: Exile target creature + its controller gains life (0.30)
     marked = batch6.join(marked, dsl)                      # P102-P104: spell bodies, activations and triggers read whole (0.35)
     marked = batch12.join(marked, events._manifest(), dsl)   # P130/P131: a look and its continuation sentences (0.39)
+    marked = batch13.join(marked, events._manifest(), dsl)   # P144/P145: a trigger and its second sentence (0.40)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)
@@ -2508,7 +2529,8 @@ def parse_text(
     keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound], dsl)
     # A protection line P066/P067 read at this stamp is not a missing keyword (0.25, engine 0.3.36).
     kw_missing = [k for k in kw_missing if not grants.reads(k.get("oraclePhrase", ""), dsl)
-                  and not isinstance(batch12.spell(k.get("oraclePhrase", ""), events._manifest(), dsl), dict)]   # P135
+                  and not isinstance(batch12.spell(k.get("oraclePhrase", ""), events._manifest(), dsl), dict)   # P135
+                  and not (dsl_at_least(dsl, batch13.SINCE) and k.get("oraclePhrase", "").strip().rstrip(".") == "Myriad")]
     abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs, if_you_do, restrictions)
     # A sentence bound to an activated ability on its line is not parsed alone: no pattern joins it to
     # that ability, so it is residue (C4).
@@ -2543,6 +2565,7 @@ def parse_text(
         residue = sorted(residue, key=lambda r: order.get(r, len(order)))
     # Card batch 8: "<a spell already read>. Draw a card." as one effect list.
     spell, residue = batch8.append_spell_tail(spell, sentences, residue, dsl, lambda t: parse_sentences([t], dsl)[1])
+    spell, residue = _refuse_shared_target(spell, sentences, residue, missing)
     abilities = batch5.drop_unsatisfiable_planeswalker_conditions(abilities, sentences, residue, missing, _manifest_for_conditions())
     # Dedupe missing records (keyword extraction and sentence parsing can
     # flag the same sentence twice).

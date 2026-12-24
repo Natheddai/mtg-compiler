@@ -297,6 +297,7 @@ def judge_card(name: str, scry: dict | None, oracle: ManifestOracle, schema: dic
     if card is None:
         rec["residue"] = phrases
         return rec
+    rec["card"] = card   # read by `text_check.py`; dropped from the deck report
     doc = {"schemaVersion": dsl, "cards": [card]}
     schema_valid, verdicts = schema_first_verdicts(oracle, doc, schema)
     v = verdicts[0]
@@ -336,6 +337,7 @@ def build_report(decks_dir: Path, oracle_paths: list[Path], manifest: dict, sche
             if n in cards:
                 continue
             cards[n] = judge_card(n, by_name.get(n), oracle, schema, dsl, use_checker, manifest)
+            cards[n].pop("card", None)
     return {
         "engineVersion": ENGINE_VERSION,
         "dsl": dsl,

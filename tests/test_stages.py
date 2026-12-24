@@ -56,7 +56,7 @@ def test_schema_accepts_draw_spell():
 def test_schema_rejects_unknown_node():
     schema = _schema()
     file = {"schemaVersion": "0.1", "cards": [{
-        "id": "x", "oracleId": "x", "name": "X", "types": ["Sorcery"],
+        "id": "x", "oracleId": "x", "name": "Made-up Spy Spell", "types": ["Sorcery"],
         "spell": {"targets": "none",
                   "effects": [{"node": "invented", "target": "you"}]}}]}
     assert validate_against_schema(file, schema) != []
@@ -69,7 +69,7 @@ def _schema02():
 
 def _wrath_card():
     return {
-        "id": "wrath", "oracleId": "w", "name": "Wrath of God",
+        "id": "wrath", "oracleId": "w", "name": "Made-up Wrath",
         "types": ["Sorcery"],
         "spell": {"targets": "none",
                   "effects": [{"node": "destroyAll", "target": "eachCreature"}]}}

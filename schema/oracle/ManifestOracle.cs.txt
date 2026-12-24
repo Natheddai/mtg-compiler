@@ -248,10 +248,15 @@ public sealed class ManifestOracle
         foreach (var k in M.GetProperty("unsupportedCardKeys").EnumerateArray()) if (Prop(c, k.GetString()!, out _)) Bad("Unimplemented");
         ManaCostSymbols(c);
         // 0.3.21: the card's self cost modifier (manifest `v06.selfCostModifier`), from its `since`.
+        if (V.TryGetProperty("alternativeCost", out var alts) && InVersion(alts) && Prop(c, "alternativeCost", out var alt))
+        { // E9a (manifest alternativeCost)
+            if (alt.ValueKind != JsonValueKind.Object) Bad("Structure");
+            else if (alt.EnumerateObject().Count() != 2 || Str(alt, "mana") != Str(alts, "mana") || !Prop(alt, "if", out var aif) || E9aO(aif) != E9aO(alts.GetProperty("if"))) Bad("Unimplemented");
+        }
         if (V.TryGetProperty("selfCostModifier", out var scs) && InVersion(scs) && Prop(c, "costModifier", out var scm))
         {
             if (scm.ValueKind != JsonValueKind.Object) Bad("Structure");
-            else { Fields(scm, scs.GetProperty("fields"), "costModifier", null, scm, null); CostModifierRules(scm); }
+            else { Fields(scm, scs.GetProperty("fields"), "costModifier", null, scm, null); CostModifierRules(scm, true); }
         }
         // 0.3.22 (manifest `v06.printedColors.colorsSince`): the colour indicator `colors`: an array of strings (Structure), non-empty
         // and no colour twice (Parameter), each a colour (Vocabulary).
@@ -288,6 +293,7 @@ public sealed class ManifestOracle
         }
         if (Prop(c, "spell", out var sp)) { if (sp.ValueKind != JsonValueKind.Object) Bad("Structure"); else Body(sp, "spell"); }
         Adventure(c, types ?? new());
+        if (bad.Count == 0 && Flag(V.GetProperty("selector").GetProperty("chosen"), "needsChoice") && Unchosen(c)) Bad("Constraint"); // E9a (607.2d)
     }
 
     /// <summary>0.3.13 (CR 716): `v06.adventure`: the card field and the layout go together; the card is a nonland permanent
@@ -334,8 +340,12 @@ public sealed class ManifestOracle
         if (!Flag(spec, "supported")) { Bad("Unimplemented"); return; }
         if (Flag(spec, "passthrough")) { Prevention(a); EntryRules(a); return; }
         Body(a, kind);
+        if (depth == 0 && WrittenOutEquip(a)) Bad("Unimplemented"); // E9a (depth 1: the keyword's own expansion)
         if (kind == "activated") ZrActivated(a); // 0.3.49 (manifest v06.zoneReturns)
         if (kind == "triggered") Delayed(a);
+        if (kind == "triggered" && Prop(a, "limit", out _) && InVersionMinor("triggerLimit") && V.GetProperty("triggerLimit") is var tl
+            && (depth > 0 && !Flag(tl, "granted") || !Prop(a, "trigger", out var tlt) || Str(tlt, "on") != Str(tl, "event") || Prop(tlt, "orOn", out _)
+                || !Prop(tlt, "source", out var tls) || Str(tls, "of") != Str(tl, "sourceOf"))) Bad("Unimplemented"); // E9a (603.2d)
         if (kind == "keyword") ProtectionFrom(a);
         if (kind == "keyword" && depth == 0) Expand(a);
     }
@@ -408,9 +418,12 @@ public sealed class ManifestOracle
             CostModifierRules(acm);
     }
 
+    /// <summary>E9a: a condition as text: its fields in name order, "k=v" joined by ",".</summary>
+    private static string E9aO(JsonElement e) => e.ValueKind == JsonValueKind.Object ? string.Join(",", e.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal).Select(p => p.Name + "=" + p.Value)) : "?";
+
     /// <summary>0.3.21 (manifest `v06.costModifier.reductionGenericOnly`): a reduction whose mana amount has a coloured or colorless
     /// symbol is Unimplemented. Only for a well-formed amount (the pattern `v06.manaPattern`).</summary>
-    private void CostModifierRules(JsonElement a)
+    private void CostModifierRules(JsonElement a, bool ofCard = false)
     {
         if (!V.TryGetProperty("costModifier", out var spec)) return;
         // 0.3.22 (manifest `countFields`, `countOf`): a counted amount is {mana, per} or {totalManaValue} (else Parameter); its
@@ -420,9 +433,16 @@ public sealed class ManifestOracle
             bool per = Prop(amt, "per", out var pe), tmv = Prop(amt, "totalManaValue", out var te);
             if (tmv && (per || Prop(amt, "mana", out _))) Bad("Parameter");
             var known = V.GetProperty("selector").GetProperty("fields");
-            foreach (var (on, sel) in new[] { (per, pe), (tmv, te) })
+            foreach (var (on, sel, isPer) in new[] { (per, pe, true), (tmv, te, false) })
             {
                 if (!on || sel.ValueKind != JsonValueKind.Object) continue;
+                if (Prop(spec, "graveyardCount", out var gc) && InVersion(gc))
+                { // E9a (manifest graveyardCount, historic)
+                    var hs = spec.GetProperty("historic"); var opt = gc.GetProperty("optional");
+                    if (Str(sel, "of") == Str(gc, "of") && isPer && ofCard && Str(sel, "zone") == Str(gc, "zone") && Str(sel, "controller") == Str(gc, "controller")
+                        && sel.EnumerateObject().All(p => p.Name is "of" or "zone" or "controller" || Has(opt, p.Name))) continue;
+                    if (Prop(sel, Str(hs, "field")!, out _) && (isPer || !Flag(sel, "historic"))) Bad("Unimplemented");
+                }
                 if (Str(sel, "of") != Str(spec, "countOf")) Bad("Unimplemented");
                 foreach (var p in sel.EnumerateObject()) if (!Has(cf, p.Name) && known.TryGetProperty(p.Name, out _)) Bad("Unimplemented");
             }
@@ -480,6 +500,11 @@ public sealed class ManifestOracle
         // E8a row 2 (manifest v06.ruleStaticWhile): these nodes' `while` is one of the listed conditions, from `since`.
         if (V.TryGetProperty("ruleStaticWhile", out var rsw) && Has(rsw.GetProperty("nodes"), node) && Prop(a, "while", out var rsc)
             && !(InVersion(rsw) && Str(rsc, "condition") is string rcc && Has(rsw.GetProperty("conditions"), rcc))) Bad("Unimplemented");
+        if (V.TryGetProperty("equipStatics", out var eqs) && InVersion(eqs) && Prop(eqs.GetProperty("whiles"), node, out var eqw))
+        { // E9a (manifest equipStatics)
+            string w = Prop(a, "while", out var wv) ? E9aO(wv) : "";
+            if (Str(a, "players") != Str(eqs, "players") || !Has(eqw, w) || Str(a, "duration") != eqs.GetProperty("durations")[w == "" ? 0 : 1].GetString() || Prop(a, "zone", out _) || Prop(a, "affected", out _)) Bad("Unimplemented");
+        }
         // E8a row 7 (manifest v06.ruleStaticPlayers): the players of a rule static, its durations, the common fields it does not take.
         if (V.TryGetProperty("ruleStaticPlayers", out var rsp) && InVersion(rsp))
         {
@@ -513,6 +538,7 @@ public sealed class ManifestOracle
     {
         var k = Str(kw, "keyword");
         if (k == null || !V.GetProperty("keywordExpansions").TryGetProperty(k, out var t)) return;
+        if (V.TryGetProperty("grantedKeywordAbility", out var gkp) && Prop(gkp, "printedSince", out var psi) && Prop(psi, k, out var psk) && int.Parse(psk.GetString()!.Split('.')[1]) <= minor) return; // E9b: a printed myriad
         // 0.3.26: a keyword value from a later MINOR (abilityKinds.keyword.fields.keyword.valuesSince) is not expanded in an older file.
         if (Prop(V.GetProperty("abilityKinds").GetProperty("keyword").GetProperty("fields").GetProperty("keyword"), "valuesSince", out var kvs)
             && Prop(kvs, k, out var kv) && int.Parse(kv.GetString()!.Split('.')[1]) > minor) return;
@@ -643,9 +669,22 @@ public sealed class ManifestOracle
                         && som.EnumerateArray().Count(m => m.ValueKind == JsonValueKind.Object && m.EnumerateObject().Count() == 1 && Flag(m, "self")) == 1
                         && som.EnumerateArray().Any(m => m.ValueKind == JsonValueKind.Object && Str(m, "of") == "permanent" && Flag(m, "other") && m.EnumerateObject().All(x => Has(soa.GetProperty("fields"), x.Name))))
                     { Selector(som.EnumerateArray().First(m => Flag(m, "other")), pos, out _); break; }
+                    if (pos == "triggerSource" && V.TryGetProperty("leavesGraveyard", out var lg) && InVersion(lg) && Str(owner, "on") == Str(lg, "event"))
+                    { // E9a (manifest leavesGraveyard): judged whole, the zone taken out before the fields are checked
+                        if (v.ValueKind != JsonValueKind.Object || Str(v, "of") != Str(lg, "of") || Str(v, "zone") != Str(lg, "zone") || Str(v, "controller") != Str(lg, "controller")
+                            || !v.EnumerateObject().All(x => x.Name is "of" or "zone" or "controller" || Has(lg.GetProperty("optional"), x.Name))
+                            || !Flag(owner!, "oneOrMore") || Prop(owner, "orOn", out _)) Bad("Unimplemented");
+                        else Selector(JsonSerializer.SerializeToElement(v.EnumerateObject().Where(x => x.Name != "zone").ToDictionary(x => x.Name, x => x.Value)), pos, out _);
+                        break;
+                    }
                     if (pos == "triggerSource" && ZrOn(out var zrs) && ZrSelfOrCommander(v, zrs)) break;
                     if (pos == "target" && kind != null && Str(owner, "node") == "moveZone" && ZrOn(out var zrt) && ZrTargetKind(v, kind, owner, zrt) is string zk)
                     { lastWord = zk == "word" ? ZrWord(v, zrt) : null; break; }
+                    if (pos == "target" && kind != null && V.TryGetProperty("perOpponentTarget", out var pot) && InVersion(pot) && Has(pot.GetProperty("kinds"), kind)
+                        && Str(owner, "node") == Str(pot, "node") && Canon(v) == Canon(pot.GetProperty("target"))) { lastWord = null; break; } // E9b
+                    // E9b (manifest playerSacrifice): exactly that target object, whole
+                    if (pos == "target" && kind != null && V.TryGetProperty("playerSacrifice", out var pls) && InVersion(pls) && Has(pls.GetProperty("kinds"), kind)
+                        && Str(owner, "node") == Str(pls, "node") && Canon(v) == Canon(pls.GetProperty("target"))) { lastWord = null; break; }
                     var w = Selector(v, pos, out bool ok);
                     // 0.3.21: a selector slot whose `implemented` list is empty is defined but not implemented (cost modifier amounts, part 2).
                     if (ok && spec.TryGetProperty("implemented", out var simp) && simp.ValueKind == JsonValueKind.Array && simp.GetArrayLength() == 0) { Bad("Unimplemented"); break; }
@@ -655,6 +694,9 @@ public sealed class ManifestOracle
                         && wof.GetString() == wsrc.GetProperty("of").GetString()
                         && v.EnumerateObject().All(x => Has(wsrc.GetProperty("fields"), x.Name)
                             || (Prop(wsrc, "fieldsSince", out var wfs) && Prop(wfs, x.Name, out var wfv) && int.Parse(wfv.GetString()!.Split('.')[1]) <= minor)); // 0.3.37
+                    // manifest v06.amountSource (0.3.42; read here since E9b): dealsDamage's "a source [you / an opponent] control(s)"
+                    watcher |= pos == "triggerSource" && V.TryGetProperty("amountSource", out var ams) && InVersion(ams) && Str(owner, "on") == Str(ams, "event") && Prop(owner, "amountAtLeast", out _)
+                        && Str(v, "of") == Str(ams, "of") && v.EnumerateObject().All(x => Has(ams.GetProperty("fields"), x.Name));
                     // 0.3.37 (manifest v06.castSource): castSpell's source, a selector over the spell (of, fields, since).
                     watcher |= pos == "triggerSource" && V.TryGetProperty("castSource", out var csr) && int.Parse(csr.GetProperty("since").GetString()!.Split('.')[1]) <= minor
                         && Str(v, "of") == Str(csr, "of") && v.EnumerateObject().All(x => Has(csr.GetProperty("fields"), x.Name));
@@ -669,6 +711,7 @@ public sealed class ManifestOracle
                         && TriggerTargetShape(v, tt) && AlsoSlot(owner, name, tt);
                     if (ok && E7aTarget(v, owner, name, pos, kind, w)) break; // 0.3.53 (triggerListTarget, attachTriggerObject, qualifiedTarget, activatedGroups)
                     if (ok && alsoTarget) break;
+                    if (ok && pos == "target" && kind != null && owner is JsonElement dgo && DestroyGroupO(v, Str(dgo, "node"), kind)) { lastWord = "group"; break; } // E9b
                     // Batch 7b (manifest v06.removeKeywordGroup): "[group] lose [keywords]".
                     if (ok && pos == "target" && kind != null && owner is JsonElement rko && Str(rko, "node") == "removeKeyword" && V.GetProperty("removeKeywordGroup") is var rkg
                         && Since(rkg.GetProperty("since")) && Has(rkg.GetProperty("kinds"), kind) && Str(v, "of") == "permanent" && Str(v, "mode") == "each"
@@ -726,13 +769,16 @@ public sealed class ManifestOracle
                 if (v.ValueKind != JsonValueKind.Object) { Bad("Structure"); break; }
                 // 0.3.42 (manifest v06.grantedKeywordAbility): from `since`, a keyword ability in `keywords` (its expansion is granted).
                 bool gkw = Str(v, "kind") == "keyword" && V.TryGetProperty("grantedKeywordAbility", out var gka) && InVersion(gka)
-                           && gka.TryGetProperty("keywords", out var gkl) && gkl.EnumerateArray().Any(x => x.GetString() == Str(v, "keyword"));
+                           && gka.TryGetProperty("keywords", out var gkl) && gkl.EnumerateArray().Any(x => x.GetString() == Str(v, "keyword"))
+                           && (!gka.TryGetProperty("keywordsSince", out var gks) || !gks.TryGetProperty(Str(v, "keyword")!, out var gksv) || int.Parse(gksv.GetString()!.Split('.')[1]) <= minor);
+                if (gkw && Str(v, "keyword") == "equip" && !(Prop(owner, "affected", out var gaf) && Prop(gaf, "subtypes", out var gst) && gst.ValueKind == JsonValueKind.Array
+                    && gst.EnumerateArray().Any(x => x.ValueKind == JsonValueKind.String && x.GetString() == V.GetProperty("grantedKeywordAbility").GetProperty("equipNeedsAffectedSubtype").GetString()))) { Bad("Unimplemented"); break; } // E9a
                 if (!gkw && Str(v, "kind") is not ("activated" or "triggered")) { Bad("Unimplemented"); break; }
                 // 0.3.42 (manifest v06.grantedManaAbility): a granted activated ability whose every effect adds mana (605.1a) from `since`.
                 if (Str(v, "kind") == "activated" && Prop(v, "effects", out var gme) && gme.ValueKind == JsonValueKind.Array && gme.GetArrayLength() > 0
                     && gme.EnumerateArray().All(x => Str(x, "node") == "addMana")
                     && !(V.TryGetProperty("grantedManaAbility", out var gma) && InVersion(gma))) { Bad("Unimplemented"); break; }
-                { var keep = lastWord; Ability(v, 1); lastWord = keep; }
+                { var keep = lastWord; Ability(v, 1); if (WrittenOutEquip(v)) Bad("Unimplemented"); lastWord = keep; }
                 break;
             default: Bad("Structure"); break;
         }
@@ -1009,6 +1055,11 @@ public sealed class ManifestOracle
         var ak = V.GetProperty("abilityKinds").GetProperty(kind);
         int count = v.GetArrayLength();
         if (count == 0) { Bad("Structure"); return; }
+        if (V.TryGetProperty("counterThenExile", out var cte) && InVersion(cte) && Has(cte.GetProperty("kinds"), kind) && Canon(v) == Canon(cte.GetProperty("effects")))
+        { // E9b (manifest counterThenExile): whole, of exactly that trigger
+            if (!Prop(owner, "trigger", out var ctt) || Canon(ctt) != Canon(cte.GetProperty("trigger"))) Bad("Unimplemented");
+            return;
+        }
         if (AttachThenReflexive(v, kind)) return; // 0.3.42 (manifest v06.attachThenReflexive): Thorin's pair is checked whole
         // 0.3.46 (manifest v06.effectLists): a spell's or triggered ability's list, each effect a listed node.word (checked per effect
         // below, with the spell targets its word needs); the count rules give way to the list's.
@@ -1198,6 +1249,29 @@ public sealed class ManifestOracle
         foreach (var e in list.EnumerateArray())
             if (Aimed(e) || Unbound(e) && !(Str(e, "node") == Str(lt, "node") && Has(lt.GetProperty("entryChoiceKinds"), kind)) || (e.ValueKind == JsonValueKind.Object && Str(e, "node") == Str(rc, "node") && Str(e, Str(rc, "field")!) is string c && !seen.Add(c))) { Bad("Unimplemented"); return; }
     }
+    /// <summary>E9a (manifest writtenOutEquip, 702.6a).</summary>
+    private bool WrittenOutEquip(JsonElement a)
+    {
+        if (Str(a, "kind") != "activated" || !InVersionMinor("writtenOutEquip")) return false;
+        var w = V.GetProperty("writtenOutEquip");
+        if (Str(a, "timing") != Str(w, "timing") || !Prop(a, "effects", out var es) || es.ValueKind != JsonValueKind.Array || es.GetArrayLength() != 1 || Str(es[0], "node") != Str(w, "node")) return false;
+        string self = Str(w, "attachment")!; var ts = w.GetProperty("to");
+        if (!Prop(es[0], "attachment", out var at) || !Flag(at, self)) return false;
+        return Prop(es[0], "to", out var to) && new[] { "mode", "of", "controller" }.All(k => Str(to, k) == Str(ts, k)) && Prop(to, "types", out var ty) && Has(ty, Str(ts, "type")!) && ty.GetArrayLength() == 1;
+    }
+    /// <summary>E9a (manifest selector.chosen.needsChoice): some {"chosen": kind} has no earlier `choose` in its list and no entry choice on its card.</summary>
+    private static bool Unchosen(JsonElement card)
+    {
+        var entry = Prop(card, "abilities", out var abs) && abs.ValueKind == JsonValueKind.Array
+            ? abs.EnumerateArray().Where(a => Str(a, "kind") == "replacement" && Prop(a, "instead", out var i) && Str(i, "node") == "choose").Select(a => Str(a.GetProperty("instead"), "choose")!).ToArray() : Array.Empty<string>();
+        bool Loose(JsonElement x, IEnumerable<string> known) => x.ValueKind switch
+        {
+            JsonValueKind.Array => x.EnumerateArray().Select((e, n) => Loose(e, known.Concat(x.EnumerateArray().Take(n).Where(y => Str(y, "node") == "choose").Select(y => Str(y, "choice")!)))).Any(b => b),
+            JsonValueKind.Object => Str(x, "chosen") is string k ? !known.Contains(k) : x.EnumerateObject().Any(p => p.Name == "abilities" ? Unchosen(x) : Loose(p.Value, known)),
+            _ => false,
+        };
+        return card.EnumerateObject().Any(p => Loose(p.Value, entry));
+    }
     private bool InVersionMinor(string key) => V.TryGetProperty(key, out var k) && InVersion(k);
     /// <summary>manifest triggerListTarget: the selector (a word's own, too) of a triggered effect's chosen target: mode as given, `of` any of
     /// damageOf, only `fields`; null = none.</summary>
@@ -1274,6 +1348,7 @@ public sealed class ManifestOracle
     /// <summary>A list effect's word: a spell's group (manifest spellGroups) is its `word`; a string is itself; a selector, its target word.</summary>
     private string? ListWordO(string node, JsonElement t, string kind)
     {
+        if (DestroyGroupO(t, node, kind)) return "group"; // E9b
         if (kind == "spell" && SpellGroup(t, node)) return V.GetProperty("spellGroups").GetProperty("word").GetString();
         if (t.ValueKind == JsonValueKind.String) return t.GetString();
         if (t.ValueKind != JsonValueKind.Object) return null;
@@ -1281,6 +1356,10 @@ public sealed class ManifestOracle
         if (!(wordOf.TryGetValue("target", out var m) && m.TryGetValue(Canon(t), out var w))) return null;
         return V.TryGetProperty("targetWordsSince", out var tws) && Prop(tws, w, out var twv) && int.Parse(twv.GetString()!.Split('.')[1]) > minor ? null : w;
     }
+    /// <summary>E9b (manifest destroyGroup): a triggered `destroy` of a group: of, mode as given; only `fields`.</summary>
+    private bool DestroyGroupO(JsonElement t, string? node, string? kind)
+        => node == "destroy" && kind != null && V.TryGetProperty("destroyGroup", out var g) && InVersion(g) && Has(g.GetProperty("kinds"), kind)
+            && t.ValueKind == JsonValueKind.Object && Str(t, "of") == "permanent" && Str(t, "mode") == "each" && t.EnumerateObject().All(x => Has(g.GetProperty("fields"), x.Name));
     /// <summary>manifest spellGroups: a spell's node in `nodes` on a group (of, mode as given; only `fields`), from `since`.</summary>
     private bool SpellGroup(JsonElement t, string? node)
         => V.TryGetProperty("spellGroups", out var g) && InVersion(g) && node != null && Has(g.GetProperty("nodes"), node)
@@ -1349,6 +1428,16 @@ public sealed class ManifestOracle
     /// table's row it is in.</summary>
     private void DiceResultAmountsO(JsonElement effects, bool inRow)
     {
+        if (V.TryGetProperty("destroyGroup", out var dg) && InVersion(dg))
+        { // E9b: that amount kind needs an earlier destroy of a group in the same effects
+            bool did = false;
+            foreach (var e in effects.EnumerateArray())
+            {
+                if (e.ValueKind != JsonValueKind.Object) continue;
+                if (!did && e.EnumerateObject().Any(p => p.Value.ValueKind == JsonValueKind.Object && Str(p.Value, "kind") == Str(dg, "amount"))) Bad("Constraint");
+                if (Prop(e, "target", out var dt) && DestroyGroupO(dt, Str(e, "node"), "triggered")) did = true;
+            }
+        }
         if (!V.TryGetProperty("diceResults", out var dr) || !InVersion(dr)) return;
         string k = dr.GetProperty("amount").GetString()!;
         int maxDice = dr.GetProperty("maxDice").GetInt32();
@@ -1433,9 +1522,17 @@ public sealed class ManifestOracle
         if (kind == Str(sfg, "kind") && Canon(t) == Canon(sfg.GetProperty("target"))) return "self";
         if (kind == "spell" && ZrWord(t, zr) is string w && (w == ZrAfterWord(zr) || w == ZrMovedWord(zr))) return "word";
         if (Prop(zr, "diedCard", out var dc) && InVersion(dc) && kind == Str(dc, "kind") && Canon(t) == Canon(dc.GetProperty("target"))) return "diedCard"; // E8a row 4
+        if (Prop(zr, "diedCardToBattlefield", out var db) && InVersion(db) && kind == Str(db, "kind") && ZrDiedCardToBattlefield(t, db)) return "diedCardToBattlefield"; // E9b row 10
+        if (Prop(zr, "exileHost", out var eh) && InVersion(eh) && kind == Str(eh, "kind") && Canon(t) == Canon(eh.GetProperty("effect").GetProperty("target"))) return "exileHost"; // E9b row 11
         var eu = zr.GetProperty("exileUntil");
         if (kind == Str(eu, "kind") && Prop(effect, "until", out _) && ZrOfModeFields(t, eu.GetProperty("target"))) return "exileUntil";
         return null;
+    }
+    private static bool ZrDiedCardToBattlefield(JsonElement t, JsonElement db)
+    {
+        string also = Str(db, "targetAlso")!; var want = db.GetProperty("target");
+        return Prop(t, also, out var st) && st.ValueKind == JsonValueKind.Array && st.GetArrayLength() > 0 && st.EnumerateArray().All(x => x.ValueKind == JsonValueKind.String && x.GetString() != "")
+            && t.EnumerateObject().Count() == want.EnumerateObject().Count() + 1 && want.EnumerateObject().All(p => Prop(t, p.Name, out var v) && Canon(v) == Canon(p.Value));
     }
     /// <summary>A moveZone that is a zone return: true (implemented), false (a zone-return target with a fault: Unimplemented), null (not one).</summary>
     private bool? ZrShape(JsonElement e, string kind, bool isList, JsonElement owner, JsonElement list, JsonElement zr)
@@ -1459,6 +1556,18 @@ public sealed class ManifestOracle
             if (Str(owner, "zone") != Str(sfg, "zone") || dest == null || !Has(sfg.GetProperty("destinations"), dest)) return No();
             if (until != null || delay != null || under != null || flags) return No();
             return true;
+        }
+        if (w == "exileHost")
+        {
+            var eh = zr.GetProperty("exileHost");
+            return !isList && Prop(owner, "trigger", out var ht) && Canon(ht) == Canon(eh.GetProperty("trigger")) && Canon(e) == Canon(eh.GetProperty("effect")) || No();
+        }
+        if (w == "diedCardToBattlefield")
+        {
+            var db = zr.GetProperty("diedCardToBattlefield"); var like = zr.GetProperty("diedCard");
+            return !isList && Prop(owner, "trigger", out var tr) && Str(tr, "on") == Str(like, "event") && !Prop(tr, "orOn", out _) && !Prop(tr, "oneOrMore", out _)
+                && Prop(tr, "source", out var ts) && Str(ts, "of") == Str(like, "sourceOf") && dest == Str(db, "destination") && under == Str(db, "under")
+                && e.EnumerateObject().All(x => x.Name is "node" or "destination" or "target" or "under") || No();
         }
         if (w == "diedCard")
         {

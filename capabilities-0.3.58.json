@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.56",
-  "dsl": "0.39",
+  "engine": "0.3.58",
+  "dsl": "0.41",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -40,7 +40,9 @@
     "0.36",
     "0.37",
     "0.38",
-    "0.39"
+    "0.39",
+    "0.40",
+    "0.41"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -93,6 +95,7 @@
     "gainsLife",
     "isDealtDamage",
     "leavesBattlefield",
+    "leavesGraveyard",
     "rollsDice",
     "upkeep"
   ],
@@ -742,6 +745,7 @@
     ],
     "cardFields": [
       "abilities",
+      "alternativeCost",
       "colorIdentity",
       "entersTapped",
       "faces",
@@ -765,6 +769,7 @@
       "colors"
     ],
     "cardFieldsSince": {
+      "alternativeCost": "0.40",
       "adventure": "0.13",
       "costModifier": "0.16",
       "colors": "0.17"
@@ -1509,8 +1514,16 @@
     "grantedKeywordAbility": {
       "since": "0.28",
       "keywords": [
+        "equip",
         "myriad"
-      ]
+      ],
+      "keywordsSince": {
+        "equip": "0.40"
+      },
+      "equipNeedsAffectedSubtype": "Equipment",
+      "printedSince": {
+        "myriad": "0.41"
+      }
     },
     "grantAffected": {
       "since": "0.28",
@@ -1619,6 +1632,62 @@
       "conditions": [
         "enduringStory"
       ]
+    },
+    "leavesGraveyard": {
+      "since": "0.40",
+      "event": "leavesGraveyard",
+      "of": "card",
+      "zone": "graveyard",
+      "controller": "you",
+      "optional": [
+        "types"
+      ],
+      "oneOrMore": true,
+      "orOn": false
+    },
+    "triggerLimit": {
+      "since": "0.40",
+      "event": "entersBattlefield",
+      "sourceOf": "permanent",
+      "orOn": false,
+      "granted": false
+    },
+    "writtenOutEquip": {
+      "since": "0.40",
+      "timing": "sorcery",
+      "node": "attach",
+      "attachment": "self",
+      "to": {
+        "mode": "target",
+        "of": "permanent",
+        "controller": "you",
+        "type": "Creature"
+      }
+    },
+    "equipStatics": {
+      "since": "0.40",
+      "players": "you",
+      "whiles": {
+        "equipAtInstantSpeed": [
+          "condition=turn,whose=you"
+        ],
+        "freeFirstEquip": [
+          "",
+          "condition=enduringStory",
+          "condition=turn,whose=you"
+        ]
+      },
+      "durations": [
+        "whileSourceRemains",
+        "asLongAs"
+      ]
+    },
+    "alternativeCost": {
+      "since": "0.40",
+      "mana": "{0}",
+      "if": {
+        "condition": "controlsCommander"
+      }
     },
     "playerAffected": {
       "since": "0.28",
@@ -1763,6 +1832,7 @@
       "countFields": [
         "attacking",
         "controller",
+        "historic",
         "notSubtypes",
         "notTypes",
         "of",
@@ -1773,10 +1843,25 @@
         "types"
       ],
       "countOf": "permanent",
+      "graveyardCount": {
+        "since": "0.40",
+        "at": "per",
+        "owner": "card",
+        "of": "card",
+        "zone": "graveyard",
+        "controller": "you",
+        "optional": [
+          "types"
+        ]
+      },
+      "historic": {
+        "since": "0.40",
+        "field": "historic",
+        "at": "totalManaValue",
+        "value": true
+      },
       "abilitySelfSince": "0.17",
-      "notExpressible": [
-        "historic (700.6): artifact or Legendary or Saga, an any-of across a type, a supertype and a subtype (Excalibur)"
-      ]
+      "notExpressible": []
     },
     "printedColors": {
       "from": [
@@ -2643,6 +2728,16 @@
           ],
           "sub": null
         },
+        "historic": {
+          "type": "bool",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "effectCount"
+          ],
+          "sub": null,
+          "since": "0.40"
+        },
         "keywords": {
           "type": "enumlist",
           "values": [
@@ -3226,7 +3321,8 @@
           "effectCount": "0.39",
           "looked": "0.39"
         },
-        "triggerSourceOf": "spell"
+        "triggerSourceOf": "spell",
+        "needsChoice": true
       },
       "nestedPositions": [
         "anyOfMember",
@@ -3378,6 +3474,7 @@
           "countFields": [
             "attacking",
             "controller",
+            "historic",
             "notSubtypes",
             "notTypes",
             "of",
@@ -3518,6 +3615,7 @@
           "countFields": [
             "attacking",
             "controller",
+            "historic",
             "notSubtypes",
             "notTypes",
             "of",
@@ -3561,6 +3659,7 @@
           "countFields": [
             "attacking",
             "controller",
+            "historic",
             "notSubtypes",
             "notTypes",
             "of",
@@ -3625,6 +3724,18 @@
             "effect"
           ]
         },
+        "destroyedThisWay": {
+          "evaluatedAt": "resolve",
+          "positions": [
+            "effect"
+          ],
+          "supported": false,
+          "since": "0.41",
+          "supportedSince": "0.41",
+          "implementedPositions": [
+            "effect"
+          ]
+        },
         "diceResult": {
           "evaluatedAt": "roll",
           "positions": [
@@ -3669,6 +3780,7 @@
           "countFields": [
             "attacking",
             "controller",
+            "historic",
             "notSubtypes",
             "notTypes",
             "of",
@@ -3859,7 +3971,8 @@
           },
           "atLeastSince": {
             "interveningIf": "0.26",
-            "activateIf": "0.27"
+            "activateIf": "0.27",
+            "while": "0.40"
           }
         },
         "controlsCommander": {
@@ -4196,7 +4309,10 @@
               "oncePerTurn"
             ],
             "implemented": [],
-            "nonEmpty": false
+            "nonEmpty": false,
+            "implementedSince": {
+              "oncePerTurn": "0.40"
+            }
           },
           "trigger": {
             "type": "object",
@@ -4222,6 +4338,7 @@
                   "gainsLife",
                   "isDealtDamage",
                   "leavesBattlefield",
+                  "leavesGraveyard",
                   "rollsDice",
                   "upkeep"
                 ],
@@ -4235,7 +4352,8 @@
                   "becomesTapped": "0.26",
                   "becomesTarget": "0.26",
                   "castSpell": "0.26",
-                  "gainsLife": "0.39"
+                  "gainsLife": "0.39",
+                  "leavesGraveyard": "0.40"
                 }
               },
               "orOn": {
@@ -4547,6 +4665,7 @@
           }
         },
         "effects": [
+          "proliferate",
           "createToken",
           "moveZone",
           "addCounters",
@@ -4588,7 +4707,8 @@
           "rollDice",
           "tap",
           "search",
-          "removeKeyword"
+          "removeKeyword",
+          "proliferate"
         ],
         "maxEffects": 2,
         "implementedEffects": 1,
@@ -4615,6 +4735,7 @@
         "implementedEffectsMax": 2,
         "maxTargetedEffects": 1,
         "effectsSince": {
+          "proliferate": "0.41",
           "createToken": "0.36",
           "removeKeyword": "0.37",
           "destroy": "0.27",
@@ -4809,7 +4930,9 @@
               "changeColors",
               "changeTypes",
               "definePT",
+              "equipAtInstantSpeed",
               "extraTrigger",
+              "freeFirstEquip",
               "grantAbility",
               "grantKeyword",
               "modifyPT",
@@ -4834,7 +4957,9 @@
               "cantCast",
               "noMaximumHandSize",
               "castAsThoughFlash",
-              "extraTrigger"
+              "extraTrigger",
+              "freeFirstEquip",
+              "equipAtInstantSpeed"
             ],
             "nonEmpty": false,
             "valuesSince": {
@@ -4843,7 +4968,9 @@
               "cantCast": "0.28",
               "noMaximumHandSize": "0.28",
               "castAsThoughFlash": "0.38",
-              "extraTrigger": "0.38"
+              "extraTrigger": "0.38",
+              "freeFirstEquip": "0.40",
+              "equipAtInstantSpeed": "0.40"
             }
           },
           "players": {
@@ -7545,6 +7672,82 @@
         },
         "since": "0.34"
       },
+      "proliferate": {
+        "slots": {
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          }
+        },
+        "since": "0.41"
+      },
       "additionalLand": {
         "slots": {
           "count": {
@@ -9602,6 +9805,24 @@
         ],
         "anyOf": false
       },
+      "freeFirstEquip": {
+        "allowed": [
+          "players"
+        ],
+        "required": [
+          "players"
+        ],
+        "anyOf": false
+      },
+      "equipAtInstantSpeed": {
+        "allowed": [
+          "players"
+        ],
+        "required": [
+          "players"
+        ],
+        "anyOf": false
+      },
       "extraTrigger": {
         "allowed": [],
         "required": [],
@@ -10525,6 +10746,7 @@
               "firstMainPhase",
               "gainsLife",
               "isDealtDamage",
+              "leavesGraveyard",
               "rollsDice",
               "upkeep"
             ]
@@ -10563,6 +10785,58 @@
             "path": "kind",
             "op": "ne",
             "value": "triggered"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "playerSacrificeNeedsDamageFrom",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "effects[*].target.controller",
+            "op": "eq",
+            "value": "triggerPlayer"
+          }
+        ],
+        "then": [
+          {
+            "path": "trigger.amountAtLeast",
+            "op": "present"
+          }
+        ]
+      },
+      {
+        "id": "perOpponentTargetNotOptional",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "effects[*].target.controller",
+            "op": "eq",
+            "value": "eachOpponent"
+          },
+          {
+            "path": "effects[*].optional",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "playerSacrificeNotOptional",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "effects[*].target.controller",
+            "op": "eq",
+            "value": "triggerPlayer"
+          },
+          {
+            "path": "effects[*].optional",
+            "op": "present"
           }
         ],
         "then": []
@@ -10674,6 +10948,11 @@
             "path": "trigger.oneOrMore",
             "op": "eq",
             "value": true
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "leavesGraveyard"
           }
         ],
         "then": [
@@ -10683,6 +10962,43 @@
             "value": "permanent"
           }
         ]
+      },
+      {
+        "id": "leavesGraveyardNeedsSource",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "trigger.on",
+            "op": "eq",
+            "value": "leavesGraveyard"
+          }
+        ],
+        "then": [
+          {
+            "path": "trigger.source.of",
+            "op": "eq",
+            "value": "card"
+          }
+        ]
+      },
+      {
+        "id": "leavesGraveyardHasNoTriggerObject",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.on",
+            "op": "eq",
+            "value": "leavesGraveyard"
+          },
+          {
+            "path": "effects[*].target.ref",
+            "op": "eq",
+            "value": "triggerObject"
+          }
+        ],
+        "then": []
       },
       {
         "id": "asLongAsNeedsWhile",
@@ -11300,7 +11616,8 @@
         "dies",
         "entersBattlefield",
         "isDealtDamage",
-        "leavesBattlefield"
+        "leavesBattlefield",
+        "leavesGraveyard"
       ],
       "of": "permanent",
       "fields": [
@@ -11435,6 +11752,110 @@
       "kinds": [
         "triggered"
       ]
+    },
+    "destroyGroup": {
+      "since": "0.41",
+      "fields": [
+        "anyTypes",
+        "controller",
+        "mode",
+        "of",
+        "other",
+        "subtypes",
+        "token",
+        "types"
+      ],
+      "kinds": [
+        "triggered"
+      ],
+      "amount": "destroyedThisWay"
+    },
+    "perOpponentTarget": {
+      "since": "0.41",
+      "node": "tap",
+      "kinds": [
+        "triggered"
+      ],
+      "target": {
+        "mode": "target",
+        "of": "permanent",
+        "types": [
+          "Creature"
+        ],
+        "controller": "eachOpponent",
+        "quantity": {
+          "kind": "upTo",
+          "n": 1
+        }
+      }
+    },
+    "counterThenExile": {
+      "since": "0.41",
+      "kinds": [
+        "triggered"
+      ],
+      "trigger": {
+        "on": "attacks",
+        "source": {
+          "self": true
+        }
+      },
+      "effects": [
+        {
+          "node": "addCounters",
+          "kind": "p1p1",
+          "count": 1,
+          "target": {
+            "self": true
+          }
+        },
+        {
+          "node": "reflexive",
+          "when": {
+            "countersPut": true
+          },
+          "ability": {
+            "effects": [
+              {
+                "node": "moveZone",
+                "destination": "exile",
+                "until": "sourceLeaves",
+                "target": {
+                  "mode": "target",
+                  "of": "permanent",
+                  "types": [
+                    "Creature"
+                  ],
+                  "controller": "defendingPlayer",
+                  "stats": [
+                    {
+                      "stat": "power",
+                      "op": "\u003C",
+                      "value": {
+                        "kind": "statOf",
+                        "stat": "power",
+                        "of": "source"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "playerSacrifice": {
+      "since": "0.41",
+      "node": "sacrifice",
+      "kinds": [
+        "triggered"
+      ],
+      "target": {
+        "of": "permanent",
+        "mode": "chosen",
+        "controller": "triggerPlayer"
+      }
     },
     "removeKeywordGroup": {
       "since": "0.37",
@@ -11784,6 +12205,7 @@
           "grantKeyword.target",
           "pump.target",
           "tap.target",
+          "destroy.group",
           "choose.you",
           "createToken.you",
           "lookTop.you",
@@ -11821,6 +12243,7 @@
         "createToken.you": "0.32",
         "damage.target": "0.36",
         "damage.targetCreatureYouControl": "0.35",
+        "destroy.group": "0.41",
         "destroy.targetPermanent": "0.32",
         "discard.you": "0.32",
         "grantKeyword.group": "0.35",
@@ -12153,6 +12576,36 @@
         "destinations": [
           "hand"
         ]
+      },
+      "diedCardToBattlefield": {
+        "since": "0.41",
+        "kind": "triggered",
+        "node": "moveZone",
+        "target": {
+          "of": "card",
+          "ref": "triggerObject"
+        },
+        "targetAlso": "subtypes",
+        "destination": "battlefield",
+        "under": "you"
+      },
+      "exileHost": {
+        "since": "0.41",
+        "kind": "triggered",
+        "trigger": {
+          "on": "dies",
+          "source": {
+            "self": true
+          }
+        },
+        "effect": {
+          "node": "moveZone",
+          "destination": "exile",
+          "target": {
+            "of": "permanent",
+            "relation": "host"
+          }
+        }
       },
       "triggerSourceAnyOf": {
         "members": [

@@ -97,13 +97,20 @@ def test_a_false_flag_counts_as_absent():
 
 def _attach(attachment):
     return {"id": "a", "oracleId": "o-a", "name": "A", "types": ["Artifact"], "subtypes": ["Equipment"],
-            "abilities": [{"kind": "activated", "costs": [{"cost": "mana", "amount": "{2}"}], "timing": "sorcery",
+            "abilities": [{"kind": "activated", "costs": [{"cost": "mana", "amount": "{2}"}], "timing": "instant",
                            "effects": [{"node": "attach", "attachment": attachment,
                                         "to": sel("target", "targetCreatureYouControl")}]}]}
 
 
 def test_the_equip_attach_shape_is_supported():
     assert verdict(_attach(sel("attachment", "self"))) == (True, None)
+
+
+def test_an_equip_written_out_is_refused():
+    # Engine 0.3.57 (702.6a, manifest writtenOutEquip): from 0.40 equip is the keyword, never a plain activated ability.
+    card = _attach(sel("attachment", "self"))
+    card["abilities"][0]["timing"] = "sorcery"
+    assert verdict(card) == (False, "Unimplemented")
 
 
 def test_an_attachment_selector_with_no_shorthand_word_is_unimplemented():
@@ -197,7 +204,7 @@ def test_vocabulary_without_the_key_marks_nothing():
 # =================================================================== engine 0.3.6: plain Enchantment, T1 target by position
 
 def _card(types, subtypes=(), abilities=(), **extra):
-    c = {"id": "x", "oracleId": "o-x", "name": "X", "types": list(types), "abilities": list(abilities), **extra}
+    c = {"id": "x", "oracleId": "o-x", "name": "Made-up Card", "types": list(types), "abilities": list(abilities), **extra}
     if subtypes:
         c["subtypes"] = list(subtypes)
     return c
@@ -247,7 +254,7 @@ def test_the_new_card_constraints():
 
 def _attach_to(word):
     return {"id": "a", "oracleId": "o-a", "name": "A", "types": ["Artifact"], "subtypes": ["Equipment"],
-            "abilities": [{"kind": "activated", "costs": [{"cost": "mana", "amount": "{2}"}], "timing": "sorcery",
+            "abilities": [{"kind": "activated", "costs": [{"cost": "mana", "amount": "{2}"}], "timing": "instant",
                            "effects": [{"node": "attach", "attachment": sel("attachment", "self"),
                                         "to": sel("target", word)}]}]}
 

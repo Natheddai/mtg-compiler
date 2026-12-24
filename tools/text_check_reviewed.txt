@@ -1,0 +1,7 @@
+# name | reason | hash of the compiled card and its official text (`python tools/text_check.py --hashes`)
+Archon of Absolution | "or planeswalkers you control" dropped: the engine has no planeswalkers (compiler O-30) | 655a541cbcb7f1dd
+Baird, Steward of Argive | "or planeswalkers you control" dropped: the engine has no planeswalkers (compiler O-30) | b9dfe410e40efc9b
+Norn's Annex | "or planeswalkers you control" dropped: the engine has no planeswalkers (compiler O-30) | 49ed644aafd473db
+Beamtown Beatstick | "or battle" dropped: the engine has no battles | d2504033266ce65e
+Thorin, Company's Leader | "or battle" dropped: the engine has no battles | 8a0d56e546e6945b
+Loran, Disciple of History | "Loran or another legendary creature" as "a legendary creature you control": misses a nonlegendary copy (compiler O-31) | d7e8d1b4780954a9
