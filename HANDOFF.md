@@ -17,7 +17,7 @@ Decks (basics excluded): **Dain 69/79, Frodo 65/76, Slow Samurai 59/73, Vrondiss
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C10, branch `claude/project-thread-s9hzty`, PR open for review. New: `mtg_compiler/batch14.py` (P146-P159, listed shapes); `tools/play_cards.py` + `tools/card-play/` (every newly supported deck card needs a script in `scripts.json`, or CI fails).
+C10, branch `claude/project-thread-s9hzty`, PR open for review. New: `mtg_compiler/batch14.py` (P146-P159, listed shapes); `tools/play_cards.py` + `tools/card-play/` (every newly supported deck card needs a script in `scripts.json`, or CI fails). Review fixes to three scripts are in.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Sachi (grantAbility does not apply to its affected helper) and Seshiro the Anointed (DealsDamage watcher never placed) fail; Old Gnawbone and Steel Wrecking Ball fail; no card is checker-unsupported (`corpus-line.md`).

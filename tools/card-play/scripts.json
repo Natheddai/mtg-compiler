@@ -76,8 +76,8 @@
     "seats": [{"hand": ["font_r", "duergar_mine_captain", "bear"]}, {"hand": []}],
     "steps": [
     ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "duergar_mine_captain"], ["resolve"],
-    ["cast", 0, "bear"], ["resolve"], ["to", 1, "Main1"], ["to", 0, "Main1"],     ["offered", 0, "duergar_mine_captain", 0, false], ["attack", 0, ["duergar_mine_captain", "bear"], 1],
-    ["check", {"perm": "duergar_mine_captain", "tapped": true}], ["ability", 0, "font_r", 0], ["ability", 0, "duergar_mine_captain", 0],
+    ["cast", 0, "bear"], ["resolve"], ["to", 1, "Main1"], ["to", 0, "Main1"],     ["ability", 0, "font_r", 0], ["offered", 0, "duergar_mine_captain", 0, false], ["to", 1, "Main1"], ["to", 0, "Main1"], ["attack", 0, ["duergar_mine_captain", "bear"], 1],
+    ["check", {"perm": "duergar_mine_captain", "tapped": true}], ["ability", 0, "font_r", 0], ["offered", 0, "duergar_mine_captain", 0, true], ["ability", 0, "duergar_mine_captain", 0],
     ["resolve"], ["check", {"perm": "duergar_mine_captain", "power": 3, "toughness": 1, "tapped": false}],
     ["check", {"perm": "bear", "power": 3, "toughness": 2}], ["to", 0, "Main2"], ["check", {"seat": 1, "life": 34}]
     ]},
@@ -206,7 +206,7 @@
     ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "sword_of_hours"], ["resolve"],
     ["cast", 0, "ogre"], ["resolve"], ["ability", 0, "sword_of_hours", 0, [{"card": "ogre"}]], ["resolve"],
     ["to", 1, "Main1"], ["to", 0, "Main1"], ["attack", 0, ["ogre"], 1], ["to", 0, "Main2"], ["roll", 0, 1, 6],
-    ["check", {"rolled": 1, "perm": "ogre", "counters": 1}], ["check", {"seat": 1, "life": 34}]
+    ["check", {"rolled": 1, "perm": "ogre", "counters": 1}], ["check", {"seat": 1, "life": 34}], ["to", 1, "Main1"], ["to", 0, "Main1"], ["attack", 0, ["ogre"], 1], ["resolve"], ["check", {"perm": "ogre", "counters": 2}], ["to", 0, "Main2"], ["roll", 1, 8, 12], ["check", {"rolled": 2, "perm": "ogre", "counters": 4, "power": 9}]
     ]},
    {"name": "a 12 doubles even when the damage is 14",
     "seats": [{"hand": ["font_r", "sword_of_hours", "titan"]}, {"hand": []}],
@@ -244,7 +244,7 @@
     ["repeat", {"perm": "vexing_puzzlebox", "atLeast": ["charge", 100]}, [["ability", 0, "dice_cup", 0], ["resolve"]]],
     ["check", {"perm": "vexing_puzzlebox", "named": ["charge", "rolls"]}], ["ability", 0, "vexing_puzzlebox", 1],
     ["resolve"], ["check", {"asked": ["search seat=0"], "battlefield": ["relic_a", 1]}],
-    ["check", {"perm": "vexing_puzzlebox", "atLeast": ["charge", 0], "tapped": true}]
+    ["check", {"perm": "vexing_puzzlebox", "named": ["charge", "rolls-100"], "tapped": true}]
     ]}
   ],
   "Rakish Heir": [

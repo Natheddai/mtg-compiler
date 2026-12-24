@@ -354,9 +354,11 @@ sealed class Game(CardDatabase db, JsonElement script)
 
     private static void Expect(bool ok, string what) { if (!ok) throw new Exception(what); }
 
-    // A number, or "roll0" (that die), or "rolls" (their sum).
+    // A number, or "roll0" (that die), "rolls" (their sum) or "rolls-100" (the sum less a number).
     private int Num(JsonElement v) => v.ValueKind == JsonValueKind.Number ? v.GetInt32()
-        : v.GetString() == "rolls" ? Rolls().Sum() : Rolls()[int.Parse(v.GetString()![4..])];
+        : v.GetString() == "rolls" ? Rolls().Sum()
+        : v.GetString()!.StartsWith("rolls-") ? Rolls().Sum() - int.Parse(v.GetString()![6..])
+        : Rolls()[int.Parse(v.GetString()![4..])];
 
     private void Same(int got, JsonElement want, string what) => Expect(got == Num(want), $"{what}: expected {Num(want)}, got {got}");
 
