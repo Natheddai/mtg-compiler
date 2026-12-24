@@ -244,6 +244,8 @@ def render_amount(a) -> str:
             stat = _STAT_WORD.get(a.get("stat"), a.get("stat", "stat"))
             of = render_selector(a.get("of", {}), plural=True)
             return f"the greatest {stat} among {of}" if k == "greatest" else f"the total {stat} of {of}"
+        if k == "destroyedThisWay":                                  # 0.41: "for each permanent destroyed this way"
+            return "the number of permanents destroyed this way"
         if k == "diceResult":                                        # 0.35 (engine 0.3.51): "X is the result"
             return "the result"
         if k == "eventAmount":                                       # 0.26: the damage actually dealt

@@ -240,6 +240,34 @@ def type_set_refusal(types, v06) -> str | None:
             return f"type {t!r} is not in v06.cardTypeSets.combinable"
     return None
 
+def _fields_text(e) -> str:
+    """E9a (C# E9aO): a condition as text: its fields in name order, "k=v" joined by ","."""
+    if _kind(e) != "Object":
+        return "?"
+    return ",".join(f"{n}={e[n] if isinstance(e[n], str) else _raw(e[n])}" for n in sorted(e, key=_ordinal))
+
+
+def _unchosen(card) -> bool:
+    """E9a (C# Unchosen): some {"chosen": kind} has no earlier `choose` in its list and no entry choice on its card."""
+    abs_ = _prop(card, "abilities")
+    entry = [_str(a["instead"], "choose") for a in abs_
+             if _str(a, "kind") == "replacement" and _str(_prop(a, "instead"), "node") == "choose"] \
+        if _kind(abs_) == "Array" else []
+
+    def loose(x, known) -> bool:
+        if _kind(x) == "Array":
+            return any([loose(e, known + [_str(y, "choice") for y in x[:n] if _str(y, "node") == "choose"])
+                        for n, e in enumerate(x)])
+        if _kind(x) != "Object":
+            return False
+        k = _str(x, "chosen")
+        if k is not None:
+            return k not in known
+        return any(_unchosen(x) if n == "abilities" else loose(v, known) for n, v in x.items())
+
+    return any(loose(v, entry) for v in card.values())
+
+
 class ManifestOracle:
     """``ManifestOracle(manifest).check(card)`` -> Result. Reads only ``manifest``."""
 
@@ -404,6 +432,13 @@ class ManifestOracle:
                 self._bad("Unimplemented")
         self._mana_cost_symbols(c)
         self._printed_colors(c)
+        alts, alt = _prop(self.V, "alternativeCost"), _prop(c, "alternativeCost")   # E9a
+        if alts is not _MISSING and self._in_version(alts) and alt is not _MISSING:
+            if _kind(alt) != "Object":
+                self._bad("Structure")
+            elif len(alt) != 2 or _str(alt, "mana") != _str(alts, "mana") or _prop(alt, "if") is _MISSING \
+                    or _fields_text(alt["if"]) != _fields_text(_get(alts, "if")):
+                self._bad("Unimplemented")
         # 0.3.21: the card's self cost modifier (manifest `v06.selfCostModifier`), from its `since`.
         scs = _prop(self.V, "selfCostModifier")
         scm = _prop(c, "costModifier")
@@ -412,7 +447,7 @@ class ManifestOracle:
                 self._bad("Structure")
             else:
                 self._fields(scm, _get(scs, "fields"), "costModifier", None, scm, None)
-                self._cost_modifier_rules(scm)
+                self._cost_modifier_rules(scm, True)
         self._constraints("card", c)
         wards = 0
         abs_ = _prop(c, "abilities")
@@ -435,6 +470,9 @@ class ManifestOracle:
                 self._body(sp, "spell")
         self._mana_cost(c)
         self._adventure(c, types or [])
+        chosen = _prop(_prop(_prop(self.V, "selector"), "chosen"), "needsChoice")   # E9a (607.2d)
+        if not self.bad and chosen is True and _unchosen(c):
+            self._bad("Constraint")
 
     def _printed_colors(self, c) -> None:
         """0.3.22 (C# Card, manifest `v06.printedColors.colorsSince`): the colour indicator `colors` is an array
@@ -559,10 +597,19 @@ class ManifestOracle:
             self._entry_rules(a)     # 0.3.38 (C# EntryRules)
             return
         self._body(a, kind)
+        if depth == 0 and self._written_out_equip(a):   # E9a (depth 1: the keyword's own expansion)
+            self._bad("Unimplemented")
         if kind == "activated":
             self._zr_activated(a)   # 0.3.49 (manifest v06.zoneReturns)
         if kind == "triggered":
             self._delayed(a)
+        tl = _prop(self.V, "triggerLimit")   # E9a (603.2d)
+        if kind == "triggered" and _prop(a, "limit") is not _MISSING and tl is not _MISSING and self._in_version(tl):
+            tr = _prop(a, "trigger")
+            ts = _prop(tr, "source")
+            if (depth > 0 and not _flag(tl, "granted")) or tr is _MISSING or _str(tr, "on") != _str(tl, "event") \
+                    or _prop(tr, "orOn") is not _MISSING or ts is _MISSING or _str(ts, "of") != _str(tl, "sourceOf"):
+                self._bad("Unimplemented")
         if kind == "keyword":
             self._protection_from(a)
         if kind == "keyword" and depth == 0:
@@ -816,7 +863,7 @@ class ManifestOracle:
             if since is not _MISSING and dsl_at_least(self.dsl, str(since)):
                 self._cost_modifier_rules(own)
 
-    def _counted_amount_rules(self, amount, spec) -> None:
+    def _counted_amount_rules(self, amount, spec, of_card: bool = False) -> None:
         """0.3.22 (C# CostModifierRules, manifest `countFields`, `countOf`): a counted amount is {mana, per} or
         {totalManaValue} (else Parameter); its selector's `of` must be `countOf` and its fields among
         `countFields` (any other known selector field is Unimplemented)."""
@@ -827,16 +874,25 @@ class ManifestOracle:
         if total is not _MISSING and (per is not _MISSING or _prop(amount, "mana") is not _MISSING):
             self._bad("Parameter")
         known = _get(_get(self.V, "selector"), "fields")
-        for sel in (per, total):
+        gc = _prop(spec, "graveyardCount")
+        for sel, is_per in ((per, True), (total, False)):
             if _kind(sel) != "Object":
                 continue
+            if gc is not _MISSING and self._in_version(gc):   # E9a (manifest graveyardCount, historic)
+                hs, opt = _get(spec, "historic"), _get(gc, "optional")
+                if _str(sel, "of") == _str(gc, "of") and is_per and of_card and _str(sel, "zone") == _str(gc, "zone") \
+                        and _str(sel, "controller") == _str(gc, "controller") \
+                        and all(x in ("of", "zone", "controller") or _has(opt, x) for x in sel):
+                    continue
+                if _prop(sel, _str(hs, "field")) is not _MISSING and (is_per or not _flag(sel, "historic")):
+                    self._bad("Unimplemented")
             if _str(sel, "of") != _str(spec, "countOf"):
                 self._bad("Unimplemented")
             for name in sel:
                 if not _has(count_fields, name) and name in known:
                     self._bad("Unimplemented")
 
-    def _cost_modifier_rules(self, a) -> None:
+    def _cost_modifier_rules(self, a, of_card: bool = False) -> None:
         """0.3.21 (C# CostModifierRules, manifest `v06.costModifier.reductionGenericOnly`): a reduction whose
         mana amount has a coloured or colorless symbol is Unimplemented. Only for a well-formed amount
         (the pattern `v06.manaPattern`)."""
@@ -844,7 +900,7 @@ class ManifestOracle:
         if spec is _MISSING:
             return
         am = _prop(a, "amount")
-        self._counted_amount_rules(am, spec)
+        self._counted_amount_rules(am, spec, of_card)
         if not _flag(spec, "reductionGenericOnly"):
             return
         if _str(a, "direction") != "reduce" or _kind(am) != "Object":
@@ -934,6 +990,15 @@ class ManifestOracle:
                 rcc = _str(rsc, "condition")
                 if not (self._in_version(rsw) and rcc is not None and _has(_get(rsw, "conditions"), rcc)):
                     self._bad("Unimplemented")
+        eqs = _prop(self.V, "equipStatics")   # E9a
+        eqw = _prop(_prop(eqs, "whiles"), node)
+        if eqs is not _MISSING and self._in_version(eqs) and eqw is not _MISSING:
+            wv = _prop(a, "while")
+            w = "" if wv is _MISSING else _fields_text(wv)
+            if _str(a, "players") != _str(eqs, "players") or not _has(eqw, w) \
+                    or _str(a, "duration") != _get(eqs, "durations")[0 if w == "" else 1] \
+                    or _prop(a, "zone") is not _MISSING or _prop(a, "affected") is not _MISSING:
+                self._bad("Unimplemented")
         # 0.3.55 (manifest v06.ruleStaticPlayers): a rule static's players, durations, and the fields it does not take.
         rsp = _prop(self.V, "ruleStaticPlayers")
         if rsp is not _MISSING and self._in_version(rsp):
@@ -997,6 +1062,9 @@ class ManifestOracle:
         k = _str(kw, "keyword")
         t = _prop(_get(self.V, "keywordExpansions"), k) if k is not None else _MISSING
         if t is _MISSING:
+            return
+        psk = _prop(_prop(_prop(self.V, "grantedKeywordAbility"), "printedSince"), k)   # E9b: a printed myriad
+        if psk is not _MISSING and self._since(psk):
             return
         # 0.3.26: a keyword value from a later MINOR (keyword.fields.keyword.valuesSince) is not expanded in an older file.
         kvs = _prop(_prop(_prop(_get(_get(self.V, "abilityKinds"), "keyword"), "fields"), "keyword"), "valuesSince")
@@ -1206,12 +1274,29 @@ class ManifestOracle:
             if other is not None:
                 self._selector(other, pos)
                 return
+            lg = _prop(self.V, "leavesGraveyard")
+            if pos == "triggerSource" and lg is not _MISSING and self._in_version(lg) and _str(owner, "on") == _str(lg, "event"):
+                # E9a (manifest leavesGraveyard): judged whole, the zone taken out before the fields are checked
+                if _kind(v) != "Object" or any(_str(v, f) != _str(lg, f) for f in ("of", "zone", "controller")) \
+                        or not all(x in ("of", "zone", "controller") or _has(_get(lg, "optional"), x) for x in v) \
+                        or not _flag(owner, "oneOrMore") or _prop(owner, "orOn") is not _MISSING:
+                    self._bad("Unimplemented")
+                else:
+                    self._selector({x: y for x, y in v.items() if x != "zone"}, pos)
+                return
             if pos == "triggerSource" and zr is not None and self._zr_self_or_commander(v, zr):
                 return
             if pos == "target" and kind is not None and _str(owner, "node") == "moveZone" and zr is not None:
                 zk = self._zr_target_kind(v, kind, owner, zr)
                 if zk is not None:
                     self.last_word = self._zr_word(v, zr) if zk == "word" else None
+                    return
+            for key in ("perOpponentTarget", "playerSacrifice"):   # E9b: exactly that target object, whole
+                whole = _prop(self.V, key)
+                if pos == "target" and kind is not None and whole is not _MISSING and self._in_version(whole) \
+                        and _has(_get(whole, "kinds"), kind) and _str(owner, "node") == _str(whole, "node") \
+                        and _canon(v) == _canon(_get(whole, "target")):
+                    self.last_word = None
                     return
             w, ok = self._selector(v, pos)
             # 0.3.21: a selector slot whose `implemented` list is empty is defined but not implemented
@@ -1225,6 +1310,9 @@ class ManifestOracle:
             # 0.3.35 (C# alsoTarget, triggerTarget.implementsAlso): the node's other slot holds the chosen target
             # when the named slot is {self: true}; it needs no word and sets none.
             if ok and self._also_target(v, name, kind, owner):
+                return
+            if ok and pos == "target" and kind is not None and self._destroy_group(v, _str(owner, "node"), kind):   # E9b
+                self.last_word = "group"
                 return
             # Batch 7b (manifest v06.removeKeywordGroup): "[group] lose [keywords]".
             rkg = _prop(self.V, "removeKeywordGroup")
@@ -1263,7 +1351,11 @@ class ManifestOracle:
             # 0.3.46 (manifest v06.playerOrPlaneswalker): a dealsDamage recipient "a player or planeswalker".
             if ok and w is None and pos == "damageRecipient" and self._player_or_planeswalker(v, pos):
                 return
-            if ok and w is None and not self._watcher(v, pos) and not self._trigger_target(v, pos, kind) \
+            ams = _prop(self.V, "amountSource")   # E9b: dealsDamage's "a source [you / an opponent] control(s)"
+            amount_source = (pos == "triggerSource" and ams is not _MISSING and self._in_version(ams)
+                             and _str(owner, "on") == _str(ams, "event") and _prop(owner, "amountAtLeast") is not _MISSING
+                             and _str(v, "of") == _str(ams, "of") and all(_has(_get(ams, "fields"), x) for x in v))
+            if ok and w is None and not amount_source and not self._watcher(v, pos) and not self._trigger_target(v, pos, kind) \
                     and pos in ("target", "staticAffected", "triggerSource", "attachment", "damageRecipient",
                                 "effectSource"):
                 self._bad("Unimplemented")
@@ -1317,6 +1409,14 @@ class ManifestOracle:
                 gka = _prop(self.V, "grantedKeywordAbility")
                 gkw = (k == "keyword" and gka is not _MISSING and self._in_version(gka)
                        and _has(_prop(gka, "keywords"), _str(v, "keyword")))
+                if gkw:
+                    gksv = _prop(_prop(gka, "keywordsSince"), _str(v, "keyword"))   # E9a
+                    gkw = gksv is _MISSING or self._since(gksv)
+                if gkw and _str(v, "keyword") == "equip":   # E9a: only for [Equipment] you control
+                    gst = _prop(_prop(owner, "affected"), "subtypes")
+                    if not (_kind(gst) == "Array" and _get(gka, "equipNeedsAffectedSubtype") in gst):
+                        self._bad("Unimplemented")
+                        return
                 # 0.3.42 (manifest v06.grantedManaAbility): a granted activated ability whose every effect adds mana
                 # (605.1a) from `since`. The compiler stays stricter than the reference otherwise: an activated ability
                 # that mixes mana and other effects is still Unimplemented (C4).
@@ -1329,6 +1429,8 @@ class ManifestOracle:
                     self._bad("Unimplemented")
                 keep = self.last_word
                 self._ability(v, 1)
+                if self._written_out_equip(v):
+                    self._bad("Unimplemented")
                 self.last_word = keep
         else:
             self._bad("Structure")
@@ -2018,6 +2120,13 @@ class ManifestOracle:
         if count == 0:
             self._bad("Structure")
             return
+        cte = _prop(V, "counterThenExile")   # E9b: whole, of exactly that trigger
+        if cte is not _MISSING and self._in_version(cte) and _has(_get(cte, "kinds"), kind) \
+                and _canon(v) == _canon(_get(cte, "effects")):
+            tr = _prop(owner, "trigger")
+            if tr is _MISSING or _canon(tr) != _canon(_get(cte, "trigger")):
+                self._bad("Unimplemented")
+            return
         if self._attach_then_reflexive(v, kind):  # 0.3.42 (manifest v06.attachThenReflexive): the pair is checked whole
             return
         imax = _prop(ak, "implementedEffectsMax")
@@ -2547,6 +2656,8 @@ class ManifestOracle:
         its target word."""
         if kind == "spell" and self._spell_group(t, node):
             return _get(_get(self.V, "spellGroups"), "word")
+        if self._destroy_group(t, node, kind):   # E9b
+            return "group"
         if isinstance(t, str):
             return t
         if _kind(t) != "Object":
@@ -2559,6 +2670,28 @@ class ManifestOracle:
             return None
         tws = _prop(_prop(self.V, "targetWordsSince"), w)
         return None if tws is not _MISSING and int(str(tws).split(".")[1]) > self._minor else w
+
+    def _destroy_group(self, t, node, kind) -> bool:
+        """E9b (manifest destroyGroup): a triggered `destroy` of a group: of, mode as given; only `fields`."""
+        g = _prop(self.V, "destroyGroup")
+        return (node == "destroy" and kind is not None and g is not _MISSING and self._in_version(g)
+                and _has(_get(g, "kinds"), kind) and _kind(t) == "Object" and _str(t, "of") == "permanent"
+                and _str(t, "mode") == "each" and all(_has(_get(g, "fields"), x) for x in t))
+
+    def _written_out_equip(self, a) -> bool:
+        """E9a (manifest writtenOutEquip, 702.6a)."""
+        w = _prop(self.V, "writtenOutEquip")
+        if _str(a, "kind") != "activated" or w is _MISSING or not self._in_version(w):
+            return False
+        es = _prop(a, "effects")
+        if _str(a, "timing") != _str(w, "timing") or _kind(es) != "Array" or len(es) != 1 \
+                or _str(es[0], "node") != _str(w, "node"):
+            return False
+        to, ts = _prop(es[0], "to"), _get(w, "to")
+        types = _prop(to, "types")
+        return (_flag(_prop(es[0], "attachment"), _str(w, "attachment")) and to is not _MISSING
+                and all(_str(to, k) == _str(ts, k) for k in ("mode", "of", "controller"))
+                and _has(types, _str(ts, "type")) and len(types) == 1)
 
     def _spell_group(self, t, node) -> bool:
         """manifest spellGroups: a spell's node in `nodes` on a group (of, mode as given; only `fields`), from `since`."""
@@ -2682,6 +2815,16 @@ class ManifestOracle:
     def _dice_result_amounts(self, effects, in_row) -> None:
         """manifest diceResults.amount (706.2): that amount kind needs a roll of one die before it in the same effects,
         or the table's row it is in."""
+        dg = _prop(self.V, "destroyGroup")   # E9b: that amount kind needs an earlier destroy of a group
+        if dg is not _MISSING and self._in_version(dg):
+            did = False
+            for e in effects:
+                if _kind(e) != "Object":
+                    continue
+                if not did and any(_str(x, "kind") == _str(dg, "amount") for x in e.values()):
+                    self._bad("Constraint")
+                if _prop(e, "target") is not _MISSING and self._destroy_group(e["target"], _str(e, "node"), "triggered"):
+                    did = True
         dr = _prop(self.V, "diceResults")
         if dr is _MISSING or not self._in_version(dr):
             return
@@ -2819,6 +2962,17 @@ class ManifestOracle:
         if dc is not _MISSING and self._in_version(dc) and kind == _str(dc, "kind") \
                 and _canon(t) == _canon(_get(dc, "target")):
             return "diedCard"
+        db = _prop(zr, "diedCardToBattlefield")   # E9b
+        if db is not _MISSING and self._in_version(db) and kind == _str(db, "kind"):
+            also, want = _str(db, "targetAlso"), _get(db, "target")
+            st = _prop(t, also)
+            if _kind(st) == "Array" and len(st) > 0 and all(isinstance(x, str) and x != "" for x in st) \
+                    and len(t) == len(want) + 1 and all(n in t and _canon(t[n]) == _canon(x) for n, x in want.items()):
+                return "diedCardToBattlefield"
+        eh = _prop(zr, "exileHost")   # E9b
+        if eh is not _MISSING and self._in_version(eh) and kind == _str(eh, "kind") \
+                and _canon(t) == _canon(_get(_get(eh, "effect"), "target")):
+            return "exileHost"
         eu = _get(zr, "exileUntil")
         if kind == _str(eu, "kind") and _prop(effect, "until") is not _MISSING \
                 and self._zr_of_mode_fields(t, _get(eu, "target")):
@@ -2860,6 +3014,24 @@ class ManifestOracle:
             if until is not None or delay is not None or under is not None or flags:
                 return no()
             return True
+        if w == "exileHost":
+            eh = _get(zr, "exileHost")
+            ht = _prop(owner, "trigger")
+            if not is_list and ht is not _MISSING and _canon(ht) == _canon(_get(eh, "trigger")) \
+                    and _canon(e) == _canon(_get(eh, "effect")):
+                return True
+            return no()
+        if w == "diedCardToBattlefield":
+            db, like = _get(zr, "diedCardToBattlefield"), _get(zr, "diedCard")
+            tr = _prop(owner, "trigger")
+            ts = _prop(tr, "source")
+            if (not is_list and tr is not _MISSING and _str(tr, "on") == _str(like, "event")
+                    and _prop(tr, "orOn") is _MISSING and _prop(tr, "oneOrMore") is _MISSING
+                    and ts is not _MISSING and _str(ts, "of") == _str(like, "sourceOf")
+                    and dest == _str(db, "destination") and under == _str(db, "under")
+                    and all(x in ("node", "destination", "target", "under") for x in e)):
+                return True
+            return no()
         if w == "diedCard":
             dc = _get(zr, "diedCard")
             tr = _prop(owner, "trigger")

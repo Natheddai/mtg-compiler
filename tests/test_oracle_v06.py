@@ -282,7 +282,8 @@ def test_corpus_exercises_every_cause():
     # 0.3.54 re-pin (schema v0.37): 133 supported (was 143). The generator draws from the new lists, so the same seed
     # draws other cards; the 2000 cards of the 0.3.53 corpus re-judged by this oracle at their 0.36 stamp flip none, in
     # support or cause (I13; checked in the re-pin's report).
-    assert sum(r["verdict"]["supported"] for r in ROWS) >= 133
+    # 0.3.58 re-pin (schema v0.41): 124 supported (was 133): the generator draws from the new lists.
+    assert sum(r["verdict"]["supported"] for r in ROWS) >= 124
 
 
 def test_cross_check_is_still_pending():
@@ -296,6 +297,8 @@ SUPPORTED = [r["file"]["cards"][0] for r in ROWS if r["verdict"]["supported"]]
 SUPPORTED += [c["card"] for c in FIXTURE["cases"] if c["expect"]["supported"]]
 SUPPORTED += [card for _, card, want in README_RULES if want[0]]
 # Hand witnesses for entries the random corpus rarely reaches.
+SUPPORTED += [{"id": "kw", "oracleId": "o-kw", "name": "KW", "types": ["Creature"], "power": 1, "toughness": 1,
+               "keywords": [k]} for k in ("menace", "shroud")]
 SUPPORTED += [
     {"id": "w1", "oracleId": "o-w1", "name": "W1", "types": ["Sorcery"],
      "spell": {"targets": "targetPlayer", "effects": [{"node": "loseLife", "amount": 1,
@@ -611,10 +614,25 @@ E2_WITNESSES = [
 ]
 
 
+def _ab(trigger, effect):
+    return creature({"kind": "triggered", "trigger": trigger, "effects": [effect]})
+
+
+_HURT = {"on": "dealsDamage", "source": {"of": "permanent", "controller": "opponent"}, "recipient": "you", "amountAtLeast": 1}
+_SAC = {"node": "sacrifice", "target": {"of": "permanent", "mode": "chosen", "controller": "triggerPlayer"}}
+_TAP = {"node": "tap", "target": {"mode": "target", "of": "permanent", "types": ["Creature"], "controller": "eachOpponent",
+                                  "quantity": {"kind": "upTo", "n": 1}}}
+# 0.3.58 (E9b): playerSacrificeNeedsDamageFrom, perOpponentTargetNotOptional, playerSacrificeNotOptional.
+E9B_WITNESSES = [_ab({"on": "dealsDamage", "source": {"self": True}}, _SAC),
+                 _ab({"on": "attacks", "source": {"self": True}}, {**_TAP, "optional": True}),
+                 _ab(_HURT, {**_SAC, "optional": True})]
+
+
 def test_removing_any_reachable_constraint_changes_a_verdict():
     cards = [(r["file"]["cards"][0], r["file"]["schemaVersion"]) for r in ROWS] \
         + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES] + [(c, "0.10") for c in E2_WITNESSES] \
-        + [(c, v) for c, v, _ in LATE_WITNESSES]
+        + [(c, v) for c, v, _ in LATE_WITNESSES] \
+        + [(c, "0.41") for c in E9B_WITNESSES]
     base = [ORACLE.check(c, v) for c, v in cards]
     dead, unwitnessed = [], []
     for i, c in enumerate(MANIFEST["v06"]["constraints"]):
@@ -821,7 +839,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.39"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.41"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 
