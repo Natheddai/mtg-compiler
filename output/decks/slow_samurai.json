@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.58",
-  "dsl": "0.41",
+  "engine": "0.3.60",
+  "dsl": "0.42",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -137,9 +137,7 @@
     {
       "name": "Esper Sentinel",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Puresteel Paladin",
@@ -199,9 +197,7 @@
     {
       "name": "Three Tree City",
       "count": 1,
-      "status": "residue",
-      "blocker": "{2}, {T}: Choose a color.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Akroma's Memorial",
@@ -1260,6 +1256,62 @@
       ]
     },
     {
+      "id": "esper_sentinel",
+      "oracleId": "5def9f38-0a0b-4e8d-9f9d-29dcb46520b4",
+      "name": "Esper Sentinel",
+      "manaCost": "{W}",
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Soldier"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 1,
+      "toughness": 1,
+      "text": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "castSpell",
+            "source": {
+              "of": "spell",
+              "controller": "opponent",
+              "notTypes": [
+                "Creature"
+              ]
+            },
+            "nth": 1
+          },
+          "effects": [
+            {
+              "node": "draw",
+              "count": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "unless": {
+                "player": "triggerPlayer",
+                "pays": {
+                  "generic": {
+                    "kind": "statOf",
+                    "of": "source",
+                    "stat": "power"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "puresteel_paladin",
       "oracleId": "74a62c7b-4753-4af2-b7a1-9a4ae8988801",
       "name": "Puresteel Paladin",
@@ -1843,6 +1895,94 @@
             },
             "atLeast": 5
           }
+        }
+      ]
+    },
+    {
+      "id": "three_tree_city",
+      "oracleId": "da3b17a2-e1e1-44e9-b9b1-ae54a92037db",
+      "name": "Three Tree City",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Land"
+      ],
+      "text": "As Three Tree City enters, choose a creature type.\n{T}: Add {C}.\n{2}, {T}: Choose a color. Add an amount of mana of that color equal to the number of creatures you control of the chosen type.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "creatureType"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "C",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            },
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "color": "W",
+              "orColors": [
+                "U",
+                "B",
+                "R",
+                "G"
+              ],
+              "amount": {
+                "kind": "count",
+                "of": {
+                  "of": "permanent",
+                  "controller": "you",
+                  "types": [
+                    "Creature"
+                  ],
+                  "subtypes": [
+                    {
+                      "chosen": "creatureType"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
         }
       ]
     },

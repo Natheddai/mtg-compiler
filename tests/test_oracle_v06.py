@@ -381,7 +381,9 @@ SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": "rollDice", "sides"
 # keyword with each implemented keyword cost, and `attach` with each of its targets.
 # Engine 0.3.28: a triggered `attach` has two slots, a chosen `attachment` and the `to` word the manifest lists.
 _TRIGGER_ATTACH = {"of": "permanent", "mode": "target", "controller": "you", "subtypes": ["Equipment"]}
-SUPPORTED += [creature({"kind": "triggered", "trigger": {"on": "upkeep", "source": sel("triggerSource", "each")},
+# E10 (engine 0.3.59, manifest eventReferences): "it" needs an event that supplies it, from a source that is not self.
+_IT_EVENT = {"on": "entersBattlefield", "source": {"of": "permanent", "types": ["Creature"]}}
+SUPPORTED += [creature({"kind": "triggered", "trigger": _IT_EVENT,
                         "effects": [{"node": "attach", "attachment": _TRIGGER_ATTACH, "to": sel("target", w)}]})
               for w in MANIFEST["v06"]["triggerShapes"].get("attach", [])]
 # Engine 0.3.37 (v0.26): spellTriples[damage/targetCreature/targetCreature] (the random corpus regenerated at 0.3.37
@@ -390,7 +392,7 @@ SUPPORTED += [
     {"id": "w17", "oracleId": "o-w17", "name": "W17", "types": ["Instant"],
      "spell": {"targets": "targetCreature", "effects": [{"node": "damage", "amount": 2,
                                                          "target": sel("target", "targetCreature")}]}},
-    creature({"kind": "triggered", "trigger": {"on": "isDealtDamage", "source": {"self": True}},
+    creature({"kind": "triggered", "trigger": {"on": "isDealtDamage", "source": {"of": "permanent", "types": ["Creature"]}},
               "effects": [{"node": "damage", "amount": 1, "source": sel("effectSource", "triggerObject"),
                            "target": sel("target", "you")}]}),
 ]
@@ -420,7 +422,7 @@ SUPPORTED += [
 # witness fires on castSpell (manifest castSource); `addCounters` takes a counter `kind` and a `count`.
 SUPPORTED += [creature({"kind": "triggered",
                         "trigger": ({"on": "castSpell", "source": {"of": "spell"}} if w == "triggerPlayer" else
-                                    {"on": "upkeep", "source": sel("triggerSource", "each")}),
+                                    _IT_EVENT),
                         "effects": [{"node": n, **({"power": 1, "toughness": 1} if n == "pump" else
                                                    {"kind": "p1p1", "count": 1} if n == "addCounters" else
                                                    {"name": "T", "power": 1, "toughness": 1, "types": ["Creature"]}
@@ -568,6 +570,10 @@ def _entries(m):
 SUPPORTED += json.loads((ROOT / "tests" / "fixtures" / "oracle_v06_witnesses.json").read_text(encoding="utf-8"))
 
 
+# Engine 0.3.60: the regenerated random corpus no longer draws this keyword.
+SUPPORTED += [{**creature(), "keywords": ["cant_be_blocked"]}]
+
+
 def test_removing_any_permissive_entry_flips_a_supported_card():
     unwitnessed = []
     for label, remove in _entries(MANIFEST):
@@ -625,14 +631,17 @@ _TAP = {"node": "tap", "target": {"mode": "target", "of": "permanent", "types": 
 # 0.3.58 (E9b): playerSacrificeNeedsDamageFrom, perOpponentTargetNotOptional, playerSacrificeNotOptional.
 E9B_WITNESSES = [_ab({"on": "dealsDamage", "source": {"self": True}}, _SAC),
                  _ab({"on": "attacks", "source": {"self": True}}, {**_TAP, "optional": True}),
-                 _ab(_HURT, {**_SAC, "optional": True})]
+                 _ab(_HURT, {**_SAC, "optional": True}),
+                 # selfExcludes_attackedThisTurn (the random corpus regenerated at 0.3.60 no longer draws it)
+                 _ab({"on": "attacks", "source": {"self": True}},
+                     {"node": "destroy", "target": {"self": True, "attackedThisTurn": True}})]
 
 
 def test_removing_any_reachable_constraint_changes_a_verdict():
     cards = [(r["file"]["cards"][0], r["file"]["schemaVersion"]) for r in ROWS] \
         + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES] + [(c, "0.10") for c in E2_WITNESSES] \
         + [(c, v) for c, v, _ in LATE_WITNESSES] \
-        + [(c, "0.41") for c in E9B_WITNESSES]
+        + [(c, "0.42") for c in E9B_WITNESSES]
     base = [ORACLE.check(c, v) for c, v in cards]
     dead, unwitnessed = [], []
     for i, c in enumerate(MANIFEST["v06"]["constraints"]):
@@ -839,7 +848,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.41"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.42"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

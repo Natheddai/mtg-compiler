@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.58",
-  "dsl": "0.41",
+  "engine": "0.3.60",
+  "dsl": "0.42",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -26,9 +26,7 @@
     {
       "name": "Arena of Glory",
       "count": 1,
-      "status": "residue",
-      "blocker": "{R}, {T}, Exert this land: Add {R}{R}.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Arid Mesa",
@@ -38,9 +36,7 @@
     {
       "name": "Balin, Loremaster",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever ~ or another Dwarf you control enters, you may discard your hand.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Basilisk Collar",
@@ -145,9 +141,7 @@
     {
       "name": "Duergar Mine-Captain",
       "count": 1,
-      "status": "residue",
-      "blocker": "{1}{R/W}, {Q}: Attacking creatures get +1/+0 until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dwalin, Weaponmaster",
@@ -584,6 +578,96 @@
       ]
     },
     {
+      "id": "arena_of_glory",
+      "oracleId": "63dfe794-5f56-41ec-9883-5523b41cc3e0",
+      "name": "Arena of Glory",
+      "types": [
+        "Land"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "This land enters tapped unless you control a Mountain.\n{T}: Add {R}.\n{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (An exerted permanent won't untap during your next untap step.)",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterTapped"
+          },
+          "duration": "indefinite",
+          "unless": {
+            "condition": "controls",
+            "selector": {
+              "of": "permanent",
+              "subtypes": [
+                "Mountain"
+              ]
+            },
+            "atLeast": 1
+          }
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "R",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{R}"
+            },
+            {
+              "cost": "tap"
+            },
+            {
+              "cost": "exert"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "R",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "rider": {
+                "spentOn": {
+                  "of": "spell",
+                  "types": [
+                    "Creature"
+                  ]
+                },
+                "grantKeyword": "haste",
+                "duration": "untilEndOfTurn"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arid_mesa",
       "oracleId": "c5acf2a5-40f4-433d-a74d-1cb56c521464",
       "name": "Arid Mesa",
@@ -621,6 +705,80 @@
               },
               "shuffle": "after",
               "destination": "battlefield"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balin_loremaster",
+      "oracleId": "0d420e41-43e9-41d6-832c-5a9f410c994e",
+      "name": "Balin, Loremaster",
+      "manaCost": "{3}{R}{R}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Bard"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Storied (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring story for the rest of the game.)\nWhenever Balin or another Dwarf you control enters, you may discard your hand. Draw X cards, where X is the number of cards discarded this way. If you have an enduring story, Balin deals X damage to each opponent.",
+      "keywords": [
+        "storied"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "subtypes": [
+                "Dwarf"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "optional": true,
+              "node": "discardHand",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            },
+            {
+              "node": "draw",
+              "count": {
+                "kind": "discardedThisWay"
+              },
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            },
+            {
+              "node": "damage",
+              "amount": {
+                "kind": "discardedThisWay"
+              },
+              "target": {
+                "controller": "opponent",
+                "mode": "each",
+                "of": "player"
+              },
+              "if": {
+                "condition": "enduringStory"
+              }
             }
           ]
         }
@@ -1389,6 +1547,56 @@
             },
             "atLeast": 2
           }
+        }
+      ]
+    },
+    {
+      "id": "duergar_mine_captain",
+      "oracleId": "3ac276ca-91d5-4c7d-a355-e56c67ac3ba9",
+      "name": "Duergar Mine-Captain",
+      "manaCost": "{2}{R/W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Soldier"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "power": 2,
+      "toughness": 1,
+      "text": "{1}{R/W}, {Q}: Attacking creatures get +1/+0 until end of turn. ({Q} is the untap symbol.)",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{1}{R/W}"
+            },
+            {
+              "cost": "untap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "pump",
+              "power": 1,
+              "toughness": 0,
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "mode": "each",
+                "types": [
+                  "Creature"
+                ],
+                "attacking": true
+              }
+            }
+          ]
         }
       ]
     },

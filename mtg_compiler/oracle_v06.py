@@ -976,6 +976,9 @@ class ManifestOracle:
         rule = _prop(_get(self.V, "staticNodes"), node) if node is not None else _MISSING
         if rule is _MISSING:
             return
+        per = _prop(a, "per")   # E10: the token $yourPermanents (abilityShapes.tokens)
+        if node == "attackCost" and per is not _MISSING and not self._own_permanents(per):
+            self._bad("Unimplemented")
         # 0.3.45 (manifest v06.staticAmountNodes): an amount object in power/toughness only on these nodes.
         san = _prop(self.V, "staticAmountNodes")
         if san is not _MISSING and not _has(_get(san, "nodes"), node):
@@ -2034,7 +2037,7 @@ class ManifestOracle:
                 all_impl = False
                 continue
             ck = _prop(cost_kinds, cn)
-            if ck is _MISSING:
+            if ck is _MISSING or not self._in_version(ck):
                 self._bad("Vocabulary")
                 all_impl = False
                 continue
@@ -2109,8 +2112,157 @@ class ManifestOracle:
             if not at_least or not shape:
                 self._bad("Unimplemented")
 
+    # ------------------------------------------------------------ E10: whole effect lists and event references
+    def _ability_shape(self, v, kind) -> bool:
+        sh = _prop(self.V, "abilityShapes")
+        return sh is not _MISSING and any(
+            self._in_version(s) and _str(s, "kind") == kind and self._fits(_get(s, "effects"), v, v)
+            for s in _get(sh, "shapes"))
+
+    def _fits(self, p, v, whole) -> bool:
+        """C# Fits: exactly the same fields, arrays element by element, a "$..." string by the token's meaning."""
+        if isinstance(p, str) and p.startswith("$"):
+            five = ("W", "U", "B", "R", "G")
+
+            def number(least):
+                return _is_int32(v) and v >= least
+
+            def strings():
+                ok = _kind(v) == "Array" and len(v) > 0 and all(isinstance(x, str) for x in v)
+                return list(v) if ok else None
+
+            if p == "$n":
+                return number(1)
+            if p == "$nat":
+                return number(0)
+            if p == "$die":
+                return number(2)
+            if p == "$generic":
+                return number(1) or (_kind(v) == "Object" and len(v) == 3 and _str(v, "kind") == "statOf"
+                                     and _str(v, "of") == "source"
+                                     and _str(v, "stat") in ("power", "toughness", "manaValue"))
+            if p == "$color":
+                return isinstance(v, str) and v in five
+            if p == "$colors":
+                cs = strings()
+                return cs is not None and all(c == "C" or c in five for c in cs)
+            if p == "$otherColors":
+                cs = strings()
+                return cs is not None and all(c in five for c in cs) and len(set(cs)) == len(cs)
+            if p == "$counter":
+                return isinstance(v, str) and (v == "p1p1" or self._named_counter(v) is True)
+            if p == "$yourPermanents":
+                return self._own_permanents(v)
+            if p == "$counterRows":
+                return self._counter_rows(v, whole[0])
+            return False
+        if _kind(p) != _kind(v):
+            return False
+        if _kind(p) == "Object":
+            return len(p) == len(v) and all(f in v and self._fits(p[f], v[f], whole) for f in p)
+        if _kind(p) == "Array":
+            return len(p) == len(v) and all(self._fits(a, b, whole) for a, b in zip(p, v))
+        return _canon(p) == _canon(v)
+
+    def _own_permanents(self, v) -> bool:
+        if _str(v, "of") != "permanent" or _str(v, "controller") != "you":
+            return False
+        for name, val in v.items():
+            if name in ("of", "controller"):
+                continue
+            if name == "types":
+                if not (_kind(val) == "Array" and val and all(isinstance(t, str) for t in val)
+                        and all(_has(_get(self.M, "cardTypes"), t) for t in val)):
+                    return False
+            elif name == "subtypes":
+                if not (_kind(val) == "Array" and val and all(
+                        x != "" if isinstance(x, str) else
+                        _kind(x) == "Object" and len(x) == 1 and _str(x, "chosen") == "creatureType" for x in val)):
+                    return False
+            else:
+                return False
+        return True
+
+    def _counter_rows(self, v, roll) -> bool:
+        sides = _prop(roll, "sides")
+        if _kind(v) != "Array" or not v or sides is _MISSING or not (_is_int32(sides) and sides >= 2):
+            return False
+        nxt = 1
+        for i, r in enumerate(v):
+            if _kind(r) != "Object" or any(f not in ("min", "max", "effects") for f in r):
+                return False
+            mn = _prop(r, "min")
+            if mn is _MISSING or not (_is_int32(mn) and nxt <= mn <= sides):
+                return False
+            to, mx = sides, _prop(r, "max")
+            if mx is not _MISSING:
+                if not (_is_int32(mx) and mn <= mx <= sides):
+                    return False
+                to = mx
+            elif i != len(v) - 1:
+                return False
+            nxt = to + 1
+            ef = _prop(r, "effects")
+            if _kind(ef) != "Array" or len(ef) != 1 or _kind(ef[0]) != "Object" or len(ef[0]) != 4:
+                return False
+            e = ef[0]
+            k, n, tg = _str(e, "kind"), _prop(e, "count"), _prop(e, "target")
+            if _str(e, "node") != "addCounters" or k is None or not (k == "p1p1" or self._named_counter(k) is True) \
+                    or n is _MISSING or not (_is_int32(n) and n >= 1) or tg is _MISSING or _canon(tg) != '{"self":true}':
+                return False
+        return True
+
+    def _event_references(self, effects, kind, owner) -> None:
+        """"that much" and "it" (and "that player") only where the trigger's event supplies them, in every version."""
+        er = _prop(self.V, "eventReferences")
+        if er is _MISSING:
+            return
+        found = set()
+
+        def walk(x):
+            if _kind(x) == "Array":
+                for y in x:
+                    walk(y)
+            if _kind(x) != "Object":
+                return
+            if _str(x, "kind") == "eventAmount":
+                found.add("much")
+            if _str(x, "player") == "triggerPlayer":
+                found.add("payer")
+            if _str(x, "ref") == "triggerObject" or (self._minor >= 30 and _str(x, "kind") == "statOf"
+                                                     and _str(x, "of") == "triggerObject"):
+                found.add("it")
+            for name, val in x.items():
+                if name != "ability":
+                    walk(val)
+
+        walk(effects)
+        if not found:
+            return
+        if kind != "triggered":
+            self._bad("Constraint")
+            return
+        tr = _prop(owner, "trigger")
+        on = _str(tr, "on") if tr is not _MISSING else None
+        if on is None:
+            return
+        events = [on]
+        or_on = _prop(tr, "orOn")
+        if _kind(or_on) == "Array":
+            events += [x for x in or_on if isinstance(x, str)]
+        src = _prop(tr, "source")
+        other = _prop(tr, "partner") is not _MISSING or (_kind(src) == "Object" and _prop(src, "self") is _MISSING)
+        pe = _prop(er, "playerEvents")
+        if "payer" in found and any(pe is _MISSING or not _has(pe, x) for x in events):
+            self._bad("Constraint")
+            return
+        if ("much" in found and any(not _has(_get(er, "amountEvents"), x) for x in events)) or (
+                "it" in found and (not other or any(not _has(_get(er, "objectEvents"), x) for x in events))):
+            self._bad("Constraint")
+
     # ------------------------------------------------------------ effects
     def _effects(self, v, kind, owner) -> None:
+        self._event_references(v, kind, owner)
         if _kind(v) != "Array":
             self._bad("Structure")
             return
@@ -2120,6 +2272,12 @@ class ManifestOracle:
         if count == 0:
             self._bad("Structure")
             return
+        if self._ability_shape(v, kind):   # E10 (manifest abilityShapes): judged whole
+            return
+        tam = _prop(V, "triggerAddManaNot")
+        if kind == "triggered" and tam is not _MISSING \
+                and any(_str(e, "node") == "addMana" and any(_has(tam, f) for f in e) for e in v):
+            self._bad("Unimplemented")   # E10
         cte = _prop(V, "counterThenExile")   # E9b: whole, of exactly that trigger
         if cte is not _MISSING and self._in_version(cte) and _has(_get(cte, "kinds"), kind) \
                 and _canon(v) == _canon(_get(cte, "effects")):
@@ -2859,6 +3017,8 @@ class ManifestOracle:
                 self._bad("Structure")
                 return
             ck = _prop(_get(_get(self.V, "costs"), "kinds"), cn)
+            if ck is not _MISSING and not self._in_version(ck):
+                ck = _MISSING
             if ck is _MISSING:
                 self._bad("Vocabulary")
                 return

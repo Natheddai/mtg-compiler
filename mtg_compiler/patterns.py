@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, dice, events, grants, mana_timing, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -2024,6 +2024,9 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
     joined = batch6.read_joined(s, dsl)
     if joined is not None:                                 # P102-P104: a text only `batch6.join` makes (DSL 0.35)
         return joined
+    early = batch14.read(s, events._manifest(), dsl, lambda t: _read_sentence(t, dsl))   # P146-P159 (DSL 0.42)
+    if early is not None:
+        return early
     early = batch13.read_joined(s, events._manifest(), dsl)   # P137-P145 (DSL 0.40, 0.41)
     if early is not None:
         return early
@@ -2517,6 +2520,7 @@ def parse_text(
     marked = batch6.join(marked, dsl)                      # P102-P104: spell bodies, activations and triggers read whole (0.35)
     marked = batch12.join(marked, events._manifest(), dsl)   # P130/P131: a look and its continuation sentences (0.39)
     marked = batch13.join(marked, events._manifest(), dsl)   # P144/P145: a trigger and its second sentence (0.40)
+    marked = batch14.join(marked, events._manifest(), dsl)   # P146-P158: sentences read only together (0.42)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)
@@ -2552,7 +2556,8 @@ def parse_text(
     # A roll on a card whose text depends on the result is refused with it (`dice.py`): never a roll without the
     # table or the "equal to the result" that gives it meaning (C4). Checked here, over the whole card, because the
     # result sentence is often bound to the roll's activated ability and never reaches parse_sentences.
-    if dice.has_result_text(sentences) and (dice.has_roll(abilities) or dice.has_roll(spell)):
+    unread = [s for s in sentences if batch14.read(s, events._manifest(), dsl, lambda t: (None, {})) is None]
+    if dice.has_result_text(unread) and (dice.has_roll(abilities) or dice.has_roll(spell)):
         abilities = [a for a in abilities if not dice.has_roll(a)]
         spell = None if dice.has_roll(spell) else spell
         for s in sentences:

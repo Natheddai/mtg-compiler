@@ -341,6 +341,10 @@ def cond(c, ctx, neg=False):
         need(c, "condition whose", "turn")
         return alt("it's your turn") if c["whose"] == "you" else "it's not your turn"
     if k == "enduringStory": return "you have an enduring story"
+    if k == "resultBeats":
+        need(c, "condition amount orAtLeast", k)
+        if c["amount"] != {"kind": "eventAmount"}: raise Unread("result beats")
+        return f"the result is greater than the damage dealt or the result is {c['orAtLeast']}"
     if k == "host":
         s = c["selector"]; s2 = {x: y for x, y in s.items()}
         if len(s) < 2: raise Unread("host condition")
@@ -360,6 +364,8 @@ def cond(c, ctx, neg=False):
 def cost(c, ctx, verb=True):
     k = c["cost"]
     if k == "tap": return E("{t}")
+    if k == "untap": need(c, "cost", "untap"); return E("{q}")
+    if k == "exert": need(c, "cost", "exert"); return "exert ~"
     if k == "mana": need(c, "cost amount", "mana cost"); return E(c["amount"].lower())
     if k == "payLife": need(c, "cost amount", "life"); return f"pay {num(c['amount'])} life"
     if k == "sacrifice":
@@ -505,6 +511,7 @@ def damage(e, ctx):
     if e["target"].get("self"): t = alt(t, "itself")
     if ctx.get("dmg2") and isinstance(e["amount"], int): return alt(f"{src} deals {num(e['amount'])} damage to {t}", f"{num(e['amount'])} damage to {t}")
     if isinstance(e["amount"], int): return f"{src} deals {num(e['amount'])} damage to {t}"
+    if e["amount"] == {"kind": "discardedThisWay"}: return f"{src} deals x damage to {t}"
     x = amount_x(e["amount"], ctx)
     r = [f"{src} deals x damage to {t}, where x is {x}", f"{src} deals damage to {t} equal to {x}", f"{src} deals damage equal to {x} to {t}"]
     if e["amount"]["kind"] == "eventAmount": r.append(f"{src} deals that much damage to {t}")
@@ -512,10 +519,17 @@ def damage(e, ctx):
     return alt(*r)
 
 def mana(e, ctx):
-    need(e, "node color orColors combinations amount target spendOnly rider couldProduce", "addMana")
+    need(e, "node color orColors combinations amount target spendOnly rider couldProduce keep", "addMana")
     if e.get("target", {"controller": "you", "of": "player"}) != {"controller": "you", "of": "player"}: raise Unread("mana player")
     n = e.get("amount", 1)
-    if e.get("couldProduce"):
+    if isinstance(n, dict):
+        need(n, "kind of", "mana amount")
+        if n["kind"] != "count" or set([e.get("color")] + e.get("orColors", [])) != set("WUBRG") or set(e) - set("node color orColors amount target".split()): raise Unread("counted mana")
+        return r"choose a color\. add an amount of mana of that color equal to the number of " + count_of(n, ctx)
+    two = e.get("combinations") and sorted(sorted(c) for c in e["combinations"]) == sorted(sorted(c) for c in itertools.combinations("WUBRG", 2))
+    if two:
+        r = "add two mana of different colors"
+    elif e.get("couldProduce"):
         s = e["couldProduce"]
         r = f"add one mana of any (?:color|type) that {article(noun(s))} could produce"
     elif e.get("combinations"):
@@ -528,6 +542,9 @@ def mana(e, ctx):
         elif len(cols) == 1:
             r = "add " + E(("{" + cols[0].lower() + "}") * n)
         else: r = "add " + perm([E(("{" + c.lower() + "}") * n) for c in cols], "or", 3)
+    if e.get("keep"):
+        if e["keep"] != "untilEndOfTurn": raise Unread("keep")
+        r += r"\. until end of turn, you don't lose this mana as steps and phases end"
     if e.get("spendOnly"):
         so = e["spendOnly"]; need(so, "cast activate", "spendOnly"); xs = []
         if so.get("cast"):
@@ -540,7 +557,7 @@ def mana(e, ctx):
         r += r"\. spend this mana only to " + " or ".join(xs)
     if e.get("rider"):
         q = e["rider"]; need(q, "spentOn grantKeyword duration", "rider")
-        r += rf"\. if that mana is spent on {article(noun(q['spentOn']))}, it gains {kwtext(q['grantKeyword'])} until end of turn"
+        r += rf"\. if (?:any of )?that mana is spent on {article(noun(q['spentOn']))}, it gains {kwtext(q['grantKeyword'])} until end of turn"
     return r
 
 def look_top(e, ctx):
@@ -590,6 +607,14 @@ def move(e, ctx):
 
 def effect(e, ctx):
     n = e["node"]; you = {"controller": "you", "of": "player"}
+    if n == "discardHand":
+        need(e, "node target", n)
+        if e["target"] != you: raise Unread("whose hand")
+        return "discard your hand"
+    if n == "doubleCounters":
+        need(e, "node kind target", n)
+        if e["kind"] != "p1p1": raise Unread("double counters")
+        return "double the number of " + E("+1/+1") + " counters on " + obj(e["target"], ctx)
     if n == "proliferate": need(e, "node", n); return "proliferate"
     if n == "pay": need(e, "node mana", n); return "pay " + E(e["mana"].lower())
     if n == "choose":
@@ -607,9 +632,17 @@ def effect(e, ctx):
     if n in ("pump", "grantKeyword"):
         need(e, "node target power toughness duration keyword keywords optional ifYouDid if", n); return pump_group([e], ctx)
     if n == "draw":
-        need(e, "node target count ifYouDid optional if", n); v = player_verb(e["target"], ctx, "draws")
+        need(e, "node target count ifYouDid optional if unless", n); v = player_verb(e["target"], ctx, "draws")
         c = e["count"]
+        if e.get("unless"):
+            q = e["unless"]; need(q, "player pays", "unless"); need(q["pays"], "generic", "unless pays")
+            if q["player"] != "triggerPlayer" or c != 1: raise Unread("unless")
+            g = q["pays"]["generic"]
+            if isinstance(g, int): return v + " a card unless that player pays " + E("{%d}" % g)
+            if g.get("kind") != "statOf" or g.get("of") != "source": raise Unread("unless amount")
+            return v + " a card unless that player pays " + E("{x}") + ", where x is ~'s " + {"power": "power", "toughness": "toughness", "manaValue": "mana value"}[g["stat"]]
         if isinstance(c, int): return v + " " + ("(?:a|one) card" if c == 1 else f"{num(c)} cards")
+        if c == {"kind": "discardedThisWay"}: return f"{v} x cards, where x is the number of cards discarded this way"
         x = amount_x(c, ctx) if c["kind"] != "count" or c["of"].get("attacking") is None else amount_x(c, ctx); r = [f"{v} x cards, where x is {x}", f"{v} cards equal to {x}"]
         if c["kind"] == "eventAmount": r.append(f"{v} that many cards")
         if c["kind"] in ("count", "attachedTo"): r.append(f"{v} a card for each {count_of(c, ctx, singular=True)}" if c.get("times", 1) == 1 else f"{v} {num(c['times'])} cards for each {count_of(c, ctx, singular=True)}")
@@ -635,6 +668,10 @@ def effect(e, ctx):
     if n == "counter": need(e, "node target", n); return "counter " + obj(e["target"], ctx)
     if n == "addCounters":
         need(e, "node kind count target optional ifYouDid", n); k = E("+1/+1") if e["kind"] == "p1p1" else e["kind"]; c = e["count"]
+        if isinstance(c, dict):
+            if c != {"kind": "eventAmount"}: raise Unread("counter amount")
+            if ctx.get("rolls"): return f"put a number of {k} counters on {obj(e['target'], ctx)} equal to the result"
+            return f"put that many {k} counters on {obj(e['target'], ctx)}"
         return "put " + (f"(?:a|an) {k} counter" if c == 1 else f"{num(c)} {k} counters") + " on " + obj(e["target"], ctx)
     if n == "attach":
         need(e, "node attachment to optional", n); return f"attach {obj(e['attachment'], ctx)} to {obj(e['to'], ctx)}"
@@ -652,7 +689,13 @@ def effect(e, ctx):
     if n == "removeKeyword":
         need(e, "node keywords duration target", n); return grp_subject(e["target"], ctx, "loses", "lose") + " " + perm([kwtext(k) for k in e["keywords"]], "and") + " until end of turn"
     if n == "cantCast": return {"opponents": "your opponents can't cast spells this turn"}[e["players"]]
-    if n == "rollDice": return "roll a six-sided die" if e["sides"] == 6 else f"roll a d{e['sides']}"
+    if n == "rollDice":
+        r = "roll a six-sided die" if e["sides"] == 6 else f"roll a d{e['sides']}"
+        for row in e.get("results", []):
+            need(row, "min max effects", "die row")
+            if len(row["effects"]) != 1 or row["effects"][0]["node"] != "addCounters": raise Unread("die row effect")
+            r += rf" {row['min']}—{row['max']} \| " + effect(row["effects"][0], ctx)
+        return r
     if n == "additionalCombatPhase": return alt("there is an additional combat phase after this phase", "after this phase, there is an additional combat phase")
     if n == "chooseSource": need(e, "node target", n); return f"the next time a source of your choice would deal damage this turn, that damage is dealt to {obj(e['target'], ctx)} instead"
     if n == "castFromGraveyard": need(e, "node target duration", n); return f"you may cast {obj(e['target'], ctx)} this turn"
@@ -718,7 +761,7 @@ def effect_with(u, tgt, ctx):
 
 # ------------------------------------------------------------------ triggers
 def trig(t, ctx):
-    need(t, "on source orOn by alone atLeast combat recipient amountAtLeast entered oneOrMore orCopied partner", "trigger")
+    need(t, "on source orOn by alone atLeast combat recipient amountAtLeast entered oneOrMore orCopied partner nth", "trigger")
     on = t["on"]; s = t["source"]; ons = [on] + t.get("orOn", [])
     if on == "gainsLife":
         need(t, "on source", on)
@@ -738,13 +781,16 @@ def trig(t, ctx):
         if on == "endStep": return "at the beginning of " + (whose if c else alt("each player's", "each")) + " end step"
         if on == "firstMainPhase": return "at the beginning of " + whose + " first main phase"
         if on == "draw": return {"you": "whenever you draw a card", "opponent": "whenever an opponent draws a card"}[c]
-        if on == "rollsDice": return "whenever you roll one or more dice"
+        if on == "rollsDice": ctx["rolls"] = True; return "whenever you roll one or more dice"
         raise Unread(f"trigger {on}")
     if on == "castSpell":
-        need(t, "on source orCopied", "cast"); c = s.get("controller"); s2 = {k: v for k, v in s.items() if k not in ("controller", "other")}
+        need(t, "on source orCopied nth", "cast"); c = s.get("controller"); s2 = {k: v for k, v in s.items() if k not in ("controller", "other")}
         if s.get("self"): return "when you cast ~"
         v = {"you": "you cast", "opponent": "an opponent casts", None: "a player casts"}[c]
         if t.get("orCopied"): v += " or copy"
+        if t.get("nth"):
+            if t["nth"] != 1 or c != "opponent": raise Unread("nth")
+            return f"whenever {v} their first {noun(s2)} each turn"
         return f"whenever {v} " + article(noun(s2))
     pl = False
     if s.get("of") == "any" and on == "dealsDamage":
@@ -984,8 +1030,11 @@ def ability(a, ctx0):
             return [(f"as long as {cond(a['while'], ctx)}, " if a.get("while") else "") + r]
         if s == "castAsThoughFlash": return [f"you may cast {noun({k: v for k, v in a['spells'].items()}, True)} as though they had flash"]
         if s == "attackCost":
-            need(a, "kind static cost defender affected duration while", s)
+            need(a, "kind static cost defender affected duration while per", s)
             if a["affected"] != {"of": "permanent", "mode": "each", "types": ["Creature"]}: raise Unread("attackCost")
+            if a.get("per"):
+                if a["cost"] != "{1}" or a.get("while"): raise Unread("attack cost per")
+                return ["creatures can't attack you(?: or planeswalkers you control)? unless their controller pays " + E("{x}") + " for each of those creatures, where x is the number of " + count_of({"kind": "count", "of": a["per"]}, ctx)]
             return [(f"as long as {cond(a['while'], ctx)}, " if a.get("while") else "") + f"creatures can't attack you unless their controller pays {E(a['cost'].lower())} for each (?:of those creatures|creature they control that's attacking you)"]
         raise Unread(f"static {s}")
     if k == "keyword":
@@ -1074,7 +1123,11 @@ def check_face(d, printed, name, typeline):
     """returns list of problems"""
     lines = norm(printed, name, typeline)
     items = []
-    for l in lines:
+    rows = []
+    for l in lines:   # a die's results table is one ability with the line that rolls
+        if re.match(r"\d+(?:—\d+)? \| ", l) and rows: rows[-1] += " " + l
+        else: rows.append(l)
+    for l in rows:
         k = split_kw(l)
         if k: items += [("kw", x) for x in k]
         else: items.append(("ab", l))

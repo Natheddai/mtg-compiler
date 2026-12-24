@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The card player (ruling COMPILER-2026-12-24-c10 goal 2): no packages; the engine is the vendored binary. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EngineDll Condition="'$(EngineDll)' == ''">$(MSBuildThisFileDirectory)../engine-checkcard/MtgEngine.dll</EngineDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MtgEngine">
+      <HintPath>$(EngineDll)</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

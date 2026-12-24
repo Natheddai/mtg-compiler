@@ -284,6 +284,7 @@ COSTS = {
     "mana": lambda c: c.get("amount", ""),
     "tap": lambda c: "{T}",
     "untap": lambda c: "{Q}",
+    "exert": lambda c: "exert ~",
     "sacrifice": lambda c: (f"sacrifice {c['count']} " if c.get("count", 1) != 1 else "sacrifice ")
                            + render_selector(c.get("selector", {}), plural=c.get("count", 1) != 1),
     "discard": lambda c: f"discard {c.get('count', 1)} card" + ("s" if c.get("count", 1) != 1 else ""),

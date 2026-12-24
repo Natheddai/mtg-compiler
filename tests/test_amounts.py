@@ -28,7 +28,7 @@ from deck_report import compile_card, judge_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.41.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.42.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 
@@ -102,7 +102,7 @@ def test_p054_spell_forms_compile_and_the_oracle_supports_them(text, type_line, 
 
 def test_p054_the_card_is_stamped_at_the_manifest_dsl():
     card, _ = compiled("You gain life equal to the number of creatures you control.", "Sorcery")
-    assert DSL == "0.41" and card["spell"]["effects"][0]["amount"]["kind"] == "count"
+    assert DSL == "0.42" and card["spell"]["effects"][0]["amount"]["kind"] == "count"
 
 
 TRIGGER_FORMS = [
@@ -339,7 +339,7 @@ def test_ablation_the_amount_kind_gates_its_phrase(body, owner, kind):
     assert _builds(body, owner, MANIFEST)
     assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"].pop(kind)))
     # a kind not yet supported at this DSL is refused by name, not emitted
-    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.42")))
+    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.43")))
     assert not _builds(body, owner, _ablated(
         lambda m: m["v06"]["amount"]["kinds"][kind].update(implementedPositions=[])))
 
@@ -442,12 +442,20 @@ def test_oracle_statof_target_needs_a_targeted_effect():
 
 def test_oracle_statof_triggerobject_is_implemented_from_030_only():
     amount = {"kind": "statOf", "stat": "power", "of": "triggerObject"}
-    r = _verdict(_card_with(GAIN(amount)))
+    card = _card_with(GAIN(amount), "triggered")           # a watcher: "it" is another object than the source
+    card["abilities"][0]["trigger"] = {"on": "dies", "source": {"of": "permanent", "types": ["Creature"]}}
+    r = _verdict(card)
     assert r.supported, r.cause                              # 0.3.46: `implementedSince` of the enum value
     m = copy.deepcopy(MANIFEST)
     del m["v06"]["amount"]["kinds"]["statOf"]["params"]["of"]["implementedSince"]
-    r = ManifestOracle(m).check(_card_with(GAIN(amount)), DSL)
+    r = ManifestOracle(m).check(card, DSL)
     assert not r.supported and r.cause == "Unimplemented"
+
+
+def test_oracle_statof_triggerobject_needs_an_event_that_supplies_it():
+    """0.3.60 (manifest `v06.eventReferences`): a spell has no event, so "it" is refused."""
+    r = _verdict(_card_with(GAIN({"kind": "statOf", "stat": "power", "of": "triggerObject"})))
+    assert not r.supported and r.cause == "Constraint"
 
 
 def test_oracle_a_computed_amount_in_a_slot_or_owner_the_manifest_does_not_list_is_unimplemented():

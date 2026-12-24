@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 62,
+  "cardsNotFullySupported": 52,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -44,20 +44,15 @@
     },
     {
       "cardsBlocked": [
-        "Balin, Loremaster",
         "Banner of Kinship",
         "Crucible of the Spirit Dragon",
         "Dragonhawk, Fate's Tempest",
-        "Esper Sentinel",
         "Green Sun's Twilight",
         "Kentaro, the Smiling Cat",
         "Klauth's Will",
         "Klauth, Unrivaled Ancient",
         "Magmaquake",
-        "Sphere of Safety",
         "Summon: Yojimbo",
-        "Sword of Hours",
-        "Three Tree City",
         "Tyvar's Stand",
         "Underdark Rift",
         "Wyll's Reversal"
@@ -71,28 +66,6 @@
         }
       },
       "title": "X and counted amounts"
-    },
-    {
-      "cardsBlocked": [
-        "Barbarian Class",
-        "Chaos Dragon",
-        "Depala, Pilot Exemplar",
-        "Esper Sentinel",
-        "Glóin, Dwarf Emissary",
-        "Helm of the Host",
-        "Path of Ancestry",
-        "Taurean Mauler",
-        "Vexing Puzzlebox"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-events",
-      "proposedNodeShape": {
-        "trigger": {
-          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
-          "source": "<selector>"
-        }
-      },
-      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
     },
     {
       "cardsBlocked": [
@@ -140,81 +113,23 @@
     },
     {
       "cardsBlocked": [
-        "Arena of Glory",
-        "Component Pouch",
-        "Crucible of the Spirit Dragon",
-        "Duergar Mine-Captain",
-        "Glóin, Dwarf Emissary",
-        "Underdark Rift",
-        "Vexing Puzzlebox"
-      ],
-      "cardsUnblocked": [],
-      "id": "activated-cost-kinds",
-      "proposedNodeShape": {
-        "cost": "exert|exile|sacrificeOther|removeCounters"
-      },
-      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Druid of Purification",
-        "Klauth's Will",
-        "Outpost Siege",
-        "The Eternal Wanderer",
-        "Three Tree City",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "choose-on-entry",
-      "proposedNodeShape": {
-        "asEnters": {
-          "choose": "creatureType|color|mode"
-        }
-      },
-      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
-    },
-    {
-      "cardsBlocked": [
         "Barbarian Class",
         "Chaos Dragon",
-        "Component Pouch",
-        "Sword of Hours",
-        "Underdark Rift",
-        "Vexing Puzzlebox",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "dice",
-      "proposedNodeShape": {
-        "node": "rollDie",
-        "results": [],
-        "sides": 20
-      },
-      "title": "die rolls and result tables"
-    },
-    {
-      "cardsBlocked": [
-        "Arena of Glory",
-        "Barbarian Class",
-        "Cadric, Soul Kindler",
-        "Dáin Ironfoot",
+        "Depala, Pilot Exemplar",
+        "Glóin, Dwarf Emissary",
         "Helm of the Host",
-        "Klauth, Unrivaled Ancient",
-        "Savage Ventmaw"
+        "Path of Ancestry",
+        "Taurean Mauler"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-grant",
+      "id": "trigger-events",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword"
-          }
-        ],
-        "kind": "triggered"
+        "trigger": {
+          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
+          "source": "<selector>"
+        }
       },
-      "title": "temporary keyword or pump granted by a trigger"
+      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
     },
     {
       "cardsBlocked": [
@@ -239,20 +154,21 @@
     },
     {
       "cardsBlocked": [
-        "Chaos Dragon",
-        "Dwarven Vigilantes",
-        "Sphere of Safety",
-        "Summon: Yojimbo",
+        "Banner of Kinship",
+        "Druid of Purification",
+        "Klauth's Will",
+        "Outpost Siege",
         "The Eternal Wanderer",
-        "You Look Upon the Tarrasque"
+        "Wyll's Reversal"
       ],
       "cardsUnblocked": [],
-      "id": "attack-restrictions",
+      "id": "choose-on-entry",
       "proposedNodeShape": {
-        "amount": "{2}",
-        "static": "attackTax|mustAttack|mustBlock"
+        "asEnters": {
+          "choose": "creatureType|color|mode"
+        }
       },
-      "title": "attack taxes, must-attack, blocking restrictions"
+      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
     },
     {
       "cardsBlocked": [
@@ -275,7 +191,22 @@
     },
     {
       "cardsBlocked": [
-        "Balin, Loremaster",
+        "Chaos Dragon",
+        "Dwarven Vigilantes",
+        "Summon: Yojimbo",
+        "The Eternal Wanderer",
+        "You Look Upon the Tarrasque"
+      ],
+      "cardsUnblocked": [],
+      "id": "attack-restrictions",
+      "proposedNodeShape": {
+        "amount": "{2}",
+        "static": "attackTax|mustAttack|mustBlock"
+      },
+      "title": "attack taxes, must-attack, blocking restrictions"
+    },
+    {
+      "cardsBlocked": [
         "Buster Sword",
         "Cadric, Soul Kindler",
         "Depala, Pilot Exemplar",
@@ -291,23 +222,6 @@
         }
       },
       "title": "optional effects ('you may', 'if you do') and optional costs"
-    },
-    {
-      "cardsBlocked": [
-        "Arena of Glory",
-        "Crucible of the Spirit Dragon",
-        "Klauth, Unrivaled Ancient",
-        "Path of Ancestry",
-        "Savage Ventmaw"
-      ],
-      "cardsUnblocked": [],
-      "id": "mana-restricted",
-      "proposedNodeShape": {
-        "node": "addMana",
-        "persists": true,
-        "restriction": "<selector>"
-      },
-      "title": "mana with spend restrictions, riders, retention or foreign color sources"
     },
     {
       "cardsBlocked": [
@@ -372,6 +286,27 @@
     },
     {
       "cardsBlocked": [
+        "Barbarian Class",
+        "Cadric, Soul Kindler",
+        "Dáin Ironfoot",
+        "Helm of the Host",
+        "Klauth, Unrivaled Ancient"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-grant",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "temporary keyword or pump granted by a trigger"
+    },
+    {
+      "cardsBlocked": [
         "Dawn's Truce",
         "Leonardo, Sewer Samurai",
         "Prismatic Strands",
@@ -404,6 +339,22 @@
         "static": "modifyCost"
       },
       "title": "cost reductions, taxes and alternative equip costs"
+    },
+    {
+      "cardsBlocked": [
+        "Barbarian Class",
+        "Chaos Dragon",
+        "Underdark Rift",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "dice",
+      "proposedNodeShape": {
+        "node": "rollDie",
+        "results": [],
+        "sides": 20
+      },
+      "title": "die rolls and result tables"
     },
     {
       "cardsBlocked": [
@@ -446,28 +397,6 @@
     },
     {
       "cardsBlocked": [
-        "Dwarven Vigilantes",
-        "Ossification",
-        "Summon: Yojimbo",
-        "Sword of Hours"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-targets",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "<effect>",
-            "target": {
-              "mode": "target"
-            }
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
-    },
-    {
-      "cardsBlocked": [
         "Cadric, Soul Kindler",
         "Ossification",
         "The Eternal Wanderer",
@@ -484,6 +413,19 @@
         "until": "<event>"
       },
       "title": "return, flicker or exile-until across zones"
+    },
+    {
+      "cardsBlocked": [
+        "Crucible of the Spirit Dragon",
+        "Glóin, Dwarf Emissary",
+        "Underdark Rift"
+      ],
+      "cardsUnblocked": [],
+      "id": "activated-cost-kinds",
+      "proposedNodeShape": {
+        "cost": "exert|exile|sacrificeOther|removeCounters"
+      },
+      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
     },
     {
       "cardsBlocked": [
@@ -513,6 +455,21 @@
         "static": "grantAbility"
       },
       "title": "granting a quoted ability"
+    },
+    {
+      "cardsBlocked": [
+        "Crucible of the Spirit Dragon",
+        "Klauth, Unrivaled Ancient",
+        "Path of Ancestry"
+      ],
+      "cardsUnblocked": [],
+      "id": "mana-restricted",
+      "proposedNodeShape": {
+        "node": "addMana",
+        "persists": true,
+        "restriction": "<selector>"
+      },
+      "title": "mana with spend restrictions, riders, retention or foreign color sources"
     },
     {
       "cardsBlocked": [
@@ -563,44 +520,24 @@
     },
     {
       "cardsBlocked": [
-        "Sword of Hours",
-        "Taurean Mauler",
-        "Umezawa's Jitte"
+        "Dwarven Vigilantes",
+        "Ossification",
+        "Summon: Yojimbo"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-counters",
+      "id": "trigger-targets",
       "proposedNodeShape": {
         "effects": [
           {
-            "kind": "p1p1|charge|hone|gold",
-            "node": "addCounters",
-            "target": "<selector>"
+            "node": "<effect>",
+            "target": {
+              "mode": "target"
+            }
           }
         ],
         "kind": "triggered"
       },
-      "title": "addCounters as a triggered effect, including on a group or other counter kinds"
-    },
-    {
-      "cardsBlocked": [
-        "Balin, Loremaster",
-        "Dragonhawk, Fate's Tempest",
-        "Dáin Ironfoot"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-watcher-filters",
-      "proposedNodeShape": {
-        "trigger": {
-          "source": {
-            "any": [
-              "<selector>"
-            ],
-            "state": [],
-            "stats": []
-          }
-        }
-      },
-      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
+      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
     },
     {
       "cardsBlocked": [
@@ -668,23 +605,6 @@
     },
     {
       "cardsBlocked": [
-        "Klauth, Unrivaled Ancient",
-        "Savage Ventmaw"
-      ],
-      "cardsUnblocked": [],
-      "id": "mana-trigger",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "addMana"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "adding mana from a trigger"
-    },
-    {
-      "cardsBlocked": [
         "Sensei Golden-Tail",
         "The Wandering Emperor"
       ],
@@ -718,34 +638,6 @@
     },
     {
       "cardsBlocked": [
-        "Balin, Loremaster",
-        "Path of Ancestry"
-      ],
-      "cardsUnblocked": [],
-      "id": "scry-draw-discard",
-      "proposedNodeShape": {
-        "count": 1,
-        "node": "scry|discard|putOnTop"
-      },
-      "title": "scry, discard, and putting cards back"
-    },
-    {
-      "cardsBlocked": [
-        "Vexing Puzzlebox",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "search-library",
-      "proposedNodeShape": {
-        "destination": "hand|battlefield|libraryTop",
-        "filter": "<selector>",
-        "node": "searchLibrary",
-        "shuffle": true
-      },
-      "title": "search a library"
-    },
-    {
-      "cardsBlocked": [
         "All That Glitters",
         "Ethereal Armor"
       ],
@@ -776,6 +668,45 @@
         "kind": "triggered"
       },
       "title": "createToken as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
+        "Taurean Mauler",
+        "Umezawa's Jitte"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-counters",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "kind": "p1p1|charge|hone|gold",
+            "node": "addCounters",
+            "target": "<selector>"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "addCounters as a triggered effect, including on a group or other counter kinds"
+    },
+    {
+      "cardsBlocked": [
+        "Dragonhawk, Fate's Tempest",
+        "Dáin Ironfoot"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-watcher-filters",
+      "proposedNodeShape": {
+        "trigger": {
+          "source": {
+            "any": [
+              "<selector>"
+            ],
+            "state": [],
+            "stats": []
+          }
+        }
+      },
+      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
     },
     {
       "cardsBlocked": [
@@ -824,17 +755,6 @@
     },
     {
       "cardsBlocked": [
-        "Duergar Mine-Captain"
-      ],
-      "cardsUnblocked": [],
-      "id": "hybrid-mana",
-      "proposedNodeShape": {
-        "manaPattern": "allow {R/W} {W/P}"
-      },
-      "title": "hybrid and Phyrexian mana symbols"
-    },
-    {
-      "cardsBlocked": [
         "Crown of Gondor"
       ],
       "cardsUnblocked": [],
@@ -846,6 +766,22 @@
         }
       },
       "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
+    },
+    {
+      "cardsBlocked": [
+        "Klauth, Unrivaled Ancient"
+      ],
+      "cardsUnblocked": [],
+      "id": "mana-trigger",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "node": "addMana"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "adding mana from a trigger"
     },
     {
       "cardsBlocked": [
@@ -923,6 +859,32 @@
     },
     {
       "cardsBlocked": [
+        "Path of Ancestry"
+      ],
+      "cardsUnblocked": [],
+      "id": "scry-draw-discard",
+      "proposedNodeShape": {
+        "count": 1,
+        "node": "scry|discard|putOnTop"
+      },
+      "title": "scry, discard, and putting cards back"
+    },
+    {
+      "cardsBlocked": [
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "search-library",
+      "proposedNodeShape": {
+        "destination": "hand|battlefield|libraryTop",
+        "filter": "<selector>",
+        "node": "searchLibrary",
+        "shuffle": true
+      },
+      "title": "search a library"
+    },
+    {
+      "cardsBlocked": [
         "Konda's Banner"
       ],
       "cardsUnblocked": [],
@@ -957,18 +919,6 @@
     },
     {
       "cardsBlocked": [
-        "Balin, Loremaster"
-      ],
-      "cardsUnblocked": [],
-      "id": "storied",
-      "proposedNodeShape": {
-        "condition": "enduringStory",
-        "keyword": "storied"
-      },
-      "title": "storied / enduring story"
-    },
-    {
-      "cardsBlocked": [
         "Dáin Ironfoot"
       ],
       "cardsUnblocked": [],
@@ -982,26 +932,9 @@
         "kind": "triggered"
       },
       "title": "attach as a triggered effect"
-    },
-    {
-      "cardsBlocked": [
-        "Esper Sentinel"
-      ],
-      "cardsUnblocked": [],
-      "id": "unless-pays",
-      "proposedNodeShape": {
-        "node": "<effect>",
-        "unlessPays": {
-          "costs": [
-            "<cost>"
-          ],
-          "player": "<selector>"
-        }
-      },
-      "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')"
     }
   ],
-  "engineVersion": "0.3.58",
+  "engineVersion": "0.3.60",
   "groups": [
     {
       "capabilities": [
@@ -1054,28 +987,6 @@
         "dice"
       ],
       "cards": [
-        "Component Pouch"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "N—N | put N component counters on ~."
-    },
-    {
-      "capabilities": [
-        "dice"
-      ],
-      "cards": [
-        "Component Pouch"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "N—N | put a component counter on ~."
-    },
-    {
-      "capabilities": [
-        "dice"
-      ],
-      "cards": [
         "Wyll's Reversal"
       ],
       "class": "engine-gap",
@@ -1093,18 +1004,6 @@
       "class": "compiler-only",
       "count": 2,
       "phrase": "activate only as a sorcery."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Three Tree City"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "add an amount of mana of that color equal to the number of creatures you control of the chosen type."
     },
     {
       "capabilities": [
@@ -1283,18 +1182,6 @@
     },
     {
       "capabilities": [
-        "attack-restrictions",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Sphere of Safety"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures, where x is the number of enchantments you control."
-    },
-    {
-      "capabilities": [
         "shares-type-or-color"
       ],
       "cards": [
@@ -1347,18 +1234,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "destroy up to one target artifact, enchantment, or tapped creature."
-    },
-    {
-      "capabilities": [
-        "scry-draw-discard",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Balin, Loremaster"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "draw x cards, where x is the number of cards discarded this way."
     },
     {
       "capabilities": [
@@ -1547,18 +1422,6 @@
     },
     {
       "capabilities": [
-        "mana-restricted",
-        "trigger-grant"
-      ],
-      "cards": [
-        "Arena of Glory"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if any of that mana is spent on a creature spell, it gains haste until end of turn."
-    },
-    {
-      "capabilities": [
         "attack-restrictions",
         "dice"
       ],
@@ -1580,18 +1443,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "if the gift was promised, permanents you control also gain indestructible until end of turn."
-    },
-    {
-      "capabilities": [
-        "dice",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Sword of Hours"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if the result is greater than the damage dealt or the result is N, double the number of +N/+N counters on that creature."
     },
     {
       "capabilities": [
@@ -1665,18 +1516,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "if you do, ~ assigns no combat damage this turn."
-    },
-    {
-      "capabilities": [
-        "storied",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Balin, Loremaster"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you have an enduring story, ~ deals x damage to each opponent."
     },
     {
       "capabilities": [
@@ -1889,17 +1728,6 @@
     },
     {
       "capabilities": [
-        "dice"
-      ],
-      "cards": [
-        "Vexing Puzzlebox"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "roll a d20."
-    },
-    {
-      "capabilities": [
         "modal",
         "replacement-damage-rules"
       ],
@@ -2079,11 +1907,10 @@
         "trigger-grant"
       ],
       "cards": [
-        "Klauth, Unrivaled Ancient",
-        "Savage Ventmaw"
+        "Klauth, Unrivaled Ancient"
       ],
       "class": "engine-gap",
-      "count": 2,
+      "count": 1,
       "phrase": "until end of turn, you don't lose this mana as steps and phases end."
     },
     {
@@ -2195,19 +2022,6 @@
     },
     {
       "capabilities": [
-        "trigger-events",
-        "unless-pays",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Esper Sentinel"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {M}, where x is ~'s power."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do"
       ],
       "cards": [
@@ -2228,18 +2042,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever dáin attacks, each equipped attacking creature gains double strike until end of turn."
-    },
-    {
-      "capabilities": [
-        "trigger-counters",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Sword of Hours"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature attacks, put a +N/+N counter on it."
     },
     {
       "capabilities": [
@@ -2267,17 +2069,6 @@
     },
     {
       "capabilities": [
-        "dice"
-      ],
-      "cards": [
-        "Sword of Hours"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature deals combat damage, roll a d12."
-    },
-    {
-      "capabilities": [
         "token-in-trigger",
         "trigger-events"
       ],
@@ -2287,18 +2078,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever you cast a historic spell, create a treasure token."
-    },
-    {
-      "capabilities": [
-        "dice",
-        "trigger-events"
-      ],
-      "cards": [
-        "Vexing Puzzlebox"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever you roll one or more dice, put a number of charge counters on ~ equal to the result."
     },
     {
       "capabilities": [
@@ -2341,17 +2120,6 @@
     },
     {
       "capabilities": [
-        "mana-trigger"
-      ],
-      "cards": [
-        "Savage Ventmaw"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ attacks, add {M}."
-    },
-    {
-      "capabilities": [
         "may-and-if-you-do",
         "trigger-events"
       ],
@@ -2374,19 +2142,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever ~ enters or attacks, exile the top x cards of your library, where x is the number of creatures you control with power N or greater."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
-        "scry-draw-discard",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Balin, Loremaster"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ or another dwarf you control enters, you may discard your hand."
     },
     {
       "capabilities": [
@@ -2497,29 +2252,6 @@
     {
       "capabilities": [
         "activated-cost-kinds",
-        "hybrid-mana"
-      ],
-      "cards": [
-        "Duergar Mine-Captain"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{H}, {Q}: attacking creatures get +N/+N until end of turn."
-    },
-    {
-      "capabilities": [
-        "activated-cost-kinds"
-      ],
-      "cards": [
-        "Arena of Glory"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}, exert ~: add {M}."
-    },
-    {
-      "capabilities": [
-        "activated-cost-kinds",
         "dice"
       ],
       "cards": [
@@ -2528,17 +2260,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{M}, {T}, exile ~: roll a d10."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry"
-      ],
-      "cards": [
-        "Three Tree City"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}: choose a color."
     },
     {
       "capabilities": [
@@ -2623,29 +2344,6 @@
     {
       "capabilities": [
         "activated-cost-kinds",
-        "search-library"
-      ],
-      "cards": [
-        "Vexing Puzzlebox"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}, remove N charge counters from ~: search your library for an artifact card, put that card onto the battlefield, then shuffle."
-    },
-    {
-      "capabilities": [
-        "activated-cost-kinds"
-      ],
-      "cards": [
-        "Component Pouch"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}, remove a component counter from ~: add N mana of different colors."
-    },
-    {
-      "capabilities": [
-        "activated-cost-kinds",
         "variable-amounts"
       ],
       "cards": [
@@ -2666,17 +2364,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{T}, sacrifice a treasure: goad target creature."
-    },
-    {
-      "capabilities": [
-        "dice"
-      ],
-      "cards": [
-        "Component Pouch"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}: roll a d20."
     },
     {
       "capabilities": [

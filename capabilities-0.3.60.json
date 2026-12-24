@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.58",
-  "dsl": "0.41",
+  "engine": "0.3.60",
+  "dsl": "0.42",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -42,7 +42,8 @@
     "0.38",
     "0.39",
     "0.40",
-    "0.41"
+    "0.41",
+    "0.42"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -382,6 +383,7 @@
   },
   "delayedTriggers": {
     "effectsNotImplemented": [
+      "addMana",
       "attach",
       "createToken",
       "pump",
@@ -3901,6 +3903,14 @@
             "activated"
           ]
         },
+        "exert": {
+          "params": {},
+          "objectScope": [],
+          "positions": [
+            "activated"
+          ],
+          "since": "0.42"
+        },
         "payLife": {
           "params": {
             "amount": {
@@ -4449,6 +4459,13 @@
                 "nonEmpty": false,
                 "since": "0.37"
               },
+              "nth": {
+                "type": "int",
+                "required": false,
+                "min": 1,
+                "nonEmpty": false,
+                "since": "0.42"
+              },
               "amountAtLeast": {
                 "type": "int",
                 "required": false,
@@ -4714,6 +4731,7 @@
         "implementedEffects": 1,
         "costs": [
           "discard",
+          "exert",
           "mana",
           "payLife",
           "removeCounters",
@@ -4723,6 +4741,7 @@
         ],
         "costsImplemented": [
           "discard",
+          "exert",
           "mana",
           "payLife",
           "removeCounters",
@@ -4731,7 +4750,7 @@
           "untap"
         ],
         "implementedCosts": 1,
-        "implementedCostsMax": 7,
+        "implementedCostsMax": 8,
         "implementedEffectsMax": 2,
         "maxTargetedEffects": 1,
         "effectsSince": {
@@ -5008,6 +5027,13 @@
             "nonEmpty": false,
             "since": "0.28"
           },
+          "per": {
+            "type": "selector",
+            "required": false,
+            "position": "effectCount",
+            "nonEmpty": false,
+            "since": "0.42"
+          },
           "ability": {
             "type": "ability",
             "required": false,
@@ -5266,6 +5292,7 @@
         "implementedEffects": 0,
         "costs": [
           "discard",
+          "exert",
           "mana",
           "payLife",
           "removeCounters",
@@ -5275,6 +5302,7 @@
         ],
         "costsImplemented": [
           "discard",
+          "exert",
           "mana",
           "payLife",
           "removeCounters",
@@ -5283,7 +5311,7 @@
           "untap"
         ],
         "implementedCosts": 1,
-        "implementedCostsMax": 7
+        "implementedCostsMax": 8
       }
     },
     "effects": {
@@ -9775,7 +9803,8 @@
       "attackCost": {
         "allowed": [
           "cost",
-          "defender"
+          "defender",
+          "per"
         ],
         "required": [
           "cost",
@@ -10425,6 +10454,39 @@
             "path": "trigger.on",
             "op": "ne",
             "value": "castSpell"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "nthNeedsCastSpell",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.nth",
+            "op": "present"
+          },
+          {
+            "path": "trigger.on",
+            "op": "ne",
+            "value": "castSpell"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "nthNotWithOrCopied",
+        "scope": "ability",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "trigger.nth",
+            "op": "present"
+          },
+          {
+            "path": "trigger.orCopied",
+            "op": "present"
           }
         ],
         "then": []
@@ -11753,6 +11815,271 @@
         "triggered"
       ]
     },
+    "abilityShapes": {
+      "since": "0.42",
+      "tokens": {
+        "$color": "a colour (W U B R G)",
+        "$colors": "a non-empty array of colour letters (W U B R G C)",
+        "$counter": "a counter kind implemented in this kind of ability (p1p1 or a named one)",
+        "$counterRows": "a results table: rows {min, max (the last row may omit it), effects: [addCounters of a $counter, a $n, on self]}, in order, without overlap, within the die",
+        "$die": "an integer, 2 or more",
+        "$generic": "an integer, 1 or more, or {kind: statOf, of: source, stat: power, toughness or manaValue}",
+        "$n": "an integer, 1 or more",
+        "$nat": "an integer, 0 or more",
+        "$otherColors": "a non-empty array of different colours (W U B R G)",
+        "$yourPermanents": "{of: permanent, controller: you} and any of types, subtypes ({chosen: creatureType} too)"
+      },
+      "shapes": [
+        {
+          "name": "manaKept",
+          "kind": "triggered",
+          "since": "0.42",
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "combinations": [
+                "$colors"
+              ],
+              "keep": "untilEndOfTurn"
+            }
+          ]
+        },
+        {
+          "name": "countersThatMany",
+          "kind": "triggered",
+          "since": "0.42",
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "$counter",
+              "count": {
+                "kind": "eventAmount"
+              },
+              "target": {
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "countersThatManyOnIt",
+          "kind": "triggered",
+          "since": "0.42",
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "$counter",
+              "count": {
+                "kind": "eventAmount"
+              },
+              "target": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              }
+            }
+          ]
+        },
+        {
+          "name": "drawThatMany",
+          "kind": "triggered",
+          "since": "0.42",
+          "effects": [
+            {
+              "node": "draw",
+              "count": {
+                "kind": "eventAmount"
+              },
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "name": "drawUnlessPaid",
+          "kind": "triggered",
+          "since": "0.42",
+          "effects": [
+            {
+              "node": "draw",
+              "count": "$n",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "unless": {
+                "player": "triggerPlayer",
+                "pays": {
+                  "generic": "$generic"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "rollThenDouble",
+          "kind": "triggered",
+          "since": "0.42",
+          "effects": [
+            {
+              "node": "rollDice",
+              "sides": "$die",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            },
+            {
+              "node": "doubleCounters",
+              "kind": "p1p1",
+              "target": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              },
+              "if": {
+                "condition": "resultBeats",
+                "amount": {
+                  "kind": "eventAmount"
+                },
+                "orAtLeast": "$n"
+              }
+            }
+          ]
+        },
+        {
+          "name": "discardHandDrawDamage",
+          "kind": "triggered",
+          "since": "0.42",
+          "effects": [
+            {
+              "optional": true,
+              "node": "discardHand",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            },
+            {
+              "node": "draw",
+              "count": {
+                "kind": "discardedThisWay"
+              },
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            },
+            {
+              "node": "damage",
+              "amount": {
+                "kind": "discardedThisWay"
+              },
+              "target": {
+                "controller": "opponent",
+                "mode": "each",
+                "of": "player"
+              },
+              "if": {
+                "condition": "enduringStory"
+              }
+            }
+          ]
+        },
+        {
+          "name": "manaCounted",
+          "kind": "activated",
+          "since": "0.42",
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "color": "$color",
+              "orColors": "$otherColors",
+              "amount": {
+                "kind": "count",
+                "of": "$yourPermanents"
+              }
+            }
+          ]
+        },
+        {
+          "name": "rollForCounters",
+          "kind": "activated",
+          "since": "0.42",
+          "effects": [
+            {
+              "node": "rollDice",
+              "sides": "$die",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "results": "$counterRows"
+            }
+          ]
+        },
+        {
+          "name": "pumpAttackers",
+          "kind": "activated",
+          "since": "0.42",
+          "effects": [
+            {
+              "node": "pump",
+              "power": "$nat",
+              "toughness": "$nat",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "mode": "each",
+                "types": [
+                  "Creature"
+                ],
+                "attacking": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "eventReferences": {
+      "amountEvents": [
+        "dealsDamage",
+        "isDealtDamage",
+        "rollsDice"
+      ],
+      "objectEvents": [
+        "attacks",
+        "becomesBlocked",
+        "becomesTapped",
+        "becomesTarget",
+        "blocks",
+        "dealsDamage",
+        "dies",
+        "entersBattlefield",
+        "isDealtDamage",
+        "leavesBattlefield"
+      ],
+      "playerEvents": [
+        "becomesTarget",
+        "castSpell"
+      ]
+    },
+    "triggerAddManaNot": [
+      "combinations",
+      "couldProduce",
+      "keep",
+      "orColors",
+      "rider",
+      "spendOnly"
+    ],
     "destroyGroup": {
       "since": "0.41",
       "fields": [
@@ -12497,6 +12824,7 @@
         ],
         "effects": 1,
         "costsNot": [
+          "exert",
           "removeCounters",
           "tap",
           "untap"

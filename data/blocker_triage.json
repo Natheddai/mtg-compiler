@@ -513,13 +513,6 @@
    },
    "title": "granting a quoted ability"
   },
-  "hybrid-mana": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "manaPattern": "allow {R/W} {W/P}"
-   },
-   "title": "hybrid and Phyrexian mana symbols"
-  },
   "intervening-if": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -968,14 +961,6 @@
     ]
    }
   },
-  "storied": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "condition": "enduringStory",
-    "keyword": "storied"
-   },
-   "title": "storied / enduring story"
-  },
   "token-activated-or-spell": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -1088,19 +1073,6 @@
    },
    "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
   },
-  "unless-pays": {
-   "class": "engine-gap",
-   "title": "an effect a player can stop by paying ('draw a card unless that player pays {X}')",
-   "proposedNodeShape": {
-    "node": "<effect>",
-    "unlessPays": {
-     "player": "<selector>",
-     "costs": [
-      "<cost>"
-     ]
-    }
-   }
-  },
   "variable-amounts": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -1181,21 +1153,11 @@
    "planeswalker",
    "token-activated-or-spell"
   ],
-  "N—N | put N component counters on ~.": [
-   "dice"
-  ],
-  "N—N | put a component counter on ~.": [
-   "dice"
-  ],
   "N—N | you may choose new targets for that spell or ability.": [
    "dice"
   ],
   "activate only as a sorcery.": [
    "activate-timing"
-  ],
-  "add an amount of mana of that color equal to the number of creatures you control of the chosen type.": [
-   "choose-on-entry",
-   "variable-amounts"
   ],
   "all creatures your opponents control able to block that creature this turn do so.": [
    "attack-restrictions"
@@ -1249,10 +1211,6 @@
   "creature spells you control can't be countered.": [
    "rules-effects"
   ],
-  "creatures can't attack you or planeswalkers you control unless their controller pays {M} for each of those creatures, where x is the number of enchantments you control.": [
-   "attack-restrictions",
-   "variable-amounts"
-  ],
   "creatures that share a color with equipped creature get +N/+N.": [
    "shares-type-or-color"
   ],
@@ -1267,10 +1225,6 @@
   ],
   "destroy up to one target artifact, enchantment, or tapped creature.": [
    "destroy-nonCreature"
-  ],
-  "draw x cards, where x is the number of cards discarded this way.": [
-   "scry-draw-discard",
-   "variable-amounts"
   ],
   "during your turn, you may cast creature spells with power or toughness N or less from your graveyard.": [
    "rules-effects"
@@ -1328,10 +1282,6 @@
    "saga",
    "trigger-targets"
   ],
-  "if any of that mana is spent on a creature spell, it gains haste until end of turn.": [
-   "mana-restricted",
-   "trigger-grant"
-  ],
   "if one or more opponents had the highest result, ~ can't attack those players or planeswalkers they control this combat.": [
    "attack-restrictions",
    "dice"
@@ -1339,10 +1289,6 @@
   "if the gift was promised, permanents you control also gain indestructible until end of turn.": [
    "effect-condition",
    "spell-continuous"
-  ],
-  "if the result is greater than the damage dealt or the result is N, double the number of +N/+N counters on that creature.": [
-   "dice",
-   "variable-amounts"
   ],
   "if x is N or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.": [
    "library-top",
@@ -1368,10 +1314,6 @@
   "if you do, ~ assigns no combat damage this turn.": [
    "attack-restrictions",
    "may-and-if-you-do"
-  ],
-  "if you have an enduring story, ~ deals x damage to each opponent.": [
-   "storied",
-   "variable-amounts"
   ],
   "if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.": [
    "class-levels",
@@ -1437,9 +1379,6 @@
   "roll a d20 and add the greatest power among creatures you control.": [
    "dice",
    "variable-amounts"
-  ],
-  "roll a d20.": [
-   "dice"
   ],
   "run and hide — prevent all combat damage that would be dealt to you and creatures you control this turn.": [
    "modal",
@@ -1534,21 +1473,12 @@
    "trigger-counters",
    "trigger-events"
   ],
-  "whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {M}, where x is ~'s power.": [
-   "trigger-events",
-   "unless-pays",
-   "variable-amounts"
-  ],
   "whenever another nontoken legendary permanent you control enters, you may pay {M}.": [
    "may-and-if-you-do"
   ],
   "whenever dáin attacks, each equipped attacking creature gains double strike until end of turn.": [
    "trigger-grant",
    "trigger-watcher-filters"
-  ],
-  "whenever equipped creature attacks, put a +N/+N counter on it.": [
-   "trigger-counters",
-   "trigger-targets"
   ],
   "whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.": [
    "cost-modifiers",
@@ -1558,15 +1488,8 @@
   "whenever equipped creature deals combat damage, put N charge counters on ~.": [
    "trigger-counters"
   ],
-  "whenever equipped creature deals combat damage, roll a d12.": [
-   "dice"
-  ],
   "whenever you cast a historic spell, create a treasure token.": [
    "token-in-trigger",
-   "trigger-events"
-  ],
-  "whenever you roll one or more dice, put a number of charge counters on ~ equal to the result.": [
-   "dice",
    "trigger-events"
   ],
   "whenever you roll one or more dice, target creature you control gets +N/+N and gains menace until end of turn.": [
@@ -1584,9 +1507,6 @@
    "mana-trigger",
    "variable-amounts"
   ],
-  "whenever ~ attacks, add {M}.": [
-   "mana-trigger"
-  ],
   "whenever ~ becomes tapped, you may pay {M}.": [
    "may-and-if-you-do",
    "trigger-events"
@@ -1595,11 +1515,6 @@
    "library-top",
    "trigger-watcher-filters",
    "variable-amounts"
-  ],
-  "whenever ~ or another dwarf you control enters, you may discard your hand.": [
-   "may-and-if-you-do",
-   "scry-draw-discard",
-   "trigger-watcher-filters"
   ],
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
@@ -1633,19 +1548,9 @@
   "you may play those cards until your next end step.": [
    "library-top"
   ],
-  "{H}, {Q}: attacking creatures get +N/+N until end of turn.": [
-   "activated-cost-kinds",
-   "hybrid-mana"
-  ],
-  "{M}, {T}, exert ~: add {M}.": [
-   "activated-cost-kinds"
-  ],
   "{M}, {T}, exile ~: roll a d10.": [
    "activated-cost-kinds",
    "dice"
-  ],
-  "{M}, {T}: choose a color.": [
-   "choose-on-entry"
   ],
   "{M}, {T}: copy target triggered ability you control.": [
    "activated-other-effects"
@@ -1671,13 +1576,6 @@
    "activated-other-effects",
    "library-top"
   ],
-  "{T}, remove N charge counters from ~: search your library for an artifact card, put that card onto the battlefield, then shuffle.": [
-   "activated-cost-kinds",
-   "search-library"
-  ],
-  "{T}, remove a component counter from ~: add N mana of different colors.": [
-   "activated-cost-kinds"
-  ],
   "{T}, remove x storage counters from ~: add x mana in any combination of colors.": [
    "activated-cost-kinds",
    "variable-amounts"
@@ -1685,9 +1583,6 @@
   "{T}, sacrifice a treasure: goad target creature.": [
    "activated-cost-kinds",
    "activated-other-effects"
-  ],
-  "{T}: roll a d20.": [
-   "dice"
   ],
   "~ attacks each combat if able.": [
    "attack-restrictions"

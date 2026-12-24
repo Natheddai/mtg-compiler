@@ -1,0 +1,261 @@
+{
+ "about": "What each card should do, written from its official text and Wizards rulings, never from the compiled JSON or from what the engine did (ruling COMPILER-2026-12-24-c10 goal 2). Helpers are made-up cards, compiled like any other (\"dsl\": one the compiler has no wording for, written by hand). Steps are described in Player.cs.",
+ "helpers": [
+  {"name": "Wastes", "type_line": "Basic Land", "oracle_text": "{T}: Add {C}."},
+  {"name": "Mountain", "type_line": "Basic Land — Mountain", "oracle_text": "({T}: Add {R}.)"},
+  {"dsl": {"id": "font_r", "oracleId": "helper-font-r", "name": "Font R", "types": ["Land"], "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}], "effects": [{"node": "addMana", "color": "R", "amount": 9, "target": {"controller": "you", "of": "player"}}]}]}},
+  {"dsl": {"id": "font_w", "oracleId": "helper-font-w", "name": "Font W", "types": ["Land"], "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}], "effects": [{"node": "addMana", "color": "W", "amount": 9, "target": {"controller": "you", "of": "player"}}]}]}},
+  {"dsl": {"id": "font_g", "oracleId": "helper-font-g", "name": "Font G", "types": ["Land"], "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}], "effects": [{"node": "addMana", "color": "G", "amount": 9, "target": {"controller": "you", "of": "player"}}]}]}},
+  {"name": "Goblin", "type_line": "Creature — Goblin", "mana_cost": "{R}", "power": "1", "toughness": "1", "oracle_text": ""},
+  {"name": "Bear", "type_line": "Creature — Bear", "mana_cost": "{0}", "power": "2", "toughness": "2", "oracle_text": ""},
+  {"name": "Dwarf", "type_line": "Creature — Dwarf", "mana_cost": "{0}", "power": "1", "toughness": "1", "oracle_text": ""},
+  {"name": "Elf", "type_line": "Creature — Elf", "mana_cost": "{0}", "power": "1", "toughness": "1", "oracle_text": ""},
+  {"name": "Bat", "type_line": "Creature — Vampire", "mana_cost": "{0}", "power": "2", "toughness": "2", "oracle_text": ""},
+  {"name": "Ogre", "type_line": "Creature — Ogre", "mana_cost": "{0}", "power": "5", "toughness": "5", "oracle_text": ""},
+  {"name": "Titan", "type_line": "Creature — Giant", "mana_cost": "{0}", "power": "13", "toughness": "13", "oracle_text": ""},
+  {"name": "Wall", "type_line": "Creature — Wall", "mana_cost": "{0}", "power": "20", "toughness": "20", "oracle_text": ""},
+  {"name": "Charm A", "type_line": "Enchantment", "mana_cost": "{0}", "oracle_text": ""},
+  {"name": "Charm B", "type_line": "Enchantment", "mana_cost": "{0}", "oracle_text": ""},
+  {"name": "Relic A", "type_line": "Legendary Artifact", "mana_cost": "{0}", "oracle_text": ""},
+  {"name": "Relic B", "type_line": "Legendary Artifact", "mana_cost": "{0}", "oracle_text": ""},
+  {"name": "Banner", "type_line": "Enchantment", "mana_cost": "{0}", "oracle_text": "Creatures you control get +1/+0."},
+  {"dsl": {"id": "murk", "oracleId": "helper-murk", "name": "Murk", "types": ["Enchantment"], "manaCost": "{0}", "abilities": [{"kind": "static", "static": "modifyPT", "power": -1, "toughness": 0, "duration": "whileSourceRemains", "affected": {"of": "permanent", "mode": "each", "types": ["Creature"], "controller": "you"}}]}},
+  {"name": "Slay", "type_line": "Instant", "mana_cost": "{0}", "oracle_text": "Destroy target creature."},
+  {"name": "Dice Cup", "type_line": "Artifact", "mana_cost": "{0}", "oracle_text": "{0}: Roll a d20."}
+ ],
+ "cards": {
+  "Arena of Glory": [
+   {"name": "with a Mountain: untapped; two creatures cast with the exerted mana both get haste (ruling 2024-06-07)",
+    "seats": [{"hand": ["mountain", "arena_of_glory", "goblin", "goblin", "goblin"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "mountain"], ["to", 1, "Main1"], ["to", 0, "Main1"], ["play", 0, "arena_of_glory"],
+    ["check", {"perm": "arena_of_glory", "tapped": false}], ["ability", 0, "mountain", 0],
+    ["ability", 0, "arena_of_glory", 0], ["check", {"pool": {"Red": 2}, "perm": "arena_of_glory", "tapped": true}],
+    ["cast", 0, "goblin"], ["resolve"], ["check", {"perm": "goblin", "keyword": "haste"}], ["cast", 0, "goblin"],
+    ["resolve"], ["attack", 0, ["goblin", "goblin"], 1], ["to", 0, "Main2"], ["check", {"seat": 1, "life": 38}],
+    ["to", 1, "Main1"], ["to", 0, "Main1"], ["check", {"perm": "arena_of_glory", "tapped": true}],
+    ["check", {"perm": "mountain", "tapped": false}], ["to", 1, "Main1"], ["to", 0, "Main1"],
+    ["check", {"perm": "arena_of_glory", "tapped": false}], ["mana", 0, "arena_of_glory", 0],
+    ["check", {"pool": {"Red": 1}}], ["cast", 0, "goblin"], ["resolve"], ["check", {"battlefield": ["goblin", 3]}]
+    ]},
+   {"name": "no Mountain: enters tapped; its plain mana gives no haste",
+    "seats": [{"hand": ["arena_of_glory", "goblin"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "arena_of_glory"], ["check", {"perm": "arena_of_glory", "tapped": true}], ["to", 1, "Main1"],
+    ["to", 0, "Main1"], ["mana", 0, "arena_of_glory", 0], ["check", {"pool": {"Red": 1}}], ["cast", 0, "goblin"],
+    ["resolve"], ["check", {"perm": "goblin", "noKeyword": "haste"}]
+    ]}
+  ],
+  "Balin, Loremaster": [
+   {"name": "an empty hand may be discarded (ruling 2026-06-29)",
+    "seats": [{"hand": ["font_r", "balin_loremaster", "charm_a", "charm_a", "charm_a", "charm_b", "charm_b"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["cast", 0, "charm_a"], ["resolve"], ["cast", 0, "charm_a"], ["resolve"],
+    ["cast", 0, "charm_a"], ["resolve"], ["cast", 0, "charm_b"], ["resolve"], ["cast", 0, "charm_b"], ["resolve"],
+    ["ability", 0, "font_r", 0], ["cast", 0, "balin_loremaster"], ["resolve"],
+    ["check", {"asked": ["optional seat=0 cost=-"], "hand": 0, "library": 8}], ["check", {"seat": 1, "life": 40}]
+    ]},
+   {"name": "may decline; another Dwarf triggers it; 3 discarded draws 3; no story, no damage; a non-Dwarf does nothing",
+    "seats": [{"hand": ["font_r", "balin_loremaster", "dwarf", "mountain", "mountain", "elf"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "balin_loremaster"], ["answer", {"use": false}], ["resolve"], ["check", {"asked": ["optional seat=0 cost=-"], "hand": 5}],
+    ["cast", 0, "elf"], ["resolve"], ["check", {"asked": [], "hand": 4}], ["cast", 0, "dwarf"], ["resolve"],
+    ["check", {"asked": ["optional seat=0 cost=-"], "hand": 3, "library": 5, "graveyard": ["mountain", 2]}],
+    ["check", {"seat": 1, "life": 40}]
+    ]},
+   {"name": "with an enduring story it deals 3 to the opponent for 3 cards",
+    "seats": [{"hand": ["font_r", "balin_loremaster", "relic_a", "relic_b", "mountain", "mountain", "mountain"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["cast", 0, "relic_a"], ["resolve"], ["cast", 0, "relic_b"], ["resolve"],
+    ["ability", 0, "font_r", 0], ["cast", 0, "balin_loremaster"], ["resolve"],
+    ["check", {"hand": 3, "library": 5, "graveyard": ["mountain", 3]}], ["check", {"seat": 1, "life": 37}]
+    ]}
+  ],
+  "Duergar Mine-Captain": [
+   {"name": "not while untapped; tapped by attacking, it pumps every attacker and untaps (ruling 2008-08-01)",
+    "seats": [{"hand": ["font_r", "duergar_mine_captain", "bear"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "duergar_mine_captain"], ["resolve"],
+    ["cast", 0, "bear"], ["resolve"], ["to", 1, "Main1"], ["to", 0, "Main1"],     ["ability", 0, "font_r", 0], ["offered", 0, "duergar_mine_captain", 0, false], ["to", 1, "Main1"], ["to", 0, "Main1"], ["attack", 0, ["duergar_mine_captain", "bear"], 1],
+    ["check", {"perm": "duergar_mine_captain", "tapped": true}], ["ability", 0, "font_r", 0], ["offered", 0, "duergar_mine_captain", 0, true], ["ability", 0, "duergar_mine_captain", 0],
+    ["resolve"], ["check", {"perm": "duergar_mine_captain", "power": 3, "toughness": 1, "tapped": false}],
+    ["check", {"perm": "bear", "power": 3, "toughness": 2}], ["to", 0, "Main2"], ["check", {"seat": 1, "life": 34}]
+    ]},
+   {"name": "a creature that attacks after it resolves gets nothing (ruling 2008-08-01)",
+    "seats": [{"hand": ["font_r", "duergar_mine_captain"]}, {"hand": ["bear"]}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "duergar_mine_captain"], ["resolve"],
+    ["to", 1, "Main1"], ["cast", 1, "bear"], ["resolve"], ["to", 0, "Main1"],
+    ["attack", 0, ["duergar_mine_captain"], 1], ["to", 1, "Main1"],
+    ["check", {"perm": "duergar_mine_captain", "tapped": true, "power": 2}], ["check", {"seat": 1, "life": 38}],
+    ["ability", 0, "font_r", 0], ["ability", 0, "duergar_mine_captain", 0], ["resolve"],
+    ["check", {"perm": "duergar_mine_captain", "tapped": false}], ["attack", 1, ["bear"], 0],
+    ["check", {"perm": "bear", "power": 2}], ["to", 1, "Main2"], ["check", {"life": 38}]
+    ]}
+  ],
+  "Sphere of Safety": [
+   {"name": "with 3 enchantments two attackers cost 6, paid or not attacked",
+    "seats": [{"hand": ["font_w", "sphere_of_safety", "charm_a", "charm_b"]}, {"hand": ["font_r", "bear", "bear"]}],
+    "steps": [
+    ["play", 0, "font_w"], ["cast", 0, "charm_a"], ["resolve"], ["cast", 0, "charm_b"], ["resolve"],
+    ["ability", 0, "font_w", 0], ["cast", 0, "sphere_of_safety"], ["resolve"], ["to", 1, "Main1"],
+    ["play", 1, "font_r"], ["cast", 1, "bear"], ["resolve"], ["cast", 1, "bear"], ["resolve"], ["to", 0, "Main1"],
+    ["to", 1, "Main1"], ["answer", {"pay": false}], ["attack", 1, ["bear", "bear"], 0], ["to", 1, "Main2"],
+    ["check", {"asked": ["attackCost seat=1 cost=6"], "life": 40}], ["to", 0, "Main1"], ["to", 1, "Main1"],
+    ["attack", 1, ["bear", "bear"], 0], ["to", 1, "Main2"],
+    ["check", {"asked": ["attackCost seat=1 cost=6"], "life": 36}]
+    ]}
+  ],
+  "Three Tree City": [
+   {"name": "mana of the chosen colour for each of 3 creatures of the chosen type, not the Elf",
+    "seats": [{"hand": ["three_tree_city", "font_r", "dwarf", "dwarf", "dwarf", "elf"]}, {"hand": []}],
+    "steps": [
+    ["answer", {"word": "Dwarf"}], ["play", 0, "three_tree_city"], ["mana", 0, "three_tree_city", 0],
+    ["check", {"pool": {"Colorless": 1}}], ["cast", 0, "dwarf"], ["resolve"], ["cast", 0, "dwarf"], ["resolve"],
+    ["cast", 0, "dwarf"], ["resolve"], ["cast", 0, "elf"], ["resolve"], ["to", 1, "Main1"], ["to", 0, "Main1"],
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["answer", {"color": "Green"}],
+    ["ability", 0, "three_tree_city", 0],
+    ["check", {"asked": ["color seat=0 amount=3"], "pool": {"Red": 7, "Green": 3}, "perm": "three_tree_city", "tapped": true}]
+    ]}
+  ],
+  "Esper Sentinel": [
+   {"name": "first noncreature spell asks {X} = its power 2; paid, no card; second spell and creature spells ask nothing",
+    "seats": [{"hand": ["font_w", "esper_sentinel", "banner"]}, {"hand": ["font_r", "charm_a", "charm_b", "bear"]}],
+    "steps": [
+    ["play", 0, "font_w"], ["ability", 0, "font_w", 0], ["cast", 0, "esper_sentinel"], ["resolve"],
+    ["cast", 0, "banner"], ["resolve"], ["check", {"perm": "esper_sentinel", "power": 2}], ["to", 1, "Main1"],
+    ["play", 1, "font_r"], ["cast", 1, "bear"], ["check", {"stack": 1}], ["resolve"],
+    ["check", {"asked": [], "hand": 4}], ["cast", 1, "charm_a"], ["check", {"stack": 2}], ["answer", {"use": true}],
+    ["resolve"], ["check", {"asked": ["optional seat=1 cost=2"], "hand": 4}],
+    ["check", {"seat": 1, "perm": "font_r", "tapped": true}], ["cast", 1, "charm_b"], ["check", {"stack": 1}],
+    ["resolve"], ["check", {"asked": [], "hand": 4}]
+    ]},
+   {"name": "not paid: you draw",
+    "seats": [{"hand": ["font_w", "esper_sentinel", "banner"]}, {"hand": ["font_r", "charm_a"]}],
+    "steps": [
+    ["play", 0, "font_w"], ["ability", 0, "font_w", 0], ["cast", 0, "esper_sentinel"], ["resolve"],
+    ["cast", 0, "banner"], ["resolve"], ["to", 1, "Main1"], ["play", 1, "font_r"], ["check", {"hand": 4}],
+    ["cast", 1, "charm_a"], ["answer", {"use": false}], ["resolve"],
+    ["check", {"asked": ["optional seat=1 cost=2"], "hand": 5}],
+    ["check", {"seat": 1, "perm": "font_r", "tapped": false}]
+    ]},
+   {"name": "it died first: its last power counts (ruling 2021-06-18)",
+    "seats": [{"hand": ["font_w", "esper_sentinel", "banner"]}, {"hand": ["font_r", "charm_a", "slay"]}],
+    "steps": [
+    ["play", 0, "font_w"], ["ability", 0, "font_w", 0], ["cast", 0, "esper_sentinel"], ["resolve"],
+    ["cast", 0, "banner"], ["resolve"], ["to", 1, "Main1"], ["play", 1, "font_r"], ["cast", 1, "charm_a"],
+    ["cast", 1, "slay", [{"card": "esper_sentinel"}]], ["resolveOne"],
+    ["check", {"graveyard": ["esper_sentinel", 1], "hand": 4}], ["answer", {"use": false}], ["resolve"],
+    ["check", {"asked": ["optional seat=1 cost=2"], "hand": 5}]
+    ]},
+   {"name": "power 0: {0} is asked, and you draw if it is declined (ruling 2021-06-18)",
+    "seats": [{"hand": ["font_w", "esper_sentinel", "murk"]}, {"hand": ["charm_a"]}],
+    "steps": [
+    ["play", 0, "font_w"], ["ability", 0, "font_w", 0], ["cast", 0, "esper_sentinel"], ["resolve"],
+    ["cast", 0, "murk"], ["resolve"], ["check", {"perm": "esper_sentinel", "power": 0}], ["to", 1, "Main1"],
+    ["cast", 1, "charm_a"], ["answer", {"use": false}], ["resolve"],
+    ["check", {"asked": ["optional seat=1 cost=0"], "hand": 5}]
+    ]}
+  ],
+  "Component Pouch": [
+   {"name": "a roll of 1-9 puts one component counter on it; the counter is spent for two different colours",
+    "seats": [{"hand": ["font_r", "component_pouch"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "component_pouch"], ["resolve"],
+    ["offered", 0, "component_pouch", 0, false], ["ability", 0, "component_pouch", 1], ["resolve"], ["roll", 0, 1, 9],
+    ["check", {"perm": "component_pouch", "named": ["component", 1], "tapped": true}], ["to", 1, "Main1"],
+    ["to", 0, "Main1"], ["answer", {"combination": ["White", "Blue"]}], ["ability", 0, "component_pouch", 0],
+    ["check", {"asked": ["combinations seat=0 n=10"], "pool": {"White": 1, "Blue": 1}}],
+    ["check", {"perm": "component_pouch", "named": ["component", 0], "tapped": true}]
+    ]},
+   {"name": "a roll of 10-20 puts two component counters on it",
+    "seats": [{"hand": ["font_r", "component_pouch"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "component_pouch"], ["resolve"],
+    ["ability", 0, "component_pouch", 1], ["resolve"], ["roll", 0, 10, 20],
+    ["check", {"perm": "component_pouch", "named": ["component", 2]}]
+    ]}
+  ],
+  "Savage Ventmaw": [
+   {"name": "attacking adds RRRGGG that stays through steps and after it dies, and is gone next turn (ruling 2015-02-25)",
+    "seats": [{"hand": ["font_r", "font_g", "savage_ventmaw", "goblin", "slay"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["to", 1, "Main1"], ["to", 0, "Main1"], ["play", 0, "font_g"], ["ability", 0, "font_r", 0],
+    ["ability", 0, "font_g", 0], ["cast", 0, "savage_ventmaw"], ["resolve"],
+    ["check", {"perm": "savage_ventmaw", "keyword": "flying"}], ["to", 1, "Main1"], ["to", 0, "Main1"],
+    ["attack", 0, ["savage_ventmaw"], 1], ["resolve"], ["check", {"pool": {"Red": 3, "Green": 3}}], ["to", 0, "Main2"],
+    ["check", {"pool": {"Red": 3, "Green": 3}}], ["check", {"seat": 1, "life": 36}], ["cast", 0, "goblin"],
+    ["resolve"], ["check", {"pool": {"Red": 2, "Green": 3}}], ["cast", 0, "slay", [{"card": "savage_ventmaw"}]],
+    ["resolve"], ["check", {"graveyard": ["savage_ventmaw", 1], "pool": {"Red": 2, "Green": 3}}], ["to", 1, "Main1"],
+    ["check", {"pool": {}}]
+    ]}
+  ],
+  "Sword of Hours": [
+   {"name": "a result above the 6 damage doubles the counter",
+    "seats": [{"hand": ["font_r", "sword_of_hours", "ogre"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "sword_of_hours"], ["resolve"],
+    ["cast", 0, "ogre"], ["resolve"], ["ability", 0, "sword_of_hours", 0, [{"card": "ogre"}]], ["resolve"],
+    ["to", 1, "Main1"], ["to", 0, "Main1"], ["attack", 0, ["ogre"], 1], ["resolve"],
+    ["check", {"perm": "ogre", "counters": 1, "power": 6}], ["to", 0, "Main2"], ["roll", 0, 7, 12],
+    ["check", {"rolled": 1, "perm": "ogre", "counters": 2, "power": 7}], ["check", {"seat": 1, "life": 34}]
+    ]},
+   {"name": "a result not above the damage doubles nothing",
+    "seats": [{"hand": ["font_r", "sword_of_hours", "ogre"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "sword_of_hours"], ["resolve"],
+    ["cast", 0, "ogre"], ["resolve"], ["ability", 0, "sword_of_hours", 0, [{"card": "ogre"}]], ["resolve"],
+    ["to", 1, "Main1"], ["to", 0, "Main1"], ["attack", 0, ["ogre"], 1], ["to", 0, "Main2"], ["roll", 0, 1, 6],
+    ["check", {"rolled": 1, "perm": "ogre", "counters": 1}], ["check", {"seat": 1, "life": 34}], ["to", 1, "Main1"], ["to", 0, "Main1"], ["attack", 0, ["ogre"], 1], ["resolve"], ["check", {"perm": "ogre", "counters": 2}], ["to", 0, "Main2"], ["roll", 1, 8, 12], ["check", {"rolled": 2, "perm": "ogre", "counters": 4, "power": 9}]
+    ]},
+   {"name": "a 12 doubles even when the damage is 14",
+    "seats": [{"hand": ["font_r", "sword_of_hours", "titan"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "sword_of_hours"], ["resolve"],
+    ["cast", 0, "titan"], ["resolve"], ["ability", 0, "sword_of_hours", 0, [{"card": "titan"}]], ["resolve"],
+    ["to", 1, "Main1"], ["to", 0, "Main1"], ["attack", 0, ["titan"], 1], ["to", 0, "Main2"], ["roll", 0, 12, 12],
+    ["check", {"perm": "titan", "counters": 2}], ["check", {"seat": 1, "life": 26}]
+    ]},
+   {"name": "the creature died: the die is rolled and nothing is doubled (ruling 2021-07-23)",
+    "seats": [{"hand": ["font_r", "sword_of_hours", "ogre"]}, {"hand": ["wall"]}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "sword_of_hours"], ["resolve"],
+    ["cast", 0, "ogre"], ["resolve"], ["ability", 0, "sword_of_hours", 0, [{"card": "ogre"}]], ["resolve"],
+    ["to", 1, "Main1"], ["cast", 1, "wall"], ["resolve"], ["to", 0, "Main1"], ["attack", 0, ["ogre"], 1], ["resolve"],
+    ["block", 1, "wall", "ogre"], ["to", 0, "Main2"], ["roll", 0, 7, 12],
+    ["check", {"rolled": 1, "graveyard": ["ogre", 1], "battlefield": ["sword_of_hours", 1]}]
+    ]}
+  ],
+  "Vexing Puzzlebox": [
+   {"name": "the mana is there at once without the stack; the counters come after, equal to the roll (ruling 2022-06-10)",
+    "seats": [{"hand": ["font_r", "vexing_puzzlebox"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "vexing_puzzlebox"], ["resolve"],
+    ["answer", {"color": "Green"}], ["ability", 0, "vexing_puzzlebox", 0], ["roll", 0, 2, 20],
+    ["check", {"asked": ["color seat=0 amount=1"], "pool": {"Red": 6, "Green": 1}, "stack": 1, "rolled": 1}],
+    ["check", {"perm": "vexing_puzzlebox", "named": ["charge", 0], "tapped": true}], ["resolve"],
+    ["check", {"perm": "vexing_puzzlebox", "named": ["charge", "roll0"]}]
+    ]},
+   {"name": "every roll adds its result; 100 counters fetch an artifact onto the battlefield",
+    "seats": [{"hand": ["font_r", "vexing_puzzlebox", "dice_cup"], "library": ["relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a", "relic_a"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "vexing_puzzlebox"], ["resolve"],
+    ["cast", 0, "dice_cup"], ["resolve"],
+    ["repeat", {"perm": "vexing_puzzlebox", "atLeast": ["charge", 100]}, [["ability", 0, "dice_cup", 0], ["resolve"]]],
+    ["check", {"perm": "vexing_puzzlebox", "named": ["charge", "rolls"]}], ["ability", 0, "vexing_puzzlebox", 1],
+    ["resolve"], ["check", {"asked": ["search seat=0"], "battlefield": ["relic_a", 1]}],
+    ["check", {"perm": "vexing_puzzlebox", "named": ["charge", "rolls-100"], "tapped": true}]
+    ]}
+  ],
+  "Rakish Heir": [
+   {"name": "a Vampire that deals combat damage to a player gets a +1/+1 counter",
+    "seats": [{"hand": ["font_r", "rakish_heir", "bat"]}, {"hand": []}],
+    "steps": [
+    ["play", 0, "font_r"], ["ability", 0, "font_r", 0], ["cast", 0, "rakish_heir"], ["resolve"], ["cast", 0, "bat"],
+    ["resolve"], ["check", {"perm": "bat", "power": 2}], ["to", 1, "Main1"], ["to", 0, "Main1"],
+    ["attack", 0, ["bat"], 1], ["to", 0, "Main2"], ["check", {"perm": "bat", "counters": 1, "power": 3}],
+    ["check", {"seat": 1, "life": 38}]
+    ]}
+  ]
+ }
+}

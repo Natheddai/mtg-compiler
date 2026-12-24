@@ -494,6 +494,7 @@ public sealed class ManifestOracle
     {
         var node = Str(a, "static");
         if (node == null || !V.GetProperty("staticNodes").TryGetProperty(node, out var rule)) return;
+        if (node == "attackCost" && Prop(a, "per", out var per) && !OwnPermanents(per)) Bad("Unimplemented"); // E10: the token $yourPermanents (abilityShapes.tokens)
         // 0.3.45 (manifest v06.staticAmountNodes): an amount object in power/toughness only on these nodes.
         if (V.TryGetProperty("staticAmountNodes", out var san) && !Has(san.GetProperty("nodes"), node))
             foreach (var pf in new[] { "power", "toughness" }) if (Prop(a, pf, out var pv) && pv.ValueKind == JsonValueKind.Object) Bad("Unimplemented");
@@ -991,7 +992,7 @@ public sealed class ManifestOracle
         {
             var cn = c.ValueKind == JsonValueKind.Object ? Str(c, "cost") : null;
             if (cn == null) { Bad("Structure"); return; }
-            if (!V.GetProperty("costs").GetProperty("kinds").TryGetProperty(cn, out var ck)) { Bad("Vocabulary"); return; }
+            if (!V.GetProperty("costs").GetProperty("kinds").TryGetProperty(cn, out var ck) || !InVersion(ck)) { Bad("Vocabulary"); return; }
             int before = bad.Count;
             Fields(c, ck.GetProperty("params"), "cost", null, c, "cost");
             if (bad.Count != before) return;
@@ -1011,7 +1012,7 @@ public sealed class ManifestOracle
             if (c.ValueKind != JsonValueKind.Object) { Bad("Structure"); allImpl = false; continue; }
             var cn = Str(c, "cost");
             if (cn == null) { Bad("Structure"); allImpl = false; continue; }
-            if (!V.GetProperty("costs").GetProperty("kinds").TryGetProperty(cn, out var ck)) { Bad("Vocabulary"); allImpl = false; continue; }
+            if (!V.GetProperty("costs").GetProperty("kinds").TryGetProperty(cn, out var ck) || !InVersion(ck)) { Bad("Vocabulary"); allImpl = false; continue; }
             string cpos = kind == "keyword" ? "activated" : kind;
             if (!Has(ck.GetProperty("positions"), cpos) || (spec.GetProperty("costs").GetArrayLength() > 0 && !Has(spec.GetProperty("costs"), cn))) { Bad("Slot"); allImpl = false; continue; }
             int before = bad.Count;
@@ -1048,13 +1049,109 @@ public sealed class ManifestOracle
         }
     }
 
+    // ---------------------------------------------------------------- E10: whole effect lists and event references
+    /// <summary>Manifest abilityShapes: these effects are one of the listed patterns of this ability kind. A pattern object matches with
+    /// exactly the same fields, an array element by element, a string "$..." by the token's meaning (abilityShapes.tokens).</summary>
+    private bool AbilityShape(JsonElement v, string kind)
+        => V.TryGetProperty("abilityShapes", out var sh) && sh.GetProperty("shapes").EnumerateArray().Any(s => InVersion(s) && Str(s, "kind") == kind && Fits(s.GetProperty("effects"), v, v));
+    private static bool Number(JsonElement v, int least) => v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out int n) && n >= least;
+    private static List<string>? Strings(JsonElement v) => v.ValueKind == JsonValueKind.Array && v.GetArrayLength() > 0 && v.EnumerateArray().All(x => x.ValueKind == JsonValueKind.String)
+        ? v.EnumerateArray().Select(x => x.GetString()!).ToList() : null;
+    private bool Fits(JsonElement p, JsonElement v, JsonElement all)
+    {
+        if (p.ValueKind == JsonValueKind.String && p.GetString()!.StartsWith('$'))
+        {
+            string[] five = { "W", "U", "B", "R", "G" };
+            switch (p.GetString())
+            {
+                case "$n": return Number(v, 1);
+                case "$nat": return Number(v, 0);
+                case "$die": return Number(v, 2);
+                case "$generic": return Number(v, 1) || v.ValueKind == JsonValueKind.Object && v.EnumerateObject().Count() == 3 && Str(v, "kind") == "statOf" && Str(v, "of") == "source"
+                    && Str(v, "stat") is "power" or "toughness" or "manaValue";
+                case "$color": return v.ValueKind == JsonValueKind.String && five.Contains(v.GetString());
+                case "$colors": return Strings(v) is { } cs && cs.All(c => c == "C" || five.Contains(c));
+                case "$otherColors": return Strings(v) is { } os && os.All(five.Contains) && os.Distinct().Count() == os.Count;
+                case "$counter": return v.ValueKind == JsonValueKind.String && (v.GetString() == "p1p1" || NamedCounter(v.GetString()!) == true);
+                case "$yourPermanents": return OwnPermanents(v);
+                case "$counterRows": return CounterRows(v, all[0]);
+                default: return false;
+            }
+        }
+        if (p.ValueKind != v.ValueKind) return false;
+        if (p.ValueKind == JsonValueKind.Object)
+            return p.EnumerateObject().Count() == v.EnumerateObject().Count() && p.EnumerateObject().All(f => Prop(v, f.Name, out var w) && Fits(f.Value, w, all));
+        if (p.ValueKind == JsonValueKind.Array)
+            return p.GetArrayLength() == v.GetArrayLength() && Enumerable.Range(0, p.GetArrayLength()).All(i => Fits(p[i], v[i], all));
+        return Canon(p) == Canon(v);
+    }
+    /// <summary>Token $yourPermanents (also a static attackCost's `per`).</summary>
+    private bool OwnPermanents(JsonElement v)
+        => Str(v, "of") == "permanent" && Str(v, "controller") == "you" && v.EnumerateObject().All(f => f.Name switch
+        {
+            "of" or "controller" => true,
+            "types" => Strings(f.Value) is { } ts && ts.All(t => Has(M.GetProperty("cardTypes"), t)),
+            "subtypes" => f.Value.ValueKind == JsonValueKind.Array && f.Value.GetArrayLength() > 0 && f.Value.EnumerateArray().All(x => x.ValueKind == JsonValueKind.String ? x.GetString() != ""
+                : x.ValueKind == JsonValueKind.Object && x.EnumerateObject().Count() == 1 && Str(x, "chosen") == "creatureType"),
+            _ => false,
+        });
+    private bool CounterRows(JsonElement v, JsonElement roll)
+    {
+        if (v.ValueKind != JsonValueKind.Array || v.GetArrayLength() == 0 || !Prop(roll, "sides", out var sd) || !Number(sd, 2)) return false;
+        int sides = sd.GetInt32(), next = 1;
+        for (int i = 0; i < v.GetArrayLength(); i++)
+        {
+            var r = v[i];
+            if (r.ValueKind != JsonValueKind.Object || r.EnumerateObject().Any(f => f.Name is not ("min" or "max" or "effects"))) return false;
+            if (!Prop(r, "min", out var mn) || !Number(mn, next) || mn.GetInt32() > sides) return false;
+            int to = sides;
+            if (Prop(r, "max", out var mx)) { if (!Number(mx, mn.GetInt32()) || mx.GetInt32() > sides) return false; to = mx.GetInt32(); }
+            else if (i != v.GetArrayLength() - 1) return false;
+            next = to + 1;
+            if (!Prop(r, "effects", out var ef) || ef.ValueKind != JsonValueKind.Array || ef.GetArrayLength() != 1 || ef[0].ValueKind != JsonValueKind.Object || ef[0].EnumerateObject().Count() != 4
+                || Str(ef[0], "node") != "addCounters" || !(Str(ef[0], "kind") is string k && (k == "p1p1" || NamedCounter(k) == true)) || !Prop(ef[0], "count", out var n) || !Number(n, 1)
+                || !Prop(ef[0], "target", out var tg) || Canon(tg) != "{\"self\":true}") return false;
+        }
+        return true;
+    }
+
+    /// <summary>Manifest eventReferences: "that much" (eventAmount) and "it" (triggerObject) only where the trigger's event supplies them, in
+    /// every version.</summary>
+    private void EventReferences(JsonElement effects, string kind, JsonElement owner)
+    {
+        if (!V.TryGetProperty("eventReferences", out var er)) return;
+        bool much = false, it = false, payer = false;
+        void Walk(JsonElement x)
+        {
+            if (x.ValueKind == JsonValueKind.Array) foreach (var y in x.EnumerateArray()) Walk(y);
+            if (x.ValueKind != JsonValueKind.Object) return;
+            if (Str(x, "kind") == "eventAmount") much = true;
+            if (Str(x, "player") == "triggerPlayer") payer = true; // "unless that player pays"
+            if (Str(x, "ref") == "triggerObject" || minor >= 30 && Str(x, "kind") == "statOf" && Str(x, "of") == "triggerObject") it = true; // v0.30: "its power"
+            foreach (var f in x.EnumerateObject()) if (f.Name != "ability") Walk(f.Value); // a reflexive or token ability has an event of its own
+        }
+        Walk(effects);
+        if (!much && !it && !payer) return;
+        if (kind != "triggered") { Bad("Constraint"); return; }
+        if (!Prop(owner, "trigger", out var tr) || Str(tr, "on") is not string on) return;
+        var events = new List<string> { on };
+        if (Prop(tr, "orOn", out var or) && or.ValueKind == JsonValueKind.Array) events.AddRange(or.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.String).Select(x => x.GetString()!));
+        bool other = Prop(tr, "partner", out _) || Prop(tr, "source", out var src) && src.ValueKind == JsonValueKind.Object && !Prop(src, "self", out _);
+        if (payer && events.Any(x => !er.TryGetProperty("playerEvents", out var pe) || !Has(pe, x))) { Bad("Constraint"); return; }
+        if (much && events.Any(x => !Has(er.GetProperty("amountEvents"), x)) || it && (!other || events.Any(x => !Has(er.GetProperty("objectEvents"), x)))) Bad("Constraint");
+    }
+
     // ---------------------------------------------------------------- effects
     private void Effects(JsonElement v, string kind, JsonElement owner)
     {
+        EventReferences(v, kind, owner);
         if (v.ValueKind != JsonValueKind.Array) { Bad("Structure"); return; }
         var ak = V.GetProperty("abilityKinds").GetProperty(kind);
         int count = v.GetArrayLength();
         if (count == 0) { Bad("Structure"); return; }
+        if (AbilityShape(v, kind)) return; // E10 (manifest abilityShapes): judged whole
+        if (kind == "triggered" && V.TryGetProperty("triggerAddManaNot", out var tam)
+            && v.EnumerateArray().Any(e => Str(e, "node") == "addMana" && e.EnumerateObject().Any(f => Has(tam, f.Name)))) Bad("Unimplemented"); // E10
         if (V.TryGetProperty("counterThenExile", out var cte) && InVersion(cte) && Has(cte.GetProperty("kinds"), kind) && Canon(v) == Canon(cte.GetProperty("effects")))
         { // E9b (manifest counterThenExile): whole, of exactly that trigger
             if (!Prop(owner, "trigger", out var ctt) || Canon(ctt) != Canon(cte.GetProperty("trigger"))) Bad("Unimplemented");

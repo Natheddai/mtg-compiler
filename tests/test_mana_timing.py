@@ -145,7 +145,7 @@ def _build(builder, regex, text, man):
      mana_timing.build_any_color, mana_timing.ANY_COLOR_REGEX, "{T}: Add one mana of any color.", "mana_any_color"),
     (lambda m: m["v06"]["activatedTargets"].update(addMana=[]),
      mana_timing.build_any_color, mana_timing.ANY_COLOR_REGEX, "{T}: Add one mana of any color.", "mana_any_color"),
-    (lambda m: m["v06"]["effects"]["addMana"]["slots"]["amount"].update(since="0.42"),
+    (lambda m: m["v06"]["effects"]["addMana"]["slots"]["amount"].update(since="0.43"),
      mana_timing.build_symbols, mana_timing.SYMBOLS_REGEX, "{T}: Add {R}{R}.", "mana_symbols"),
     (lambda m: m["v06"]["abilityKinds"]["activated"].update(implementedEffectsMax=1),
      mana_timing.build_symbols, mana_timing.SYMBOLS_REGEX, "{T}: Add {R}{G}.", "mana_symbols"),
@@ -265,8 +265,8 @@ def test_ablation_the_restriction_gate_is_named(ablate):
     ("Fíli and Kíli, Joyous",
      "Haste\n{T}: Add {R}{R}. Spend this mana only to cast Dwarf, Equipment, and Saga spells.",
      "Legendary Creature — Dwarf Bard", "Spend this mana only to cast Dwarf, Equipment, and Saga spells.", "0.26"),
-    ("Arena of Glory probe", "{T}: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end"
-     " of turn.", "Land", "If any of that mana is spent on a creature spell, it gains haste until end of turn.", DSL),
+    ("Unread rider probe", "{T}: Add {R}{R}. If any of that mana is spent on an artifact spell, it gains haste until"
+     " end of turn.", "Land", "If any of that mana is spent on an artifact spell, it gains haste until end of turn.", DSL),
 ])
 def test_a_mana_line_is_never_read_without_what_follows_it(name, text, type_line, restriction, dsl):
     _abilities, residue, _missing = _out(text, dsl)
