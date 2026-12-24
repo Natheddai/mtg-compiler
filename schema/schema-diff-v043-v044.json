@@ -1,0 +1,24 @@
+{
+  "oldVersion": "0.43",
+  "newVersion": "0.44",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/abilityV06/oneOf/2/if/properties/static/enum: \u002BcastForManaValue",
+    "enum #/$defs/effectV06/properties/compare/enum: \u002B\u003C=",
+    "enum #/$defs/effectV06/properties/compare/enum: \u002B=",
+    "enum #/$defs/effectV06/properties/library/enum: \u002BexiledControllers",
+    "enum #/$defs/effectV06/properties/node/enum: \u002BcastFree",
+    "enum #/$defs/spellTarget/enum: \u002BtargetCreatureYouDontControl",
+    "$def: \u002Bflashback",
+    "property #/$defs/effectV06: \u002Bcompare",
+    "property #/$defs/effectV06: \u002BmanaValue",
+    "property #/$defs/flashback: \u002Bmana",
+    "property #/$defs/flashback: \u002Btap",
+    "property #/$defs/spellBody: \u002Bflashback",
+    "property #/$defs/spellBody: \u002Boverload"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}
