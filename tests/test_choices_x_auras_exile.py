@@ -176,3 +176,16 @@ def test_every_shape_new_in_dsl_043_is_read():
         if row["since"] == "0.43":
             want = [e["node"] for e in row["effects"]]
             assert any(n[i:i + len(want)] == want for n in nodes for i in range(len(n))), row["name"]
+
+
+@pytest.mark.parametrize("bonus, power, toughness", [("+1/+0", 1, 0), ("+0/+2", 0, 2), ("+2/+2", 2, 2)])
+def test_an_enchanted_bonus_reads_each_half_as_printed(bonus, power, toughness):
+    """A zero half stays 0 (C4): "+1/+0 for each" is not +1/+1."""
+    text = f"Enchant creature\nEnchanted creature gets {bonus} for each artifact you control."
+    entry = {**REAL["All That Glitters"], "oracle_text": text}
+    card, residue = deck_report.compile_card(entry, DSL, MAN)
+    assert residue == [] and judge(card, entry)[0] == "match"
+    static = next(a for a in card["abilities"] if a.get("static") == "modifyPT")
+    for key, n in (("power", power), ("toughness", toughness)):
+        got = static[key]
+        assert got == 0 if n == 0 else (got["kind"], got.get("times", 1)) == ("count", n)

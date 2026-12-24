@@ -54,7 +54,8 @@ def _per(m: re.Match, man: dict, dsl: str) -> dict | Refused:
     of["anyTypes" if len(names) > 1 else "types"] = names
 
     def amount(n: str):
-        return {"kind": "count", "of": of, **({"times": int(n)} if int(n) > 1 else {})}
+        # a zero stays the integer 0; N above one is `times`
+        return 0 if int(n) == 0 else {"kind": "count", "of": of, **({"times": int(n)} if int(n) > 1 else {})}
 
     abilities = [{"kind": "static", "static": "modifyPT", "affected": dict(_HOST), "duration": "indefinite",
                   "power": amount(m.group("p")), "toughness": amount(m.group("t"))}]
