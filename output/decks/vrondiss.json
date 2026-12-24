@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.60",
-  "dsl": "0.42",
+  "engine": "0.3.65",
+  "dsl": "0.43",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -122,9 +122,7 @@
     {
       "name": "Dragonhawk, Fate's Tempest",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever ~ enters or attacks, exile the top X cards of your library, where X is the number of creatures you control with power 4 or greater.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dragonlord's Servant",
@@ -191,9 +189,7 @@
     {
       "name": "Green Sun's Twilight",
       "count": 1,
-      "status": "residue",
-      "blocker": "Reveal the top X plus one cards of your library.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Gruul Turf",
@@ -225,16 +221,12 @@
     {
       "name": "Klauth's Will",
       "count": 1,
-      "status": "residue",
-      "blocker": "Choose one.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Magmaquake",
       "count": 1,
-      "status": "residue",
-      "blocker": "~ deals X damage to each creature without flying and each planeswalker.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Mithril Coat",
@@ -261,9 +253,7 @@
     {
       "name": "Outpost Siege",
       "count": 1,
-      "status": "residue",
-      "blocker": "As this enchantment enters, choose Khans or Dragons.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Patchwork Banner",
@@ -273,9 +263,7 @@
     {
       "name": "Path of Ancestry",
       "count": 1,
-      "status": "residue",
-      "blocker": "When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Rampant Growth",
@@ -285,9 +273,7 @@
     {
       "name": "Return to Nature",
       "count": 1,
-      "status": "residue",
-      "blocker": "Choose one —.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Rhythm of the Wild",
@@ -393,9 +379,7 @@
     {
       "name": "Tyvar's Stand",
       "count": 1,
-      "status": "residue",
-      "blocker": "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Underdark Rift",
@@ -439,9 +423,7 @@
     {
       "name": "You Look Upon the Tarrasque",
       "count": 1,
-      "status": "residue",
-      "blocker": "Choose one —.",
-      "refusal": null
+      "status": "supported"
     }
   ],
   "cards": [
@@ -1398,6 +1380,92 @@
       ]
     },
     {
+      "id": "dragonhawk_fate_s_tempest",
+      "oracleId": "f7f435bc-1716-4412-9505-a1f2f2d83d08",
+      "name": "Dragonhawk, Fate's Tempest",
+      "manaCost": "{3}{R}{R}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Bird",
+        "Dragon"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 5,
+      "toughness": 5,
+      "text": "Flying\nWhenever Dragonhawk enters or attacks, exile the top X cards of your library, where X is the number of creatures you control with power 4 or greater. You may play those cards until your next end step. At the beginning of your next end step, Dragonhawk deals 2 damage to each opponent for each of those cards that are still exiled.",
+      "keywords": [
+        "flying"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            },
+            "orOn": [
+              "attacks"
+            ]
+          },
+          "effects": [
+            {
+              "node": "exileTop",
+              "count": {
+                "kind": "count",
+                "of": {
+                  "of": "permanent",
+                  "types": [
+                    "Creature"
+                  ],
+                  "controller": "you",
+                  "stats": [
+                    {
+                      "stat": "power",
+                      "op": ">=",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              "play": "untilYourNextEndStep",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            },
+            {
+              "node": "delayed",
+              "at": "yourNextEndStep",
+              "ability": {
+                "effects": [
+                  {
+                    "node": "damage",
+                    "amount": {
+                      "kind": "stillExiled",
+                      "times": 2
+                    },
+                    "target": {
+                      "of": "player",
+                      "mode": "each",
+                      "controller": "opponent"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "dragonlord_s_servant",
       "oracleId": "faf81ae0-0b35-45ef-a50d-6cecf0c0eeeb",
       "name": "Dragonlord's Servant",
@@ -1971,6 +2039,62 @@
       ]
     },
     {
+      "id": "green_sun_s_twilight",
+      "oracleId": "0221330a-3e7a-40aa-9c78-85c88a4c1a53",
+      "name": "Green Sun's Twilight",
+      "manaCost": "{X}{G}",
+      "types": [
+        "Sorcery"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "text": "Reveal the top X plus one cards of your library. Choose a creature card and/or a land card from among them. Put those cards into your hand and the rest on the bottom of your library in a random order. If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.",
+      "spell": {
+        "targets": "none",
+        "effects": [
+          {
+            "node": "lookTop",
+            "count": {
+              "kind": "x",
+              "plus": 1
+            },
+            "reveal": true,
+            "take": {
+              "each": [
+                {
+                  "of": "card",
+                  "types": [
+                    "Creature"
+                  ]
+                },
+                {
+                  "of": "card",
+                  "types": [
+                    "Land"
+                  ]
+                }
+              ],
+              "atLeast": 1
+            },
+            "destination": "hand",
+            "alternative": {
+              "destination": "battlefield",
+              "if": {
+                "condition": "compare",
+                "left": {
+                  "kind": "x"
+                },
+                "op": "atLeast",
+                "right": 5
+              }
+            },
+            "rest": "bottomRandom"
+          }
+        ]
+      }
+    },
+    {
       "id": "gruul_turf",
       "oracleId": "657243dd-e479-4f4b-99d2-09b55d833a35",
       "name": "Gruul Turf",
@@ -2247,6 +2371,122 @@
       ]
     },
     {
+      "id": "klauth_s_will",
+      "oracleId": "639926c1-c4b4-4a49-b125-0e1b584c5bb8",
+      "name": "Klauth's Will",
+      "manaCost": "{X}{R}{R}{G}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "G",
+        "R"
+      ],
+      "text": "Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Breathe Flame — Klauth's Will deals X damage to each creature without flying.\n• Smash Relics — Destroy up to X target artifacts and/or enchantments.",
+      "spell": {
+        "modes": {
+          "least": 1,
+          "most": 1,
+          "list": [
+            {
+              "name": "Breathe Flame",
+              "targets": "none",
+              "effects": [
+                {
+                  "node": "damage",
+                  "amount": {
+                    "kind": "x"
+                  },
+                  "target": {
+                    "of": "permanent",
+                    "mode": "each",
+                    "types": [
+                      "Creature"
+                    ],
+                    "notKeywords": [
+                      "flying"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Smash Relics",
+              "targets": "targetArtifactOrEnchantment",
+              "effects": [
+                {
+                  "node": "destroy",
+                  "target": {
+                    "of": "permanent",
+                    "mode": "target",
+                    "anyTypes": [
+                      "Artifact",
+                      "Enchantment"
+                    ],
+                    "quantity": {
+                      "kind": "upTo",
+                      "n": {
+                        "kind": "x"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "mostIf": {
+            "most": 2,
+            "if": {
+              "condition": "controlsCommander"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "magmaquake",
+      "oracleId": "a52037df-0be1-4c99-b9eb-b033157af203",
+      "name": "Magmaquake",
+      "manaCost": "{X}{R}{R}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "Magmaquake deals X damage to each creature without flying and each planeswalker.",
+      "spell": {
+        "targets": "none",
+        "effects": [
+          {
+            "node": "damage",
+            "amount": {
+              "kind": "x"
+            },
+            "target": {
+              "of": "permanent",
+              "mode": "each",
+              "anyOf": [
+                {
+                  "types": [
+                    "Creature"
+                  ],
+                  "notKeywords": [
+                    "flying"
+                  ]
+                },
+                {
+                  "types": [
+                    "Planeswalker"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "mithril_coat",
       "oracleId": "3dc364f3-3094-4660-80ca-9418588c7fde",
       "name": "Mithril Coat",
@@ -2379,6 +2619,83 @@
       ]
     },
     {
+      "id": "outpost_siege",
+      "oracleId": "ebb24fc7-dc71-4712-8c2a-b5920f78e55d",
+      "name": "Outpost Siege",
+      "manaCost": "{3}{R}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "As this enchantment enters, choose Khans or Dragons.\n• Khans — At the beginning of your upkeep, exile the top card of your library. Until end of turn, you may play that card.\n• Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "word",
+            "options": [
+              "Khans",
+              "Dragons"
+            ]
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "upkeep",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "exileTop",
+              "count": 1,
+              "play": "untilEndOfTurn",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "ifChosen": "Khans"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "leavesBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "damage",
+              "amount": 1,
+              "target": {
+                "mode": "target",
+                "of": "any"
+              }
+            }
+          ],
+          "ifChosen": "Dragons"
+        }
+      ]
+    },
+    {
       "id": "patchwork_banner",
       "oracleId": "4fb00dbe-1f82-4ba6-b18c-97e816d10d3a",
       "name": "Patchwork Banner",
@@ -2447,6 +2764,64 @@
       ]
     },
     {
+      "id": "path_of_ancestry",
+      "oracleId": "b473e293-59e3-4e04-acf2-622604aeb25f",
+      "name": "Path of Ancestry",
+      "types": [
+        "Land"
+      ],
+      "text": "This land enters tapped.\n{T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterTapped"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addManaIdentity",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "rider": {
+                "spentOn": {
+                  "of": "spell",
+                  "types": [
+                    "Creature"
+                  ],
+                  "sharesTypeWith": "commander"
+                },
+                "effects": [
+                  {
+                    "node": "scry",
+                    "count": 1,
+                    "target": {
+                      "controller": "you",
+                      "of": "player"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "rampant_growth",
       "oracleId": "8539f295-5d58-4436-a73a-b9277c4c7795",
       "name": "Rampant Growth",
@@ -2476,6 +2851,71 @@
             "destination": "battlefieldTapped"
           }
         ]
+      }
+    },
+    {
+      "id": "return_to_nature",
+      "oracleId": "777b8ec4-a783-4297-96b7-4f200d0eb734",
+      "name": "Return to Nature",
+      "manaCost": "{1}{G}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "text": "Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Exile target card from a graveyard.",
+      "spell": {
+        "modes": {
+          "least": 1,
+          "most": 1,
+          "list": [
+            {
+              "targets": "targetArtifact",
+              "effects": [
+                {
+                  "node": "destroy",
+                  "target": {
+                    "of": "permanent",
+                    "types": [
+                      "Artifact"
+                    ],
+                    "mode": "target"
+                  }
+                }
+              ]
+            },
+            {
+              "targets": "targetEnchantment",
+              "effects": [
+                {
+                  "node": "destroy",
+                  "target": {
+                    "of": "permanent",
+                    "types": [
+                      "Enchantment"
+                    ],
+                    "mode": "target"
+                  }
+                }
+              ]
+            },
+            {
+              "targets": "targetCardInGraveyard",
+              "effects": [
+                {
+                  "node": "moveZone",
+                  "destination": "exile",
+                  "target": {
+                    "of": "card",
+                    "zone": "graveyard",
+                    "mode": "target"
+                  }
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -3370,6 +3810,58 @@
       }
     },
     {
+      "id": "tyvar_s_stand",
+      "oracleId": "4247b667-a0a8-4995-97c7-622d20132f7d",
+      "name": "Tyvar's Stand",
+      "manaCost": "{X}{G}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "text": "Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn. (It can't be the target of spells or abilities your opponents control. Damage and effects that say \"destroy\" don't destroy it.)",
+      "spell": {
+        "targets": "targetCreatureYouControl",
+        "effects": [
+          {
+            "node": "pump",
+            "power": {
+              "kind": "x"
+            },
+            "toughness": {
+              "kind": "x"
+            },
+            "duration": "untilEndOfTurn",
+            "target": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ],
+              "mode": "target"
+            }
+          },
+          {
+            "node": "grantKeyword",
+            "duration": "untilEndOfTurn",
+            "target": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ],
+              "mode": "target"
+            },
+            "keywords": [
+              "hexproof",
+              "indestructible"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "vexing_puzzlebox",
       "oracleId": "7267ab16-2157-4b86-93ea-ca2c0fee064a",
       "name": "Vexing Puzzlebox",
@@ -3690,6 +4182,101 @@
           ]
         }
       ]
+    },
+    {
+      "id": "you_look_upon_the_tarrasque",
+      "oracleId": "231a6f8a-624a-4bff-8648-0b4ef910a6aa",
+      "name": "You Look Upon the Tarrasque",
+      "manaCost": "{4}{G}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "text": "Choose one —\n• Run and Hide — Prevent all combat damage that would be dealt to you and creatures you control this turn.\n• Gather Your Courage — Target creature gets +5/+5 and gains indestructible until end of turn. All creatures your opponents control able to block that creature this turn do so.",
+      "spell": {
+        "modes": {
+          "least": 1,
+          "most": 1,
+          "list": [
+            {
+              "name": "Run and Hide",
+              "targets": "none",
+              "effects": [
+                {
+                  "node": "preventDamage",
+                  "amount": "all",
+                  "damageScope": "combat",
+                  "duration": "untilEndOfTurn",
+                  "target": {
+                    "controller": "you",
+                    "of": "player"
+                  },
+                  "also": {
+                    "controller": "you",
+                    "mode": "each",
+                    "of": "permanent",
+                    "types": [
+                      "Creature"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Gather Your Courage",
+              "targets": "targetCreature",
+              "effects": [
+                {
+                  "node": "pump",
+                  "power": 5,
+                  "toughness": 5,
+                  "duration": "untilEndOfTurn",
+                  "target": {
+                    "mode": "target",
+                    "of": "permanent",
+                    "types": [
+                      "Creature"
+                    ]
+                  }
+                },
+                {
+                  "node": "grantKeyword",
+                  "keyword": "indestructible",
+                  "duration": "untilEndOfTurn",
+                  "target": {
+                    "mode": "target",
+                    "of": "permanent",
+                    "types": [
+                      "Creature"
+                    ]
+                  }
+                },
+                {
+                  "node": "mustBlock",
+                  "duration": "untilEndOfTurn",
+                  "by": {
+                    "controller": "opponent",
+                    "mode": "each",
+                    "of": "permanent",
+                    "types": [
+                      "Creature"
+                    ]
+                  },
+                  "target": {
+                    "mode": "target",
+                    "of": "permanent",
+                    "types": [
+                      "Creature"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }

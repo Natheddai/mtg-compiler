@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, dice, events, grants, mana_timing, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, optional, prevention, spell_targets,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -2012,6 +2012,30 @@ def match_pattern(sentence: str, dsl: str = "0.1") -> tuple[dict | None, dict | 
     return None, None
 
 
+def _read_043(s: str, dsl: str) -> tuple[str | None, dict] | None:
+    """The texts of `choices.py`, `x_costs.py`, `exile_play.py` and `auras.py` (DSL 0.43)."""
+    if not dsl_at_least(dsl, choices.SINCE):
+        return None
+    man, text = events._manifest(), " ".join(s.split())
+    built = choices.read_trigger(text, man, dsl)
+    if built is None:
+        built = exile_play.read(text, man, dsl, batch14.parse_costs)
+    if built is not None and not isinstance(built, Refused):
+        built = {"ability": built}
+    if built is None:
+        built = x_costs.spell_body(text, man, dsl, lambda t, d: parse_text(t, d))
+        if built is not None and not isinstance(built, Refused):
+            built = {"spell": built}
+    if built is None:
+        built = auras.read(text, man, dsl, lambda t: _read_sentence(t, dsl))
+    if built is None:
+        return None
+    if isinstance(built, Refused):
+        return None, {"missing_only": {"construct": built.construct, "oraclePhrase": s.strip(),
+                                       "proposedNodeShape": {"note": built.reason}}}
+    return "P160_c11", built
+
+
 def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
     """One sentence through the missing-construct detectors and the patterns -> (pattern id, fragment).
     {} is "no pattern read it"; {"missing_only": record} is a missing-construct hit."""
@@ -2024,6 +2048,9 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
     joined = batch6.read_joined(s, dsl)
     if joined is not None:                                 # P102-P104: a text only `batch6.join` makes (DSL 0.35)
         return joined
+    early = _read_043(s, dsl)                              # P164-P175 (DSL 0.43)
+    if early is not None:
+        return early
     early = batch14.read(s, events._manifest(), dsl, lambda t: _read_sentence(t, dsl))   # P146-P159 (DSL 0.42)
     if early is not None:
         return early
@@ -2511,6 +2538,9 @@ def parse_text(
     from .keywords import extract_keywords
     from .normalize import mark_after_activated
 
+    chosen = choices.read_text(oracle_text, events._manifest(), dsl, parse_text)   # P160-P163: bullets and gift (0.43)
+    if chosen is not None:
+        return chosen
     marked = batch7.strip_ability_words(mark_after_activated(oracle_text), dsl)   # card batch 7: 'Landfall — Whenever ...'
     if dsl_at_least(dsl, "0.25"):
         marked = grants.join_attach_then_grant(marked)     # P071: the attach trigger and its "That creature gains"
@@ -2521,6 +2551,9 @@ def parse_text(
     marked = batch12.join(marked, events._manifest(), dsl)   # P130/P131: a look and its continuation sentences (0.39)
     marked = batch13.join(marked, events._manifest(), dsl)   # P144/P145: a trigger and its second sentence (0.40)
     marked = batch14.join(marked, events._manifest(), dsl)   # P146-P158: sentences read only together (0.42)
+    marked = x_costs.join(marked) if dsl_at_least(dsl, "0.43") else marked   # P168
+    marked = exile_play.join(marked, dsl)                  # P169/P170
+    marked = auras.join(marked, dsl)                       # P175
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)
@@ -2533,6 +2566,7 @@ def parse_text(
     keywords, ward_abilities, remaining, kw_missing = extract_keywords([s for s, bound in marked if not bound], dsl)
     # A protection line P066/P067 read at this stamp is not a missing keyword (0.25, engine 0.3.36).
     kw_missing = [k for k in kw_missing if not grants.reads(k.get("oraclePhrase", ""), dsl)
+                  and not auras.reads(k.get("oraclePhrase", ""), events._manifest(), dsl)   # P171
                   and not isinstance(batch12.spell(k.get("oraclePhrase", ""), events._manifest(), dsl), dict)   # P135
                   and not (dsl_at_least(dsl, batch13.SINCE) and k.get("oraclePhrase", "").strip().rstrip(".") == "Myriad")]
     abilities, spell, residue, pat_missing = parse_sentences(remaining, dsl, ability_costs, if_you_do, restrictions)

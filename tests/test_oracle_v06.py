@@ -283,7 +283,10 @@ def test_corpus_exercises_every_cause():
     # draws other cards; the 2000 cards of the 0.3.53 corpus re-judged by this oracle at their 0.36 stamp flip none, in
     # support or cause (I13; checked in the re-pin's report).
     # 0.3.58 re-pin (schema v0.41): 124 supported (was 133): the generator draws from the new lists.
-    assert sum(r["verdict"]["supported"] for r in ROWS) >= 124
+    # 0.3.65 re-pin (schema v0.43): 115 supported (was 124): the generator draws from the new lists, so the same seed
+    # draws other cards; the 2000 cards of the 0.3.60 corpus re-judged by this oracle at their 0.42 stamp flip none, in
+    # support or cause (I13).
+    assert sum(r["verdict"]["supported"] for r in ROWS) >= 115
 
 
 def test_cross_check_is_still_pending():
@@ -372,6 +375,17 @@ SUPPORTED += [
     {"id": "w16", "oracleId": "o-w16", "name": "W16", "types": ["Sorcery"],
      "spell": {"targets": "none", "effects": [{"node": "scry", "target": {"controller": "you", "of": "player"}, "count": 2}]}},
 ]
+# Engine 0.3.65 (v0.43): entries the random corpus no longer draws (two keywords), a spell `exileTop`, and the spell
+# target word targetArtifactOrEnchantment.
+SUPPORTED += [creature(keywords=["trample", "storied"]),
+              {"id": "w24", "oracleId": "o-w24", "name": "W24", "types": ["Sorcery"],
+               "spell": {"targets": "none", "effects": [{"node": "exileTop", "count": 1, "target": YOU,
+                                                         "play": "untilEndOfTurn"}]}},
+              {"id": "w25", "oracleId": "o-w25", "name": "W25", "types": ["Sorcery"], "manaCost": "{X}{G}",
+               "spell": {"targets": "targetArtifactOrEnchantment", "effects": [
+                   {"node": "destroy", "target": {"mode": "target", "of": "permanent",
+                                                  "anyTypes": ["Artifact", "Enchantment"],
+                                                  "quantity": {"kind": "upTo", "n": {"kind": "x"}}}}]}}]
 SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": n, "amount": 1, "target": sel("target", w)}))
               for n in ("damage", "gainLife", "loseLife") for w in MANIFEST["v06"]["activatedTargets"][n]]
 # Engine 0.3.30 (v0.23): `rollDice` in an activated ability, one witness per word it lists.
@@ -433,7 +447,7 @@ SUPPORTED += [creature({"kind": "triggered",
                                                    if n == "mustBlock" else
                                                    {"keyword": "flying"} if n == "grantKeyword" else
                                                    {"sides": 20} if n == "rollDice" else
-                                                   {("count" if n in ("draw", "scry") else "amount"): 1}),   # scry: `count` from 0.3.50
+                                                   {("count" if n in ("draw", "scry", "exileTop") else "amount"): 1}),   # scry: `count` from 0.3.50; exileTop from 0.3.61
                                     **({"color": "R"} if n == "addMana" else {}), "target": sel("target", w)}]})
               for n, words in MANIFEST["v06"]["triggerShapes"].items() if n != "attach" for w in words]
 # Engine 0.3.8 (E2): one witness per `damageRecipient` word, judged at the manifest's own DSL (0.10).
@@ -525,6 +539,11 @@ NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}
             # Engine 0.3.52: `scry` is in the spell effectsImplemented, but its only spell shape (`scry.you`) is in
             # `effectLists.singles`, so a scry spell is judged as a list of one and the entry is never consulted.
             'v06.abilityKinds.spell.effectsImplemented["scry"]',
+            # Engine 0.3.65: the same for `exileTop` (its spell shape is in `effectLists`), and the spell word
+            # targetArtifactOrEnchantment is only the `targets` of the destroyUpToX shape, whose selector carries a
+            # quantity and so is not the shorthand.
+            'v06.abilityKinds.spell.effectsImplemented["exileTop"]',
+            'v06.selector.shorthands.target.targetArtifactOrEnchantment',
             # Engine 0.3.38 (v0.27): `eachCreatureOpponentsControl` is an alias (v06.selector.aliases) of the `each`
             # selector, which `v06.eachTarget` reads with no word from 0.27; the word and its spell triple are read only
             # in older files (README "Alias"), so removing them flips nothing at the manifest's own DSL.
@@ -641,7 +660,7 @@ def test_removing_any_reachable_constraint_changes_a_verdict():
     cards = [(r["file"]["cards"][0], r["file"]["schemaVersion"]) for r in ROWS] \
         + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES] + [(c, "0.10") for c in E2_WITNESSES] \
         + [(c, v) for c, v, _ in LATE_WITNESSES] \
-        + [(c, "0.42") for c in E9B_WITNESSES]
+        + [(c, "0.43") for c in E9B_WITNESSES]
     base = [ORACLE.check(c, v) for c, v in cards]
     dead, unwitnessed = [], []
     for i, c in enumerate(MANIFEST["v06"]["constraints"]):
@@ -848,7 +867,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.42"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.43"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

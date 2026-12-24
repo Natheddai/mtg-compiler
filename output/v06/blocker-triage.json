@@ -1,31 +1,7 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 52,
+  "cardsNotFullySupported": 35,
   "engineGaps": [
-    {
-      "cardsBlocked": [
-        "Barbarian Class",
-        "Mosswort Bridge",
-        "Obelisk of Urd",
-        "Rhythm of the Wild",
-        "Taurean Mauler",
-        "The Wandering Rescuer"
-      ],
-      "cardsUnblocked": [
-        "Obelisk of Urd"
-      ],
-      "id": "keywords-new",
-      "proposedNodeShape": {
-        "keywords": [
-          "shroud",
-          "unblockable",
-          "protection",
-          "myriad",
-          "changeling"
-        ]
-      },
-      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
-    },
     {
       "cardsBlocked": [
         "Lorehold Archivist // Restore Relic"
@@ -41,56 +17,6 @@
         ]
       },
       "title": "multi-face layouts"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Crucible of the Spirit Dragon",
-        "Dragonhawk, Fate's Tempest",
-        "Green Sun's Twilight",
-        "Kentaro, the Smiling Cat",
-        "Klauth's Will",
-        "Klauth, Unrivaled Ancient",
-        "Magmaquake",
-        "Summon: Yojimbo",
-        "Tyvar's Stand",
-        "Underdark Rift",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "variable-amounts",
-      "proposedNodeShape": {
-        "amount": {
-          "kind": "count",
-          "of": "<selector>"
-        }
-      },
-      "title": "X and counted amounts"
-    },
-    {
-      "cardsBlocked": [
-        "Banishing Slash",
-        "Druid of Purification",
-        "Klauth's Will",
-        "Return to Nature",
-        "Summon: Yojimbo",
-        "The Eternal Wanderer",
-        "The Wandering Emperor",
-        "Winds of Abandon"
-      ],
-      "cardsUnblocked": [],
-      "id": "destroy-nonCreature",
-      "proposedNodeShape": {
-        "node": "destroy",
-        "target": {
-          "mode": "target",
-          "of": "permanent",
-          "types": [
-            "Artifact"
-          ]
-        }
-      },
-      "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
     },
     {
       "cardsBlocked": [
@@ -113,12 +39,54 @@
     },
     {
       "cardsBlocked": [
+        "Banner of Kinship",
+        "Crucible of the Spirit Dragon",
+        "Kentaro, the Smiling Cat",
+        "Klauth, Unrivaled Ancient",
+        "Summon: Yojimbo",
+        "Underdark Rift",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "variable-amounts",
+      "proposedNodeShape": {
+        "amount": {
+          "kind": "count",
+          "of": "<selector>"
+        }
+      },
+      "title": "X and counted amounts"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash",
+        "Druid of Purification",
+        "Summon: Yojimbo",
+        "The Eternal Wanderer",
+        "The Wandering Emperor",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "destroy-nonCreature",
+      "proposedNodeShape": {
+        "node": "destroy",
+        "target": {
+          "mode": "target",
+          "of": "permanent",
+          "types": [
+            "Artifact"
+          ]
+        }
+      },
+      "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
+    },
+    {
+      "cardsBlocked": [
         "Barbarian Class",
         "Chaos Dragon",
         "Depala, Pilot Exemplar",
         "Glóin, Dwarf Emissary",
         "Helm of the Host",
-        "Path of Ancestry",
         "Taurean Mauler"
       ],
       "cardsUnblocked": [],
@@ -134,7 +102,6 @@
     {
       "cardsBlocked": [
         "Barbarian Class",
-        "Cori Mountain Monastery",
         "Glóin, Dwarf Emissary",
         "Mosswort Bridge",
         "Mystic Forge",
@@ -154,59 +121,6 @@
     },
     {
       "cardsBlocked": [
-        "Banner of Kinship",
-        "Druid of Purification",
-        "Klauth's Will",
-        "Outpost Siege",
-        "The Eternal Wanderer",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "choose-on-entry",
-      "proposedNodeShape": {
-        "asEnters": {
-          "choose": "creatureType|color|mode"
-        }
-      },
-      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
-    },
-    {
-      "cardsBlocked": [
-        "Cori Mountain Monastery",
-        "Depala, Pilot Exemplar",
-        "Dragonhawk, Fate's Tempest",
-        "Green Sun's Twilight",
-        "Mystic Forge",
-        "Outpost Siege"
-      ],
-      "cardsUnblocked": [],
-      "id": "library-top",
-      "proposedNodeShape": {
-        "count": 4,
-        "node": "lookAtTop",
-        "rest": "bottomRandom",
-        "take": "<selector>"
-      },
-      "title": "look at, reveal, exile or play cards from the top of a library"
-    },
-    {
-      "cardsBlocked": [
-        "Chaos Dragon",
-        "Dwarven Vigilantes",
-        "Summon: Yojimbo",
-        "The Eternal Wanderer",
-        "You Look Upon the Tarrasque"
-      ],
-      "cardsUnblocked": [],
-      "id": "attack-restrictions",
-      "proposedNodeShape": {
-        "amount": "{2}",
-        "static": "attackTax|mustAttack|mustBlock"
-      },
-      "title": "attack taxes, must-attack, blocking restrictions"
-    },
-    {
-      "cardsBlocked": [
         "Buster Sword",
         "Cadric, Soul Kindler",
         "Depala, Pilot Exemplar",
@@ -222,24 +136,6 @@
         }
       },
       "title": "optional effects ('you may', 'if you do') and optional costs"
-    },
-    {
-      "cardsBlocked": [
-        "Klauth's Will",
-        "Outpost Siege",
-        "Return to Nature",
-        "Umezawa's Jitte",
-        "You Look Upon the Tarrasque"
-      ],
-      "cardsUnblocked": [],
-      "id": "modal",
-      "proposedNodeShape": {
-        "modes": {
-          "choose": 1,
-          "options": []
-        }
-      },
-      "title": "modal spells and abilities"
     },
     {
       "cardsBlocked": [
@@ -265,27 +161,6 @@
     },
     {
       "cardsBlocked": [
-        "Cathedral of Serra",
-        "Depala, Pilot Exemplar",
-        "Mountain Stronghold",
-        "Rhythm of the Wild",
-        "The Wandering Rescuer"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-subtype-or-filter",
-      "proposedNodeShape": {
-        "affected": {
-          "mode": "each",
-          "subtypes": [
-            "Dwarf"
-          ]
-        },
-        "static": "modifyPT|grantKeyword"
-      },
-      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
-    },
-    {
-      "cardsBlocked": [
         "Barbarian Class",
         "Cadric, Soul Kindler",
         "Dáin Ironfoot",
@@ -307,22 +182,34 @@
     },
     {
       "cardsBlocked": [
-        "Dawn's Truce",
-        "Leonardo, Sewer Samurai",
-        "Prismatic Strands",
-        "Winds of Abandon"
+        "Chaos Dragon",
+        "Dwarven Vigilantes",
+        "Summon: Yojimbo",
+        "The Eternal Wanderer"
       ],
       "cardsUnblocked": [],
-      "id": "additional-cost",
+      "id": "attack-restrictions",
       "proposedNodeShape": {
-        "additionalCosts": [
-          {
-            "cost": "discard",
-            "count": 1
-          }
-        ]
+        "amount": "{2}",
+        "static": "attackTax|mustAttack|mustBlock"
       },
-      "title": "additional or alternative casting costs"
+      "title": "attack taxes, must-attack, blocking restrictions"
+    },
+    {
+      "cardsBlocked": [
+        "Banner of Kinship",
+        "Druid of Purification",
+        "The Eternal Wanderer",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "choose-on-entry",
+      "proposedNodeShape": {
+        "asEnters": {
+          "choose": "creatureType|color|mode"
+        }
+      },
+      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
     },
     {
       "cardsBlocked": [
@@ -358,23 +245,43 @@
     },
     {
       "cardsBlocked": [
-        "Dawn's Truce",
-        "Tyvar's Stand",
-        "Umezawa's Jitte",
-        "You Look Upon the Tarrasque"
+        "Barbarian Class",
+        "Mosswort Bridge",
+        "Rhythm of the Wild",
+        "Taurean Mauler"
       ],
       "cardsUnblocked": [],
-      "id": "spell-continuous",
+      "id": "keywords-new",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword|pump"
-          }
-        ],
-        "kind": "spell"
+        "keywords": [
+          "shroud",
+          "unblockable",
+          "protection",
+          "myriad",
+          "changeling"
+        ]
       },
-      "title": "spell effects that grant keywords or pump until end of turn"
+      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
+    },
+    {
+      "cardsBlocked": [
+        "Cathedral of Serra",
+        "Depala, Pilot Exemplar",
+        "Mountain Stronghold",
+        "Rhythm of the Wild"
+      ],
+      "cardsUnblocked": [],
+      "id": "static-subtype-or-filter",
+      "proposedNodeShape": {
+        "affected": {
+          "mode": "each",
+          "subtypes": [
+            "Dwarf"
+          ]
+        },
+        "static": "modifyPT|grantKeyword"
+      },
+      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
     },
     {
       "cardsBlocked": [
@@ -397,8 +304,67 @@
     },
     {
       "cardsBlocked": [
+        "Crucible of the Spirit Dragon",
+        "Glóin, Dwarf Emissary",
+        "Underdark Rift"
+      ],
+      "cardsUnblocked": [],
+      "id": "activated-cost-kinds",
+      "proposedNodeShape": {
+        "cost": "exert|exile|sacrificeOther|removeCounters"
+      },
+      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
+    },
+    {
+      "cardsBlocked": [
+        "Leonardo, Sewer Samurai",
+        "Prismatic Strands",
+        "Winds of Abandon"
+      ],
+      "cardsUnblocked": [],
+      "id": "additional-cost",
+      "proposedNodeShape": {
+        "additionalCosts": [
+          {
+            "cost": "discard",
+            "count": 1
+          }
+        ]
+      },
+      "title": "additional or alternative casting costs"
+    },
+    {
+      "cardsBlocked": [
+        "Cathedral of Serra",
+        "Dáin Ironfoot",
+        "Mountain Stronghold"
+      ],
+      "cardsUnblocked": [],
+      "id": "granted-abilities",
+      "proposedNodeShape": {
+        "ability": {},
+        "static": "grantAbility"
+      },
+      "title": "granting a quoted ability"
+    },
+    {
+      "cardsBlocked": [
         "Cadric, Soul Kindler",
-        "Ossification",
+        "Dáin Ironfoot",
+        "Helm of the Host"
+      ],
+      "cardsUnblocked": [],
+      "id": "token-rich",
+      "proposedNodeShape": {
+        "abilities": [],
+        "copyOf": "<selector>",
+        "node": "createToken"
+      },
+      "title": "tokens with granted text, copies of permanents, or other types"
+    },
+    {
+      "cardsBlocked": [
+        "Cadric, Soul Kindler",
         "The Eternal Wanderer",
         "Underdark Rift"
       ],
@@ -417,50 +383,56 @@
     {
       "cardsBlocked": [
         "Crucible of the Spirit Dragon",
-        "Glóin, Dwarf Emissary",
-        "Underdark Rift"
+        "Sensei Golden-Tail"
       ],
       "cardsUnblocked": [],
-      "id": "activated-cost-kinds",
+      "id": "counters-targets",
       "proposedNodeShape": {
-        "cost": "exert|exile|sacrificeOther|removeCounters"
+        "node": "addCounters",
+        "target": {
+          "controller": "you",
+          "mode": "each|target"
+        }
       },
-      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
+      "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
     },
     {
       "cardsBlocked": [
-        "All That Glitters",
-        "Ethereal Armor",
-        "Ossification"
+        "Banner of Kinship",
+        "Leonardo, Sewer Samurai"
       ],
       "cardsUnblocked": [],
-      "id": "aura",
+      "id": "entry-other",
       "proposedNodeShape": {
-        "keyword": "enchant",
-        "kind": "keyword",
-        "what": "<selector>"
+        "replaces": {
+          "affected": "<selector>",
+          "event": "entersBattlefield"
+        },
+        "unless": {
+          "condition": "reveal|opponents"
+        }
       },
-      "title": "Auras (enchant, enchanted creature)"
+      "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
     },
     {
       "cardsBlocked": [
-        "Cathedral of Serra",
-        "Dáin Ironfoot",
-        "Mountain Stronghold"
+        "Depala, Pilot Exemplar",
+        "Mystic Forge"
       ],
       "cardsUnblocked": [],
-      "id": "granted-abilities",
+      "id": "library-top",
       "proposedNodeShape": {
-        "ability": {},
-        "static": "grantAbility"
+        "count": 4,
+        "node": "lookAtTop",
+        "rest": "bottomRandom",
+        "take": "<selector>"
       },
-      "title": "granting a quoted ability"
+      "title": "look at, reveal, exile or play cards from the top of a library"
     },
     {
       "cardsBlocked": [
         "Crucible of the Spirit Dragon",
-        "Klauth, Unrivaled Ancient",
-        "Path of Ancestry"
+        "Klauth, Unrivaled Ancient"
       ],
       "cardsUnblocked": [],
       "id": "mana-restricted",
@@ -474,8 +446,7 @@
     {
       "cardsBlocked": [
         "The Eternal Wanderer",
-        "The Wandering Emperor",
-        "Umezawa's Jitte"
+        "The Wandering Emperor"
       ],
       "cardsUnblocked": [],
       "id": "planeswalker",
@@ -505,106 +476,6 @@
     },
     {
       "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "Dáin Ironfoot",
-        "Helm of the Host"
-      ],
-      "cardsUnblocked": [],
-      "id": "token-rich",
-      "proposedNodeShape": {
-        "abilities": [],
-        "copyOf": "<selector>",
-        "node": "createToken"
-      },
-      "title": "tokens with granted text, copies of permanents, or other types"
-    },
-    {
-      "cardsBlocked": [
-        "Dwarven Vigilantes",
-        "Ossification",
-        "Summon: Yojimbo"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-targets",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "<effect>",
-            "target": {
-              "mode": "target"
-            }
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
-    },
-    {
-      "cardsBlocked": [
-        "Crucible of the Spirit Dragon",
-        "Sensei Golden-Tail"
-      ],
-      "cardsUnblocked": [],
-      "id": "counters-targets",
-      "proposedNodeShape": {
-        "node": "addCounters",
-        "target": {
-          "controller": "you",
-          "mode": "each|target"
-        }
-      },
-      "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
-    },
-    {
-      "cardsBlocked": [
-        "Klauth's Will",
-        "Magmaquake"
-      ],
-      "cardsUnblocked": [],
-      "id": "damage-targets",
-      "proposedNodeShape": {
-        "node": "damage",
-        "target": {
-          "mode": "each|target",
-          "state": [],
-          "stats": []
-        }
-      },
-      "title": "damage to filtered targets or groups"
-    },
-    {
-      "cardsBlocked": [
-        "Banishing Slash",
-        "Dawn's Truce"
-      ],
-      "cardsUnblocked": [],
-      "id": "effect-condition",
-      "proposedNodeShape": {
-        "if": "<condition>",
-        "node": "<effect>"
-      },
-      "title": "a condition on one effect of a resolving spell or ability ('then if you control ...', '... if it's a Samurai card')"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Leonardo, Sewer Samurai"
-      ],
-      "cardsUnblocked": [],
-      "id": "entry-other",
-      "proposedNodeShape": {
-        "replaces": {
-          "affected": "<selector>",
-          "event": "entersBattlefield"
-        },
-        "unless": {
-          "condition": "reveal|opponents"
-        }
-      },
-      "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
-    },
-    {
-      "cardsBlocked": [
         "Sensei Golden-Tail",
         "The Wandering Emperor"
       ],
@@ -616,41 +487,6 @@
         }
       },
       "title": "a later effect on the object an earlier effect of the same ability targeted ('It gains ...', 'That creature ...')"
-    },
-    {
-      "cardsBlocked": [
-        "Prismatic Strands",
-        "You Look Upon the Tarrasque"
-      ],
-      "cardsUnblocked": [],
-      "id": "replacement-damage-rules",
-      "proposedNodeShape": {
-        "instead": {
-          "amount": 2,
-          "mode": "plus"
-        },
-        "replaces": {
-          "event": "damage",
-          "source": "<selector>"
-        }
-      },
-      "title": "damage prevention or modification with filters and rules-changing replacements"
-    },
-    {
-      "cardsBlocked": [
-        "All That Glitters",
-        "Ethereal Armor"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-counted",
-      "proposedNodeShape": {
-        "power": {
-          "kind": "count",
-          "of": "<selector>"
-        },
-        "static": "modifyPT"
-      },
-      "title": "statics scaled by a count"
     },
     {
       "cardsBlocked": [
@@ -671,42 +507,23 @@
     },
     {
       "cardsBlocked": [
-        "Taurean Mauler",
-        "Umezawa's Jitte"
+        "Dwarven Vigilantes",
+        "Summon: Yojimbo"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-counters",
+      "id": "trigger-targets",
       "proposedNodeShape": {
         "effects": [
           {
-            "kind": "p1p1|charge|hone|gold",
-            "node": "addCounters",
-            "target": "<selector>"
+            "node": "<effect>",
+            "target": {
+              "mode": "target"
+            }
           }
         ],
         "kind": "triggered"
       },
-      "title": "addCounters as a triggered effect, including on a group or other counter kinds"
-    },
-    {
-      "cardsBlocked": [
-        "Dragonhawk, Fate's Tempest",
-        "Dáin Ironfoot"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-watcher-filters",
-      "proposedNodeShape": {
-        "trigger": {
-          "source": {
-            "any": [
-              "<selector>"
-            ],
-            "state": [],
-            "stats": []
-          }
-        }
-      },
-      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
+      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
     },
     {
       "cardsBlocked": [
@@ -723,6 +540,18 @@
         ]
       },
       "title": "Class levels"
+    },
+    {
+      "cardsBlocked": [
+        "Banishing Slash"
+      ],
+      "cardsUnblocked": [],
+      "id": "effect-condition",
+      "proposedNodeShape": {
+        "if": "<condition>",
+        "node": "<effect>"
+      },
+      "title": "a condition on one effect of a resolving spell or ability ('then if you control ...', '... if it's a Samurai card')"
     },
     {
       "cardsBlocked": [
@@ -820,6 +649,24 @@
     },
     {
       "cardsBlocked": [
+        "Prismatic Strands"
+      ],
+      "cardsUnblocked": [],
+      "id": "replacement-damage-rules",
+      "proposedNodeShape": {
+        "instead": {
+          "amount": 2,
+          "mode": "plus"
+        },
+        "replaces": {
+          "event": "damage",
+          "source": "<selector>"
+        }
+      },
+      "title": "damage prevention or modification with filters and rules-changing replacements"
+    },
+    {
+      "cardsBlocked": [
         "The Eternal Wanderer"
       ],
       "cardsUnblocked": [],
@@ -856,18 +703,6 @@
         ]
       },
       "title": "Saga chapters (lore counters, chapter abilities, sacrifice after the last chapter)"
-    },
-    {
-      "cardsBlocked": [
-        "Path of Ancestry"
-      ],
-      "cardsUnblocked": [],
-      "id": "scry-draw-discard",
-      "proposedNodeShape": {
-        "count": 1,
-        "node": "scry|discard|putOnTop"
-      },
-      "title": "scry, discard, and putting cards back"
     },
     {
       "cardsBlocked": [
@@ -932,9 +767,46 @@
         "kind": "triggered"
       },
       "title": "attach as a triggered effect"
+    },
+    {
+      "cardsBlocked": [
+        "Taurean Mauler"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-counters",
+      "proposedNodeShape": {
+        "effects": [
+          {
+            "kind": "p1p1|charge|hone|gold",
+            "node": "addCounters",
+            "target": "<selector>"
+          }
+        ],
+        "kind": "triggered"
+      },
+      "title": "addCounters as a triggered effect, including on a group or other counter kinds"
+    },
+    {
+      "cardsBlocked": [
+        "Dáin Ironfoot"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-watcher-filters",
+      "proposedNodeShape": {
+        "trigger": {
+          "source": {
+            "any": [
+              "<selector>"
+            ],
+            "state": [],
+            "stats": []
+          }
+        }
+      },
+      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
     }
   ],
-  "engineVersion": "0.3.60",
+  "engineVersion": "0.3.65",
   "groups": [
     {
       "capabilities": [
@@ -1007,17 +879,6 @@
     },
     {
       "capabilities": [
-        "attack-restrictions"
-      ],
-      "cards": [
-        "You Look Upon the Tarrasque"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "all creatures your opponents control able to block that creature this turn do so."
-    },
-    {
-      "capabilities": [
         "planeswalker",
         "rules-effects"
       ],
@@ -1027,18 +888,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "as long as ~ entered this turn, you may activate her loyalty abilities any time you could cast an instant."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "modal"
-      ],
-      "cards": [
-        "Outpost Siege"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as ~ enters, choose khans or dragons."
     },
     {
       "capabilities": [
@@ -1066,31 +915,6 @@
     },
     {
       "capabilities": [
-        "library-top",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Dragonhawk, Fate's Tempest"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "at the beginning of your next end step, ~ deals N damage to each opponent for each of those cards that are still exiled."
-    },
-    {
-      "capabilities": [
-        "damage-targets",
-        "modal",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Klauth's Will"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "breathe flame — ~ deals x damage to each creature without flying."
-    },
-    {
-      "capabilities": [
         "keywords-new"
       ],
       "cards": [
@@ -1102,52 +926,6 @@
     },
     {
       "capabilities": [
-        "library-top"
-      ],
-      "cards": [
-        "Green Sun's Twilight"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "choose a creature card and/or a land card from among them."
-    },
-    {
-      "capabilities": [
-        "modal"
-      ],
-      "cards": [
-        "Return to Nature",
-        "You Look Upon the Tarrasque"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "choose one — ..."
-    },
-    {
-      "capabilities": [
-        "modal"
-      ],
-      "cards": [
-        "Return to Nature",
-        "You Look Upon the Tarrasque"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "choose one —."
-    },
-    {
-      "capabilities": [
-        "modal"
-      ],
-      "cards": [
-        "Klauth's Will"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "choose one."
-    },
-    {
-      "capabilities": [
         "choose-on-entry"
       ],
       "cards": [
@@ -1156,18 +934,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "choose target spell or ability with one or more targets."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Obelisk of Urd",
-        "The Wandering Rescuer"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "convoke."
     },
     {
       "capabilities": [
@@ -1218,17 +984,6 @@
         "destroy-nonCreature"
       ],
       "cards": [
-        "Return to Nature"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "destroy target enchantment."
-    },
-    {
-      "capabilities": [
-        "destroy-nonCreature"
-      ],
-      "cards": [
         "Banishing Slash"
       ],
       "class": "engine-gap",
@@ -1272,75 +1027,6 @@
     },
     {
       "capabilities": [
-        "aura"
-      ],
-      "cards": [
-        "Ossification"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "enchant basic land you control."
-    },
-    {
-      "capabilities": [
-        "aura"
-      ],
-      "cards": [
-        "All That Glitters",
-        "Ethereal Armor"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "enchant creature."
-    },
-    {
-      "capabilities": [
-        "aura",
-        "static-counted"
-      ],
-      "cards": [
-        "All That Glitters"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "enchanted creature gets +N/+N for each artifact and/or enchantment you control."
-    },
-    {
-      "capabilities": [
-        "aura",
-        "static-counted"
-      ],
-      "cards": [
-        "Ethereal Armor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "enchanted creature gets +N/+N for each enchantment you control and has first strike."
-    },
-    {
-      "capabilities": [
-        "spell-continuous"
-      ],
-      "cards": [
-        "Umezawa's Jitte"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "equipped creature gets +N/+N until end of turn."
-    },
-    {
-      "capabilities": [
-        "destroy-nonCreature"
-      ],
-      "cards": [
-        "Return to Nature"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "exile target card from a graveyard."
-    },
-    {
-      "capabilities": [
         "destroy-nonCreature"
       ],
       "cards": [
@@ -1372,29 +1058,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "for each creature exiled this way, its controller searches their library for a basic land card."
-    },
-    {
-      "capabilities": [
-        "modal",
-        "spell-continuous"
-      ],
-      "cards": [
-        "You Look Upon the Tarrasque"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "gather your courage — target creature gets +N/+N and gains indestructible until end of turn."
-    },
-    {
-      "capabilities": [
-        "additional-cost"
-      ],
-      "cards": [
-        "Dawn's Truce"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "gift a card."
     },
     {
       "capabilities": [
@@ -1434,30 +1097,6 @@
     },
     {
       "capabilities": [
-        "effect-condition",
-        "spell-continuous"
-      ],
-      "cards": [
-        "Dawn's Truce"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if the gift was promised, permanents you control also gain indestructible until end of turn."
-    },
-    {
-      "capabilities": [
-        "library-top",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Green Sun's Twilight"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if x is N or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order."
-    },
-    {
-      "capabilities": [
         "entry-other",
         "rules-effects"
       ],
@@ -1467,18 +1106,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "if you cast a spell this way, that creature enters with a finality counter on it."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "modal"
-      ],
-      "cards": [
-        "Klauth's Will"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you control a commander as you cast this spell, you may choose both instead."
     },
     {
       "capabilities": [
@@ -1566,18 +1193,6 @@
     },
     {
       "capabilities": [
-        "library-top",
-        "modal"
-      ],
-      "cards": [
-        "Outpost Siege"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "khans — at the beginning of your upkeep, exile the top card of your library."
-    },
-    {
-      "capabilities": [
         "multi-face"
       ],
       "cards": [
@@ -1610,17 +1225,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "nontoken creatures you control have riot."
-    },
-    {
-      "capabilities": [
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "The Wandering Rescuer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "other tapped creatures you control have hexproof."
     },
     {
       "capabilities": [
@@ -1659,17 +1263,6 @@
     },
     {
       "capabilities": [
-        "library-top"
-      ],
-      "cards": [
-        "Green Sun's Twilight"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "put those cards into your hand and the rest on the bottom of your library in a random order."
-    },
-    {
-      "capabilities": [
         "granted-abilities",
         "static-subtype-or-filter"
       ],
@@ -1682,17 +1275,6 @@
     },
     {
       "capabilities": [
-        "modal"
-      ],
-      "cards": [
-        "Umezawa's Jitte"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "remove a charge counter from ~: choose one —."
-    },
-    {
-      "capabilities": [
         "zone-return"
       ],
       "cards": [
@@ -1701,18 +1283,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "return that card to the battlefield under its owner's control at the beginning of that player's next end step."
-    },
-    {
-      "capabilities": [
-        "library-top",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Green Sun's Twilight"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "reveal the top x plus one cards of your library."
     },
     {
       "capabilities": [
@@ -1728,18 +1298,6 @@
     },
     {
       "capabilities": [
-        "modal",
-        "replacement-damage-rules"
-      ],
-      "cards": [
-        "You Look Upon the Tarrasque"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "run and hide — prevent all combat damage that would be dealt to you and creatures you control this turn."
-    },
-    {
-      "capabilities": [
         "rules-effects",
         "zone-return"
       ],
@@ -1749,19 +1307,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "sacrifice it at the beginning of the next end step."
-    },
-    {
-      "capabilities": [
-        "destroy-nonCreature",
-        "modal",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Klauth's Will"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "smash relics — destroy up to x target artifacts and/or enchantments."
     },
     {
       "capabilities": [
@@ -1795,18 +1340,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "spend this mana only to cast spells."
-    },
-    {
-      "capabilities": [
-        "spell-continuous",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Tyvar's Stand"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "target creature you control gets +x/+x and gains hexproof and indestructible until end of turn."
     },
     {
       "capabilities": [
@@ -1915,28 +1448,6 @@
     },
     {
       "capabilities": [
-        "library-top"
-      ],
-      "cards": [
-        "Outpost Siege"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "until end of turn, you may play that card."
-    },
-    {
-      "capabilities": [
-        "library-top"
-      ],
-      "cards": [
-        "Cori Mountain Monastery"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "until the end of your next turn, you may play that card."
-    },
-    {
-      "capabilities": [
         "intervening-if",
         "monarch"
       ],
@@ -1962,19 +1473,6 @@
     },
     {
       "capabilities": [
-        "mana-restricted",
-        "scry-draw-discard",
-        "trigger-events"
-      ],
-      "cards": [
-        "Path of Ancestry"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when that mana is spent to cast a creature spell that shares a creature type with your commander, scry N."
-    },
-    {
-      "capabilities": [
         "trigger-attach"
       ],
       "cards": [
@@ -1983,18 +1481,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "when you do, attach it to target creature you control."
-    },
-    {
-      "capabilities": [
-        "trigger-targets",
-        "zone-return"
-      ],
-      "cards": [
-        "Ossification"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, exile target creature or planeswalker an opponent controls until ~ leaves the battlefield."
     },
     {
       "capabilities": [
@@ -2055,17 +1541,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost."
-    },
-    {
-      "capabilities": [
-        "trigger-counters"
-      ],
-      "cards": [
-        "Umezawa's Jitte"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever equipped creature deals combat damage, put N charge counters on ~."
     },
     {
       "capabilities": [
@@ -2132,19 +1607,6 @@
     },
     {
       "capabilities": [
-        "library-top",
-        "trigger-watcher-filters",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Dragonhawk, Fate's Tempest"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ enters or attacks, exile the top x cards of your library, where x is the number of creatures you control with power N or greater."
-    },
-    {
-      "capabilities": [
         "granted-abilities",
         "static-subtype-or-filter"
       ],
@@ -2157,25 +1619,13 @@
     },
     {
       "capabilities": [
-        "spell-continuous"
-      ],
-      "cards": [
-        "Dawn's Truce"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you and permanents you control gain hexproof until end of turn."
-    },
-    {
-      "capabilities": [
         "planeswalker"
       ],
       "cards": [
-        "The Wandering Emperor",
-        "Umezawa's Jitte"
+        "The Wandering Emperor"
       ],
       "class": "engine-gap",
-      "count": 2,
+      "count": 1,
       "phrase": "you gain N life."
     },
     {
@@ -2240,17 +1690,6 @@
     },
     {
       "capabilities": [
-        "library-top"
-      ],
-      "cards": [
-        "Dragonhawk, Fate's Tempest"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may play those cards until your next end step."
-    },
-    {
-      "capabilities": [
         "activated-cost-kinds",
         "dice"
       ],
@@ -2271,18 +1710,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{M}, {T}: copy target triggered ability you control."
-    },
-    {
-      "capabilities": [
-        "activated-other-effects",
-        "library-top"
-      ],
-      "cards": [
-        "Cori Mountain Monastery"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}: exile the top card of your library."
     },
     {
       "capabilities": [
@@ -2389,18 +1816,6 @@
     },
     {
       "capabilities": [
-        "damage-targets",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Magmaquake"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "~ deals x damage to each creature without flying and each planeswalker."
-    },
-    {
-      "capabilities": [
         "choose-on-entry",
         "entry-other",
         "variable-amounts"
@@ -2455,11 +1870,6 @@
       "alsoNeedsCompilerWork": false,
       "card": "Lorehold Archivist // Restore Relic",
       "gap": "multi-face"
-    },
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Obelisk of Urd",
-      "gap": "keywords-new"
     }
   ]
 }

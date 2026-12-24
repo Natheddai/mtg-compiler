@@ -73,7 +73,7 @@ def test_every_listed_shape_is_read_or_named_unused():
     nodes = {json.dumps([e["node"] for e in a.get("effects", [])]) for n in CARDS
              for a in written(n).get("abilities", [])}
     for row in MAN["v06"]["abilityShapes"]["shapes"]:
-        if row["name"] not in UNUSED:
+        if row["name"] not in UNUSED and row["since"] == "0.42":   # 0.43's: test_choices_x_auras_exile.py
             assert json.dumps([e["node"] for e in row["effects"]]) in nodes, row["name"]
 
 

@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.60",
-  "dsl": "0.42",
+  "engine": "0.3.65",
+  "dsl": "0.43",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -34,9 +34,7 @@
     {
       "name": "Obelisk of Urd",
       "count": 1,
-      "status": "residue",
-      "blocker": "Convoke.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Cathars' Crusade",
@@ -242,9 +240,7 @@
     {
       "name": "The Wandering Rescuer",
       "count": 1,
-      "status": "residue",
-      "blocker": "Convoke.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Ancestral Katana",
@@ -514,6 +510,53 @@
             "counter": "charge",
             "of": "source"
           }
+        }
+      ]
+    },
+    {
+      "id": "obelisk_of_urd",
+      "oracleId": "e2ef3a24-9e78-47fc-9192-049aa0ddb7a0",
+      "name": "Obelisk of Urd",
+      "manaCost": "{6}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nAs this artifact enters, choose a creature type.\nCreatures you control of the chosen type get +2/+2.",
+      "keywords": [
+        "convoke"
+      ],
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "creatureType"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          },
+          "duration": "indefinite",
+          "power": 2,
+          "toughness": 2
         }
       ]
     },
@@ -2509,6 +2552,54 @@
               "amount": "{1}"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "the_wandering_rescuer",
+      "oracleId": "b8ef65df-f8e7-44e3-9864-9c127232a2b6",
+      "name": "The Wandering Rescuer",
+      "manaCost": "{3}{W}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Samurai",
+        "Noble"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 4,
+      "text": "Flash\nConvoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nDouble strike\nOther tapped creatures you control have hexproof.",
+      "keywords": [
+        "flash",
+        "convoke",
+        "double_strike"
+      ],
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "hexproof",
+          "duration": "indefinite",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "other": true,
+            "types": [
+              "Creature"
+            ],
+            "state": [
+              "tapped"
+            ]
+          }
         }
       ]
     },

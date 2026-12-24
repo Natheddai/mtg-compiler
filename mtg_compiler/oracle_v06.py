@@ -279,6 +279,7 @@ class ManifestOracle:
         self._build_words()
         self.bad: list[str] = []
         self.last_word: str | None = None
+        self.as_mode = False     # this card is one mode of another (`v06.modes`): its spell is judged as an effect list
         self.dsl = ORACLE_DSL
 
     # ------------------------------------------------------------ entry points
@@ -290,8 +291,9 @@ class ManifestOracle:
         self.details: list[str] = []
         self.last_word = None
         self.dsl = str(dsl)
-        if not self._dfc(card):        # 0.3.38 (C# Check): a dfc card is judged face by face
+        if not self._modes(card) and not self._dfc(card):   # 0.3.38 (C# Check): a dfc card is judged face by face
             self._card(card)
+        self._x_amounts(card)          # D96
         if not self.bad:
             return Result(True, None, ())
         rank = {c: i for i, c in reversed(list(enumerate(self.ranks)))}
@@ -386,7 +388,10 @@ class ManifestOracle:
             unimpl = _prop(M, "unimplementedSubtypes")
         if types is not None and "Enchantment" in types and unimpl is not _MISSING:
             for s in self._strings(c, "subtypes", False) or []:
-                if _has(unimpl, self._norm_sub(s)):
+                since = _prop(self.V, "subtypesImplementedSince")
+                if _has(unimpl, self._norm_sub(s)) and not (since is not _MISSING
+                                                            and _prop(since, self._norm_sub(s)) is not _MISSING
+                                                            and self._since(_prop(since, self._norm_sub(s)))):
                     self._bad("Unimplemented")
         for s in self._strings(c, "supertypes", False) or []:
             if not _has(_get(M, "supertypes"), s):
@@ -461,6 +466,9 @@ class ManifestOracle:
                     self._ability(a, 0)
         if wards > _get(_get(M, "ward"), "maxPerCard"):
             self._bad("Unimplemented")
+        cw = _prop(_prop(M, "entryReplacements"), "chooseWord")     # D99
+        if cw is not _MISSING and self._since(_get(cw, "since")) and not self._chosen_words(c, cw):
+            self._bad("Unimplemented")
         self._not_also_on_entry(c)
         sp = _prop(c, "spell")
         if sp is not _MISSING:
@@ -470,6 +478,7 @@ class ManifestOracle:
                 self._body(sp, "spell")
         self._mana_cost(c)
         self._adventure(c, types or [])
+        self._enchant(c)
         chosen = _prop(_prop(_prop(self.V, "selector"), "chosen"), "needsChoice")   # E9a (607.2d)
         if not self.bad and chosen is True and _unchosen(c):
             self._bad("Constraint")
@@ -506,6 +515,8 @@ class ManifestOracle:
         if pattern is _MISSING or not isinstance(cost, str) or cost == "":
             return
         # 0.3.38: a hybrid cost reads from `manaPatternHybrid`'s `since`; a symbol `_name_symbols` named is already its cause.
+        if self._x_ok(cost, "manaCost"):          # D96
+            return
         if not re.search(pattern, cost) and not self._hybrid_ok(cost) and not self._phyrexian_ok(cost, "manaCost") \
                 and not self._unknown_symbols(cost, "manaCost"):
             self._bad("Parameter")
@@ -593,6 +604,7 @@ class ManifestOracle:
         if kind == "replacement":
             self._replacement(a)
         if _flag(spec, "passthrough"):
+            self._replacement_fields(a)
             self._prevention(a)
             self._entry_rules(a)     # 0.3.38 (C# EntryRules)
             return
@@ -728,11 +740,13 @@ class ManifestOracle:
             if "optional" in instead and not isinstance(instead["optional"], bool):
                 self._reject("Structure", "replacement: enterAsCopy optional must be a boolean")
             self._entry_selector(instead.get("of"), _prop(table, "copySourceFields"), "copySource", "enterAsCopy of")
+        word = _prop(table, "chooseWord")          # D99: a word choice carries its `options`
+        is_word = (word is not _MISSING and dsl_at_least(self.dsl, str(_get(word, "since"))) and instead.get("choose") == _get(word, "choose"))
         if node == "choose":
             for key in instead:
-                if key not in ("node", "choose"):
+                if key not in ("node", "choose") and not (is_word and key == "options"):
                     self._reject("Structure", f"replacement: choose key {key!r} is not declared")
-            if instead.get("choose") not in _get(table, "chooseKinds"):
+            if not is_word and instead.get("choose") not in _get(table, "chooseKinds"):
                 self._reject("Vocabulary", f"replacement: choose {instead.get('choose')!r} is not in "
                                            "entryReplacements.chooseKinds")
         if "optionalCost" in a:
@@ -918,10 +932,13 @@ class ManifestOracle:
         mc = _str(o, "manaCost")
         if syms is _MISSING or mc is None:
             return
-        for sym in syms:
-            if "{" + str(sym) + "}" in mc:
-                self._bad("Unimplemented")
-        self._name_symbols(mc, "manaCost")
+        if self._x_ok(mc, "manaCost"):             # D96 (manifest manaPatternX)
+            return
+        if not self._x_read():
+            for sym in syms:
+                if "{" + str(sym) + "}" in mc:
+                    self._bad("Unimplemented")
+        self._name_symbols(mc, "manaCost", x_ok=self._x_read())
 
     def _hybrid_in_version(self) -> bool:
         h = _prop(self.V, "manaPatternHybrid")
@@ -943,7 +960,7 @@ class ManifestOracle:
         ph = self._phyrexian_where(where)
         return ph is not None and isinstance(text, str) and re.search(_get(ph, "pattern"), text) is not None
 
-    def _unknown_symbols(self, text: str, where: str | None = None) -> list[str]:
+    def _unknown_symbols(self, text: str, where: str | None = None, x_ok: bool = False) -> list[str]:
         """0.3.38 (C# NameSymbols, manifest `v06.manaSymbolUnknown`, F1): the symbols of ``text`` that neither
         `manaPattern` nor (from its `since`) `manaPatternHybrid` reads, and that `manaCostUnimplementedSymbols` doesn't
         already name."""
@@ -951,6 +968,8 @@ class ManifestOracle:
             return []
         us = _prop(self.V, "manaCostUnimplementedSymbols")
         known = {str(x) for x in us} if us is not _MISSING else set()
+        if not x_ok and self._x_read():
+            known = set()                          # D96: {X} anywhere else is named too
         out = []
         for m in re.finditer(r"\{([^}]*)\}", text):
             tok = m.group(1).strip().upper()
@@ -964,9 +983,9 @@ class ManifestOracle:
             out.append(sym)
         return out
 
-    def _name_symbols(self, text: str, where: str | None = None) -> bool:
+    def _name_symbols(self, text: str, where: str | None = None, x_ok: bool = False) -> bool:
         """Each unknown symbol is the cause `manaSymbolUnknown` names. True when one was named."""
-        named = self._unknown_symbols(text, where)
+        named = self._unknown_symbols(text, where, x_ok)
         for _ in named:
             self._bad(str(_get(self.V, "manaSymbolUnknown")))
         return bool(named)
@@ -1199,7 +1218,9 @@ class ManifestOracle:
             else:
                 # 0.3.42: `manaPatternPhyrexian.where` names a mana field by its static node, e.g. `attackCost.cost`.
                 where = f"{_str(owner, 'static')}.{name}" if _str(owner, "static") is not None else None
-                if not re.search(_get(self.V, "manaPattern"), v) and not self._name_symbols(v, where) \
+                if name == "amount" and self._x_ok(v, "amount"):     # D96
+                    pass
+                elif not re.search(_get(self.V, "manaPattern"), v) and not self._name_symbols(v, where) \
                         and not self._hybrid_ok(v) and not self._phyrexian_ok(v, where):
                     self._bad("Parameter")
         elif typ == "chosenColors":
@@ -1269,6 +1290,28 @@ class ManifestOracle:
             nested = _prop(spec, "fields")
             if nested is not _MISSING:
                 self._fields(v, nested, kind, cond_pos, v, None)
+            if nested is not _MISSING and _prop(nested, "spentOn") is not _MISSING and "effects" in v \
+                    and any(w in v for w in _get(_get(self.V, "riderEffects"), "without")):
+                self._bad("Unimplemented")           # D97
+        elif typ == "riderEffects":                  # D97 (manifest v06.riderEffects)
+            if _kind(v) != "Array":
+                self._bad("Structure")
+                return
+            spec_ = _get(self.V, "riderEffects")
+
+            def one(x) -> bool:
+                if _kind(x) != "Object" or _str(x, "node") is None or len(x) != 3:
+                    return False
+                num = _prop(_get(spec_, "effects"), _str(x, "node"))
+                if num is _MISSING:
+                    return False
+                cnt, tg = _prop(x, num), _prop(x, "target")
+                return (cnt is not _MISSING and _is_int32(cnt) and cnt >= 1 and tg is not _MISSING
+                        and _kind(tg) == "Object" and len(tg) == 2 and _str(tg, "of") == "player"
+                        and _str(tg, "controller") == _str(spec_, "target"))
+
+            if len(v) < _get(spec_, "least") or len(v) > _get(spec_, "most") or not all(one(x) for x in v):
+                self._bad("Unimplemented")
         elif typ == "selector":
             pos = _str(spec, "position")
             # 0.3.49 (manifest v06.zoneReturns): "this creature or a commander you control", and a zone return's target, ride whole.
@@ -1579,7 +1622,10 @@ class ManifestOracle:
                 and all(_has(_get(fa, "fields"), x)
                         or (_prop(_prop(fa, "fieldsSince"), x) is not _MISSING
                             and self._since(_prop(_prop(fa, "fieldsSince"), x))) for x in v)
-                and any(_kind(_prop(v, r)) == "Array" and len(_prop(v, r)) > 0 for r in _get(fa, "requiredOneOf")))
+                and any(_kind(_prop(v, r)) == "Array" and len(_prop(v, r)) > 0 for r in _get(fa, "requiredOneOf"))
+                and ("state" not in v or (_has(_get(fa, "stateNodes"), st) and _kind(v["state"]) == "Array"
+                                          and len(v["state"]) == 1 and isinstance(v["state"][0], str)
+                                          and _has(_get(fa, "states"), v["state"][0]))))     # D97
 
     def _implemented_since(self, spec, value) -> bool:
         since = _prop(_prop(spec, "implementedSince"), value)
@@ -1644,6 +1690,312 @@ class ManifestOracle:
         if not _has(_get(ch, "positions"), position):
             self._bad("Unimplemented")
 
+    # ------------------------------------------------------------ modes (C# Modes)
+    def _modes(self, c) -> bool:
+        """Manifest `v06.modes`: a card with `modes` on its spell or one activated ability, or a spell with `gift`, is
+        judged as one ordinary card for each mode. False: neither, or an older file."""
+        mm = _prop(self.V, "modes")
+        if mm is _MISSING or not self._in_version(mm) or _kind(c) != "Object":
+            return False
+        sp = _prop(c, "spell")
+        is_spell = sp is not _MISSING and _kind(sp) == "Object"
+        has_gift = is_spell and "gift" in sp
+        hosts = [("spell", -1, sp)] if is_spell and "modes" in sp else []
+        abs_ = _prop(c, "abilities")
+        if abs_ is not _MISSING and _kind(abs_) == "Array":
+            hosts += [(_str(a, "kind") or "", i, a) for i, a in enumerate(abs_) if _kind(a) == "Object" and "modes" in a]
+
+        def conditions(v):
+            if _kind(v) == "Array":
+                return [x for e in v for x in conditions(e)]
+            if _kind(v) != "Object":
+                return []
+            return [x for k, e in v.items() for x in ([e] if k == "condition" and isinstance(e, str) else conditions(e))]
+
+        promised = is_spell and _str(mm, "giftCondition") in conditions(sp)
+        if not hosts and not has_gift and not promised:
+            return False
+        if not has_gift and promised:
+            self._bad("Constraint")
+            return True
+        if has_gift and _str(sp, "gift") is None:
+            self._bad("Structure")
+            return True
+        if has_gift and not _has(_get(mm, "gifts"), _str(sp, "gift")):
+            self._bad("Unimplemented")
+            return True
+        if len(hosts) > _get(mm, "perCard"):
+            self._bad("Unimplemented")
+            return True
+
+        def fresh():
+            o = copy.deepcopy(c)
+            if is_spell:
+                o["spell"].pop("gift", None)
+            return o
+
+        cards = []
+        if not hosts:
+            cards.append(fresh())
+        else:
+            kind, at, host = hosts[0]
+            if not _has(_get(mm, "kinds"), kind):
+                self._bad("Unimplemented" if kind == "triggered" else "Structure")
+                return True
+
+            def known(o, fields) -> bool:
+                for f in o:
+                    if _prop(_get(mm, "refused"), f) is not _MISSING:
+                        self._bad("Unimplemented")
+                        return False
+                    if not _has(fields, f):
+                        self._bad("Structure")
+                        return False
+                return True
+
+            if (any(not _has(_get(mm, "besideSpellModes"), f) for f in host) if kind == "spell" else "effects" in host):
+                self._bad("Structure")
+                return True
+            ms = host["modes"]
+            if _kind(ms) != "Object":
+                self._bad("Structure")
+                return True
+            if not known(ms, _get(mm, "fields")):
+                return True
+            listed = _prop(ms, "list")
+            if listed is _MISSING or _kind(listed) != "Array" or len(listed) < 2:
+                self._bad("Structure")
+                return True
+
+            def n(o, f):
+                v = _prop(o, f)
+                return v if v is not _MISSING and _is_int32(v) else 0
+
+            least, most, count = n(ms, "least"), n(ms, "most"), len(listed)
+            if least < 1 or most < least or most > count:
+                self._bad("Parameter")
+                return True
+            mi = _prop(ms, "mostIf")
+            higher = mi is not _MISSING
+            if higher:
+                if _kind(mi) != "Object" or any(f not in ("most", "if") for f in mi) or n(mi, "most") <= most \
+                        or n(mi, "most") > count:
+                    self._bad("Parameter")
+                    return True
+                cond = _prop(mi, "if")
+                if cond is _MISSING or _kind(cond) != "Object" or len(cond) != 1 or _str(cond, "condition") is None \
+                        or not _has(_get(mm, "mostIfConditions"), _str(cond, "condition")):
+                    self._bad("Unimplemented")
+                    return True
+            if kind == "activated" and (least != 1 or most != _get(mm, "activatedLeastMost") or higher):
+                self._bad("Unimplemented")
+                return True
+            for m in listed:
+                if _kind(m) != "Object":
+                    self._bad("Structure")
+                    return True
+                if not known(m, _get(mm, kind + "ModeFields")):
+                    return True
+                if "name" in m and not isinstance(m["name"], str):
+                    self._bad("Structure")
+                    return True
+                o = fresh()
+                h = o["spell"] if kind == "spell" else o["abilities"][at]
+                del h["modes"]
+                for f in ("targets", "effects"):
+                    if f in m:
+                        h[f] = copy.deepcopy(m[f])
+                cards.append(o)
+        found: list[str] = []
+        for card in cards:
+            one = ManifestOracle(self.M)
+            one.dsl, one.details, one.as_mode = self.dsl, self.details, True
+            if not one._dfc(card):
+                one._card(card)
+            one._x_amounts(card)
+            found += one.bad
+        self.bad += found
+        return True
+
+    def _x_amounts(self, card) -> None:
+        """D96 (manifest `xAmounts`, 107.3i-m): the amount kind x stands only in the spell of a card, or in an activated
+        ability, whose own cost has {X}; what `ownCosts` names never shares it."""
+        xa = _prop(self.V, "xAmounts")
+        if xa is _MISSING or not self._in_version(xa):
+            return
+        sym = _str(xa, "symbol")
+
+        def has_x(v, chosen) -> bool:
+            if _kind(v) == "Array":
+                return any(has_x(e, chosen) for e in v)
+            if _kind(v) != "Object":
+                return False
+            if not chosen and _str(v, "kind") == _str(xa, "kind"):
+                return True
+            return any(has_x(x, chosen and not _has(_get(xa, "ownCosts"), k)) for k, x in v.items())
+
+        def pays(costs) -> bool:
+            return costs is not _MISSING and _kind(costs) == "Array" and any(sym in (_str(k, "amount") or "") for k in costs)
+
+        def face(c) -> bool:
+            if _kind(c) == "Array":
+                return any(face(e) for e in c)
+            if _kind(c) != "Object":
+                return False
+            for k, v in c.items():
+                if k == "spell":
+                    hit = has_x(v, sym in (_str(c, "manaCost") or ""))
+                elif k == "abilities" and _kind(v) == "Array":
+                    hit = any(has_x(a, _str(a, "kind") == "activated" and pays(_prop(a, "costs"))) for a in v)
+                elif _has(_get(xa, "faces"), k):
+                    hit = face(v)
+                else:
+                    hit = has_x(v, False)
+                if hit:
+                    return True
+            return False
+
+        def elsewhere(v) -> bool:
+            if _kind(v) == "Array":
+                return any(elsewhere(e) for e in v)
+            return _kind(v) == "Object" and (
+                (pays(_prop(v, "costs")) and _str(v, "kind") != _str(xa, "symbolInCostsOf"))
+                or any(elsewhere(x) for x in v.values()))
+
+        if elsewhere(card) or face(card):
+            self._bad("Unimplemented")
+
+    def _replacement_fields(self, a) -> None:
+        """Manifest `v06.replacementFields`: the fields a replacement ability takes, at each level."""
+        for level, fields in (_prop(self.V, "replacementFields") or {}).items() \
+                if _prop(self.V, "replacementFields") is not _MISSING else []:
+            at = a if level == "ability" else _prop(a, level)
+            if at is not _MISSING and _kind(at) == "Object" and any(not _has(fields, f) for f in at):
+                self._bad("Structure")
+
+    def _chosen_words(self, c, spec) -> bool:
+        """D99 (manifest entryReplacements.chooseWord): one word choice, `ifChosen` on the card's own abilities of
+        `kinds` with an offered word, every word used."""
+        if _kind(c) != "Object":
+            return True
+        field = _str(spec, "field")
+
+        def deep(x) -> int:
+            if _kind(x) == "Array":
+                return sum(deep(e) for e in x)
+            if _kind(x) == "Object":
+                return sum((k == field) + deep(v) for k, v in x.items())
+            return 0
+
+        ab = _prop(c, "abilities")
+        own = [a for a in ab if _kind(a) == "Object"] if ab is not _MISSING and _kind(ab) == "Array" else []
+        offers = [a for a in own if _str(a, "kind") == "replacement" and _kind(_prop(a, "instead")) == "Object"
+                  and _str(a["instead"], "node") == "choose" and _str(a["instead"], "choose") == _str(spec, "choose")]
+        gated = [a for a in own if field in a]
+        if len(offers) > _get(spec, "maxPerCard") or len(gated) != deep(c) \
+                or any(not _has(_get(spec, "kinds"), _str(a, "kind") or "") for a in gated):
+            return False
+        if not offers:
+            return not gated
+        words = _prop(offers[0]["instead"], "options")
+        if words is _MISSING or _kind(words) != "Array" or len(words) < 2 \
+                or any(not isinstance(w, str) or _is_white(w) for w in words) or len(set(words)) != len(words):
+            return False
+        return all(_str(a, field) in words for a in gated) and all(any(_str(a, field) == w for a in gated) for w in words)
+
+    def _enchant(self, c) -> None:
+        """D98 (manifest `v06.enchant`): an Aura and its one enchant ability."""
+        spec = _prop(self.V, "enchant")
+        if spec is _MISSING or not self._in_version(spec) or _kind(c) != "Object":
+            return
+        word, field, sub = _str(spec, "keyword"), _str(spec, "field"), _str(spec, "subtype")
+
+        def has_in(o, key, x) -> bool:
+            listed = _prop(o, key)
+            return listed is not _MISSING and _kind(listed) == "Array" and x in [e for e in listed if isinstance(e, str)]
+
+        everywhere = 0
+
+        def walk(x) -> None:
+            nonlocal everywhere
+            if _kind(x) == "Array":
+                for e in x:
+                    walk(e)
+            if _kind(x) != "Object":
+                return
+            if _str(x, "kind") == "keyword":
+                it = _str(x, "keyword") == word
+                everywhere += it
+                if (field in x) != it:
+                    self._bad("Slot")
+                if it and any(f in x for f in _get(spec, "withoutFields")):
+                    self._bad("Slot")
+            for name, key in _get(spec, "notMadeBy").items():
+                if (_str(x, "node") == name or _str(x, "static") == name) and has_in(x, key, sub):
+                    self._bad("Unimplemented")
+            for v in x.values():
+                walk(v)
+
+        walk(c)
+        own = self._own_enchants(c, word)
+        if _flag(spec, "ownAbilitiesOnly") and everywhere != len(own):
+            self._bad("Unimplemented")
+        aura = has_in(c, "types", _str(spec, "type")) and has_in(c, "subtypes", sub)
+        if aura != bool(own):
+            self._bad("Constraint")
+        if len(own) > _get(spec, "maxPerCard"):
+            self._bad("Unimplemented")
+        if not aura:
+            return
+        if any(has_in(c, "types", x) for x in _get(spec, "notWithTypes")):
+            self._bad("Unimplemented")
+        if _str(c, "layout") is not None and _has(_get(spec, "notWithLayouts"), _str(c, "layout")):
+            self._bad("Unimplemented")
+        htc = _get(spec, "hostTypesChange")
+        for e in own:
+            sel = _prop(e, field)
+            if sel is not _MISSING and _kind(sel) == "Object":
+                if _str(sel, "of") != _str(spec, "of"):
+                    self._bad("Unimplemented")
+                if not has_in(sel, "types", _str(htc, "needsType")) and any(
+                        _str(a, "static") == _str(htc, "static") and _str(_prop(a, "affected"), "relation") == "host"
+                        for a in c["abilities"]):
+                    self._bad("Unimplemented")
+
+    @staticmethod
+    def _own_enchants(c, word) -> list:
+        abs_ = _prop(c, "abilities")
+        if abs_ is _MISSING or _kind(abs_) != "Array":
+            return []
+        return [a for a in abs_ if _str(a, "kind") == "keyword" and _str(a, "keyword") == word]
+
+    def _delayed_shape(self, e, spec) -> bool:
+        """D99 (manifest delayedAfterExile): the delayed ability, exactly in its one shape."""
+        def only(o, *names) -> bool:
+            return _kind(o) == "Object" and sorted(o) == sorted(names)
+
+        fx = _get(spec, "effect")
+        ft = _get(fx, "target")
+        if not only(e, "node", "at", "ability") or not only(e["ability"], "effects"):
+            return False
+        listed = e["ability"]["effects"]
+        if _kind(listed) != "Array" or len(listed) != 1 or not only(listed[0], "node", "amount", "target") \
+                or _str(listed[0], "node") != _str(fx, "node"):
+            return False
+        am, to = listed[0]["amount"], listed[0]["target"]
+        return (only(am, "kind", "times") and _str(am, "kind") == _str(fx, "amountKind") and _is_int32(am["times"])
+                and am["times"] >= 1 and only(to, *ft) and all(_str(to, k) == v for k, v in ft.items()))
+
+    def _x_ok(self, text: str, where: str) -> bool:
+        """D96 (manifest `manaPatternX`): {X} is read here (`where`), from its `since`."""
+        x = _prop(self.V, "manaPatternX")
+        return x is not _MISSING and self._in_version(x) and _has(_get(x, "where"), where) \
+            and re.search(_get(x, "pattern"), text) is not None
+
+    def _x_read(self) -> bool:
+        x = _prop(self.V, "manaPatternX")
+        return x is not _MISSING and self._in_version(x)
+
     def _dfc(self, c) -> bool:
         """0.3.38 (C# Dfc; manifest `v06.dfc`, since 0.27): a dfc card's shape, then each face judged as a card. False:
         not a dfc card here."""
@@ -1656,6 +2008,10 @@ class ManifestOracle:
             self._bad("Structure")
             return True
         faces = c["faces"]
+        ens = _prop(self.V, "enchant")                               # D98
+        if ens is not _MISSING and self._in_version(ens) and _has(_get(ens, "notWithLayouts"), _str(spec, "layout")) \
+                and _kind(faces) == "Array" and any(self._own_enchants(f, _str(ens, "keyword")) for f in faces):
+            self._bad("Unimplemented")
         if _kind(faces) != "Array" or len(faces) != _get(spec, "faces") or any(_kind(f) != "Object" for f in faces):
             self._bad("Structure")
             return True
@@ -1967,8 +2323,11 @@ class ManifestOracle:
             if _str(sel, "of") != _str(kind, "countOf"):
                 self._bad("Unimplemented")
             known = _get(_get(self.V, "selector"), "fields")
+            more = _prop(_get(self.V, "amount"), "effectCountFieldsSince")   # D99: only as an effect is applied
             for pname in sel:
-                if not _has(cf, pname) and _prop(known, pname) is not _MISSING:
+                mfs = _MISSING if more is _MISSING else _prop(more, pname)
+                if not _has(cf, pname) and not (_str(spec, "position") == "effect" and mfs is not _MISSING
+                                                and self._since(mfs)) and _prop(known, pname) is not _MISSING:
                     self._bad("Unimplemented")
         # 0.3.25: `supportedSince` turns a defined kind on from that MINOR; `implementedPositions` limits where.
         ss = _prop(kind, "supportedSince")
@@ -2113,10 +2472,12 @@ class ManifestOracle:
                 self._bad("Unimplemented")
 
     # ------------------------------------------------------------ E10: whole effect lists and event references
-    def _ability_shape(self, v, kind) -> bool:
+    def _ability_shape(self, v, kind, owner) -> bool:
         sh = _prop(self.V, "abilityShapes")
         return sh is not _MISSING and any(
-            self._in_version(s) and _str(s, "kind") == kind and self._fits(_get(s, "effects"), v, v)
+            self._in_version(s) and _str(s, "kind") == kind
+            and (kind != "spell" or _str(s, "targets") == (_str(owner, "targets") or "none"))
+            and (self.as_mode or not _flag(s, "modeOnly")) and self._fits(_get(s, "effects"), v, v)
             for s in _get(sh, "shapes"))
 
     def _fits(self, p, v, whole) -> bool:
@@ -2131,6 +2492,45 @@ class ManifestOracle:
                 ok = _kind(v) == "Array" and len(v) > 0 and all(isinstance(x, str) for x in v)
                 return list(v) if ok else None
 
+            def is_x() -> bool:
+                return _kind(v) == "Object" and _str(v, "kind") == "x" and all(
+                    f == "kind" or (f in ("plus", "times") and _is_int32(x) and x >= 1) for f, x in v.items())
+
+            def listed_in(x, key) -> bool:
+                return all(_has(_get(self.M, key), e) for e in x)
+
+            def str_list(x) -> bool:
+                return _kind(x) == "Array" and len(x) > 0 and all(isinstance(e, str) for e in x)
+
+            if p == "$x":
+                return is_x()
+            if p == "$amount":
+                return number(1) or is_x()
+            if p == "$cardFilters":
+                return _kind(v) == "Array" and len(v) > 0 and all(
+                    _str(f, "of") == "card" and len(f) >= 2 and all(
+                        k == "of" or (str_list(x) and ((k == "types" and listed_in(x, "cardTypes"))
+                                                       or (k == "subtypes" and all(e for e in x))))
+                        for k, x in f.items()) for f in v)
+            if p == "$damageEachAnyOf":
+                any_ = _prop(v, "anyOf")
+                return _str(v, "of") == "permanent" and _str(v, "mode") == "each" and len(v) == 3 \
+                    and any_ is not _MISSING and _kind(any_) == "Array" and len(any_) >= 2 and all(
+                        _kind(m) == "Object" and m and all(str_list(x) and (
+                            (k == "types" and all(e == "Planeswalker" or _has(_get(self.M, "cardTypes"), e) for e in x))
+                            or (k == "subtypes" and all(e for e in x))
+                            or (k in ("keywords", "notKeywords") and listed_in(x, "keywords")))
+                            for k, x in m.items()) for m in any_)
+            if p == "$damageEach":
+                return _kind(v) == "Object" and self._mode_target(v, {"node": "damage"}, "spell") \
+                    and _str(v, "mode") == "each" and not any(_kind(x) == "Array" and not x for x in v.values())
+            if p == "$graveyardCard":
+                return _str(v, "of") == "card" and _str(v, "zone") == "graveyard" and _str(v, "mode") == "target" and all(
+                    f in ("of", "zone", "mode") or (f == "controller" and x in ("you", "opponent"))
+                    or (f == "types" and str_list(x) and listed_in(x, "cardTypes")) for f, x in v.items())
+            if p == "$keyword":
+                return isinstance(v, str) and _has(_get(self.M, "keywords"), v) and ":" not in v \
+                    and v not in ("ward", "protection", "landwalk")
             if p == "$n":
                 return number(1)
             if p == "$nat":
@@ -2272,7 +2672,7 @@ class ManifestOracle:
         if count == 0:
             self._bad("Structure")
             return
-        if self._ability_shape(v, kind):   # E10 (manifest abilityShapes): judged whole
+        if self._ability_shape(v, kind, owner):   # E10 (manifest abilityShapes): judged whole
             return
         tam = _prop(V, "triggerAddManaNot")
         if kind == "triggered" and tam is not _MISSING \
@@ -2294,7 +2694,8 @@ class ManifestOracle:
         lshapes = _prop(_prop(el, "shapes"), kind) if el is not _MISSING and self._in_version(el) else _MISSING
         # 0.3.51 (v0.35, E6b): lengths by MINOR (lengthsSince), and a one-effect spell of a `singles` shape is a list of one.
         is_list = lshapes is not _MISSING and (2 <= count <= self._list_max_at(el)
-                                               or (count == 1 and self._list_single(el, kind, v[0])))
+                                               or (count == 1 and ((self.as_mode and kind == "spell")
+                                                                   or self._list_single(el, kind, v[0]))))
         lss = _prop(el, "shapesSince") if el is not _MISSING else _MISSING
 
         def l_shape(key) -> bool:
@@ -2308,6 +2709,9 @@ class ManifestOracle:
             _kind(x) == "Object" and _str(x, "node") is not None
             and self._effect_word(_str(x, "node"), x, kind) is not None
             and l_shape(f"{_str(x, 'node')}.{self._effect_word(_str(x, 'node'), x, kind)}") for x in v)
+        if self.as_mode and kind == "spell" and not true_list:
+            self._bad("Unimplemented")
+            return
         index = 0
         shared_seen: set = set()
         after_table = False
@@ -2426,6 +2830,11 @@ class ManifestOracle:
             wp = self._on("whenPaid")
             if is_list and len(self.bad) == before and wp is not None and node == _str(wp, "node") \
                     and not self._when_paid(e, wp):
+                self._bad("Unimplemented")
+                continue
+            dax = self._on("delayedAfterExile")     # D99
+            if len(self.bad) == before and dax is not None and node == _str(dax, "node") \
+                    and not self._delayed_shape(e, dax):
                 self._bad("Unimplemented")
                 continue
             lt = self._on("lookTop")
@@ -2557,6 +2966,14 @@ class ManifestOracle:
             self._bad("Unimplemented")
         if self._on("resolutionChoice") is not None:
             self._resolution_choices(v, kind)
+        dal = self._on("delayedAfterExile")
+        if dal is not None:                          # D99: an exile earlier in the list
+            took = lone = False
+            for e in v:
+                took |= _str(e, "node") == _str(dal, "after")
+                lone |= _str(e, "node") == _str(dal, "node") and not took
+            if lone:
+                self._bad("Unimplemented")
         wp = self._on("whenPaid")
         if is_list and wp is not None:        # a payment earlier in the list
             nodes = [_str(x, "node") if _kind(x) == "Object" else None for x in v]
@@ -2713,7 +3130,7 @@ class ManifestOracle:
 
     def _wordless(self, node):
         """0.3.56 (C# Wordless): the list word of a node without a target (resolutionChoice, lookTop, ...), or None."""
-        for k in ("resolutionChoice", "lookTop", "resolutionPayment", "whenPaid"):
+        for k in ("resolutionChoice", "lookTop", "resolutionPayment", "whenPaid", "delayedAfterExile"):
             m = self._on(k)
             if m is not None and node == _str(m, "node"):
                 return _str(m, "word")
@@ -3087,9 +3504,11 @@ class ManifestOracle:
                 return False
         return True
 
-    @staticmethod
-    def _zr_of_mode_fields(t, spec) -> bool:
+    def _zr_of_mode_fields(self, t, spec) -> bool:
+        since = _prop(spec, "fieldsSince")
         return (_kind(t) == "Object" and _str(t, "of") == _str(spec, "of")
+                and not (since is not _MISSING and any(
+                    _prop(since, x) is not _MISSING and not self._since(_prop(since, x)) for x in t))
                 and (_prop(spec, "mode") is _MISSING or _str(t, "mode") == _str(spec, "mode"))
                 and (_prop(spec, "controller") is _MISSING or _str(t, "controller") == _str(spec, "controller"))
                 and all(_has(_get(spec, "fields"), x) for x in t))

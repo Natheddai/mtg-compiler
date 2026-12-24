@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.60",
-  "dsl": "0.42",
+  "engine": "0.3.65",
+  "dsl": "0.43",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -43,7 +43,8 @@
     "0.39",
     "0.40",
     "0.41",
-    "0.42"
+    "0.42",
+    "0.43"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -63,6 +64,7 @@
     "destroy",
     "destroyAll",
     "draw",
+    "exileTop",
     "gainControl",
     "gainLife",
     "grantKeyword",
@@ -104,6 +106,7 @@
     "cant_attack",
     "cant_be_blocked",
     "cant_block",
+    "convoke",
     "deathtouch",
     "defender",
     "double_strike",
@@ -112,6 +115,7 @@
     "flying",
     "haste",
     "hexproof",
+    "improvise",
     "indestructible",
     "lifelink",
     "menace",
@@ -124,6 +128,8 @@
   ],
   "keywordsSince": {
     "cant_be_blocked": "0.25",
+    "convoke": "0.43",
+    "improvise": "0.43",
     "shroud": "0.25",
     "storied": "0.38"
   },
@@ -332,6 +338,17 @@
       "creatureType",
       "color"
     ],
+    "chooseWord": {
+      "since": "0.43",
+      "choose": "word",
+      "options": "two or more different words",
+      "field": "ifChosen",
+      "kinds": [
+        "triggered"
+      ],
+      "maxPerCard": 1,
+      "everyWordUsed": true
+    },
     "unlessConditionsSince": {
       "opponents": "0.27"
     },
@@ -428,7 +445,9 @@
     "targetArtifact",
     "targetEnchantment",
     "targetCreatureYouControl",
-    "targetArtifactOrCreature"
+    "targetArtifactOrCreature",
+    "targetCardInGraveyard",
+    "targetArtifactOrEnchantment"
   ],
   "spellTriples": [
     {
@@ -1440,6 +1459,49 @@
       "\u2019": "\u0027"
     },
     "manaPattern": "^(\\{([0-9]\u002B|[WUBRGC])\\})\u002B$",
+    "manaPatternX": {
+      "pattern": "^(\\{(X|[0-9]\u002B|[WUBRGC]|[WUBRG]/[WUBRG]|2/[WUBRG])\\})\u002B$",
+      "since": "0.43",
+      "where": [
+        "manaCost",
+        "amount"
+      ]
+    },
+    "xAmounts": {
+      "since": "0.43",
+      "kind": "x",
+      "symbol": "{X}",
+      "symbolInCostsOf": "activated",
+      "owners": [
+        "spell",
+        "activated"
+      ],
+      "ownCosts": [
+        "abilities",
+        "ability",
+        "token"
+      ],
+      "faces": [
+        "adventure",
+        "back",
+        "faces"
+      ]
+    },
+    "riderEffects": {
+      "since": "0.43",
+      "effects": {
+        "draw": "count",
+        "gainLife": "amount",
+        "scry": "count"
+      },
+      "target": "you",
+      "least": 1,
+      "most": 3,
+      "without": [
+        "duration",
+        "grantKeyword"
+      ]
+    },
     "manaPatternHybrid": {
       "pattern": "^(\\{([0-9]\u002B|[WUBRGC]|[WUBRG]/[WUBRG]|2/[WUBRG])\\})\u002B$",
       "since": "0.27"
@@ -1578,8 +1640,18 @@
       "fieldsSince": {
         "anyTypes": "0.38",
         "attachedBy": "0.38",
-        "token": "0.38"
-      }
+        "token": "0.38",
+        "state": "0.43"
+      },
+      "states": [
+        "tapped",
+        "untapped"
+      ],
+      "stateNodes": [
+        "grantAbility",
+        "grantKeyword",
+        "modifyPT"
+      ]
     },
     "selfOrAnother": {
       "since": "0.38",
@@ -1832,6 +1904,7 @@
     "costModifier": {
       "reductionGenericOnly": true,
       "countFields": [
+        "anyTypes",
         "attacking",
         "controller",
         "historic",
@@ -1926,6 +1999,8 @@
           "since": "0.27",
           "valuesSince": {
             "cant_be_blocked": "0.25",
+            "convoke": "0.43",
+            "improvise": "0.43",
             "shroud": "0.25",
             "storied": "0.38"
           }
@@ -1940,6 +2015,7 @@
             "triggerSource",
             "search",
             "spellSpent",
+            "enchant",
             "damageRecipient"
           ],
           "sub": {
@@ -1950,6 +2026,7 @@
           "since": "0.26",
           "positionsSince": {
             "damageRecipient": "0.30",
+            "enchant": "0.43",
             "search": "0.38",
             "spellSpent": "0.27"
           }
@@ -2564,7 +2641,8 @@
             "target",
             "spellSpent",
             "revealCard",
-            "conditionObject"
+            "conditionObject",
+            "enchant"
           ],
           "sub": null,
           "since": "0.15",
@@ -2572,6 +2650,7 @@
             "anyOfMember": "0.26",
             "attachedBy": "0.26",
             "conditionObject": "0.27",
+            "enchant": "0.43",
             "looked": "0.39",
             "revealCard": "0.27",
             "spellSpent": "0.27",
@@ -2587,6 +2666,7 @@
             "Enchantment",
             "Instant",
             "Land",
+            "Planeswalker",
             "Sorcery"
           ],
           "valuesFrom": null,
@@ -2599,17 +2679,26 @@
             "anyOfMember",
             "triggerSource",
             "looked",
-            "spellSpent"
+            "spellSpent",
+            "enchant",
+            "effectCount",
+            "staticCount"
           ],
           "sub": null,
           "since": "0.14",
           "positionsSince": {
             "anyOfMember": "0.26",
             "attachedBy": "0.26",
+            "effectCount": "0.43",
+            "enchant": "0.43",
             "looked": "0.39",
             "spellSpent": "0.27",
             "staticAffected": "0.38",
+            "staticCount": "0.43",
             "triggerSource": "0.26"
+          },
+          "valuesSince": {
+            "Planeswalker": "0.43"
           }
         },
         "attachedBy": {
@@ -2711,12 +2800,14 @@
             "triggerBy",
             "couldProduce",
             "entryAffected",
-            "copySource"
+            "copySource",
+            "enchant"
           ],
           "sub": null,
           "positionsSince": {
             "copySource": "0.27",
             "couldProduce": "0.27",
+            "enchant": "0.43",
             "entryAffected": "0.27",
             "triggerBy": "0.26"
           }
@@ -2772,6 +2863,8 @@
           "since": "0.25",
           "valuesSince": {
             "cant_be_blocked": "0.25",
+            "convoke": "0.43",
+            "improvise": "0.43",
             "shroud": "0.25",
             "storied": "0.38"
           }
@@ -2842,6 +2935,8 @@
           "since": "0.27",
           "valuesSince": {
             "cant_be_blocked": "0.25",
+            "convoke": "0.43",
+            "improvise": "0.43",
             "shroud": "0.25",
             "storied": "0.38"
           }
@@ -2864,11 +2959,13 @@
             "search",
             "costAffected",
             "landwalk",
-            "anyOfMember"
+            "anyOfMember",
+            "enchant"
           ],
           "sub": null,
           "positionsSince": {
             "anyOfMember": "0.26",
+            "enchant": "0.43",
             "landwalk": "0.25"
           }
         },
@@ -2882,10 +2979,14 @@
           "positions": [
             "landwalk",
             "conditionObject",
-            "target"
+            "target",
+            "enchant"
           ],
           "sub": null,
-          "since": "0.25"
+          "since": "0.25",
+          "positionsSince": {
+            "enchant": "0.43"
+          }
         },
         "notTypes": {
           "type": "enumlist",
@@ -2913,11 +3014,13 @@
             "costAffected",
             "landwalk",
             "anyOfMember",
-            "entryAffected"
+            "entryAffected",
+            "enchant"
           ],
           "sub": null,
           "positionsSince": {
             "anyOfMember": "0.26",
+            "enchant": "0.43",
             "entryAffected": "0.27",
             "landwalk": "0.25"
           }
@@ -2956,7 +3059,8 @@
             "anyOfMember",
             "couldProduce",
             "entryAffected",
-            "copySource"
+            "copySource",
+            "enchant"
           ],
           "sub": null,
           "positionsSince": {
@@ -2964,6 +3068,7 @@
             "copySource": "0.27",
             "couldProduce": "0.27",
             "effectSource": "0.26",
+            "enchant": "0.43",
             "entryAffected": "0.27",
             "equipTarget": "0.25",
             "landwalk": "0.25",
@@ -3070,6 +3175,18 @@
             "staticAffected": "0.25"
           }
         },
+        "sharesTypeWith": {
+          "type": "enum",
+          "values": [
+            "commander"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "spellSpent"
+          ],
+          "sub": null,
+          "since": "0.43"
+        },
         "state": {
           "type": "enumlist",
           "values": [
@@ -3158,7 +3275,8 @@
             "couldProduce",
             "revealCard",
             "entryAffected",
-            "copySource"
+            "copySource",
+            "enchant"
           ],
           "sub": null,
           "positionsSince": {
@@ -3166,6 +3284,7 @@
             "attachedBy": "0.26",
             "copySource": "0.27",
             "couldProduce": "0.27",
+            "enchant": "0.43",
             "entryAffected": "0.27",
             "equipTarget": "0.25",
             "landwalk": "0.25",
@@ -3201,13 +3320,15 @@
             "looked",
             "couldProduce",
             "revealCard",
-            "copySource"
+            "copySource",
+            "enchant"
           ],
           "sub": null,
           "positionsSince": {
             "anyOfMember": "0.26",
             "copySource": "0.27",
             "couldProduce": "0.27",
+            "enchant": "0.43",
             "equipTarget": "0.25",
             "landwalk": "0.25",
             "looked": "0.39",
@@ -3267,7 +3388,8 @@
             "couldProduce",
             "revealCard",
             "entryAffected",
-            "copySource"
+            "copySource",
+            "enchant"
           ],
           "sub": null,
           "positionsSince": {
@@ -3275,6 +3397,7 @@
             "attachedBy": "0.26",
             "copySource": "0.27",
             "couldProduce": "0.27",
+            "enchant": "0.43",
             "entryAffected": "0.27",
             "landwalk": "0.25",
             "looked": "0.39",
@@ -3361,6 +3484,7 @@
           "movedByPreviousEffect": "{\u0022of\u0022:\u0022card\u0022,\u0022ref\u0022:\u0022movedByPreviousEffect\u0022}",
           "targetArtifactOrCreatureYouControl": "{\u0022anyTypes\u0022:[\u0022Artifact\u0022,\u0022Creature\u0022],\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
           "targetArtifactOrCreature": "{\u0022anyTypes\u0022:[\u0022Artifact\u0022,\u0022Creature\u0022],\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
+          "targetArtifactOrEnchantment": "{\u0022anyTypes\u0022:[\u0022Artifact\u0022,\u0022Enchantment\u0022],\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
           "eachCreatureOpponentsControl": "{\u0022controller\u0022:\u0022opponent\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}"
         },
         "attachment": {
@@ -3415,6 +3539,7 @@
           "movedByPreviousEffect",
           "targetArtifactOrCreature",
           "targetArtifactOrCreatureYouControl",
+          "targetArtifactOrEnchantment",
           "targetController",
           "targetCreatureYouControl",
           "triggerObject",
@@ -3445,7 +3570,27 @@
           "positions": [
             "effect"
           ],
-          "supported": false
+          "supported": false,
+          "params": {
+            "plus": {
+              "type": "int",
+              "required": false,
+              "min": 1,
+              "nonEmpty": false,
+              "since": "0.43"
+            },
+            "times": {
+              "type": "int",
+              "required": false,
+              "min": 1,
+              "nonEmpty": false,
+              "since": "0.43"
+            }
+          },
+          "supportedSince": "0.43",
+          "implementedPositions": [
+            "effect"
+          ]
         },
         "count": {
           "evaluatedAt": "resolve",
@@ -3474,6 +3619,7 @@
             "effect"
           ],
           "countFields": [
+            "anyTypes",
             "attacking",
             "controller",
             "historic",
@@ -3615,6 +3761,7 @@
           "since": "0.37",
           "supportedSince": "0.37",
           "countFields": [
+            "anyTypes",
             "attacking",
             "controller",
             "historic",
@@ -3659,6 +3806,7 @@
             "effect"
           ],
           "countFields": [
+            "anyTypes",
             "attacking",
             "controller",
             "historic",
@@ -3780,6 +3928,7 @@
             "effect"
           ],
           "countFields": [
+            "anyTypes",
             "attacking",
             "controller",
             "historic",
@@ -3818,9 +3967,15 @@
           "power",
           "toughness"
         ],
+        "exileTop": [
+          "count"
+        ],
         "scry": [
           "count"
         ]
+      },
+      "effectCountFieldsSince": {
+        "stats": "0.43"
       },
       "computedOwners": [
         "activated",
@@ -4203,6 +4358,8 @@
               "targetArtifact",
               "targetArtifactOrCreature",
               "targetArtifactOrCreatureYouControl",
+              "targetArtifactOrEnchantment",
+              "targetCardInGraveyard",
               "targetCreature",
               "targetCreatureYouControl",
               "targetEnchantment",
@@ -4213,6 +4370,8 @@
             ],
             "nonEmpty": false,
             "valuesSince": {
+              "targetCardInGraveyard": "0.43",
+              "targetArtifactOrEnchantment": "0.43",
               "targetArtifactOrCreatureYouControl": "0.14",
               "targetPermanent": "0.31",
               "targetArtifact": "0.31",
@@ -4223,6 +4382,7 @@
           }
         },
         "effects": [
+          "exileTop",
           "additionalLand",
           "choose",
           "untap",
@@ -4265,7 +4425,8 @@
           "moveZone",
           "pump",
           "search",
-          "scry"
+          "scry",
+          "exileTop"
         ],
         "maxEffects": 1,
         "implementedEffects": 1,
@@ -4273,6 +4434,7 @@
         "costsImplemented": [],
         "implementedCosts": 0,
         "effectsSince": {
+          "exileTop": "0.43",
           "additionalLand": "0.38",
           "choose": "0.39",
           "cantCast": "0.28",
@@ -4323,6 +4485,12 @@
             "implementedSince": {
               "oncePerTurn": "0.40"
             }
+          },
+          "ifChosen": {
+            "type": "string",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.43"
           },
           "trigger": {
             "type": "object",
@@ -4477,6 +4645,8 @@
           }
         },
         "effects": [
+          "delayed",
+          "exileTop",
           "pay",
           "choose",
           "lookTop",
@@ -4530,7 +4700,8 @@
           "tap",
           "search",
           "scry",
-          "lookTop"
+          "lookTop",
+          "exileTop"
         ],
         "maxEffects": 2,
         "implementedEffects": 1,
@@ -4538,6 +4709,8 @@
         "costsImplemented": [],
         "implementedCosts": 0,
         "effectsSince": {
+          "exileTop": "0.43",
+          "delayed": "0.43",
           "pay": "0.39",
           "choose": "0.39",
           "lookTop": "0.39",
@@ -4682,6 +4855,7 @@
           }
         },
         "effects": [
+          "exileTop",
           "proliferate",
           "createToken",
           "moveZone",
@@ -4715,6 +4889,7 @@
           "damage",
           "destroy",
           "draw",
+          "exileTop",
           "gainControl",
           "gainLife",
           "grantKeyword",
@@ -4754,6 +4929,7 @@
         "implementedEffectsMax": 2,
         "maxTargetedEffects": 1,
         "effectsSince": {
+          "exileTop": "0.43",
           "proliferate": "0.41",
           "createToken": "0.36",
           "removeKeyword": "0.37",
@@ -4860,7 +5036,9 @@
               "protection": "0.25",
               "cant_be_blocked": "0.25",
               "shroud": "0.25",
-              "storied": "0.38"
+              "storied": "0.38",
+              "convoke": "0.43",
+              "improvise": "0.43"
             }
           },
           "from": {
@@ -5234,6 +5412,9 @@
               "landwalk": "0.25",
               "myriad": "0.28",
               "protection": "0.25"
+            },
+            "implementedSince": {
+              "enchant": "0.43"
             }
           },
           "from": {
@@ -5284,6 +5465,13 @@
             "position": "equipTarget",
             "nonEmpty": false,
             "since": "0.25"
+          },
+          "selector": {
+            "type": "selector",
+            "required": false,
+            "position": "enchant",
+            "nonEmpty": false,
+            "since": "0.43"
           }
         },
         "effects": [],
@@ -5515,10 +5703,13 @@
                   "ward"
                 ],
                 "nonEmpty": false,
+                "requiredUnless": "effects",
                 "valuesSince": {
                   "cant_be_blocked": "0.25",
                   "shroud": "0.25",
-                  "storied": "0.38"
+                  "storied": "0.38",
+                  "convoke": "0.43",
+                  "improvise": "0.43"
                 }
               },
               "duration": {
@@ -5527,7 +5718,14 @@
                 "values": [
                   "untilEndOfTurn"
                 ],
-                "nonEmpty": false
+                "nonEmpty": false,
+                "requiredUnless": "effects"
+              },
+              "effects": {
+                "type": "riderEffects",
+                "required": false,
+                "nonEmpty": false,
+                "since": "0.43"
               }
             },
             "since": "0.27"
@@ -5633,6 +5831,70 @@
             "required": true,
             "position": "target",
             "nonEmpty": false
+          },
+          "rider": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "spentOn": {
+                "type": "selector",
+                "required": true,
+                "position": "spellSpent",
+                "nonEmpty": false
+              },
+              "grantKeyword": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "cant_attack",
+                  "cant_be_blocked",
+                  "cant_block",
+                  "deathtouch",
+                  "defender",
+                  "double_strike",
+                  "first_strike",
+                  "flash",
+                  "flying",
+                  "haste",
+                  "hexproof",
+                  "indestructible",
+                  "lifelink",
+                  "menace",
+                  "reach",
+                  "shroud",
+                  "storied",
+                  "trample",
+                  "vigilance",
+                  "ward"
+                ],
+                "nonEmpty": false,
+                "requiredUnless": "effects",
+                "valuesSince": {
+                  "cant_be_blocked": "0.25",
+                  "shroud": "0.25",
+                  "storied": "0.38",
+                  "convoke": "0.43",
+                  "improvise": "0.43"
+                }
+              },
+              "duration": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "untilEndOfTurn"
+                ],
+                "nonEmpty": false,
+                "requiredUnless": "effects"
+              },
+              "effects": {
+                "type": "riderEffects",
+                "required": false,
+                "nonEmpty": false,
+                "since": "0.43"
+              }
+            },
+            "since": "0.43"
           },
           "optional": {
             "type": "bool",
@@ -5837,7 +6099,9 @@
                 "valuesSince": {
                   "cant_be_blocked": "0.25",
                   "shroud": "0.25",
-                  "storied": "0.38"
+                  "storied": "0.38",
+                  "convoke": "0.43",
+                  "improvise": "0.43"
                 }
               },
               "types": {
@@ -6259,7 +6523,9 @@
             "valuesSince": {
               "cant_be_blocked": "0.25",
               "shroud": "0.25",
-              "storied": "0.38"
+              "storied": "0.38",
+              "convoke": "0.43",
+              "improvise": "0.43"
             }
           },
           "name": {
@@ -7700,6 +7966,194 @@
         },
         "since": "0.34"
       },
+      "exileTop": {
+        "slots": {
+          "count": {
+            "type": "amount",
+            "required": true,
+            "position": "effect",
+            "min": 1,
+            "nonEmpty": false
+          },
+          "play": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "untilEndOfTurn",
+              "untilEndOfYourNextTurn",
+              "untilYourNextEndStep"
+            ],
+            "nonEmpty": false
+          },
+          "target": {
+            "type": "selector",
+            "required": true,
+            "position": "target",
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          }
+        },
+        "since": "0.43"
+      },
+      "delayed": {
+        "slots": {
+          "at": {
+            "type": "enum",
+            "required": true,
+            "values": [
+              "yourNextEndStep"
+            ],
+            "nonEmpty": false
+          },
+          "ability": {
+            "type": "object",
+            "required": true,
+            "nonEmpty": false
+          },
+          "optional": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDid": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.22"
+          },
+          "ifYouDidNot": {
+            "type": "bool",
+            "required": false,
+            "nonEmpty": false,
+            "since": "0.30"
+          },
+          "if": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "condition": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "compare",
+                  "is"
+                ],
+                "nonEmpty": false
+              },
+              "of": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "target"
+                ],
+                "nonEmpty": false
+              },
+              "selector": {
+                "type": "selector",
+                "required": false,
+                "position": "conditionObject",
+                "nonEmpty": false
+              },
+              "left": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              },
+              "op": {
+                "type": "enum",
+                "required": false,
+                "values": [
+                  "atLeast"
+                ],
+                "nonEmpty": false
+              },
+              "right": {
+                "type": "amount",
+                "required": false,
+                "position": "effect",
+                "min": 0,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.35"
+          }
+        },
+        "since": "0.43"
+      },
       "proliferate": {
         "slots": {
           "optional": {
@@ -9040,6 +9494,8 @@
               "cant_be_blocked": "0.25",
               "shroud": "0.25",
               "storied": "0.38",
+              "convoke": "0.43",
+              "improvise": "0.43",
               "protection": "0.39"
             }
           },
@@ -9073,7 +9529,9 @@
             "valuesSince": {
               "cant_be_blocked": "0.25",
               "shroud": "0.25",
-              "storied": "0.38"
+              "storied": "0.38",
+              "convoke": "0.43",
+              "improvise": "0.43"
             }
           },
           "target": {
@@ -9300,7 +9758,9 @@
             "valuesSince": {
               "cant_be_blocked": "0.25",
               "shroud": "0.25",
-              "storied": "0.38"
+              "storied": "0.38",
+              "convoke": "0.43",
+              "improvise": "0.43"
             }
           },
           "target": {
@@ -9922,6 +10382,9 @@
       "transform": [
         "self"
       ],
+      "exileTop": [
+        "you"
+      ],
       "scry": [
         "you"
       ],
@@ -9936,6 +10399,7 @@
       "movedByPreviousEffect": "0.33",
       "targetArtifact": "0.31",
       "targetArtifactOrCreature": "0.35",
+      "targetArtifactOrEnchantment": "0.43",
       "targetEnchantment": "0.31",
       "targetPermanent": "0.31"
     },
@@ -9952,6 +10416,7 @@
       "destroy.targetEnchantment": "0.31",
       "destroy.targetPermanent": "0.31",
       "destroy.triggerObject": "0.25",
+      "exileTop.you": "0.43",
       "grantKeyword.chosenTarget": "0.25",
       "grantKeyword.triggerObject": "0.25",
       "mustBlock.targetCreature": "0.28",
@@ -9995,6 +10460,9 @@
         "targetPermanent"
       ],
       "draw": [
+        "you"
+      ],
+      "exileTop": [
         "you"
       ],
       "gainControl": [
@@ -11666,6 +12134,37 @@
       "Room",
       "Saga"
     ],
+    "subtypesImplementedSince": {
+      "Aura": "0.43"
+    },
+    "enchant": {
+      "since": "0.43",
+      "keyword": "enchant",
+      "field": "selector",
+      "subtype": "Aura",
+      "type": "Enchantment",
+      "of": "permanent",
+      "maxPerCard": 1,
+      "notWithTypes": [
+        "Creature"
+      ],
+      "notWithLayouts": [
+        "adventure",
+        "dfc"
+      ],
+      "withoutFields": [
+        "costs"
+      ],
+      "ownAbilitiesOnly": true,
+      "hostTypesChange": {
+        "static": "changeTypes",
+        "needsType": "Creature"
+      },
+      "notMadeBy": {
+        "createToken": "subtypes",
+        "changeTypes": "addSubtypes"
+      }
+    },
     "watcherSource": {
       "events": [
         "attacks",
@@ -11815,18 +12314,101 @@
         "triggered"
       ]
     },
+    "modes": {
+      "since": "0.43",
+      "kinds": [
+        "activated",
+        "spell"
+      ],
+      "fields": [
+        "least",
+        "list",
+        "most",
+        "mostIf"
+      ],
+      "spellModeFields": [
+        "effects",
+        "name",
+        "targets"
+      ],
+      "activatedModeFields": [
+        "effects",
+        "name"
+      ],
+      "besideSpellModes": [
+        "additionalCosts",
+        "gift",
+        "modes"
+      ],
+      "activatedLeastMost": 1,
+      "mostIfConditions": [
+        "controlsCommander"
+      ],
+      "perCard": 1,
+      "refused": {
+        "chosenBy": "a mode chosen by an opponent (700.2e)",
+        "cost": "a cost on a mode (700.2h)",
+        "notChosen": "a mode \u0022that hasn\u0027t been chosen\u0022",
+        "pawprints": "pawprint modes (700.2i)",
+        "repeat": "choosing the same mode more than once (700.2d)"
+      },
+      "gifts": [
+        "card"
+      ],
+      "giftCondition": "giftPromised"
+    },
+    "replacementFields": {
+      "ability": [
+        "duration",
+        "instead",
+        "kind",
+        "optionalCost",
+        "replaces",
+        "unless",
+        "while"
+      ],
+      "instead": [
+        "amount",
+        "choose",
+        "destination",
+        "kind",
+        "mode",
+        "node",
+        "of",
+        "optional",
+        "options",
+        "target",
+        "token"
+      ],
+      "replaces": [
+        "affected",
+        "damageScope",
+        "event",
+        "fromZone",
+        "scope",
+        "source",
+        "toZone"
+      ]
+    },
     "abilityShapes": {
       "since": "0.42",
       "tokens": {
+        "$amount": "an integer, 1 or more, or an $x",
+        "$cardFilters": "a non-empty array of {of: card} and types or subtypes (non-empty arrays), one for each \u0022a [filter] card\u0022",
         "$color": "a colour (W U B R G)",
         "$colors": "a non-empty array of colour letters (W U B R G C)",
         "$counter": "a counter kind implemented in this kind of ability (p1p1 or a named one)",
         "$counterRows": "a results table: rows {min, max (the last row may omit it), effects: [addCounters of a $counter, a $n, on self]}, in order, without overlap, within the die",
+        "$damageEach": "a group of permanents damage is dealt to: a target the manifest\u0027s eachTarget lists for damage in a spell",
+        "$damageEachAnyOf": "{of: permanent, mode: each, anyOf: two or more members, each with any of types (Planeswalker too: no such card loads yet), subtypes, keywords and notKeywords (non-empty arrays)}",
         "$die": "an integer, 2 or more",
         "$generic": "an integer, 1 or more, or {kind: statOf, of: source, stat: power, toughness or manaValue}",
+        "$graveyardCard": "{of: card, zone: graveyard, mode: target} and optionally controller (you, opponent; none: anyone\u0027s) and types",
+        "$keyword": "a keyword without a parameter",
         "$n": "an integer, 1 or more",
         "$nat": "an integer, 0 or more",
         "$otherColors": "a non-empty array of different colours (W U B R G)",
+        "$x": "{kind: x} and optionally plus and times, integers, 1 or more",
         "$yourPermanents": "{of: permanent, controller: you} and any of types, subtypes ({chosen: creatureType} too)"
       },
       "shapes": [
@@ -12046,6 +12628,236 @@
               }
             }
           ]
+        },
+        {
+          "name": "pumpEquipped",
+          "kind": "activated",
+          "since": "0.43",
+          "effects": [
+            {
+              "node": "pump",
+              "power": "$nat",
+              "toughness": "$nat",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "relation": "host"
+              }
+            }
+          ]
+        },
+        {
+          "name": "exileGraveyardCard",
+          "kind": "spell",
+          "since": "0.43",
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "target": "$graveyardCard"
+            }
+          ],
+          "targets": "targetCardInGraveyard"
+        },
+        {
+          "name": "preventCombatDamageToYours",
+          "kind": "spell",
+          "since": "0.43",
+          "effects": [
+            {
+              "node": "preventDamage",
+              "amount": "all",
+              "damageScope": "combat",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "also": {
+                "controller": "you",
+                "mode": "each",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        {
+          "name": "pumpAllMustBlock",
+          "kind": "spell",
+          "since": "0.43",
+          "effects": [
+            {
+              "node": "pump",
+              "power": "$nat",
+              "toughness": "$nat",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "grantKeyword",
+              "keyword": "$keyword",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "mustBlock",
+              "duration": "untilEndOfTurn",
+              "by": {
+                "controller": "opponent",
+                "mode": "each",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              },
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "targets": "targetCreature"
+        },
+        {
+          "name": "youAndYoursHexproof",
+          "kind": "spell",
+          "since": "0.43",
+          "effects": [
+            {
+              "node": "grantKeyword",
+              "keyword": "hexproof",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            },
+            {
+              "node": "grantKeyword",
+              "keyword": "hexproof",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "controller": "you",
+                "mode": "each",
+                "of": "permanent"
+              }
+            },
+            {
+              "node": "grantKeyword",
+              "keyword": "$keyword",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "controller": "you",
+                "mode": "each",
+                "of": "permanent"
+              },
+              "if": {
+                "condition": "giftPromised"
+              }
+            }
+          ],
+          "targets": "none"
+        },
+        {
+          "name": "damageEach",
+          "kind": "spell",
+          "since": "0.43",
+          "effects": [
+            {
+              "node": "damage",
+              "amount": "$amount",
+              "target": "$damageEach"
+            }
+          ],
+          "targets": "none",
+          "modeOnly": true
+        },
+        {
+          "name": "damageEachAnyOf",
+          "kind": "spell",
+          "since": "0.43",
+          "effects": [
+            {
+              "node": "damage",
+              "amount": "$amount",
+              "target": "$damageEachAnyOf"
+            }
+          ],
+          "targets": "none"
+        },
+        {
+          "name": "destroyUpToX",
+          "kind": "spell",
+          "since": "0.43",
+          "effects": [
+            {
+              "node": "destroy",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "anyTypes": [
+                  "Artifact",
+                  "Enchantment"
+                ],
+                "quantity": {
+                  "kind": "upTo",
+                  "n": {
+                    "kind": "x"
+                  }
+                }
+              }
+            }
+          ],
+          "targets": "targetArtifactOrEnchantment"
+        },
+        {
+          "name": "revealChoose",
+          "kind": "spell",
+          "since": "0.43",
+          "effects": [
+            {
+              "node": "lookTop",
+              "count": "$x",
+              "reveal": true,
+              "take": {
+                "each": "$cardFilters",
+                "atLeast": "$nat"
+              },
+              "destination": "hand",
+              "alternative": {
+                "destination": "battlefield",
+                "if": {
+                  "condition": "compare",
+                  "left": {
+                    "kind": "x"
+                  },
+                  "op": "atLeast",
+                  "right": "$n"
+                }
+              },
+              "rest": "bottomRandom"
+            }
+          ],
+          "targets": "none"
         }
       ]
     },
@@ -12499,6 +13311,7 @@
           "moveZone.targetCreatureYouControl",
           "moveZone.movedByPreviousEffect",
           "scry.you",
+          "exileTop.you",
           "damage.targetCreatureYouControl",
           "grantKeyword.group",
           "grantKeyword.targetArtifactOrCreature",
@@ -12514,6 +13327,8 @@
           "untap.group",
           "additionalLand.you",
           "search.targetController",
+          "destroy.targetArtifact",
+          "destroy.targetEnchantment",
           "choose.you",
           "addCounters.targetCreature",
           "addCounters.targetCreatureYouControl"
@@ -12533,6 +13348,8 @@
           "pump.target",
           "tap.target",
           "destroy.group",
+          "exileTop.you",
+          "delayed.you",
           "choose.you",
           "createToken.you",
           "lookTop.you",
@@ -12546,7 +13363,9 @@
         "createToken.targetController": "targetPermanent",
         "damage.targetAny": "targetAny",
         "damage.targetCreatureYouControl": "targetCreatureYouControl",
+        "destroy.targetArtifact": "targetArtifact",
         "destroy.targetCreature": "targetCreature",
+        "destroy.targetEnchantment": "targetEnchantment",
         "destroy.targetPermanent": "targetPermanent",
         "gainLife.targetController": "targetCreature",
         "grantKeyword.targetArtifactOrCreature": "targetArtifactOrCreature",
@@ -12570,9 +13389,13 @@
         "createToken.you": "0.32",
         "damage.target": "0.36",
         "damage.targetCreatureYouControl": "0.35",
+        "delayed.you": "0.43",
         "destroy.group": "0.41",
+        "destroy.targetArtifact": "0.43",
+        "destroy.targetEnchantment": "0.43",
         "destroy.targetPermanent": "0.32",
         "discard.you": "0.32",
+        "exileTop.you": "0.43",
         "grantKeyword.group": "0.35",
         "grantKeyword.target": "0.36",
         "grantKeyword.targetArtifactOrCreature": "0.35",
@@ -12613,7 +13436,8 @@
           "rollDice.you",
           "scry.you",
           "untap.group",
-          "additionalLand.you"
+          "additionalLand.you",
+          "exileTop.you"
         ]
       },
       "singlesSince": "0.35",
@@ -12652,6 +13476,21 @@
         "node": "attach",
         "attachment": "self",
         "to": "triggerObject"
+      }
+    },
+    "delayedAfterExile": {
+      "since": "0.43",
+      "node": "delayed",
+      "word": "you",
+      "after": "exileTop",
+      "effect": {
+        "node": "damage",
+        "amountKind": "stillExiled",
+        "target": {
+          "of": "player",
+          "mode": "each",
+          "controller": "opponent"
+        }
       }
     },
     "putBack": {
@@ -12861,13 +13700,17 @@
           "of": "permanent",
           "mode": "target",
           "fields": [
+            "anyTypes",
             "controller",
             "mode",
             "notTypes",
             "of",
             "subtypes",
             "types"
-          ]
+          ],
+          "fieldsSince": {
+            "anyTypes": "0.43"
+          }
         }
       },
       "returnMoved": {

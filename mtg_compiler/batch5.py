@@ -34,6 +34,8 @@ Tempest, Warstorm Surge, The Reaver Cleaver); the readers are general over the m
 
 from __future__ import annotations
 
+import json
+
 import re
 
 from . import amounts, batch2, batch3, batch4, grants
@@ -312,7 +314,11 @@ def resolve_self_or_another(abilities: list[dict], types: list[str], subtypes: l
         # matter for "this creature or another X", and `dies` has no two-part source yet: refused (C4).
         if trig.get("on") == "dies" and {"stats", "anyKeywords", "supertypes"} & set(trig["source"]):
             phrases.append(f"this creature or another {value} (the card itself needs no filter; dies has no two-part source)")
-        elif not matches_self and trig.get("on") in marker.get("events", []) and "orOn" not in trig:
+        # 603.2: the card's own entry counts whether or not it still is the noun, so the two-part source wherever the
+        # manifest has it. A card can stop having the subtype it is named for (C11, Balin), so it gets it too, unless
+        # its trigger is targeted: the checker cannot drive that one (O-31).
+        elif (trig.get("on") in marker.get("events", []) and "orOn" not in trig
+              and (not matches_self or (field == "subtypes" and '"mode": "target"' not in json.dumps(ab.get("effects", []))))):
             out.append({**ab, "trigger": {**trig, "source": {"anyOf": [{"self": True}, marker["another"]]}}})
         elif is_noun:
             out.append({**ab, "trigger": trig})

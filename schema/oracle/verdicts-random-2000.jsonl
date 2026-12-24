@@ -1010,7 +1010,7 @@
 {"n":1009,"verdict":{"supported":false,"cause":"Constraint"}}
 {"n":1010,"verdict":{"supported":false,"cause":"Unimplemented"}}
 {"n":1011,"verdict":{"supported":false,"cause":"Constraint"}}
-{"n":1012,"verdict":{"supported":false,"cause":"Unimplemented"}}
+{"n":1012,"verdict":{"supported":false,"cause":"Structure"}}
 {"n":1013,"verdict":{"supported":false,"cause":"Vocabulary"}}
 {"n":1014,"verdict":{"supported":true,"cause":null}}
 {"n":1015,"verdict":{"supported":false,"cause":"Constraint"}}

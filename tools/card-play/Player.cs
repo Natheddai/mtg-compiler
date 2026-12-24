@@ -9,11 +9,20 @@ using System.Text.Json;
 using MtgEngine;
 
 var doc = JsonDocument.Parse(File.ReadAllText(args[0])).RootElement;
-var db = CardDatabase.FromJson(JsonSerializer.Serialize(new
+CardDatabase db;
+try
 {
-    schemaVersion = doc.GetProperty("schemaVersion").GetString(),
-    cards = doc.GetProperty("cards"),
-}));
+    db = CardDatabase.FromJson(JsonSerializer.Serialize(new
+    {
+        schemaVersion = doc.GetProperty("schemaVersion").GetString(),
+        cards = doc.GetProperty("cards"),
+    }));
+}
+catch (Exception ex)
+{
+    Console.WriteLine("NOLOAD " + ex.Message);
+    return 2;
+}
 int failed = 0;
 foreach (var script in doc.GetProperty("scripts").EnumerateArray())
 {
@@ -58,6 +67,8 @@ sealed class Game(CardDatabase db, JsonElement script)
             engine = GameEngine.NewGame(new NewGameOptions
             {
                 PlayerCount = 2, Decklists = decks, Seed = seed, PlayerNames = ["A", "B"], Cards = db, StartingLife = 40,
+                CommandZone = script.TryGetProperty("commandZone", out var cz) ? cz.EnumerateArray().Select(Strings).ToList() : null,
+                CommanderDefIds = script.TryGetProperty("commanders", out var cm) ? Strings(cm) : null,
             });
             if (!hands.Select((h, i) => Holds(i, h)).All(x => x)) continue;
             while (engine.Pending is MulliganRequest m) Send(new MulliganResponse(m.RequestId, m.PlayerIndex, true));
@@ -121,6 +132,75 @@ sealed class Game(CardDatabase db, JsonElement script)
                 Act(s[1].GetInt32(), PriorityActionType.CastSpell, s[2].GetString()!, 0);
                 Settle();
                 break;
+            case "castable":   // ["castable", seat, card, "CastSpell" | "PlayLand", true|false]: offered now, and payable
+                {
+                    var req = Priority(s[1].GetInt32());
+                    var type = Enum.Parse<PriorityActionType>(s[3].GetString()!);
+                    bool found = req.Available.Any(a => a.DefinitionId == s[2].GetString() && a.Type == type && a.Payable);
+                    Expect(found == s[4].GetBoolean(), $"{type} {s[2]}: expected {s[4]}, got {found}");
+                    break;
+                }
+            case "targetable":   // ["targetable", seat, spell, target, true|false]: what the spell may be aimed at; then taken back
+                {
+                    int seat = s[1].GetInt32();
+                    var req = Priority(seat);
+                    var cast = req.Available.FirstOrDefault(a => a.DefinitionId == s[2].GetString() && a.Type == PriorityActionType.CastSpell);
+                    bool found = false;
+                    if (cast != null)
+                    {
+                        Send(new PriorityActionResponse(req.RequestId, seat, cast.Type, cast.CardObjectId, 0));
+                        while (engine.Pending is ChooseXRequest or ChooseModesRequest or ManaSourcesRequest) Default();
+                        var ask = engine.Pending as TargetSelectionRequest ?? throw new Exception($"{s[2]} asks for no target");
+                        var want = Aim(s[3]);
+                        found = ask.Options.Any(o => o.Type == want.Type && o.Id == want.Id);
+                        Send(new CancelResponse(ask.RequestId, seat));
+                    }
+                    Expect(found == s[4].GetBoolean(), $"{s[2]} may target {s[3]}: expected {s[4]}, got {found}");
+                    break;
+                }
+            case "exilePlayable":   // ["exilePlayable", seat, card, "CastSpell" | "PlayLand", true|false]: from exile
+                {
+                    var req = Priority(s[1].GetInt32());
+                    var type = Enum.Parse<PriorityActionType>(s[3].GetString()!);
+                    var exiled = engine.ViewFor(0).Exile.Select(c => c.ObjectId).ToHashSet();
+                    bool found = req.Available.Any(a => a.DefinitionId == s[2].GetString() && a.Type == type && a.Payable
+                        && exiled.Contains(a.CardObjectId));
+                    Expect(found == s[4].GetBoolean(), $"{type} {s[2]} from exile: expected {s[4]}, got {found}");
+                    break;
+                }
+            case "fromExile":   // ["fromExile", seat, card, "CastSpell" | "PlayLand"]: play that card out of exile
+                {
+                    var req = Priority(s[1].GetInt32());
+                    var type = Enum.Parse<PriorityActionType>(s[3].GetString()!);
+                    var exiled = engine.ViewFor(0).Exile.Select(c => c.ObjectId).ToHashSet();
+                    var a = req.Available.First(x => x.DefinitionId == s[2].GetString() && x.Type == type && exiled.Contains(x.CardObjectId));
+                    Send(new PriorityActionResponse(req.RequestId, req.PlayerIndex, type, a.CardObjectId, 0));
+                    Settle();
+                    break;
+                }
+            case "offersMana":   // ["offersMana", seat, card, true|false]: a mana ability that makes something
+                {
+                    var req = Priority(s[1].GetInt32());
+                    bool found = req.Available.Any(a => a.DefinitionId == s[2].GetString() && a.IsManaAbility);
+                    Expect(found == s[3].GetBoolean(), $"{s[2]} mana ability: expected {s[3]}, got {found}");
+                    break;
+                }
+            case "mustBlock":   // ["mustBlock", seat, [blockers], attacker]: no block is refused; exactly these are required
+                {
+                    var req = Until<DeclareBlockersRequest>(s[1].GetInt32());
+                    var want = Strings(s[2]).Order().ToList();
+                    var all = engine.ViewFor(0).Battlefield;
+                    var required = req.Suggested ?? [];
+                    var got = required.Select(b => all.First(x => x.ObjectId == b.BlockerId).DefinitionId).Order().ToList();
+                    Expect(got.SequenceEqual(want), $"required blockers [{string.Join(",", got)}], expected [{string.Join(",", want)}]");
+                    var a = all.First(x => x.DefinitionId == s[3].GetString() && x.AttackingPlayer != null);
+                    Expect(required.All(b => b.AttackerId == a.ObjectId), "a blocker is required elsewhere");
+                    if (want.Count > 0)
+                        Expect(!engine.SubmitDecision(new DeclareBlockersResponse(req.RequestId, req.PlayerIndex, [])).Ok, "no block is accepted");
+                    Send(new DeclareBlockersResponse(req.RequestId, req.PlayerIndex, required));
+                    Settle();
+                    break;
+                }
             case "mana": Act(s[1].GetInt32(), PriorityActionType.ActivateManaAbility, s[2].GetString()!, s[3].GetInt32()); Settle(); break;
             case "ability":   // an activated ability; a plain land's mana ability when the card has no other
                 targets = s.GetArrayLength() > 4 ? s[4].EnumerateArray().ToList() : [];
@@ -161,7 +241,10 @@ sealed class Game(CardDatabase db, JsonElement script)
                     Settle();
                     break;
                 }
-            case "answer": answers.Enqueue(s[1].Clone()); break;
+            case "answer":   // each key is one answer, used in the order the questions come
+                foreach (var f in s[1].EnumerateObject())
+                    answers.Enqueue(JsonSerializer.SerializeToElement(new Dictionary<string, JsonElement> { [f.Name] = f.Value.Clone() }));
+                break;
             case "repeat":   // ["repeat", condition check, [steps]]: the steps until the check holds (at most 60 times)
                 for (int i = 0; ; i++)
                 {
@@ -212,6 +295,41 @@ sealed class Game(CardDatabase db, JsonElement script)
             throw new Exception($"{type} {card}#{index} is not offered; offered: "
                 + string.Join(", ", req.Available.Select(a => $"{a.Type} {a.DefinitionId}#{a.AbilityIndex}")));
         Send(new PriorityActionResponse(req.RequestId, seat, all[0].Type, all[0].CardObjectId, index));
+    }
+
+    private Target Aim(JsonElement t)
+    {
+        if (t.TryGetProperty("player", out var pl)) return new Target(TargetType.Player, pl.GetInt32());
+        int? seat = t.TryGetProperty("seat", out var s) ? s.GetInt32() : null;
+        if (t.TryGetProperty("grave", out var g))
+            return new Target(TargetType.Card, engine.ViewFor(0).Seats[seat ?? 0].Graveyard.First(c => c.DefinitionId == g.GetString()).ObjectId);
+        if (t.TryGetProperty("spell", out var sp))
+            return new Target(TargetType.StackItem, engine.ViewFor(0).Stack.First(x => x.DefinitionId == sp.GetString()).StackId);
+        return new Target(TargetType.Permanent, Perm(t.GetProperty("card").GetString()!, seat).ObjectId);
+    }
+
+    // Object ids of the named permanents of a seat, each a different one.
+    private ImmutableArray<int> Ids(JsonElement names, int seat)
+    {
+        var used = new List<int>();
+        foreach (var n in Strings(names))
+            used.Add(engine.ViewFor(0).Battlefield.First(x => x.DefinitionId == n && x.Controller == seat && !used.Contains(x.ObjectId)).ObjectId);
+        return [.. used];
+    }
+
+    // The same for convoke: each creature as one of the engine's options, paying a colour the cost still needs, else generic.
+    private static ImmutableArray<int> Convoking(ManaSourcesRequest m, ImmutableArray<int> creatures)
+    {
+        var options = m.Convoke ?? [];
+        var paid = new Dictionary<ManaColor, int>();
+        return [.. creatures.Select(o =>
+        {
+            var mine = Enumerable.Range(0, options.Length).Where(i => options[i].ObjectId == o).ToList();
+            if (mine.Count == 0) throw new Exception($"object {o} cannot convoke");
+            var colour = mine.FirstOrDefault(i => options[i].Pays is { } c && paid.GetValueOrDefault(c) < m.Cost.ForColor(c), -1);
+            if (colour >= 0) paid[options[colour].Pays!.Value] = paid.GetValueOrDefault(options[colour].Pays!.Value) + 1;
+            return colour >= 0 ? colour : mine.First(i => options[i].Pays is null);
+        })];
     }
 
     // Answer everything that is not a priority pass, a combat declaration or the end of the game.
@@ -271,9 +389,16 @@ sealed class Game(CardDatabase db, JsonElement script)
             case PriorityActionRequest: Send(new PriorityActionResponse(id, p, PriorityActionType.Pass)); break;
             case DeclareAttackersRequest: Send(new DeclareAttackersResponse(id, p, [])); break;
             case DeclareBlockersRequest: Send(new DeclareBlockersResponse(id, p, [])); break;
-            case DiscardRequest d: Send(new DiscardResponse(id, p, [.. d.HandCardIds.Take(d.CountToDiscard)])); break;
+            case DiscardRequest d:   // the filler first, so a scripted card stays in hand
+                {
+                    var filler = engine.ViewFor(p).Self.Hand.Where(c => c.DefinitionId == "wastes").Select(c => c.ObjectId).ToHashSet();
+                    Send(new DiscardResponse(id, p, [.. d.HandCardIds.OrderByDescending(filler.Contains).Take(d.CountToDiscard)]));
+                    break;
+                }
+            case CommanderZoneChoiceRequest: Send(new CommanderZoneChoiceResponse(id, p, false)); break;
             case TargetSelectionRequest t: Send(new TargetSelectionResponse(id, p, Targets(t.Options))); break;
             case AbilityTargetsRequest t: Send(new AbilityTargetsResponse(id, p, Targets(t.Options))); break;
+            case OrderBlockersRequest o: Send(new OrderBlockersResponse(id, p, o.BlockerIds)); break;
             case TriggerOrderRequest t: Send(new TriggerOrderResponse(id, p, t.TriggerIds)); break;
             case ReplacementOrderRequest r: Send(new ReplacementOrderResponse(id, p, r.CandidateReplacementIds)); break;
             case OptionalEffectRequest o:
@@ -282,7 +407,73 @@ sealed class Game(CardDatabase db, JsonElement script)
                     Send(new OptionalEffectResponse(id, p, Answer("use")?.GetBoolean() ?? true));
                     break;
                 }
-            case ManaSourcesRequest m: Send(new ManaSourcesResponse(id, p, m.Suggested)); break;
+            case ManaSourcesRequest m:
+                {
+                    if (Answer("convoke") is { } tapped)   // and "sources": the permanents tapped for mana beside them
+                    {
+                        // the engine takes the sources as places in its own list of options
+                        ImmutableArray<int> sources = Answer("sources") is { } from
+                            ? [.. Ids(from, p).Select(o => Enumerable.Range(0, m.Options.Length).First(i => m.Options[i].ObjectId == o))]
+                            : [];
+                        var res = engine.SubmitDecision(new ManaSourcesResponse(id, p, sources) { Convoke = Convoking(m, Ids(tapped, p)) });
+                        if (Answer("refused") is not null)
+                        {
+                            Expect(!res.Ok, "the payment is accepted");
+                            Send(new CancelResponse(id, p));
+                        }
+                        else Expect(res.Ok, "the payment is refused: " + res.Rejection?.Reason);
+                    }
+                    else Send(new ManaSourcesResponse(id, p, m.Suggested) { Convoke = m.SuggestedConvoke });
+                    break;
+                }
+            case ChooseXRequest: Send(new ChooseXResponse(id, p, Answer("x")?.GetInt32() ?? 0)); break;
+            case GiftRequest g:
+                {
+                    var to = Answer("gift");
+                    Send(new GiftResponse(id, p, to is { ValueKind: JsonValueKind.Number } n ? n.GetInt32() : null));
+                    break;
+                }
+            case ChooseModesRequest m:
+                {
+                    asked.Add($"modes {m.Least}-{m.Most} {string.Concat(m.Options.Select(o => o.Legal ? "y" : "n"))}");
+                    ImmutableArray<int> pick = Answer("modes") is { } want
+                        ? [.. want.EnumerateArray().Select(x => x.GetInt32())]
+                        : [.. m.Options.Where(o => o.Legal).Take(m.Least).Select(o => o.Index)];
+                    var res = engine.SubmitDecision(new ChooseModesResponse(id, p, pick));
+                    if (Answer("refused") is not null)
+                    {
+                        Expect(!res.Ok, "the modes are accepted");
+                        Send(new CancelResponse(id, p));
+                    }
+                    else Expect(res.Ok, "the modes are refused: " + res.Rejection?.Reason);
+                    break;
+                }
+            case ScryRequest y:
+                {
+                    asked.Add($"scry seat={p} n={y.Cards.Length}");
+                    Send(new ScryResponse(id, p, y.Cards, []));
+                    break;
+                }
+            case LibraryLookRequest l:
+                {
+                    asked.Add($"look seat={p} n={l.Cards.Length}");
+                    var want = Answer("take") is { } w ? Strings(w) : [];
+                    var left = l.Cards.Zip(l.CardDefinitions).Where(c => l.Eligible.Contains(c.First)).ToList();
+                    var take = new List<int>();
+                    foreach (var name in want)
+                    {
+                        int at = left.FindIndex(c => c.Second == name);
+                        if (at < 0) throw new Retry();   // a condition on what the library held, not a result
+                        take.Add(left[at].First);
+                        left.RemoveAt(at);
+                    }
+                    var to = Answer("to")?.GetString();
+                    var where = l.Destinations is { } d ? string.Join("/", d) : "-";
+                    asked.Add($"may go: {where}");
+                    var response = new LibraryLookResponse(id, p, [.. take], []);
+                    Send(to == null ? response : response with { Destination = to });
+                    break;
+                }
             case AbilityManaPaymentRequest: Send(new AbilityManaPaymentResponse(id, p, 0)); break;
             case AbilityCostChoiceRequest: Send(new AbilityCostChoiceResponse(id, p, 0)); break;
             case ManaPaymentRequest m: Send(new ManaPaymentResponse(id, p, Generic(m.Cost, m.Available))); break;
@@ -300,6 +491,8 @@ sealed class Game(CardDatabase db, JsonElement script)
                     }
                     else
                     {
+                        if (Answer("offers") is { } only)
+                            Expect(m.Options.Select(o => o.ToString()).SequenceEqual(Strings(only)), $"offers {string.Join(",", m.Options)}");
                         asked.Add($"color seat={p} amount={m.Amount}");
                         if (Answer("color") is { } c) pick = m.Options.IndexOf(Enum.Parse<ManaColor>(c.GetString()!));
                     }
@@ -323,13 +516,8 @@ sealed class Game(CardDatabase db, JsonElement script)
 
     private ImmutableArray<Target> Targets(ImmutableArray<TargetOption> options)
     {
-        var chosen = new List<Target>();
-        foreach (var t in targets)
-        {
-            if (t.TryGetProperty("player", out var pl)) { chosen.Add(new Target(TargetType.Player, pl.GetInt32())); continue; }
-            var perm = Perm(t.GetProperty("card").GetString()!, t.TryGetProperty("seat", out var s) ? s.GetInt32() : null);
-            chosen.Add(new Target(TargetType.Permanent, perm.ObjectId));
-        }
+        if (Answer("targets") is { } given) return [.. given.EnumerateArray().Select(Aim)];   // also none at all
+        var chosen = targets.Select(Aim).ToList();
         return chosen.Count > 0 ? [.. chosen] : [new Target(options[0].Type, options[0].Id)];
     }
 
@@ -373,6 +561,11 @@ sealed class Game(CardDatabase db, JsonElement script)
             foreach (var f in c.EnumerateObject())
                 switch (f.Name)
                 {
+                    case "damage": Same(p.Damage, f.Value, $"{card} damage"); break;
+                    case "attachedTo":
+                        var host = p.AttachedToObjectId is { } h ? view.Battlefield.First(x => x.ObjectId == h).DefinitionId : "";
+                        Expect(host == f.Value.GetString(), $"{card} is attached to \"{host}\"");
+                        break;
                     case "tapped": Expect(p.Tapped == f.Value.GetBoolean(), $"{card} tapped: {p.Tapped}"); break;
                     case "power": Same(p.Power ?? -999, f.Value, $"{card} power"); break;
                     case "toughness": Same(p.Toughness ?? -999, f.Value, $"{card} toughness"); break;
@@ -412,6 +605,10 @@ sealed class Game(CardDatabase db, JsonElement script)
                 case "graveyard":
                     Same(me.Graveyard.Count(x => x.DefinitionId == f.Value[0].GetString()), f.Value[1], $"{f.Value[0]} in the graveyard");
                     break;
+                case "exile":   // ["card", count]
+                    Same(view.Exile.Count(x => x.DefinitionId == f.Value[0].GetString()), f.Value[1], $"{f.Value[0]} in exile");
+                    break;
+                case "hexproofPlayer": Expect(me.HexproofThisTurn == f.Value.GetBoolean(), $"seat {seat} hexproof: {me.HexproofThisTurn}"); break;
                 case "rolled": Same(Rolls().Count, f.Value, "dice rolled"); break;
                 case "asked":   // the questions asked since the last such check, exactly
                     var list = Strings(f.Value);

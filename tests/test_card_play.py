@@ -31,3 +31,11 @@ def test_every_script_passes_on_the_pinned_engine():
     failures = [line for line in done.stdout.splitlines() if not line.startswith("PASS ")]
     assert done.returncode == 0, "\n".join(failures) + done.stderr
     assert done.stdout.count("PASS ") == sum(len(s) for s in _scripted().values())
+
+
+def test_every_check_can_fail():
+    """Ruling COMPILER-2026-12-24-c11 goal 3: without one of its abilities or modes, a card's scripts fail."""
+    require_checker_or_skip()
+    rows = play_cards.play_mutants([])
+    assert {name for name, _, _ in rows} == set(json.loads(play_cards.SCRIPTS.read_text(encoding="utf-8"))["mutate"])
+    assert [row for row in rows if row[2] not in ("fails", "does not load")] == []

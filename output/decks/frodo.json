@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.60",
-  "dsl": "0.42",
+  "engine": "0.3.65",
+  "dsl": "0.43",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -15,9 +15,7 @@
     {
       "name": "Dawn's Truce",
       "count": 1,
-      "status": "residue",
-      "blocker": "Gift a card.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Arcane Encyclopedia",
@@ -124,9 +122,7 @@
     {
       "name": "Ethereal Armor",
       "count": 1,
-      "status": "residue",
-      "blocker": "Enchant creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Feat of Resistance",
@@ -220,9 +216,7 @@
     {
       "name": "All That Glitters",
       "count": 1,
-      "status": "residue",
-      "blocker": "Enchant creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Sword of Fire and Ice",
@@ -279,9 +273,7 @@
     {
       "name": "Ossification",
       "count": 1,
-      "status": "residue",
-      "blocker": "Enchant basic land you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Path to Exile",
@@ -390,9 +382,7 @@
     {
       "name": "Umezawa's Jitte",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever equipped creature deals combat damage, put two charge counters on ~.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Vulshok Morningstar",
@@ -449,6 +439,57 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dawn_s_truce",
+      "oracleId": "37c06f89-db36-4937-9404-2b07cd22e1a6",
+      "name": "Dawn's Truce",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)\nYou and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.",
+      "spell": {
+        "gift": "card",
+        "targets": "none",
+        "effects": [
+          {
+            "node": "grantKeyword",
+            "keyword": "hexproof",
+            "duration": "untilEndOfTurn",
+            "target": {
+              "controller": "you",
+              "of": "player"
+            }
+          },
+          {
+            "node": "grantKeyword",
+            "keyword": "hexproof",
+            "duration": "untilEndOfTurn",
+            "target": {
+              "controller": "you",
+              "mode": "each",
+              "of": "permanent"
+            }
+          },
+          {
+            "node": "grantKeyword",
+            "keyword": "indestructible",
+            "duration": "untilEndOfTurn",
+            "target": {
+              "controller": "you",
+              "mode": "each",
+              "of": "permanent"
+            },
+            "if": {
+              "condition": "giftPromised"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "arcane_encyclopedia",
@@ -1494,6 +1535,73 @@
       }
     },
     {
+      "id": "ethereal_armor",
+      "oracleId": "dbba75f5-2404-4bd5-982b-f6c4effa5316",
+      "name": "Ethereal Armor",
+      "manaCost": "{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Enchant creature\nEnchanted creature gets +1/+1 for each enchantment you control and has first strike.",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "enchant",
+          "selector": {
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "count",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Enchantment"
+              ]
+            }
+          },
+          "toughness": {
+            "kind": "count",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Enchantment"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "static",
+          "static": "grantKeyword",
+          "keyword": "first_strike",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite"
+        }
+      ]
+    },
+    {
       "id": "feat_of_resistance",
       "oracleId": "2038f505-7b03-4c63-bc44-c5139729dd05",
       "name": "Feat of Resistance",
@@ -2433,6 +2541,65 @@
       ]
     },
     {
+      "id": "all_that_glitters",
+      "oracleId": "a4d751e0-41c1-4e90-853d-512f385acd81",
+      "name": "All That Glitters",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Enchant creature\nEnchanted creature gets +1/+1 for each artifact and/or enchantment you control.",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "enchant",
+          "selector": {
+            "of": "permanent",
+            "types": [
+              "Creature"
+            ]
+          }
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "count",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "anyTypes": [
+                "Artifact",
+                "Enchantment"
+              ]
+            }
+          },
+          "toughness": {
+            "kind": "count",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "anyTypes": [
+                "Artifact",
+                "Enchantment"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "sword_of_fire_and_ice",
       "oracleId": "2ccdc60a-49a9-44b9-a7af-0ebf18b26785",
       "name": "Sword of Fire and Ice",
@@ -2929,6 +3096,63 @@
           }
         ]
       }
+    },
+    {
+      "id": "ossification",
+      "oracleId": "e29bfd62-286f-4982-813f-7086573c333b",
+      "name": "Ossification",
+      "manaCost": "{1}{W}",
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Enchant basic land you control\nWhen this Aura enters, exile target creature or planeswalker an opponent controls until this Aura leaves the battlefield.",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "enchant",
+          "selector": {
+            "of": "permanent",
+            "types": [
+              "Land"
+            ],
+            "supertypes": [
+              "Basic"
+            ],
+            "controller": "you"
+          }
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "until": "sourceLeaves",
+              "target": {
+                "of": "permanent",
+                "controller": "opponent",
+                "mode": "target",
+                "anyTypes": [
+                  "Creature",
+                  "Planeswalker"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "path_to_exile",
@@ -3852,6 +4076,114 @@
             {
               "cost": "mana",
               "amount": "{2}{W}{W}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umezawa_s_jitte",
+      "oracleId": "1da10d5c-36a8-473f-a5d4-782ad61d8057",
+      "name": "Umezawa's Jitte",
+      "manaCost": "{2}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Whenever equipped creature deals combat damage, put two charge counters on Umezawa's Jitte.\nRemove a charge counter from Umezawa's Jitte: Choose one —\n• Equipped creature gets +2/+2 until end of turn.\n• Target creature gets -1/-1 until end of turn.\n• You gain 2 life.\nEquip {2}",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "dealsDamage",
+            "source": {
+              "of": "permanent",
+              "relation": "host"
+            },
+            "combat": true
+          },
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "charge",
+              "count": 2,
+              "target": {
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "removeCounters",
+              "kind": "charge",
+              "count": 1
+            }
+          ],
+          "modes": {
+            "least": 1,
+            "most": 1,
+            "list": [
+              {
+                "effects": [
+                  {
+                    "node": "pump",
+                    "power": 2,
+                    "toughness": 2,
+                    "duration": "untilEndOfTurn",
+                    "target": {
+                      "of": "permanent",
+                      "relation": "host"
+                    }
+                  }
+                ]
+              },
+              {
+                "effects": [
+                  {
+                    "node": "pump",
+                    "power": -1,
+                    "toughness": -1,
+                    "duration": "untilEndOfTurn",
+                    "target": {
+                      "of": "permanent",
+                      "types": [
+                        "Creature"
+                      ],
+                      "mode": "target"
+                    }
+                  }
+                ]
+              },
+              {
+                "effects": [
+                  {
+                    "node": "gainLife",
+                    "target": {
+                      "controller": "you",
+                      "of": "player"
+                    },
+                    "amount": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
             }
           ]
         }

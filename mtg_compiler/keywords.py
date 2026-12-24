@@ -36,6 +36,8 @@ KEYWORD_PHRASES: dict[str, str] = {
 # which is also the table of what a sentence may grant ("gains can't block" is no sentence).
 BATCH7_SINCE = "0.35"
 BATCH7_LINES: dict[str, list[str]] = {"shroud": ["shroud"]}
+CONVOKE_SINCE = "0.43"   # manifest keywords: read off a spell's cost when it is paid (702.51, 702.126)
+CONVOKE_LINES: dict[str, list[str]] = {"convoke": ["convoke"], "improvise": ["improvise"]}
 BATCH11_SINCE = "0.38"
 BATCH11_LINES: dict[str, list[str]] = {"storied": ["storied"]}
 SELF_RESTRICTIONS: dict[str, list[str]] = {
@@ -112,6 +114,8 @@ def extract_keywords(
     lines = {**BATCH7_LINES, **SELF_RESTRICTIONS} if dsl and dsl_at_least(dsl, BATCH7_SINCE) else {}
     if dsl and dsl_at_least(dsl, BATCH11_SINCE):
         lines = {**lines, **BATCH11_LINES}
+    if dsl and dsl_at_least(dsl, CONVOKE_SINCE):
+        lines = {**lines, **CONVOKE_LINES}
     keywords: list[str] = []
     ward_abilities: list[dict] = []
     remaining: list[str] = []

@@ -6,12 +6,14 @@ vendored `MtgEngine.dll`, no packages, no network) and runs every script. Exit 0
 
     python tools/play_cards.py                     # all cards
     python tools/play_cards.py "Rakish Heir" ...   # only these
+    python tools/play_cards.py --mutants           # every check can fail (ruling c11 goal 3)
     python tools/play_cards.py --engine <MtgEngine.dll> --manifest <capabilities.json> ...   # an older engine, by hand
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import gzip
 import json
 import subprocess
@@ -60,6 +62,78 @@ def scenario(only: list[str], manifest_path: Path) -> dict:
     return {"schemaVersion": manifest["dsl"], "cards": cards, "scripts": scripts}
 
 
+def _without(card: dict, *path) -> dict:
+    out = copy.deepcopy(card)
+    node = out
+    for key in path[:-1]:
+        node = node[key]
+    del node[path[-1]]
+    return out
+
+
+def _mode_removals(card: dict, path: tuple, label: str):
+    """Each mode removed in turn. A list needs two (the schema), so of two the other stands in its place."""
+    modes = card
+    for key in path:
+        modes = modes[key]
+    listed = modes["list"]
+    for i, mode in enumerate(listed):
+        if len(listed) > 2:
+            yield f"{label} mode {i + 1} removed", _without(card, *path, "list", i)
+        else:
+            out = copy.deepcopy(card)
+            node = out
+            for key in path:
+                node = node[key]
+            node["list"][i] = copy.deepcopy(node["list"][1 - i])
+            yield f"{label} mode {i + 1} replaced by the other", out
+
+
+def mutants(card: dict):
+    """(what was removed, the card without it) for every ability, keyword and mode (ruling COMPILER-2026-12-24-c11 3)."""
+    for i, ability in enumerate(card.get("abilities", [])):
+        yield f"ability {i + 1} ({ability['kind']}) removed", _without(card, "abilities", i)
+        if "modes" in ability:
+            yield from _mode_removals(card, ("abilities", i, "modes"), f"ability {i + 1}")
+    for i, keyword in enumerate(card.get("keywords", [])):
+        yield f"keyword {keyword} removed", _without(card, "keywords", i)
+    spell = card.get("spell")
+    if not spell:
+        return
+    yield "spell removed", _without(card, "spell")
+    if "modes" in spell:
+        yield from _mode_removals(card, ("spell", "modes"), "spell")
+        if "mostIf" in spell["modes"]:
+            yield "\"choose both\" removed", _without(card, "spell", "modes", "mostIf")
+    if "gift" in spell:
+        out = _without(card, "spell", "gift")
+        out["spell"]["effects"] = [e for e in out["spell"]["effects"] if "if" not in e]
+        yield "gift removed", out
+    if len(spell.get("effects", [])) > 1:
+        for i, effect in enumerate(spell["effects"]):
+            yield f"spell effect {i + 1} ({effect['node']}) removed", _without(card, "spell", "effects", i)
+
+
+def play_mutants(only: list[str]) -> list[tuple[str, str, str]]:
+    """(card, what was removed, "fails" | "does not load" | "PASSES" | "ERROR ...") for the cards under `mutate`."""
+    manifest = ROOT / f"capabilities-{ENGINE_VERSION}.json"
+    names = only or json.loads(SCRIPTS.read_text(encoding="utf-8"))["mutate"]
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        dll = build(Path(tmp))
+        path = Path(tmp) / "scenario.json"
+        for name in names:
+            doc = scenario([name], manifest)
+            at = next(i for i, c in enumerate(doc["cards"]) if c["name"] == name)
+            for what, card in mutants(doc["cards"][at]):
+                path.write_text(json.dumps({**doc, "cards": [*doc["cards"][:at], card, *doc["cards"][at + 1:]]}),
+                                encoding="utf-8")
+                done = subprocess.run(["dotnet", str(dll), str(path)], capture_output=True, text=True, timeout=600)
+                verdict = {0: "PASSES", 1: "fails", 2: "does not load"}.get(done.returncode, "ERROR " + done.stderr[-500:])
+                out.append((name, what, verdict))
+    return out
+
+
 def build(out: Path, engine: Path | None = None) -> Path:
     """The player, compiled into `out` (the repo tree stays clean)."""
     empty = out / "no-packages"
@@ -88,7 +162,13 @@ def main() -> int:
     ap.add_argument("cards", nargs="*")
     ap.add_argument("--engine", type=Path)
     ap.add_argument("--manifest", type=Path)
+    ap.add_argument("--mutants", action="store_true", help="remove each ability in turn: the scripts must then fail")
     args = ap.parse_args()
+    if args.mutants:
+        rows = play_mutants(args.cards)
+        for row in rows:
+            print(" | ".join(row))
+        return 0 if all(v in ("fails", "does not load") for _, _, v in rows) else 1
     done = play(args.cards, args.engine, args.manifest)
     print(done.stdout + done.stderr, end="")
     return done.returncode
