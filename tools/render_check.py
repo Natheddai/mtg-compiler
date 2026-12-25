@@ -125,11 +125,14 @@ def types_sub(sel, pl, card):
     return adj, alt(*forms), ch
 
 SELF_FIELDS = "self"
-SELKEYS = "of mode controller types subtypes supertypes notTypes notSubtypes notSupertypes anyTypes anySubtypes token other colors anyColors stats zone keywords anyKeywords notKeywords state attacking commander attachedBy quantity attackedThisTurn relation ref anyOf self historic"
+SELKEYS = "of mode controller types subtypes supertypes notTypes notSubtypes notSupertypes anyTypes anySubtypes token other colors anyColors stats zone keywords anyKeywords notKeywords state attacking commander attachedBy quantity attackedThisTurn relation ref anyOf self historic sharesWithHost"
 def suffix(sel, pl):
     out = ""
     ks = []
     if sel.get("attackedThisTurn"): out += " that attacked this turn"
+    if sel.get("sharesWithHost"):   # 0.45
+        what = {"color": "color", "creatureType": "creature type"}[sel["sharesWithHost"]]
+        out += f" that share{'' if pl else 's'} a {what} with equipped creature"
     if sel.get("keywords"): out += " with " + lst([kwtext(k) for k in sel["keywords"]], "and")
     if sel.get("anyKeywords"): out += " with " + lst([kwtext(k) for k in sel["anyKeywords"]], alt("or", "and/or"))
     if sel.get("notKeywords") and len(sel["notKeywords"]) > 1: out += " that doesn't have " + lst([kwtext(k) for k in sel["notKeywords"]], "or")
@@ -385,6 +388,7 @@ def cost(c, ctx, verb=True):
         return "discard " + ("a card" if n == 1 else f"{num(n)} cards")
     if k == "removeCounters":
         need(c, "cost kind count", "removeCounters"); n = c["count"]; kd = {"p1p1": E("+1/+1")}.get(c["kind"], c["kind"])
+        if n == {"kind": "x"}: return f"remove x {kd} counters from ~"
         return f"remove {'(?:a|an) ' + kd + ' counter' if n == 1 else num(n) + ' ' + kd + ' counters'} from ~"
     raise Unread(f"cost {k}")
 
@@ -526,9 +530,21 @@ def damage(e, ctx):
     return alt(*r)
 
 def mana(e, ctx):
-    need(e, "node color orColors combinations amount target spendOnly rider couldProduce keep", "addMana")
+    need(e, "node color orColors combinations amount target spendOnly rider couldProduce keep mix", "addMana")
     if e.get("target", {"controller": "you", "of": "player"}) != {"controller": "you", "of": "player"}: raise Unread("mana player")
     n = e.get("amount", 1)
+    if e.get("mix"):   # 0.45: an amount of mana in any combination of the five colors
+        if e["mix"] != list("WUBRG") or set(e) - set("node amount mix target spendOnly keep".split()): raise Unread("mix")
+        r = "add x mana in any combination of colors"
+        if n == {"kind": "total", "stat": "power", "of": {"of": "permanent", "types": ["Creature"], "attacking": True}}:
+            r += ", where x is the total power of attacking creatures"
+        elif n != {"kind": "x"}: raise Unread("mixed mana amount")
+        if e.get("spendOnly"):
+            r += spend_text(e["spendOnly"])
+        if e.get("keep"):
+            if e["keep"] != "untilEndOfTurn": raise Unread("keep")
+            r += r"\. until end of turn, you don't lose this mana as steps and phases end"
+        return r
     if isinstance(n, dict):
         need(n, "kind of", "mana amount")
         if n["kind"] != "count" or set([e.get("color")] + e.get("orColors", [])) != set("WUBRG") or set(e) - set("node color orColors amount target".split()): raise Unread("counted mana")
@@ -553,18 +569,21 @@ def mana(e, ctx):
         if e["keep"] != "untilEndOfTurn": raise Unread("keep")
         r += r"\. until end of turn, you don't lose this mana as steps and phases end"
     if e.get("spendOnly"):
-        so = e["spendOnly"]; need(so, "cast activate", "spendOnly"); xs = []
-        if so.get("cast"):
-            s = so["cast"]; ss = s.get("anyOf") or [s]
-            s2 = [{k: v for k, v in x.items() if k != "controller"} | {"of": "spell"} for x in ss]
-            xs.append("cast " + alt(perm([article(noun(x)) for x in s2], "or"), perm([noun(x, True) for x in s2], alt("or", "and"))))
-        if so.get("activate"):
-            s = so["activate"]
-            xs.append("activate abilities" + ("" if not s or s is True else " of " + alt(noun({**s, "of": "permanent"}, True), article(noun({**s, "of": "permanent"})), noun({**s, "of": "any"}, True))))
-        r += r"\. spend this mana only to " + " or ".join(xs)
+        r += spend_text(e["spendOnly"])
     if e.get("rider"):
         r += rider_text(e["rider"])
     return r
+
+def spend_text(so):
+    need(so, "cast activate", "spendOnly"); xs = []
+    if so.get("cast"):
+        s = so["cast"]; ss = s.get("anyOf") or [s]
+        s2 = [{k: v for k, v in x.items() if k != "controller"} | {"of": "spell"} for x in ss]
+        xs.append("cast " + alt(perm([article(noun(x)) for x in s2], "or"), perm([noun(x, True) for x in s2], alt("or", "and"))))
+    if so.get("activate"):
+        s = so["activate"]
+        xs.append("activate abilities" + ("" if not s or s is True else " of " + alt(noun({**s, "of": "permanent"}, True), article(noun({**s, "of": "permanent"})), noun({**s, "of": "any"}, True))))
+    return r"\. spend this mana only to " + " or ".join(xs)
 
 def rider_text(q):
     if "effects" in q:      # 106.6: a delayed trigger on the mana being spent
@@ -799,6 +818,8 @@ def effects(es, ctx):
     """All effects in order. Sentence joins may be '. ', ', then ', ' and ', ', '."""
     for shape, text in SPELL_SHAPES:   # 0.44: two spells the engine takes whole
         if es == shape: return text
+    if [e["node"] for e in es] == ["pay", "lookTop"] and "all" in es[1].get("take", {}):   # 0.45
+        return pay_reveal(*es)
     es = [dict(e) for e in es]; out = []; i = 0; seen_target = None; ctx = dict(ctx)
     colour = {"node": "choose", "choice": "color"}
     if colour in es and any(e.get("from") == {"colors": [{"chosen": "color"}]} for e in es):
@@ -853,6 +874,18 @@ def effects(es, ctx):
     for t in texts[1:]:
         out += (r"\. " if t.startswith(("if you do", "when you do")) else alt(r"\. ", r"\. then ", ",? then ", ",? and ", ", ")) + t
     return out
+def pay_reveal(pay, look):
+    need(pay, "node mana optional", "pay"); need(look, "node count reveal take destination rest ifYouDid", "lookTop")
+    need(look["take"], "all", "take")
+    if (pay["mana"], pay["optional"], look["count"], look["reveal"], look["destination"], look["rest"], look["ifYouDid"]) \
+            != ("{X}", True, {"kind": "x"}, True, "hand", "bottomRandom", True): raise Unread("pay and reveal")
+    for f in look["take"]["all"]:
+        need(f, "of subtypes", "take.all")
+        if f["of"] != "card" or len(f["subtypes"]) != 1: raise Unread("take.all filter")
+    kinds = " and ".join(f["subtypes"][0].lower() for f in look["take"]["all"])
+    return (r"you may pay \{x\}\. if you do, reveal the top x cards of your library, put all " + E(kinds)
+            + " cards from among them into your hand, then put the rest on the bottom of your library in a random order")
+
 def effect_with(u, tgt, ctx):
     u = [{**x, "target": tgt} for x in u]
     return pump_group(u, ctx) if group_key(u[0]) else effect(u[0], ctx)
@@ -1014,6 +1047,10 @@ def static_group(as_, ctx):
             v.append(lst(fl, "and"))
         return alt(*v)
     subj = grp_subject(aff, ctx, "\x01", "\x02").replace("\x01", body(0)).replace("\x02", body(1))
+    if aff.get("types") == ["Creature"] and aff.get("subtypes") == ["Vehicle"]:   # a Vehicle is a creature only sometimes
+        bare = {k: v for k, v in aff.items() if k != "types"}
+        vehicles = grp_subject(bare, ctx, "\x01", "\x02").replace("\x01", body(0)).replace("\x02", body(1))
+        subj = alt(subj, vehicles + " as long as it's a creature")
     if a0.get("while"):
         w = a0["while"]
         if aff.get("self") or aff.get("relation"): subj = alt(subj, "it " + body(0))
@@ -1210,6 +1247,11 @@ def replacement(a, ctx):
                     c = o["card"]; return f"as ~ enters, you may reveal {article(noun({**c, 'of': 'card'}))} from your hand" + r"\. if you don't, (?:~|it) enters tapped"
                 raise Unread("optionalCost")
             return "~ enters tapped" + (f" unless {cond(a['unless'], ctx)}" if a.get("unless") else "")
+        if i["node"] == "enterWithCounters":   # 0.45: a named counter for each creature of the chosen type
+            need(i, "node kind amount", "enterWithCounters")
+            if i["amount"] != {"kind": "count", "of": {"of": "permanent", "controller": "you", "types": ["Creature"],
+                                                       "subtypes": [{"chosen": "creatureType"}]}}: raise Unread("counted entry")
+            return f"~ enters with {article(i['kind'])} counter on it for each creature you control of the chosen type"
         if i["node"] == "choose" and i.get("choose") == "word":
             need(i, "node choose options", "choose"); return "as ~ enters, choose " + " or ".join(E(o.lower()) for o in i["options"])
         if i["node"] == "choose": return "as ~ enters, choose a creature type"
@@ -1290,6 +1332,11 @@ def check_face(d, printed, name, typeline):
         x = [l for l in rest if l == "if you control a commander, you may cast ~ without paying its mana cost"]
         if x: rest.remove(x[0])
         else: probs.append(("extra", "alternativeCost"))
+    if d.get("attachOnlyTo"):   # 0.45
+        only = "~ can be attached only to " + article(noun(d["attachOnlyTo"]))
+        x = [l for l in rest if re.fullmatch(only, l)]
+        if x: rest.remove(x[0])
+        else: probs.append(("extra", "attachOnlyTo " + only))
     if d.get("entersTapped"):
         x = [l for l in rest if l == "~ enters tapped"]
         if x: rest.remove(x[0])
@@ -1307,6 +1354,9 @@ def check_face(d, printed, name, typeline):
                 and g[0]["effects"] == g[1]["effects"] and g[0]["trigger"] == {"on": "entersBattlefield", "source": {"self": True}} \
                 and g[1]["trigger"] == {"on": "upkeep", "source": {"controller": "you", "of": "any"}}:
             return ["when ~ enters and at the beginning of your upkeep, " + effects(g[0]["effects"], dict(ctx))]
+        if len(g) == 2 and [x.get("instead", {}).get("node") for x in g] == ["choose", "enterWithCounters"]:
+            first, second = ability(g[0], ctx), ability(g[1], ctx)   # one paragraph about one entry
+            return [alt(*first) + r"\. " + alt(*second)]
         if all(a.get("kind") == "keyword" and a.get("keyword") == "protection" and set(a["from"]) == {"colors"} for a in g):
             return [prot({"colors": [c for a in g for c in a["from"]["colors"]]}, ctx)]
         if all(a.get("kind") == "static" and a["static"] in ("modifyPT", "grantKeyword", "grantAbility", "changeTypes") for a in g): return [static_group(g, ctx)]
@@ -1357,7 +1407,7 @@ def check_face(d, printed, name, typeline):
             if re.fullmatch(p, txt): left = []
             else: probs.append(("extra", "spell " + json.dumps(sp, ensure_ascii=False)[:600] + " => " + p[:900]))
         except (Unread, KeyError, TypeError, AttributeError) as ex: unread.append(f"spell {type(ex).__name__}: {ex}")
-    known = set("id oracleId name text manaCost supertypes types subtypes colorIdentity power toughness colors loyalty keywords abilities spell cast layout adventure faces costModifier entersTapped alternativeCost".split())
+    known = set("id oracleId name text manaCost supertypes types subtypes colorIdentity power toughness colors loyalty keywords abilities spell cast layout adventure faces costModifier entersTapped alternativeCost attachOnlyTo".split())
     if set(d) - known: unread.append(f"card fields {sorted(set(d)-known)}")
     for l in left: probs.append(("missing", l))
     return probs, unread

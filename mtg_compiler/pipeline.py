@@ -77,6 +77,13 @@ def build_card_dsl(
     if any("_entersTapped" in a for a in abilities):
         abilities = [a for a in abilities if "_entersTapped" not in a]
         card["entersTapped"] = True
+    # P185's marker is the card field `attachOnlyTo` (0.45).
+    only = [a["_attachOnlyTo"] for a in abilities if "_attachOnlyTo" in a]
+    abilities = [a for a in abilities if "_attachOnlyTo" not in a]
+    if len(only) > 1:
+        raise ValueError("more than one attach restriction")
+    if only:
+        card["attachOnlyTo"] = only[0]
     if abilities:
         card["abilities"] = abilities
     if spell is not None:

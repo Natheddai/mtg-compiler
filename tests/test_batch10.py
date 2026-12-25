@@ -97,8 +97,12 @@ def test_group_loses_keywords():
                                                                                          "opponent")
 
 
+def test_charge_counter_on_itself_is_an_activated_ability():     # P181, DSL 0.45
+    assert _abilities("{T}: Put a charge counter on this artifact.")[0]["effects"] == [
+        {"node": "addCounters", "kind": "charge", "count": 1, "target": {"self": True}}]
+
+
 @pytest.mark.parametrize("sentence, construct", [
-    ("{T}: Put a charge counter on this artifact.", "named_counter"),
     ("Put a charge counter on target artifact.", "named_counter"),
     ("Whenever a Dragon you control enters, put a stun counter on this artifact.", "named_counter"),
     ("{T}, Remove a shield counter from this artifact: Draw a card.", "named_counter"),

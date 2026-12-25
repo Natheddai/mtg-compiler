@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.67",
-  "dsl": "0.44",
+  "engine": "0.3.69",
+  "dsl": "0.45",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -15,9 +15,7 @@
     {
       "name": "Banner of Kinship",
       "count": 1,
-      "status": "residue",
-      "blocker": "This artifact enters with a fellowship counter on it for each creature you control of the chosen type.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Door of Destinies",
@@ -27,9 +25,7 @@
     {
       "name": "Konda's Banner",
       "count": 1,
-      "status": "residue",
-      "blocker": "~ can be attached only to a legendary creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Obelisk of Urd",
@@ -431,6 +427,85 @@
       ]
     },
     {
+      "id": "banner_of_kinship",
+      "oracleId": "8c220dbd-6572-4715-aae6-dd09a4252d68",
+      "name": "Banner of Kinship",
+      "manaCost": "{5}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "As this artifact enters, choose a creature type. This artifact enters with a fellowship counter on it for each creature you control of the chosen type.\nCreatures you control of the chosen type get +1/+1 for each fellowship counter on this artifact.",
+      "abilities": [
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "choose",
+            "choose": "creatureType"
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "replacement",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "self"
+          },
+          "instead": {
+            "node": "enterWithCounters",
+            "kind": "fellowship",
+            "amount": {
+              "kind": "count",
+              "of": {
+                "of": "permanent",
+                "controller": "you",
+                "types": [
+                  "Creature"
+                ],
+                "subtypes": [
+                  {
+                    "chosen": "creatureType"
+                  }
+                ]
+              }
+            }
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              {
+                "chosen": "creatureType"
+              }
+            ]
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "countersOn",
+            "counter": "fellowship",
+            "of": "source"
+          },
+          "toughness": {
+            "kind": "countersOn",
+            "counter": "fellowship",
+            "of": "source"
+          }
+        }
+      ]
+    },
+    {
       "id": "door_of_destinies",
       "oracleId": "9b6d3dcf-aa5a-4516-bd48-a0723e86bfd1",
       "name": "Door of Destinies",
@@ -504,6 +579,73 @@
             "counter": "charge",
             "of": "source"
           }
+        }
+      ]
+    },
+    {
+      "id": "konda_s_banner",
+      "oracleId": "a355908b-4359-4bfe-9bc4-ccf721ab3a13",
+      "name": "Konda's Banner",
+      "manaCost": "{2}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Konda's Banner can be attached only to a legendary creature.\nCreatures that share a color with equipped creature get +1/+1.\nCreatures that share a creature type with equipped creature get +1/+1.\nEquip {2}",
+      "attachOnlyTo": {
+        "of": "permanent",
+        "types": [
+          "Creature"
+        ],
+        "supertypes": [
+          "Legendary"
+        ]
+      },
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "types": [
+              "Creature"
+            ],
+            "sharesWithHost": "color"
+          },
+          "power": 1,
+          "toughness": 1,
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "types": [
+              "Creature"
+            ],
+            "sharesWithHost": "creatureType"
+          },
+          "power": 1,
+          "toughness": 1,
+          "duration": "indefinite"
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            }
+          ]
         }
       ]
     },

@@ -49,7 +49,8 @@ SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quant
                    "attachedBy", "anyOf",                                 # 0.26 (engine 0.3.37)
                    "anyKeywords", "notKeywords", "attackedThisTurn",      # 0.27 (engine 0.3.38)
                    "historic",                                            # 0.40 (engine 0.3.57)
-                   "sharesTypeWith")                                      # 0.43 (engine 0.3.65)
+                   "sharesTypeWith",                                      # 0.43 (engine 0.3.65)
+                   "sharesWithHost")                                      # 0.45 (engine 0.3.69)
 _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
@@ -183,6 +184,9 @@ def render_selector(s: dict, plural: bool = False) -> str:
         words.append("without " + " or ".join(str(k).replace("_", " ") for k in s["notKeywords"]))
     if s.get("attackedThisTurn"):                                    # 0.27: "that attacked this turn"
         words.append("that attacked this turn")
+    if s.get("sharesWithHost"):                                      # 0.45
+        words.append({"color": "that shares a color", "creatureType": "that shares a creature type"}[s["sharesWithHost"]]
+                     + " with equipped creature")
     return " ".join(words)
 
 

@@ -1240,7 +1240,7 @@ class ManifestOracle:
         elif typ == "int":
             oxs = _prop(spec, "orXSince")    # D102
             if oxs is not _MISSING and self._since(oxs) and self._plain_x(v):
-                pass
+                return
             elif not _is_int32(v):
                 self._bad("Structure")
                 return

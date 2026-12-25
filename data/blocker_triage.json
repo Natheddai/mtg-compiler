@@ -475,15 +475,6 @@
     ]
    }
   },
-  "equip-restricted": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "keyword": "equip",
-    "kind": "keyword",
-    "restriction": "<selector>"
-   },
-   "title": "equip with a restriction (equip legendary creature, Human, commander)"
-  },
   "granted-abilities": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -613,27 +604,6 @@
      "Land"
     ]
    }
-  },
-  "mana-restricted": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "node": "addMana",
-    "persists": true,
-    "restriction": "<selector>"
-   },
-   "title": "mana with spend restrictions, riders, retention or foreign color sources"
-  },
-  "mana-trigger": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "effects": [
-     {
-      "node": "addMana"
-     }
-    ],
-    "kind": "triggered"
-   },
-   "title": "adding mana from a trigger"
   },
   "may-and-if-you-do": {
    "class": "engine-gap",
@@ -801,32 +771,6 @@
      }
     }
    }
-  },
-  "shares-type-or-color": {
-   "class": "engine-gap",
-   "title": "a filter relative to another object (shares a color or a creature type with equipped creature / with it)",
-   "proposedNodeShape": {
-    "affected": {
-     "mode": "each",
-     "of": "permanent",
-     "sharesWith": {
-      "relation": "host",
-      "what": "color|creatureType"
-     }
-    }
-   }
-  },
-  "static-conditional": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "affected": {
-     "self": true
-    },
-    "duration": "asLongAs",
-    "static": "grantKeyword",
-    "while": "<condition>"
-   },
-   "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
   },
   "static-subtype-or-filter": {
    "class": "engine-gap",
@@ -1093,12 +1037,6 @@
   "creature spells you control can't be countered.": [
    "rules-effects"
   ],
-  "creatures that share a color with equipped creature get +N/+N.": [
-   "shares-type-or-color"
-  ],
-  "creatures that share a creature type with equipped creature get +N/+N.": [
-   "shares-type-or-color"
-  ],
   "destroy each permanent chosen this way.": [
    "destroy-nonCreature"
   ],
@@ -1111,10 +1049,6 @@
   "each player sacrifices all creatures they control not chosen this way.": [
    "multi-effect",
    "sacrifice-players"
-  ],
-  "each vehicle you control gets +N/+N as long as it's a creature.": [
-   "static-conditional",
-   "static-subtype-or-filter"
   ],
   "hideaway N.": [
    "keywords-new"
@@ -1136,10 +1070,6 @@
    "may-and-if-you-do",
    "token-activated-or-spell",
    "token-rich"
-  ],
-  "if you do, reveal the top x cards of your library, put all dwarf and vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order.": [
-   "library-top",
-   "may-and-if-you-do"
   ],
   "if you do, ~ assigns no combat damage this turn.": [
    "attack-restrictions",
@@ -1194,12 +1124,6 @@
   "sneak {M}.": [
    "additional-cost"
   ],
-  "spend this mana only to cast dragon spells or activate abilities of dragons.": [
-   "mana-restricted"
-  ],
-  "spend this mana only to cast spells.": [
-   "mana-restricted"
-  ],
   "that creature gains bushido N and becomes a samurai in addition to its other creature types.": [
    "effect-type-change",
    "previous-target-ref"
@@ -1224,10 +1148,6 @@
   ],
   "this ability triggers only once each turn.": [
    "once-per-turn-trigger"
-  ],
-  "until end of turn, you don't lose this mana as steps and phases end.": [
-   "mana-restricted",
-   "trigger-grant"
   ],
   "when a legendary creature you control enters, if there is no monarch, you become the monarch.": [
    "intervening-if",
@@ -1271,14 +1191,6 @@
    "may-and-if-you-do",
    "trigger-targets"
   ],
-  "whenever ~ attacks, add x mana in any combination of colors, where x is the total power of attacking creatures.": [
-   "mana-trigger",
-   "variable-amounts"
-  ],
-  "whenever ~ becomes tapped, you may pay {M}.": [
-   "may-and-if-you-do",
-   "trigger-events"
-  ],
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"
@@ -1303,9 +1215,6 @@
   "{M}, {T}: copy target triggered ability you control.": [
    "activated-other-effects"
   ],
-  "{M}, {T}: put a storage counter on ~.": [
-   "counters-targets"
-  ],
   "{M}, {T}: put a training counter on target creature.": [
    "counters-targets"
   ],
@@ -1320,24 +1229,12 @@
    "activated-other-effects",
    "library-top"
   ],
-  "{T}, remove x storage counters from ~: add x mana in any combination of colors.": [
-   "activated-cost-kinds",
-   "variable-amounts"
-  ],
   "{T}, sacrifice a treasure: goad target creature.": [
    "activated-cost-kinds",
    "activated-other-effects"
   ],
   "~ attacks each combat if able.": [
    "attack-restrictions"
-  ],
-  "~ can be attached only to a legendary creature.": [
-   "equip-restricted"
-  ],
-  "~ enters with a fellowship counter on it for each creature you control of the chosen type.": [
-   "choose-on-entry",
-   "entry-other",
-   "variable-amounts"
   ],
   "−N: create a N/N white samurai creature token with vigilance.": [
    "planeswalker",

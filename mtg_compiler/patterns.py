@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, other_casts, optional, prevention, spell_targets,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, other_casts, optional, prevention, spell_targets, group_bonus, mixed_mana, pay_reveal,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -2054,6 +2054,13 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
                                        "proposedNodeShape": {"note": cast.reason}}}
     if cast is not None:
         return "P177_cast", cast
+    for reader in (mixed_mana, group_bonus, pay_reveal):   # P180-P187 (DSL 0.45)
+        built = reader.read(" ".join(s.split()), events._manifest(), dsl)
+        if isinstance(built, Refused):
+            return None, {"missing_only": {"construct": built.construct, "oraclePhrase": s.strip(),
+                                           "proposedNodeShape": {"note": built.reason}}}
+        if built is not None:
+            return "P180_c13", built
     early = _read_043(s, dsl)                              # P164-P175 (DSL 0.43)
     if early is not None:
         return early
@@ -2562,6 +2569,8 @@ def parse_text(
     marked = exile_play.join(marked, dsl)                  # P169/P170
     marked = auras.join(marked, dsl)                       # P175
     marked = other_casts.join(marked, dsl)                 # P179
+    marked = mixed_mana.join(marked, dsl)                  # P181/P182
+    marked = pay_reveal.join(marked, dsl)                  # P187
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
     marked, if_you_do = _bind_if_you_do(marked, dsl)
