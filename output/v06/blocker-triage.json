@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 25,
+  "cardsNotFullySupported": 17,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -17,44 +17,6 @@
         ]
       },
       "title": "multi-face layouts"
-    },
-    {
-      "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "Leonardo, Sewer Samurai",
-        "Mystic Forge",
-        "Rhythm of the Wild",
-        "Strionic Resonator",
-        "The Wandering Emperor",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "rules-effects",
-      "proposedNodeShape": {
-        "rule": "<id>",
-        "static": "ruleChange"
-      },
-      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
-    },
-    {
-      "cardsBlocked": [
-        "Barbarian Class",
-        "Glóin, Dwarf Emissary",
-        "Mosswort Bridge",
-        "Mystic Forge",
-        "Strionic Resonator"
-      ],
-      "cardsUnblocked": [],
-      "id": "activated-other-effects",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "destroy|copyAbility|goad|removeKeyword"
-          }
-        ],
-        "kind": "activated"
-      },
-      "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
     },
     {
       "cardsBlocked": [
@@ -80,36 +42,38 @@
     },
     {
       "cardsBlocked": [
-        "Barbarian Class",
-        "Chaos Dragon",
-        "Glóin, Dwarf Emissary",
-        "Helm of the Host",
-        "Taurean Mauler"
+        "Leonardo, Sewer Samurai",
+        "Mystic Forge",
+        "Strionic Resonator",
+        "The Wandering Emperor",
+        "Wyll's Reversal"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-events",
+      "id": "rules-effects",
       "proposedNodeShape": {
-        "trigger": {
-          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
-          "source": "<selector>"
-        }
+        "rule": "<id>",
+        "static": "ruleChange"
       },
-      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
+      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
     },
     {
       "cardsBlocked": [
-        "Chaos Dragon",
-        "Dwarven Vigilantes",
-        "Summon: Yojimbo",
-        "The Eternal Wanderer"
+        "Barbarian Class",
+        "Mosswort Bridge",
+        "Mystic Forge",
+        "Strionic Resonator"
       ],
       "cardsUnblocked": [],
-      "id": "attack-restrictions",
+      "id": "activated-other-effects",
       "proposedNodeShape": {
-        "amount": "{2}",
-        "static": "attackTax|mustAttack|mustBlock"
+        "effects": [
+          {
+            "node": "destroy|copyAbility|goad|removeKeyword"
+          }
+        ],
+        "kind": "activated"
       },
-      "title": "attack taxes, must-attack, blocking restrictions"
+      "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
     },
     {
       "cardsBlocked": [
@@ -129,62 +93,17 @@
     },
     {
       "cardsBlocked": [
-        "Barbarian Class",
-        "Mosswort Bridge",
-        "Rhythm of the Wild",
-        "Taurean Mauler"
+        "Chaos Dragon",
+        "Summon: Yojimbo",
+        "The Eternal Wanderer"
       ],
       "cardsUnblocked": [],
-      "id": "keywords-new",
+      "id": "attack-restrictions",
       "proposedNodeShape": {
-        "keywords": [
-          "shroud",
-          "unblockable",
-          "protection",
-          "myriad",
-          "changeling"
-        ]
+        "amount": "{2}",
+        "static": "attackTax|mustAttack|mustBlock"
       },
-      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
-    },
-    {
-      "cardsBlocked": [
-        "Banishing Slash",
-        "Cadric, Soul Kindler",
-        "The Eternal Wanderer",
-        "The Wandering Emperor"
-      ],
-      "cardsUnblocked": [],
-      "id": "token-activated-or-spell",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "createToken",
-            "target": "<player or its controller>"
-          }
-        ]
-      },
-      "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
-    },
-    {
-      "cardsBlocked": [
-        "Barbarian Class",
-        "Cadric, Soul Kindler",
-        "Dáin Ironfoot",
-        "Helm of the Host"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-grant",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword"
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "temporary keyword or pump granted by a trigger"
+      "title": "attack taxes, must-attack, blocking restrictions"
     },
     {
       "cardsBlocked": [
@@ -203,67 +122,21 @@
     },
     {
       "cardsBlocked": [
-        "Cathedral of Serra",
-        "Dáin Ironfoot",
-        "Mountain Stronghold"
+        "Banishing Slash",
+        "The Eternal Wanderer",
+        "The Wandering Emperor"
       ],
       "cardsUnblocked": [],
-      "id": "granted-abilities",
+      "id": "token-activated-or-spell",
       "proposedNodeShape": {
-        "ability": {},
-        "static": "grantAbility"
+        "effects": [
+          {
+            "node": "createToken",
+            "target": "<player or its controller>"
+          }
+        ]
       },
-      "title": "granting a quoted ability"
-    },
-    {
-      "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "Dwarven Vigilantes",
-        "Taurean Mauler"
-      ],
-      "cardsUnblocked": [],
-      "id": "may-and-if-you-do",
-      "proposedNodeShape": {
-        "effect": {
-          "optional": true,
-          "then": []
-        }
-      },
-      "title": "optional effects ('you may', 'if you do') and optional costs"
-    },
-    {
-      "cardsBlocked": [
-        "Cathedral of Serra",
-        "Mountain Stronghold",
-        "Rhythm of the Wild"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-subtype-or-filter",
-      "proposedNodeShape": {
-        "affected": {
-          "mode": "each",
-          "subtypes": [
-            "Dwarf"
-          ]
-        },
-        "static": "modifyPT|grantKeyword"
-      },
-      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
-    },
-    {
-      "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "Dáin Ironfoot",
-        "Helm of the Host"
-      ],
-      "cardsUnblocked": [],
-      "id": "token-rich",
-      "proposedNodeShape": {
-        "abilities": [],
-        "copyOf": "<selector>",
-        "node": "createToken"
-      },
-      "title": "tokens with granted text, copies of permanents, or other types"
+      "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
     },
     {
       "cardsBlocked": [
@@ -283,33 +156,34 @@
     },
     {
       "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "The Eternal Wanderer",
-        "Underdark Rift"
+        "Cathedral of Serra",
+        "Mountain Stronghold"
       ],
       "cardsUnblocked": [],
-      "id": "zone-return",
+      "id": "granted-abilities",
       "proposedNodeShape": {
-        "node": "moveZone",
-        "target": {
-          "of": "card",
-          "zone": "graveyard"
-        },
-        "until": "<event>"
+        "ability": {},
+        "static": "grantAbility"
       },
-      "title": "return, flicker or exile-until across zones"
+      "title": "granting a quoted ability"
     },
     {
       "cardsBlocked": [
-        "Glóin, Dwarf Emissary",
-        "Underdark Rift"
+        "Barbarian Class",
+        "Mosswort Bridge"
       ],
       "cardsUnblocked": [],
-      "id": "activated-cost-kinds",
+      "id": "keywords-new",
       "proposedNodeShape": {
-        "cost": "exert|exile|sacrificeOther|removeCounters"
+        "keywords": [
+          "shroud",
+          "unblockable",
+          "protection",
+          "myriad",
+          "changeling"
+        ]
       },
-      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
+      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
     },
     {
       "cardsBlocked": [
@@ -363,54 +237,64 @@
     },
     {
       "cardsBlocked": [
-        "Sensei Golden-Tail",
-        "The Wandering Emperor"
+        "Cathedral of Serra",
+        "Mountain Stronghold"
       ],
       "cardsUnblocked": [],
-      "id": "previous-target-ref",
+      "id": "static-subtype-or-filter",
       "proposedNodeShape": {
-        "target": {
-          "ref": "targetOfPreviousEffect"
+        "affected": {
+          "mode": "each",
+          "subtypes": [
+            "Dwarf"
+          ]
+        },
+        "static": "modifyPT|grantKeyword"
+      },
+      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
+    },
+    {
+      "cardsBlocked": [
+        "Barbarian Class",
+        "Chaos Dragon"
+      ],
+      "cardsUnblocked": [],
+      "id": "trigger-events",
+      "proposedNodeShape": {
+        "trigger": {
+          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
+          "source": "<selector>"
         }
       },
-      "title": "a later effect on the object an earlier effect of the same ability targeted ('It gains ...', 'That creature ...')"
+      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
     },
     {
       "cardsBlocked": [
-        "Dáin Ironfoot",
-        "Glóin, Dwarf Emissary"
+        "The Eternal Wanderer",
+        "Underdark Rift"
       ],
       "cardsUnblocked": [],
-      "id": "token-in-trigger",
+      "id": "zone-return",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "createToken"
-          }
-        ],
-        "kind": "triggered"
+        "node": "moveZone",
+        "target": {
+          "of": "card",
+          "zone": "graveyard"
+        },
+        "until": "<event>"
       },
-      "title": "createToken as a triggered effect"
+      "title": "return, flicker or exile-until across zones"
     },
     {
       "cardsBlocked": [
-        "Dwarven Vigilantes",
-        "Summon: Yojimbo"
+        "Underdark Rift"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-targets",
+      "id": "activated-cost-kinds",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "<effect>",
-            "target": {
-              "mode": "target"
-            }
-          }
-        ],
-        "kind": "triggered"
+        "cost": "exert|exile|sacrificeOther|removeCounters"
       },
-      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
+      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
     },
     {
       "cardsBlocked": [
@@ -459,21 +343,6 @@
     },
     {
       "cardsBlocked": [
-        "Sensei Golden-Tail"
-      ],
-      "cardsUnblocked": [],
-      "id": "counters-targets",
-      "proposedNodeShape": {
-        "node": "addCounters",
-        "target": {
-          "controller": "you",
-          "mode": "each|target"
-        }
-      },
-      "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
-    },
-    {
-      "cardsBlocked": [
         "Banishing Slash"
       ],
       "cardsUnblocked": [],
@@ -483,22 +352,6 @@
         "node": "<effect>"
       },
       "title": "a condition on one effect of a resolving spell or ability ('then if you control ...', '... if it's a Samurai card')"
-    },
-    {
-      "cardsBlocked": [
-        "Sensei Golden-Tail"
-      ],
-      "cardsUnblocked": [],
-      "id": "effect-type-change",
-      "proposedNodeShape": {
-        "addSubtypes": [
-          "Samurai"
-        ],
-        "duration": "indefinite",
-        "node": "changeTypes",
-        "target": "<selector>"
-      },
-      "title": "a resolving effect that changes types or grants a keyword with no duration ('becomes a Samurai in addition to its other creature types', 'gains bushido 1')"
     },
     {
       "cardsBlocked": [
@@ -570,15 +423,16 @@
     },
     {
       "cardsBlocked": [
-        "Glóin, Dwarf Emissary"
+        "The Wandering Emperor"
       ],
       "cardsUnblocked": [],
-      "id": "once-per-turn-trigger",
+      "id": "previous-target-ref",
       "proposedNodeShape": {
-        "kind": "triggered",
-        "limit": "oncePerTurn"
+        "target": {
+          "ref": "targetOfPreviousEffect"
+        }
       },
-      "title": "limit oncePerTurn on triggers"
+      "title": "a later effect on the object an earlier effect of the same ability targeted ('It gains ...', 'That creature ...')"
     },
     {
       "cardsBlocked": [
@@ -621,59 +475,42 @@
     },
     {
       "cardsBlocked": [
-        "Dáin Ironfoot"
+        "Barbarian Class"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-attach",
+      "id": "trigger-grant",
       "proposedNodeShape": {
         "effects": [
           {
-            "node": "attach"
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword"
           }
         ],
         "kind": "triggered"
       },
-      "title": "attach as a triggered effect"
+      "title": "temporary keyword or pump granted by a trigger"
     },
     {
       "cardsBlocked": [
-        "Taurean Mauler"
+        "Summon: Yojimbo"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-counters",
+      "id": "trigger-targets",
       "proposedNodeShape": {
         "effects": [
           {
-            "kind": "p1p1|charge|hone|gold",
-            "node": "addCounters",
-            "target": "<selector>"
+            "node": "<effect>",
+            "target": {
+              "mode": "target"
+            }
           }
         ],
         "kind": "triggered"
       },
-      "title": "addCounters as a triggered effect, including on a group or other counter kinds"
-    },
-    {
-      "cardsBlocked": [
-        "Dáin Ironfoot"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-watcher-filters",
-      "proposedNodeShape": {
-        "trigger": {
-          "source": {
-            "any": [
-              "<selector>"
-            ],
-            "state": [],
-            "stats": []
-          }
-        }
-      },
-      "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
+      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
     }
   ],
-  "engineVersion": "0.3.69",
+  "engineVersion": "0.3.76",
   "groups": [
     {
       "capabilities": [
@@ -737,11 +574,10 @@
         "activate-timing"
       ],
       "cards": [
-        "Sensei Golden-Tail",
         "Underdark Rift"
       ],
       "class": "compiler-only",
-      "count": 2,
+      "count": 1,
       "phrase": "activate only as a sorcery."
     },
     {
@@ -758,18 +594,6 @@
     },
     {
       "capabilities": [
-        "token-rich",
-        "trigger-events"
-      ],
-      "cards": [
-        "Helm of the Host"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "at the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary."
-    },
-    {
-      "capabilities": [
         "dice",
         "trigger-events"
       ],
@@ -782,17 +606,6 @@
     },
     {
       "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Taurean Mauler"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "changeling."
-    },
-    {
-      "capabilities": [
         "choose-on-entry"
       ],
       "cards": [
@@ -801,17 +614,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "choose target spell or ability with one or more targets."
-    },
-    {
-      "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
-        "Rhythm of the Wild"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creature spells you control can't be countered."
     },
     {
       "capabilities": [
@@ -908,31 +710,6 @@
     },
     {
       "capabilities": [
-        "may-and-if-you-do",
-        "token-activated-or-spell",
-        "token-rich"
-      ],
-      "cards": [
-        "Cadric, Soul Kindler"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you do, create a token that's a copy of it."
-    },
-    {
-      "capabilities": [
-        "attack-restrictions",
-        "may-and-if-you-do"
-      ],
-      "cards": [
-        "Dwarven Vigilantes"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you do, ~ assigns no combat damage this turn."
-    },
-    {
-      "capabilities": [
         "class-levels",
         "dice"
       ],
@@ -1003,18 +780,6 @@
     },
     {
       "capabilities": [
-        "keywords-new",
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Rhythm of the Wild"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "nontoken creatures you control have riot."
-    },
-    {
-      "capabilities": [
         "dice",
         "variable-amounts",
         "zone-return"
@@ -1063,18 +828,6 @@
     },
     {
       "capabilities": [
-        "rules-effects",
-        "zone-return"
-      ],
-      "cards": [
-        "Cadric, Soul Kindler"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "sacrifice it at the beginning of the next end step."
-    },
-    {
-      "capabilities": [
         "additional-cost"
       ],
       "cards": [
@@ -1083,41 +836,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "sneak {M}."
-    },
-    {
-      "capabilities": [
-        "effect-type-change",
-        "previous-target-ref"
-      ],
-      "cards": [
-        "Sensei Golden-Tail"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "that creature gains bushido N and becomes a samurai in addition to its other creature types."
-    },
-    {
-      "capabilities": [
-        "trigger-grant"
-      ],
-      "cards": [
-        "Cadric, Soul Kindler",
-        "Helm of the Host"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "that token gains haste."
-    },
-    {
-      "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
-        "Cadric, Soul Kindler"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "the \"legend rule\" doesn't apply to tokens you control."
     },
     {
       "capabilities": [
@@ -1157,17 +875,6 @@
     },
     {
       "capabilities": [
-        "once-per-turn-trigger"
-      ],
-      "cards": [
-        "Glóin, Dwarf Emissary"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "this ability triggers only once each turn."
-    },
-    {
-      "capabilities": [
         "intervening-if",
         "monarch"
       ],
@@ -1177,30 +884,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "when a legendary creature you control enters, if there is no monarch, you become the monarch."
-    },
-    {
-      "capabilities": [
-        "granted-abilities",
-        "token-in-trigger",
-        "token-rich"
-      ],
-      "cards": [
-        "Dáin Ironfoot"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when dáin enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}."
-    },
-    {
-      "capabilities": [
-        "trigger-attach"
-      ],
-      "cards": [
-        "Dáin Ironfoot"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when you do, attach it to target creature you control."
     },
     {
       "capabilities": [
@@ -1215,54 +898,6 @@
     },
     {
       "capabilities": [
-        "may-and-if-you-do",
-        "trigger-counters",
-        "trigger-events"
-      ],
-      "cards": [
-        "Taurean Mauler"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever an opponent casts a spell, you may put a +N/+N counter on ~."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do"
-      ],
-      "cards": [
-        "Cadric, Soul Kindler"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever another nontoken legendary permanent you control enters, you may pay {M}."
-    },
-    {
-      "capabilities": [
-        "trigger-grant",
-        "trigger-watcher-filters"
-      ],
-      "cards": [
-        "Dáin Ironfoot"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever dáin attacks, each equipped attacking creature gains double strike until end of turn."
-    },
-    {
-      "capabilities": [
-        "token-in-trigger",
-        "trigger-events"
-      ],
-      "cards": [
-        "Glóin, Dwarf Emissary"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever you cast a historic spell, create a treasure token."
-    },
-    {
-      "capabilities": [
         "class-levels",
         "keywords-new",
         "trigger-events",
@@ -1274,19 +909,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "whenever you roll one or more dice, target creature you control gets +N/+N and gains menace until end of turn."
-    },
-    {
-      "capabilities": [
-        "attack-restrictions",
-        "may-and-if-you-do",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Dwarven Vigilantes"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ attacks and isn't blocked, you may have it deal damage equal to its power to target creature."
     },
     {
       "capabilities": [
@@ -1371,17 +993,6 @@
     },
     {
       "capabilities": [
-        "counters-targets"
-      ],
-      "cards": [
-        "Sensei Golden-Tail"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}: put a training counter on target creature."
-    },
-    {
-      "capabilities": [
         "activated-other-effects"
       ],
       "cards": [
@@ -1414,18 +1025,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "{T}, pay N life: exile the top card of your library."
-    },
-    {
-      "capabilities": [
-        "activated-cost-kinds",
-        "activated-other-effects"
-      ],
-      "cards": [
-        "Glóin, Dwarf Emissary"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}, sacrifice a treasure: goad target creature."
     },
     {
       "capabilities": [

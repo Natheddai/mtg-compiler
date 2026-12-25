@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.69",
-  "dsl": "0.45",
+  "engine": "0.3.76",
+  "dsl": "0.46",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -45,9 +45,7 @@
     {
       "name": "Sensei Golden-Tail",
       "count": 1,
-      "status": "residue",
-      "blocker": "{1}{W}, {T}: Put a training counter on target creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Seven-Tail Mentor",
@@ -802,6 +800,92 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "sensei_golden_tail",
+      "oracleId": "63305fd4-068f-498b-a01e-0b375c592797",
+      "name": "Sensei Golden-Tail",
+      "manaCost": "{1}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Fox",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 2,
+      "toughness": 1,
+      "text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\n{1}{W}, {T}: Put a training counter on target creature. That creature gains bushido 1 and becomes a Samurai in addition to its other creature types. Activate only as a sorcery.",
+      "abilities": [
+        {
+          "kind": "keyword",
+          "keyword": "bushido",
+          "n": 1
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{1}{W}"
+            },
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "training",
+              "count": 1,
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "grantAbility",
+              "ability": {
+                "kind": "keyword",
+                "keyword": "bushido",
+                "n": 1
+              },
+              "duration": "indefinite",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "changeTypes",
+              "addSubtypes": [
+                "Samurai"
+              ],
+              "duration": "indefinite",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ],
+          "timing": "sorcery"
         }
       ]
     },

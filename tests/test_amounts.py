@@ -28,7 +28,7 @@ from deck_report import compile_card, judge_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.45.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.46.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 
@@ -102,7 +102,7 @@ def test_p054_spell_forms_compile_and_the_oracle_supports_them(text, type_line, 
 
 def test_p054_the_card_is_stamped_at_the_manifest_dsl():
     card, _ = compiled("You gain life equal to the number of creatures you control.", "Sorcery")
-    assert DSL == "0.45" and card["spell"]["effects"][0]["amount"]["kind"] == "count"
+    assert DSL == "0.46" and card["spell"]["effects"][0]["amount"]["kind"] == "count"
 
 
 TRIGGER_FORMS = [
@@ -203,6 +203,8 @@ def test_dain_of_the_ancient_halls_is_fully_supported_by_the_engine_checker():
     ("Whenever Dáin attacks, he deals 1 damage to each opponent.", "Dáin of the Ancient Halls", True,
      "Whenever ~ attacks, ~ deals 1 damage to each opponent."),
     ("Whenever Gandalf attacks, draw a card.", "Gandalf the Grey", True, "Whenever ~ attacks, draw a card."),
+    # CR 201.5c: the first name of a two-word legendary name, only as the subject of a trigger about the card
+    ("Whenever Dáin attacks, draw a card.", "Dáin Ironfoot", True, "Whenever ~ attacks, draw a card."),
 ])
 def test_self_reference_rule(text, name, legendary, expected):
     assert substitute_tilde(text, name, legendary) == expected
@@ -221,8 +223,11 @@ def test_self_reference_rule(text, name, legendary, expected):
      'Create a token with "Whenever Dáin attacks, draw a card."'),
     ("Whenever Dáin Ironfoot attacks, draw a card.", "Dáin of the Ancient Halls", True,
      "Whenever Dáin Ironfoot attacks, draw a card."),
-    # a name with no comma that is not "<Word> of|the ...": the short form is not guessed
-    ("Whenever Dáin attacks, draw a card.", "Dáin Ironfoot", True, "Whenever Dáin attacks, draw a card."),
+    # a name with no comma that is not "<Word> of|the ...": outside such a trigger the short form is not guessed
+    ("Dáin gets +1/+0.", "Dáin Ironfoot", True, "Dáin gets +1/+0."),
+    ("Whenever another Dáin attacks, draw a card.", "Dáin Ironfoot", True, "Whenever another Dáin attacks, draw a card."),
+    ("Whenever Dáin attacks, draw a card.", "Dáin Ironfoot", False, "Whenever Dáin attacks, draw a card."),
+    ("Whenever Dáin attacks, draw a card.", "Old Dáin Ironfoot", True, "Whenever Dáin attacks, draw a card."),
 ])
 def test_self_reference_rule_leaves_these_alone(text, name, legendary, expected):
     assert substitute_tilde(text, name, legendary) == expected
@@ -339,7 +344,7 @@ def test_ablation_the_amount_kind_gates_its_phrase(body, owner, kind):
     assert _builds(body, owner, MANIFEST)
     assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"].pop(kind)))
     # a kind not yet supported at this DSL is refused by name, not emitted
-    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.46")))
+    assert not _builds(body, owner, _ablated(lambda m: m["v06"]["amount"]["kinds"][kind].update(supportedSince="0.47")))
     assert not _builds(body, owner, _ablated(
         lambda m: m["v06"]["amount"]["kinds"][kind].update(implementedPositions=[])))
 

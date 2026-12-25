@@ -1,5 +1,10 @@
 {
- "decks": ["dain", "frodo", "slow_samurai", "vrondiss"],
+ "decks": [
+  "dain",
+  "frodo",
+  "slow_samurai",
+  "vrondiss"
+ ],
  "capabilities": {
   "activate-timing": {
    "class": "compiler-only",
@@ -46,156 +51,6 @@
    },
    "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
   },
-  "activated-draw": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.activatedTargets.draw",
-    "v06.abilityKinds.activated.costsImplemented"
-   ],
-   "readme": "Manifest keys added in 0.2.19",
-   "witness": {
-    "abilities": [
-     {
-      "costs": [
-       {
-        "amount": "{1}{R}",
-        "cost": "mana"
-       },
-       {
-        "cost": "tap"
-       },
-       {
-        "cost": "sacrifice",
-        "selector": {
-         "self": true
-        }
-       }
-      ],
-      "effects": [
-       {
-        "count": 1,
-        "node": "draw",
-        "target": {
-         "controller": "you",
-         "of": "player"
-        }
-       }
-      ],
-      "kind": "activated"
-     }
-    ],
-    "id": "p",
-    "manaCost": "{2}",
-    "name": "P",
-    "oracleId": "p",
-    "subtypes": [
-     "Sphere"
-    ],
-    "types": [
-     "Land"
-    ]
-   }
-  },
-  "activated-from-hand": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.abilityKinds.activated.fields.zone",
-    "v06.costs.kinds.discard",
-    "v06.abilityKinds.activated.effectsImplemented"
-   ],
-   "readme": "Manifest keys added in 0.2.19",
-   "witness": {
-    "id": "p",
-    "oracleId": "p",
-    "name": "P",
-    "manaCost": "{2}",
-    "types": [
-     "Creature"
-    ],
-    "power": 2,
-    "toughness": 2,
-    "abilities": [
-     {
-      "kind": "activated",
-      "zone": "hand",
-      "costs": [
-       {
-        "cost": "mana",
-        "amount": "{2}"
-       },
-       {
-        "cost": "discard",
-        "selector": {
-         "self": true
-        }
-       }
-      ],
-      "effects": [
-       {
-        "node": "search",
-        "filter": {
-         "of": "card",
-         "supertypes": [
-          "Basic"
-         ],
-         "subtypes": [
-          "Plains"
-         ]
-        },
-        "destination": "hand",
-        "reveal": true,
-        "shuffle": "after"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  "activated-keyword": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.activatedTargets.grantKeyword",
-    "v06.effects.grantKeyword"
-   ],
-   "readme": "Manifest keys added in 0.2.19",
-   "witness": {
-    "abilities": [
-     {
-      "costs": [
-       {
-        "amount": "{10}",
-        "cost": "mana"
-       }
-      ],
-      "effects": [
-       {
-        "duration": "untilEndOfTurn",
-        "keyword": "double_strike",
-        "node": "grantKeyword",
-        "target": {
-         "controller": "you",
-         "mode": "each",
-         "of": "permanent",
-         "types": [
-          "Creature"
-         ]
-        }
-       }
-      ],
-      "kind": "activated"
-     }
-    ],
-    "id": "p",
-    "manaCost": "{2}",
-    "name": "P",
-    "oracleId": "p",
-    "power": 2,
-    "toughness": 2,
-    "types": [
-     "Creature"
-    ]
-   }
-  },
   "activated-other-effects": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -207,114 +62,6 @@
     "kind": "activated"
    },
    "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
-  },
-  "activated-pump": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.activatedTargets.pump",
-    "v06.effects.pump"
-   ],
-   "readme": "Manifest keys added in 0.2.19",
-   "witness": {
-    "abilities": [
-     {
-      "costs": [
-       {
-        "amount": "{3}{W}",
-        "cost": "mana"
-       }
-      ],
-      "effects": [
-       {
-        "duration": "untilEndOfTurn",
-        "node": "pump",
-        "power": 1,
-        "target": {
-         "controller": "you",
-         "mode": "each",
-         "of": "permanent",
-         "types": [
-          "Creature"
-         ]
-        },
-        "toughness": 1
-       }
-      ],
-      "kind": "activated"
-     }
-    ],
-    "id": "p",
-    "manaCost": "{2}",
-    "name": "P",
-    "oracleId": "p",
-    "power": 2,
-    "toughness": 2,
-    "types": [
-     "Creature"
-    ]
-   }
-  },
-  "activated-two-effects": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.abilityKinds.activated.implementedEffectsMax",
-    "v06.activatedTargets.gainLife"
-   ],
-   "readme": "Manifest keys added in 0.2.19",
-   "witness": {
-    "id": "p",
-    "oracleId": "p",
-    "name": "P",
-    "manaCost": "{2}",
-    "types": [
-     "Creature"
-    ],
-    "power": 2,
-    "toughness": 2,
-    "abilities": [
-     {
-      "kind": "activated",
-      "zone": "hand",
-      "costs": [
-       {
-        "cost": "mana",
-        "amount": "{2}"
-       },
-       {
-        "cost": "discard",
-        "selector": {
-         "self": true
-        }
-       }
-      ],
-      "effects": [
-       {
-        "node": "search",
-        "filter": {
-         "of": "card",
-         "supertypes": [
-          "Basic"
-         ],
-         "subtypes": [
-          "Plains"
-         ]
-        },
-        "destination": "hand",
-        "reveal": true,
-        "shuffle": "after"
-       },
-       {
-        "node": "gainLife",
-        "amount": 2,
-        "target": {
-         "controller": "you",
-         "of": "player"
-        }
-       }
-      ]
-     }
-    ]
-   }
   },
   "additional-cost": {
    "class": "engine-gap",
@@ -366,17 +113,6 @@
    },
    "title": "cost reductions, taxes and alternative equip costs"
   },
-  "counters-targets": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "node": "addCounters",
-    "target": {
-     "controller": "you",
-     "mode": "each|target"
-    }
-   },
-   "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
-  },
   "destroy-nonCreature": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -408,18 +144,6 @@
     "if": "<condition>"
    }
   },
-  "effect-type-change": {
-   "class": "engine-gap",
-   "title": "a resolving effect that changes types or grants a keyword with no duration ('becomes a Samurai in addition to its other creature types', 'gains bushido 1')",
-   "proposedNodeShape": {
-    "node": "changeTypes",
-    "addSubtypes": [
-     "Samurai"
-    ],
-    "target": "<selector>",
-    "duration": "indefinite"
-   }
-  },
   "entry-other": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -432,48 +156,6 @@
     }
    },
    "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
-  },
-  "entry-unless-controls": {
-   "class": "compiler-only",
-   "manifest": [
-    "entryReplacements.unless"
-   ],
-   "readme": "Engine 0.3.10 slice C1",
-   "witness": {
-    "abilities": [
-     {
-      "duration": "indefinite",
-      "instead": {
-       "node": "enterTapped"
-      },
-      "kind": "replacement",
-      "replaces": {
-       "event": "entersBattlefield",
-       "scope": "self"
-      },
-      "unless": {
-       "atLeast": 1,
-       "condition": "controls",
-       "selector": {
-        "of": "permanent",
-        "supertypes": [
-         "Basic"
-        ],
-        "types": [
-         "Land"
-        ]
-       }
-      }
-     }
-    ],
-    "id": "p",
-    "manaCost": "{2}",
-    "name": "P",
-    "oracleId": "p",
-    "types": [
-     "Land"
-    ]
-   }
   },
   "granted-abilities": {
    "class": "engine-gap",
@@ -515,105 +197,6 @@
     "take": "<selector>"
    },
    "title": "look at, reveal, exile or play cards from the top of a library"
-  },
-  "mana-choice": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.effects.addMana.slots.orColors",
-    "v06.activatedTargets.addMana"
-   ],
-   "readme": "Manifest keys added in 0.2.19",
-   "witness": {
-    "abilities": [
-     {
-      "costs": [
-       {
-        "cost": "tap"
-       }
-      ],
-      "effects": [
-       {
-        "color": "R",
-        "node": "addMana",
-        "orColors": [
-         "W"
-        ],
-        "target": {
-         "controller": "you",
-         "of": "player"
-        }
-       }
-      ],
-      "kind": "activated"
-     }
-    ],
-    "id": "p",
-    "manaCost": "{2}",
-    "name": "P",
-    "oracleId": "p",
-    "types": [
-     "Land"
-    ]
-   }
-  },
-  "mana-multi": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.effects.addMana.slots.amount",
-    "v06.abilityKinds.activated.implementedEffectsMax"
-   ],
-   "readme": "Manifest keys added in 0.2.19",
-   "witness": {
-    "abilities": [
-     {
-      "costs": [
-       {
-        "amount": "{1}",
-        "cost": "mana"
-       },
-       {
-        "cost": "tap"
-       }
-      ],
-      "effects": [
-       {
-        "color": "R",
-        "node": "addMana",
-        "target": {
-         "controller": "you",
-         "of": "player"
-        }
-       },
-       {
-        "color": "G",
-        "node": "addMana",
-        "target": {
-         "controller": "you",
-         "of": "player"
-        }
-       }
-      ],
-      "kind": "activated"
-     }
-    ],
-    "id": "p",
-    "manaCost": "{2}",
-    "name": "P",
-    "oracleId": "p",
-    "types": [
-     "Land"
-    ]
-   }
-  },
-  "may-and-if-you-do": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "effect": {
-     "optional": true,
-     "then": []
-    }
-   },
-   "title": "optional effects ('you may', 'if you do') and optional costs"
   },
   "monarch": {
    "class": "engine-gap",
@@ -657,14 +240,6 @@
     ]
    },
    "title": "multi-face layouts"
-  },
-  "once-per-turn-trigger": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "kind": "triggered",
-    "limit": "oncePerTurn"
-   },
-   "title": "limit oncePerTurn on triggers"
   },
   "planeswalker": {
    "class": "engine-gap",
@@ -740,38 +315,6 @@
     ]
    }
   },
-  "self-cost-per-count": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.selfCostModifier",
-    "costModifiers.amountKinds"
-   ],
-   "readme": "Engine 0.3.22: cost modifiers part 2",
-   "witness": {
-    "id": "p",
-    "oracleId": "p",
-    "name": "P",
-    "manaCost": "{2}",
-    "types": [
-     "Creature"
-    ],
-    "power": 2,
-    "toughness": 2,
-    "costModifier": {
-     "direction": "reduce",
-     "amount": {
-      "mana": "{1}",
-      "per": {
-       "controller": "you",
-       "of": "permanent",
-       "types": [
-        "Enchantment"
-       ]
-      }
-     }
-    }
-   }
-  },
   "static-subtype-or-filter": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -785,39 +328,6 @@
    },
    "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
   },
-  "static-team-keyword": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.staticNodes.grantKeyword",
-    "v06.selector.shorthands.staticAffected.creaturesYouControl"
-   ],
-   "readme": "Rules the compiler must obey",
-   "witness": {
-    "abilities": [
-     {
-      "affected": {
-       "controller": "you",
-       "mode": "each",
-       "of": "permanent",
-       "types": [
-        "Creature"
-       ]
-      },
-      "duration": "indefinite",
-      "keyword": "trample",
-      "kind": "static",
-      "static": "grantKeyword"
-     }
-    ],
-    "id": "p",
-    "manaCost": "{2}",
-    "name": "P",
-    "oracleId": "p",
-    "types": [
-     "Enchantment"
-    ]
-   }
-  },
   "token-activated-or-spell": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -829,53 +339,6 @@
     ]
    },
    "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
-  },
-  "token-in-trigger": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "effects": [
-     {
-      "node": "createToken"
-     }
-    ],
-    "kind": "triggered"
-   },
-   "title": "createToken as a triggered effect"
-  },
-  "token-rich": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "abilities": [],
-    "copyOf": "<selector>",
-    "node": "createToken"
-   },
-   "title": "tokens with granted text, copies of permanents, or other types"
-  },
-  "trigger-attach": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "effects": [
-     {
-      "node": "attach"
-     }
-    ],
-    "kind": "triggered"
-   },
-   "title": "attach as a triggered effect"
-  },
-  "trigger-counters": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "effects": [
-     {
-      "kind": "p1p1|charge|hone|gold",
-      "node": "addCounters",
-      "target": "<selector>"
-     }
-    ],
-    "kind": "triggered"
-   },
-   "title": "addCounters as a triggered effect, including on a group or other counter kinds"
   },
   "trigger-events": {
    "class": "engine-gap",
@@ -915,21 +378,6 @@
    },
    "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
   },
-  "trigger-watcher-filters": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "trigger": {
-     "source": {
-      "any": [
-       "<selector>"
-      ],
-      "state": [],
-      "stats": []
-     }
-    }
-   },
-   "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
-  },
   "variable-amounts": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -939,48 +387,6 @@
     }
    },
    "title": "X and counted amounts"
-  },
-  "watcher-trigger-gain": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.watcherSource",
-    "v06.abilityKinds.triggered.effectsImplemented"
-   ],
-   "readme": "Engine 0.3.5 slice AE",
-   "witness": {
-    "abilities": [
-     {
-      "effects": [
-       {
-        "amount": 1,
-        "node": "gainLife",
-        "target": {
-         "controller": "you",
-         "of": "player"
-        }
-       }
-      ],
-      "kind": "triggered",
-      "trigger": {
-       "on": "entersBattlefield",
-       "source": {
-        "controller": "opponent",
-        "of": "permanent",
-        "types": [
-         "Creature"
-        ]
-       }
-      }
-     }
-    ],
-    "id": "p",
-    "manaCost": "{2}",
-    "name": "P",
-    "oracleId": "p",
-    "types": [
-     "Enchantment"
-    ]
-   }
   },
   "zone-return": {
    "class": "engine-gap",
@@ -1020,22 +426,12 @@
    "planeswalker",
    "rules-effects"
   ],
-  "at the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary.": [
-   "token-rich",
-   "trigger-events"
-  ],
   "at the beginning of combat on your turn, each player rolls a d20.": [
    "dice",
    "trigger-events"
   ],
-  "changeling.": [
-   "keywords-new"
-  ],
   "choose target spell or ability with one or more targets.": [
    "choose-on-entry"
-  ],
-  "creature spells you control can't be countered.": [
-   "rules-effects"
   ],
   "destroy each permanent chosen this way.": [
    "destroy-nonCreature"
@@ -1066,15 +462,6 @@
    "entry-other",
    "rules-effects"
   ],
-  "if you do, create a token that's a copy of it.": [
-   "may-and-if-you-do",
-   "token-activated-or-spell",
-   "token-rich"
-  ],
-  "if you do, ~ assigns no combat damage this turn.": [
-   "attack-restrictions",
-   "may-and-if-you-do"
-  ],
   "if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.": [
    "class-levels",
    "dice"
@@ -1097,10 +484,6 @@
    "attack-restrictions",
    "planeswalker"
   ],
-  "nontoken creatures you control have riot.": [
-   "keywords-new",
-   "static-subtype-or-filter"
-  ],
   "put target artifact, creature, or planeswalker into its owner's library just beneath the top x cards of that library, where x is the result.": [
    "dice",
    "variable-amounts",
@@ -1117,22 +500,8 @@
    "dice",
    "variable-amounts"
   ],
-  "sacrifice it at the beginning of the next end step.": [
-   "rules-effects",
-   "zone-return"
-  ],
   "sneak {M}.": [
    "additional-cost"
-  ],
-  "that creature gains bushido N and becomes a samurai in addition to its other creature types.": [
-   "effect-type-change",
-   "previous-target-ref"
-  ],
-  "that token gains haste.": [
-   "trigger-grant"
-  ],
-  "the \"legend rule\" doesn't apply to tokens you control.": [
-   "rules-effects"
   ],
   "then copy it.": [
    "rules-effects"
@@ -1146,50 +515,18 @@
    "cost-modifiers",
    "monarch"
   ],
-  "this ability triggers only once each turn.": [
-   "once-per-turn-trigger"
-  ],
   "when a legendary creature you control enters, if there is no monarch, you become the monarch.": [
    "intervening-if",
    "monarch"
   ],
-  "when dáin enters, create a colorless equipment artifact token named axe with \"equipped creature gets +N/+N\" and equip {M}.": [
-   "granted-abilities",
-   "token-in-trigger",
-   "token-rich"
-  ],
-  "when you do, attach it to target creature you control.": [
-   "trigger-attach"
-  ],
   "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control.": [
    "choose-on-entry"
-  ],
-  "whenever an opponent casts a spell, you may put a +N/+N counter on ~.": [
-   "may-and-if-you-do",
-   "trigger-counters",
-   "trigger-events"
-  ],
-  "whenever another nontoken legendary permanent you control enters, you may pay {M}.": [
-   "may-and-if-you-do"
-  ],
-  "whenever dáin attacks, each equipped attacking creature gains double strike until end of turn.": [
-   "trigger-grant",
-   "trigger-watcher-filters"
-  ],
-  "whenever you cast a historic spell, create a treasure token.": [
-   "token-in-trigger",
-   "trigger-events"
   ],
   "whenever you roll one or more dice, target creature you control gets +N/+N and gains menace until end of turn.": [
    "class-levels",
    "keywords-new",
    "trigger-events",
    "trigger-grant"
-  ],
-  "whenever ~ attacks and isn't blocked, you may have it deal damage equal to its power to target creature.": [
-   "attack-restrictions",
-   "may-and-if-you-do",
-   "trigger-targets"
   ],
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
@@ -1215,9 +552,6 @@
   "{M}, {T}: copy target triggered ability you control.": [
    "activated-other-effects"
   ],
-  "{M}, {T}: put a training counter on target creature.": [
-   "counters-targets"
-  ],
   "{M}, {T}: you may play the exiled card without paying its mana cost if creatures you control have total power N or greater.": [
    "activated-other-effects"
   ],
@@ -1228,10 +562,6 @@
   "{T}, pay N life: exile the top card of your library.": [
    "activated-other-effects",
    "library-top"
-  ],
-  "{T}, sacrifice a treasure: goad target creature.": [
-   "activated-cost-kinds",
-   "activated-other-effects"
   ],
   "~ attacks each combat if able.": [
    "attack-restrictions"

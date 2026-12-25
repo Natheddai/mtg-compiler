@@ -44,7 +44,9 @@ def test_a_non_legendary_card_with_a_comma_name_stays_literal():
 
 
 def test_a_name_without_a_comma_has_no_short_form():
-    assert sub("Whenever Rune enters, draw a card.", name="Rune Mare") == "Whenever Rune enters, draw a card."
+    assert sub("Rune gets +1/+0.", name="Rune Mare") == "Rune gets +1/+0."
+    # CR 201.5c: a trigger about the card does name it by its first name ("When Dáin enters", Dáin Ironfoot)
+    assert sub("Whenever Rune enters, draw a card.", name="Rune Mare") == "Whenever ~ enters, draw a card."
     assert sub("When Rune Mare enters, draw.", name="Rune Mare") == "When ~ enters, draw."
 
 

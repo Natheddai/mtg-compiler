@@ -14,7 +14,7 @@ import json, re, sys, unicodedata, itertools, collections
 
 NUM = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
 COLOR = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green", "C": "colorless"}
-KW = "flying trample vigilance reach defender haste flash lifelink deathtouch menace hexproof indestructible storied shroud fear intimidate prowess wither infect skulk shadow horsemanship convoke improvise".split()
+KW = "flying trample vigilance reach defender haste flash lifelink deathtouch menace hexproof indestructible storied shroud fear intimidate prowess wither infect skulk shadow horsemanship convoke improvise changeling".split()
 KWN = {k: k for k in KW}; KWN.update(first_strike="first strike", double_strike="double strike", cant_be_blocked="can't be blocked", cant_block="can't block")
 IRREG = {"plains": "plains", "elf": "elves", "dwarf": "dwarves", "wolf": "wolves", "werewolf": "werewolves", "mercenary": "mercenaries", "ally": "allies", "faerie": "faeries",
          "equipment": "equipment", "sorcery": "sorceries", "enchantment": "enchantments", "merfolk": "merfolk", "samurai": "samurai", "treefolk": "treefolk", "phyrexian": "phyrexians",
@@ -237,6 +237,7 @@ def obj(sel, ctx, plural_ok=True):
     if r == "triggerObject": return alt("it", "that creature", "that permanent", "that card", "that spell", "that artifact", "that enchantment", "that land", "that equipment", "that token")
     if r == "chosenTarget": return alt("it", "that creature", "that permanent", "that land")
     if r == "movedByPreviousEffect": return alt("it", "that card", "those cards")
+    if r == "createdByPreviousEffect": return "it"
     if r: raise Unread(f"ref {r}")
     m = sel.get("mode"); other = sel.get("other")
     if sel.get("of") == "any" and m == "target":
@@ -523,6 +524,8 @@ def damage(e, ctx):
     if ctx.get("dmg2") and isinstance(e["amount"], int): return alt(f"{src} deals {num(e['amount'])} damage to {t}", f"{num(e['amount'])} damage to {t}")
     if isinstance(e["amount"], int): return f"{src} deals {num(e['amount'])} damage to {t}"
     if e["amount"] == {"kind": "discardedThisWay"}: return f"{src} deals x damage to {t}"
+    if e["amount"] == {"kind": "statOf", "of": "source", "stat": "power"}:   # the dealer's own power
+        return f"{src} deals damage equal to its power to {t}"
     x = amount_x(e["amount"], ctx)
     r = [f"{src} deals x damage to {t}, where x is {x}", f"{src} deals damage to {t} equal to {x}", f"{src} deals damage equal to {x} to {t}"]
     if e["amount"]["kind"] == "eventAmount": r.append(f"{src} deals that much damage to {t}")
@@ -650,6 +653,32 @@ def move(e, ctx):
 
 def effect(e, ctx):
     n = e["node"]; you = {"controller": "you", "of": "player"}
+    if n == "copyPermanent":   # 0.45: a token that is a copy of a permanent, and what happens to that token
+        need(e, "node target except gains atNextEndStep", n)
+        r = "create a token that's a copy of " + obj(e["target"], ctx)
+        if e.get("except"):
+            if e["except"] != {"supertypes": ["Legendary"]}: raise Unread("copy exception")
+            r += ", except the token isn't legendary"
+        if e.get("gains"): r += r"\. that token gains " + lst([kwtext(k) for k in e["gains"]], "and")
+        if e.get("atNextEndStep"):
+            if e["atNextEndStep"] != "sacrifice": raise Unread("end step")
+            r += r"\. sacrifice it at the beginning of the next end step"
+        return r
+    if n == "goad": need(e, "node target", n); return "goad " + obj(e["target"], ctx)
+    if n == "assignNoCombatDamage":
+        need(e, "node target duration", n)
+        if e["duration"] != "untilEndOfTurn": raise Unread(n)
+        return obj(e["target"], ctx) + " assigns no combat damage this turn"
+    if n == "grantAbility":   # an ability given by an effect that lasts indefinitely
+        need(e, "node ability duration target", n)
+        if e["duration"] != "indefinite" or e["ability"]["kind"] != "keyword": raise Unread("granted ability")
+        return obj(e["target"], ctx) + " gains " + alt(*ability(e["ability"], {"granted": True}))
+    if n == "changeTypes":
+        need(e, "node addSubtypes duration target", n)
+        if e["duration"] != "indefinite": raise Unread(n)
+        r = "becomes " + article(" ".join(E(x.lower()) for x in e["addSubtypes"])) + " in addition to its other creature types"
+        # "... gains bushido 1 and becomes a Samurai": one subject for both, only right after the gain on the same object
+        return (f"(?:{obj(e['target'], ctx)} )?" if ctx.get("aftergrant") == e["target"] else obj(e["target"], ctx) + " ") + r
     if n == "discardHand":
         need(e, "node target", n)
         if e["target"] != you: raise Unread("whose hand")
@@ -790,7 +819,7 @@ def effect(e, ctx):
     if n == "chooseSource": need(e, "node target", n); return f"the next time a source of your choice would deal damage this turn, that damage is dealt to {obj(e['target'], ctx)} instead"
     if n == "castFromGraveyard": need(e, "node target duration", n); return f"you may cast {obj(e['target'], ctx)} this turn"
     if n == "reflexive":
-        if e["when"] in ({"paid": True}, {"countersPut": True}):
+        if e["when"] in ({"paid": True}, {"countersPut": True}, {"created": True}):
             return "when you do, " + effects(e["ability"]["effects"], dict(ctx))
         if e["when"] != {"attachedThisWay": {"atLeast": 1}}: raise Unread("reflexive")
         return "when one or more equipment become attached to that creature this way, " + effects(e["ability"]["effects"], {**ctx, "selfsrc": False})
@@ -853,7 +882,8 @@ def effects(es, ctx):
             if any(set(x) - set("node color amount target".split()) for x in u): raise Unread("mana run")
         elif group_key(e): t = pump_group(u, ctx)
         else:
-            ctx["dmg2"] = bool(texts) and lastnode == "damage"; t = effect(e, ctx)
+            ctx["dmg2"] = bool(texts) and lastnode == "damage"; ctx["aftergrant"] = prev[-1] if lastnode == "grantAbility" and prev else None
+            t = effect(e, ctx)
         lastnode = e["node"]; tg = e.get("target")
         # same object as an earlier unit: printed as a pronoun
         if isinstance(tg, dict) and tg in prev and tg.get("mode") in ("target", "each", None) and not tg.get("self") and tg.get("of") != "player":
@@ -905,6 +935,10 @@ def trig(t, ctx):
         return f"whenever one or more {kinds}cards leave your graveyard"
     selfsrc = bool(s.get("self")); host = s.get("relation") == "host"
     ctx["selfsrc"] = selfsrc; ctx["hostsrc"] = host; ctx["dies"] = "dies" in ons
+    if on == "beginningOfCombat":
+        need(t, "on source", on)
+        if s != {"controller": "you", "of": "any"}: raise Unread("whose combat")
+        return "at the beginning of combat on your turn"
     if s.get("of") == "player" or on in ("upkeep", "endStep", "firstMainPhase", "draw", "rollsDice"):
         need(t, "on source", f"trigger {on}"); c = s.get("controller")
         whose = {"you": "your", "opponent": "each opponent's", None: "each player's"}.get(c)
@@ -952,7 +986,7 @@ def trig(t, ctx):
         if w is None: raise Unread("by")
         byt = " of " + w + ({"opponent": " an opponent controls", None: "", "you": " you control"}[b.get("controller")])
     V = {"entersBattlefield": "enters?", "dies": alt("dies", "die", "is put into a graveyard from the battlefield"), "attacks": "attacks?", "blocks": "blocks?", "becomesBlocked": "becomes blocked",
-         "becomesTapped": "becomes tapped", "becomesUntapped": "becomes untapped", "leavesBattlefield": "leaves the battlefield", "becomesTarget": "becomes the target" + (byt or " of a spell or ability"), "isDealtDamage": "is dealt damage"}
+         "attacksUnblocked": "attacks and isn't blocked", "becomesTapped": "becomes tapped", "becomesUntapped": "becomes untapped", "leavesBattlefield": "leaves the battlefield", "becomesTarget": "becomes the target" + (byt or " of a spell or ability"), "isDealtDamage": "is dealt damage"}
     if on == "dealsDamage":
         need(t, "on source combat recipient amountAtLeast", "dealsDamage")
         v = "deals " + ("combat damage" if t.get("combat") else "damage" if t.get("amountAtLeast", 1) == 1 else f"{num(t['amountAtLeast'])} or more damage")
@@ -1162,6 +1196,14 @@ def ability(a, ctx0):
     if k == "static":
         s = a["static"]
         if s in ("modifyPT", "grantKeyword", "grantAbility", "changeTypes"): return [static_group([a], ctx)]
+        if s == "noLegendRule":   # 0.45
+            need(a, "kind static affected duration", s)
+            if a["duration"] != "whileSourceRemains" or a["affected"].get("mode") != "each": raise Unread(s)
+            return ['the "legend rule" doesn\'t apply to ' + noun({k: v for k, v in a["affected"].items() if k != "mode"}, True)]
+        if s == "cantBeCountered":   # 0.46
+            need(a, "kind static players spells duration", s); f = a["spells"]; need(f, "of types", "spells")
+            if a["players"] != "you" or a["duration"] != "whileSourceRemains" or f["of"] != "spell": raise Unread(s)
+            return [lst([w.lower() for w in f["types"]], "and") + " spells you control can't be countered"]
         if s == "castForManaValue":   # 0.44
             need(a, "kind static players spells duration", s); f = a["spells"]; need(f, "of types subtypes", "spells")
             if a["players"] != "you" or a["duration"] != "whileSourceRemains" or f["of"] != "spell": raise Unread(s)
@@ -1192,10 +1234,12 @@ def ability(a, ctx0):
         if s == "attackCost":
             need(a, "kind static cost defender affected duration while per", s)
             if a["affected"] != {"of": "permanent", "mode": "each", "types": ["Creature"]}: raise Unread("attackCost")
+            who = {"you": "you", "youOrPlaneswalkers": "you or planeswalkers you control"}.get(a["defender"])
+            if who is None: raise Unread("attackCost defender")
             if a.get("per"):
                 if a["cost"] != "{1}" or a.get("while"): raise Unread("attack cost per")
-                return ["creatures can't attack you(?: or planeswalkers you control)? unless their controller pays " + E("{x}") + " for each of those creatures, where x is the number of " + count_of({"kind": "count", "of": a["per"]}, ctx)]
-            return [(f"as long as {cond(a['while'], ctx)}, " if a.get("while") else "") + f"creatures can't attack you unless their controller pays {E(a['cost'].lower())} for each (?:of those creatures|creature they control that's attacking you)"]
+                return [f"creatures can't attack {who} unless their controller pays " + E("{x}") + " for each of those creatures, where x is the number of " + count_of({"kind": "count", "of": a["per"]}, ctx)]
+            return [(f"as long as {cond(a['while'], ctx)}, " if a.get("while") else "") + f"creatures can't attack {who} unless their controller pays {E(a['cost'].lower())} for each (?:of those creatures|creature they control that's attacking you)"]
         raise Unread(f"static {s}")
     if k == "keyword":
         w = a["keyword"]
@@ -1247,6 +1291,10 @@ def replacement(a, ctx):
                     c = o["card"]; return f"as ~ enters, you may reveal {article(noun({**c, 'of': 'card'}))} from your hand" + r"\. if you don't, (?:~|it) enters tapped"
                 raise Unread("optionalCost")
             return "~ enters tapped" + (f" unless {cond(a['unless'], ctx)}" if a.get("unless") else "")
+        if i["node"] == "riot":
+            need(i, "node", "riot")
+            if r["scope"] != "other" or a.get("unless") or a.get("optionalCost"): raise Unread("riot grant")
+            return noun(r["affected"], True) + " have riot"
         if i["node"] == "enterWithCounters":   # 0.45: a named counter for each creature of the chosen type
             need(i, "node kind amount", "enterWithCounters")
             if i["amount"] != {"kind": "count", "of": {"of": "permanent", "controller": "you", "types": ["Creature"],

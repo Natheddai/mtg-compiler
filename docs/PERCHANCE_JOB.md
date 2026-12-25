@@ -62,11 +62,11 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.69.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.76.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
-**Keywords** (`keywords`, lower case, `_` for spaces): `cant_attack`, `cant_be_blocked`, `cant_block`, `convoke`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `improvise`, `indestructible`, `lifelink`, `menace`, `reach`, `shroud`, `storied`, `trample`, `vigilance`, `ward`.
+**Keywords** (`keywords`, lower case, `_` for spaces): `cant_attack`, `cant_be_blocked`, `cant_block`, `changeling`, `convoke`, `deathtouch`, `defender`, `double_strike`, `first_strike`, `flash`, `flying`, `haste`, `hexproof`, `improvise`, `indestructible`, `lifelink`, `menace`, `reach`, `riot`, `shroud`, `storied`, `trample`, `vigilance`, `ward`.
 **Subtypes**: the creature/land types from the card's type line, spelled as printed.
 
 ### Target words
@@ -86,6 +86,7 @@ Effect `target`:
 - `self`: `{"self": true}`
 - `targetAny`: `{"mode": "target", "of": "any"}`
 - `targetArtifact`: `{"mode": "target", "of": "permanent", "types": ["Artifact"]}`
+- `targetArtifactEnchantmentOrTappedCreature`: `{"anyOf": [{"types": ["Artifact"]}, {"types": ["Enchantment"]}, {"state": ["tapped"], "types": ["Creature"]}], "mode": "target", "of": "permanent"}` (files stamped 0.6 or later only)
 - `targetArtifactOrCreature`: `{"anyTypes": ["Artifact", "Creature"], "mode": "target", "of": "permanent"}` (files stamped 0.6 or later only)
 - `targetArtifactOrCreatureYouControl`: `{"anyTypes": ["Artifact", "Creature"], "controller": "you", "mode": "target", "of": "permanent"}` (files stamped 0.6 or later only)
 - `targetArtifactOrEnchantment`: `{"anyTypes": ["Artifact", "Enchantment"], "mode": "target", "of": "permanent"}` (files stamped 0.6 or later only)
@@ -207,7 +208,7 @@ Exactly 1 effect. Allowed (node, target word, `spell.targets`):
 
 ### Triggered abilities (`"kind": "triggered"`)
 
-`trigger.on`: `attacks`, `becomesBlocked`, `becomesTapped`, `becomesTarget`, `blocks`, `castSpell`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `gainsLife`, `isDealtDamage`, `leavesBattlefield`, `leavesGraveyard`, `rollsDice`, `upkeep`. `trigger.source`: a trigger source word.
+`trigger.on`: `attacks`, `attacksUnblocked`, `becomesBlocked`, `becomesTapped`, `becomesTarget`, `beginningOfCombat`, `blocks`, `castSpell`, `dealsDamage`, `dies`, `draw`, `endStep`, `entersBattlefield`, `firstMainPhase`, `gainsLife`, `isDealtDamage`, `leavesBattlefield`, `leavesGraveyard`, `rollsDice`, `upkeep`. `trigger.source`: a trigger source word.
 Exactly 1 effect. Allowed (node, target word):
 
 - `addCounters`: `equippedCreature`, `self`, `triggerObject`
@@ -230,7 +231,7 @@ Exactly 1 effect. Allowed (node, target word):
 - `transform`: `self`
 - `untap`: `triggerObject`
 
-**Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `attacks`, `becomesBlocked`, `becomesTapped`, `becomesTarget`, `blocks`, `castSpell`, `dealsDamage`, `dies`, `entersBattlefield`, `isDealtDamage`, `leavesBattlefield`, `leavesGraveyard`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
+**Watcher source** ("whenever another creature you control dies"): when `trigger.on` is `attacks`, `attacksUnblocked`, `becomesBlocked`, `becomesTapped`, `becomesTarget`, `blocks`, `castSpell`, `dealsDamage`, `dies`, `entersBattlefield`, `isDealtDamage`, `leavesBattlefield`, `leavesGraveyard`, `trigger.source` may be a selector object written out, not a word. It needs `of`: `"permanent"` and may use only these fields:
 
 - `controller`: `"you"` = "you control"
 - `notSubtypes`
@@ -255,12 +256,14 @@ Exactly 1 effect. Allowed (node, target word):
 
 ### Activated abilities (`"kind": "activated"`)
 
-Costs (`costs`, 1 to 8, each kind once): `discard`, `exert`, `mana`, `payLife`, `removeCounters`, `sacrifice`, `tap`, `untap`.
+Costs (`costs`, 1 to 10, each kind once): `discard`, `exert`, `exile`, `loyalty`, `mana`, `payLife`, `removeCounters`, `sacrifice`, `tap`, `untap`.
 
 Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is never written inside a `mana` amount: a cost like `{1}{R}, {T}` is two cost objects, `mana` and `tap` together, in the `costs` list. A `mana` amount is only digits and the letters W, U, B, R, G, C, each in braces.
 
 - `discard`: `{"cost": "discard"}`; optional: `count`, `selector`
 - `exert`: `{"cost": "exert"}`
+- `exile`: `{"cost": "exile", "selector": {"self": true}}`
+- `loyalty`: `{"cost": "loyalty", "amount": 1}`
 - `mana`: `{"cost": "mana", "amount": "{1}{R}"}`
 - `payLife`: `{"cost": "payLife", "amount": 1}`
 - `removeCounters`: `{"cost": "removeCounters", "count": 1, "kind": "p1p1"}`
@@ -313,6 +316,13 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `extraTrigger`: needs nothing else
 - `freeFirstEquip`: needs `players`
 - `equipAtInstantSpeed`: needs `players`
+- `noLegendRule`: needs nothing else
+- `cantBeCountered`: needs `players`, `spells`
+- `attackLimit`: needs `moreThan`
+- `loyaltyAtInstantSpeed`: needs nothing else
+- `extraDice`: needs `extra`, `players`
+- `seeTopCard`: needs `players`
+- `castFromTop`: needs `players`, `spells`
 
 <!-- END GENERATED VOCABULARY -->
 

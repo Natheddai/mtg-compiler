@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.69",
-  "dsl": "0.45",
+  "engine": "0.3.76",
+  "dsl": "0.46",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -46,7 +46,8 @@
     "0.42",
     "0.43",
     "0.44",
-    "0.45"
+    "0.45",
+    "0.46"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -87,9 +88,11 @@
   ],
   "triggerEvents": [
     "attacks",
+    "attacksUnblocked",
     "becomesBlocked",
     "becomesTapped",
     "becomesTarget",
+    "beginningOfCombat",
     "blocks",
     "castSpell",
     "dealsDamage",
@@ -109,6 +112,7 @@
     "cant_attack",
     "cant_be_blocked",
     "cant_block",
+    "changeling",
     "convoke",
     "deathtouch",
     "defender",
@@ -123,16 +127,25 @@
     "lifelink",
     "menace",
     "reach",
+    "riot",
     "shroud",
     "storied",
     "trample",
     "vigilance",
     "ward"
   ],
+  "ownKeywords": [
+    "changeling",
+    "convoke",
+    "improvise",
+    "riot"
+  ],
   "keywordsSince": {
     "cant_be_blocked": "0.25",
+    "changeling": "0.46",
     "convoke": "0.43",
     "improvise": "0.43",
+    "riot": "0.46",
     "shroud": "0.25",
     "storied": "0.38"
   },
@@ -187,7 +200,8 @@
     "enterAsCopy",
     "choose",
     "addDamage",
-    "lifeFloor"
+    "lifeFloor",
+    "riot"
   ],
   "insteadNodesDefinedNotImplemented": [],
   "replacesEvents": [
@@ -253,6 +267,9 @@
     },
     "lifeFloor": {
       "damage": []
+    },
+    "riot": {
+      "entersBattlefield": []
     }
   },
   "insteadTargets": [
@@ -279,7 +296,8 @@
       "enterUntapped",
       "enterWithCounters",
       "enterAsCopy",
-      "choose"
+      "choose",
+      "riot"
     ],
     "durations": [
       "indefinite"
@@ -320,13 +338,18 @@
     },
     "nodesSince": {
       "enterAsCopy": "0.27",
-      "choose": "0.27"
+      "choose": "0.27",
+      "riot": "0.46"
     },
     "scopesSince": {
       "other": "0.27"
     },
     "otherScopeNodes": [
-      "enterTapped"
+      "enterTapped",
+      "riot"
+    ],
+    "otherScopeOnlyNodes": [
+      "riot"
     ],
     "affectedFields": [
       "of",
@@ -458,7 +481,8 @@
     "targetArtifactOrCreature",
     "targetCardInGraveyard",
     "targetArtifactOrEnchantment",
-    "targetCreatureYouDontControl"
+    "targetCreatureYouDontControl",
+    "targetArtifactEnchantmentOrTappedCreature"
   ],
   "spellTriples": [
     {
@@ -619,6 +643,7 @@
   ],
   "selfScopedTriggerEvents": [
     "attacks",
+    "attacksUnblocked",
     "becomesBlocked",
     "becomesTapped",
     "becomesTarget",
@@ -1711,6 +1736,12 @@
         ],
         "castForManaValue": [
           "you"
+        ],
+        "cantBeCountered": [
+          "you"
+        ],
+        "castFromTop": [
+          "you"
         ]
       },
       "durations": {
@@ -1718,6 +1749,15 @@
           "whileSourceRemains"
         ],
         "castForManaValue": [
+          "whileSourceRemains"
+        ],
+        "noLegendRule": [
+          "whileSourceRemains"
+        ],
+        "cantBeCountered": [
+          "whileSourceRemains"
+        ],
+        "castFromTop": [
           "whileSourceRemains"
         ]
       },
@@ -1734,9 +1774,143 @@
         ],
         "extraTrigger": [
           "zone"
+        ],
+        "noLegendRule": [
+          "while",
+          "zone"
+        ],
+        "cantBeCountered": [
+          "affected",
+          "while",
+          "zone"
+        ],
+        "castFromTop": [
+          "affected",
+          "while",
+          "zone"
         ]
       },
       "spellsOf": "spell"
+    },
+    "legendRuleAffected": {
+      "since": "0.45",
+      "nodes": [
+        "noLegendRule"
+      ],
+      "of": "permanent",
+      "mode": "each",
+      "controller": "you",
+      "optional": [
+        "anyTypes",
+        "subtypes",
+        "token",
+        "types"
+      ]
+    },
+    "classLevels": {
+      "since": "0.46",
+      "kind": "classLevel",
+      "subtype": "Class",
+      "fields": [
+        "kind",
+        "level",
+        "cost",
+        "abilities"
+      ],
+      "firstLevel": 2,
+      "kinds": [
+        "static",
+        "triggered"
+      ],
+      "notUnder": [
+        "while",
+        "ifChosen",
+        "limit",
+        "zone"
+      ],
+      "staticDuration": "whileSourceRemains",
+      "judgedAs": {
+        "kind": "activated",
+        "costs": [
+          {
+            "cost": "mana",
+            "amount": "$cost"
+          }
+        ],
+        "timing": "sorcery",
+        "effects": [
+          {
+            "node": "gainLife",
+            "amount": 1,
+            "target": {
+              "controller": "you",
+              "of": "player"
+            }
+          }
+        ]
+      }
+    },
+    "exileSelfCost": {
+      "since": "0.46",
+      "cost": "exile",
+      "notWithFields": [
+        "zone"
+      ],
+      "notWithEffects": [
+        "addMana",
+        "addManaIdentity"
+      ]
+    },
+    "cardNeeds": {
+      "since": "0.46",
+      "needs": [
+        {
+          "static": "castFromTop",
+          "withStatic": "seeTopCard"
+        },
+        {
+          "shape": "playExiledIfTotalPower",
+          "withShape": "hideaway"
+        }
+      ]
+    },
+    "wholeStatics": {
+      "since": "0.46",
+      "forms": {
+        "attackLimit": {
+          "kind": "static",
+          "static": "attackLimit",
+          "affected": {
+            "self": true
+          },
+          "moreThan": "$n",
+          "duration": "whileSourceRemains"
+        },
+        "extraDice": {
+          "kind": "static",
+          "static": "extraDice",
+          "players": "you",
+          "extra": "$n",
+          "duration": "whileSourceRemains"
+        },
+        "loyaltyAtInstantSpeed": {
+          "kind": "static",
+          "static": "loyaltyAtInstantSpeed",
+          "affected": {
+            "self": true
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "enteredThisTurn"
+          }
+        },
+        "seeTopCard": {
+          "kind": "static",
+          "static": "seeTopCard",
+          "players": "you",
+          "duration": "whileSourceRemains"
+        }
+      }
     },
     "ruleStaticWhile": {
       "since": "0.38",
@@ -1765,7 +1939,12 @@
       "event": "entersBattlefield",
       "sourceOf": "permanent",
       "orOn": false,
-      "granted": false
+      "granted": false,
+      "also": {
+        "since": "0.46",
+        "event": "castSpell",
+        "sourceOf": "spell"
+      }
     },
     "writtenOutEquip": {
       "since": "0.40",
@@ -2040,8 +2219,10 @@
           "since": "0.27",
           "valuesSince": {
             "cant_be_blocked": "0.25",
+            "changeling": "0.46",
             "convoke": "0.43",
             "improvise": "0.43",
+            "riot": "0.46",
             "shroud": "0.25",
             "storied": "0.38"
           }
@@ -2790,6 +2971,21 @@
           "sub": null,
           "since": "0.17"
         },
+        "colorless": {
+          "type": "bool",
+          "values": null,
+          "valuesFrom": null,
+          "positions": [
+            "spellSpent",
+            "anyOfMember"
+          ],
+          "sub": {
+            "inAnyOfAt": [
+              "spellSpent"
+            ]
+          },
+          "since": "0.46"
+        },
         "colors": {
           "type": "enumlist",
           "values": [
@@ -2877,10 +3073,14 @@
           "values": null,
           "valuesFrom": null,
           "positions": [
-            "effectCount"
+            "effectCount",
+            "triggerSource"
           ],
           "sub": null,
-          "since": "0.40"
+          "since": "0.40",
+          "positionsSince": {
+            "triggerSource": "0.46"
+          }
         },
         "keywords": {
           "type": "enumlist",
@@ -2914,8 +3114,10 @@
           "since": "0.25",
           "valuesSince": {
             "cant_be_blocked": "0.25",
+            "changeling": "0.46",
             "convoke": "0.43",
             "improvise": "0.43",
+            "riot": "0.46",
             "shroud": "0.25",
             "storied": "0.38"
           }
@@ -2986,8 +3188,10 @@
           "since": "0.27",
           "valuesSince": {
             "cant_be_blocked": "0.25",
+            "changeling": "0.46",
             "convoke": "0.43",
             "improvise": "0.43",
+            "riot": "0.46",
             "shroud": "0.25",
             "storied": "0.38"
           }
@@ -3564,6 +3768,7 @@
           "targetArtifactOrCreatureYouControl": "{\u0022anyTypes\u0022:[\u0022Artifact\u0022,\u0022Creature\u0022],\u0022controller\u0022:\u0022you\u0022,\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
           "targetArtifactOrCreature": "{\u0022anyTypes\u0022:[\u0022Artifact\u0022,\u0022Creature\u0022],\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
           "targetArtifactOrEnchantment": "{\u0022anyTypes\u0022:[\u0022Artifact\u0022,\u0022Enchantment\u0022],\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
+          "targetArtifactEnchantmentOrTappedCreature": "{\u0022anyOf\u0022:[{\u0022types\u0022:[\u0022Artifact\u0022]},{\u0022types\u0022:[\u0022Enchantment\u0022]},{\u0022state\u0022:[\u0022tapped\u0022],\u0022types\u0022:[\u0022Creature\u0022]}],\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022}",
           "targetCreatureYouDontControl": "{\u0022controller\u0022:\u0022opponent\u0022,\u0022mode\u0022:\u0022target\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}",
           "eachCreatureOpponentsControl": "{\u0022controller\u0022:\u0022opponent\u0022,\u0022mode\u0022:\u0022each\u0022,\u0022of\u0022:\u0022permanent\u0022,\u0022types\u0022:[\u0022Creature\u0022]}"
         },
@@ -3617,6 +3822,7 @@
           "eachCreatureOpponentsControl",
           "equippedCreature",
           "movedByPreviousEffect",
+          "targetArtifactEnchantmentOrTappedCreature",
           "targetArtifactOrCreature",
           "targetArtifactOrCreatureYouControl",
           "targetArtifactOrEnchantment",
@@ -4150,6 +4356,23 @@
           ],
           "since": "0.42"
         },
+        "exile": {
+          "params": {
+            "selector": {
+              "type": "selector",
+              "required": true,
+              "position": "costObject",
+              "nonEmpty": false
+            }
+          },
+          "objectScope": [
+            "self"
+          ],
+          "positions": [
+            "activated"
+          ],
+          "since": "0.46"
+        },
         "payLife": {
           "params": {
             "amount": {
@@ -4163,6 +4386,20 @@
           "positions": [
             "activated"
           ]
+        },
+        "loyalty": {
+          "params": {
+            "amount": {
+              "type": "int",
+              "required": true,
+              "nonEmpty": false
+            }
+          },
+          "objectScope": [],
+          "positions": [
+            "activated"
+          ],
+          "since": "0.46"
         },
         "removeCounters": {
           "params": {
@@ -4325,6 +4562,14 @@
           "supported": true,
           "since": "0.38"
         },
+        "enteredThisTurn": {
+          "params": {},
+          "positions": [
+            "while"
+          ],
+          "supported": true,
+          "since": "0.46"
+        },
         "is": {
           "params": {
             "selector": {
@@ -4441,6 +4686,7 @@
               "none",
               "targetAny",
               "targetArtifact",
+              "targetArtifactEnchantmentOrTappedCreature",
               "targetArtifactOrCreature",
               "targetArtifactOrCreatureYouControl",
               "targetArtifactOrEnchantment",
@@ -4459,6 +4705,7 @@
               "targetCardInGraveyard": "0.43",
               "targetArtifactOrEnchantment": "0.43",
               "targetCreatureYouDontControl": "0.44",
+              "targetArtifactEnchantmentOrTappedCreature": "0.46",
               "targetArtifactOrCreatureYouControl": "0.14",
               "targetPermanent": "0.31",
               "targetArtifact": "0.31",
@@ -4592,9 +4839,11 @@
                 "required": true,
                 "values": [
                   "attacks",
+                  "attacksUnblocked",
                   "becomesBlocked",
                   "becomesTapped",
                   "becomesTarget",
+                  "beginningOfCombat",
                   "blocks",
                   "castSpell",
                   "dealsDamage",
@@ -4621,7 +4870,9 @@
                   "becomesTarget": "0.26",
                   "castSpell": "0.26",
                   "gainsLife": "0.39",
-                  "leavesGraveyard": "0.40"
+                  "leavesGraveyard": "0.40",
+                  "beginningOfCombat": "0.45",
+                  "attacksUnblocked": "0.46"
                 }
               },
               "orOn": {
@@ -4629,6 +4880,7 @@
                 "required": false,
                 "values": [
                   "attacks",
+                  "attacksUnblocked",
                   "becomesBlocked",
                   "becomesTapped",
                   "becomesTarget",
@@ -4646,7 +4898,8 @@
                   "blocks": "0.19",
                   "isDealtDamage": "0.19",
                   "becomesTapped": "0.26",
-                  "becomesTarget": "0.26"
+                  "becomesTarget": "0.26",
+                  "attacksUnblocked": "0.46"
                 }
               },
               "source": {
@@ -5002,6 +5255,8 @@
         "costs": [
           "discard",
           "exert",
+          "exile",
+          "loyalty",
           "mana",
           "payLife",
           "removeCounters",
@@ -5012,6 +5267,8 @@
         "costsImplemented": [
           "discard",
           "exert",
+          "exile",
+          "loyalty",
           "mana",
           "payLife",
           "removeCounters",
@@ -5020,7 +5277,7 @@
           "untap"
         ],
         "implementedCosts": 1,
-        "implementedCostsMax": 8,
+        "implementedCostsMax": 10,
         "implementedEffectsMax": 2,
         "maxTargetedEffects": 1,
         "effectsSince": {
@@ -5134,7 +5391,9 @@
               "shroud": "0.25",
               "storied": "0.38",
               "convoke": "0.43",
-              "improvise": "0.43"
+              "improvise": "0.43",
+              "changeling": "0.46",
+              "riot": "0.46"
             }
           },
           "from": {
@@ -5218,21 +5477,28 @@
             "required": true,
             "values": [
               "attackCost",
+              "attackLimit",
+              "cantBeCountered",
               "cantCast",
               "castAsThoughFlash",
               "castForManaValue",
+              "castFromTop",
               "changeColors",
               "changeTypes",
               "definePT",
               "equipAtInstantSpeed",
+              "extraDice",
               "extraTrigger",
               "freeFirstEquip",
               "grantAbility",
               "grantKeyword",
+              "loyaltyAtInstantSpeed",
               "modifyPT",
+              "noLegendRule",
               "noMaximumHandSize",
               "removeAllAbilities",
               "removeKeyword",
+              "seeTopCard",
               "setController",
               "setPT"
             ],
@@ -5254,7 +5520,14 @@
               "castForManaValue",
               "extraTrigger",
               "freeFirstEquip",
-              "equipAtInstantSpeed"
+              "equipAtInstantSpeed",
+              "noLegendRule",
+              "cantBeCountered",
+              "attackLimit",
+              "loyaltyAtInstantSpeed",
+              "extraDice",
+              "seeTopCard",
+              "castFromTop"
             ],
             "nonEmpty": false,
             "valuesSince": {
@@ -5266,7 +5539,14 @@
               "castForManaValue": "0.44",
               "extraTrigger": "0.38",
               "freeFirstEquip": "0.40",
-              "equipAtInstantSpeed": "0.40"
+              "equipAtInstantSpeed": "0.40",
+              "noLegendRule": "0.45",
+              "cantBeCountered": "0.46",
+              "attackLimit": "0.46",
+              "loyaltyAtInstantSpeed": "0.46",
+              "extraDice": "0.46",
+              "seeTopCard": "0.46",
+              "castFromTop": "0.46"
             }
           },
           "players": {
@@ -5295,14 +5575,25 @@
             "nonEmpty": false,
             "since": "0.28"
           },
+          "extra": {
+            "type": "int",
+            "required": false,
+            "min": 1,
+            "nonEmpty": false,
+            "since": "0.46"
+          },
           "defender": {
             "type": "enum",
             "required": false,
             "values": [
-              "you"
+              "you",
+              "youOrPlaneswalkers"
             ],
             "nonEmpty": false,
-            "since": "0.28"
+            "since": "0.28",
+            "valuesSince": {
+              "youOrPlaneswalkers": "0.46"
+            }
           },
           "per": {
             "type": "selector",
@@ -5815,7 +6106,9 @@
                   "shroud": "0.25",
                   "storied": "0.38",
                   "convoke": "0.43",
-                  "improvise": "0.43"
+                  "improvise": "0.43",
+                  "changeling": "0.46",
+                  "riot": "0.46"
                 }
               },
               "duration": {
@@ -5981,7 +6274,9 @@
                   "shroud": "0.25",
                   "storied": "0.38",
                   "convoke": "0.43",
-                  "improvise": "0.43"
+                  "improvise": "0.43",
+                  "changeling": "0.46",
+                  "riot": "0.46"
                 }
               },
               "duration": {
@@ -6207,7 +6502,9 @@
                   "shroud": "0.25",
                   "storied": "0.38",
                   "convoke": "0.43",
-                  "improvise": "0.43"
+                  "improvise": "0.43",
+                  "changeling": "0.46",
+                  "riot": "0.46"
                 }
               },
               "types": {
@@ -6631,7 +6928,9 @@
               "shroud": "0.25",
               "storied": "0.38",
               "convoke": "0.43",
-              "improvise": "0.43"
+              "improvise": "0.43",
+              "changeling": "0.46",
+              "riot": "0.46"
             }
           },
           "name": {
@@ -9714,6 +10013,8 @@
               "storied": "0.38",
               "convoke": "0.43",
               "improvise": "0.43",
+              "changeling": "0.46",
+              "riot": "0.46",
               "protection": "0.39"
             }
           },
@@ -9749,7 +10050,9 @@
               "shroud": "0.25",
               "storied": "0.38",
               "convoke": "0.43",
-              "improvise": "0.43"
+              "improvise": "0.43",
+              "changeling": "0.46",
+              "riot": "0.46"
             }
           },
           "target": {
@@ -9978,7 +10281,9 @@
               "shroud": "0.25",
               "storied": "0.38",
               "convoke": "0.43",
-              "improvise": "0.43"
+              "improvise": "0.43",
+              "changeling": "0.46",
+              "riot": "0.46"
             }
           },
           "target": {
@@ -10525,6 +10830,17 @@
         ],
         "anyOf": false
       },
+      "cantBeCountered": {
+        "allowed": [
+          "players",
+          "spells"
+        ],
+        "required": [
+          "players",
+          "spells"
+        ],
+        "anyOf": false
+      },
       "freeFirstEquip": {
         "allowed": [
           "players"
@@ -10544,6 +10860,56 @@
         "anyOf": false
       },
       "extraTrigger": {
+        "allowed": [],
+        "required": [],
+        "anyOf": false
+      },
+      "attackLimit": {
+        "allowed": [
+          "moreThan"
+        ],
+        "required": [
+          "moreThan"
+        ],
+        "anyOf": false
+      },
+      "loyaltyAtInstantSpeed": {
+        "allowed": [],
+        "required": [],
+        "anyOf": false
+      },
+      "seeTopCard": {
+        "allowed": [
+          "players"
+        ],
+        "required": [
+          "players"
+        ],
+        "anyOf": false
+      },
+      "castFromTop": {
+        "allowed": [
+          "players",
+          "spells"
+        ],
+        "required": [
+          "players",
+          "spells"
+        ],
+        "anyOf": false
+      },
+      "extraDice": {
+        "allowed": [
+          "extra",
+          "players"
+        ],
+        "required": [
+          "extra",
+          "players"
+        ],
+        "anyOf": false
+      },
+      "noLegendRule": {
         "allowed": [],
         "required": [],
         "anyOf": false
@@ -10632,6 +10998,7 @@
     "targetWordsSince": {
       "movedByPreviousEffect": "0.33",
       "targetArtifact": "0.31",
+      "targetArtifactEnchantmentOrTappedCreature": "0.46",
       "targetArtifactOrCreature": "0.35",
       "targetArtifactOrEnchantment": "0.43",
       "targetCreatureYouDontControl": "0.44",
@@ -10821,6 +11188,23 @@
         "then": []
       },
       {
+        "id": "spellBodyNotOnPlaneswalker",
+        "scope": "card",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "spell",
+            "op": "present"
+          },
+          {
+            "path": "types[*]",
+            "op": "eq",
+            "value": "Planeswalker"
+          }
+        ],
+        "then": []
+      },
+      {
         "id": "equipNeedsEquipmentSubtype",
         "scope": "card",
         "kind": "implies",
@@ -10907,6 +11291,7 @@
             "op": "in",
             "value": [
               "attacks",
+              "attacksUnblocked",
               "becomesBlocked",
               "becomesTapped",
               "becomesTarget",
@@ -10999,6 +11384,7 @@
             "path": "trigger.on",
             "op": "in",
             "value": [
+              "beginningOfCombat",
               "draw",
               "endStep",
               "firstMainPhase",
@@ -11505,8 +11891,10 @@
             "op": "in",
             "value": [
               "attacks",
+              "attacksUnblocked",
               "becomesBlocked",
               "becomesTapped",
+              "beginningOfCombat",
               "blocks",
               "dealsDamage",
               "draw",
@@ -11698,6 +12086,7 @@
             "path": "trigger.on",
             "op": "in",
             "value": [
+              "beginningOfCombat",
               "draw",
               "endStep",
               "firstMainPhase",
@@ -12108,6 +12497,22 @@
         "then": []
       },
       {
+        "id": "selfExcludes_historic",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "historic",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
         "id": "selfExcludes_notKeywords",
         "scope": "selector",
         "kind": "forbids",
@@ -12400,6 +12805,31 @@
       ],
       "cardSubtype": "Equipment"
     },
+    "planeswalkers": {
+      "since": "0.46",
+      "type": "Planeswalker",
+      "field": "loyalty",
+      "loyaltyMin": 1,
+      "loyaltyOnlyOnType": true,
+      "combinesWith": [
+        "Artifact",
+        "Creature",
+        "Enchantment",
+        "Land"
+      ],
+      "dfcFace": false,
+      "cost": "loyalty",
+      "costField": "amount",
+      "costOnlyCost": true,
+      "costNotWith": [
+        "costModifier",
+        "limit",
+        "timing",
+        "zone"
+      ],
+      "grantedCost": false,
+      "attackCostDefender": "youOrPlaneswalkers"
+    },
     "subtypesImplementedSince": {
       "Aura": "0.43"
     },
@@ -12434,6 +12864,7 @@
     "watcherSource": {
       "events": [
         "attacks",
+        "attacksUnblocked",
         "becomesBlocked",
         "becomesTapped",
         "becomesTarget",
@@ -12498,6 +12929,7 @@
         "anyTypes",
         "colors",
         "controller",
+        "historic",
         "notTypes",
         "of",
         "subtypes",
@@ -12703,19 +13135,26 @@
       "tokens": {
         "$amount": "an integer, 1 or more, or an $x",
         "$cardFilters": "a non-empty array of {of: card} and types or subtypes (non-empty arrays), one for each \u0022a [filter] card\u0022",
+        "$cardTypes": "a non-empty array of different permanent types (cardTypes and Planeswalker, not Instant or Sorcery)",
         "$color": "a colour (W U B R G)",
         "$colors": "a non-empty array of colour letters (W U B R G C)",
+        "$copied": "{of: permanent, relation: host} (equipped creature), {of: permanent, ref: triggerObject} (\u0022it\u0022) or {self: true}: as it is when the ability resolves, or as it last was on the battlefield",
         "$counter": "a counter kind implemented in this kind of ability (p1p1 or a named one)",
         "$counterRows": "a results table: rows {min, max (the last row may omit it), effects: [addCounters of a $counter, a $n, on self]}, in order, without overlap, within the die",
+        "$creatureTypes": "a non-empty array of different creature types (205.3m)",
         "$damageEach": "a group of permanents damage is dealt to: a target the manifest\u0027s eachTarget lists for damage in a spell",
-        "$damageEachAnyOf": "{of: permanent, mode: each, anyOf: two or more members, each with any of types (Planeswalker too: no such card loads yet), subtypes, keywords and notKeywords (non-empty arrays)}",
+        "$damageEachAnyOf": "{of: permanent, mode: each, anyOf: two or more members, each with any of types (Planeswalker too), subtypes, keywords and notKeywords (non-empty arrays)}",
         "$die": "an integer, 2 or more",
         "$generic": "an integer, 1 or more, or {kind: statOf, of: source, stat: power, toughness or manaValue}",
         "$graveyardCard": "{of: card, zone: graveyard, mode: target} and optionally controller (you, opponent; none: anyone\u0027s) and types",
         "$keyword": "a keyword without a parameter",
+        "$keywords": "a non-empty array of different $keyword",
+        "$leaves": "sacrifice or exile",
+        "$mana": "a mana cost that resolutionPayment.pattern matches",
         "$mixAmount": "an integer, 1 or more, an $x, {kind: count, of: $yourPermanents}, or {kind: total, stat: power, toughness or manaValue, of: {of: permanent} and any of controller (you, opponent), types, subtypes and attacking (true)}",
         "$mixColors": "two to five different colours (W U B R G)",
         "$n": "an integer, 1 or more",
+        "$name": "a non-empty string",
         "$namedCounter": "a plain counter name (namedCounters)",
         "$nat": "an integer, 0 or more",
         "$otherColors": "a non-empty array of different colours (W U B R G)",
@@ -13441,6 +13880,741 @@
               "ifYouDid": true
             }
           ]
+        },
+        {
+          "name": "copyToken",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": "$copied"
+            }
+          ]
+        },
+        {
+          "name": "copyTokenNextEndStep",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "atNextEndStep": "$leaves"
+            }
+          ]
+        },
+        {
+          "name": "copyTokenGains",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "gains": "$keywords"
+            }
+          ]
+        },
+        {
+          "name": "copyTokenGainsNextEndStep",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "gains": "$keywords",
+              "atNextEndStep": "$leaves"
+            }
+          ]
+        },
+        {
+          "name": "copyTokenNotLegendary",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "except": {
+                "supertypes": [
+                  "Legendary"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "copyTokenNotLegendaryNextEndStep",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "except": {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              "atNextEndStep": "$leaves"
+            }
+          ]
+        },
+        {
+          "name": "copyTokenNotLegendaryGains",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "except": {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              "gains": "$keywords"
+            }
+          ]
+        },
+        {
+          "name": "copyTokenNotLegendaryGainsNextEndStep",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "except": {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              "gains": "$keywords",
+              "atNextEndStep": "$leaves"
+            }
+          ]
+        },
+        {
+          "name": "payCopyToken",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "$mana",
+              "optional": true
+            },
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "name": "payCopyTokenNextEndStep",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "$mana",
+              "optional": true
+            },
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "atNextEndStep": "$leaves",
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "name": "payCopyTokenGains",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "$mana",
+              "optional": true
+            },
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "gains": "$keywords",
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "name": "payCopyTokenGainsNextEndStep",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "$mana",
+              "optional": true
+            },
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "gains": "$keywords",
+              "atNextEndStep": "$leaves",
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "name": "payCopyTokenNotLegendary",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "$mana",
+              "optional": true
+            },
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "except": {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "name": "payCopyTokenNotLegendaryNextEndStep",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "$mana",
+              "optional": true
+            },
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "except": {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              "atNextEndStep": "$leaves",
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "name": "payCopyTokenNotLegendaryGains",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "$mana",
+              "optional": true
+            },
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "except": {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              "gains": "$keywords",
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "name": "payCopyTokenNotLegendaryGainsNextEndStep",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "$mana",
+              "optional": true
+            },
+            {
+              "node": "copyPermanent",
+              "target": "$copied",
+              "except": {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              "gains": "$keywords",
+              "atNextEndStep": "$leaves",
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "name": "damageThenNoCombatDamage",
+          "kind": "triggered",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "damage",
+              "optional": true,
+              "amount": {
+                "kind": "statOf",
+                "of": "source",
+                "stat": "power"
+              },
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "assignNoCombatDamage",
+              "target": {
+                "self": true
+              },
+              "duration": "untilEndOfTurn",
+              "ifYouDid": true
+            }
+          ]
+        },
+        {
+          "name": "goadTarget",
+          "kind": "activated",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "goad",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "equippedAttackersGain",
+          "kind": "triggered",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "grantKeyword",
+              "keyword": "$keyword",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "mode": "each",
+                "types": [
+                  "Creature"
+                ],
+                "attacking": true,
+                "attachedBy": {
+                  "subtypes": [
+                    "Equipment"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "markGrantBecome",
+          "kind": "activated",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "$namedCounter",
+              "count": "$n",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "grantAbility",
+              "ability": {
+                "kind": "keyword",
+                "keyword": "bushido",
+                "n": "$n"
+              },
+              "duration": "indefinite",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "changeTypes",
+              "addSubtypes": "$creatureTypes",
+              "duration": "indefinite",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "counterAndKeywordOnUpToOne",
+          "kind": "activated",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "p1p1",
+              "count": "$n",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "quantity": {
+                  "kind": "upTo",
+                  "n": 1
+                }
+              }
+            },
+            {
+              "node": "grantKeyword",
+              "keyword": "$keyword",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "quantity": {
+                  "kind": "upTo",
+                  "n": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "exileTappedThenGainLife",
+          "kind": "activated",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "state": [
+                  "tapped"
+                ]
+              }
+            },
+            {
+              "node": "gainLife",
+              "amount": "$n",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "name": "exileUpToOneUntilOwnersEndStep",
+          "kind": "activated",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "anyTypes": [
+                  "Artifact",
+                  "Creature"
+                ],
+                "quantity": {
+                  "kind": "upTo",
+                  "n": 1
+                }
+              }
+            },
+            {
+              "node": "moveZone",
+              "destination": "battlefield",
+              "target": {
+                "of": "card",
+                "ref": "movedByPreviousEffect"
+              },
+              "under": "owner",
+              "delayUntil": "ownersNextEndStep"
+            }
+          ]
+        },
+        {
+          "name": "destroyUpToOneThenToken",
+          "kind": "spell",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "destroy",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "anyOf": [
+                  {
+                    "types": [
+                      "Artifact"
+                    ]
+                  },
+                  {
+                    "types": [
+                      "Enchantment"
+                    ]
+                  },
+                  {
+                    "types": [
+                      "Creature"
+                    ],
+                    "state": [
+                      "tapped"
+                    ]
+                  }
+                ],
+                "quantity": {
+                  "kind": "upTo",
+                  "n": 1
+                }
+              }
+            },
+            {
+              "node": "createToken",
+              "name": "$name",
+              "types": [
+                "Creature"
+              ],
+              "subtypes": "$creatureTypes",
+              "power": "$nat",
+              "toughness": "$n",
+              "colors": "$otherColors",
+              "keywords": "$keywords",
+              "count": "$n",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "if": {
+                "condition": "controlsEach",
+                "types": "$cardTypes"
+              }
+            }
+          ],
+          "targets": "targetArtifactEnchantmentOrTappedCreature"
+        },
+        {
+          "name": "sacrificeAllButOneEach",
+          "kind": "activated",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "sacrifice",
+              "target": {
+                "mode": "each",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              },
+              "except": {
+                "chosenForEachPlayer": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "destroyChosenByEachPlayer",
+          "kind": "triggered",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "destroy",
+              "target": {
+                "mode": "chosen",
+                "of": "permanent",
+                "controller": "opponent",
+                "anyTypes": "$cardTypes"
+              },
+              "chosenBy": "eachPlayer"
+            }
+          ]
+        },
+        {
+          "name": "pumpAndKeywordOnTarget",
+          "kind": "triggered",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "pump",
+              "power": "$nat",
+              "toughness": "$nat",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "grantKeyword",
+              "keyword": "$keyword",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "pumpAndKeywordOnTargetYouControl",
+          "kind": "triggered",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "pump",
+              "power": "$nat",
+              "toughness": "$nat",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "controller": "you"
+              }
+            },
+            {
+              "node": "grantKeyword",
+              "keyword": "$keyword",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "controller": "you"
+              }
+            }
+          ]
+        },
+        {
+          "name": "rollThenPutBeneath",
+          "kind": "activated",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "rollDice",
+              "sides": "$die",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            },
+            {
+              "node": "moveZone",
+              "destination": "library",
+              "beneath": {
+                "kind": "diceResult"
+              },
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "anyTypes": "$cardTypes"
+              }
+            }
+          ]
+        },
+        {
+          "name": "hideaway",
+          "kind": "triggered",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "lookTop",
+              "count": "$n",
+              "take": {
+                "exactly": 1
+              },
+              "destination": "exile",
+              "faceDown": true,
+              "rest": "bottomRandom"
+            }
+          ]
+        },
+        {
+          "name": "playExiledIfTotalPower",
+          "kind": "activated",
+          "since": "0.46",
+          "effects": [
+            {
+              "node": "playExiled",
+              "optional": true,
+              "if": {
+                "condition": "compare",
+                "left": {
+                  "kind": "total",
+                  "stat": "power",
+                  "of": {
+                    "of": "permanent",
+                    "controller": "you",
+                    "types": [
+                      "Creature"
+                    ]
+                  }
+                },
+                "op": "atLeast",
+                "right": "$n"
+              }
+            }
+          ]
         }
       ]
     },
@@ -13452,6 +14626,7 @@
       ],
       "objectEvents": [
         "attacks",
+        "attacksUnblocked",
         "becomesBlocked",
         "becomesTapped",
         "becomesTarget",
@@ -14063,6 +15238,39 @@
         "node": "attach",
         "attachment": "self",
         "to": "triggerObject"
+      }
+    },
+    "whenCreated": {
+      "since": "0.46",
+      "node": "reflexive",
+      "when": "created",
+      "after": "createToken",
+      "count": 1,
+      "subtype": "Equipment",
+      "whole": {
+        "node": "reflexive",
+        "when": {
+          "created": true
+        },
+        "ability": {
+          "effects": [
+            {
+              "node": "attach",
+              "attachment": {
+                "of": "permanent",
+                "ref": "createdByPreviousEffect"
+              },
+              "to": {
+                "controller": "you",
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     "castFree": {

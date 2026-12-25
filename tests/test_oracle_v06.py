@@ -548,7 +548,9 @@ SUPPORTED += [{**creature(), "layout": "adventure", "adventure": {
                                                "target": {"controller": "you", "of": "player"}}]}}}]
 # Entries the 0.3.3 oracle does not read, so no removal can flip a verdict: the
 # C# judges every activated node, addMana included, by activatedTargets only.
-NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]',
+# 0.3.76: the word is used only by a spell group, which is judged whole by its shape, not by the shorthand table.
+NOT_READ = {'v06.selector.shorthands.target.targetArtifactEnchantmentOrTappedCreature',
+            'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}]',
             # Engine 0.3.53: a triggered damage on a chosen target is also a list of one (`triggerListTarget`), so
             # removing the `triggerShapes` word alone refuses nothing.
             'v06.triggerShapes.damage["targetAny"]',
@@ -612,6 +614,28 @@ SUPPORTED += json.loads((ROOT / "tests" / "fixtures" / "oracle_v06_witnesses.jso
 
 # Engine 0.3.60: the regenerated random corpus no longer draws this keyword.
 SUPPORTED += [{**creature(), "keywords": ["cant_be_blocked"]}]
+
+
+# Engine 0.3.76 (0.46): entries the regenerated random corpus does not draw, and the planeswalker card rules.
+_LOYAL = [{"cost": "loyalty", "amount": 1}]
+PLANESWALKER = {"id": "pw", "oracleId": "o-pw", "name": "PW", "types": ["Planeswalker"], "loyalty": 3, "abilities": [
+    activated(_LOYAL, DRAW), activated(_LOYAL, {"node": "proliferate"})]}
+SUPPORTED += [PLANESWALKER,
+              creature(activated([{"cost": "exile", "selector": {"self": True}}], DRAW)),
+              creature(activated([{"cost": "tap"}], {"node": "proliferate"})),
+              creature({"kind": "static", "static": "removeAllAbilities", "duration": "whileSourceRemains",
+                        "affected": sel("staticAffected", "otherCreaturesYouControl")})]
+SUPPORTED += [{"id": "w28", "oracleId": "o-w28", "name": "W28", "types": ["Sorcery"], "spell": {
+    "targets": "targetArtifactEnchantmentOrTappedCreature", "effects": [
+        {"node": "destroy", "target": {"mode": "target", "of": "permanent", "quantity": {"kind": "upTo", "n": 1},
+                                       "anyOf": [{"types": ["Artifact"]}, {"types": ["Enchantment"]},
+                                                 {"types": ["Creature"], "state": ["tapped"]}]}},
+        {"node": "createToken", "name": "T", "types": ["Creature"], "subtypes": ["Spirit"], "power": 1, "toughness": 1,
+         "colors": ["W"], "keywords": ["flying"], "count": 1, "target": YOU,
+         "if": {"condition": "controlsEach", "types": ["Artifact"]}}]}}]
+PW_WITH_SPELL = {"id": "pws", "oracleId": "o-pws", "name": "PWS", "types": ["Planeswalker"], "loyalty": 3,
+                 "spell": {"targets": "none", "effects": [{"node": "gainLife", "amount": 1,
+                                                           "target": {"controller": "you", "of": "player"}}]}}
 
 
 def test_removing_any_permissive_entry_flips_a_supported_card():
@@ -681,7 +705,7 @@ def test_removing_any_reachable_constraint_changes_a_verdict():
     cards = [(r["file"]["cards"][0], r["file"]["schemaVersion"]) for r in ROWS] \
         + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES] + [(c, "0.10") for c in E2_WITNESSES] \
         + [(c, v) for c, v, _ in LATE_WITNESSES] \
-        + [(c, "0.45") for c in E9B_WITNESSES]
+        + [(c, "0.46") for c in E9B_WITNESSES + [PW_WITH_SPELL]]
     base = [ORACLE.check(c, v) for c, v in cards]
     dead, unwitnessed = [], []
     for i, c in enumerate(MANIFEST["v06"]["constraints"]):
@@ -888,7 +912,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.45"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.46"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 
@@ -989,3 +1013,30 @@ def test_constraint_objects_compare_canonically():
     card = creature(activated([{"cost": "tap"}], {"node": "draw", "count": 1,
                                                   "target": {"controller": "you", "of": "player"}}))
     assert "Constraint" in o.check(card).causes
+
+
+# Engine 0.3.76: each card-wide refusal the checker added, beside the card it takes.
+_LORD = {"kind": "static", "static": "noLegendRule", "duration": "whileSourceRemains",
+         "affected": {"of": "permanent", "mode": "each", "controller": "you", "token": True}}
+_CLASS = {"id": "cl", "oracleId": "o-cl", "name": "CL", "types": ["Enchantment"], "subtypes": ["Class"], "abilities": [
+    {"kind": "classLevel", "level": 2, "cost": "{1}{G}",
+     "abilities": [{"kind": "triggered", "trigger": {"on": "attacks", "source": {"self": True}}, "effects": [DRAW]}]}]}
+
+
+def _level(**kw):
+    return {**_CLASS, "abilities": [{**_CLASS["abilities"][0], **kw}]}
+
+
+@pytest.mark.parametrize("good,bad", [
+    (PLANESWALKER, {k: v for k, v in PLANESWALKER.items() if k != "loyalty"}),
+    (PLANESWALKER, creature(activated(_LOYAL, DRAW))),
+    (creature(_LORD), creature({**_LORD, "affected": {**_LORD["affected"], "mode": "target"}})),
+    (_CLASS, _level(level=3)),
+    (_CLASS, {**_CLASS, "subtypes": []}),
+    (creature(activated([{"cost": "exile", "selector": {"self": True}}], DRAW)),
+     creature(activated([{"cost": "exile", "selector": {"self": True}}],
+                        {"node": "addMana", "color": "R", "target": {"of": "player", "controller": "you"}}))),
+])
+def test_0_3_76_card_rules(good, bad):
+    assert ORACLE.check(good, LATEST).supported
+    assert not ORACLE.check(bad, LATEST).supported

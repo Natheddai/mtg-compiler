@@ -285,14 +285,21 @@ def _mana_ok(cost: str, man: dict, dsl: str, where: str) -> bool:
         and re.fullmatch(ph["pattern"], cost) is not None
 
 
+def attack_defender(names_planeswalkers: bool, man: dict, dsl: str) -> str:
+    """"you", or from the manifest's planeswalkers (DSL 0.46) its word for "you or planeswalkers you control". Before
+    them no planeswalker can be on the battlefield, so "you" is the same thing."""
+    pw = _v(man).get("planeswalkers")
+    if names_planeswalkers and pw and _since(dsl, pw.get("since")):
+        return pw["attackCostDefender"]
+    return "you"
+
+
 def build_attack_cost(m: re.Match, man: dict, dsl: str) -> dict | Refused | None:
     cost = m.group("cost")
-    if m.group("pw") and "Planeswalker" in man.get("cardTypes", []):
-        # Planeswalkers exist in the pinned engine: "or planeswalkers you control" would need a defender it lacks.
-        return Refused("attack_cost", "the pinned manifest's attackCost defender has no planeswalkers")
+    defender = attack_defender(bool(m.group("pw")), man, dsl)
     if not _mana_ok(cost, man, dsl, "attackCost.cost"):
         return Refused("attack_cost", f"the mana {cost} is not an attack cost in the pinned manifest at this stamp")
-    fields = {"cost": cost, "defender": "you"}
+    fields = {"cost": cost, "defender": defender}
     duration = _rule_duration(man)
     if not _static_ok(man, "attackCost", dsl, fields) or duration is None:
         return Refused("attack_cost", "the pinned manifest has no attackCost static at this stamp")

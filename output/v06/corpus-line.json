@@ -2,9 +2,9 @@
   "byStatus": {
     "checker-fail": 7,
     "checker-unsupported": 0,
-    "compiler-unsupported": 218,
-    "fully-supported": 4451,
-    "residue": 27826
+    "compiler-unsupported": 219,
+    "fully-supported": 4478,
+    "residue": 27798
   },
   "checkerRejections": [
     {
@@ -39,40 +39,40 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "11de9329586e95bd128adb3e943ab91e3a2ce0338ab0ba46ba55b7e87624b23b"
+      "sha256": "f6e5dcbbc6c06dbea2adfb244d51eab708a0165d3e4ad72b55fa59bd30b09146"
     },
-    "dsl": "0.45",
-    "engineVersion": "0.3.69",
+    "dsl": "0.46",
+    "engineVersion": "0.3.76",
     "manifest": {
-      "file": "capabilities-0.3.69.json",
-      "sha256": "3268fa0c6ab97dfcc409065bd50bd7dae03c52aabcdeeaefefa4c4389847ae0e"
+      "file": "capabilities-0.3.76.json",
+      "sha256": "a844e6cfb3721d4e160066bdb39869a03477d7d443d4da7b3034d002540f5e08"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.45.json",
-      "sha256": "5b2069c2cee29cd28352b9d0a37a24bec61156400e019a0219374fc7f7f0bc8e"
+      "file": "schema/card-dsl.v0.46.json",
+      "sha256": "25890cb0e9adf5a0da1821f613f46413505825adf86345c4c0c8cf34fdee2baf"
     }
   },
   "line": {
     "all": [
-      4451,
+      4478,
       32502
     ],
     "own": [
-      255,
+      263,
       280
     ],
     "precon": [
-      167,
+      169,
       652
     ]
   },
   "topResidue": [
     {
-      "cards": 399,
+      "cards": 398,
       "phrase": "activate only as a sorcery"
     },
     {
@@ -108,7 +108,7 @@
       "phrase": "you may choose new targets for the copy"
     },
     {
-      "cards": 117,
+      "cards": 116,
       "phrase": "this ability triggers only once each turn"
     },
     {

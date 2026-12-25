@@ -42,9 +42,9 @@ def card(on, source, one_or_more=None, effects=None):
 
 def test_the_manifest_declares_the_watcher_events_and_fields():
     assert WS["of"] == "permanent"
-    assert WS["events"] == ["attacks", "becomesBlocked", "becomesTapped", "becomesTarget", "blocks", "castSpell",
+    assert WS["events"] == ["attacks", "attacksUnblocked", "becomesBlocked", "becomesTapped", "becomesTarget", "blocks", "castSpell",
                             "dealsDamage", "dies", "entersBattlefield", "isDealtDamage",
-                            "leavesBattlefield", "leavesGraveyard"]   # 0.3.57 one more; 0.3.8 added two, 0.3.26 three more, 0.3.37 three more
+                            "leavesBattlefield", "leavesGraveyard"]   # 0.3.76 and 0.3.57 one more each; 0.3.8 added two, 0.3.26 three more, 0.3.37 three more
     assert {"token", "other", "controller", "types", "relation"} <= set(WS["fields"])
     assert "self" not in WS["fields"] and "state" not in WS["fields"]
 
@@ -68,6 +68,9 @@ def test_a_watcher_source_is_supported_on_every_watcher_event():
         elif on in ("becomesTapped", "becomesTarget"):   # 0.3.37: from DSL 0.26
             assert verdict(card(on, ANOTHER_YOURS), dsl="0.26") == (True, None), on
             assert verdict(card(on, ANOTHER_YOURS), dsl="0.25") == (False, "Vocabulary"), on
+        elif on == "attacksUnblocked":   # 0.3.76: from DSL 0.46
+            assert verdict(card(on, ANOTHER_YOURS), dsl="0.46") == (True, None)
+            assert verdict(card(on, ANOTHER_YOURS), dsl="0.45") == (False, "Vocabulary")
         else:
             # 0.3.26: blocks / becomesBlocked / isDealtDamage exist from DSL 0.19 (before it they are Vocabulary)
             late = on in ("blocks", "becomesBlocked", "isDealtDamage")
