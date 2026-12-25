@@ -291,7 +291,8 @@ class ManifestOracle:
         self.details: list[str] = []
         self.last_word = None
         self.dsl = str(dsl)
-        if not self._modes(card) and not self._dfc(card):   # 0.3.38 (C# Check): a dfc card is judged face by face
+        # 0.3.38 (C# Check): a dfc card is judged face by face
+        if not self._cast_ways(card) and not self._modes(card) and not self._dfc(card):
             self._card(card)
         self._x_amounts(card)          # D96
         if not self.bad:
@@ -1691,6 +1692,95 @@ class ManifestOracle:
             self._bad("Unimplemented")
 
     # ------------------------------------------------------------ modes (C# Modes)
+    def _cast_ways(self, c) -> bool:
+        """D101 (manifest `v06.castWays`): a spell with `overload` or `flashback` is judged as the card without it, and an
+        overloaded one once more with "each" for "target". False: neither, or an older file."""
+        w = _prop(self.V, "castWays")
+        if w is _MISSING or not self._in_version(w) or _kind(c) != "Object":
+            return False
+        sp = _prop(c, "spell")
+        if sp is _MISSING or _kind(sp) != "Object":
+            return False
+        has = [f for f in _get(w, "fields") if f in sp]
+        if not has:
+            return False
+        if len(has) > _get(w, "perCard") or any(f in sp for f in _get(w, "notBeside")) \
+                or "{X}" in (_str(c, "manaCost") or ""):
+            self._bad("Unimplemented")
+            return True
+        ty = _prop(c, "types")
+        if not (ty is not _MISSING and _kind(ty) == "Array"
+                and any(isinstance(t, str) and _has(_get(w, "types"), t) for t in ty)):
+            self._bad("Structure")
+            return True
+
+        def mana(v):
+            if not isinstance(v, str):
+                return "Structure"
+            return None if re.search(_str(w, "manaPattern"), v) else "Unimplemented"
+
+        def copied():
+            o = copy.deepcopy(c)
+            del o["spell"][has[0]]
+            return o
+
+        judged = [(copied(), False)]
+        cost = sp[has[0]]
+        if has[0] == "overload":
+            why = mana(cost)
+            if why:
+                self._bad(why)
+                return True
+            how, o, n = _get(w, "overloaded"), copied(), 0
+            fx = o["spell"].get("effects")
+            for e in fx if isinstance(fx, list) else []:
+                t = e.get("target") if isinstance(e, dict) else None
+                if isinstance(t, dict) and t.get(_str(how, "without")) is None and t.get("mode") == _str(how, "was"):
+                    t["mode"] = _str(how, "mode")
+                    n += 1
+            if n == 0:
+                self._bad("Unimplemented")
+                return True
+            o["spell"]["targets"] = _str(how, "targets")
+            judged.append((o, True))
+        else:
+            rule = _get(w, "tap")
+            if _kind(cost) != "Object" or len(cost) != 1:
+                self._bad("Structure")
+                return True
+            (name, value), = cost.items()
+
+            def words(v, ok) -> bool:
+                return isinstance(v, list) and len(v) > 0 and all(isinstance(x, str) and ok(x) for x in v)
+
+            def fits(f, v) -> bool:
+                if f in ("of", "controller"):
+                    return True
+                if f == "types":
+                    return words(v, lambda x: _has(_get(self.M, "cardTypes"), x))
+                if f == "colors":
+                    return words(v, lambda x: len(x) == 1 and x in "WUBRG")
+                return words(v, lambda x: len(x) > 0)
+
+            kw = _prop(c, "keywords")
+            tap = name == "tap" and _kind(value) == "Object" and _str(value, "of") == _str(rule, "of") \
+                and _str(value, "controller") == _str(rule, "controller") \
+                and all(_has(_get(rule, "fields"), f) and fits(f, v) for f, v in value.items()) \
+                and not (kw is not _MISSING and _kind(kw) == "Array"
+                         and any(isinstance(k, str) and _has(_get(rule, "notKeywords"), k) for k in kw))
+            if not (name == "mana" and mana(value) is None) and not tap:
+                self._bad("Unimplemented")
+                return True
+        for card, mode in judged:
+            one = ManifestOracle(self.M)
+            one.dsl, one.details, one.as_mode, one.bad = self.dsl, self.details, mode, []
+            one.last_word = None
+            if (mode or not one._modes(card)) and not one._dfc(card):
+                one._card(card)
+            one._x_amounts(card)
+            self.bad += one.bad
+        return True
+
     def _modes(self, c) -> bool:
         """Manifest `v06.modes`: a card with `modes` on its spell or one activated ability, or a spell with `gift`, is
         judged as one ordinary card for each mode. False: neither, or an older file."""
@@ -2827,6 +2917,12 @@ class ManifestOracle:
                              and re.search(_str(rp, "pattern"), _str(e, _str(rp, "field")) or "")):
                 self._bad("Unimplemented")
                 continue
+            cf = self._on("castFree")            # D100
+            if len(self.bad) == before and cf is not None and node == _str(cf, "node") and not (
+                    _flag(e, _str(cf, "needs"))
+                    and len({_prop(e, f) is not _MISSING for f in _get(cf, "together")}) == 1):
+                self._bad("Unimplemented")
+                continue
             wp = self._on("whenPaid")
             if is_list and len(self.bad) == before and wp is not None and node == _str(wp, "node") \
                     and not self._when_paid(e, wp):
@@ -2963,6 +3059,10 @@ class ManifestOracle:
         rp = self._on("resolutionPayment")    # 0.3.56 (E8b)
         if rp is not None and sum(1 for x in v if _kind(x) == "Object"
                                   and _str(x, "node") == _str(rp, "node")) > _get(rp, "maxPerList"):
+            self._bad("Unimplemented")
+        cf = self._on("castFree")             # D100
+        if cf is not None and sum(1 for x in v if _kind(x) == "Object"
+                                  and _str(x, "node") == _str(cf, "node")) > _get(cf, "maxPerList"):
             self._bad("Unimplemented")
         if self._on("resolutionChoice") is not None:
             self._resolution_choices(v, kind)

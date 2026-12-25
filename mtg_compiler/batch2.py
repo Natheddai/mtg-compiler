@@ -483,7 +483,9 @@ def _target_any(sel: dict, node: str, man: dict, dsl: str) -> Refused | None:
     # is a word (targetCreature, targetAny, targetPlayer, ...) is read as that word, which must be in
     # v06.triggerShapes[node] (with triggerShapesSince).
     words = man["v06"]["selector"]["shorthands"].get("target", {})
-    word = next((w for w, j in words.items() if json.loads(j) == sel), None)
+    # 0.44's targetCreatureYouDontControl is only a spell's `targets` word (`targetWordsSince`): in a trigger the same
+    # selector stays unnamed and is read by triggerTargetAny, as before.
+    word = next((w for w, j in words.items() if w != "targetCreatureYouDontControl" and json.loads(j) == sel), None)
     # A chosen target creature for counters needs no word entry where the manifest lists addCounters as a node with one
     # chosen target (`triggerListTarget`, "alone or in an effect list").
     listed = man["v06"].get("triggerListTarget", {})

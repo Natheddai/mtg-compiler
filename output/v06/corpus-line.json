@@ -1,12 +1,32 @@
 {
   "byStatus": {
-    "checker-fail": 2,
+    "checker-fail": 8,
     "checker-unsupported": 0,
-    "compiler-unsupported": 216,
-    "fully-supported": 4383,
-    "residue": 27901
+    "compiler-unsupported": 218,
+    "fully-supported": 4443,
+    "residue": 27833
   },
   "checkerRejections": [
+    {
+      "cards": 1,
+      "reason": "Assert.True failed: answer: Ancient Grudge needs a legal target but none exist; cannot cast (601.2)."
+    },
+    {
+      "cards": 1,
+      "reason": "Assert.True failed: answer: Bash to Bits needs a legal target but none exist; cannot cast (601.2)."
+    },
+    {
+      "cards": 1,
+      "reason": "Assert.True failed: answer: Omnispell Adept #117 has summoning sickness (302.6, 602.5a)."
+    },
+    {
+      "cards": 1,
+      "reason": "Assert.True failed: answer: Ray of Revelation needs a legal target but none exist; cannot cast (601.2)."
+    },
+    {
+      "cards": 1,
+      "reason": "Cast announce failed: Can't cast Fervent Denial: it costs {3}{U}{U}, your pool has {U}{U}{U}, and you have no untapped mana source the engine can use. If you have another way to make mana, make it first."
+    },
     {
       "cards": 1,
       "reason": "activation: Steel Wrecking Ball #84 is not in your hand."
@@ -14,39 +34,43 @@
     {
       "cards": 1,
       "reason": "live: entry #2 (grantAbility) does not apply to its affected helper"
+    },
+    {
+      "cards": 1,
+      "reason": "watcher trigger (EntersBattlefield) never placed on the stack (probe grizzly)"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "439290849e2c94d36e678a04da818444fc89f52350e3d1a878f7278b86e9a9a1"
+      "sha256": "2dfab422ee2c13b5dfce7eb1a32e042e1a55781cd0448754f4385cb1487e5785"
     },
-    "dsl": "0.43",
-    "engineVersion": "0.3.65",
+    "dsl": "0.44",
+    "engineVersion": "0.3.67",
     "manifest": {
-      "file": "capabilities-0.3.65.json",
-      "sha256": "a4c405c723535489e76fdc12e1ab626cce6ca5e253d8a143d1044140ec87525d"
+      "file": "capabilities-0.3.67.json",
+      "sha256": "c874db73dad074925c3c8d706f832c77f6a5a8ac6c9536eb73f438a1329abcc2"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.43.json",
-      "sha256": "65babe3752e81956ba373b2317f2a7f5a24d17771ca22d7292eb81527149ecf8"
+      "file": "schema/card-dsl.v0.44.json",
+      "sha256": "cf51c11ee419e487a7521c4cfba392eb32624f2e6d526f7096b5a06d24515798"
     }
   },
   "line": {
     "all": [
-      4383,
+      4443,
       32502
     ],
     "own": [
-      245,
+      250,
       280
     ],
     "precon": [
-      163,
+      165,
       652
     ]
   },
@@ -92,10 +116,6 @@
       "phrase": "this ability triggers only once each turn"
     },
     {
-      "cards": 102,
-      "phrase": "flashback {M}{M}"
-    },
-    {
       "cards": 98,
       "phrase": "layout 'modal_dfc' not implemented"
     },
@@ -136,8 +156,8 @@
       "phrase": "it gains haste until end of turn"
     },
     {
-      "cards": 69,
-      "phrase": "flashback {M}{M}{M}"
+      "cards": 78,
+      "phrase": "flashback {M}{M}"
     },
     {
       "cards": 67,
@@ -150,6 +170,10 @@
     {
       "cards": 66,
       "phrase": "morph {M}{M}"
+    },
+    {
+      "cards": 66,
+      "phrase": "station"
     }
   ]
 }

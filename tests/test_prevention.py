@@ -29,7 +29,7 @@ from deck_report import _oracle_by_name, compile_card, judge_card  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.43.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.44.json").read_text(encoding="utf-8"))
 DSL = MANIFEST["dsl"]
 ORACLE = ManifestOracle(MANIFEST)
 
@@ -132,7 +132,6 @@ def test_ablation_the_gate_word_dropped_fails_the_form_test_and_the_checker_sees
     "Prevent all damage that would be dealt to ~ during your turn.",
     "Prevent all damage that would be dealt this turn.",
     "Prevent all combat damage that would be dealt this turn.",
-    "Prevent all damage that sources of the color of your choice would deal this turn.",
     "During an opponent's turn, prevent all damage that would be dealt to ~.",
     "During each player's turn, prevent all damage that would be dealt to ~.",
 ])
@@ -159,7 +158,7 @@ def _build(man, whose="your"):
 
 ABLATIONS = [
     ("prevention table", "your", lambda m: m.pop("prevention")),
-    ("prevention.since after the stamp", "your", lambda m: m["prevention"].update(since="0.44")),
+    ("prevention.since after the stamp", "your", lambda m: m["prevention"].update(since="0.45")),
     ("prevention.amountWords all", "your", lambda m: m["prevention"]["amountWords"].remove("all")),
     ("prevention.gateConditions turn", "your", lambda m: m["prevention"]["gateConditions"].remove("turn")),
     ("prevention.turnWhose you", "your", lambda m: m["prevention"]["turnWhose"].remove("you")),

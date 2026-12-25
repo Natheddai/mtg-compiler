@@ -447,6 +447,7 @@ SUPPORTED += [creature({"kind": "triggered",
                                                    if n == "mustBlock" else
                                                    {"keyword": "flying"} if n == "grantKeyword" else
                                                    {"sides": 20} if n == "rollDice" else
+                                                   {"from": "hand", "optional": True} if n == "castFree" else   # 0.44
                                                    {("count" if n in ("draw", "scry", "exileTop") else "amount"): 1}),   # scry: `count` from 0.3.50; exileTop from 0.3.61
                                     **({"color": "R"} if n == "addMana" else {}), "target": sel("target", w)}]})
               for n, words in MANIFEST["v06"]["triggerShapes"].items() if n != "attach" for w in words]
@@ -524,6 +525,22 @@ SUPPORTED += [creature(activated([{"cost": "tap"}], {"node": "createToken", "tar
 _bad = [(c.get("name"), ORACLE.check(c, LATEST).cause) for c in SUPPORTED if not ORACLE.check(c, LATEST).supported]
 assert not _bad, _bad
 
+# Engine 0.3.67 (v0.44): the new nodes and the new spell word, and entries the regenerated corpus no longer draws.
+_CAST = {"node": "castFree", "from": "hand", "optional": True, "target": YOU}
+_EXILE = {"node": "exileTop", "count": 1, "target": YOU}
+_FOR_LAND = next(x for x in MANIFEST["v06"]["abilityShapes"]["shapes"] if x["name"] == "exileTargetForLand")
+SUPPORTED += [creature(activated([{"cost": "tap"}], _CAST)), creature(activated([{"cost": "tap"}], _EXILE)),
+              {"id": "w24", "oracleId": "o-w24", "name": "W24", "types": ["Sorcery"],
+               "spell": {"targets": "none", "effects": [_CAST]}},
+              {"id": "w25", "oracleId": "o-w25", "name": "W25", "types": ["Sorcery"],
+               "spell": {"targets": _FOR_LAND["targets"], "effects": _FOR_LAND["effects"]}},
+              {**creature(), "keywords": ["first_strike"]},
+              {"id": "w26", "oracleId": "o-w26", "name": "W26", "types": ["Sorcery"], "manaCost": "{4}{G}",
+               "keywords": ["convoke"], "spell": {"targets": "none", "effects": [
+                   {"node": "draw", "count": 1, "target": YOU}]}}]
+_bad = [(c.get("name"), ORACLE.check(c, LATEST).cause) for c in SUPPORTED if not ORACLE.check(c, LATEST).supported]
+assert not _bad, _bad
+
 # Engine 0.3.13: the adventure layout is only supported on a card that carries the `adventure` object.
 SUPPORTED += [{**creature(), "layout": "adventure", "adventure": {
     "name": "A", "manaCost": "{W}", "types": ["Instant"], "subtypes": ["Adventure"],
@@ -544,6 +561,10 @@ NOT_READ = {'activatedShapes[{"cost": "tap", "node": "addMana", "target": "you"}
             # quantity and so is not the shorthand.
             'v06.abilityKinds.spell.effectsImplemented["exileTop"]',
             'v06.selector.shorthands.target.targetArtifactOrEnchantment',
+            # Engine 0.3.67: the same for a spell `castFree` (`effectLists.singles`) and for the spell word
+            # targetCreatureYouDontControl, which is only the `targets` of the exileTargetForLand shape.
+            'v06.abilityKinds.spell.effectsImplemented["castFree"]',
+            'v06.selector.shorthands.target.targetCreatureYouDontControl',
             # Engine 0.3.38 (v0.27): `eachCreatureOpponentsControl` is an alias (v06.selector.aliases) of the `each`
             # selector, which `v06.eachTarget` reads with no word from 0.27; the word and its spell triple are read only
             # in older files (README "Alias"), so removing them flips nothing at the manifest's own DSL.
@@ -660,7 +681,7 @@ def test_removing_any_reachable_constraint_changes_a_verdict():
     cards = [(r["file"]["cards"][0], r["file"]["schemaVersion"]) for r in ROWS] \
         + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES] + [(c, "0.10") for c in E2_WITNESSES] \
         + [(c, v) for c, v, _ in LATE_WITNESSES] \
-        + [(c, "0.43") for c in E9B_WITNESSES]
+        + [(c, "0.44") for c in E9B_WITNESSES]
     base = [ORACLE.check(c, v) for c, v in cards]
     dead, unwitnessed = [], []
     for i, c in enumerate(MANIFEST["v06"]["constraints"]):
@@ -867,7 +888,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.43"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.44"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

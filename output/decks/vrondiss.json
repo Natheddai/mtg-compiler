@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.65",
-  "dsl": "0.43",
+  "engine": "0.3.67",
+  "dsl": "0.44",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -290,9 +290,7 @@
     {
       "name": "Rishkar's Expertise",
       "count": 1,
-      "status": "residue",
-      "blocker": "You may cast a spell with mana value 5 or less from your hand without paying its mana cost.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Savage Ventmaw",
@@ -2965,6 +2963,53 @@
               "of": "player"
             },
             "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "rishkar_s_expertise",
+      "oracleId": "97407cd0-2bd2-4074-94d3-4ec3d243fa78",
+      "name": "Rishkar's Expertise",
+      "manaCost": "{4}{G}{G}",
+      "types": [
+        "Sorcery"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "text": "Draw cards equal to the greatest power among creatures you control.\nYou may cast a spell with mana value 5 or less from your hand without paying its mana cost.",
+      "spell": {
+        "targets": "none",
+        "effects": [
+          {
+            "node": "draw",
+            "target": {
+              "controller": "you",
+              "of": "player"
+            },
+            "count": {
+              "kind": "greatest",
+              "stat": "power",
+              "of": {
+                "of": "permanent",
+                "controller": "you",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          },
+          {
+            "node": "castFree",
+            "from": "hand",
+            "optional": true,
+            "target": {
+              "controller": "you",
+              "of": "player"
+            },
+            "manaValue": 5,
+            "compare": "<="
           }
         ]
       }
