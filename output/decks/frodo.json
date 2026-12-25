@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.69",
-  "dsl": "0.45",
+  "engine": "0.3.76",
+  "dsl": "0.46",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -190,9 +190,7 @@
     {
       "name": "Helm of the Host",
       "count": 1,
-      "status": "residue",
-      "blocker": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Hero's Blade",
@@ -2410,6 +2408,61 @@
       ]
     },
     {
+      "id": "helm_of_the_host",
+      "oracleId": "83b43aba-bf9c-4da2-967d-9daa632e97d2",
+      "name": "Helm of the Host",
+      "manaCost": "{4}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste.\nEquip {5}",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "beginningOfCombat",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": {
+                "of": "permanent",
+                "relation": "host"
+              },
+              "except": {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              "gains": [
+                "haste"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{5}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "hero_s_blade",
       "oracleId": "e6bcd25d-39b6-4619-8a27-9f3d87f4a17b",
       "name": "Hero's Blade",
@@ -3167,7 +3220,7 @@
           "kind": "static",
           "static": "attackCost",
           "cost": "{W/P}",
-          "defender": "you",
+          "defender": "youOrPlaneswalkers",
           "affected": {
             "of": "permanent",
             "mode": "each",
@@ -3752,7 +3805,7 @@
           "kind": "static",
           "static": "attackCost",
           "cost": "{1}",
-          "defender": "you",
+          "defender": "youOrPlaneswalkers",
           "per": {
             "of": "permanent",
             "controller": "you",

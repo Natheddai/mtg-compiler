@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.69",
-  "dsl": "0.45",
+  "engine": "0.3.76",
+  "dsl": "0.46",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -71,9 +71,7 @@
     {
       "name": "Cadric, Soul Kindler",
       "count": 1,
-      "status": "residue",
-      "blocker": "The \"legend rule\" doesn't apply to tokens you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Cathedral of Serra",
@@ -105,9 +103,7 @@
     {
       "name": "Dáin Ironfoot",
       "count": 1,
-      "status": "residue",
-      "blocker": "When Dáin enters, create a colorless Equipment artifact token named Axe with \"Equipped creature gets +1/+0\" and equip {2}.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dáin of the Ancient Halls",
@@ -167,9 +163,7 @@
     {
       "name": "Dwarven Vigilantes",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever this creature attacks and isn't blocked, you may have it deal damage equal to its power to target creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Electrostatic Infantry",
@@ -234,9 +228,7 @@
     {
       "name": "Glóin, Dwarf Emissary",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever you cast a historic spell, create a Treasure token.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Hammers of Moradin",
@@ -246,9 +238,7 @@
     {
       "name": "Helm of the Host",
       "count": 1,
-      "status": "residue",
-      "blocker": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Iron Hills Blacksmith",
@@ -1130,6 +1120,76 @@
       ]
     },
     {
+      "id": "cadric_soul_kindler",
+      "oracleId": "739bbf44-9169-4749-abea-21c20823915f",
+      "name": "Cadric, Soul Kindler",
+      "manaCost": "{2}{R}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Wizard"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "power": 4,
+      "toughness": 3,
+      "text": "The \"legend rule\" doesn't apply to tokens you control.\nWhenever another nontoken legendary permanent you control enters, you may pay {1}. If you do, create a token that's a copy of it. That token gains haste. Sacrifice it at the beginning of the next end step.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "noLegendRule",
+          "duration": "whileSourceRemains",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "token": true
+          }
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "other": true,
+              "supertypes": [
+                "Legendary"
+              ],
+              "token": false
+            }
+          },
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "{1}",
+              "optional": true
+            },
+            {
+              "node": "copyPermanent",
+              "target": {
+                "of": "permanent",
+                "ref": "triggerObject"
+              },
+              "gains": [
+                "haste"
+              ],
+              "atNextEndStep": "sacrifice",
+              "ifYouDid": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "clifftop_retreat",
       "oracleId": "d7faa3c8-46cf-46b2-bfa4-89000307cf18",
       "name": "Clifftop Retreat",
@@ -1390,6 +1450,133 @@
               "target": {
                 "controller": "you",
                 "of": "player"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dain_ironfoot",
+      "oracleId": "9924c189-3c82-431a-b570-7805b2a406f0",
+      "name": "Dáin Ironfoot",
+      "manaCost": "{2}{R}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Warrior"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 1,
+      "toughness": 4,
+      "text": "When Dáin enters, create a colorless Equipment artifact token named Axe with \"Equipped creature gets +1/+0\" and equip {2}. When you do, attach it to target creature you control.\nWhenever Dáin attacks, each equipped attacking creature gains double strike until end of turn.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "createToken",
+              "name": "Axe",
+              "types": [
+                "Artifact"
+              ],
+              "subtypes": [
+                "Equipment"
+              ],
+              "count": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "abilities": [
+                {
+                  "kind": "static",
+                  "static": "modifyPT",
+                  "power": 1,
+                  "toughness": 0,
+                  "duration": "whileSourceRemains",
+                  "affected": {
+                    "of": "permanent",
+                    "relation": "host"
+                  }
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "equip",
+                  "costs": [
+                    {
+                      "cost": "mana",
+                      "amount": "{2}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "reflexive",
+              "when": {
+                "created": true
+              },
+              "ability": {
+                "effects": [
+                  {
+                    "node": "attach",
+                    "attachment": {
+                      "of": "permanent",
+                      "ref": "createdByPreviousEffect"
+                    },
+                    "to": {
+                      "controller": "you",
+                      "mode": "target",
+                      "of": "permanent",
+                      "types": [
+                        "Creature"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "grantKeyword",
+              "keyword": "double_strike",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "of": "permanent",
+                "mode": "each",
+                "types": [
+                  "Creature"
+                ],
+                "attacking": true,
+                "attachedBy": {
+                  "subtypes": [
+                    "Equipment"
+                  ]
+                }
               }
             }
           ]
@@ -2050,6 +2237,61 @@
               "reveal": true,
               "destination": "libraryTop",
               "shuffle": "beforePlacing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dwarven_vigilantes",
+      "oracleId": "b49baf80-237c-41ee-8a22-2b6a68a313e7",
+      "name": "Dwarven Vigilantes",
+      "manaCost": "{2}{R}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "Whenever this creature attacks and isn't blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn.",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacksUnblocked",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "damage",
+              "optional": true,
+              "amount": {
+                "kind": "statOf",
+                "of": "source",
+                "stat": "power"
+              },
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "assignNoCombatDamage",
+              "target": {
+                "self": true
+              },
+              "duration": "untilEndOfTurn",
+              "ifYouDid": true
             }
           ]
         }
@@ -2844,6 +3086,82 @@
       }
     },
     {
+      "id": "gloin_dwarf_emissary",
+      "oracleId": "29375a7a-af4e-46aa-8d1c-e8d22d3c0ea7",
+      "name": "Glóin, Dwarf Emissary",
+      "manaCost": "{2}{R}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Advisor"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "Whenever you cast a historic spell, create a Treasure token. This ability triggers only once each turn. (Artifacts, legendaries, and Sagas are historic.)\n{T}, Sacrifice a Treasure: Goad target creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "castSpell",
+            "source": {
+              "of": "spell",
+              "controller": "you",
+              "historic": true
+            }
+          },
+          "effects": [
+            {
+              "node": "createToken",
+              "predefined": "Treasure",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "limit": "oncePerTurn"
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            },
+            {
+              "cost": "sacrifice",
+              "selector": {
+                "of": "permanent",
+                "controller": "you",
+                "subtypes": [
+                  "Treasure"
+                ]
+              }
+            }
+          ],
+          "effects": [
+            {
+              "node": "goad",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "hammers_of_moradin",
       "oracleId": "97e260c9-3e78-402b-8d97-af4b515b278b",
       "name": "Hammers of Moradin",
@@ -2889,6 +3207,61 @@
                   "n": 1
                 }
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "helm_of_the_host",
+      "oracleId": "83b43aba-bf9c-4da2-967d-9daa632e97d2",
+      "name": "Helm of the Host",
+      "manaCost": "{4}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste.\nEquip {5}",
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "beginningOfCombat",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "copyPermanent",
+              "target": {
+                "of": "permanent",
+                "relation": "host"
+              },
+              "except": {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              "gains": [
+                "haste"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{5}"
             }
           ]
         }

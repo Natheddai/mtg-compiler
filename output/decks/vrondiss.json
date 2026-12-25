@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.69",
-  "dsl": "0.45",
+  "engine": "0.3.76",
+  "dsl": "0.46",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -274,9 +274,7 @@
     {
       "name": "Rhythm of the Wild",
       "count": 1,
-      "status": "residue",
-      "blocker": "Creature spells you control can't be countered.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Rile",
@@ -341,9 +339,7 @@
     {
       "name": "Taurean Mauler",
       "count": 1,
-      "status": "residue",
-      "blocker": "Changeling.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "The Autonomous Furnace",
@@ -3083,6 +3079,53 @@
       }
     },
     {
+      "id": "rhythm_of_the_wild",
+      "oracleId": "acfa77fd-3610-4f12-9c3c-bd860ce91700",
+      "name": "Rhythm of the Wild",
+      "manaCost": "{1}{R}{G}",
+      "types": [
+        "Enchantment"
+      ],
+      "colorIdentity": [
+        "G",
+        "R"
+      ],
+      "text": "Creature spells you control can't be countered.\nNontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "cantBeCountered",
+          "players": "you",
+          "spells": {
+            "of": "spell",
+            "types": [
+              "Creature"
+            ]
+          },
+          "duration": "whileSourceRemains"
+        },
+        {
+          "kind": "replacement",
+          "instead": {
+            "node": "riot"
+          },
+          "duration": "indefinite",
+          "replaces": {
+            "event": "entersBattlefield",
+            "scope": "other",
+            "affected": {
+              "of": "permanent",
+              "types": [
+                "Creature"
+              ],
+              "controller": "you",
+              "token": false
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "rile",
       "oracleId": "0c4e0e46-77f1-4ff6-afbc-1a67feceedfb",
       "name": "Rile",
@@ -3756,6 +3799,50 @@
           }
         ]
       }
+    },
+    {
+      "id": "taurean_mauler",
+      "oracleId": "fd5ee26c-cc54-4dc0-b611-5cda14354a5e",
+      "name": "Taurean Mauler",
+      "manaCost": "{2}{R}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Shapeshifter"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "text": "Changeling (This card is every creature type.)\nWhenever an opponent casts a spell, you may put a +1/+1 counter on this creature.",
+      "keywords": [
+        "changeling"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "castSpell",
+            "source": {
+              "of": "spell",
+              "controller": "opponent"
+            }
+          },
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "p1p1",
+              "count": 1,
+              "optional": true,
+              "target": {
+                "self": true
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "the_autonomous_furnace",
