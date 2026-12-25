@@ -392,8 +392,125 @@ class ManifestOracle:
                               and all(isinstance(t, str) and known(k, t) for t in v)) for k, v in ao.items()):
             self._bad("Unimplemented")
 
+    def _class_card(self, c):
+        """D109 (manifest v06.classLevels): a Class is judged as the card with the abilities of every level, each level
+        bar replaced by `judgedAs` with its cost, and without the Class subtype. None: refused here."""
+        m = self._on("classLevels")
+        if m is None or _kind(c) != "Object":
+            return c
+
+        def bar(a) -> bool:
+            return _kind(a) == "Object" and _str(a, "kind") == _str(m, "kind")
+
+        def is_class(x) -> bool:
+            return isinstance(x, str) and self._norm_sub(x) == _str(m, "subtype")
+
+        st, ab = _prop(c, "subtypes"), _prop(c, "abilities")
+        cls = st is not _MISSING and _kind(st) == "Array" and any(is_class(x) for x in st)
+        abs_ = ab if ab is not _MISSING and _kind(ab) == "Array" else []
+        if not cls and not any(bar(a) for a in abs_):
+            return c
+        if not cls:
+            self._bad("Constraint")
+            return None
+        if not any(bar(a) for a in abs_):
+            self._bad("Unimplemented")
+            return None
+
+        def no(cause):
+            self._bad(cause)
+            return None
+
+        flat, level, under = [], _get(m, "firstLevel"), False
+        for a in abs_:
+            if not bar(a):
+                if under:
+                    return no("Structure")
+                flat.append(a)
+                continue
+            under = True
+            if any(not _has(_get(m, "fields"), f) for f in a):
+                return no("Structure")
+            lv = _prop(a, "level")
+            if lv is _MISSING or not _is_int32(lv) or lv != level:
+                return no("Parameter")
+            level += 1
+            cost, lst = _str(a, "cost"), _prop(a, "abilities")
+            if cost is None or lst is _MISSING or _kind(lst) != "Array" or len(lst) == 0:
+                return no("Structure")
+            judged = copy.deepcopy(_get(m, "judgedAs"))
+            for co in judged["costs"]:
+                if co.get("amount") == "$cost":
+                    co["amount"] = cost
+            flat.append(judged)
+            for u in lst:
+                uk = _str(u, "kind") if _kind(u) == "Object" else None
+                if uk is None or not _has(_get(m, "kinds"), uk) \
+                        or any(_prop(u, f) is not _MISSING for f in _get(m, "notUnder")) \
+                        or (uk == "static" and _str(u, "duration") != _str(m, "staticDuration")):
+                    return no("Unimplemented")
+                flat.append(u)
+        out = dict(c)
+        out["abilities"] = flat
+        out["subtypes"] = [x for x in st if not is_class(x)]
+        return out
+
+    def _card_needs(self, c) -> None:
+        """D110 (manifest v06.cardNeeds): this ability only on a card with that one."""
+        cn, abs_ = self._on("cardNeeds"), _prop(c, "abilities")
+        if cn is None or abs_ is _MISSING or _kind(abs_) != "Array":
+            return
+
+        def has(what, name) -> bool:
+            for a in abs_:
+                if _kind(a) != "Object":
+                    continue
+                if what == "static":
+                    if _str(a, "static") == name:
+                        return True
+                    continue
+                ef = _prop(a, "effects")
+                if ef is _MISSING:
+                    continue
+                sh = [x for x in _get(_get(self.V, "abilityShapes"), "shapes") if _str(x, "name") == name]
+                if _str(a, "kind") == _str(sh[0], "kind") and self._fits(_get(sh[0], "effects"), ef, ef):
+                    return True
+            return False
+
+        for n in _get(cn, "needs"):
+            what = "static" if _str(n, "static") is not None else "shape"
+            if has(what, _str(n, what)) and not has(what, _str(n, "withStatic" if what == "static" else "withShape")):
+                self._bad("Unimplemented")
+
+    def _planeswalker_ok(self, c, pw, types) -> bool:
+        """D107: the type and its number go together; a loyalty cost is the one cost of an activated ability such a card
+        has itself, without the fields named."""
+        field, cost = _str(pw, "field"), _str(pw, "cost")
+        one, n = types is not None and _str(pw, "type") in types, _prop(c, field)
+        has = n is not _MISSING
+        if one != has or (has and not (_is_int32(n) and n >= _get(pw, "loyaltyMin"))):
+            return False
+
+        def costs(a) -> bool:
+            cs = _prop(a, "costs") if _kind(a) == "Object" else _MISSING
+            return cs is not _MISSING and _kind(cs) == "Array" and any(
+                _kind(k) == "Object" and _str(k, "cost") == cost for k in cs)
+
+        abs_ = _prop(c, "abilities")
+        if abs_ is _MISSING or _kind(abs_) != "Array":
+            return True
+        return all(not (_prop(a, "ability") is not _MISSING and costs(_prop(a, "ability")))
+                   and (not costs(a) or (one and _str(a, "kind") == "activated" and len(a["costs"]) == 1
+                                         and not any(_prop(a, f) is not _MISSING for f in _get(pw, "costNotWith"))))
+                   for a in abs_ if _kind(a) == "Object")
+
     def _card(self, c) -> None:
         M = self.M
+        c = self._class_card(c)
+        if c is None:
+            return
+        if _kind(c) == "Object":
+            self._card_needs(c)
         if _kind(c) != "Object":
             self._bad("Structure")
             return
@@ -402,11 +519,16 @@ class ManifestOracle:
         if types is not None:
             if len(types) == 0:
                 self._bad("Structure")
+            pws = self._on("planeswalkers")     # D107: one more card type from its version on
+
+            def known(t) -> bool:
+                return _has(card_types, t) or (pws is not None and _str(pws, "type") == t)
+
             for t in types:
-                if not _has(card_types, t):
+                if not known(t):
                     self._bad("Vocabulary")
                     self.details.append(f"type {t!r} is not in the manifest's cardTypes")
-            if types and all(_has(card_types, t) for t in types):
+            if types and all(known(t) for t in types):
                 self._type_set(types)
         # 0.3.6: a plain Enchantment is loadable; these subtypes (Aura, Saga, ...) are not. The key is
         # absent from older manifests, which list no Enchantment type either. The reference C# reads it
@@ -484,6 +606,9 @@ class ManifestOracle:
                 self._fields(scm, _get(scs, "fields"), "costModifier", None, scm, None)
                 self._cost_modifier_rules(scm, True)
         self._constraints("card", c)
+        pw = self._on("planeswalkers")     # D107
+        if pw is not None and not self._planeswalker_ok(c, pw, types):
+            self._bad("Unimplemented")
         wards = 0
         abs_ = _prop(c, "abilities")
         if abs_ is not _MISSING:
@@ -643,19 +768,38 @@ class ManifestOracle:
             self._bad("Unimplemented")
         if kind == "activated":
             self._zr_activated(a)   # 0.3.49 (manifest v06.zoneReturns)
+        self._exile_self_cost(a)
         if kind == "triggered":
             self._delayed(a)
         tl = _prop(self.V, "triggerLimit")   # E9a (603.2d)
         if kind == "triggered" and _prop(a, "limit") is not _MISSING and tl is not _MISSING and self._in_version(tl):
             tr = _prop(a, "trigger")
             ts = _prop(tr, "source")
-            if (depth > 0 and not _flag(tl, "granted")) or tr is _MISSING or _str(tr, "on") != _str(tl, "event") \
-                    or _prop(tr, "orOn") is not _MISSING or ts is _MISSING or _str(ts, "of") != _str(tl, "sourceOf"):
+            also = _prop(tl, "also")
+            also_ok = depth == 0 and also is not _MISSING and self._in_version(also) and tr is not _MISSING \
+                and _str(tr, "on") == _str(also, "event") and _prop(tr, "orOn") is _MISSING \
+                and ts is not _MISSING and _str(ts, "of") == _str(also, "sourceOf")
+            if ((depth > 0 and not _flag(tl, "granted")) or tr is _MISSING or _str(tr, "on") != _str(tl, "event")
+                    or _prop(tr, "orOn") is not _MISSING or ts is _MISSING or _str(ts, "of") != _str(tl, "sourceOf")) \
+                    and not also_ok:
                 self._bad("Unimplemented")
         if kind == "keyword":
             self._protection_from(a)
         if kind == "keyword" and depth == 0:
             self._expand(a)
+
+    def _exile_self_cost(self, a) -> None:
+        """D109 (manifest v06.exileSelfCost): the cost "exile this" is not with these fields or effects."""
+        xc, cs = self._on("exileSelfCost"), _prop(a, "costs")
+        if xc is None or cs is _MISSING or _kind(cs) != "Array" or not any(
+                _kind(c) == "Object" and _str(c, "cost") == _str(xc, "cost") for c in cs):
+            return
+        es = _prop(a, "effects")
+        if any(_prop(a, f) is not _MISSING for f in _get(xc, "notWithFields")) or (
+                es is not _MISSING and _kind(es) == "Array" and any(
+                    _kind(e) == "Object" and _str(e, "node") is not None and _has(_get(xc, "notWithEffects"), _str(e, "node"))
+                    for e in es)):
+            self._bad("Unimplemented")
 
     def _protection_from(self, a) -> None:
         """Review f4da175 F2: a protection keyword (its own or granted by a static) names `from`, with exactly one of
@@ -763,6 +907,9 @@ class ManifestOracle:
             osn = _prop(table, "otherScopeNodes")
             if osn is not _MISSING and node not in osn:
                 self._reject("Unimplemented", f"replacement: node {node!r} is not in entryReplacements.otherScopeNodes")
+        only = _prop(table, "otherScopeOnlyNodes")     # D106
+        if scope != "other" and only is not _MISSING and _has(only, node):
+            self._reject("Unimplemented", f"replacement: node {node!r} takes only the other scope")
         if node == "enterAsCopy":
             for key in instead:
                 if key not in ("node", "of", "optional"):
@@ -1077,6 +1224,15 @@ class ManifestOracle:
             without = _prop(_get(rsp, "without"), node)
             if without is not _MISSING and any(_prop(a, f) is not _MISSING for f in without):
                 self._bad("Unimplemented")
+        whs = self._on("wholeStatics")     # D108
+        whf = _prop(_get(whs, "forms"), node) if whs is not None else _MISSING
+        if whf is not _MISSING and not self._fits(whf, a, a):
+            self._bad("Unimplemented")
+        lra = self._on("legendRuleAffected")     # D104
+        if lra is not None and _has(_get(lra, "nodes"), node):
+            laf = _prop(a, "affected")
+            if laf is _MISSING or not self._legend_group(a, laf):
+                self._bad("Unimplemented")
         if node == "grantKeyword" and _str(a, "keyword") == "ward" and _prop(a, "cost") is _MISSING:
             self._bad("Slot")   # 0.3.36: a granted ward names its cost
         if node == "grantKeyword":
@@ -1118,6 +1274,16 @@ class ManifestOracle:
                 not _flag(rule, "hostAffected")
                 or (has is not _MISSING and int(str(has).split(".")[1]) > self._minor)):
             self._bad("Unimplemented")
+
+    def _legend_group(self, owner, v) -> bool:
+        """D104 (manifest v06.legendRuleAffected): the one form of these nodes' `affected`."""
+        lg = self._on("legendRuleAffected")
+        n = _str(owner, "static")
+        return lg is not None and n is not None and _has(_get(lg, "nodes"), n) and _kind(v) == "Object" \
+            and all(_str(v, f) == _str(lg, f) for f in ("of", "mode", "controller")) and all(
+                f in ("of", "mode", "controller") or (_has(_get(lg, "optional"), f) and (
+                    isinstance(x, bool) or (_kind(x) == "Array" and len(x) > 0 and all(isinstance(t, str) for t in x))))
+                for f, x in v.items())
 
     def _expand(self, kw) -> None:
         k = _str(kw, "keyword")
@@ -1428,6 +1594,8 @@ class ManifestOracle:
             if ok and pos == "target" and kind == "triggered" and self._graveyard_card(v, owner):
                 return
             # 0.3.42 (manifest v06.grantAffected): a grantAbility static's affected subtype selector.
+            if ok and w is None and pos == "staticAffected" and self._legend_group(owner, v):   # D104
+                return
             if ok and w is None and pos == "staticAffected" and self._grant_affected(v, owner):
                 return
             # 0.3.42 (manifest v06.playerAffected): a rule static's affected "you" for the listed nodes.
@@ -2167,6 +2335,11 @@ class ManifestOracle:
         if ens is not _MISSING and self._in_version(ens) and _has(_get(ens, "notWithLayouts"), _str(spec, "layout")) \
                 and _kind(faces) == "Array" and any(self._own_enchants(f, _str(ens, "keyword")) for f in faces):
             self._bad("Unimplemented")
+        pws = self._on("planeswalkers")                              # D107
+        if pws is not None and not _flag(pws, "dfcFace") and _kind(faces) == "Array" and any(
+                _kind(_prop(f, "types")) == "Array" and _has(f["types"], _str(pws, "type")) for f in faces
+                if _kind(f) == "Object" and _prop(f, "types") is not _MISSING):
+            self._bad("Unimplemented")
         if _kind(faces) != "Array" or len(faces) != _get(spec, "faces") or any(_kind(f) != "Object" for f in faces):
             self._bad("Structure")
             return True
@@ -2363,6 +2536,11 @@ class ManifestOracle:
                     continue
                 for e in val:
                     self._nested_sel(e, _get(_get(f, "sub"), "position")[0])
+                for e in val:     # D110: `colorless`, over spells only
+                    for m in (e if _kind(e) == "Object" else ()):
+                        at = _prop(_prop(_prop(fields, m), "sub"), "inAnyOfAt")
+                        if at is not _MISSING and not _has(at, position):
+                            self._bad("Unimplemented")
             elif t == "enumlist":
                 if _kind(val) != "Array":
                     self._bad("Structure")
@@ -2683,9 +2861,38 @@ class ManifestOracle:
                 return _str(v, "of") == "card" and _str(v, "zone") == "graveyard" and _str(v, "mode") == "target" and all(
                     f in ("of", "zone", "mode") or (f == "controller" and x in ("you", "opponent"))
                     or (f == "types" and str_list(x) and listed_in(x, "cardTypes")) for f, x in v.items())
+            def plain_keyword(k) -> bool:
+                own = _prop(self.M, "ownKeywords")
+                return _has(_get(self.M, "keywords"), k) and not (own is not _MISSING and _has(own, k)) \
+                    and ":" not in k and k not in ("ward", "protection", "landwalk")
+
             if p == "$keyword":
-                return isinstance(v, str) and _has(_get(self.M, "keywords"), v) and ":" not in v \
-                    and v not in ("ward", "protection", "landwalk")
+                return isinstance(v, str) and plain_keyword(v)
+            if p == "$keywords":
+                ks = strings()
+                return ks is not None and len(set(ks)) == len(ks) and all(plain_keyword(k) for k in ks)
+            if p == "$creatureTypes":     # D106
+                # DECLARED DEVIATION: the CR 205.3m creature-type table is inside the engine, not in the manifest, so any
+                # subtype passes here; the pinned checker (the judge of support) refuses one that is no creature type.
+                ts = strings()
+                return ts is not None and len(set(ts)) == len(ts) and all(
+                    _has(self._subtypes, self._norm_sub(t)) for t in ts)
+            if p == "$cardTypes":     # D108
+                ts = strings()
+                return ts is not None and len(set(ts)) == len(ts) and all(
+                    t not in ("Instant", "Sorcery") and (t == "Planeswalker" or _has(_get(self.M, "cardTypes"), t))
+                    for t in ts)
+            if p == "$name":
+                return isinstance(v, str) and v.strip() != ""
+            if p == "$copied":     # D104
+                return _canon(v) == '{"self":true}' or (_str(v, "of") == "permanent" and len(v) == 2
+                                                       and (_str(v, "relation") == "host"
+                                                            or _str(v, "ref") == "triggerObject"))
+            if p == "$mana":
+                return isinstance(v, str) and re.search(
+                    _get(_get(self.V, "resolutionPayment"), "pattern"), v) is not None
+            if p == "$leaves":
+                return v in ("sacrifice", "exile")
             if p == "$n":
                 return number(1)
             if p == "$nat":
@@ -2907,6 +3114,10 @@ class ManifestOracle:
         if self.as_mode and kind == "spell" and not true_list:
             self._bad("Unimplemented")
             return
+        tlm = self._on("triggerListTarget")     # one chosen target in a list (maxPerList)
+        if true_list and kind == "triggered" and tlm is not None and sum(
+                1 for x in v if self._effect_word(_str(x, "node"), x, kind) == _str(tlm, "word")) > _get(tlm, "maxPerList"):
+            self._bad("Unimplemented")
         index = 0
         shared_seen: set = set()
         after_table = False
@@ -3030,7 +3241,9 @@ class ManifestOracle:
                 continue
             wp = self._on("whenPaid")
             if is_list and len(self.bad) == before and wp is not None and node == _str(wp, "node") \
-                    and not self._when_paid(e, wp):
+                    and not self._when_paid(e, wp) and not (
+                        self._on("whenCreated") is not None
+                        and _canon(e) == _canon(_get(self._on("whenCreated"), "whole"))):
                 self._bad("Unimplemented")
                 continue
             dax = self._on("delayedAfterExile")     # D99
@@ -3181,7 +3394,27 @@ class ManifestOracle:
                 self._bad("Unimplemented")
         wp = self._on("whenPaid")
         if is_list and wp is not None:        # a payment earlier in the list
-            nodes = [_str(x, "node") if _kind(x) == "Object" else None for x in v]
+            made = self._on("whenCreated")     # D105: right after the making of one such token
+
+            def created(x) -> bool:
+                if made is None or _kind(x) != "Object" or _str(x, "node") != _str(made, "node"):
+                    return False
+                cw = _prop(x, "when")
+                return cw is not _MISSING and _prop(cw, _str(made, "when")) is not _MISSING
+
+            for k, x in enumerate(v):
+                if not created(x):
+                    continue
+                before = v[k - 1] if k else None
+                ok = before is not None and _kind(before) == "Object" and _str(before, "node") == _str(made, "after") \
+                    and _prop(before, "optional") is _MISSING
+                if ok:
+                    tc, ts = _prop(before, "count"), _prop(before, "subtypes")
+                    ok = (tc is _MISSING or _canon(tc) == _canon(_get(made, "count"))) and ts is not _MISSING \
+                        and _kind(ts) == "Array" and _str(made, "subtype") in ts
+                if not ok:
+                    self._bad("Unimplemented")
+            nodes = [_str(x, "node") if _kind(x) == "Object" and not created(x) else None for x in v]
             after = _str(wp, "after")
             if _str(wp, "node") in nodes and (after not in nodes or nodes.index(after) > nodes.index(_str(wp, "node"))):
                 self._bad("Unimplemented")

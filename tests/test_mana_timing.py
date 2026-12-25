@@ -145,7 +145,7 @@ def _build(builder, regex, text, man):
      mana_timing.build_any_color, mana_timing.ANY_COLOR_REGEX, "{T}: Add one mana of any color.", "mana_any_color"),
     (lambda m: m["v06"]["activatedTargets"].update(addMana=[]),
      mana_timing.build_any_color, mana_timing.ANY_COLOR_REGEX, "{T}: Add one mana of any color.", "mana_any_color"),
-    (lambda m: m["v06"]["effects"]["addMana"]["slots"]["amount"].update(since="0.46"),
+    (lambda m: m["v06"]["effects"]["addMana"]["slots"]["amount"].update(since="0.47"),
      mana_timing.build_symbols, mana_timing.SYMBOLS_REGEX, "{T}: Add {R}{R}.", "mana_symbols"),
     (lambda m: m["v06"]["abilityKinds"]["activated"].update(implementedEffectsMax=1),
      mana_timing.build_symbols, mana_timing.SYMBOLS_REGEX, "{T}: Add {R}{G}.", "mana_symbols"),
