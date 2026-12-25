@@ -508,6 +508,14 @@ sealed class Game(CardDatabase db, JsonElement script)
                     Send(new ManaChoiceResponse(id, p, pick));
                     break;
                 }
+            case ChooseManaMixRequest m:   // "combination": one color name per mana; all of the first color when not named
+                {
+                    asked.Add($"mix seat={p} amount={m.Amount} colors={m.Colors.Length}");
+                    var want = Answer("combination") is { } w ? Strings(w) : [.. Enumerable.Repeat(m.Colors[0].ToString(), m.Amount)];
+                    Send(new ChooseManaMixResponse(id, p, [.. want.GroupBy(c => c)
+                        .Select(g => new ManaAmount(Enum.Parse<ManaColor>(g.Key), g.Count()))]));
+                    break;
+                }
             case EntryChoiceRequest e: Send(new EntryChoiceResponse(id, p, Answer("word")?.GetString() ?? e.Options[0])); break;
             case ChooseWordRequest e: Send(new ChooseWordResponse(id, p, Answer("word")?.GetString() ?? e.Options[0])); break;
             case FreeCastRequest f:   // "free": the card to cast, none when the answer names none; the cards offered are noted

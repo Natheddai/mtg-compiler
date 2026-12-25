@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.67",
-  "dsl": "0.44",
+  "engine": "0.3.69",
+  "dsl": "0.45",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
   "colorIdentity": [
@@ -127,9 +127,7 @@
     {
       "name": "Depala, Pilot Exemplar",
       "count": 1,
-      "status": "residue",
-      "blocker": "Each Vehicle you control gets +1/+1 as long as it's a creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Duergar Hedge-Mage",
@@ -1563,6 +1561,107 @@
                 "upTo": 1
               },
               "rest": "bottomRandom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depala_pilot_exemplar",
+      "oracleId": "cc913f28-18ef-485e-8d2b-ae0115523020",
+      "name": "Depala, Pilot Exemplar",
+      "manaCost": "{1}{R}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Pilot"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "Other Dwarves you control get +1/+1.\nEach Vehicle you control gets +1/+1 as long as it's a creature.\nWhenever Depala becomes tapped, you may pay {X}. If you do, reveal the top X cards of your library, put all Dwarf and Vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "power": 1,
+          "toughness": 1,
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "subtypes": [
+              "Dwarf"
+            ],
+            "other": true
+          },
+          "duration": "indefinite"
+        },
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "mode": "each",
+            "controller": "you",
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              "Vehicle"
+            ]
+          },
+          "power": 1,
+          "toughness": 1,
+          "duration": "indefinite"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "becomesTapped",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "{X}",
+              "optional": true
+            },
+            {
+              "node": "lookTop",
+              "count": {
+                "kind": "x"
+              },
+              "reveal": true,
+              "take": {
+                "all": [
+                  {
+                    "of": "card",
+                    "subtypes": [
+                      "Dwarf"
+                    ]
+                  },
+                  {
+                    "of": "card",
+                    "subtypes": [
+                      "Vehicle"
+                    ]
+                  }
+                ]
+              },
+              "destination": "hand",
+              "rest": "bottomRandom",
+              "ifYouDid": true
             }
           ]
         }

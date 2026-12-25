@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.67",
-  "dsl": "0.44",
+  "engine": "0.3.69",
+  "dsl": "0.45",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -45,7 +45,8 @@
     "0.41",
     "0.42",
     "0.43",
-    "0.44"
+    "0.44",
+    "0.45"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -289,6 +290,13 @@
     "amountKinds": [
       "fixed"
     ],
+    "counted": {
+      "since": "0.45",
+      "node": "enterWithCounters",
+      "namedCounters": true,
+      "amountKind": "count",
+      "of": "$yourPermanents"
+    },
     "unless": {
       "conditions": [
         "controls",
@@ -766,6 +774,7 @@
       "effectSource",
       "spellSpent",
       "couldProduce",
+      "abilitySource",
       "castFree"
     ],
     "cardFields": [
@@ -791,13 +800,15 @@
       "types",
       "adventure",
       "costModifier",
-      "colors"
+      "colors",
+      "attachOnlyTo"
     ],
     "cardFieldsSince": {
       "alternativeCost": "0.40",
       "adventure": "0.13",
       "costModifier": "0.16",
-      "colors": "0.17"
+      "colors": "0.17",
+      "attachOnlyTo": "0.45"
     },
     "adventure": {
       "since": "0.13",
@@ -1476,6 +1487,17 @@
       "kind": "x",
       "symbol": "{X}",
       "symbolInCostsOf": "activated",
+      "countersCost": {
+        "cost": "removeCounters",
+        "field": "count",
+        "since": "0.45"
+      },
+      "payment": {
+        "kind": "triggered",
+        "node": "pay",
+        "field": "mana",
+        "since": "0.45"
+      },
       "owners": [
         "spell",
         "activated"
@@ -1645,7 +1667,8 @@
         "anyTypes": "0.38",
         "attachedBy": "0.38",
         "token": "0.38",
-        "state": "0.43"
+        "state": "0.43",
+        "sharesWithHost": "0.45"
       },
       "states": [
         "tapped",
@@ -1654,6 +1677,9 @@
       "stateNodes": [
         "grantAbility",
         "grantKeyword",
+        "modifyPT"
+      ],
+      "hostNodes": [
         "modifyPT"
       ]
     },
@@ -2655,6 +2681,7 @@
             "looked",
             "target",
             "spellSpent",
+            "abilitySource",
             "revealCard",
             "conditionObject",
             "enchant",
@@ -2663,6 +2690,7 @@
           "sub": null,
           "since": "0.15",
           "positionsSince": {
+            "abilitySource": "0.45",
             "anyOfMember": "0.26",
             "attachedBy": "0.26",
             "castFree": "0.44",
@@ -2697,6 +2725,7 @@
             "triggerSource",
             "looked",
             "spellSpent",
+            "abilitySource",
             "enchant",
             "castFree",
             "effectCount",
@@ -2705,6 +2734,7 @@
           "sub": null,
           "since": "0.14",
           "positionsSince": {
+            "abilitySource": "0.45",
             "anyOfMember": "0.26",
             "attachedBy": "0.26",
             "castFree": "0.44",
@@ -3079,6 +3109,7 @@
             "effectSource",
             "looked",
             "spellSpent",
+            "abilitySource",
             "anyOfMember",
             "couldProduce",
             "entryAffected",
@@ -3088,6 +3119,7 @@
           ],
           "sub": null,
           "positionsSince": {
+            "abilitySource": "0.45",
             "anyOfMember": "0.27",
             "castFree": "0.44",
             "copySource": "0.27",
@@ -3212,6 +3244,19 @@
           "sub": null,
           "since": "0.43"
         },
+        "sharesWithHost": {
+          "type": "enum",
+          "values": [
+            "color",
+            "creatureType"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "staticAffected"
+          ],
+          "sub": null,
+          "since": "0.45"
+        },
         "state": {
           "type": "enumlist",
           "values": [
@@ -3297,6 +3342,7 @@
             "anyOfMember",
             "looked",
             "spellSpent",
+            "abilitySource",
             "couldProduce",
             "revealCard",
             "entryAffected",
@@ -3306,6 +3352,7 @@
           ],
           "sub": null,
           "positionsSince": {
+            "abilitySource": "0.45",
             "anyOfMember": "0.26",
             "attachedBy": "0.26",
             "castFree": "0.44",
@@ -3412,6 +3459,7 @@
             "anyOfMember",
             "looked",
             "spellSpent",
+            "abilitySource",
             "couldProduce",
             "revealCard",
             "entryAffected",
@@ -3421,6 +3469,7 @@
           ],
           "sub": null,
           "positionsSince": {
+            "abilitySource": "0.45",
             "anyOfMember": "0.26",
             "attachedBy": "0.26",
             "castFree": "0.44",
@@ -3484,6 +3533,7 @@
         "triggerBy",
         "spellSpent",
         "couldProduce",
+        "abilitySource",
         "revealCard",
         "entryAffected",
         "copySource"
@@ -4129,7 +4179,8 @@
               "type": "int",
               "required": true,
               "min": 1,
-              "nonEmpty": false
+              "nonEmpty": false,
+              "orXSince": "0.45"
             }
           },
           "objectScope": [],
@@ -5710,6 +5761,13 @@
                 "required": true,
                 "position": "spellSpent",
                 "nonEmpty": false
+              },
+              "activate": {
+                "type": "selector",
+                "required": false,
+                "position": "abilitySource",
+                "nonEmpty": false,
+                "since": "0.45"
               }
             },
             "since": "0.27"
@@ -12194,6 +12252,22 @@
         "then": []
       },
       {
+        "id": "selfExcludes_sharesWithHost",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "sharesWithHost",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
         "id": "selfExcludes_state",
         "scope": "selector",
         "kind": "forbids",
@@ -12315,6 +12389,17 @@
       "Room",
       "Saga"
     ],
+    "attachOnlyTo": {
+      "since": "0.45",
+      "field": "attachOnlyTo",
+      "of": "permanent",
+      "lists": [
+        "subtypes",
+        "supertypes",
+        "types"
+      ],
+      "cardSubtype": "Equipment"
+    },
     "subtypesImplementedSince": {
       "Aura": "0.43"
     },
@@ -12628,9 +12713,13 @@
         "$generic": "an integer, 1 or more, or {kind: statOf, of: source, stat: power, toughness or manaValue}",
         "$graveyardCard": "{of: card, zone: graveyard, mode: target} and optionally controller (you, opponent; none: anyone\u0027s) and types",
         "$keyword": "a keyword without a parameter",
+        "$mixAmount": "an integer, 1 or more, an $x, {kind: count, of: $yourPermanents}, or {kind: total, stat: power, toughness or manaValue, of: {of: permanent} and any of controller (you, opponent), types, subtypes and attacking (true)}",
+        "$mixColors": "two to five different colours (W U B R G)",
         "$n": "an integer, 1 or more",
+        "$namedCounter": "a plain counter name (namedCounters)",
         "$nat": "an integer, 0 or more",
         "$otherColors": "a non-empty array of different colours (W U B R G)",
+        "$spendOnly": "{cast: {of: spell}} with, optionally, activate: {of: permanent} beside it; each and any of types, anyTypes, subtypes, anySubtypes (non-empty arrays of words)",
         "$x": "{kind: x} and optionally plus and times, integers, 1 or more",
         "$yourPermanents": "{of: permanent, controller: you} and any of types, subtypes ({chosen: creatureType} too)"
       },
@@ -13176,6 +13265,182 @@
             }
           ],
           "targets": "none"
+        },
+        {
+          "name": "putNamedCounters",
+          "kind": "activated",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "$namedCounter",
+              "count": "$n",
+              "target": {
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "manaMixTriggered",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": "$mixAmount",
+              "mix": "$mixColors"
+            }
+          ]
+        },
+        {
+          "name": "manaMixTriggeredKept",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": "$mixAmount",
+              "mix": "$mixColors",
+              "keep": "untilEndOfTurn"
+            }
+          ]
+        },
+        {
+          "name": "manaMixTriggeredSpendOnly",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": "$mixAmount",
+              "mix": "$mixColors",
+              "spendOnly": "$spendOnly"
+            }
+          ]
+        },
+        {
+          "name": "manaMixTriggeredSpendOnlyKept",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": "$mixAmount",
+              "mix": "$mixColors",
+              "spendOnly": "$spendOnly",
+              "keep": "untilEndOfTurn"
+            }
+          ]
+        },
+        {
+          "name": "manaMix",
+          "kind": "activated",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": "$mixAmount",
+              "mix": "$mixColors"
+            }
+          ]
+        },
+        {
+          "name": "manaMixKept",
+          "kind": "activated",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": "$mixAmount",
+              "mix": "$mixColors",
+              "keep": "untilEndOfTurn"
+            }
+          ]
+        },
+        {
+          "name": "manaMixSpendOnly",
+          "kind": "activated",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": "$mixAmount",
+              "mix": "$mixColors",
+              "spendOnly": "$spendOnly"
+            }
+          ]
+        },
+        {
+          "name": "manaMixSpendOnlyKept",
+          "kind": "activated",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": "$mixAmount",
+              "mix": "$mixColors",
+              "spendOnly": "$spendOnly",
+              "keep": "untilEndOfTurn"
+            }
+          ]
+        },
+        {
+          "name": "payXRevealTakeAll",
+          "kind": "triggered",
+          "since": "0.45",
+          "effects": [
+            {
+              "node": "pay",
+              "mana": "{X}",
+              "optional": true
+            },
+            {
+              "node": "lookTop",
+              "count": {
+                "kind": "x"
+              },
+              "reveal": true,
+              "take": {
+                "all": "$cardFilters"
+              },
+              "destination": "hand",
+              "rest": "bottomRandom",
+              "ifYouDid": true
+            }
+          ]
         }
       ]
     },

@@ -534,7 +534,7 @@ SUPPORTED += [creature(activated([{"cost": "tap"}], _CAST)), creature(activated(
                "spell": {"targets": "none", "effects": [_CAST]}},
               {"id": "w25", "oracleId": "o-w25", "name": "W25", "types": ["Sorcery"],
                "spell": {"targets": _FOR_LAND["targets"], "effects": _FOR_LAND["effects"]}},
-              {**creature(), "keywords": ["first_strike"]},
+              {**creature(), "keywords": ["first_strike"]}, {**creature(), "keywords": ["flash"]},
               {"id": "w26", "oracleId": "o-w26", "name": "W26", "types": ["Sorcery"], "manaCost": "{4}{G}",
                "keywords": ["convoke"], "spell": {"targets": "none", "effects": [
                    {"node": "draw", "count": 1, "target": YOU}]}}]
@@ -681,7 +681,7 @@ def test_removing_any_reachable_constraint_changes_a_verdict():
     cards = [(r["file"]["cards"][0], r["file"]["schemaVersion"]) for r in ROWS] \
         + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES] + [(c, "0.10") for c in E2_WITNESSES] \
         + [(c, v) for c, v, _ in LATE_WITNESSES] \
-        + [(c, "0.44") for c in E9B_WITNESSES]
+        + [(c, "0.45") for c in E9B_WITNESSES]
     base = [ORACLE.check(c, v) for c, v in cards]
     dead, unwitnessed = [], []
     for i, c in enumerate(MANIFEST["v06"]["constraints"]):
@@ -888,7 +888,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.44"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.45"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

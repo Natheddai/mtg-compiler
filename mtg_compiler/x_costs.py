@@ -89,4 +89,10 @@ def amounts_without_cost(card: dict) -> bool:
             return node.get("kind") == "x" or any(has_x(v) for v in node.values())
         return isinstance(node, list) and any(has_x(v) for v in node)
 
-    return "{X}" not in card.get("manaCost", "") and has_x([card.get("spell"), card.get("abilities")])
+    def pays_own(a: dict) -> bool:
+        """DSL 0.45: X is chosen by the counters removed, or paid as the trigger resolves (107.3f)."""
+        return any(c.get("cost") == "removeCounters" and has_x(c.get("count")) for c in a.get("costs", [])) or any(
+            e.get("node") == "pay" and "{X}" in e.get("mana", "") for e in a.get("effects", []))
+
+    rest = [a for a in card.get("abilities", []) if not pays_own(a)]
+    return "{X}" not in card.get("manaCost", "") and has_x([card.get("spell"), rest])

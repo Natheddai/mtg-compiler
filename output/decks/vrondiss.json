@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.67",
-  "dsl": "0.44",
+  "engine": "0.3.69",
+  "dsl": "0.45",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -90,9 +90,7 @@
     {
       "name": "Crucible of the Spirit Dragon",
       "count": 1,
-      "status": "residue",
-      "blocker": "{1}, {T}: Put a storage counter on this land.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Cultivate",
@@ -214,9 +212,7 @@
     {
       "name": "Klauth, Unrivaled Ancient",
       "count": 1,
-      "status": "residue",
-      "blocker": "Whenever ~ attacks, add X mana in any combination of colors, where X is the total power of attacking creatures.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Klauth's Will",
@@ -1064,6 +1060,106 @@
                   ]
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crucible_of_the_spirit_dragon",
+      "oracleId": "ecfbebc9-7fc7-474e-8c59-8ede800e082e",
+      "name": "Crucible of the Spirit Dragon",
+      "types": [
+        "Land"
+      ],
+      "text": "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{T}, Remove X storage counters from this land: Add X mana in any combination of colors. Spend this mana only to cast Dragon spells or activate abilities of Dragons.",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "color": "C",
+              "amount": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{1}"
+            },
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "storage",
+              "count": 1,
+              "target": {
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            },
+            {
+              "cost": "removeCounters",
+              "kind": "storage",
+              "count": {
+                "kind": "x"
+              }
+            }
+          ],
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": {
+                "kind": "x"
+              },
+              "mix": [
+                "W",
+                "U",
+                "B",
+                "R",
+                "G"
+              ],
+              "spendOnly": {
+                "cast": {
+                  "of": "spell",
+                  "subtypes": [
+                    "Dragon"
+                  ]
+                },
+                "activate": {
+                  "of": "permanent",
+                  "subtypes": [
+                    "Dragon"
+                  ]
+                }
+              }
             }
           ]
         }
@@ -2363,6 +2459,76 @@
               "target": {
                 "self": true
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "klauth_unrivaled_ancient",
+      "oracleId": "8cefa5d6-5151-4e75-8b72-f210a4c751ea",
+      "name": "Klauth, Unrivaled Ancient",
+      "manaCost": "{5}{R}{G}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon"
+      ],
+      "colorIdentity": [
+        "G",
+        "R"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Flying, haste\nWhenever Klauth attacks, add X mana in any combination of colors, where X is the total power of attacking creatures. Spend this mana only to cast spells. Until end of turn, you don't lose this mana as steps and phases end.",
+      "keywords": [
+        "flying",
+        "haste"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "attacks",
+            "source": {
+              "self": true
+            }
+          },
+          "effects": [
+            {
+              "node": "addMana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "amount": {
+                "kind": "total",
+                "stat": "power",
+                "of": {
+                  "of": "permanent",
+                  "types": [
+                    "Creature"
+                  ],
+                  "attacking": true
+                }
+              },
+              "mix": [
+                "W",
+                "U",
+                "B",
+                "R",
+                "G"
+              ],
+              "spendOnly": {
+                "cast": {
+                  "of": "spell"
+                }
+              },
+              "keep": "untilEndOfTurn"
             }
           ]
         }

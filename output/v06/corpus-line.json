@@ -1,10 +1,10 @@
 {
   "byStatus": {
-    "checker-fail": 8,
+    "checker-fail": 7,
     "checker-unsupported": 0,
     "compiler-unsupported": 218,
-    "fully-supported": 4443,
-    "residue": 27833
+    "fully-supported": 4451,
+    "residue": 27826
   },
   "checkerRejections": [
     {
@@ -33,50 +33,46 @@
     },
     {
       "cards": 1,
-      "reason": "live: entry #2 (grantAbility) does not apply to its affected helper"
-    },
-    {
-      "cards": 1,
       "reason": "watcher trigger (EntersBattlefield) never placed on the stack (probe grizzly)"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "2dfab422ee2c13b5dfce7eb1a32e042e1a55781cd0448754f4385cb1487e5785"
+      "sha256": "11de9329586e95bd128adb3e943ab91e3a2ce0338ab0ba46ba55b7e87624b23b"
     },
-    "dsl": "0.44",
-    "engineVersion": "0.3.67",
+    "dsl": "0.45",
+    "engineVersion": "0.3.69",
     "manifest": {
-      "file": "capabilities-0.3.67.json",
-      "sha256": "c874db73dad074925c3c8d706f832c77f6a5a8ac6c9536eb73f438a1329abcc2"
+      "file": "capabilities-0.3.69.json",
+      "sha256": "3268fa0c6ab97dfcc409065bd50bd7dae03c52aabcdeeaefefa4c4389847ae0e"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.44.json",
-      "sha256": "cf51c11ee419e487a7521c4cfba392eb32624f2e6d526f7096b5a06d24515798"
+      "file": "schema/card-dsl.v0.45.json",
+      "sha256": "5b2069c2cee29cd28352b9d0a37a24bec61156400e019a0219374fc7f7f0bc8e"
     }
   },
   "line": {
     "all": [
-      4443,
+      4451,
       32502
     ],
     "own": [
-      250,
+      255,
       280
     ],
     "precon": [
-      165,
+      167,
       652
     ]
   },
   "topResidue": [
     {
-      "cards": 400,
+      "cards": 399,
       "phrase": "activate only as a sorcery"
     },
     {

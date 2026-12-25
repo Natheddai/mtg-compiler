@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 30,
+  "cardsNotFullySupported": 25,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -35,44 +35,6 @@
         "static": "ruleChange"
       },
       "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
-    },
-    {
-      "cardsBlocked": [
-        "Barbarian Class",
-        "Chaos Dragon",
-        "Depala, Pilot Exemplar",
-        "Glóin, Dwarf Emissary",
-        "Helm of the Host",
-        "Taurean Mauler"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-events",
-      "proposedNodeShape": {
-        "trigger": {
-          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
-          "source": "<selector>"
-        }
-      },
-      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Crucible of the Spirit Dragon",
-        "Klauth, Unrivaled Ancient",
-        "Summon: Yojimbo",
-        "Underdark Rift",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "variable-amounts",
-      "proposedNodeShape": {
-        "amount": {
-          "kind": "count",
-          "of": "<selector>"
-        }
-      },
-      "title": "X and counted amounts"
     },
     {
       "cardsBlocked": [
@@ -119,23 +81,20 @@
     {
       "cardsBlocked": [
         "Barbarian Class",
-        "Cadric, Soul Kindler",
-        "Dáin Ironfoot",
+        "Chaos Dragon",
+        "Glóin, Dwarf Emissary",
         "Helm of the Host",
-        "Klauth, Unrivaled Ancient"
+        "Taurean Mauler"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-grant",
+      "id": "trigger-events",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword"
-          }
-        ],
-        "kind": "triggered"
+        "trigger": {
+          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
+          "source": "<selector>"
+        }
       },
-      "title": "temporary keyword or pump granted by a trigger"
+      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
     },
     {
       "cardsBlocked": [
@@ -151,22 +110,6 @@
         "static": "attackTax|mustAttack|mustBlock"
       },
       "title": "attack taxes, must-attack, blocking restrictions"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Druid of Purification",
-        "The Eternal Wanderer",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "choose-on-entry",
-      "proposedNodeShape": {
-        "asEnters": {
-          "choose": "creatureType|color|mode"
-        }
-      },
-      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
     },
     {
       "cardsBlocked": [
@@ -206,43 +149,6 @@
     },
     {
       "cardsBlocked": [
-        "Cadric, Soul Kindler",
-        "Depala, Pilot Exemplar",
-        "Dwarven Vigilantes",
-        "Taurean Mauler"
-      ],
-      "cardsUnblocked": [],
-      "id": "may-and-if-you-do",
-      "proposedNodeShape": {
-        "effect": {
-          "optional": true,
-          "then": []
-        }
-      },
-      "title": "optional effects ('you may', 'if you do') and optional costs"
-    },
-    {
-      "cardsBlocked": [
-        "Cathedral of Serra",
-        "Depala, Pilot Exemplar",
-        "Mountain Stronghold",
-        "Rhythm of the Wild"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-subtype-or-filter",
-      "proposedNodeShape": {
-        "affected": {
-          "mode": "each",
-          "subtypes": [
-            "Dwarf"
-          ]
-        },
-        "static": "modifyPT|grantKeyword"
-      },
-      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
-    },
-    {
-      "cardsBlocked": [
         "Banishing Slash",
         "Cadric, Soul Kindler",
         "The Eternal Wanderer",
@@ -262,16 +168,38 @@
     },
     {
       "cardsBlocked": [
-        "Crucible of the Spirit Dragon",
-        "Glóin, Dwarf Emissary",
-        "Underdark Rift"
+        "Barbarian Class",
+        "Cadric, Soul Kindler",
+        "Dáin Ironfoot",
+        "Helm of the Host"
       ],
       "cardsUnblocked": [],
-      "id": "activated-cost-kinds",
+      "id": "trigger-grant",
       "proposedNodeShape": {
-        "cost": "exert|exile|sacrificeOther|removeCounters"
+        "effects": [
+          {
+            "duration": "untilEndOfTurn",
+            "node": "grantKeyword"
+          }
+        ],
+        "kind": "triggered"
       },
-      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
+      "title": "temporary keyword or pump granted by a trigger"
+    },
+    {
+      "cardsBlocked": [
+        "Druid of Purification",
+        "The Eternal Wanderer",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "choose-on-entry",
+      "proposedNodeShape": {
+        "asEnters": {
+          "choose": "creatureType|color|mode"
+        }
+      },
+      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
     },
     {
       "cardsBlocked": [
@@ -290,6 +218,41 @@
     {
       "cardsBlocked": [
         "Cadric, Soul Kindler",
+        "Dwarven Vigilantes",
+        "Taurean Mauler"
+      ],
+      "cardsUnblocked": [],
+      "id": "may-and-if-you-do",
+      "proposedNodeShape": {
+        "effect": {
+          "optional": true,
+          "then": []
+        }
+      },
+      "title": "optional effects ('you may', 'if you do') and optional costs"
+    },
+    {
+      "cardsBlocked": [
+        "Cathedral of Serra",
+        "Mountain Stronghold",
+        "Rhythm of the Wild"
+      ],
+      "cardsUnblocked": [],
+      "id": "static-subtype-or-filter",
+      "proposedNodeShape": {
+        "affected": {
+          "mode": "each",
+          "subtypes": [
+            "Dwarf"
+          ]
+        },
+        "static": "modifyPT|grantKeyword"
+      },
+      "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
+    },
+    {
+      "cardsBlocked": [
+        "Cadric, Soul Kindler",
         "Dáin Ironfoot",
         "Helm of the Host"
       ],
@@ -301,6 +264,22 @@
         "node": "createToken"
       },
       "title": "tokens with granted text, copies of permanents, or other types"
+    },
+    {
+      "cardsBlocked": [
+        "Summon: Yojimbo",
+        "Underdark Rift",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "variable-amounts",
+      "proposedNodeShape": {
+        "amount": {
+          "kind": "count",
+          "of": "<selector>"
+        }
+      },
+      "title": "X and counted amounts"
     },
     {
       "cardsBlocked": [
@@ -322,66 +301,15 @@
     },
     {
       "cardsBlocked": [
-        "Crucible of the Spirit Dragon",
-        "Sensei Golden-Tail"
+        "Glóin, Dwarf Emissary",
+        "Underdark Rift"
       ],
       "cardsUnblocked": [],
-      "id": "counters-targets",
+      "id": "activated-cost-kinds",
       "proposedNodeShape": {
-        "node": "addCounters",
-        "target": {
-          "controller": "you",
-          "mode": "each|target"
-        }
+        "cost": "exert|exile|sacrificeOther|removeCounters"
       },
-      "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
-    },
-    {
-      "cardsBlocked": [
-        "Banner of Kinship",
-        "Leonardo, Sewer Samurai"
-      ],
-      "cardsUnblocked": [],
-      "id": "entry-other",
-      "proposedNodeShape": {
-        "replaces": {
-          "affected": "<selector>",
-          "event": "entersBattlefield"
-        },
-        "unless": {
-          "condition": "reveal|opponents"
-        }
-      },
-      "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
-    },
-    {
-      "cardsBlocked": [
-        "Depala, Pilot Exemplar",
-        "Mystic Forge"
-      ],
-      "cardsUnblocked": [],
-      "id": "library-top",
-      "proposedNodeShape": {
-        "count": 4,
-        "node": "lookAtTop",
-        "rest": "bottomRandom",
-        "take": "<selector>"
-      },
-      "title": "look at, reveal, exile or play cards from the top of a library"
-    },
-    {
-      "cardsBlocked": [
-        "Crucible of the Spirit Dragon",
-        "Klauth, Unrivaled Ancient"
-      ],
-      "cardsUnblocked": [],
-      "id": "mana-restricted",
-      "proposedNodeShape": {
-        "node": "addMana",
-        "persists": true,
-        "restriction": "<selector>"
-      },
-      "title": "mana with spend restrictions, riders, retention or foreign color sources"
+      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
     },
     {
       "cardsBlocked": [
@@ -531,6 +459,21 @@
     },
     {
       "cardsBlocked": [
+        "Sensei Golden-Tail"
+      ],
+      "cardsUnblocked": [],
+      "id": "counters-targets",
+      "proposedNodeShape": {
+        "node": "addCounters",
+        "target": {
+          "controller": "you",
+          "mode": "each|target"
+        }
+      },
+      "title": "addCounters on a filtered or group target, or another counter kind, outside triggers"
+    },
+    {
+      "cardsBlocked": [
         "Banishing Slash"
       ],
       "cardsUnblocked": [],
@@ -559,16 +502,20 @@
     },
     {
       "cardsBlocked": [
-        "Konda's Banner"
+        "Leonardo, Sewer Samurai"
       ],
       "cardsUnblocked": [],
-      "id": "equip-restricted",
+      "id": "entry-other",
       "proposedNodeShape": {
-        "keyword": "equip",
-        "kind": "keyword",
-        "restriction": "<selector>"
+        "replaces": {
+          "affected": "<selector>",
+          "event": "entersBattlefield"
+        },
+        "unless": {
+          "condition": "reveal|opponents"
+        }
       },
-      "title": "equip with a restriction (equip legendary creature, Human, commander)"
+      "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
     },
     {
       "cardsBlocked": [
@@ -586,19 +533,17 @@
     },
     {
       "cardsBlocked": [
-        "Klauth, Unrivaled Ancient"
+        "Mystic Forge"
       ],
       "cardsUnblocked": [],
-      "id": "mana-trigger",
+      "id": "library-top",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "addMana"
-          }
-        ],
-        "kind": "triggered"
+        "count": 4,
+        "node": "lookAtTop",
+        "rest": "bottomRandom",
+        "take": "<selector>"
       },
-      "title": "adding mana from a trigger"
+      "title": "look at, reveal, exile or play cards from the top of a library"
     },
     {
       "cardsBlocked": [
@@ -676,40 +621,6 @@
     },
     {
       "cardsBlocked": [
-        "Konda's Banner"
-      ],
-      "cardsUnblocked": [],
-      "id": "shares-type-or-color",
-      "proposedNodeShape": {
-        "affected": {
-          "mode": "each",
-          "of": "permanent",
-          "sharesWith": {
-            "relation": "host",
-            "what": "color|creatureType"
-          }
-        }
-      },
-      "title": "a filter relative to another object (shares a color or a creature type with equipped creature / with it)"
-    },
-    {
-      "cardsBlocked": [
-        "Depala, Pilot Exemplar"
-      ],
-      "cardsUnblocked": [],
-      "id": "static-conditional",
-      "proposedNodeShape": {
-        "affected": {
-          "self": true
-        },
-        "duration": "asLongAs",
-        "static": "grantKeyword",
-        "while": "<condition>"
-      },
-      "title": "conditional or self-affecting statics (while, during your turn, self, legendary host)"
-    },
-    {
-      "cardsBlocked": [
         "Dáin Ironfoot"
       ],
       "cardsUnblocked": [],
@@ -762,7 +673,7 @@
       "title": "watcher filters: self-or-others, subtype unions, enchanted/equipped, keyword or power filter, attacks alone"
     }
   ],
-  "engineVersion": "0.3.67",
+  "engineVersion": "0.3.69",
   "groups": [
     {
       "capabilities": [
@@ -904,28 +815,6 @@
     },
     {
       "capabilities": [
-        "shares-type-or-color"
-      ],
-      "cards": [
-        "Konda's Banner"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures that share a color with equipped creature get +N/+N."
-    },
-    {
-      "capabilities": [
-        "shares-type-or-color"
-      ],
-      "cards": [
-        "Konda's Banner"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "creatures that share a creature type with equipped creature get +N/+N."
-    },
-    {
-      "capabilities": [
         "destroy-nonCreature"
       ],
       "cards": [
@@ -968,18 +857,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "each player sacrifices all creatures they control not chosen this way."
-    },
-    {
-      "capabilities": [
-        "static-conditional",
-        "static-subtype-or-filter"
-      ],
-      "cards": [
-        "Depala, Pilot Exemplar"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "each vehicle you control gets +N/+N as long as it's a creature."
     },
     {
       "capabilities": [
@@ -1041,18 +918,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "if you do, create a token that's a copy of it."
-    },
-    {
-      "capabilities": [
-        "library-top",
-        "may-and-if-you-do"
-      ],
-      "cards": [
-        "Depala, Pilot Exemplar"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you do, reveal the top x cards of your library, put all dwarf and vehicle cards from among them into your hand, then put the rest on the bottom of your library in a random order."
     },
     {
       "capabilities": [
@@ -1221,28 +1086,6 @@
     },
     {
       "capabilities": [
-        "mana-restricted"
-      ],
-      "cards": [
-        "Crucible of the Spirit Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "spend this mana only to cast dragon spells or activate abilities of dragons."
-    },
-    {
-      "capabilities": [
-        "mana-restricted"
-      ],
-      "cards": [
-        "Klauth, Unrivaled Ancient"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "spend this mana only to cast spells."
-    },
-    {
-      "capabilities": [
         "effect-type-change",
         "previous-target-ref"
       ],
@@ -1322,18 +1165,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "this ability triggers only once each turn."
-    },
-    {
-      "capabilities": [
-        "mana-restricted",
-        "trigger-grant"
-      ],
-      "cards": [
-        "Klauth, Unrivaled Ancient"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "until end of turn, you don't lose this mana as steps and phases end."
     },
     {
       "capabilities": [
@@ -1459,30 +1290,6 @@
     },
     {
       "capabilities": [
-        "mana-trigger",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Klauth, Unrivaled Ancient"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ attacks, add x mana in any combination of colors, where x is the total power of attacking creatures."
-    },
-    {
-      "capabilities": [
-        "may-and-if-you-do",
-        "trigger-events"
-      ],
-      "cards": [
-        "Depala, Pilot Exemplar"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever ~ becomes tapped, you may pay {M}."
-    },
-    {
-      "capabilities": [
         "granted-abilities",
         "static-subtype-or-filter"
       ],
@@ -1567,17 +1374,6 @@
         "counters-targets"
       ],
       "cards": [
-        "Crucible of the Spirit Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}: put a storage counter on ~."
-    },
-    {
-      "capabilities": [
-        "counters-targets"
-      ],
-      "cards": [
         "Sensei Golden-Tail"
       ],
       "class": "engine-gap",
@@ -1622,18 +1418,6 @@
     {
       "capabilities": [
         "activated-cost-kinds",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Crucible of the Spirit Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}, remove x storage counters from ~: add x mana in any combination of colors."
-    },
-    {
-      "capabilities": [
-        "activated-cost-kinds",
         "activated-other-effects"
       ],
       "cards": [
@@ -1653,30 +1437,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "~ attacks each combat if able."
-    },
-    {
-      "capabilities": [
-        "equip-restricted"
-      ],
-      "cards": [
-        "Konda's Banner"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "~ can be attached only to a legendary creature."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "entry-other",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Banner of Kinship"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "~ enters with a fellowship counter on it for each creature you control of the chosen type."
     },
     {
       "capabilities": [

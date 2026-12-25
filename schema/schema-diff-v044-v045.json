@@ -1,0 +1,26 @@
+{
+  "oldVersion": "0.44",
+  "newVersion": "0.45",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/replacementAbility/properties/instead/properties/kind/enum: wrapped as anyOf/0 (keeps every value)",
+    "enum #/$defs/effectV06/properties/mix/items/enum: \u002BB",
+    "enum #/$defs/effectV06/properties/mix/items/enum: \u002BG",
+    "enum #/$defs/effectV06/properties/mix/items/enum: \u002BR",
+    "enum #/$defs/effectV06/properties/mix/items/enum: \u002BU",
+    "enum #/$defs/effectV06/properties/mix/items/enum: \u002BW",
+    "enum #/$defs/selector/properties/sharesWithHost/enum: \u002Bcolor",
+    "enum #/$defs/selector/properties/sharesWithHost/enum: \u002BcreatureType",
+    "required(new) #/$defs/effectV06/properties/take/anyOf/2: \u002Ball",
+    "property #/$defs/card: \u002BattachOnlyTo",
+    "property #/$defs/costV06/properties/count: \u002Bkind",
+    "property #/$defs/effectV06: \u002Bmix",
+    "property #/$defs/effectV06/properties/spendOnly: \u002Bactivate",
+    "property #/$defs/effectV06/properties/take: \u002Ball",
+    "property #/$defs/selector: \u002BsharesWithHost"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}
