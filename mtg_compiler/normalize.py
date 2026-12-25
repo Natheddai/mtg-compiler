@@ -62,6 +62,10 @@ def substitute_tilde(text: str, name: str, legendary: bool = False) -> str:
     if short:
         rx = re.compile(rf"(?<![\w\"]){re.escape(short)}(?!\w)(?! [A-Z])")
         out = rx.sub(lambda m: m.group(0) if out.count('"', 0, m.start()) % 2 else "~", out)
+    elif legendary and len(name.split()) == 2:
+        # "Whenever Dáin attacks" on Dáin Ironfoot: the first name alone, only where a self event follows it
+        first = re.escape(name.split()[0])
+        out = re.sub(rf"(?m)^((?:When|Whenever) ){first}(?= {_SELF_EVENT}\b)", r"\1~", out)
     return _SELF_TRIGGER.sub(r"\1~", out)
 
 

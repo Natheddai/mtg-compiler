@@ -194,10 +194,9 @@ def _attack_tax(m: re.Match, man: dict, dsl: str) -> dict | Refused:
     per_field = _v(man)["abilityKinds"]["static"]["fields"].get("per")
     if per_field is None or not dsl_at_least(dsl, str(per_field.get("since", "99"))):
         return Refused("attack_cost", "the pinned manifest's attackCost has no `per` at this stamp")
-    if m.string.find("planeswalkers") >= 0 and "Planeswalker" in man.get("cardTypes", []):
-        return Refused("attack_cost", "the pinned manifest's attackCost defender has no planeswalkers")
     duration = batch4._rule_duration(man)
-    fields = {"cost": "{1}", "defender": "you"}
+    defender = batch4.attack_defender("planeswalkers" in m.string, man, dsl)
+    fields = {"cost": "{1}", "defender": defender}
     if duration is None or not batch4._static_ok(man, "attackCost", dsl, fields):
         return Refused("attack_cost", "the pinned manifest has no attackCost static at this stamp")
     per = {"of": "permanent", "controller": "you", "types": [m.group("what")[:-1].capitalize()]}

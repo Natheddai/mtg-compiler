@@ -38,6 +38,8 @@ BATCH7_SINCE = "0.35"
 BATCH7_LINES: dict[str, list[str]] = {"shroud": ["shroud"]}
 CONVOKE_SINCE = "0.43"   # manifest keywords: read off a spell's cost when it is paid (702.51, 702.126)
 CONVOKE_LINES: dict[str, list[str]] = {"convoke": ["convoke"], "improvise": ["improvise"]}
+CHANGELING_SINCE = "0.46"   # manifest ownKeywords: every creature type, printed on the card (702.73a)
+CHANGELING_LINES: dict[str, list[str]] = {"changeling": ["changeling"]}
 BATCH11_SINCE = "0.38"
 BATCH11_LINES: dict[str, list[str]] = {"storied": ["storied"]}
 SELF_RESTRICTIONS: dict[str, list[str]] = {
@@ -116,6 +118,8 @@ def extract_keywords(
         lines = {**lines, **BATCH11_LINES}
     if dsl and dsl_at_least(dsl, CONVOKE_SINCE):
         lines = {**lines, **CONVOKE_LINES}
+    if dsl and dsl_at_least(dsl, CHANGELING_SINCE):
+        lines = {**lines, **CHANGELING_LINES}
     keywords: list[str] = []
     ward_abilities: list[dict] = []
     remaining: list[str] = []

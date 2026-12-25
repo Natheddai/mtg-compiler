@@ -242,6 +242,16 @@ sealed class Game(CardDatabase db, JsonElement script)
                     Settle();
                     break;
                 }
+            case "mustAttack":   // ["mustAttack", seat, [cards]]: no attack is refused; attacking with exactly these is accepted
+                {
+                    var req = Until<DeclareAttackersRequest>(s[1].GetInt32());
+                    var other = req.PlayerIndex == 0 ? 1 : 0;
+                    Expect(!engine.SubmitDecision(new DeclareAttackersResponse(req.RequestId, req.PlayerIndex, [])).Ok, "no attack is accepted");
+                    Send(new DeclareAttackersResponse(req.RequestId, req.PlayerIndex,
+                        [.. Ids(s[2], req.PlayerIndex).Select(o => new AttackAssignment(o, other))]));
+                    Settle();
+                    break;
+                }
             case "answer":   // each key is one answer, used in the order the questions come
                 foreach (var f in s[1].EnumerateObject())
                     answers.Enqueue(JsonSerializer.SerializeToElement(new Dictionary<string, JsonElement> { [f.Name] = f.Value.Clone() }));
