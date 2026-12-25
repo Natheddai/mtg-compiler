@@ -10,21 +10,21 @@ Replaced each slice, not appended. Finished items move to `reports/` (this repo'
 - Full text of older heads: archive block "2026-12-17, from 25ce404 — Version and head".
 
 ## Current ruling <!-- budget 900 -->
-C14a: `rulings/compiler/COMPILER-2026-12-25-sixteen-cards.md` + `CHECKLIST.md` in `mtg-reviewer`; report `reports/2026-12-25-c14a.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
+C14 (`rulings/compiler/COMPILER-2026-12-25-sixteen-cards.md` + `CHECKLIST.md` in `mtg-reviewer`) is built whole: reports `reports/2026-12-25-c14a.md` and `-c14b.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
 
-Corpus (compiler + engine checker): **all Commander-legal 4478/32502, precon 169/652, own 263/280**.
-Decks (basics excluded): **Dain 76/79, Frodo 74/76, Slow Samurai 67/73, Vrondiss 71/77**.
+Corpus (compiler + engine checker): **all Commander-legal 4488/32502, precon 174/652, own 271/280**.
+Decks (basics excluded): **Dain 76/79, Frodo 75/76, Slow Samurai 70/73, Vrondiss 75/77**.
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C14a, branch `claude/project-thread-36pu5p`, PR open for review. New: `mtg_compiler/token_copy.py` (P188-P190), `attack_goad.py` (P191-P195), `creature_grants.py` (P196-P199); card-play step `mustAttack`. `Changeling` is read. Attack taxes say `youOrPlaneswalkers` where the text does. CI limits are 35 min (`corpus-line`) and 40 min (`test`); both jobs grow with every slice. A new shorthand word can change what an older reader picks for the same selector: compare `card-status.tsv` after the re-pin alone.
+C14b, branch `claude/project-thread-g5ya2n`, PR open for review. New: `mtg_compiler/planeswalkers.py` (P200-P204), `chosen_destroy.py` (P205-P206), `library_top.py` (P207-P211), `class_levels.py` (P212-P215). `render_check.py` checks a Class section by section under its level bars. Card-play steps added for loyalty, class level, the top card, ignored dice and attacks on a planeswalker. CI limits are 35 min (`corpus-line`) and 40 min (`test`); both jobs grow with every slice.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Steel Wrecking Ball fails; Sachi passes at 0.3.69; Seshiro the Anointed and Old Gnawbone pass at 0.3.65; no card is checker-unsupported (`corpus-line.md`).
 - **O-2 — Parked drafts D01a-D05** (X, kicker, protection, fight, tap): stay isolated under C7 until the manifest declares the exact capability. No manifest declares variable amounts, so D01a/D01b stay parked specifically.
 - **O-4 — Untested:** `fetch_oracle.py` on Windows/macOS (stdlib only, Python 3.10+).
 - **O-5 — Faces and modes.** Adventure and transforming double-faced cards (`dfc`) are compiled; modal DFCs, `prepare` (Lorehold Archivist, batch 5) and other layouts stay refused by layout name.
-- **O-18 — Left over:** group pump and keyword spells are read (spell groups, 0.3.49); read: the C11 "Choose one" shapes only; not read: other modal spells (Go Forth, Professor's Warning), hybrid/Phyrexian costs (Mutagenic Growth, Double Cleave), Kindred, an Artifact Creature token, 205.1a "becomes a [type]". Engine leftovers not worked around: Forge Anew (O-54), Flawless Maneuver (E7a), Barbarian Class (E8). A token in an activated ability is read but the manifest has no such effect (The Lonely Mountain: compiler-unsupported, Slot). Earlier O-18 text: archive block "2026-12-19, batch 6 trim".
+- **O-18 — Left over:** group pump and keyword spells are read (spell groups, 0.3.49); read: the C11 "Choose one" shapes only; not read: other modal spells (Go Forth, Professor's Warning), hybrid/Phyrexian costs (Mutagenic Growth, Double Cleave), Kindred, an Artifact Creature token, 205.1a "becomes a [type]". Engine leftovers not worked around: Forge Anew (O-54), Flawless Maneuver (E7a). A token in an activated ability is read but the manifest has no such effect (The Lonely Mountain: compiler-unsupported, Slot). Earlier O-18 text: archive block "2026-12-19, batch 6 trim".
 - **O-19 — Not done:** `named` filters (card name not passed to the builder), shuffle `none`. Watcher `stats` are read from 0.26 (`watcherSource.fieldsSince`). Still unread: dies/leaves watchers beyond P074's heads.
 - **O-20 — Cost modifiers, not done:** "that target ..." on spells, "from your graveyard", "the first ... each turn" (unread); the "can't reduce ... to less than" floor, conditions, coloured reductions (refused by name); a second "This ability costs" sentence on one host (Plate Armor).
 - **O-22 — Computed amounts, not done:** pump `+X/+0` amounts, `statOf` of `triggerObject` (read only in P095's reflexive damage), X in a mana cost outside C11's listed shapes, "this way", "its controller gains" ("that much damage" is read in P074 as `eventAmount`). Die results are read only in the listed 0.42 shapes (C10); any other stays refused (`dice_result`).
@@ -40,5 +40,4 @@ C14a, branch `claude/project-thread-36pu5p`, PR open for review. New: `mtg_compi
 - **O-35 — Checker asks (C12):** the checker fails six non-deck cards with flashback: it casts the spell again with no legal target (Ancient Grudge, Bash to Bits, Ray of Revelation), with too little mana (Fervent Denial), taps a summoning-sick creature for an ability (Omnispell Adept), or offers Orc Sureshot's trigger no opposing creature (603.3d).
 
 ## Next <!-- budget 1500 -->
-1. Reviewer: C14a PR.
-2. C14b: the second eight cards of the same ruling.
+1. Reviewer: C14b PR, then relay the decks and card status for play 0.8.0.
