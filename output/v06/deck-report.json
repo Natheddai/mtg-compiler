@@ -363,16 +363,28 @@
       "strippedCostText": []
     },
     "Banishing Slash": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.46",
+        "engine": "0.3.76",
+        "results": [
+          {
+            "card": "banishing_slash",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          },
+          {
+            "card": "banishing_slash::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Banishing Slash",
-      "residue": [
-        "Destroy up to one target artifact, enchantment, or tapped creature.",
-        "Then if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Banner of Kinship": {
@@ -396,18 +408,23 @@
       "strippedCostText": []
     },
     "Barbarian Class": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.46",
+        "engine": "0.3.76",
+        "results": [
+          {
+            "card": "barbarian_class",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Barbarian Class",
-      "residue": [
-        "If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.",
-        "{1}{R}: Level 2.",
-        "Whenever you roll one or more dice, target creature you control gets +2/+0 and gains menace until end of turn.",
-        "{2}{R}: Level 3."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Basilisk Collar": {
@@ -1463,16 +1480,23 @@
       "strippedCostText": []
     },
     "Druid of Purification": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.46",
+        "engine": "0.3.76",
+        "results": [
+          {
+            "card": "druid_of_purification",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Druid of Purification",
-      "residue": [
-        "When this creature enters, starting with you, each player may choose an artifact or enchantment you don't control.",
-        "Destroy each permanent chosen this way."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Duergar Hedge-Mage": {
@@ -3415,16 +3439,23 @@
       "strippedCostText": []
     },
     "Mosswort Bridge": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.46",
+        "engine": "0.3.76",
+        "results": [
+          {
+            "card": "mosswort_bridge",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; entry replacements ok (1 applied on entry); mana: {G}"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Mosswort Bridge",
-      "residue": [
-        "Hideaway 4.",
-        "{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Mothrider Samurai": {
@@ -3460,17 +3491,23 @@
       "strippedCostText": []
     },
     "Mystic Forge": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.46",
+        "engine": "0.3.76",
+        "results": [
+          {
+            "card": "mystic_forge",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, activate); state valid; 0 exiled cards played, 2 left"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Mystic Forge",
-      "residue": [
-        "You may look at the top card of your library any time.",
-        "You may cast artifact spells and colorless spells from the top of your library.",
-        "{T}, Pay 1 life: Exile the top card of your library."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Nagao, Bound by Honor": {
@@ -4875,20 +4912,28 @@
       "strippedCostText": []
     },
     "The Eternal Wanderer": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.46",
+        "engine": "0.3.76",
+        "results": [
+          {
+            "card": "the_eternal_wanderer",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, 3 loyalty abilities); state valid; entry replacements ok (1 applied on entry)"
+          },
+          {
+            "card": "the_eternal_wanderer::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "The Eternal Wanderer",
-      "residue": [
-        "No more than one creature can attack ~ each combat.",
-        "+1: Exile up to one target artifact or creature.",
-        "Return that card to the battlefield under its owner's control at the beginning of that player's next end step.",
-        "0: Create a 2/2 white Samurai creature token with double strike.",
-        "−4: For each player, choose a creature that player controls.",
-        "Each player sacrifices all creatures they control not chosen this way."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "The Hunter Maze": {
@@ -4964,20 +5009,28 @@
       "strippedCostText": []
     },
     "The Wandering Emperor": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.46",
+        "engine": "0.3.76",
+        "results": [
+          {
+            "card": "the_wandering_emperor",
+            "outcome": "pass",
+            "reason": "smoke scenario completed (cast, 3 loyalty abilities); state valid; entry replacements ok (1 applied on entry)"
+          },
+          {
+            "card": "the_wandering_emperor::token::0",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "The Wandering Emperor",
-      "residue": [
-        "As long as ~ entered this turn, you may activate her loyalty abilities any time you could cast an instant.",
-        "+1: Put a +1/+1 counter on up to one target creature.",
-        "It gains first strike until end of turn.",
-        "−1: Create a 2/2 white Samurai creature token with vigilance.",
-        "−2: Exile target tapped creature.",
-        "You gain 2 life."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "The Wandering Rescuer": {
@@ -5295,17 +5348,23 @@
       "strippedCostText": []
     },
     "Underdark Rift": {
-      "checkerReport": null,
-      "checkerVerdict": null,
+      "checkerReport": {
+        "dsl": "0.46",
+        "engine": "0.3.76",
+        "results": [
+          {
+            "card": "underdark_rift",
+            "outcome": "pass",
+            "reason": "smoke scenario completed; state valid; mana: {C}"
+          }
+        ]
+      },
+      "checkerVerdict": "pass",
       "compilerReason": null,
-      "compilerVerdict": null,
-      "fullySupported": false,
+      "compilerVerdict": "supported",
+      "fullySupported": true,
       "name": "Underdark Rift",
-      "residue": [
-        "{5}, {T}, Exile this land: Roll a d10.",
-        "Put target artifact, creature, or planeswalker into its owner's library just beneath the top X cards of that library, where X is the result.",
-        "Activate only as a sorcery."
-      ],
+      "residue": [],
       "strippedCostText": []
     },
     "Urza's Incubator": {
@@ -5706,7 +5765,7 @@
       "total": 79
     },
     "frodo": {
-      "fullySupported": 74,
+      "fullySupported": 75,
       "names": [
         "All That Glitters",
         "Ancient Den",
@@ -5788,7 +5847,7 @@
       "total": 76
     },
     "slow_samurai": {
-      "fullySupported": 67,
+      "fullySupported": 70,
       "names": [
         "Akroma's Memorial",
         "Ancestral Katana",
@@ -5867,7 +5926,7 @@
       "total": 73
     },
     "vrondiss": {
-      "fullySupported": 71,
+      "fullySupported": 75,
       "names": [
         "Anger",
         "Arcane Signet",

@@ -6,51 +6,6 @@
   "vrondiss"
  ],
  "capabilities": {
-  "activate-timing": {
-   "class": "compiler-only",
-   "manifest": [
-    "v06.abilityKinds.activated.fields.timing"
-   ],
-   "readme": "Manifest keys added in 0.2.19",
-   "witness": {
-    "abilities": [
-     {
-      "costs": [
-       {
-        "amount": "{1}",
-        "cost": "mana"
-       }
-      ],
-      "effects": [
-       {
-        "count": 1,
-        "node": "draw",
-        "target": {
-         "controller": "you",
-         "of": "player"
-        }
-       }
-      ],
-      "kind": "activated",
-      "timing": "sorcery"
-     }
-    ],
-    "id": "p",
-    "manaCost": "{2}",
-    "name": "P",
-    "oracleId": "p",
-    "types": [
-     "Artifact"
-    ]
-   }
-  },
-  "activated-cost-kinds": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "cost": "exert|exile|sacrificeOther|removeCounters"
-   },
-   "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
-  },
   "activated-other-effects": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -92,18 +47,6 @@
    },
    "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
   },
-  "class-levels": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "levels": [
-     {
-      "abilities": [],
-      "cost": "{1}{R}"
-     }
-    ]
-   },
-   "title": "Class levels"
-  },
   "cost-modifiers": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -136,14 +79,6 @@
    },
    "title": "die rolls and result tables"
   },
-  "effect-condition": {
-   "class": "engine-gap",
-   "title": "a condition on one effect of a resolving spell or ability ('then if you control ...', '... if it's a Samurai card')",
-   "proposedNodeShape": {
-    "node": "<effect>",
-    "if": "<condition>"
-   }
-  },
   "entry-other": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -175,29 +110,6 @@
    },
    "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
   },
-  "keywords-new": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "keywords": [
-     "shroud",
-     "unblockable",
-     "protection",
-     "myriad",
-     "changeling"
-    ]
-   },
-   "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
-  },
-  "library-top": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "count": 4,
-    "node": "lookAtTop",
-    "rest": "bottomRandom",
-    "take": "<selector>"
-   },
-   "title": "look at, reveal, exile or play cards from the top of a library"
-  },
   "monarch": {
    "class": "engine-gap",
    "title": "the monarch (become the monarch, 'if you're the monarch', 'if there is no monarch')",
@@ -217,20 +129,6 @@
     }
    }
   },
-  "multi-effect": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "abilityKinds": {
-     "spell": {
-      "implementedEffects": 2
-     },
-     "triggered": {
-      "implementedEffects": 2
-     }
-    }
-   },
-   "title": "two or more effects in one spell or trigger"
-  },
   "multi-face": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -241,41 +139,6 @@
    },
    "title": "multi-face layouts"
   },
-  "planeswalker": {
-   "class": "engine-gap",
-   "title": "Planeswalker card type and loyalty abilities (loyalty costs, one per turn at sorcery speed, damage to and attacks on planeswalkers)",
-   "proposedNodeShape": {
-    "types": [
-     "Planeswalker"
-    ],
-    "loyalty": 3,
-    "abilities": [
-     {
-      "kind": "activated",
-      "costs": [
-       {
-        "cost": "loyalty",
-        "amount": -2
-       }
-      ],
-      "timing": "sorcery",
-      "limit": "oncePerTurn",
-      "effects": [
-       "<effect>"
-      ]
-     }
-    ]
-   }
-  },
-  "previous-target-ref": {
-   "class": "engine-gap",
-   "title": "a later effect on the object an earlier effect of the same ability targeted ('It gains ...', 'That creature ...')",
-   "proposedNodeShape": {
-    "target": {
-     "ref": "targetOfPreviousEffect"
-    }
-   }
-  },
   "rules-effects": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -283,16 +146,6 @@
     "static": "ruleChange"
    },
    "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
-  },
-  "sacrifice-players": {
-   "class": "engine-gap",
-   "title": "a player other than the source's controller sacrifices (each player, that player, of their choice, all not chosen)",
-   "proposedNodeShape": {
-    "node": "sacrifice",
-    "player": "<selector of players>",
-    "target": "<selector>",
-    "chooser": "thatPlayer"
-   }
   },
   "saga": {
    "class": "engine-gap",
@@ -328,18 +181,6 @@
    },
    "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
   },
-  "token-activated-or-spell": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "effects": [
-     {
-      "node": "createToken",
-      "target": "<player or its controller>"
-     }
-    ]
-   },
-   "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
-  },
   "trigger-events": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -349,19 +190,6 @@
     }
    },
    "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
-  },
-  "trigger-grant": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "effects": [
-     {
-      "duration": "untilEndOfTurn",
-      "node": "grantKeyword"
-     }
-    ],
-    "kind": "triggered"
-   },
-   "title": "temporary keyword or pump granted by a trigger"
   },
   "trigger-targets": {
    "class": "engine-gap",
@@ -387,44 +215,14 @@
     }
    },
    "title": "X and counted amounts"
-  },
-  "zone-return": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "node": "moveZone",
-    "target": {
-     "of": "card",
-     "zone": "graveyard"
-    },
-    "until": "<event>"
-   },
-   "title": "return, flicker or exile-until across zones"
   }
  },
  "phrases": {
-  "+N: exile up to one target artifact or creature.": [
-   "destroy-nonCreature",
-   "planeswalker"
-  ],
-  "+N: put a +N/+N counter on up to one target creature.": [
-   "planeswalker"
-  ],
   "N+ | you may choose new targets for that spell or ability.": [
    "dice"
   ],
-  "N: create a N/N white samurai creature token with double strike.": [
-   "planeswalker",
-   "token-activated-or-spell"
-  ],
   "N—N | you may choose new targets for that spell or ability.": [
    "dice"
-  ],
-  "activate only as a sorcery.": [
-   "activate-timing"
-  ],
-  "as long as ~ entered this turn, you may activate her loyalty abilities any time you could cast an instant.": [
-   "planeswalker",
-   "rules-effects"
   ],
   "at the beginning of combat on your turn, each player rolls a d20.": [
    "dice",
@@ -433,21 +231,8 @@
   "choose target spell or ability with one or more targets.": [
    "choose-on-entry"
   ],
-  "destroy each permanent chosen this way.": [
-   "destroy-nonCreature"
-  ],
-  "destroy up to one target artifact, enchantment, or tapped creature.": [
-   "destroy-nonCreature"
-  ],
   "during your turn, you may cast creature spells with power or toughness N or less from your graveyard.": [
    "rules-effects"
-  ],
-  "each player sacrifices all creatures they control not chosen this way.": [
-   "multi-effect",
-   "sacrifice-players"
-  ],
-  "hideaway N.": [
-   "keywords-new"
   ],
   "i — exile target artifact, enchantment, or tapped creature an opponent controls.": [
    "destroy-nonCreature",
@@ -462,16 +247,9 @@
    "entry-other",
    "rules-effects"
   ],
-  "if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.": [
-   "class-levels",
-   "dice"
-  ],
   "ii, iii — until your next turn, creatures can't attack you unless their controller pays {M} for each of those creatures.": [
    "attack-restrictions",
    "saga"
-  ],
-  "it gains first strike until end of turn.": [
-   "previous-target-ref"
   ],
   "iv — create x treasure tokens, where x is the number of opponents who control a creature with power N or greater.": [
    "saga",
@@ -480,21 +258,9 @@
   "layout 'prepare' not implemented (multi-face card)": [
    "multi-face"
   ],
-  "no more than one creature can attack ~ each combat.": [
-   "attack-restrictions",
-   "planeswalker"
-  ],
-  "put target artifact, creature, or planeswalker into its owner's library just beneath the top x cards of that library, where x is the result.": [
-   "dice",
-   "variable-amounts",
-   "zone-return"
-  ],
   "red legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"
-  ],
-  "return that card to the battlefield under its owner's control at the beginning of that player's next end step.": [
-   "zone-return"
   ],
   "roll a d20 and add the greatest power among creatures you control.": [
    "dice",
@@ -506,11 +272,6 @@
   "then copy it.": [
    "rules-effects"
   ],
-  "then if you control an artifact and an enchantment, create a N/N white samurai creature token with vigilance.": [
-   "effect-condition",
-   "multi-effect",
-   "token-activated-or-spell"
-  ],
   "this ability costs {M} less to activate if you're the monarch.": [
    "cost-modifiers",
    "monarch"
@@ -519,64 +280,18 @@
    "intervening-if",
    "monarch"
   ],
-  "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control.": [
-   "choose-on-entry"
-  ],
-  "whenever you roll one or more dice, target creature you control gets +N/+N and gains menace until end of turn.": [
-   "class-levels",
-   "keywords-new",
-   "trigger-events",
-   "trigger-grant"
-  ],
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"
   ],
-  "you gain N life.": [
-   "planeswalker"
-  ],
-  "you may cast artifact spells and colorless spells from the top of your library.": [
-   "library-top",
-   "rules-effects"
-  ],
   "you may choose new targets for the copy.": [
    "rules-effects"
-  ],
-  "you may look at the top card of your library any time.": [
-   "library-top"
-  ],
-  "{M}, {T}, exile ~: roll a d10.": [
-   "activated-cost-kinds",
-   "dice"
   ],
   "{M}, {T}: copy target triggered ability you control.": [
    "activated-other-effects"
   ],
-  "{M}, {T}: you may play the exiled card without paying its mana cost if creatures you control have total power N or greater.": [
-   "activated-other-effects"
-  ],
-  "{M}: level N.": [
-   "activated-other-effects",
-   "class-levels"
-  ],
-  "{T}, pay N life: exile the top card of your library.": [
-   "activated-other-effects",
-   "library-top"
-  ],
   "~ attacks each combat if able.": [
    "attack-restrictions"
-  ],
-  "−N: create a N/N white samurai creature token with vigilance.": [
-   "planeswalker",
-   "token-activated-or-spell"
-  ],
-  "−N: exile target tapped creature.": [
-   "destroy-nonCreature",
-   "planeswalker"
-  ],
-  "−N: for each player, choose a creature that player controls.": [
-   "choose-on-entry",
-   "planeswalker"
   ]
  }
 }

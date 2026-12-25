@@ -329,9 +329,7 @@
     {
       "name": "Banishing Slash",
       "count": 1,
-      "status": "residue",
-      "blocker": "Destroy up to one target artifact, enchantment, or tapped creature.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Grappling Hook",
@@ -358,16 +356,12 @@
     {
       "name": "The Eternal Wanderer",
       "count": 1,
-      "status": "residue",
-      "blocker": "No more than one creature can attack ~ each combat.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "The Wandering Emperor",
       "count": 1,
-      "status": "residue",
-      "blocker": "As long as ~ entered this turn, you may activate her loyalty abilities any time you could cast an instant.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Winds of Abandon",
@@ -3899,6 +3893,85 @@
       ]
     },
     {
+      "id": "banishing_slash",
+      "oracleId": "2800830c-73c6-4097-be7b-d698c6813c38",
+      "name": "Banishing Slash",
+      "manaCost": "{W}{W}",
+      "types": [
+        "Sorcery"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "text": "Destroy up to one target artifact, enchantment, or tapped creature. Then if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance.",
+      "spell": {
+        "targets": "targetArtifactEnchantmentOrTappedCreature",
+        "effects": [
+          {
+            "node": "destroy",
+            "target": {
+              "mode": "target",
+              "of": "permanent",
+              "anyOf": [
+                {
+                  "types": [
+                    "Artifact"
+                  ]
+                },
+                {
+                  "types": [
+                    "Enchantment"
+                  ]
+                },
+                {
+                  "types": [
+                    "Creature"
+                  ],
+                  "state": [
+                    "tapped"
+                  ]
+                }
+              ],
+              "quantity": {
+                "kind": "upTo",
+                "n": 1
+              }
+            }
+          },
+          {
+            "count": 1,
+            "node": "createToken",
+            "name": "Samurai",
+            "power": 2,
+            "toughness": 2,
+            "types": [
+              "Creature"
+            ],
+            "subtypes": [
+              "Samurai"
+            ],
+            "colors": [
+              "W"
+            ],
+            "keywords": [
+              "vigilance"
+            ],
+            "target": {
+              "controller": "you",
+              "of": "player"
+            },
+            "if": {
+              "condition": "controlsEach",
+              "types": [
+                "Artifact",
+                "Enchantment"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "grappling_hook",
       "oracleId": "24c193cc-3f83-4414-8cac-8b9f48d5bb6d",
       "name": "Grappling Hook",
@@ -4046,6 +4119,270 @@
           }
         ]
       }
+    },
+    {
+      "id": "the_eternal_wanderer",
+      "oracleId": "20a1671d-e8a4-4cf1-87a7-f2f6319f4b9e",
+      "name": "The Eternal Wanderer",
+      "manaCost": "{4}{W}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Planeswalker"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "loyalty": 5,
+      "text": "No more than one creature can attack The Eternal Wanderer each combat.\n+1: Exile up to one target artifact or creature. Return that card to the battlefield under its owner's control at the beginning of that player's next end step.\n0: Create a 2/2 white Samurai creature token with double strike.\n−4: For each player, choose a creature that player controls. Each player sacrifices all creatures they control not chosen this way.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "attackLimit",
+          "affected": {
+            "self": true
+          },
+          "moreThan": 1,
+          "duration": "whileSourceRemains"
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "loyalty",
+              "amount": 1
+            }
+          ],
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "anyTypes": [
+                  "Artifact",
+                  "Creature"
+                ],
+                "quantity": {
+                  "kind": "upTo",
+                  "n": 1
+                }
+              }
+            },
+            {
+              "node": "moveZone",
+              "destination": "battlefield",
+              "target": {
+                "of": "card",
+                "ref": "movedByPreviousEffect"
+              },
+              "under": "owner",
+              "delayUntil": "ownersNextEndStep"
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "loyalty",
+              "amount": 0
+            }
+          ],
+          "effects": [
+            {
+              "node": "createToken",
+              "name": "Samurai",
+              "power": 2,
+              "toughness": 2,
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Samurai"
+              ],
+              "colors": [
+                "W"
+              ],
+              "keywords": [
+                "double_strike"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "loyalty",
+              "amount": -4
+            }
+          ],
+          "effects": [
+            {
+              "node": "sacrifice",
+              "target": {
+                "mode": "each",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              },
+              "except": {
+                "chosenForEachPlayer": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the_wandering_emperor",
+      "oracleId": "0c7f18d5-36cb-4bc6-a358-443b97666215",
+      "name": "The Wandering Emperor",
+      "manaCost": "{2}{W}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Planeswalker"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "loyalty": 3,
+      "text": "Flash\nAs long as The Wandering Emperor entered this turn, you may activate her loyalty abilities any time you could cast an instant.\n+1: Put a +1/+1 counter on up to one target creature. It gains first strike until end of turn.\n−1: Create a 2/2 white Samurai creature token with vigilance.\n−2: Exile target tapped creature. You gain 2 life.",
+      "keywords": [
+        "flash"
+      ],
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "loyaltyAtInstantSpeed",
+          "affected": {
+            "self": true
+          },
+          "duration": "asLongAs",
+          "while": {
+            "condition": "enteredThisTurn"
+          }
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "loyalty",
+              "amount": 1
+            }
+          ],
+          "effects": [
+            {
+              "node": "addCounters",
+              "kind": "p1p1",
+              "count": 1,
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "quantity": {
+                  "kind": "upTo",
+                  "n": 1
+                }
+              }
+            },
+            {
+              "node": "grantKeyword",
+              "keyword": "first_strike",
+              "duration": "untilEndOfTurn",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "quantity": {
+                  "kind": "upTo",
+                  "n": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "loyalty",
+              "amount": -1
+            }
+          ],
+          "effects": [
+            {
+              "node": "createToken",
+              "name": "Samurai",
+              "power": 2,
+              "toughness": 2,
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Samurai"
+              ],
+              "colors": [
+                "W"
+              ],
+              "keywords": [
+                "vigilance"
+              ],
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "loyalty",
+              "amount": -2
+            }
+          ],
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ],
+                "state": [
+                  "tapped"
+                ]
+              }
+            },
+            {
+              "node": "gainLife",
+              "amount": 2,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "winds_of_abandon",
