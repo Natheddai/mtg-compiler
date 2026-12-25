@@ -123,15 +123,15 @@ def test_committed_scope_is_all_four_decks():
 
 def test_committed_classification_still_bites_on_four_decks():
     phrases = dict(TRIAGE["phrases"])
-    dropped = "no more than one creature can attack ~ each combat."  # a Slow Samurai-only blocker (The Eternal Wanderer)
+    dropped = "sneak {M}."  # a Slow Samurai-only blocker (Leonardo, Sewer Samurai)
     del phrases[dropped]
-    with pytest.raises(TriageError, match="unclassified.*no more than one creature can attack"):
+    with pytest.raises(TriageError, match="unclassified.*sneak"):
         build_triage(REPORT, {**TRIAGE, "phrases": phrases})
     stale = {**TRIAGE["phrases"], "a phrase no deck card has.": ["planeswalker"]}
     with pytest.raises(TriageError, match="stale.*a phrase no deck card has"):
         build_triage(REPORT, {**TRIAGE, "phrases": stale})
     three = {**TRIAGE, "decks": ["dain", "frodo", "vrondiss"]}
-    with pytest.raises(TriageError, match="stale.*no more than one creature can attack"):
+    with pytest.raises(TriageError, match="stale.*sneak"):
         build_triage(REPORT, three)
 
 

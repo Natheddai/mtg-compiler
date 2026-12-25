@@ -1280,10 +1280,11 @@ def ability(a, ctx0):
             if a["players"] != "you" or a["duration"] != "whileSourceRemains": raise Unread(s)
             return ["you may look at the top card of your library any time"]
         if s == "castFromTop":
-            need(a, "kind static players spells duration", s); f = a["spells"]; need(f, "of anyOf", "spells")
+            need(a, "kind static players spells duration", s); f = a["spells"]; need(f, "of anyOf types", "spells")
             if a["players"] != "you" or a["duration"] != "whileSourceRemains" or f["of"] != "spell": raise Unread(s)
+            if "anyOf" in f and "types" in f: raise Unread("castFromTop spells")
             words = []
-            for x in f["anyOf"]:
+            for x in f.get("anyOf") or [{"types": f["types"]}]:
                 if x == {"colorless": True}: words.append("colorless spells")
                 else:
                     need(x, "types", "castFromTop spells")

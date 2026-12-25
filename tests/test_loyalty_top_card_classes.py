@@ -46,6 +46,11 @@ def test_deck_card_compiles_passes_and_reads_back_as_its_text(name):
     assert judge(written(name), REAL[name])[0] == "match"
 
 
+@pytest.mark.parametrize("name", ["Elven Chorus", "Sphinx of Jwar Isle"])
+def test_cards_outside_the_decks_that_the_same_lines_finish_read_back_as_their_text(name):
+    assert judge(written(name), REAL[name])[0] == "match"
+
+
 def _one(text: str) -> dict:
     abilities, spell, _modes, residue, _missing = parse_text(text, DSL)
     assert (residue, spell, len(abilities)) == ([], None, 1), residue

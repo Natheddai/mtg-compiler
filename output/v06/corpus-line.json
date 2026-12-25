@@ -3,8 +3,8 @@
     "checker-fail": 7,
     "checker-unsupported": 0,
     "compiler-unsupported": 219,
-    "fully-supported": 4478,
-    "residue": 27798
+    "fully-supported": 4488,
+    "residue": 27788
   },
   "checkerRejections": [
     {
@@ -58,21 +58,21 @@
   },
   "line": {
     "all": [
-      4478,
+      4488,
       32502
     ],
     "own": [
-      263,
+      271,
       280
     ],
     "precon": [
-      169,
+      174,
       652
     ]
   },
   "topResidue": [
     {
-      "cards": 398,
+      "cards": 397,
       "phrase": "activate only as a sorcery"
     },
     {
@@ -140,7 +140,7 @@
       "phrase": "prowess"
     },
     {
-      "cards": 80,
+      "cards": 81,
       "phrase": "if you do, draw a card"
     },
     {
