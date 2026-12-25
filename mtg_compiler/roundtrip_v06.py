@@ -50,7 +50,8 @@ SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quant
                    "anyKeywords", "notKeywords", "attackedThisTurn",      # 0.27 (engine 0.3.38)
                    "historic",                                            # 0.40 (engine 0.3.57)
                    "sharesTypeWith",                                      # 0.43 (engine 0.3.65)
-                   "sharesWithHost")                                      # 0.45 (engine 0.3.69)
+                   "sharesWithHost",                                      # 0.45 (engine 0.3.69)
+                   "colorless")                                           # 0.46 (engine 0.3.76)
 _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
 _OP_WORD = {"<=": "or less", ">=": "or greater", "=": ""}
@@ -140,6 +141,8 @@ def render_selector(s: dict, plural: bool = False) -> str:
     words += [x for x in s.get("state", [])]
     if s.get("attacking"):                                           # 0.17, effectCount position
         words.append("attacking")
+    if s.get("colorless"):                                           # 0.46: "colorless spell"
+        words.append("colorless")
     words += [f"non{x.lower()}" for x in s.get("notTypes", [])]
     words += [f"non-{x}" for x in s.get("notSubtypes", [])]
     if s.get("colors") or s.get("anyColors"):                        # 0.16, costAffected position: "white spells"
@@ -298,6 +301,8 @@ COSTS = {
                            + render_selector(c.get("selector", {}), plural=c.get("count", 1) != 1),
     "discard": lambda c: f"discard {c.get('count', 1)} card" + ("s" if c.get("count", 1) != 1 else ""),
     "payLife": lambda c: f"pay {c.get('amount')} life",
+    "exile": lambda c: "exile " + render_selector(c.get("selector", {})),                  # 0.46
+    "loyalty": lambda c: ("+" if c["amount"] > 0 else "\u2212" if c["amount"] < 0 else "") + str(abs(c["amount"])),  # 0.46
     "removeCounters": lambda c: f"remove {c.get('count')} +1/+1 counter" + ("s" if c.get("count") != 1 else "") + " from ~",
 }
 
@@ -313,6 +318,7 @@ CONDITIONS = {
     "firstCombatPhase": lambda c: "it's the first combat phase of the turn",                 # 0.28
     "step": lambda c: f"during the {'end of combat' if c.get('step') == 'endOfCombat' else c.get('step')} step",  # 0.28
     "enduringStory": lambda c: "you have an enduring story",                                # 0.38
+    "enteredThisTurn": lambda c: "~ entered this turn",                                     # 0.46
     "not": lambda c: f"not ({render_condition(c.get('of', {}))})",
     "all": lambda c: " and ".join(render_condition(x) for x in c.get("of", [])),
     "any": lambda c: " or ".join(render_condition(x) for x in c.get("of", [])),
@@ -533,6 +539,14 @@ STATICS = {
     # since 0.38 (engine 0.3.55)
     "castAsThoughFlash": lambda a: f"{a.get('players')} may cast {render_selector(a.get('spells', {}))} as though they had flash",
     "extraTrigger": lambda a: "has triggered abilities that trigger an additional time",
+    # since 0.46 (engine 0.3.76)
+    "attackLimit": lambda a: f"no more than {a.get('moreThan')} creature can attack each combat",
+    "cantBeCountered": lambda a: f"{a.get('players')}: {render_selector(a.get('spells', {}))} can't be countered",
+    "castFromTop": lambda a: f"{a.get('players')} may cast {render_selector(a.get('spells', {}))} from the top of the library",
+    "extraDice": lambda a: f"{a.get('players')} roll {a.get('extra')} extra die and ignore the lowest",
+    "loyaltyAtInstantSpeed": lambda a: "you may activate loyalty abilities any time you could cast an instant",
+    "noLegendRule": lambda a: "the legend rule doesn't apply",
+    "seeTopCard": lambda a: f"{a.get('players')} may look at the top card of the library any time",
 }
 
 _DURATION = {"untilEndOfTurn": " until end of turn", "indefinite": "", "whileSourceRemains": "",
@@ -545,7 +559,9 @@ _TRIGGERS = {"attacks": "attacks", "dealsDamage": "deals damage", "dies": "dies"
              "gainsLife": "gains life",               # 0.39
              "leavesGraveyard": "leaves your graveyard",   # 0.41
              "becomesTapped": "becomes tapped", "becomesTarget": "becomes the target of a spell or ability",
-             "castSpell": "is cast"}                  # since 0.26 (engine 0.3.37)
+             "castSpell": "is cast",                   # since 0.26 (engine 0.3.37)
+             "attacksUnblocked": "attacks and isn't blocked",    # 0.46
+             "beginningOfCombat": "beginning of combat"}         # 0.45
 
 
 _ONE_OR_MORE_VERB = {"dies": "die", "entersBattlefield": "enter", "leavesBattlefield": "leave the battlefield",
@@ -608,7 +624,7 @@ def render_ability(a: dict) -> str:
         else:
             src = render_selector(t.get("source", {}))
         head = (f"at the beginning of {'each' if src in ('object',) else 'your' if src == 'you' else 'the'} {_TRIGGERS[on]}"
-                if on in ("upkeep", "endStep") else f"whenever {src} {_event_phrase(t, bool(t.get('oneOrMore')))}")
+                if on in ("upkeep", "endStep", "beginningOfCombat") else f"whenever {src} {_event_phrase(t, bool(t.get('oneOrMore')))}")
         if "interveningIf" in a:
             head += f", if {render_condition(a['interveningIf'])}"
         body = ", then ".join(render_effect(e) for e in a.get("effects", []))

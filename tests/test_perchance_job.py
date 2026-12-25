@@ -247,11 +247,16 @@ def test_a_mana_cost_amount_in_the_doc_matches_the_manifests_mana_pattern():
 
 
 def _hypothetical(costs):
-    return {"schemaVersion": "0.46", "cards": [{
+    card = {"schemaVersion": "0.46", "cards": [{
         "id": "cost_probe", "oracleId": "cost-probe-001", "name": "Cost Probe", "types": ["Creature"],
         "subtypes": ["Dwarf"], "power": 1, "toughness": 1,
         "abilities": [{"kind": "activated", "costs": costs,
                        "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]}]}
+    if any(c["cost"] == "loyalty" for c in costs):      # D107: only a planeswalker has a loyalty cost
+        c = card["cards"][0]
+        del c["power"], c["toughness"]
+        c.update(types=["Planeswalker"], supertypes=["Legendary"], loyalty=3)
+    return card
 
 
 def _judge(doc):

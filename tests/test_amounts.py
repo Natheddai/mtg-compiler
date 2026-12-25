@@ -203,6 +203,8 @@ def test_dain_of_the_ancient_halls_is_fully_supported_by_the_engine_checker():
     ("Whenever Dáin attacks, he deals 1 damage to each opponent.", "Dáin of the Ancient Halls", True,
      "Whenever ~ attacks, ~ deals 1 damage to each opponent."),
     ("Whenever Gandalf attacks, draw a card.", "Gandalf the Grey", True, "Whenever ~ attacks, draw a card."),
+    # CR 201.5c: the first name of a two-word legendary name, only as the subject of a trigger about the card
+    ("Whenever Dáin attacks, draw a card.", "Dáin Ironfoot", True, "Whenever ~ attacks, draw a card."),
 ])
 def test_self_reference_rule(text, name, legendary, expected):
     assert substitute_tilde(text, name, legendary) == expected
@@ -221,8 +223,11 @@ def test_self_reference_rule(text, name, legendary, expected):
      'Create a token with "Whenever Dáin attacks, draw a card."'),
     ("Whenever Dáin Ironfoot attacks, draw a card.", "Dáin of the Ancient Halls", True,
      "Whenever Dáin Ironfoot attacks, draw a card."),
-    # a name with no comma that is not "<Word> of|the ...": the short form is not guessed
-    ("Whenever Dáin attacks, draw a card.", "Dáin Ironfoot", True, "Whenever Dáin attacks, draw a card."),
+    # a name with no comma that is not "<Word> of|the ...": outside such a trigger the short form is not guessed
+    ("Dáin gets +1/+0.", "Dáin Ironfoot", True, "Dáin gets +1/+0."),
+    ("Whenever another Dáin attacks, draw a card.", "Dáin Ironfoot", True, "Whenever another Dáin attacks, draw a card."),
+    ("Whenever Dáin attacks, draw a card.", "Dáin Ironfoot", False, "Whenever Dáin attacks, draw a card."),
+    ("Whenever Dáin attacks, draw a card.", "Old Dáin Ironfoot", True, "Whenever Dáin attacks, draw a card."),
 ])
 def test_self_reference_rule_leaves_these_alone(text, name, legendary, expected):
     assert substitute_tilde(text, name, legendary) == expected
