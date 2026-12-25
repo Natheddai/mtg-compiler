@@ -364,6 +364,34 @@ class ManifestOracle:
             self.details.append(why)
 
     # ------------------------------------------------------------ card
+    def _attach_only_to(self, c) -> None:
+        """D103 (manifest `v06.attachOnlyTo`): a selector of these word lists, on a card with the subtype."""
+        aos = self._on("attachOnlyTo")
+        if aos is None:
+            return
+        ao = _prop(c, _str(aos, "field"))
+        if ao is _MISSING:
+            return
+        if _kind(ao) != "Object":
+            self._bad("Structure")
+            return
+        sub = _prop(c, "subtypes")
+        if not (_kind(sub) == "Array" and all(isinstance(x, str) for x in sub) and _has(sub, _str(aos, "cardSubtype"))):
+            self._bad("Constraint")
+            return
+
+        def known(name, t) -> bool:
+            if name == "types":
+                return _has(_get(self.M, "cardTypes"), t)
+            if name == "supertypes":
+                return _has(_get(self.M, "supertypes"), t)
+            return _has(self._subtypes, t)
+
+        if _str(ao, "of") != _str(aos, "of") or len(ao) < 2 or not all(
+                k == "of" or (_has(_get(aos, "lists"), k) and _kind(v) == "Array"
+                              and all(isinstance(t, str) and known(k, t) for t in v)) for k, v in ao.items()):
+            self._bad("Unimplemented")
+
     def _card(self, c) -> None:
         M = self.M
         if _kind(c) != "Object":
@@ -433,6 +461,7 @@ class ManifestOracle:
                 newer = since is not _MISSING and k in since and not dsl_at_least(self.dsl, str(since[k]))
                 if not _has(fields, k) or newer:
                     self._bad("Structure")
+        self._attach_only_to(c)
         for k in _get(M, "unsupportedCardKeys"):
             if _prop(c, k) is not _MISSING:
                 self._bad("Unimplemented")
@@ -758,11 +787,20 @@ class ManifestOracle:
         if "while" in a:
             self._reject("Unimplemented", "replacement: 'while' is not declared for entry replacements")
         if node == "enterWithCounters":
-            if instead.get("kind") not in _get(table, "counterKinds"):
-                self._reject("Vocabulary", f"replacement: counter kind {instead.get('kind')!r} is not in "
+            counted = _prop(table, "counted")     # D103: a named counter and a counted amount
+            counted = counted if counted is not _MISSING and self._in_version(counted) \
+                and _str(counted, "node") == node else None
+            ck = instead.get("kind")
+            if ck not in _get(table, "counterKinds") and not (
+                    counted is not None and _flag(counted, "namedCounters") and isinstance(ck, str)
+                    and self._named_counter(ck) is True):
+                self._reject("Vocabulary", f"replacement: counter kind {ck!r} is not in "
                                            "entryReplacements.counterKinds")
             amount = instead.get("amount")
-            if not _is_int32(amount):
+            if isinstance(amount, dict) and counted is not None and _str(amount, "kind") == _str(counted, "amountKind") \
+                    and len(amount) == 2 and "of" in amount and self._own_permanents(amount["of"]):
+                pass
+            elif not _is_int32(amount):
                 self._reject("Unimplemented", "replacement: only a fixed integer amount is declared (amountKinds)")
             elif amount < 1:
                 self._reject("Parameter", "replacement: amount must be at least 1")
@@ -1200,7 +1238,10 @@ class ManifestOracle:
                              and int(str(_prop(_prop(spec, "implementedSince"), v)).split(".")[1]) <= self._minor):
                 self._bad("Unimplemented")   # 0.3.46: implementedSince
         elif typ == "int":
-            if not _is_int32(v):
+            oxs = _prop(spec, "orXSince")    # D102
+            if oxs is not _MISSING and self._since(oxs) and self._plain_x(v):
+                pass
+            elif not _is_int32(v):
                 self._bad("Structure")
                 return
             if mn is not None and v < mn:
@@ -1624,6 +1665,7 @@ class ManifestOracle:
                         or (_prop(_prop(fa, "fieldsSince"), x) is not _MISSING
                             and self._since(_prop(_prop(fa, "fieldsSince"), x))) for x in v)
                 and any(_kind(_prop(v, r)) == "Array" and len(_prop(v, r)) > 0 for r in _get(fa, "requiredOneOf"))
+                and ("sharesWithHost" not in v or _has(_get(fa, "hostNodes"), st))     # D103
                 and ("state" not in v or (_has(_get(fa, "stateNodes"), st) and _kind(v["state"]) == "Array"
                                           and len(v["state"]) == 1 and isinstance(v["state"][0], str)
                                           and _has(_get(fa, "states"), v["state"][0]))))     # D97
@@ -1907,6 +1949,10 @@ class ManifestOracle:
         self.bad += found
         return True
 
+    @staticmethod
+    def _plain_x(v) -> bool:
+        return isinstance(v, dict) and len(v) == 1 and v.get("kind") == "x"
+
     def _x_amounts(self, card) -> None:
         """D96 (manifest `xAmounts`, 107.3i-m): the amount kind x stands only in the spell of a card, or in an activated
         ability, whose own cost has {X}; what `ownCosts` names never shares it."""
@@ -1924,8 +1970,27 @@ class ManifestOracle:
                 return True
             return any(has_x(x, chosen and not _has(_get(xa, "ownCosts"), k)) for k, x in v.items())
 
+        cc = _prop(xa, "countersCost")     # D102: "remove X counters" chooses X too
+        cc = cc if cc is not _MISSING and self._in_version(cc) else None
+
+        def counters(k) -> bool:
+            if cc is None or _str(k, "cost") != _str(cc, "cost"):
+                return False
+            n = _prop(k, _str(cc, "field"))
+            return n is not _MISSING and self._plain_x(n)
+
         def pays(costs) -> bool:
-            return costs is not _MISSING and _kind(costs) == "Array" and any(sym in (_str(k, "amount") or "") for k in costs)
+            return costs is not _MISSING and _kind(costs) == "Array" \
+                and any(sym in (_str(k, "amount") or "") or counters(k) for k in costs)
+
+        pm = _prop(xa, "payment")          # D103 (107.3f): "you may pay {X}" as a triggered ability resolves
+
+        def payment(a) -> bool:
+            if pm is _MISSING or not self._in_version(pm) or _str(a, "kind") != _str(pm, "kind"):
+                return False
+            fx = _prop(a, "effects")
+            return _kind(fx) == "Array" and any(
+                _str(e, "node") == _str(pm, "node") and sym in (_str(e, _str(pm, "field")) or "") for e in fx)
 
         def face(c) -> bool:
             if _kind(c) == "Array":
@@ -1936,7 +2001,7 @@ class ManifestOracle:
                 if k == "spell":
                     hit = has_x(v, sym in (_str(c, "manaCost") or ""))
                 elif k == "abilities" and _kind(v) == "Array":
-                    hit = any(has_x(a, _str(a, "kind") == "activated" and pays(_prop(a, "costs"))) for a in v)
+                    hit = any(has_x(a, (_str(a, "kind") == "activated" and pays(_prop(a, "costs"))) or payment(a)) for a in v)
                 elif _has(_get(xa, "faces"), k):
                     hit = face(v)
                 else:
@@ -2643,6 +2708,20 @@ class ManifestOracle:
                 return isinstance(v, str) and (v == "p1p1" or self._named_counter(v) is True)
             if p == "$yourPermanents":
                 return self._own_permanents(v)
+            if p == "$namedCounter":
+                return isinstance(v, str) and self._named_counter(v) is True
+            if p == "$mixColors":                                # D102
+                cs = strings()
+                return cs is not None and len(cs) >= 2 and all(c in five for c in cs) and len(set(cs)) == len(cs)
+            if p == "$mixAmount":
+                return number(1) or self._mix_amount(v)
+            if p == "$spendOnly":
+                if _kind(v) != "Object":
+                    return False
+                words = ("types", "anyTypes", "subtypes", "anySubtypes")
+                cast = _prop(v, "cast")
+                return cast is not _MISSING and self._only_of(cast, "spell", words) and all(
+                    f == "cast" or (f == "activate" and self._only_of(x, "permanent", words)) for f, x in v.items())
             if p == "$counterRows":
                 return self._counter_rows(v, whole[0])
             return False
@@ -2653,6 +2732,32 @@ class ManifestOracle:
         if _kind(p) == "Array":
             return len(p) == len(v) and all(self._fits(a, b, whole) for a, b in zip(p, v))
         return _canon(p) == _canon(v)
+
+    def _only_of(self, v, of, fields) -> bool:
+        """$spendOnly's selectors: only these words, each a non-empty array of names (card types: of the manifest's)."""
+        return _str(v, "of") == of and all(
+            f == "of" or (f in fields and _kind(x) == "Array" and x and all(
+                isinstance(t, str) and (t != "" if f.endswith("ubtypes") else _has(_get(self.M, "cardTypes"), t))
+                for t in x)) for f, x in v.items())
+
+    def _mix_amount(self, v) -> bool:
+        kind = _str(v, "kind")
+        if kind == "x":
+            return all(f == "kind" or (f in ("plus", "times") and _is_int32(x) and x >= 1) for f, x in v.items())
+        of = _prop(v, "of")
+        if kind == "count":
+            return len(v) == 2 and of is not _MISSING and self._own_permanents(of)
+        if kind != "total" or len(v) != 3 or _str(v, "stat") not in ("power", "toughness", "manaValue") \
+                or of is _MISSING or _str(of, "of") != "permanent":
+            return False
+        for f, x in of.items():
+            strs = _kind(x) == "Array" and all(isinstance(t, str) for t in x)
+            ok = f == "of" or (f == "types" and strs and all(_has(_get(self.M, "cardTypes"), t) for t in x)) \
+                or (f == "subtypes" and strs and all(x)) or (f == "controller" and x in ("you", "opponent")) \
+                or (f == "attacking" and x is True)
+            if not ok:
+                return False
+        return True
 
     def _own_permanents(self, v) -> bool:
         if _str(v, "of") != "permanent" or _str(v, "controller") != "you":
