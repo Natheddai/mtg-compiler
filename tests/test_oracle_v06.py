@@ -377,7 +377,7 @@ SUPPORTED += [
 ]
 # Engine 0.3.65 (v0.43): entries the random corpus no longer draws (two keywords), a spell `exileTop`, and the spell
 # target word targetArtifactOrEnchantment.
-SUPPORTED += [creature(keywords=["trample", "storied"]),
+SUPPORTED += [creature(keywords=["trample", "storied"]), creature(keywords=["cant_block"]),
               {"id": "w24", "oracleId": "o-w24", "name": "W24", "types": ["Sorcery"],
                "spell": {"targets": "none", "effects": [{"node": "exileTop", "count": 1, "target": YOU,
                                                          "play": "untilEndOfTurn"}]}},
@@ -942,7 +942,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.48"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.49"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 
@@ -1090,3 +1090,26 @@ def test_the_rows_of_a_retargeting_roll_are_checked():
     for bad in (spell({"min": 1, "max": 14, "effects": [dup]}, {"min": 15, "effects": [aim, dup]}),
                 spell({"min": 1, "max": 14, "effects": [aim]}, {"min": 15, "effects": [aim, aim]})):
         assert not ORACLE.check(bad, LATEST).supported
+
+
+# Engine 0.3.80 (0.49): a whole static added after its family (`wholeStatics.laterSince`), and Chaos Dragon's roll.
+def test_a_later_whole_static_waits_for_its_own_version():
+    must = {"kind": "static", "static": "attacksIfAble", "affected": {"self": True}, "duration": "whileSourceRemains"}
+    assert ORACLE.check(creature(must), "0.49").supported
+    assert not ORACLE.check(creature(must), "0.48").supported
+    assert not ORACLE.check(creature({**must, "affected": {"of": "permanent", "types": ["Creature"]}}), "0.49").supported
+
+
+def test_the_roll_to_bar_attacks_shape_is_checked():
+    roll = {"node": "rollDice", "sides": 20, "target": {"mode": "each", "of": "player"}}
+    bar = {"node": "cantAttack", "players": "highestRollingOpponents", "target": {"self": True},
+           "duration": "thisCombat"}
+
+    def dragon(*effects):
+        return creature({"kind": "triggered",
+                         "trigger": {"on": "beginningOfCombat", "source": {"controller": "you", "of": "any"}},
+                         "effects": list(effects)})
+    assert ORACLE.check(dragon(roll, bar), "0.49").supported
+    assert not ORACLE.check(dragon(roll, bar), "0.48").supported
+    for bad in (dragon(bar), dragon(roll, {**bar, "duration": "untilEndOfTurn"}), dragon(bar, roll)):
+        assert not ORACLE.check(bad, "0.49").supported

@@ -39,6 +39,7 @@ public sealed class ManifestOracle
 
     private int minor = 6;
     /// <summary>0.3.2: an entry (node or field) carrying "since" exists only in files of that schema version or later.</summary>
+    private bool SinceReached(string v) => int.Parse(v.Split('.')[1]) <= minor;
     private bool InVersion(JsonElement spec) => !Prop(spec, "since", out var sv) || int.Parse(sv.GetString()!.Split('.')[1]) <= minor;
 
     public Result Check(string cardJson, string version = "0.6")
@@ -820,7 +821,7 @@ public sealed class ManifestOracle
             if (Prop(rsp.GetProperty("durations"), node, out var rdl) && Str(a, "duration") is string rdv && !Has(rdl, rdv)) Bad("Unimplemented");
             if (Prop(rsp.GetProperty("without"), node, out var rwl) && rwl.EnumerateArray().Any(f => Prop(a, f.GetString()!, out _))) Bad("Unimplemented");
         }
-        if (V.TryGetProperty("wholeStatics", out var whs) && InVersion(whs) && Prop(whs.GetProperty("forms"), node, out var whf) && !Fits(whf, a, a)) Bad("Unimplemented"); // D108
+        if (V.TryGetProperty("wholeStatics", out var whs) && InVersion(whs) && Prop(whs.GetProperty("forms"), node, out var whf) && !(Prop(whs, "laterSince", out var whl) && Prop(whl, node, out var whn) && !SinceReached(whn.GetString()!)) && !Fits(whf, a, a)) Bad("Unimplemented"); // D108
         if (V.TryGetProperty("legendRuleAffected", out var lra) && InVersion(lra) && Has(lra.GetProperty("nodes"), node) && !(Prop(a, "affected", out var laf) && LegendGroup(a, laf))) Bad("Unimplemented"); // D104
         if (node == "grantKeyword" && Str(a, "keyword") == "ward" && !Prop(a, "cost", out _)) Bad("Slot"); // 0.3.36: a granted ward names its cost
         if (node == "grantKeyword") ProtectionFrom(a);

@@ -543,6 +543,14 @@ def build_activated(text: str, man: dict, dsl: str, parse_one=None) -> dict | Re
     return {**ability, "effects": effects} if effects and _bound(effects) else None
 
 
+def _permanent_types(man: dict) -> list[str]:
+    """The permanent types the manifest's selectors take (110.4a), not the old top-level `cardTypes`."""
+    field = man.get("v06", {}).get("selector", {}).get("fields", {}).get("types", {})
+    since = field.get("valuesSince", {})
+    return [t for t in field.get("values", [])
+            if t not in ("Instant", "Sorcery") and dsl_at_least(man["dsl"], since.get(t, man["dsl"]))]
+
+
 def graveyard_card(np: str, man: dict) -> dict | None:
     """"<type> card[ or <type> card]" (from your graveyard) -> the chosen card selector of `zoneReturns.graveyardCard`."""
     members: list[dict] = []
@@ -551,8 +559,7 @@ def graveyard_card(np: str, man: dict) -> dict | None:
         if not m:
             return None
         if m.group("noun").lower() == "permanent":      # 110.4a: a permanent card is one of these types, never a spell
-            members.append({"anyOf": [{"types": [t]} for t in ("Artifact", "Creature", "Enchantment", "Land")
-                                      if t in man.get("cardTypes", [])]})
+            members.append({"anyOf": [{"types": [t]} for t in _permanent_types(man)]})
             continue
         if "permanent" in m.group("noun").lower():
             return None

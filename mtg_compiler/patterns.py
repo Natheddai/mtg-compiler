@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, other_casts, optional, prevention, spell_targets, group_bonus, mixed_mana, pay_reveal, token_copy, attack_goad, creature_grants, planeswalkers, chosen_destroy, library_top, class_levels, monarch_sneak, stack_copies,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, other_casts, optional, prevention, spell_targets, group_bonus, mixed_mana, pay_reveal, token_copy, attack_goad, creature_grants, planeswalkers, chosen_destroy, library_top, class_levels, monarch_sneak, stack_copies, attack_duty,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -2082,6 +2082,12 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
                                        "proposedNodeShape": {"note": built.reason}}}
     if built is not None:
         return "P220_c16", built
+    built = attack_duty.read(text, man, dsl)   # P223-P224
+    if isinstance(built, Refused):
+        return None, {"missing_only": {"construct": built.construct, "oraclePhrase": s.strip(),
+                                       "proposedNodeShape": {"note": built.reason}}}
+    if built is not None:
+        return "P223_c17", built
     early = _read_043(s, dsl)                              # P164-P175 (DSL 0.43)
     if early is not None:
         return early
@@ -2597,7 +2603,7 @@ def parse_text(
     marked = pay_reveal.join(marked, dsl)                  # P187
     for reader in (token_copy, attack_goad, creature_grants,    # P188-P199
                    planeswalkers, chosen_destroy, class_levels, monarch_sneak,
-                   stack_copies):                           # P200-P222
+                   stack_copies, attack_duty):              # P200-P224
         marked = reader.join(marked, dsl)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
@@ -2636,7 +2642,8 @@ def parse_text(
     # table or the "equal to the result" that gives it meaning (C4). Checked here, over the whole card, because the
     # result sentence is often bound to the roll's activated ability and never reaches parse_sentences.
     unread = [s for s in sentences if batch14.read(s, events._manifest(), dsl, lambda t: (None, {})) is None
-              and not class_levels.ROLL_BENEATH.fullmatch(" ".join(s.split()))]
+              and not class_levels.ROLL_BENEATH.fullmatch(" ".join(s.split()))
+              and not isinstance(attack_duty.read(" ".join(s.split()), events._manifest(), dsl), dict)]
     if dice.has_result_text(unread) and (dice.has_roll(abilities) or dice.has_roll(spell)):
         abilities = [a for a in abilities if not dice.has_roll(a)]
         spell = None if dice.has_roll(spell) else spell

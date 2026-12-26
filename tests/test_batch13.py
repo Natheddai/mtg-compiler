@@ -157,7 +157,7 @@ def test_a_dropped_ability_always_leaves_residue():
 @pytest.mark.parametrize("name", ["Elvish Regrower", "Golgari Findbroker", "Dundoolin Weaver"])
 def test_a_permanent_card_is_not_an_instant_or_sorcery(name):
     target = written(name)["abilities"][-1]["effects"][0]["target"]
-    assert [t["types"] for t in target["anyOf"]] == [["Artifact"], ["Creature"], ["Enchantment"], ["Land"]]
+    assert [t["types"] for t in target["anyOf"]] == [["Artifact"], ["Creature"], ["Enchantment"], ["Land"], ["Planeswalker"]]
 
 
 @pytest.mark.parametrize("name", ["Agony Warp", "Martial Glory", "Seeds of Strength", "Bounty of Might", "Mycoid Shepherd"])

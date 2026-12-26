@@ -1,0 +1,13 @@
+{
+  "oldVersion": "0.48",
+  "newVersion": "0.49",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/effectV06/properties/node/enum: \u002BcantAttack",
+    "enum #/$defs/effectV06/properties/players/enum: \u002BhighestRollingOpponents"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}
