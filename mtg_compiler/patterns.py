@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, other_casts, optional, prevention, spell_targets, group_bonus, mixed_mana, pay_reveal, token_copy, attack_goad, creature_grants,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, other_casts, optional, prevention, spell_targets, group_bonus, mixed_mana, pay_reveal, token_copy, attack_goad, creature_grants, planeswalkers, chosen_destroy, library_top, class_levels,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -2061,6 +2061,15 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
                                            "proposedNodeShape": {"note": built.reason}}}
         if built is not None:
             return ("P180_c13" if reader in (mixed_mana, group_bonus, pay_reveal) else "P188_c14a"), built
+    text, man = " ".join(s.split()), events._manifest()
+    for reader in (planeswalkers, chosen_destroy, library_top, class_levels):   # P200-P215
+        args = (lambda t: _read_sentence(t, dsl)[1],) if reader in (planeswalkers, chosen_destroy) else ()
+        built = reader.read(text, man, dsl, *args)
+        if isinstance(built, Refused):
+            return None, {"missing_only": {"construct": built.construct, "oraclePhrase": s.strip(),
+                                           "proposedNodeShape": {"note": built.reason}}}
+        if built is not None:
+            return "P200_c14b", built
     early = _read_043(s, dsl)                              # P164-P175 (DSL 0.43)
     if early is not None:
         return early
@@ -2554,6 +2563,9 @@ def parse_text(
     chosen = choices.read_text(oracle_text, events._manifest(), dsl, parse_text)   # P160-P163: bullets and gift (0.43)
     if chosen is not None:
         return chosen
+    classed = class_levels.read_text(oracle_text, events._manifest(), dsl, parse_text)   # P212 (0.46)
+    if classed is not None:
+        return classed
     lines, ways = other_casts.split_ways(mark_after_activated(oracle_text), dsl)     # P176: overload, flashback (0.44)
     marked = batch7.strip_ability_words(lines, dsl)        # card batch 7: 'Landfall — Whenever ...'
     if dsl_at_least(dsl, "0.25"):
@@ -2571,7 +2583,8 @@ def parse_text(
     marked = other_casts.join(marked, dsl)                 # P179
     marked = mixed_mana.join(marked, dsl)                  # P181/P182
     marked = pay_reveal.join(marked, dsl)                  # P187
-    for reader in (token_copy, attack_goad, creature_grants):   # P188-P199
+    for reader in (token_copy, attack_goad, creature_grants,    # P188-P199
+                   planeswalkers, chosen_destroy, class_levels):        # P200-P215
         marked = reader.join(marked, dsl)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
@@ -2609,7 +2622,8 @@ def parse_text(
     # A roll on a card whose text depends on the result is refused with it (`dice.py`): never a roll without the
     # table or the "equal to the result" that gives it meaning (C4). Checked here, over the whole card, because the
     # result sentence is often bound to the roll's activated ability and never reaches parse_sentences.
-    unread = [s for s in sentences if batch14.read(s, events._manifest(), dsl, lambda t: (None, {})) is None]
+    unread = [s for s in sentences if batch14.read(s, events._manifest(), dsl, lambda t: (None, {})) is None
+              and not class_levels.ROLL_BENEATH.fullmatch(" ".join(s.split()))]
     if dice.has_result_text(unread) and (dice.has_roll(abilities) or dice.has_roll(spell)):
         abilities = [a for a in abilities if not dice.has_roll(a)]
         spell = None if dice.has_roll(spell) else spell

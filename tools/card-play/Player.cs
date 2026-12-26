@@ -178,6 +178,15 @@ sealed class Game(CardDatabase db, JsonElement script)
                     Settle();
                     break;
                 }
+            case "topPlayable":   // ["topPlayable", seat, "CastSpell" | "PlayLand", true|false]: the top card itself, offered now
+                {
+                    var req = Priority(s[1].GetInt32());
+                    var type = Enum.Parse<PriorityActionType>(s[2].GetString()!);
+                    var top = engine.ViewFor(s[1].GetInt32()).Self.LibraryTop ?? throw new Exception("no top card is seen");
+                    bool found = req.Available.Any(a => a.CardObjectId == top.ObjectId && a.Type == type && a.Payable);
+                    Expect(found == s[3].GetBoolean(), $"{type} of the top card: expected {s[3]}, got {found}");
+                    break;
+                }
             case "offersMana":   // ["offersMana", seat, card, true|false]: a mana ability that makes something
                 {
                     var req = Priority(s[1].GetInt32());
@@ -215,19 +224,30 @@ sealed class Game(CardDatabase db, JsonElement script)
                     Expect(found == s[4].GetBoolean(), $"offered: expected {s[4]}, got {found}");
                     break;
                 }
+            case "wantTop":   // ["wantTop", seat, card]: another seed until that seat sees the card on top (a condition, not a result)
+                Priority(s[1].GetInt32());
+                if (engine.ViewFor(s[1].GetInt32()).Self.LibraryTop?.DefinitionId != s[2].GetString()) throw new Retry();
+                break;
             case "resolve": Resolve(); break;
             case "resolveOne": ResolveOne(); break;
             case "to": To(s[1].GetInt32(), Enum.Parse<TurnStep>(s[2].GetString()!)); break;
-            case "attack":   // ["attack", seat, [cards], defender]
+            case "attack":   // ["attack", seat, [cards], defender, "refused"?]; a defender is a seat or {"card": planeswalker}
                 {
                     var req = Until<DeclareAttackersRequest>(s[1].GetInt32());
-                    var list = Strings(s[2]).Aggregate(new List<AttackAssignment>(), (acc, card) =>
+                    var defenders = s[3].ValueKind == JsonValueKind.Array ? s[3].EnumerateArray().ToList() : [];
+                    var list = Strings(s[2]).Select((card, n) => (card, n)).Aggregate(new List<AttackAssignment>(), (acc, one) =>
                     {
-                        var p = engine.ViewFor(0).Battlefield.First(x => x.DefinitionId == card && x.Controller == req.PlayerIndex
+                        var p = engine.ViewFor(0).Battlefield.First(x => x.DefinitionId == one.card && x.Controller == req.PlayerIndex
                             && !acc.Any(a => a.AttackerId == x.ObjectId));
-                        acc.Add(new AttackAssignment(p.ObjectId, s[3].GetInt32()));
+                        acc.Add(Attacking(p.ObjectId, defenders.Count > 0 ? defenders[one.n] : s[3]));
                         return acc;
                     });
+                    if (s.GetArrayLength() > 4)
+                    {
+                        var res = engine.SubmitDecision(new DeclareAttackersResponse(req.RequestId, req.PlayerIndex, [.. list]));
+                        Expect(!res.Ok, "the attack is accepted");
+                        break;
+                    }
                     Send(new DeclareAttackersResponse(req.RequestId, req.PlayerIndex, [.. list]));
                     Settle();
                     break;
@@ -306,6 +326,13 @@ sealed class Game(CardDatabase db, JsonElement script)
             throw new Exception($"{type} {card}#{index} is not offered; offered: "
                 + string.Join(", ", req.Available.Select(a => $"{a.Type} {a.DefinitionId}#{a.AbilityIndex}")));
         Send(new PriorityActionResponse(req.RequestId, seat, all[0].Type, all[0].CardObjectId, index));
+    }
+
+    private AttackAssignment Attacking(int attacker, JsonElement defender)
+    {
+        if (defender.ValueKind == JsonValueKind.Number) return new AttackAssignment(attacker, defender.GetInt32());
+        var walker = Perm(defender.GetProperty("card").GetString()!, null);
+        return new AttackAssignment(attacker, walker.Controller) { PlaneswalkerId = walker.ObjectId };
     }
 
     private Target Aim(JsonElement t)
@@ -546,6 +573,17 @@ sealed class Game(CardDatabase db, JsonElement script)
                     Send(new AlternativeCostResponse(id, p, at));
                     break;
                 }
+            case ChooseObjectsRequest c:   // "objects": the permanents chosen, by name; the options offered are noted
+                {
+                    var all = engine.ViewFor(0).Battlefield;
+                    var offered = c.Options.Select(o => all.First(x => x.ObjectId == o).DefinitionId).Order();
+                    asked.Add($"choose seat={p} {string.Join(",", offered)}");
+                    ImmutableArray<int> pick = Answer("objects") is { } want
+                        ? [.. Strings(want).Select(n => c.Options.First(o => all.First(x => x.ObjectId == o).DefinitionId == n))]
+                        : [.. c.Options.Take(c.Min ?? c.Count)];
+                    Send(new ChooseObjectsResponse(id, p, pick));
+                    break;
+                }
             case SearchLibraryRequest s:
                 asked.Add($"search seat={p}");
                 Send(new SearchLibraryResponse(id, p, [.. s.Eligible.Take(s.Max)]));
@@ -623,6 +661,8 @@ sealed class Game(CardDatabase db, JsonElement script)
                         var have = p.Counters?.FirstOrDefault(x => x.Name == f.Value[0].GetString())?.Count ?? 0;
                         Expect(have >= f.Value[1].GetInt32(), $"{card} has {have} {f.Value[0]} counters");
                         break;
+                    case "loyalty": Same(p.Loyalty ?? -999, f.Value, $"{card} loyalty"); break;
+                    case "level": Same(p.Level ?? 1, f.Value, $"{card} level"); break;
                     case "keyword": Expect(p.Keywords.Contains(f.Value.GetString()!), $"{card} has no {f.Value}: {string.Join(",", p.Keywords)}"); break;
                     case "noKeyword": Expect(!p.Keywords.Contains(f.Value.GetString()!), $"{card} has {f.Value}"); break;
                 }
@@ -653,8 +693,24 @@ sealed class Game(CardDatabase db, JsonElement script)
                 case "exile":   // ["card", count]
                     Same(view.Exile.Count(x => x.DefinitionId == f.Value[0].GetString()), f.Value[1], $"{f.Value[0]} in exile");
                     break;
+                case "inHand":   // ["card", count]: in that seat's own hand
+                    Same(engine.ViewFor(seat).Self.Hand.Count(x => x.DefinitionId == f.Value[0].GetString()), f.Value[1], $"{f.Value[0]} in seat {seat}'s hand");
+                    break;
+                case "top":   // the library's top card as that seat sees it, "" when it sees none
+                    var top = engine.ViewFor(seat).Self.LibraryTop?.DefinitionId ?? "";
+                    Expect(top == f.Value.GetString(), $"seat {seat} sees \"{top}\" on top");
+                    break;
+                case "exileSeenBy":   // [viewer, "card", count]: exiled cards that seat can name
+                    Same(engine.ViewFor(f.Value[0].GetInt32()).Exile.Count(x => x.DefinitionId == f.Value[1].GetString()), f.Value[2],
+                        $"{f.Value[1]} seen in exile by seat {f.Value[0]}");
+                    break;
                 case "hexproofPlayer": Expect(me.HexproofThisTurn == f.Value.GetBoolean(), $"seat {seat} hexproof: {me.HexproofThisTurn}"); break;
                 case "rolled": Same(Rolls().Count, f.Value, "dice rolled"); break;
+                case "ignored":   // dice rolled and ignored, none of them above a die that was kept
+                    var dice = engine.Log.OfType<DiceRolledEvent>().ToList();
+                    Same(dice.Sum(e => e.Ignored?.Length ?? 0), f.Value, "dice ignored");
+                    Expect(dice.All(e => e.Ignored is not { Length: > 0 } low || low.Max() <= e.Results.Min()), "a higher die was ignored");
+                    break;
                 case "asked":   // the questions asked since the last such check, exactly
                     var list = Strings(f.Value);
                     Expect(asked.SequenceEqual(list), $"asked [{string.Join("; ", asked)}], expected [{string.Join("; ", list)}]");

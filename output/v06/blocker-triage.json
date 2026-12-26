@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 17,
+  "cardsNotFullySupported": 9,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -20,32 +20,8 @@
     },
     {
       "cardsBlocked": [
-        "Banishing Slash",
-        "Druid of Purification",
-        "Summon: Yojimbo",
-        "The Eternal Wanderer",
-        "The Wandering Emperor"
-      ],
-      "cardsUnblocked": [],
-      "id": "destroy-nonCreature",
-      "proposedNodeShape": {
-        "node": "destroy",
-        "target": {
-          "mode": "target",
-          "of": "permanent",
-          "types": [
-            "Artifact"
-          ]
-        }
-      },
-      "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
-    },
-    {
-      "cardsBlocked": [
         "Leonardo, Sewer Samurai",
-        "Mystic Forge",
         "Strionic Resonator",
-        "The Wandering Emperor",
         "Wyll's Reversal"
       ],
       "cardsUnblocked": [],
@@ -58,28 +34,20 @@
     },
     {
       "cardsBlocked": [
-        "Barbarian Class",
-        "Mosswort Bridge",
-        "Mystic Forge",
-        "Strionic Resonator"
+        "Chaos Dragon",
+        "Summon: Yojimbo"
       ],
       "cardsUnblocked": [],
-      "id": "activated-other-effects",
+      "id": "attack-restrictions",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "destroy|copyAbility|goad|removeKeyword"
-          }
-        ],
-        "kind": "activated"
+        "amount": "{2}",
+        "static": "attackTax|mustAttack|mustBlock"
       },
-      "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
+      "title": "attack taxes, must-attack, blocking restrictions"
     },
     {
       "cardsBlocked": [
-        "Barbarian Class",
         "Chaos Dragon",
-        "Underdark Rift",
         "Wyll's Reversal"
       ],
       "cardsUnblocked": [],
@@ -93,69 +61,6 @@
     },
     {
       "cardsBlocked": [
-        "Chaos Dragon",
-        "Summon: Yojimbo",
-        "The Eternal Wanderer"
-      ],
-      "cardsUnblocked": [],
-      "id": "attack-restrictions",
-      "proposedNodeShape": {
-        "amount": "{2}",
-        "static": "attackTax|mustAttack|mustBlock"
-      },
-      "title": "attack taxes, must-attack, blocking restrictions"
-    },
-    {
-      "cardsBlocked": [
-        "Druid of Purification",
-        "The Eternal Wanderer",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "choose-on-entry",
-      "proposedNodeShape": {
-        "asEnters": {
-          "choose": "creatureType|color|mode"
-        }
-      },
-      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
-    },
-    {
-      "cardsBlocked": [
-        "Banishing Slash",
-        "The Eternal Wanderer",
-        "The Wandering Emperor"
-      ],
-      "cardsUnblocked": [],
-      "id": "token-activated-or-spell",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "createToken",
-            "target": "<player or its controller>"
-          }
-        ]
-      },
-      "title": "createToken from an activated ability, a non-fixed-player spell, or a second effect"
-    },
-    {
-      "cardsBlocked": [
-        "Summon: Yojimbo",
-        "Underdark Rift",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "variable-amounts",
-      "proposedNodeShape": {
-        "amount": {
-          "kind": "count",
-          "of": "<selector>"
-        }
-      },
-      "title": "X and counted amounts"
-    },
-    {
-      "cardsBlocked": [
         "Cathedral of Serra",
         "Mountain Stronghold"
       ],
@@ -166,74 +71,6 @@
         "static": "grantAbility"
       },
       "title": "granting a quoted ability"
-    },
-    {
-      "cardsBlocked": [
-        "Barbarian Class",
-        "Mosswort Bridge"
-      ],
-      "cardsUnblocked": [],
-      "id": "keywords-new",
-      "proposedNodeShape": {
-        "keywords": [
-          "shroud",
-          "unblockable",
-          "protection",
-          "myriad",
-          "changeling"
-        ]
-      },
-      "title": "keywords not in the manifest (shroud, can't be blocked, myriad, landwalk, changeling, protection, menace grants, ward grants, riot, hideaway)"
-    },
-    {
-      "cardsBlocked": [
-        "Banishing Slash",
-        "The Eternal Wanderer"
-      ],
-      "cardsUnblocked": [],
-      "id": "multi-effect",
-      "proposedNodeShape": {
-        "abilityKinds": {
-          "spell": {
-            "implementedEffects": 2
-          },
-          "triggered": {
-            "implementedEffects": 2
-          }
-        }
-      },
-      "title": "two or more effects in one spell or trigger"
-    },
-    {
-      "cardsBlocked": [
-        "The Eternal Wanderer",
-        "The Wandering Emperor"
-      ],
-      "cardsUnblocked": [],
-      "id": "planeswalker",
-      "proposedNodeShape": {
-        "abilities": [
-          {
-            "costs": [
-              {
-                "amount": -2,
-                "cost": "loyalty"
-              }
-            ],
-            "effects": [
-              "<effect>"
-            ],
-            "kind": "activated",
-            "limit": "oncePerTurn",
-            "timing": "sorcery"
-          }
-        ],
-        "loyalty": 3,
-        "types": [
-          "Planeswalker"
-        ]
-      },
-      "title": "Planeswalker card type and loyalty abilities (loyalty costs, one per turn at sorcery speed, damage to and attacks on planeswalkers)"
     },
     {
       "cardsBlocked": [
@@ -255,46 +92,34 @@
     },
     {
       "cardsBlocked": [
-        "Barbarian Class",
-        "Chaos Dragon"
+        "Summon: Yojimbo",
+        "Wyll's Reversal"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-events",
+      "id": "variable-amounts",
       "proposedNodeShape": {
-        "trigger": {
-          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
-          "source": "<selector>"
+        "amount": {
+          "kind": "count",
+          "of": "<selector>"
         }
       },
-      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
+      "title": "X and counted amounts"
     },
     {
       "cardsBlocked": [
-        "The Eternal Wanderer",
-        "Underdark Rift"
+        "Strionic Resonator"
       ],
       "cardsUnblocked": [],
-      "id": "zone-return",
+      "id": "activated-other-effects",
       "proposedNodeShape": {
-        "node": "moveZone",
-        "target": {
-          "of": "card",
-          "zone": "graveyard"
-        },
-        "until": "<event>"
+        "effects": [
+          {
+            "node": "destroy|copyAbility|goad|removeKeyword"
+          }
+        ],
+        "kind": "activated"
       },
-      "title": "return, flicker or exile-until across zones"
-    },
-    {
-      "cardsBlocked": [
-        "Underdark Rift"
-      ],
-      "cardsUnblocked": [],
-      "id": "activated-cost-kinds",
-      "proposedNodeShape": {
-        "cost": "exert|exile|sacrificeOther|removeCounters"
-      },
-      "title": "activation costs: exert, exile self, sacrifice another, remove named counters, untap symbol"
+      "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
     },
     {
       "cardsBlocked": [
@@ -314,19 +139,16 @@
     },
     {
       "cardsBlocked": [
-        "Barbarian Class"
+        "Wyll's Reversal"
       ],
       "cardsUnblocked": [],
-      "id": "class-levels",
+      "id": "choose-on-entry",
       "proposedNodeShape": {
-        "levels": [
-          {
-            "abilities": [],
-            "cost": "{1}{R}"
-          }
-        ]
+        "asEnters": {
+          "choose": "creatureType|color|mode"
+        }
       },
-      "title": "Class levels"
+      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
     },
     {
       "cardsBlocked": [
@@ -343,15 +165,21 @@
     },
     {
       "cardsBlocked": [
-        "Banishing Slash"
+        "Summon: Yojimbo"
       ],
       "cardsUnblocked": [],
-      "id": "effect-condition",
+      "id": "destroy-nonCreature",
       "proposedNodeShape": {
-        "if": "<condition>",
-        "node": "<effect>"
+        "node": "destroy",
+        "target": {
+          "mode": "target",
+          "of": "permanent",
+          "types": [
+            "Artifact"
+          ]
+        }
       },
-      "title": "a condition on one effect of a resolving spell or ability ('then if you control ...', '... if it's a Samurai card')"
+      "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
     },
     {
       "cardsBlocked": [
@@ -386,20 +214,6 @@
     },
     {
       "cardsBlocked": [
-        "Mystic Forge"
-      ],
-      "cardsUnblocked": [],
-      "id": "library-top",
-      "proposedNodeShape": {
-        "count": 4,
-        "node": "lookAtTop",
-        "rest": "bottomRandom",
-        "take": "<selector>"
-      },
-      "title": "look at, reveal, exile or play cards from the top of a library"
-    },
-    {
-      "cardsBlocked": [
         "Crown of Gondor"
       ],
       "cardsUnblocked": [],
@@ -420,33 +234,6 @@
         ]
       },
       "title": "the monarch (become the monarch, 'if you're the monarch', 'if there is no monarch')"
-    },
-    {
-      "cardsBlocked": [
-        "The Wandering Emperor"
-      ],
-      "cardsUnblocked": [],
-      "id": "previous-target-ref",
-      "proposedNodeShape": {
-        "target": {
-          "ref": "targetOfPreviousEffect"
-        }
-      },
-      "title": "a later effect on the object an earlier effect of the same ability targeted ('It gains ...', 'That creature ...')"
-    },
-    {
-      "cardsBlocked": [
-        "The Eternal Wanderer"
-      ],
-      "cardsUnblocked": [],
-      "id": "sacrifice-players",
-      "proposedNodeShape": {
-        "chooser": "thatPlayer",
-        "node": "sacrifice",
-        "player": "<selector of players>",
-        "target": "<selector>"
-      },
-      "title": "a player other than the source's controller sacrifices (each player, that player, of their choice, all not chosen)"
     },
     {
       "cardsBlocked": [
@@ -475,20 +262,17 @@
     },
     {
       "cardsBlocked": [
-        "Barbarian Class"
+        "Chaos Dragon"
       ],
       "cardsUnblocked": [],
-      "id": "trigger-grant",
+      "id": "trigger-events",
       "proposedNodeShape": {
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "node": "grantKeyword"
-          }
-        ],
-        "kind": "triggered"
+        "trigger": {
+          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
+          "source": "<selector>"
+        }
       },
-      "title": "temporary keyword or pump granted by a trigger"
+      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
     },
     {
       "cardsBlocked": [
@@ -514,29 +298,6 @@
   "groups": [
     {
       "capabilities": [
-        "destroy-nonCreature",
-        "planeswalker"
-      ],
-      "cards": [
-        "The Eternal Wanderer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "+N: exile up to one target artifact or creature."
-    },
-    {
-      "capabilities": [
-        "planeswalker"
-      ],
-      "cards": [
-        "The Wandering Emperor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "+N: put a +N/+N counter on up to one target creature."
-    },
-    {
-      "capabilities": [
         "dice"
       ],
       "cards": [
@@ -548,18 +309,6 @@
     },
     {
       "capabilities": [
-        "planeswalker",
-        "token-activated-or-spell"
-      ],
-      "cards": [
-        "The Eternal Wanderer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "N: create a N/N white samurai creature token with double strike."
-    },
-    {
-      "capabilities": [
         "dice"
       ],
       "cards": [
@@ -568,29 +317,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "N—N | you may choose new targets for that spell or ability."
-    },
-    {
-      "capabilities": [
-        "activate-timing"
-      ],
-      "cards": [
-        "Underdark Rift"
-      ],
-      "class": "compiler-only",
-      "count": 1,
-      "phrase": "activate only as a sorcery."
-    },
-    {
-      "capabilities": [
-        "planeswalker",
-        "rules-effects"
-      ],
-      "cards": [
-        "The Wandering Emperor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "as long as ~ entered this turn, you may activate her loyalty abilities any time you could cast an instant."
     },
     {
       "capabilities": [
@@ -617,28 +343,6 @@
     },
     {
       "capabilities": [
-        "destroy-nonCreature"
-      ],
-      "cards": [
-        "Druid of Purification"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "destroy each permanent chosen this way."
-    },
-    {
-      "capabilities": [
-        "destroy-nonCreature"
-      ],
-      "cards": [
-        "Banishing Slash"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "destroy up to one target artifact, enchantment, or tapped creature."
-    },
-    {
-      "capabilities": [
         "rules-effects"
       ],
       "cards": [
@@ -647,29 +351,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "during your turn, you may cast creature spells with power or toughness N or less from your graveyard."
-    },
-    {
-      "capabilities": [
-        "multi-effect",
-        "sacrifice-players"
-      ],
-      "cards": [
-        "The Eternal Wanderer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "each player sacrifices all creatures they control not chosen this way."
-    },
-    {
-      "capabilities": [
-        "keywords-new"
-      ],
-      "cards": [
-        "Mosswort Bridge"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "hideaway N."
     },
     {
       "capabilities": [
@@ -710,18 +391,6 @@
     },
     {
       "capabilities": [
-        "class-levels",
-        "dice"
-      ],
-      "cards": [
-        "Barbarian Class"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll."
-    },
-    {
-      "capabilities": [
         "attack-restrictions",
         "saga"
       ],
@@ -731,17 +400,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "ii, iii — until your next turn, creatures can't attack you unless their controller pays {M} for each of those creatures."
-    },
-    {
-      "capabilities": [
-        "previous-target-ref"
-      ],
-      "cards": [
-        "The Wandering Emperor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "it gains first strike until end of turn."
     },
     {
       "capabilities": [
@@ -768,31 +426,6 @@
     },
     {
       "capabilities": [
-        "attack-restrictions",
-        "planeswalker"
-      ],
-      "cards": [
-        "The Eternal Wanderer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "no more than one creature can attack ~ each combat."
-    },
-    {
-      "capabilities": [
-        "dice",
-        "variable-amounts",
-        "zone-return"
-      ],
-      "cards": [
-        "Underdark Rift"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "put target artifact, creature, or planeswalker into its owner's library just beneath the top x cards of that library, where x is the result."
-    },
-    {
-      "capabilities": [
         "granted-abilities",
         "static-subtype-or-filter"
       ],
@@ -802,17 +435,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "red legendary creatures you control have \"bands with other legendary creatures.\"."
-    },
-    {
-      "capabilities": [
-        "zone-return"
-      ],
-      "cards": [
-        "The Eternal Wanderer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "return that card to the battlefield under its owner's control at the beginning of that player's next end step."
     },
     {
       "capabilities": [
@@ -850,19 +472,6 @@
     },
     {
       "capabilities": [
-        "effect-condition",
-        "multi-effect",
-        "token-activated-or-spell"
-      ],
-      "cards": [
-        "Banishing Slash"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "then if you control an artifact and an enchantment, create a N/N white samurai creature token with vigilance."
-    },
-    {
-      "capabilities": [
         "cost-modifiers",
         "monarch"
       ],
@@ -887,31 +496,6 @@
     },
     {
       "capabilities": [
-        "choose-on-entry"
-      ],
-      "cards": [
-        "Druid of Purification"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when ~ enters, starting with you, each player may choose an artifact or enchantment you don't control."
-    },
-    {
-      "capabilities": [
-        "class-levels",
-        "keywords-new",
-        "trigger-events",
-        "trigger-grant"
-      ],
-      "cards": [
-        "Barbarian Class"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "whenever you roll one or more dice, target creature you control gets +N/+N and gains menace until end of turn."
-    },
-    {
-      "capabilities": [
         "granted-abilities",
         "static-subtype-or-filter"
       ],
@@ -921,29 +505,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "white legendary creatures you control have \"bands with other legendary creatures.\"."
-    },
-    {
-      "capabilities": [
-        "planeswalker"
-      ],
-      "cards": [
-        "The Wandering Emperor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you gain N life."
-    },
-    {
-      "capabilities": [
-        "library-top",
-        "rules-effects"
-      ],
-      "cards": [
-        "Mystic Forge"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may cast artifact spells and colorless spells from the top of your library."
     },
     {
       "capabilities": [
@@ -959,29 +520,6 @@
     },
     {
       "capabilities": [
-        "library-top"
-      ],
-      "cards": [
-        "Mystic Forge"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "you may look at the top card of your library any time."
-    },
-    {
-      "capabilities": [
-        "activated-cost-kinds",
-        "dice"
-      ],
-      "cards": [
-        "Underdark Rift"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}, exile ~: roll a d10."
-    },
-    {
-      "capabilities": [
         "activated-other-effects"
       ],
       "cards": [
@@ -993,41 +531,6 @@
     },
     {
       "capabilities": [
-        "activated-other-effects"
-      ],
-      "cards": [
-        "Mosswort Bridge"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}: you may play the exiled card without paying its mana cost if creatures you control have total power N or greater."
-    },
-    {
-      "capabilities": [
-        "activated-other-effects",
-        "class-levels"
-      ],
-      "cards": [
-        "Barbarian Class"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}: level N."
-    },
-    {
-      "capabilities": [
-        "activated-other-effects",
-        "library-top"
-      ],
-      "cards": [
-        "Mystic Forge"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{T}, pay N life: exile the top card of your library."
-    },
-    {
-      "capabilities": [
         "attack-restrictions"
       ],
       "cards": [
@@ -1036,42 +539,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "~ attacks each combat if able."
-    },
-    {
-      "capabilities": [
-        "planeswalker",
-        "token-activated-or-spell"
-      ],
-      "cards": [
-        "The Wandering Emperor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "−N: create a N/N white samurai creature token with vigilance."
-    },
-    {
-      "capabilities": [
-        "destroy-nonCreature",
-        "planeswalker"
-      ],
-      "cards": [
-        "The Wandering Emperor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "−N: exile target tapped creature."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry",
-        "planeswalker"
-      ],
-      "cards": [
-        "The Eternal Wanderer"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "−N: for each player, choose a creature that player controls."
     }
   ],
   "oneCompilerOnlyGroupAway": [],

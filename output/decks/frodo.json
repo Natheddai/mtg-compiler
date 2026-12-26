@@ -250,9 +250,7 @@
     {
       "name": "Mystic Forge",
       "count": 1,
-      "status": "residue",
-      "blocker": "You may look at the top card of your library any time.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Norn's Annex",
@@ -3198,6 +3196,65 @@
             {
               "cost": "mana",
               "amount": "{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mystic_forge",
+      "oracleId": "994bc16d-fdc6-475c-96df-beeb4d5aa03e",
+      "name": "Mystic Forge",
+      "manaCost": "{4}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "You may look at the top card of your library any time.\nYou may cast artifact spells and colorless spells from the top of your library.\n{T}, Pay 1 life: Exile the top card of your library.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "seeTopCard",
+          "players": "you",
+          "duration": "whileSourceRemains"
+        },
+        {
+          "kind": "static",
+          "static": "castFromTop",
+          "players": "you",
+          "spells": {
+            "of": "spell",
+            "anyOf": [
+              {
+                "types": [
+                  "Artifact"
+                ]
+              },
+              {
+                "colorless": true
+              }
+            ]
+          },
+          "duration": "whileSourceRemains"
+        },
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "tap"
+            },
+            {
+              "cost": "payLife",
+              "amount": 1
+            }
+          ],
+          "effects": [
+            {
+              "node": "exileTop",
+              "count": 1,
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
             }
           ]
         }

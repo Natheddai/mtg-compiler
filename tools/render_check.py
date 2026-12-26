@@ -365,6 +365,9 @@ def cond(c, ctx, neg=False):
         raise Unread("is")
     if k == "step" and c.get("step") == "endOfCombat": return "it's the end of combat"
     if k == "firstCombatPhase": return "it's the first combat phase of the turn"
+    if k == "controlsEach":
+        need(c, "condition types", k)
+        return "you control " + perm([article(x.lower()) for x in c["types"]], "and")
     raise Unread(f"condition {k}")
 
 # ------------------------------------------------------------------ costs
@@ -391,6 +394,13 @@ def cost(c, ctx, verb=True):
         need(c, "cost kind count", "removeCounters"); n = c["count"]; kd = {"p1p1": E("+1/+1")}.get(c["kind"], c["kind"])
         if n == {"kind": "x"}: return f"remove x {kd} counters from ~"
         return f"remove {'(?:a|an) ' + kd + ' counter' if n == 1 else num(n) + ' ' + kd + ' counters'} from ~"
+    if k == "loyalty":
+        need(c, "cost amount", k); n = c["amount"]
+        return E(("+" if n > 0 else "-" if n < 0 else "") + str(abs(n)))
+    if k == "exile":
+        need(c, "cost selector", "exile cost")
+        if c["selector"] != {"self": True}: raise Unread("exile cost")
+        return "exile ~"
     raise Unread(f"cost {k}")
 
 # ------------------------------------------------------------------ effects
@@ -619,8 +629,12 @@ def look_top(e, ctx):
     return r
 
 def move(e, ctx):
-    need(e, "node destination target until under delayUntil optional count", "moveZone")
+    need(e, "node destination target until under delayUntil optional count beneath", "moveZone")
     t = e["target"]; d = e["destination"]
+    if "beneath" in e:
+        need(e, "node destination target beneath", "put beneath")
+        if d != "library" or e["beneath"] != {"kind": "diceResult"}: raise Unread("put beneath")
+        return f"put {obj(t, ctx)} into its owner's library just beneath the top x cards of that library, where x is the result"
     if "count" in e:
         if d != "libraryTop" or t != {"of": "card", "zone": "hand", "mode": "chosen", "controller": "you"}: raise Unread("counted move")
         return f"put {num(e['count'])} cards from your hand on top of your library in any order"
@@ -630,8 +644,9 @@ def move(e, ctx):
         return ("return that card to the battlefield under your control if it's "
                 + article(perm([x.lower() for x in t["subtypes"]], "or")) + " card")
     o = obj(t, ctx)
-    if e.get("delayUntil") not in (None, "endStep"): raise Unread("delay")
-    late = " at the beginning of the next end step" if e.get("delayUntil") else ""
+    late = {None: "", "endStep": " at the beginning of the next end step",
+            "ownersNextEndStep": " at the beginning of (?:that player's|its owner's) next end step"}.get(e.get("delayUntil"))
+    if late is None: raise Unread("delay")
     own = "(?:its|their|that card's|that player's)"
     if d == "hand":
         if t.get("self") and ctx.get("zone") == "graveyard" or t.get("self") and ctx.get("dies"): return f"return {o} (?:from your graveyard )?to (?:your|its owner's) hand"
@@ -710,6 +725,16 @@ def effect(e, ctx):
     if n == "choose":
         need(e, "node choice", n); return "choose a " + {"creatureType": "creature type", "color": "color"}[e["choice"]]
     if n == "lookTop": return look_top(e, ctx)
+    if n == "playExiled": need(e, "node", n); return "play the exiled card without paying its mana cost"
+    if n == "destroy" and "chosenBy" in e:
+        need(e, "node target chosenBy", n); t = e["target"]
+        if e["chosenBy"] != "eachPlayer" or t.get("mode") != "chosen" or t.get("controller") != "opponent": raise Unread("chosen by each player")
+        what = article(noun({k: v for k, v in t.items() if k not in ("mode", "controller")}))
+        return f"starting with you, each player may choose {what} you don't control\\. destroy each permanent chosen this way"
+    if n == "sacrifice" and "except" in e:
+        need(e, "node target except", n)
+        if e["target"] != {"mode": "each", "of": "permanent", "types": ["Creature"]} or e["except"] != {"chosenForEachPlayer": 1}: raise Unread("sacrifice except")
+        return r"for each player, choose a creature that player controls\. each player sacrifices all creatures they control not chosen this way"
     if n == "tap" and e["target"].get("controller") == "eachOpponent":
         need(e, "node target", n); t = e["target"]
         if t.get("mode") != "target" or t.get("quantity") != {"kind": "upTo", "n": 1}: raise Unread("per-opponent quantity")
@@ -785,6 +810,7 @@ def effect(e, ctx):
         if isinstance(c, int): what = "the top card" if c == 1 else f"the top {num(c)} cards"
         else: what = "the top x cards"; wherex = ", where x is " + amount_x(c, ctx)
         it = alt("that card", "it") if c == 1 else alt("those cards", "them")
+        if "play" not in e: return f"exile {what} of your library{wherex}"
         may = {"untilEndOfTurn": rf"\. until end of turn, you may play {it}",
                "untilEndOfYourNextTurn": rf"\. until the end of your next turn, you may play {it}",
                "untilYourNextEndStep": rf"\. you may play {it} until your next end step"}
@@ -894,7 +920,10 @@ def effects(es, ctx):
         if o: t = alt("you may " + re.sub(r"^\(\?:(\w+)\|you \1\)", r"\1", t), "you may have " + t.replace(" deals ", " deal "))
         if iy: t = "if you do, " + t
         if iff:
-            if iff["condition"] == "compare":
+            if iff["condition"] == "compare" and iff["left"].get("kind") == "total":
+                if iff["op"] != "atLeast" or iff["left"] != {"kind": "total", "stat": "power", "of": {"of": "permanent", "controller": "you", "types": ["Creature"]}}: raise Unread("compare total")
+                t = f"{t} if creatures you control have total power {num(iff['right'])} or greater"
+            elif iff["condition"] == "compare":
                 L, R_ = iff["left"], iff["right"]
                 if (iff["op"], L, R_) != ("atLeast", {"kind": "statOf", "stat": "power", "of": "triggerObject"}, {"kind": "greatest", "stat": "power", "of": {"of": "permanent", "types": ["Creature"]}}): raise Unread("compare")
                 t = "if it has the greatest power or is tied for greatest power among creatures on the battlefield, " + t
@@ -1181,6 +1210,12 @@ def ability(a, ctx0):
         need(a, "kind trigger effects interveningIf limit ifChosen", k)
         if a.get("ifChosen"):   # a line of its own after "choose Khans or Dragons"
             return [E("• " + a["ifChosen"].lower() + " — ") + o for o in ability({x: y for x, y in a.items() if x != "ifChosen"}, ctx0)]
+        first = a["effects"][0] if a["effects"] else {}
+        if first.get("faceDown"):   # 702.75a: hideaway N is this trigger, printed as the keyword
+            need(first, "node count take destination faceDown rest", "hideaway")
+            if a["trigger"] != {"on": "entersBattlefield", "source": {"self": True}} or len(a["effects"]) != 1 or set(a) != {"kind", "trigger", "effects"} \
+                    or (first["node"], first["take"], first["destination"], first["faceDown"], first["rest"]) != ("lookTop", {"exactly": 1}, "exile", True, "bottomRandom"): raise Unread("hideaway")
+            return [f"hideaway {first['count']}"]
         h = trig(a["trigger"], ctx)
         if a.get("interveningIf"): h += ", if " + cond(a["interveningIf"], ctx)
         e = effects(a["effects"], ctx); out = [h + ", " + e]
@@ -1240,6 +1275,33 @@ def ability(a, ctx0):
                 if a["cost"] != "{1}" or a.get("while"): raise Unread("attack cost per")
                 return [f"creatures can't attack {who} unless their controller pays " + E("{x}") + " for each of those creatures, where x is the number of " + count_of({"kind": "count", "of": a["per"]}, ctx)]
             return [(f"as long as {cond(a['while'], ctx)}, " if a.get("while") else "") + f"creatures can't attack {who} unless their controller pays {E(a['cost'].lower())} for each (?:of those creatures|creature they control that's attacking you)"]
+        if s == "seeTopCard":
+            need(a, "kind static players duration", s)
+            if a["players"] != "you" or a["duration"] != "whileSourceRemains": raise Unread(s)
+            return ["you may look at the top card of your library any time"]
+        if s == "castFromTop":
+            need(a, "kind static players spells duration", s); f = a["spells"]; need(f, "of anyOf types", "spells")
+            if a["players"] != "you" or a["duration"] != "whileSourceRemains" or f["of"] != "spell": raise Unread(s)
+            if "anyOf" in f and "types" in f: raise Unread("castFromTop spells")
+            words = []
+            for x in f.get("anyOf") or [{"types": f["types"]}]:
+                if x == {"colorless": True}: words.append("colorless spells")
+                else:
+                    need(x, "types", "castFromTop spells")
+                    words.append(" ".join(w.lower() for w in x["types"]) + " spells")
+            return ["you may cast " + perm(words, "and") + " from the top of your library"]
+        if s == "extraDice":
+            need(a, "kind static players extra duration", s)
+            if a["players"] != "you" or a["duration"] != "whileSourceRemains" or a["extra"] != 1: raise Unread(s)
+            return ["if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll"]
+        if s == "attackLimit":
+            need(a, "kind static affected moreThan duration", s)
+            if a["affected"] != {"self": True} or a["duration"] != "whileSourceRemains": raise Unread(s)
+            return [f"no more than {num(a['moreThan'])} creature can attack ~ each combat"]
+        if s == "loyaltyAtInstantSpeed":
+            need(a, "kind static affected duration while", s)
+            if a["affected"] != {"self": True} or a["duration"] != "asLongAs" or a["while"] != {"condition": "enteredThisTurn"}: raise Unread(s)
+            return ["as long as ~ entered this turn, you may activate (?:her|his|its|their) loyalty abilities any time you could cast an instant"]
         raise Unread(f"static {s}")
     if k == "keyword":
         w = a["keyword"]
@@ -1340,6 +1402,16 @@ AW = re.compile(r"^[a-z0-9 .'!\-]+ — ")
 def check_face(d, printed, name, typeline):
     """returns list of problems"""
     lines = norm(printed, name, typeline)
+    bars = [a for a in d.get("abilities", []) if a.get("kind") == "classLevel"]
+    if bars:
+        at = [i for i, l in enumerate(lines) if re.fullmatch(r"(?:\{[^}]*\})+: level \d+", l)]
+        if "Class" not in d.get("subtypes", []) or len(at) != len(bars): return [("extra", "class level bars")], []
+        probs, unread = check_face({**d, "abilities": [a for a in d["abilities"] if a.get("kind") != "classLevel"]}, "\n".join(lines[:at[0]]), name, typeline)
+        for a, i, j in zip(bars, at, at[1:] + [len(lines)]):
+            if set(a) != {"kind", "level", "cost", "abilities"} or lines[i] != f"{a['cost'].lower()}: level {a['level']}": probs.append(("extra", f"level bar {a.get('level')} v {lines[i]}"))
+            p, u = check_face({"abilities": a["abilities"], "types": d.get("types", []), "subtypes": d.get("subtypes", [])}, "\n".join(lines[i + 1:j]), name, typeline)
+            probs += p; unread += u
+        return probs, unread
     items = []
     rows = []
     for l in lines:   # a die's results table is one ability with the line that rolls
