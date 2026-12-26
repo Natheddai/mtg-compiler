@@ -51,6 +51,7 @@ SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quant
                    "historic",                                            # 0.40 (engine 0.3.57)
                    "sharesTypeWith",                                      # 0.43 (engine 0.3.65)
                    "sharesWithHost",                                      # 0.45 (engine 0.3.69)
+                   "kind", "withTargets",                                 # 0.48 (engine 0.3.79)
                    "colorless")                                           # 0.46 (engine 0.3.76)
 _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 _STAT_WORD = {"power": "power", "toughness": "toughness", "manaValue": "mana value"}
@@ -112,6 +113,13 @@ def render_selector(s: dict, plural: bool = False) -> str:
         return f"a {s['definition']} (definition)"
     of = s.get("of", "any")
     mode = s.get("mode")
+    if of in ("ability", "spellOrAbility"):                            # 0.48: an object on the stack
+        words = ["target"] if mode == "target" else []
+        if of == "ability":
+            words += ([s["kind"]] if "kind" in s else []) + ["ability"] + (["you control"] if s.get("controller") == "you" else [])
+        else:
+            words.append("spell or ability" + (" with one or more targets" if s.get("withTargets") else ""))
+        return " ".join(words)
     if of == "player":
         ctl = s.get("controller")
         who = {"you": "you", "opponent": "opponent"}.get(ctl, "player")
@@ -375,6 +383,7 @@ EFFECTS = {
     "copyPermanent": lambda e: f"~ enters as a copy of {render_selector(e['target'])}",
     "copySpell": lambda e: f"copy {render_selector(e['target'])}"
                            + (" and you may choose new targets" if e.get("newTargets") == "choose" else ""),
+    "chooseNewTargets": lambda e: f"you may choose new targets for {render_selector(e['target'])}",   # 0.48
     "attach": lambda e: f"attach {render_selector(e['attachment'])} to {render_selector(e['to'])}",
     "unattach": lambda e: f"unattach {render_selector(e['attachment'])}",
     "enterTapped": lambda e: "~ enters tapped",
@@ -430,7 +439,13 @@ def _render_roll_dice(e: dict) -> str:
     if e.get("target") != {"controller": "you", "of": "player"}:
         raise Unrenderable("rollDice by a player other than you")
     n = render_amount(e.get("count", 1))
-    return f"roll {'a' if n == '1' else n} d{e.get('sides')}"
+    text = f"roll {'a' if n == '1' else n} d{e.get('sides')}"
+    if "plus" in e:                                                    # 0.48: a number added to the roll, and its rows
+        text += f" and add {render_amount(e['plus'])}"
+        for row in e.get("results", []):
+            span = f"{row['min']}-{row['max']}" if "max" in row else f"{row['min']}+"
+            text += f". {span}: " + ", then ".join(render_effect(x) for x in row["effects"])
+    return text
 
 _SEARCH_DEST = {"battlefield": "onto the battlefield", "battlefieldTapped": "onto the battlefield tapped",
                 "hand": "into your hand", "graveyard": "into your graveyard", "exile": "exile",

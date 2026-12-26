@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 7,
+  "cardsNotFullySupported": 5,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -33,20 +33,6 @@
     },
     {
       "cardsBlocked": [
-        "Chaos Dragon",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "dice",
-      "proposedNodeShape": {
-        "node": "rollDie",
-        "results": [],
-        "sides": 20
-      },
-      "title": "die rolls and result tables"
-    },
-    {
-      "cardsBlocked": [
         "Cathedral of Serra",
         "Mountain Stronghold"
       ],
@@ -57,19 +43,6 @@
         "static": "grantAbility"
       },
       "title": "granting a quoted ability"
-    },
-    {
-      "cardsBlocked": [
-        "Strionic Resonator",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "rules-effects",
-      "proposedNodeShape": {
-        "rule": "<id>",
-        "static": "ruleChange"
-      },
-      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
     },
     {
       "cardsBlocked": [
@@ -91,50 +64,6 @@
     },
     {
       "cardsBlocked": [
-        "Summon: Yojimbo",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "variable-amounts",
-      "proposedNodeShape": {
-        "amount": {
-          "kind": "count",
-          "of": "<selector>"
-        }
-      },
-      "title": "X and counted amounts"
-    },
-    {
-      "cardsBlocked": [
-        "Strionic Resonator"
-      ],
-      "cardsUnblocked": [],
-      "id": "activated-other-effects",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "destroy|copyAbility|goad|removeKeyword"
-          }
-        ],
-        "kind": "activated"
-      },
-      "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
-    },
-    {
-      "cardsBlocked": [
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "choose-on-entry",
-      "proposedNodeShape": {
-        "asEnters": {
-          "choose": "creatureType|color|mode"
-        }
-      },
-      "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
-    },
-    {
-      "cardsBlocked": [
         "Summon: Yojimbo"
       ],
       "cardsUnblocked": [],
@@ -150,6 +79,19 @@
         }
       },
       "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
+    },
+    {
+      "cardsBlocked": [
+        "Chaos Dragon"
+      ],
+      "cardsUnblocked": [],
+      "id": "dice",
+      "proposedNodeShape": {
+        "node": "rollDie",
+        "results": [],
+        "sides": 20
+      },
+      "title": "die rolls and result tables"
     },
     {
       "cardsBlocked": [
@@ -208,32 +150,24 @@
         "kind": "triggered"
       },
       "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
+    },
+    {
+      "cardsBlocked": [
+        "Summon: Yojimbo"
+      ],
+      "cardsUnblocked": [],
+      "id": "variable-amounts",
+      "proposedNodeShape": {
+        "amount": {
+          "kind": "count",
+          "of": "<selector>"
+        }
+      },
+      "title": "X and counted amounts"
     }
   ],
-  "engineVersion": "0.3.78",
+  "engineVersion": "0.3.79",
   "groups": [
-    {
-      "capabilities": [
-        "dice"
-      ],
-      "cards": [
-        "Wyll's Reversal"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "N+ | you may choose new targets for that spell or ability."
-    },
-    {
-      "capabilities": [
-        "dice"
-      ],
-      "cards": [
-        "Wyll's Reversal"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "N—N | you may choose new targets for that spell or ability."
-    },
     {
       "capabilities": [
         "dice",
@@ -245,17 +179,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "at the beginning of combat on your turn, each player rolls a d20."
-    },
-    {
-      "capabilities": [
-        "choose-on-entry"
-      ],
-      "cards": [
-        "Wyll's Reversal"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "choose target spell or ability with one or more targets."
     },
     {
       "capabilities": [
@@ -331,29 +254,6 @@
     },
     {
       "capabilities": [
-        "dice",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Wyll's Reversal"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "roll a d20 and add the greatest power among creatures you control."
-    },
-    {
-      "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
-        "Wyll's Reversal"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "then copy it."
-    },
-    {
-      "capabilities": [
         "granted-abilities",
         "static-subtype-or-filter"
       ],
@@ -363,29 +263,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "white legendary creatures you control have \"bands with other legendary creatures.\"."
-    },
-    {
-      "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
-        "Strionic Resonator",
-        "Wyll's Reversal"
-      ],
-      "class": "engine-gap",
-      "count": 2,
-      "phrase": "you may choose new targets for the copy."
-    },
-    {
-      "capabilities": [
-        "activated-other-effects"
-      ],
-      "cards": [
-        "Strionic Resonator"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "{M}, {T}: copy target triggered ability you control."
     },
     {
       "capabilities": [

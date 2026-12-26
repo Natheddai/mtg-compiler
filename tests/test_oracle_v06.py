@@ -942,7 +942,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.47"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.48"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 
@@ -1070,3 +1070,23 @@ def _level(**kw):
 def test_0_3_76_card_rules(good, bad):
     assert ORACLE.check(good, LATEST).supported
     assert not ORACLE.check(bad, LATEST).supported
+
+
+# Engine 0.3.79 (0.48, D116): the rows of "roll and add, then new targets (and a copy)" are a shape of their own.
+def test_the_rows_of_a_retargeting_roll_are_checked():
+    hit = {"mode": "target", "of": "spellOrAbility", "withTargets": True}
+    aim = {"node": "chooseNewTargets", "target": hit}
+    dup = {"node": "copySpell", "newTargets": "choose", "target": hit}
+
+    def spell(*rows):
+        return {"id": "r", "oracleId": "o-r", "name": "R", "types": ["Instant"], "spell": {
+            "targets": "targetSpellOrAbilityWithTargets", "effects": [{
+                "node": "rollDice", "sides": 20, "target": {"controller": "you", "of": "player"},
+                "plus": {"kind": "greatest", "stat": "power",
+                         "of": {"of": "permanent", "controller": "you", "types": ["Creature"]}},
+                "results": list(rows)}]}}
+    good = spell({"min": 1, "max": 14, "effects": [aim]}, {"min": 15, "effects": [aim, dup]})
+    assert ORACLE.check(good, LATEST).supported
+    for bad in (spell({"min": 1, "max": 14, "effects": [dup]}, {"min": 15, "effects": [aim, dup]}),
+                spell({"min": 1, "max": 14, "effects": [aim]}, {"min": 15, "effects": [aim, aim]})):
+        assert not ORACLE.check(bad, LATEST).supported

@@ -1436,6 +1436,7 @@ public sealed class ManifestOracle
                     || f.Name == "controller" && f.Value.ValueKind == JsonValueKind.String && f.Value.GetString() is "you" or "opponent" || f.Name == "types" && Strings(f.Value) is { } gts && gts.All(t => Has(M.GetProperty("cardTypes"), t)));
                 case "$keyword": return v.ValueKind == JsonValueKind.String && v.GetString() is string kw && Has(M.GetProperty("keywords"), kw) && !Has(M.GetProperty("ownKeywords"), kw) && !kw.Contains(':') && kw != "ward" && kw is not ("protection" or "landwalk");
                 case "$counterRows": return CounterRows(v, all[0]);
+                case "$retargetRows": return RetargetRows(v); // D116
                 case "$copied": return Canon(v) is "{\"self\":true}" || Str(v, "of") == "permanent" && v.EnumerateObject().Count() == 2 && (Str(v, "relation") == "host" || Str(v, "ref") == "triggerObject"); // D104
                 case "$mana": return v.ValueKind == JsonValueKind.String && System.Text.RegularExpressions.Regex.IsMatch(v.GetString()!, V.GetProperty("resolutionPayment").GetProperty("pattern").GetString()!);
                 case "$keywords": return Strings(v) is { } gk && gk.Distinct().Count() == gk.Count && gk.All(k => Has(M.GetProperty("keywords"), k) && !Has(M.GetProperty("ownKeywords"), k) && !k.Contains(':') && k is not ("ward" or "protection" or "landwalk"));
@@ -1460,6 +1461,22 @@ public sealed class ManifestOracle
                 : x.ValueKind == JsonValueKind.Object && x.EnumerateObject().Count() == 1 && Str(x, "chosen") == "creatureType"),
             _ => false,
         });
+    /// <summary>Manifest $retargetRows: in order, without overlap, not bound by the die (a number is added to it).</summary>
+    private static bool RetargetRows(JsonElement v)
+    {
+        const string on = "\"target\":{\"mode\":\"target\",\"of\":\"spellOrAbility\",\"withTargets\":true}}", change = "{\"node\":\"chooseNewTargets\"," + on, copy = "{\"newTargets\":\"choose\",\"node\":\"copySpell\"," + on;
+        if (v.ValueKind != JsonValueKind.Array || v.GetArrayLength() == 0) return false;
+        int from = 1;
+        for (int i = 0; i < v.GetArrayLength(); i++)
+        {
+            var r = v[i];
+            if (r.ValueKind != JsonValueKind.Object || r.EnumerateObject().Any(f => f.Name is not ("min" or "max" or "effects")) || !Prop(r, "min", out var mn) || !Number(mn, from)) return false;
+            if (Prop(r, "max", out var mx)) { if (!Number(mx, mn.GetInt32()) || mx.GetInt32() == int.MaxValue) return false; from = mx.GetInt32() + 1; }
+            else if (i != v.GetArrayLength() - 1) return false;
+            if (!Prop(r, "effects", out var ef) || Canon(ef) != "[" + change + "]" && Canon(ef) != "[" + change + "," + copy + "]") return false;
+        }
+        return true;
+    }
     private bool CounterRows(JsonElement v, JsonElement roll)
     {
         if (v.ValueKind != JsonValueKind.Array || v.GetArrayLength() == 0 || !Prop(roll, "sides", out var sd) || !Number(sd, 2)) return false;

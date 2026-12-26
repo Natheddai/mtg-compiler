@@ -6,18 +6,6 @@
   "vrondiss"
  ],
  "capabilities": {
-  "activated-other-effects": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "effects": [
-     {
-      "node": "destroy|copyAbility|goad|removeKeyword"
-     }
-    ],
-    "kind": "activated"
-   },
-   "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
-  },
   "attack-restrictions": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -25,15 +13,6 @@
     "static": "attackTax|mustAttack|mustBlock"
    },
    "title": "attack taxes, must-attack, blocking restrictions"
-  },
-  "choose-on-entry": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "asEnters": {
-     "choose": "creatureType|color|mode"
-    }
-   },
-   "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
   },
   "destroy-nonCreature": {
    "class": "engine-gap",
@@ -75,14 +54,6 @@
     ]
    },
    "title": "multi-face layouts"
-  },
-  "rules-effects": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "rule": "<id>",
-    "static": "ruleChange"
-   },
-   "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
   },
   "saga": {
    "class": "engine-gap",
@@ -155,18 +126,9 @@
   }
  },
  "phrases": {
-  "N+ | you may choose new targets for that spell or ability.": [
-   "dice"
-  ],
-  "N—N | you may choose new targets for that spell or ability.": [
-   "dice"
-  ],
   "at the beginning of combat on your turn, each player rolls a d20.": [
    "dice",
    "trigger-events"
-  ],
-  "choose target spell or ability with one or more targets.": [
-   "choose-on-entry"
   ],
   "i — exile target artifact, enchantment, or tapped creature an opponent controls.": [
    "destroy-nonCreature",
@@ -192,22 +154,9 @@
    "granted-abilities",
    "static-subtype-or-filter"
   ],
-  "roll a d20 and add the greatest power among creatures you control.": [
-   "dice",
-   "variable-amounts"
-  ],
-  "then copy it.": [
-   "rules-effects"
-  ],
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"
-  ],
-  "you may choose new targets for the copy.": [
-   "rules-effects"
-  ],
-  "{M}, {T}: copy target triggered ability you control.": [
-   "activated-other-effects"
   ],
   "~ attacks each combat if able.": [
    "attack-restrictions"

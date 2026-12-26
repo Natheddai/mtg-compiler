@@ -1,0 +1,20 @@
+{
+  "oldVersion": "0.47",
+  "newVersion": "0.48",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/effectV06/properties/node/enum: \u002BchooseNewTargets",
+    "enum #/$defs/selector/properties/kind/enum: \u002Btriggered",
+    "enum #/$defs/selector/properties/of/enum: \u002Bability",
+    "enum #/$defs/selector/properties/of/enum: \u002BspellOrAbility",
+    "enum #/$defs/spellTarget/enum: \u002BtargetSpellOrAbility",
+    "enum #/$defs/spellTarget/enum: \u002BtargetSpellOrAbilityWithTargets",
+    "property #/$defs/effectV06: \u002Bplus",
+    "property #/$defs/selector: \u002Bkind",
+    "property #/$defs/selector: \u002BwithTargets"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}
