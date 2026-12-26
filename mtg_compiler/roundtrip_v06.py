@@ -409,6 +409,8 @@ EFFECTS = {
     "search": lambda e: _render_search(e),
     # since 0.23 (engine 0.3.30): "roll a d20", "roll two d6" (706); only `you` rolls
     "rollDice": lambda e: _render_roll_dice(e),
+    # since 0.49 (engine 0.3.80)
+    "cantAttack": lambda e: f"{render_selector(e['target'])} can't attack {e.get('players')} or their planeswalkers this combat",
     # since 0.28 (engine 0.3.42, card batch 4)
     "untap": lambda e: f"untap {render_selector(e['target'])}",
     # since 0.32 / 0.34 (engine 0.3.48, 0.3.50, batch 6a): discard and scry
@@ -436,6 +438,8 @@ EFFECTS = {
 
 
 def _render_roll_dice(e: dict) -> str:
+    if e.get("target") == {"mode": "each", "of": "player"}:            # 0.49
+        return f"each player rolls a d{e.get('sides')}"
     if e.get("target") != {"controller": "you", "of": "player"}:
         raise Unrenderable("rollDice by a player other than you")
     n = render_amount(e.get("count", 1))
@@ -566,6 +570,7 @@ STATICS = {
     "extraDice": lambda a: f"{a.get('players')} roll {a.get('extra')} extra die and ignore the lowest",
     "loyaltyAtInstantSpeed": lambda a: "you may activate loyalty abilities any time you could cast an instant",
     "noLegendRule": lambda a: "the legend rule doesn't apply",
+    "attacksIfAble": lambda a: "attacks each combat if able",
     "seeTopCard": lambda a: f"{a.get('players')} may look at the top card of the library any time",
 }
 

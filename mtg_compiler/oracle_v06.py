@@ -1264,7 +1264,8 @@ class ManifestOracle:
                 self._bad("Unimplemented")
         whs = self._on("wholeStatics")     # D108
         whf = _prop(_get(whs, "forms"), node) if whs is not None else _MISSING
-        if whf is not _MISSING and not self._fits(whf, a, a):
+        later = _prop(_get(whs, "laterSince"), node) if whs is not None and _prop(whs, "laterSince") is not _MISSING else _MISSING
+        if whf is not _MISSING and not (later is not _MISSING and not self._since(later)) and not self._fits(whf, a, a):
             self._bad("Unimplemented")
         lra = self._on("legendRuleAffected")     # D104
         if lra is not None and _has(_get(lra, "nodes"), node):

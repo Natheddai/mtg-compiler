@@ -261,7 +261,7 @@ def _since(*path):
         node = m
         for key in path:
             node = node[key]
-        node["since"] = "0.49"
+        node["since"] = "0.50"
     return ablate
 
 
