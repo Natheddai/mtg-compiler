@@ -1,23 +1,7 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 4,
+  "cardsNotFullySupported": 2,
   "engineGaps": [
-    {
-      "cardsBlocked": [
-        "Lorehold Archivist // Restore Relic"
-      ],
-      "cardsUnblocked": [
-        "Lorehold Archivist // Restore Relic"
-      ],
-      "id": "multi-face",
-      "proposedNodeShape": {
-        "layouts": [
-          "transform",
-          "prepare"
-        ]
-      },
-      "title": "multi-face layouts"
-    },
     {
       "cardsBlocked": [
         "Cathedral of Serra",
@@ -48,146 +32,10 @@
         "static": "modifyPT|grantKeyword"
       },
       "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
-    },
-    {
-      "cardsBlocked": [
-        "Summon: Yojimbo"
-      ],
-      "cardsUnblocked": [],
-      "id": "attack-restrictions",
-      "proposedNodeShape": {
-        "amount": "{2}",
-        "static": "attackTax|mustAttack|mustBlock"
-      },
-      "title": "attack taxes, must-attack, blocking restrictions"
-    },
-    {
-      "cardsBlocked": [
-        "Summon: Yojimbo"
-      ],
-      "cardsUnblocked": [],
-      "id": "destroy-nonCreature",
-      "proposedNodeShape": {
-        "node": "destroy",
-        "target": {
-          "mode": "target",
-          "of": "permanent",
-          "types": [
-            "Artifact"
-          ]
-        }
-      },
-      "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
-    },
-    {
-      "cardsBlocked": [
-        "Summon: Yojimbo"
-      ],
-      "cardsUnblocked": [],
-      "id": "saga",
-      "proposedNodeShape": {
-        "abilities": [
-          {
-            "chapters": [
-              2,
-              3
-            ],
-            "effects": [
-              "<effect>"
-            ],
-            "kind": "chapter"
-          }
-        ],
-        "subtypes": [
-          "Saga"
-        ]
-      },
-      "title": "Saga chapters (lore counters, chapter abilities, sacrifice after the last chapter)"
-    },
-    {
-      "cardsBlocked": [
-        "Summon: Yojimbo"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-targets",
-      "proposedNodeShape": {
-        "effects": [
-          {
-            "node": "<effect>",
-            "target": {
-              "mode": "target"
-            }
-          }
-        ],
-        "kind": "triggered"
-      },
-      "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
-    },
-    {
-      "cardsBlocked": [
-        "Summon: Yojimbo"
-      ],
-      "cardsUnblocked": [],
-      "id": "variable-amounts",
-      "proposedNodeShape": {
-        "amount": {
-          "kind": "count",
-          "of": "<selector>"
-        }
-      },
-      "title": "X and counted amounts"
     }
   ],
-  "engineVersion": "0.3.80",
+  "engineVersion": "0.3.82",
   "groups": [
-    {
-      "capabilities": [
-        "destroy-nonCreature",
-        "saga",
-        "trigger-targets"
-      ],
-      "cards": [
-        "Summon: Yojimbo"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "i — exile target artifact, enchantment, or tapped creature an opponent controls."
-    },
-    {
-      "capabilities": [
-        "attack-restrictions",
-        "saga"
-      ],
-      "cards": [
-        "Summon: Yojimbo"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "ii, iii — until your next turn, creatures can't attack you unless their controller pays {M} for each of those creatures."
-    },
-    {
-      "capabilities": [
-        "saga",
-        "variable-amounts"
-      ],
-      "cards": [
-        "Summon: Yojimbo"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "iv — create x treasure tokens, where x is the number of opponents who control a creature with power N or greater."
-    },
-    {
-      "capabilities": [
-        "multi-face"
-      ],
-      "cards": [
-        "Lorehold Archivist // Restore Relic"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "layout 'prepare' not implemented (multi-face card)"
-    },
     {
       "capabilities": [
         "granted-abilities",
@@ -214,11 +62,5 @@
     }
   ],
   "oneCompilerOnlyGroupAway": [],
-  "oneEngineGapAway": [
-    {
-      "alsoNeedsCompilerWork": false,
-      "card": "Lorehold Archivist // Restore Relic",
-      "gap": "multi-face"
-    }
-  ]
+  "oneEngineGapAway": []
 }

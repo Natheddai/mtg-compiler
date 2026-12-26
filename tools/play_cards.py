@@ -97,6 +97,9 @@ def mutants(card: dict):
             yield from _mode_removals(card, ("abilities", i, "modes"), f"ability {i + 1}")
     for i, keyword in enumerate(card.get("keywords", [])):
         yield f"keyword {keyword} removed", _without(card, "keywords", i)
+    effects = card.get("prepare", {}).get("spell", {}).get("effects", [])
+    for i, effect in enumerate(effects):
+        yield f"prepare spell effect {i + 1} ({effect['node']}) removed", _without(card, "prepare", "spell", "effects", i)
     spell = card.get("spell")
     if not spell:
         return
@@ -124,7 +127,7 @@ def play_mutants(only: list[str]) -> list[tuple[str, str, str]]:
         path = Path(tmp) / "scenario.json"
         for name in names:
             doc = scenario([name], manifest)
-            at = next(i for i, c in enumerate(doc["cards"]) if c["name"] == name)
+            at = next(i for i, c in enumerate(doc["cards"]) if name in (c["name"], f"{c['name']} // {c.get('prepare', {}).get('name')}"))
             for what, card in mutants(doc["cards"][at]):
                 path.write_text(json.dumps({**doc, "cards": [*doc["cards"][:at], card, *doc["cards"][at + 1:]]}),
                                 encoding="utf-8")

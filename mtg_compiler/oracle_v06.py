@@ -119,6 +119,22 @@ def _raw(x) -> str:
     return json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 
 
+def _permanent_card_in_graveyard(v) -> bool:
+    """Manifest $permanentCardInGraveyard: a targeted card in a graveyard, artifact or creature (`types` with one of
+    the two, or `anyTypes` with both), optionally yours or an opponent's."""
+    if _str(v, "of") != "card" or _str(v, "zone") != "graveyard" or _str(v, "mode") != "target":
+        return False
+    if any(f not in ("of", "zone", "mode", "types", "anyTypes") and not (f == "controller" and v[f] in ("you", "opponent"))
+           for f in v):
+        return False
+    one, both = _prop(v, "types"), _prop(v, "anyTypes")
+    if (one is _MISSING) == (both is _MISSING):
+        return False
+    names = one if one is not _MISSING else both
+    return (_kind(names) == "Array" and all(n in ("Artifact", "Creature") for n in names)
+            and len(set(names)) == len(names) == (1 if one is not _MISSING else 2))
+
+
 def _retarget_rows(v) -> bool:
     """Manifest $retargetRows: in order, without overlap, not bound by the die (a number is added to it)."""
     on = '"target":{"mode":"target","of":"spellOrAbility","withTargets":true}}'
@@ -417,6 +433,54 @@ class ManifestOracle:
                               and all(isinstance(t, str) and known(k, t) for t in v)) for k, v in ao.items()):
             self._bad("Unimplemented")
 
+    def _saga_card(self, c):
+        """D118 (manifest v06.sagas): a Saga is judged as the card in which each chapter is `judgedAs` with its
+        effects, and without the Saga subtype. None: refused here."""
+        m = self._on("sagas")
+        if m is None or _kind(c) != "Object":
+            return c
+
+        def chapter(a) -> bool:
+            return _kind(a) == "Object" and _str(a, "kind") == _str(m, "kind")
+
+        def is_saga(x) -> bool:
+            return isinstance(x, str) and self._norm_sub(x) == _str(m, "subtype")
+
+        st, ab = _prop(c, "subtypes"), _prop(c, "abilities")
+        saga = st is not _MISSING and _kind(st) == "Array" and any(is_saga(x) for x in st)
+        abs_ = ab if ab is not _MISSING and _kind(ab) == "Array" else []
+        if not saga and not any(chapter(a) for a in abs_):
+            return c
+
+        def no(cause):
+            self._bad(cause)
+            return None
+
+        if not saga:
+            return no("Constraint")
+        if not any(chapter(a) for a in abs_):
+            return no("Unimplemented")
+        flat, expected = [], _get(m, "firstChapter")
+        for a in abs_:
+            if not chapter(a):
+                flat.append(a)
+                continue
+            if any(not _has(_get(m, "fields"), f) for f in a):
+                return no("Structure")
+            ns, ef = _prop(a, _str(m, "numbers")), _prop(a, "effects")
+            if ns is _MISSING or _kind(ns) != "Array" or len(ns) == 0:
+                return no("Structure")
+            if ef is _MISSING or _kind(ef) != "Array":
+                return no("Structure")
+            for n in ns:
+                if not _is_int32(n) or n != expected:
+                    return no("Parameter")
+                expected += 1
+            judged = copy.deepcopy(_get(m, "judgedAs"))
+            judged["effects"] = copy.deepcopy(ef)
+            flat.append(judged)
+        return {**c, "abilities": flat, "subtypes": [x for x in st if not is_saga(x)]}
+
     def _class_card(self, c):
         """D109 (manifest v06.classLevels): a Class is judged as the card with the abilities of every level, each level
         bar replaced by `judgedAs` with its cost, and without the Class subtype. None: refused here."""
@@ -534,6 +598,9 @@ class ManifestOracle:
         c = self._class_card(c)
         if c is None:
             return
+        c = self._saga_card(c)
+        if c is None:
+            return
         if _kind(c) == "Object":
             self._card_needs(c)
         if _kind(c) != "Object":
@@ -591,8 +658,11 @@ class ManifestOracle:
             else:
                 # 0.3.13: the adventure layout is implemented from the adventure spec's `since`.
                 adv = _prop(self.V, "adventure")
+                pre = _prop(self.V, "prepare")
                 if adv is not _MISSING and _str(adv, "layout") == lay and not self._in_version(adv):
                     self._bad("Unimplemented")
+                elif pre is not _MISSING and _str(pre, "layout") == lay and not self._in_version(pre):
+                    self._bad("Vocabulary")          # D119: unknown to the older schemas
                 else:
                     # 0.3.38: the dfc layout is implemented from the dfc spec's `since`.
                     dfc = _prop(self.V, "dfc")
@@ -666,6 +736,7 @@ class ManifestOracle:
                 self._body(sp, "spell")
         self._mana_cost(c)
         self._adventure(c, types or [])
+        self._prepare(c, types or [])
         self._enchant(c)
         chosen = _prop(_prop(_prop(self.V, "selector"), "chosen"), "needsChoice")   # E9a (607.2d)
         if not self.bad and chosen is True and _unchosen(c):
@@ -755,6 +826,69 @@ class ManifestOracle:
                 self._bad("Structure")
             else:
                 self._body(a["spell"], "spell")
+
+    def _prepare(self, c, types) -> None:
+        """D119 (CR 723, manifest v06.prepare): the card field and the layout go together; the card has one of
+        `cardTypes` and none of `notCardTypes`; the object has only `fields`, all of `required`, types one of
+        `types`, no `notCostSymbol` in its cost, and a spell."""
+        spec = _prop(self.V, "prepare")
+        if spec is _MISSING or not self._in_version(spec):
+            return
+        layout = _str(c, "layout") == _str(spec, "layout")
+        a = _prop(c, "prepare")
+        if a is _MISSING:
+            if layout:
+                self._bad("Structure")
+            return
+        if not layout:
+            self._bad("Structure")
+        if not any(_has(_get(spec, "cardTypes"), t) for t in types) \
+                or any(_has(_get(spec, "notCardTypes"), t) for t in types):
+            self._bad("Unimplemented")
+        if _kind(a) != "Object":
+            self._bad("Structure")
+            return
+        self._mana_cost_symbols(a)
+        for key in a:
+            if not _has(_get(spec, "fields"), key):
+                self._bad("Structure")
+        for key in _get(spec, "required"):
+            if key not in a:
+                self._bad("Structure")
+        for key in ("name", "manaCost", "text"):
+            if key in a and not isinstance(a[key], str):
+                self._bad("Structure")
+        cost = _str(a, "manaCost")
+        if cost is not None and _str(spec, "notCostSymbol") in cost:
+            self._bad("Unimplemented")
+        if "types" in a:
+            own = self._strings(a, "types", True)
+            if own is not None and not (len(own) == 1 and _has(_get(spec, "types"), own[0])):
+                self._bad("Structure")
+        if "spell" in a:
+            if _kind(a["spell"]) != "Object":
+                self._bad("Structure")
+            else:
+                self._body(a["spell"], "spell")
+
+    def _condition_shape(self, cn, v) -> bool:
+        """D119 (manifest v06.conditionShapes): the listed members exactly and at most one of `oneOf` (different
+        card types), or an `of` that is refused."""
+        spec = _prop(_prop(self.V, "conditionShapes"), cn)
+        sel = _prop(v, "selector")
+        if spec is _MISSING or sel is _MISSING or _kind(sel) != "Object":
+            return True
+        not_of = _prop(spec, "notOf")
+        if not_of is not _MISSING:
+            of = _str(sel, "of")
+            return of is None or not _has(not_of, of)
+        fixed, one_of = _get(spec, "selector"), _get(spec, "oneOf")
+        lists = [sel[f] for f in sel if _has(one_of, f)]
+        return (all(_str(sel, k) == x for k, x in fixed.items())
+                and all(f in fixed or _has(one_of, f) for f in sel)
+                and len(lists) <= 1
+                and all(_kind(x) == "Array" and x and all(isinstance(s, str) for s in x) and len(set(x)) == len(x)
+                        and all(_has(_get(self.M, "cardTypes"), s) for s in x) for x in lists))
 
     def _strings(self, o, n, required):
         a = _prop(o, n)
@@ -2377,6 +2511,14 @@ class ManifestOracle:
         if ens is not _MISSING and self._in_version(ens) and _has(_get(ens, "notWithLayouts"), _str(spec, "layout")) \
                 and _kind(faces) == "Array" and any(self._own_enchants(f, _str(ens, "keyword")) for f in faces):
             self._bad("Unimplemented")
+        sgs = self._on("sagas")                                      # D118
+        if sgs is not None and not _flag(sgs, "dfcFace") and _kind(faces) == "Array" and any(
+                _kind(_prop(f, "subtypes")) == "Array"
+                and any(isinstance(s, str) and self._norm_sub(s) == _str(sgs, "subtype") for s in f["subtypes"])
+                or _kind(_prop(f, "abilities")) == "Array"
+                and any(_str(a, "kind") == _str(sgs, "kind") for a in f["abilities"])
+                for f in faces if _kind(f) == "Object"):
+            self._bad("Unimplemented")
         pws = self._on("planeswalkers")                              # D107
         if pws is not None and not _flag(pws, "dfcFace") and _kind(faces) == "Array" and any(
                 _kind(_prop(f, "types")) == "Array" and _has(f["types"], _str(pws, "type")) for f in faces
@@ -2843,6 +2985,9 @@ class ManifestOracle:
         if not _flag(kind, "supported") and not at_pos("supportedSince"):
             self._bad("Unimplemented")
             return
+        if len(self.bad) == before and not self._condition_shape(cn, v):   # D119
+            self._bad("Unimplemented")
+            return
         if cn == "controls" and len(self.bad) == before:
             al = _prop(v, "atLeast")
             at_least = al is _MISSING or (_is_int32(al) and al == 1) or at_pos("atLeastSince")  # 0.3.37
@@ -2982,6 +3127,8 @@ class ManifestOracle:
                 return self._counter_rows(v, whole[0])
             if p == "$retargetRows":     # D116
                 return _retarget_rows(v)
+            if p == "$permanentCardInGraveyard":     # D119
+                return _permanent_card_in_graveyard(v)
             return False
         if _kind(p) != _kind(v):
             return False

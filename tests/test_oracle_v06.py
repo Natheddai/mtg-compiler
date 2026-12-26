@@ -665,6 +665,36 @@ def test_engine_0378_witness(card, supported):
     assert ORACLE.check(card, LATEST).supported is supported, ORACLE.check(card, LATEST).cause
 
 
+# Engine 0.3.81/0.3.82 (D118, D119): Sagas, and a creature with a prepare spell.
+_CHAPTER = {"kind": "chapter", "chapters": [1], "effects": [DRAW]}
+_SAGA = {"id": "sg", "oracleId": "o-sg", "name": "SG", "types": ["Enchantment"], "subtypes": ["Saga"],
+         "abilities": [_CHAPTER]}
+_COUNT = {"condition": "graveyardCount", "selector": {"of": "card", "zone": "graveyard", "controller": "you"},
+          "atLeast": 3}
+_PREPARES = {"kind": "triggered", "trigger": {"on": "upkeep", "source": {"controller": "you", "of": "any"}},
+             "interveningIf": _COUNT, "effects": [{"node": "becomePrepared", "target": {"self": True}}]}
+_HALF = {"name": "Half", "manaCost": "{1}", "types": ["Sorcery"], "spell": {"targets": "none", "effects": [DRAW]}}
+_PREPARED = {**creature(_PREPARES), "layout": "prepare", "prepare": _HALF}
+SUPPORTED += [_SAGA, _PREPARED]
+# The regenerated random corpus no longer draws leavesGraveyardHasNoTriggerObject.
+_LEFT = creature({"kind": "triggered", "trigger": {"on": "leavesGraveyard", "source": {"of": "card", "controller": "you"}},
+                  "effects": [{"node": "moveZone", "destination": "exile", "target": {"ref": "triggerObject"}}]})
+E382_WITNESSES = [
+    (_SAGA, True),
+    ({**_SAGA, "abilities": [{**_CHAPTER, "chapters": [2]}]}, False),
+    ({**_SAGA, "subtypes": []}, False),
+    (_PREPARED, True),
+    ({**_PREPARED, "prepare": {**_HALF, "manaCost": "{X}"}}, False),
+    ({**_PREPARED, "types": ["Land"]}, False),
+]
+
+
+@pytest.mark.parametrize("card,supported", E382_WITNESSES,
+                         ids=["saga", "sagaGap", "noSubtype", "prepare", "prepareX", "prepareLand"])
+def test_engine_0382_witness(card, supported):
+    assert ORACLE.check(card, LATEST).supported is supported, ORACLE.check(card, LATEST).cause
+
+
 def test_removing_any_permissive_entry_flips_a_supported_card():
     unwitnessed = []
     for label, remove in _entries(MANIFEST):
@@ -735,7 +765,8 @@ def test_removing_any_reachable_constraint_changes_a_verdict():
     cards = [(r["file"]["cards"][0], r["file"]["schemaVersion"]) for r in ROWS] \
         + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES] + [(c, "0.10") for c in E2_WITNESSES] \
         + [(c, v) for c, v, _ in LATE_WITNESSES] \
-        + [(c, "0.46") for c in E9B_WITNESSES + [PW_WITH_SPELL]]
+        + [(c, "0.46") for c in E9B_WITNESSES + [PW_WITH_SPELL]] \
+        + [(_LEFT, LATEST)]
     base = [ORACLE.check(c, v) for c, v in cards]
     dead, unwitnessed = [], []
     for i, c in enumerate(MANIFEST["v06"]["constraints"]):

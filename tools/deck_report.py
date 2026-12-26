@@ -35,6 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from mtg_compiler import sagas  # noqa: E402
 from mtg_compiler import x_costs  # noqa: E402
 from mtg_compiler import batch5, batch12  # noqa: E402
 from mtg_compiler.corpus import is_basic  # noqa: E402
@@ -101,6 +102,10 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
     norm = normalize_card(scry)
     if norm.get("layout") == "adventure" and len(norm["faces"]) == 2 and dsl_at_least(dsl, ADVENTURE_SINCE):
         return _compile_adventure(scry, norm, dsl, manifest)
+    prepare = (manifest or {}).get("v06", {}).get("prepare")
+    if prepare and norm.get("layout") == prepare["layout"] and len(norm["faces"]) == 2 \
+            and dsl_at_least(dsl, str(prepare["since"])):
+        return _compile_prepare(scry, norm, dsl, manifest, prepare)
     dfc = (manifest or {}).get("v06", {}).get("dfc")
     if norm.get("layout") in DFC_LAYOUTS and dfc and len(norm["faces"]) == dfc.get("faces", 2) \
             and "since" in dfc and dsl_at_least(dsl, str(dfc["since"])):
@@ -133,7 +138,12 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
                                   oracle_text, dsl)
     if stray:
         return None, stray
-    keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(oracle_text), dsl)
+    keyword_text = sagas.other_lines(oracle_text) if any(a.get("kind") == "chapter" for a in abilities) \
+        else oracle_text
+    fault = sagas.reminder_fault(norm["faces"][0].get("oracle_text_raw", "") if norm["faces"] else "", abilities)
+    if fault:
+        return None, [fault]
+    keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(keyword_text), dsl)
     card = build_card_dsl(norm, abilities, spell, modes, keywords)
     if "sneak" in card and "Creature" not in card["types"]:          # manifest v06.sneak.type (C4)
         return None, ["sneak on a card that is not a creature"]
@@ -253,6 +263,44 @@ def _compile_adventure(scry: dict, norm: dict, dsl: str, manifest: dict | None) 
 DFC_LAYOUTS = frozenset({"transform"})
 
 
+def _compile_prepare(scry: dict, norm: dict, dsl: str, manifest: dict | None, spec: dict) \
+        -> tuple[dict | None, list[str]]:
+    """A card with a prepare spell (engine 0.3.82, manifest `v06.prepare`): the card's own fields are the creature,
+    plus the `prepare` object. Either half short of fully parsed rejects the whole card (C4: never half a card), and
+    so does a creature that nothing on it prepares."""
+    main, half = norm["faces"]
+    abilities, spell, modes, keywords, phrases = _parse_half(main, dsl)
+    h_abilities, h_spell, h_modes, h_keywords, h_phrases = _parse_half(half, dsl)
+    phrases += h_phrases
+    if not set(main["types"]) & set(spec["cardTypes"]) or set(main["types"]) & set(spec["notCardTypes"]):
+        phrases.append(f"prepare: the first half is not a creature ({' '.join(main['types'])})")
+    phrases += stray_spell_sentences(main["types"], spell, main["oracle_text"], dsl)
+    if modes is not None:
+        phrases.append("prepare: the creature has a modes body")
+    if len(half["types"]) != 1 or half["types"][0] not in spec["types"] or half["subtypes"]:
+        phrases.append("prepare: the second half is not a plain Instant or Sorcery")
+    if spec["notCostSymbol"] in half["mana_cost"]:
+        phrases.append("prepare: a spell with {X} in its cost")
+    if not h_phrases and (h_spell is None or h_abilities or h_modes is not None or h_keywords):
+        phrases.append(f"prepare: not exactly one spell body: {half['oracle_text']}")
+    if not phrases and not any(e.get("node") == "becomePrepared" for a in abilities for e in a.get("effects", [])):
+        phrases.append("prepare: nothing on the card makes it prepared")
+    if phrases:
+        return None, list(dict.fromkeys(phrases))
+    face0 = scry["card_faces"][0]
+    own = {**norm, "name": main["name"], "faces": [main],
+           "power": face0.get("power", norm.get("power")),
+           "toughness": face0.get("toughness", norm.get("toughness"))}
+    card = build_card_dsl(own, abilities, None, None, keywords)
+    card["layout"] = spec["layout"]
+    card["prepare"] = {"name": half["name"], "manaCost": half["mana_cost"], "types": half["types"],
+                       "text": half["oracle_text_raw"], "spell": h_spell}
+    _expand_targets(card, manifest)
+    if x_costs.amounts_without_cost(card):
+        return None, ["an amount is X but the mana cost has no {X}"]
+    return card, []
+
+
 def _compile_dfc(scry: dict, norm: dict, dsl: str, manifest: dict | None, spec: dict) -> tuple[dict | None, list[str]]:
     """A transforming double-faced card (engine 0.3.38, manifest `v06.dfc`): the card's own fields are `id`, `oracleId`,
     `name`, `layout` "dfc", `colorIdentity` and `faces`; each face is a card body built from its own text, without the
@@ -263,6 +311,8 @@ def _compile_dfc(scry: dict, norm: dict, dsl: str, manifest: dict | None, spec: 
         abilities, spell, modes, keywords, face_phrases = _parse_half(face, dsl)
         phrases += face_phrases
         phrases += stray_spell_sentences(face["types"], spell, face["oracle_text"], dsl)
+        if any(a.get("kind") == "chapter" for a in abilities):
+            phrases.append(f"saga: a Saga with another face ({face['name']})")
         if modes is not None:
             phrases.append(f"dfc: face {face['name']} has a modes body")
         sface = (scry.get("card_faces") or [{}] * len(norm["faces"]))[i]

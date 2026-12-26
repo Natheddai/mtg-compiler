@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.80",
+  "engine": "0.3.82",
   "dsl": "0.49",
   "dslAccepted": [
     "0.1",
@@ -735,7 +735,8 @@
   "layouts": [
     "normal",
     "adventure",
-    "dfc"
+    "dfc",
+    "prepare"
   ],
   "layoutsDefinedNotImplemented": [
     "mdfc",
@@ -832,7 +833,8 @@
       "costModifier",
       "colors",
       "attachOnlyTo",
-      "sneak"
+      "sneak",
+      "prepare"
     ],
     "cardFieldsSince": {
       "alternativeCost": "0.40",
@@ -840,7 +842,8 @@
       "costModifier": "0.16",
       "colors": "0.17",
       "attachOnlyTo": "0.45",
-      "sneak": "0.47"
+      "sneak": "0.47",
+      "prepare": "0.49"
     },
     "adventure": {
       "since": "0.13",
@@ -867,6 +870,55 @@
       "subtypes": [
         "Adventure"
       ]
+    },
+    "prepare": {
+      "since": "0.49",
+      "layout": "prepare",
+      "fields": [
+        "manaCost",
+        "name",
+        "spell",
+        "text",
+        "types"
+      ],
+      "required": [
+        "manaCost",
+        "name",
+        "spell",
+        "types"
+      ],
+      "types": [
+        "Instant",
+        "Sorcery"
+      ],
+      "cardTypes": [
+        "Creature"
+      ],
+      "notCardTypes": [
+        "Instant",
+        "Land",
+        "Sorcery"
+      ],
+      "notCostSymbol": "{X}"
+    },
+    "conditionShapes": {
+      "graveyardCount": {
+        "selector": {
+          "of": "card",
+          "zone": "graveyard",
+          "controller": "you"
+        },
+        "oneOf": [
+          "types",
+          "anyTypes"
+        ]
+      },
+      "controls": {
+        "notOf": [
+          "card"
+        ],
+        "since": "0.6"
+      }
     },
     "dfc": {
       "since": "0.27",
@@ -1866,6 +1918,30 @@
             }
           }
         ]
+      }
+    },
+    "sagas": {
+      "since": "0.49",
+      "kind": "chapter",
+      "subtype": "Saga",
+      "fields": [
+        "kind",
+        "chapters",
+        "effects"
+      ],
+      "numbers": "chapters",
+      "firstChapter": 1,
+      "dfcFace": false,
+      "judgedAs": {
+        "kind": "triggered",
+        "trigger": {
+          "on": "upkeep",
+          "source": {
+            "controller": "you",
+            "of": "any"
+          }
+        },
+        "effects": "$effects"
       }
     },
     "exileSelfCost": {
@@ -2946,6 +3022,7 @@
             "looked",
             "spellSpent",
             "abilitySource",
+            "conditionObject",
             "enchant",
             "castFree",
             "effectCount",
@@ -2958,6 +3035,7 @@
             "anyOfMember": "0.26",
             "attachedBy": "0.26",
             "castFree": "0.44",
+            "conditionObject": "0.49",
             "effectCount": "0.43",
             "enchant": "0.43",
             "looked": "0.39",
@@ -4111,6 +4189,41 @@
           ],
           "countOf": "permanent"
         },
+        "opponentsWhoControl": {
+          "evaluatedAt": "resolve",
+          "positions": [
+            "effect"
+          ],
+          "supported": false,
+          "params": {
+            "of": {
+              "type": "selector",
+              "required": true,
+              "position": "effectCount",
+              "nonEmpty": false
+            }
+          },
+          "since": "0.49",
+          "supportedSince": "0.49",
+          "implementedPositions": [
+            "effect"
+          ],
+          "countFields": [
+            "anyTypes",
+            "attacking",
+            "controller",
+            "historic",
+            "notSubtypes",
+            "notTypes",
+            "of",
+            "other",
+            "subtypes",
+            "supertypes",
+            "token",
+            "types"
+          ],
+          "countOf": "permanent"
+        },
         "greatest": {
           "evaluatedAt": "resolve",
           "positions": [
@@ -4640,6 +4753,27 @@
           ],
           "supported": true,
           "since": "0.28"
+        },
+        "graveyardCount": {
+          "params": {
+            "selector": {
+              "type": "selector",
+              "required": true,
+              "position": "conditionObject",
+              "nonEmpty": false
+            },
+            "atLeast": {
+              "type": "int",
+              "required": true,
+              "min": 1,
+              "nonEmpty": false
+            }
+          },
+          "positions": [
+            "interveningIf"
+          ],
+          "supported": true,
+          "since": "0.49"
         },
         "noMonarch": {
           "params": {},
@@ -13323,6 +13457,7 @@
         "$namedCounter": "a plain counter name (namedCounters)",
         "$nat": "an integer, 0 or more",
         "$otherColors": "a non-empty array of different colours (W U B R G)",
+        "$permanentCardInGraveyard": "{of: card, zone: graveyard, mode: target} with types: one of Artifact and Creature, or anyTypes: both; optionally controller: you or opponent",
         "$retargetRows": "a results table: rows {min, max (the last row may omit it), effects}, in order, without overlap, a row above the die allowed; effects: [chooseNewTargets] or [chooseNewTargets, copySpell with newTargets choose], both on {of: spellOrAbility, mode: target, withTargets: true}",
         "$spendOnly": "{cast: {of: spell}} with, optionally, activate: {of: permanent} beside it; each and any of types, anyTypes, subtypes, anySubtypes (non-empty arrays of words)",
         "$x": "{kind: x} and optionally plus and times, integers, 1 or more",
@@ -14878,6 +15013,91 @@
               "duration": "thisCombat"
             }
           ]
+        },
+        {
+          "name": "exileOpponentsArtifactEnchantmentOrTappedCreature",
+          "kind": "triggered",
+          "since": "0.49",
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "controller": "opponent",
+                "anyOf": [
+                  {
+                    "types": [
+                      "Artifact"
+                    ]
+                  },
+                  {
+                    "types": [
+                      "Enchantment"
+                    ]
+                  },
+                  {
+                    "types": [
+                      "Creature"
+                    ],
+                    "state": [
+                      "tapped"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "attackCostUntilYourNextTurn",
+          "kind": "triggered",
+          "since": "0.49",
+          "effects": [
+            {
+              "node": "attackCost",
+              "cost": "$mana",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "duration": "untilYourNextTurn"
+            }
+          ]
+        },
+        {
+          "name": "becomePrepared",
+          "kind": "triggered",
+          "since": "0.49",
+          "effects": [
+            {
+              "node": "becomePrepared",
+              "target": {
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "exileCardThenCopy",
+          "kind": "spell",
+          "since": "0.49",
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "target": "$permanentCardInGraveyard"
+            },
+            {
+              "node": "copyPermanent",
+              "target": {
+                "of": "card",
+                "ref": "movedByPreviousEffect"
+              }
+            }
+          ],
+          "targets": "targetCardInGraveyard"
         }
       ]
     },

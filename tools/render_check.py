@@ -307,6 +307,8 @@ def amount_x(a, ctx):
         if a["of"] == "target": return alt(f"its {st}", f"that creature's {st}", f"that artifact's {st}")
         raise Unread("statOf")
     if k == "diceResult": return "the result"
+    if k == "opponentsWhoControl":   # 0.49
+        need(a, "kind of", k); return "the number of opponents who control " + article(noun(a["of"]))
     raise Unread(f"amount {k}")
 
 def amt_phrase(before, after, n, ctx, one=None, unit=None):
@@ -327,6 +329,12 @@ def cond(c, ctx, neg=False):
     k = c["condition"]
     if k == "noMonarch" and not neg:   # 0.47
         need(c, "condition", k); return "there is no monarch"
+    if k == "graveyardCount" and not neg:   # 0.49
+        need(c, "condition selector atLeast", k); s = c["selector"]; need(s, "of zone controller types anyTypes", k)
+        if (s.get("of"), s.get("zone"), s.get("controller")) != ("card", "graveyard", "you"): raise Unread("whose graveyard")
+        kinds = s.get("anyTypes") or s.get("types") or []
+        words = perm([x.lower() for x in kinds], alt("and/or", "or")) + " " if kinds else ""
+        return f"there are {num(c['atLeast'])} or more {words}cards in your graveyard"
     if k == "controls":
         need(c, "condition selector atLeast", "controls"); s = c["selector"]; n = c.get("atLeast", 1)
         if s.get("controller") not in (None, "you", "opponent"): raise Unread("controls")
@@ -670,9 +678,18 @@ def move(e, ctx):
 
 def effect(e, ctx):
     n = e["node"]; you = {"controller": "you", "of": "player"}
+    if n == "becomePrepared":   # 0.49
+        need(e, "node target", n)
+        if e["target"] != {"self": True}: raise Unread("what becomes prepared")
+        return "~ becomes prepared"
+    if n == "attackCost":   # 0.49: the tax a resolved effect lays, for a time
+        need(e, "node cost target duration", n)
+        if e["target"] != {"controller": "you", "of": "player"} or e["duration"] != "untilYourNextTurn": raise Unread(n)
+        return f"until your next turn, creatures can't attack you unless their controller pays {E(e['cost'].lower())} for each of those creatures"
     if n == "copyPermanent":   # 0.45: a token that is a copy of a permanent, and what happens to that token
         need(e, "node target except gains atNextEndStep", n)
-        r = "create a token that's a copy of " + obj(e["target"], ctx)
+        moved = e["target"] == {"of": "card", "ref": "movedByPreviousEffect"}   # 0.49: the card just exiled
+        r = "create a token that's a copy of " + ("it" if moved else obj(e["target"], ctx))
         if e.get("except"):
             if e["except"] != {"supertypes": ["Legendary"]}: raise Unread("copy exception")
             r += ", except the token isn't legendary"
@@ -1218,6 +1235,9 @@ def bullets(m, ctx, render):
 def ability(a, ctx0):
     """list of alternative full-ability patterns"""
     ctx = dict(ctx0); k = a.get("kind")
+    if k == "chapter":   # 0.49: a Saga's chapters, numbered as printed
+        need(a, "kind chapters effects", k)
+        return [", ".join("i ii iii iv v vi vii viii ix x".split()[n - 1] for n in a["chapters"]) + " — " + effects(a["effects"], dict(ctx))]
     if k == "activated":
         need(a, "kind costs effects modes limit zone timing activateIf costModifier", k)
 
@@ -1590,7 +1610,7 @@ def check_face(d, printed, name, typeline):
             if re.fullmatch(p, txt): left = []
             else: probs.append(("extra", "spell " + json.dumps(sp, ensure_ascii=False)[:600] + " => " + p[:900]))
         except (Unread, KeyError, TypeError, AttributeError) as ex: unread.append(f"spell {type(ex).__name__}: {ex}")
-    known = set("id oracleId name text manaCost supertypes types subtypes colorIdentity power toughness colors loyalty keywords abilities spell cast layout adventure faces costModifier entersTapped alternativeCost attachOnlyTo sneak".split())
+    known = set("id oracleId name text manaCost supertypes types subtypes colorIdentity power toughness colors loyalty keywords abilities spell cast layout adventure faces costModifier entersTapped alternativeCost attachOnlyTo sneak prepare".split())
     if set(d) - known: unread.append(f"card fields {sorted(set(d)-known)}")
     for l in left: probs.append(("missing", l))
     return probs, unread
@@ -1629,6 +1649,9 @@ def check(rec):
         a, b = check_face(body, f.get("oracle_text"), f["name"], f["type_line"]); pr.extend(a); un.extend(b)
     if d.get("faces"):
         for b, f in zip(d["faces"], s["card_faces"]): face(b, f, None)
+    elif d.get("prepare"):   # 0.49: the creature is the card; the spell is a face of its own
+        f = s["card_faces"]; face(d, f[0], s["color_identity"])
+        a = d["prepare"]; face(a, f[1], None)
     elif d.get("adventure"):
         f = s["card_faces"]; face(d, f[0], s["color_identity"])
         a = d["adventure"]; face({**a}, f[1], None)

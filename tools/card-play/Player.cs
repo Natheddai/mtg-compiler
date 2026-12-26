@@ -670,6 +670,7 @@ sealed class Game(CardDatabase db, JsonElement script)
                         Expect(have >= f.Value[1].GetInt32(), $"{card} has {have} {f.Value[0]} counters");
                         break;
                     case "loyalty": Same(p.Loyalty ?? -999, f.Value, $"{card} loyalty"); break;
+                    case "prepared": Expect((p.Prepared != null) == f.Value.GetBoolean(), $"{card} prepared: {p.Prepared}"); break;
                     case "level": Same(p.Level ?? 1, f.Value, $"{card} level"); break;
                     case "keyword": Expect(p.Keywords.Contains(f.Value.GetString()!), $"{card} has no {f.Value}: {string.Join(",", p.Keywords)}"); break;
                     case "noKeyword": Expect(!p.Keywords.Contains(f.Value.GetString()!), $"{card} has {f.Value}"); break;
