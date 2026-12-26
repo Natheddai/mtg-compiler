@@ -6595,7 +6595,7 @@ Defiling Daemogoth	residue	0	at the beginning of your end step, each opponent lo
 Defiling Tears	residue	0	until end of turn, target creature becomes black, gets +N/-N, and gains "{M}: regenerate ~.".		
 Definitely Not a Turtle	residue	0	put the rest on the bottom of your library in a random order.;when ~ dies, look at the top N cards of your library.;you may reveal a land or legendary turtle card from among them and put it into your hand.		
 Deflecting Palm	residue	0	if damage is prevented this way, ~ deals that much damage to that source's controller.;the next time a source of your choice would deal damage to you this turn, prevent that damage.		
-Deflecting Swat	residue	0	you may choose new targets for target spell or ability.		
+Deflecting Swat	fully-supported	1			
 Deflection	residue	0	change the target of target spell with a single target.		
 Defossilize	residue	0	return target creature card from your graveyard to the battlefield.;that creature explores, then it explores again.		
 Deft Dismissal	residue	0	~ deals N damage divided as you choose among one, N, or N target attacking or blocking creatures.		
@@ -15034,7 +15034,7 @@ Kiri-Onna	residue	0	when ~ enters, return target creature to its owner's hand.;w
 Kirk, Commanding Officer	residue	0	whenever you attack while creatures you control have total power N or greater, exile the top card of your library.;you may play that card this turn.		
 Kirk, Enterprising Captain	residue	0	whenever ~ attacks while creatures you control have total power N or greater, exile the top card of your library.;you may play that card this turn.		
 Kirk, Man of Action	residue	0	other officers, artificers, doctors, pilots, scientists, and spacecraft creatures you control get +N/+N.		
-Kirol, Attentive First-Year	residue	0	activate only once each turn.;tap N untapped creatures you control: copy target triggered ability you control.;you may choose new targets for the copy.		
+Kirol, Attentive First-Year	residue	0	activate only once each turn.;tap N untapped creatures you control: copy target triggered ability you control. you may choose new targets for the copy.		
 Kirol, History Buff // Pack a Punch	residue	0	layout 'prepare' not implemented (multi-face card)		
 Kirri, Talented Sprout	residue	0	at the beginning of each of your postcombat main phases, return target plant, treefolk, or land card from your graveyard to your hand.;other plants and treefolk you control get +N/+N.		
 Kirtar's Desire	residue	0	enchanted creature can't attack.;threshold — enchanted creature can't block as long as there are N or more cards in your graveyard.		
@@ -26812,7 +26812,7 @@ Strife Scholar // Awaken the Ages	residue	0	layout 'prepare' not implemented (mu
 Strike It Rich	fully-supported	1			
 Striking Sliver	fully-supported	1			
 String of Disappearances	residue	0	if the player does, they may copy this spell and may choose a new target for that copy.;then that creature's controller may pay {M}.		
-Strionic Resonator	residue	0	you may choose new targets for the copy.;{M}, {T}: copy target triggered ability you control.		frodo
+Strionic Resonator	fully-supported	1			frodo
 Strip Bare	residue	0	destroy all auras and equipment attached to target creature.		
 Strip Mine	residue	0	{T}, sacrifice ~: destroy target land.		
 Striped Bears	fully-supported	1			
@@ -32137,7 +32137,7 @@ Wurmweaver Coil	residue	0	enchant green creature.;enchanted creature gets +N/+N.
 Wydwen, the Biting Gale	residue	0	{M}, pay N life: return ~ to its owner's hand.		
 Wyleth, Soul of Steel	residue	0	whenever ~ attacks, draw a card for each aura and equipment attached to it.		
 Wylie Duke, Atiin Hero	residue	0	whenever ~ becomes tapped, you gain N life and draw a card.		
-Wyll's Reversal	residue	0	N+ | you may choose new targets for that spell or ability.;N—N | you may choose new targets for that spell or ability.;choose target spell or ability with one or more targets.;roll a d20 and add the greatest power among creatures you control.;then copy it.;you may choose new targets for the copy.		vrondiss
+Wyll's Reversal	fully-supported	1			vrondiss
 Wyll, Blade of Frontiers	residue	0	choose a background.;whenever you roll one or more dice, put a +N/+N counter on ~.		
 Wyluli Wolf	residue	0	{T}: target creature gets +N/+N until end of turn.		
 Wyrm's Crossing Patrol	fully-supported	1			

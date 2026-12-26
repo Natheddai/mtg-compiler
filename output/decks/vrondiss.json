@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.78",
-  "dsl": "0.47",
+  "engine": "0.3.79",
+  "dsl": "0.48",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -398,9 +398,7 @@
     {
       "name": "Wyll's Reversal",
       "count": 1,
-      "status": "residue",
-      "blocker": "Choose target spell or ability with one or more targets.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "You Look Upon the Tarrasque",
@@ -4783,6 +4781,81 @@
           ]
         }
       ]
+    },
+    {
+      "id": "wyll_s_reversal",
+      "oracleId": "8d35cef8-a52d-45fb-8f5f-cccea26826d0",
+      "name": "Wyll's Reversal",
+      "manaCost": "{2}{R}",
+      "types": [
+        "Instant"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "text": "Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control.\n1—14 | You may choose new targets for that spell or ability.\n15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy.",
+      "spell": {
+        "targets": "targetSpellOrAbilityWithTargets",
+        "effects": [
+          {
+            "node": "rollDice",
+            "sides": 20,
+            "target": {
+              "controller": "you",
+              "of": "player"
+            },
+            "plus": {
+              "kind": "greatest",
+              "of": {
+                "controller": "you",
+                "of": "permanent",
+                "types": [
+                  "Creature"
+                ]
+              },
+              "stat": "power"
+            },
+            "results": [
+              {
+                "min": 1,
+                "max": 14,
+                "effects": [
+                  {
+                    "node": "chooseNewTargets",
+                    "target": {
+                      "mode": "target",
+                      "of": "spellOrAbility",
+                      "withTargets": true
+                    }
+                  }
+                ]
+              },
+              {
+                "min": 15,
+                "effects": [
+                  {
+                    "node": "chooseNewTargets",
+                    "target": {
+                      "mode": "target",
+                      "of": "spellOrAbility",
+                      "withTargets": true
+                    }
+                  },
+                  {
+                    "node": "copySpell",
+                    "newTargets": "choose",
+                    "target": {
+                      "mode": "target",
+                      "of": "spellOrAbility",
+                      "withTargets": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "you_look_upon_the_tarrasque",

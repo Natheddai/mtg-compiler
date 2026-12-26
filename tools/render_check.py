@@ -840,6 +840,28 @@ def effect(e, ctx):
         if b.pop("mode", None) != "each" or b.pop("controller", None) != "opponent" or e["duration"] != "untilEndOfTurn": raise Unread("by")
         return f"all {noun(b, True)} your opponents control able to block {obj(e['target'], ctx)} this turn do so"
     if n == "cantCast": return {"opponents": "your opponents can't cast spells this turn"}[e["players"]]
+    if n in ("copySpell", "chooseNewTargets"):   # 0.48: only the two sentences on their own
+        a = {"mode": "target", "of": "ability", "kind": "triggered", "controller": "you"}
+        if e == {"node": "copySpell", "target": a, "newTargets": "choose"}:
+            return r"copy target triggered ability you control\. you may choose new targets for the copy"
+        if e == {"node": "chooseNewTargets", "target": {"mode": "target", "of": "spellOrAbility"}}:
+            return "you may choose new targets for target spell or ability"
+        raise Unread(f"effect {n}")
+    if n == "rollDice" and "plus" in e:   # 0.48: "Choose target spell or ability ... Roll a d20 and add ..." and its two rows
+        need(e, "node sides target plus results", n)
+        if e["plus"] != {"kind": "greatest", "stat": "power", "of": {"of": "permanent", "controller": "you", "types": ["Creature"]}}: raise Unread("plus")
+        hit = {"mode": "target", "of": "spellOrAbility", "withTargets": True}
+        aim = {"node": "chooseNewTargets", "target": hit}; dup = {"node": "copySpell", "target": hit, "newTargets": "choose"}
+        said = "you may choose new targets for that spell or ability"
+        r = rf"choose target spell or ability with one or more targets\. roll a d{e['sides']} and add the greatest power among creatures you control"
+        for i, row in enumerate(e["results"]):
+            need(row, "min max effects", "die row")
+            if row["effects"] == [aim]: text = said
+            elif row["effects"] == [aim, dup]: text = said + r"\. then copy it\. you may choose new targets for the copy"
+            else: raise Unread("die row effect")
+            span = f"{row['min']}—{row['max']}" if "max" in row else rf"{row['min']}\+"
+            r += (r"\. " if i else " ") + span + r" \| " + text
+        return r
     if n == "rollDice":
         r = "roll a six-sided die" if e["sides"] == 6 else f"roll a d{e['sides']}"
         for row in e.get("results", []):
@@ -1540,6 +1562,7 @@ def check_face(d, printed, name, typeline):
             need(sp, "targets effects additionalCosts modes gift overload flashback", "spell")
             def body(x, c):
                 if (x.get("targets") == "none") != (not any('"mode": "target"' in json.dumps(e) for e in x["effects"])): raise Unread(f"targets word {x.get('targets')}")
+                if any("plus" in e for e in x["effects"]) != (x.get("targets") == "targetSpellOrAbilityWithTargets"): raise Unread(f"targets word {x.get('targets')}")
                 return effects(x["effects"], dict(c))
             ac = [("as an additional cost to cast ~, " + cost(c, {})) for c in sp.get("additionalCosts", [])]
             if sp.get("modes"):

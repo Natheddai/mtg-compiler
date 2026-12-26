@@ -341,6 +341,8 @@ sealed class Game(CardDatabase db, JsonElement script)
         int? seat = t.TryGetProperty("seat", out var s) ? s.GetInt32() : null;
         if (t.TryGetProperty("grave", out var g))
             return new Target(TargetType.Card, engine.ViewFor(0).Seats[seat ?? 0].Graveyard.First(c => c.DefinitionId == g.GetString()).ObjectId);
+        if (t.TryGetProperty("ability", out var ab))   // an ability on the stack, by its source
+            return new Target(TargetType.StackItem, engine.ViewFor(0).Stack.First(x => x.DefinitionId == ab.GetString() && x.Kind != StackItemKind.Spell).StackId);
         if (t.TryGetProperty("spell", out var sp))
             return new Target(TargetType.StackItem, engine.ViewFor(0).Stack.First(x => x.DefinitionId == sp.GetString()).StackId);
         return new Target(TargetType.Permanent, Perm(t.GetProperty("card").GetString()!, seat).ObjectId);
@@ -443,6 +445,12 @@ sealed class Game(CardDatabase db, JsonElement script)
                 {
                     asked.Add($"optional seat={p} cost={o.Cost?.Total.ToString() ?? "-"}");
                     Send(new OptionalEffectResponse(id, p, Answer("use")?.GetBoolean() ?? true));
+                    break;
+                }
+            case ChooseCopyTargetsRequest c:   // new targets for a copy, or for the original; none keeps the old ones
+                {
+                    asked.Add($"newTargets {(c.Original ? "original" : "copy")} {c.CopiedDefinitionId}");
+                    Send(new ChooseCopyTargetsResponse(id, p, Answer("newTargets") is { } to ? [.. to.EnumerateArray().Select(Aim)] : []));
                     break;
                 }
             case ManaSourcesRequest m:
@@ -707,6 +715,7 @@ sealed class Game(CardDatabase db, JsonElement script)
                     break;
                 case "hexproofPlayer": Expect(me.HexproofThisTurn == f.Value.GetBoolean(), $"seat {seat} hexproof: {me.HexproofThisTurn}"); break;
                 case "rolled": Same(Rolls().Count, f.Value, "dice rolled"); break;
+                case "added": Same(engine.Log.OfType<DiceRolledEvent>().Last().Added ?? 0, f.Value, "added to the roll"); break;
                 case "ignored":   // dice rolled and ignored, none of them above a die that was kept
                     var dice = engine.Log.OfType<DiceRolledEvent>().ToList();
                     Same(dice.Sum(e => e.Ignored?.Length ?? 0), f.Value, "dice ignored");

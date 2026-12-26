@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.78",
-  "dsl": "0.47",
+  "engine": "0.3.79",
+  "dsl": "0.48",
   "deck": "frodo",
   "commander": "Frodo, Determined Hero",
   "colorIdentity": [
@@ -330,9 +330,7 @@
     {
       "name": "Strionic Resonator",
       "count": 1,
-      "status": "residue",
-      "blocker": "{2}, {T}: Copy target triggered ability you control.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Swiftfoot Boots",
@@ -3910,6 +3908,42 @@
           }
         ]
       }
+    },
+    {
+      "id": "strionic_resonator",
+      "oracleId": "cf751552-156f-4f81-ac94-9814dce099f9",
+      "name": "Strionic Resonator",
+      "manaCost": "{2}",
+      "types": [
+        "Artifact"
+      ],
+      "text": "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy. (A triggered ability uses the words \"when,\" \"whenever,\" or \"at.\")",
+      "abilities": [
+        {
+          "kind": "activated",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{2}"
+            },
+            {
+              "cost": "tap"
+            }
+          ],
+          "effects": [
+            {
+              "node": "copySpell",
+              "newTargets": "choose",
+              "target": {
+                "controller": "you",
+                "kind": "triggered",
+                "mode": "target",
+                "of": "ability"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "swiftfoot_boots",
