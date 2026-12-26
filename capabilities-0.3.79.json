@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.78",
-  "dsl": "0.47",
+  "engine": "0.3.79",
+  "dsl": "0.48",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -48,7 +48,8 @@
     "0.44",
     "0.45",
     "0.46",
-    "0.47"
+    "0.47",
+    "0.48"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -480,6 +481,8 @@
     "targetEnchantment",
     "targetCreatureYouControl",
     "targetArtifactOrCreature",
+    "targetSpellOrAbility",
+    "targetSpellOrAbilityWithTargets",
     "targetCardInGraveyard",
     "targetArtifactOrEnchantment",
     "targetCreatureYouDontControl",
@@ -4739,10 +4742,14 @@
               "targetOpponent",
               "targetPermanent",
               "targetPlayer",
-              "targetSpell"
+              "targetSpell",
+              "targetSpellOrAbility",
+              "targetSpellOrAbilityWithTargets"
             ],
             "nonEmpty": false,
             "valuesSince": {
+              "targetSpellOrAbility": "0.48",
+              "targetSpellOrAbilityWithTargets": "0.48",
               "targetCardInGraveyard": "0.43",
               "targetArtifactOrEnchantment": "0.43",
               "targetCreatureYouDontControl": "0.44",
@@ -13296,6 +13303,7 @@
         "$namedCounter": "a plain counter name (namedCounters)",
         "$nat": "an integer, 0 or more",
         "$otherColors": "a non-empty array of different colours (W U B R G)",
+        "$retargetRows": "a results table: rows {min, max (the last row may omit it), effects}, in order, without overlap, a row above the die allowed; effects: [chooseNewTargets] or [chooseNewTargets, copySpell with newTargets choose], both on {of: spellOrAbility, mode: target, withTargets: true}",
         "$spendOnly": "{cast: {of: spell}} with, optionally, activate: {of: permanent} beside it; each and any of types, anyTypes, subtypes, anySubtypes (non-empty arrays of words)",
         "$x": "{kind: x} and optionally plus and times, integers, 1 or more",
         "$yourPermanents": "{of: permanent, controller: you} and any of types, subtypes ({chosen: creatureType} too)"
@@ -14767,6 +14775,66 @@
               }
             }
           ]
+        },
+        {
+          "name": "copyTriggeredAbility",
+          "kind": "activated",
+          "since": "0.48",
+          "effects": [
+            {
+              "node": "copySpell",
+              "newTargets": "choose",
+              "target": {
+                "controller": "you",
+                "kind": "triggered",
+                "mode": "target",
+                "of": "ability"
+              }
+            }
+          ]
+        },
+        {
+          "name": "chooseNewTargets",
+          "kind": "spell",
+          "since": "0.48",
+          "effects": [
+            {
+              "node": "chooseNewTargets",
+              "target": {
+                "mode": "target",
+                "of": "spellOrAbility"
+              }
+            }
+          ],
+          "targets": "targetSpellOrAbility"
+        },
+        {
+          "name": "rollForNewTargets",
+          "kind": "spell",
+          "since": "0.48",
+          "effects": [
+            {
+              "node": "rollDice",
+              "sides": "$die",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "plus": {
+                "kind": "greatest",
+                "of": {
+                  "controller": "you",
+                  "of": "permanent",
+                  "types": [
+                    "Creature"
+                  ]
+                },
+                "stat": "power"
+              },
+              "results": "$retargetRows"
+            }
+          ],
+          "targets": "targetSpellOrAbilityWithTargets"
         }
       ]
     },

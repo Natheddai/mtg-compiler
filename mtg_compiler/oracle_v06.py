@@ -119,6 +119,31 @@ def _raw(x) -> str:
     return json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 
 
+def _retarget_rows(v) -> bool:
+    """Manifest $retargetRows: in order, without overlap, not bound by the die (a number is added to it)."""
+    on = '"target":{"mode":"target","of":"spellOrAbility","withTargets":true}}'
+    change = '{"node":"chooseNewTargets",' + on
+    copy = '{"newTargets":"choose","node":"copySpell",' + on
+    if _kind(v) != "Array" or not v:
+        return False
+    low = 1
+    for i, r in enumerate(v):
+        if _kind(r) != "Object" or any(f not in ("min", "max", "effects") for f in r):
+            return False
+        mn, mx, ef = _prop(r, "min"), _prop(r, "max"), _prop(r, "effects")
+        if mn is _MISSING or not (_is_int32(mn) and mn >= low):
+            return False
+        if mx is not _MISSING:
+            if not (_is_int32(mx) and mn <= mx < 2**31 - 1):
+                return False
+            low = mx + 1
+        elif i != len(v) - 1:
+            return False
+        if ef is _MISSING or _canon(ef) not in (f"[{change}]", f"[{change},{copy}]"):
+            return False
+    return True
+
+
 def _canon(e) -> str:
     k = _kind(e)
     if k == "Object":
@@ -2954,6 +2979,8 @@ class ManifestOracle:
                     f == "cast" or (f == "activate" and self._only_of(x, "permanent", words)) for f, x in v.items())
             if p == "$counterRows":
                 return self._counter_rows(v, whole[0])
+            if p == "$retargetRows":     # D116
+                return _retarget_rows(v)
             return False
         if _kind(p) != _kind(v):
             return False
