@@ -38,7 +38,7 @@ C17, branch `claude/project-thread-bfdfh4`, PR open for review. New: `mtg_compil
 - **O-33:** Shattered Angel passes at 0.3.65. Spells with a target per sentence (Agony Warp) stay refused.
 - **O-34 — Engine ask (C11):** `destroy` and exile on the word `targetArtifactOrEnchantment` are built only for "destroy up to X" (28 cards, compiler-unsupported; Disenchant, Naturalize).
 - **O-35 — Checker asks (C12):** the checker fails six non-deck cards with flashback: it casts the spell again with no legal target (Ancient Grudge, Bash to Bits, Ray of Revelation), with too little mana (Fervent Denial), taps a summoning-sick creature for an ability (Omnispell Adept), or offers Orc Sureshot's trigger no opposing creature (603.3d).
-- **O-36 — Checker ask (C17):** Battle-Mad Ronin (bushido and attacks each combat) fails the 0.3.80 checker with "creature has a blocks trigger but cannot block"; with bushido alone it passes. Counted as not supported.
+- **O-36 — Checker ask (C17):** Battle-Mad Ronin fails 0.3.80, "creature has a blocks trigger but cannot block" (bushido alone passes).
 
 ## Next <!-- budget 1500 -->
 1. Reviewer: C17 PR, then relay the decks and card status.
