@@ -199,7 +199,7 @@ def test_a_double_faced_card_with_one_unread_face_is_refused_whole():
     assert card is None and residue
 
 
-@pytest.mark.parametrize("layout", ["modal_dfc", "prepare"])
+@pytest.mark.parametrize("layout", ["modal_dfc", "split"])   # `prepare` is compiled since 0.49
 def test_other_double_faced_layouts_stay_refused_by_name(layout):
     card, residue = compile_card({**_dfc("{T}: Add {R}.", "{T}: Add {U}."), "layout": layout}, DSL, MANIFEST)
     assert card is None and residue == [f"layout '{layout}' not implemented (multi-face card)"]

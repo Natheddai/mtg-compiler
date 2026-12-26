@@ -123,15 +123,15 @@ def test_committed_scope_is_all_four_decks():
 
 def test_committed_classification_still_bites_on_four_decks():
     phrases = dict(TRIAGE["phrases"])
-    dropped = "i — exile target artifact, enchantment, or tapped creature an opponent controls."  # Slow Samurai only
+    dropped = 'white legendary creatures you control have "bands with other legendary creatures.".'  # Dain only
     del phrases[dropped]
-    with pytest.raises(TriageError, match="unclassified.*exile target artifact"):
+    with pytest.raises(TriageError, match="unclassified.*white legendary creatures"):
         build_triage(REPORT, {**TRIAGE, "phrases": phrases})
     stale = {**TRIAGE["phrases"], "a phrase no deck card has.": ["planeswalker"]}
     with pytest.raises(TriageError, match="stale.*a phrase no deck card has"):
         build_triage(REPORT, {**TRIAGE, "phrases": stale})
-    three = {**TRIAGE, "decks": ["dain", "frodo", "vrondiss"]}
-    with pytest.raises(TriageError, match="stale.*exile target artifact"):
+    three = {**TRIAGE, "decks": ["frodo", "slow_samurai", "vrondiss"]}
+    with pytest.raises(TriageError, match="stale.*white legendary creatures"):
         build_triage(REPORT, three)
 
 

@@ -6,28 +6,6 @@
   "vrondiss"
  ],
  "capabilities": {
-  "attack-restrictions": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "amount": "{2}",
-    "static": "attackTax|mustAttack|mustBlock"
-   },
-   "title": "attack taxes, must-attack, blocking restrictions"
-  },
-  "destroy-nonCreature": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "node": "destroy",
-    "target": {
-     "mode": "target",
-     "of": "permanent",
-     "types": [
-      "Artifact"
-     ]
-    }
-   },
-   "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
-  },
   "granted-abilities": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -35,37 +13,6 @@
     "static": "grantAbility"
    },
    "title": "granting a quoted ability"
-  },
-  "multi-face": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "layouts": [
-     "transform",
-     "prepare"
-    ]
-   },
-   "title": "multi-face layouts"
-  },
-  "saga": {
-   "class": "engine-gap",
-   "title": "Saga chapters (lore counters, chapter abilities, sacrifice after the last chapter)",
-   "proposedNodeShape": {
-    "subtypes": [
-     "Saga"
-    ],
-    "abilities": [
-     {
-      "kind": "chapter",
-      "chapters": [
-       2,
-       3
-      ],
-      "effects": [
-       "<effect>"
-      ]
-     }
-    ]
-   }
   },
   "static-subtype-or-filter": {
    "class": "engine-gap",
@@ -79,50 +26,9 @@
     "static": "modifyPT|grantKeyword"
    },
    "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
-  },
-  "trigger-targets": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "effects": [
-     {
-      "node": "<effect>",
-      "target": {
-       "mode": "target"
-      }
-     }
-    ],
-    "kind": "triggered"
-   },
-   "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
-  },
-  "variable-amounts": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "amount": {
-     "kind": "count",
-     "of": "<selector>"
-    }
-   },
-   "title": "X and counted amounts"
   }
  },
  "phrases": {
-  "i — exile target artifact, enchantment, or tapped creature an opponent controls.": [
-   "destroy-nonCreature",
-   "saga",
-   "trigger-targets"
-  ],
-  "ii, iii — until your next turn, creatures can't attack you unless their controller pays {M} for each of those creatures.": [
-   "attack-restrictions",
-   "saga"
-  ],
-  "iv — create x treasure tokens, where x is the number of opponents who control a creature with power N or greater.": [
-   "saga",
-   "variable-amounts"
-  ],
-  "layout 'prepare' not implemented (multi-face card)": [
-   "multi-face"
-  ],
   "red legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"

@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.80",
+  "engine": "0.3.82",
   "dsl": "0.49",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
@@ -340,9 +340,7 @@
     {
       "name": "Summon: Yojimbo",
       "count": 1,
-      "status": "residue",
-      "blocker": "I — Exile target artifact, enchantment, or tapped creature an opponent controls.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Swords to Plowshares",
@@ -4233,6 +4231,118 @@
           }
         ]
       }
+    },
+    {
+      "id": "summon_yojimbo",
+      "oracleId": "ff70d743-280e-476f-a3b8-92026419419d",
+      "name": "Summon: Yojimbo",
+      "manaCost": "{3}{W}",
+      "types": [
+        "Enchantment",
+        "Creature"
+      ],
+      "subtypes": [
+        "Saga",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 5,
+      "toughness": 5,
+      "text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI — Exile target artifact, enchantment, or tapped creature an opponent controls.\nII, III — Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.\nIV — Create X Treasure tokens, where X is the number of opponents who control a creature with power 4 or greater.\nVigilance",
+      "keywords": [
+        "vigilance"
+      ],
+      "abilities": [
+        {
+          "kind": "chapter",
+          "chapters": [
+            1
+          ],
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "target": {
+                "mode": "target",
+                "of": "permanent",
+                "controller": "opponent",
+                "anyOf": [
+                  {
+                    "types": [
+                      "Artifact"
+                    ]
+                  },
+                  {
+                    "types": [
+                      "Enchantment"
+                    ]
+                  },
+                  {
+                    "types": [
+                      "Creature"
+                    ],
+                    "state": [
+                      "tapped"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "chapter",
+          "chapters": [
+            2,
+            3
+          ],
+          "effects": [
+            {
+              "node": "attackCost",
+              "cost": "{2}",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              },
+              "duration": "untilYourNextTurn"
+            }
+          ]
+        },
+        {
+          "kind": "chapter",
+          "chapters": [
+            4
+          ],
+          "effects": [
+            {
+              "node": "createToken",
+              "predefined": "Treasure",
+              "count": {
+                "kind": "opponentsWhoControl",
+                "of": {
+                  "of": "permanent",
+                  "types": [
+                    "Creature"
+                  ],
+                  "stats": [
+                    {
+                      "stat": "power",
+                      "op": ">=",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "swords_to_plowshares",

@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.80",
+  "engine": "0.3.82",
   "dsl": "0.49",
   "deck": "dain",
   "commander": "Dáin of the Ancient Halls",
@@ -263,9 +263,7 @@
     {
       "name": "Lorehold Archivist // Restore Relic",
       "count": 1,
-      "status": "residue",
-      "blocker": "layout 'prepare' not implemented (multi-face card)",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Magda, Brazen Outlaw",
@@ -3523,6 +3521,97 @@
           ]
         }
       ]
+    },
+    {
+      "id": "lorehold_archivist",
+      "oracleId": "a371d035-488e-4b3d-81de-ee7859452c0e",
+      "name": "Lorehold Archivist",
+      "manaCost": "{1}{R}{W}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dwarf",
+        "Artificer"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "power": 3,
+      "toughness": 2,
+      "text": "First strike\nAt the beginning of your upkeep, if there are three or more artifact and/or creature cards in your graveyard, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+      "keywords": [
+        "first_strike"
+      ],
+      "abilities": [
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "upkeep",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "becomePrepared",
+              "target": {
+                "self": true
+              }
+            }
+          ],
+          "interveningIf": {
+            "condition": "graveyardCount",
+            "selector": {
+              "of": "card",
+              "zone": "graveyard",
+              "controller": "you",
+              "anyTypes": [
+                "Artifact",
+                "Creature"
+              ]
+            },
+            "atLeast": 3
+          }
+        }
+      ],
+      "layout": "prepare",
+      "prepare": {
+        "name": "Restore Relic",
+        "manaCost": "{2}{R}{W}",
+        "types": [
+          "Sorcery"
+        ],
+        "text": "Exile target artifact or creature card from your graveyard. Create a token that's a copy of it.",
+        "spell": {
+          "targets": "targetCardInGraveyard",
+          "effects": [
+            {
+              "node": "moveZone",
+              "destination": "exile",
+              "target": {
+                "of": "card",
+                "zone": "graveyard",
+                "mode": "target",
+                "controller": "you",
+                "anyTypes": [
+                  "Artifact",
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "node": "copyPermanent",
+              "target": {
+                "of": "card",
+                "ref": "movedByPreviousEffect"
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "magda_brazen_outlaw",

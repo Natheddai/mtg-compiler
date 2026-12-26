@@ -229,10 +229,12 @@ def test_the_enchantment_subtypes_the_manifest_lists_are_unimplemented():
 def test_the_subtype_rule_follows_the_manifest_and_the_enchantment_type():
     m = copy.deepcopy(MANIFEST)
     m["v06"]["unimplementedSubtypes"] = [s for s in V["unimplementedSubtypes"] if s != "Saga"]
+    assert verdict(_card(["Enchantment"], ["Saga"]), m) == (False, "Unimplemented")   # 0.49: a Saga needs chapters
+    del m["v06"]["sagas"]
     assert verdict(_card(["Enchantment"], ["Saga"]), m) == (True, None)
     assert verdict(_card(["Enchantment"], ["Class"]), m) == (False, "Unimplemented")
     # negative: the rule is about Enchantment cards only
-    assert verdict(_card(["Creature"], ["Saga"], power=1, toughness=1)) != (False, "Unimplemented")
+    assert verdict(_card(["Creature"], ["Role"], power=1, toughness=1)) != (False, "Unimplemented")
 
 
 def test_a_manifest_without_the_key_has_no_enchantment_subtype_rule():

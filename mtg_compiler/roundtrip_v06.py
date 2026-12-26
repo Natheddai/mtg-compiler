@@ -290,6 +290,8 @@ def render_amount(a) -> str:
             if who is None:
                 raise Unrenderable(f"sharesType with {a.get('with')!r}")
             return f"the number of other {render_selector(a.get('of', {}), plural=True)} that share a type with {who}"
+        if k == "opponentsWhoControl":                               # 0.49
+            return f"the number of opponents who control a {render_selector(a.get('of', {}))}"
         if k == "statOf":
             of = a.get("of")
             who = {"source": "~'s", "target": "that creature's", "triggerObject": "the triggering object's"}.get(of)
@@ -327,6 +329,8 @@ CONDITIONS = {
     "step": lambda c: f"during the {'end of combat' if c.get('step') == 'endOfCombat' else c.get('step')} step",  # 0.28
     "enduringStory": lambda c: "you have an enduring story",                                # 0.38
     "noMonarch": lambda c: "there is no monarch",                                           # 0.47
+    "graveyardCount": lambda c: f"there are {c.get('atLeast')} or more {render_selector(c.get('selector', {}))} "  # 0.49
+                                "in your graveyard",
     "enteredThisTurn": lambda c: "~ entered this turn",                                     # 0.46
     "not": lambda c: f"not ({render_condition(c.get('of', {}))})",
     "all": lambda c: " and ".join(render_condition(x) for x in c.get("of", [])),
@@ -413,6 +417,9 @@ EFFECTS = {
     "cantAttack": lambda e: f"{render_selector(e['target'])} can't attack {e.get('players')} or their planeswalkers this combat",
     # since 0.28 (engine 0.3.42, card batch 4)
     "untap": lambda e: f"untap {render_selector(e['target'])}",
+    "becomePrepared": lambda e: f"{render_selector(e['target'])} becomes prepared",            # 0.49
+    "attackCost": lambda e: f"until your next turn, creatures can't attack {render_selector(e['target'])} unless their "
+                            f"controller pays {e.get('cost')} for each",                      # 0.49
     # since 0.32 / 0.34 (engine 0.3.48, 0.3.50, batch 6a): discard and scry
     "discard": lambda e: f"{render_selector(e['target'])} discards {_cnt(e.get('count', 1), 'card')}",
     "scry": lambda e: f"{render_selector(e['target'])} scries {render_amount(e.get('count', 1))}",
@@ -615,6 +622,9 @@ def _signed(n):
 
 def render_ability(a: dict) -> str:
     k = a.get("kind")
+    if k == "chapter":                                                                        # 0.49
+        numbers = ", ".join("I II III IV V VI VII VIII IX X".split()[n - 1] for n in a.get("chapters", []))
+        return numbers + " — " + ", ".join(render_effect(x) for x in a.get("effects", []))
     if k == "costModifier":
         return _render_cost_ability(a)
     if k == "keyword":
