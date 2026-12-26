@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 9,
+  "cardsNotFullySupported": 7,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -17,20 +17,6 @@
         ]
       },
       "title": "multi-face layouts"
-    },
-    {
-      "cardsBlocked": [
-        "Leonardo, Sewer Samurai",
-        "Strionic Resonator",
-        "Wyll's Reversal"
-      ],
-      "cardsUnblocked": [],
-      "id": "rules-effects",
-      "proposedNodeShape": {
-        "rule": "<id>",
-        "static": "ruleChange"
-      },
-      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
     },
     {
       "cardsBlocked": [
@@ -71,6 +57,19 @@
         "static": "grantAbility"
       },
       "title": "granting a quoted ability"
+    },
+    {
+      "cardsBlocked": [
+        "Strionic Resonator",
+        "Wyll's Reversal"
+      ],
+      "cardsUnblocked": [],
+      "id": "rules-effects",
+      "proposedNodeShape": {
+        "rule": "<id>",
+        "static": "ruleChange"
+      },
+      "title": "one-off rules changes (hand size, extra land or combat, flash permission, legend rule, can't cast or be countered, play from library or exile)"
     },
     {
       "cardsBlocked": [
@@ -123,22 +122,6 @@
     },
     {
       "cardsBlocked": [
-        "Leonardo, Sewer Samurai"
-      ],
-      "cardsUnblocked": [],
-      "id": "additional-cost",
-      "proposedNodeShape": {
-        "additionalCosts": [
-          {
-            "cost": "discard",
-            "count": 1
-          }
-        ]
-      },
-      "title": "additional or alternative casting costs"
-    },
-    {
-      "cardsBlocked": [
         "Wyll's Reversal"
       ],
       "cardsUnblocked": [],
@@ -149,19 +132,6 @@
         }
       },
       "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
-    },
-    {
-      "cardsBlocked": [
-        "Crown of Gondor"
-      ],
-      "cardsUnblocked": [],
-      "id": "cost-modifiers",
-      "proposedNodeShape": {
-        "amount": "-1",
-        "applies": "<selector>",
-        "static": "modifyCost"
-      },
-      "title": "cost reductions, taxes and alternative equip costs"
     },
     {
       "cardsBlocked": [
@@ -180,60 +150,6 @@
         }
       },
       "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
-    },
-    {
-      "cardsBlocked": [
-        "Leonardo, Sewer Samurai"
-      ],
-      "cardsUnblocked": [],
-      "id": "entry-other",
-      "proposedNodeShape": {
-        "replaces": {
-          "affected": "<selector>",
-          "event": "entersBattlefield"
-        },
-        "unless": {
-          "condition": "reveal|opponents"
-        }
-      },
-      "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
-    },
-    {
-      "cardsBlocked": [
-        "Crown of Gondor"
-      ],
-      "cardsUnblocked": [],
-      "id": "intervening-if",
-      "proposedNodeShape": {
-        "interveningIf": {
-          "atLeast": 3,
-          "condition": "controls"
-        }
-      },
-      "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
-    },
-    {
-      "cardsBlocked": [
-        "Crown of Gondor"
-      ],
-      "cardsUnblocked": [],
-      "id": "monarch",
-      "proposedNodeShape": {
-        "condition": {
-          "condition": "monarch",
-          "whose": "you|none"
-        },
-        "effects": [
-          {
-            "node": "becomeMonarch",
-            "target": {
-              "controller": "you",
-              "of": "player"
-            }
-          }
-        ]
-      },
-      "title": "the monarch (become the monarch, 'if you're the monarch', 'if there is no monarch')"
     },
     {
       "cardsBlocked": [
@@ -294,7 +210,7 @@
       "title": "a targeted or triggering-object effect in a trigger (targets chosen off the stack)"
     }
   ],
-  "engineVersion": "0.3.76",
+  "engineVersion": "0.3.78",
   "groups": [
     {
       "capabilities": [
@@ -343,17 +259,6 @@
     },
     {
       "capabilities": [
-        "rules-effects"
-      ],
-      "cards": [
-        "Leonardo, Sewer Samurai"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "during your turn, you may cast creature spells with power or toughness N or less from your graveyard."
-    },
-    {
-      "capabilities": [
         "destroy-nonCreature",
         "saga",
         "trigger-targets"
@@ -376,18 +281,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "if one or more opponents had the highest result, ~ can't attack those players or planeswalkers they control this combat."
-    },
-    {
-      "capabilities": [
-        "entry-other",
-        "rules-effects"
-      ],
-      "cards": [
-        "Leonardo, Sewer Samurai"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if you cast a spell this way, that creature enters with a finality counter on it."
     },
     {
       "capabilities": [
@@ -450,17 +343,6 @@
     },
     {
       "capabilities": [
-        "additional-cost"
-      ],
-      "cards": [
-        "Leonardo, Sewer Samurai"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "sneak {M}."
-    },
-    {
-      "capabilities": [
         "rules-effects"
       ],
       "cards": [
@@ -469,30 +351,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "then copy it."
-    },
-    {
-      "capabilities": [
-        "cost-modifiers",
-        "monarch"
-      ],
-      "cards": [
-        "Crown of Gondor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "this ability costs {M} less to activate if you're the monarch."
-    },
-    {
-      "capabilities": [
-        "intervening-if",
-        "monarch"
-      ],
-      "cards": [
-        "Crown of Gondor"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "when a legendary creature you control enters, if there is no monarch, you become the monarch."
     },
     {
       "capabilities": [

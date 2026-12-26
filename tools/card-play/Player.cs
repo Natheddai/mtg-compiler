@@ -671,6 +671,7 @@ sealed class Game(CardDatabase db, JsonElement script)
             switch (f.Name)
             {
                 case "life": Same(me.Life, f.Value, $"seat {seat} life"); break;
+                case "monarch": Same(view.Monarch ?? -1, f.Value, "the monarch"); break;   // -1: nobody
                 case "hand": Same(me.HandSize, f.Value, $"seat {seat} hand size"); break;
                 case "library": Same(me.LibrarySize, f.Value, $"seat {seat} library size"); break;
                 case "stack": Same(view.Stack.Length, f.Value, "stack size"); break;

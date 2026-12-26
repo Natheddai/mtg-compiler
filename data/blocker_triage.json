@@ -18,18 +18,6 @@
    },
    "title": "activated effects not declared (destroy, copy ability, goad, play exiled card, lose keywords, roll)"
   },
-  "additional-cost": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "additionalCosts": [
-     {
-      "cost": "discard",
-      "count": 1
-     }
-    ]
-   },
-   "title": "additional or alternative casting costs"
-  },
   "attack-restrictions": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -46,15 +34,6 @@
     }
    },
    "title": "choices as a permanent or spell is cast or enters (type, color, mode)"
-  },
-  "cost-modifiers": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "amount": "-1",
-    "applies": "<selector>",
-    "static": "modifyCost"
-   },
-   "title": "cost reductions, taxes and alternative equip costs"
   },
   "destroy-nonCreature": {
    "class": "engine-gap",
@@ -79,19 +58,6 @@
    },
    "title": "die rolls and result tables"
   },
-  "entry-other": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "replaces": {
-     "affected": "<selector>",
-     "event": "entersBattlefield"
-    },
-    "unless": {
-     "condition": "reveal|opponents"
-    }
-   },
-   "title": "entry effects beyond the self 'unless controls' table (reveal, opponents count, other permanents, enter as copy)"
-  },
   "granted-abilities": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -99,35 +65,6 @@
     "static": "grantAbility"
    },
    "title": "granting a quoted ability"
-  },
-  "intervening-if": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "interveningIf": {
-     "atLeast": 3,
-     "condition": "controls"
-    }
-   },
-   "title": "interveningIf beyond controlsCommander and controls-a-named-definition (counts, filters, stats)"
-  },
-  "monarch": {
-   "class": "engine-gap",
-   "title": "the monarch (become the monarch, 'if you're the monarch', 'if there is no monarch')",
-   "proposedNodeShape": {
-    "effects": [
-     {
-      "node": "becomeMonarch",
-      "target": {
-       "controller": "you",
-       "of": "player"
-      }
-     }
-    ],
-    "condition": {
-     "condition": "monarch",
-     "whose": "you|none"
-    }
-   }
   },
   "multi-face": {
    "class": "engine-gap",
@@ -231,9 +168,6 @@
   "choose target spell or ability with one or more targets.": [
    "choose-on-entry"
   ],
-  "during your turn, you may cast creature spells with power or toughness N or less from your graveyard.": [
-   "rules-effects"
-  ],
   "i — exile target artifact, enchantment, or tapped creature an opponent controls.": [
    "destroy-nonCreature",
    "saga",
@@ -242,10 +176,6 @@
   "if one or more opponents had the highest result, ~ can't attack those players or planeswalkers they control this combat.": [
    "attack-restrictions",
    "dice"
-  ],
-  "if you cast a spell this way, that creature enters with a finality counter on it.": [
-   "entry-other",
-   "rules-effects"
   ],
   "ii, iii — until your next turn, creatures can't attack you unless their controller pays {M} for each of those creatures.": [
    "attack-restrictions",
@@ -266,19 +196,8 @@
    "dice",
    "variable-amounts"
   ],
-  "sneak {M}.": [
-   "additional-cost"
-  ],
   "then copy it.": [
    "rules-effects"
-  ],
-  "this ability costs {M} less to activate if you're the monarch.": [
-   "cost-modifiers",
-   "monarch"
-  ],
-  "when a legendary creature you control enters, if there is no monarch, you become the monarch.": [
-   "intervening-if",
-   "monarch"
   ],
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",

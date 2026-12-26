@@ -16,7 +16,7 @@ from .keywords import KEYWORD_PHRASES
 from .search import CLAUSE as _SEARCH_CLAUSE, Refused, build_search
 from .watchers import REGEX as WATCHER_REGEX, build_watcher_enters
 from .cost_modifiers import AFFINITY_REGEX, REGEX as COST_MODIFIER_REGEX, build_affinity, build_cost_modifier
-from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, other_casts, optional, prevention, spell_targets, group_bonus, mixed_mana, pay_reveal, token_copy, attack_goad, creature_grants, planeswalkers, chosen_destroy, library_top, class_levels,
+from . import (activated_extras, amounts, batch2, batch3, batch4, batch5, batch6, batch7, batch8, batch9, batch10, batch11, batch12, batch13, batch14, auras, choices, exile_play, x_costs, dice, events, grants, mana_timing, other_casts, optional, prevention, spell_targets, group_bonus, mixed_mana, pay_reveal, token_copy, attack_goad, creature_grants, planeswalkers, chosen_destroy, library_top, class_levels, monarch_sneak,
                trigger_targets)
 from .version import dsl_at_least
 
@@ -2070,6 +2070,12 @@ def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
                                            "proposedNodeShape": {"note": built.reason}}}
         if built is not None:
             return "P200_c14b", built
+    built = monarch_sneak.read(text, man, dsl, lambda t: _read_sentence(t, dsl)[1])   # P216-P219
+    if isinstance(built, Refused):
+        return None, {"missing_only": {"construct": built.construct, "oraclePhrase": s.strip(),
+                                       "proposedNodeShape": {"note": built.reason}}}
+    if built is not None:
+        return "P216_c15", built
     early = _read_043(s, dsl)                              # P164-P175 (DSL 0.43)
     if early is not None:
         return early
@@ -2584,7 +2590,7 @@ def parse_text(
     marked = mixed_mana.join(marked, dsl)                  # P181/P182
     marked = pay_reveal.join(marked, dsl)                  # P187
     for reader in (token_copy, attack_goad, creature_grants,    # P188-P199
-                   planeswalkers, chosen_destroy, class_levels):        # P200-P215
+                   planeswalkers, chosen_destroy, class_levels, monarch_sneak):   # P200-P219
         marked = reader.join(marked, dsl)
     sentences = [s for s, _ in marked]
     marked, ability_costs = _bind_ability_costs(marked, dsl)
