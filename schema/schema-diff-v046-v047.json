@@ -1,0 +1,28 @@
+{
+  "oldVersion": "0.46",
+  "newVersion": "0.47",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/abilityV06/oneOf/2/if/properties/static/enum: \u002BcastFromGraveyard",
+    "enum #/$defs/abilityV06/oneOf/2/properties/during/enum: \u002ByourTurn",
+    "enum #/$defs/abilityV06/oneOf/2/properties/withCounter/enum: \u002Bfinality",
+    "enum #/$defs/conditionV06/properties/condition/enum: \u002BnoMonarch",
+    "enum #/$defs/effectV06/properties/node/enum: \u002BbecomeMonarch",
+    "required(new) #/$defs/abilityV06/oneOf/3/properties/costModifier: \u002Bamount",
+    "required(new) #/$defs/abilityV06/oneOf/3/properties/costModifier: \u002Bdirection",
+    "required(new) #/$defs/abilityV06/oneOf/3/properties/costModifier: \u002BifMonarch",
+    "required(new) #/$defs/abilityV06/oneOf/3/properties/costModifier/properties/amount: \u002Bmana",
+    "property #/$defs/abilityV06/oneOf/2: \u002Bduring",
+    "property #/$defs/abilityV06/oneOf/2: \u002BwithCounter",
+    "property #/$defs/abilityV06/oneOf/3: \u002BcostModifier",
+    "property #/$defs/abilityV06/oneOf/3/properties/costModifier: \u002Bamount",
+    "property #/$defs/abilityV06/oneOf/3/properties/costModifier: \u002Bdirection",
+    "property #/$defs/abilityV06/oneOf/3/properties/costModifier: \u002BifMonarch",
+    "property #/$defs/abilityV06/oneOf/3/properties/costModifier/properties/amount: \u002Bmana",
+    "property #/$defs/card: \u002Bsneak"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

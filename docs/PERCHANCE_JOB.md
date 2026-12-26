@@ -62,7 +62,7 @@ not sure which word fits. A short honest `unsure` is always better than a guess.
 ## Allowed words
 
 <!-- BEGIN GENERATED VOCABULARY: tools/perchance_vocab.py -->
-Generated from `capabilities-0.3.76.json` by `tools/perchance_vocab.py`. Do not edit by hand.
+Generated from `capabilities-0.3.78.json` by `tools/perchance_vocab.py`. Do not edit by hand.
 
 **Card types** (`types`; more than one only as `v06.cardTypeSets` allows): `Artifact`, `Creature`, `Enchantment`, `Instant`, `Land`, `Sorcery`.
 **Supertypes**: `Basic`, `Legendary`.
@@ -323,6 +323,7 @@ Cost objects: each entry of `costs` is one of these, copied exactly. `{T}` is ne
 - `extraDice`: needs `extra`, `players`
 - `seeTopCard`: needs `players`
 - `castFromTop`: needs `players`, `spells`
+- `castFromGraveyard`: needs `during`, `players`, `spells`, `withCounter`
 
 <!-- END GENERATED VOCABULARY -->
 

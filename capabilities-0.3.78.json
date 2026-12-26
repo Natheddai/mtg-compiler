@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.76",
-  "dsl": "0.46",
+  "engine": "0.3.78",
+  "dsl": "0.47",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -47,7 +47,8 @@
     "0.43",
     "0.44",
     "0.45",
-    "0.46"
+    "0.46",
+    "0.47"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -826,14 +827,16 @@
       "adventure",
       "costModifier",
       "colors",
-      "attachOnlyTo"
+      "attachOnlyTo",
+      "sneak"
     ],
     "cardFieldsSince": {
       "alternativeCost": "0.40",
       "adventure": "0.13",
       "costModifier": "0.16",
       "colors": "0.17",
-      "attachOnlyTo": "0.45"
+      "attachOnlyTo": "0.45",
+      "sneak": "0.47"
     },
     "adventure": {
       "since": "0.13",
@@ -1742,6 +1745,9 @@
         ],
         "castFromTop": [
           "you"
+        ],
+        "castFromGraveyard": [
+          "you"
         ]
       },
       "durations": {
@@ -1758,6 +1764,9 @@
           "whileSourceRemains"
         ],
         "castFromTop": [
+          "whileSourceRemains"
+        ],
+        "castFromGraveyard": [
           "whileSourceRemains"
         ]
       },
@@ -1785,6 +1794,11 @@
           "zone"
         ],
         "castFromTop": [
+          "affected",
+          "while",
+          "zone"
+        ],
+        "castFromGraveyard": [
           "affected",
           "while",
           "zone"
@@ -1873,6 +1887,15 @@
           "withShape": "hideaway"
         }
       ]
+    },
+    "sneak": {
+      "since": "0.47",
+      "type": "Creature",
+      "notBeside": [
+        "adventure",
+        "faces"
+      ],
+      "manaPattern": "^(\\{([WUBRGC]|0|[1-9][0-9]?)\\})\u002B$"
     },
     "wholeStatics": {
       "since": "0.46",
@@ -2156,6 +2179,7 @@
         "value": true
       },
       "abilitySelfSince": "0.17",
+      "keywordSelfSince": "0.47",
       "notExpressible": []
     },
     "printedColors": {
@@ -3498,6 +3522,7 @@
           "values": null,
           "valuesFrom": null,
           "positions": [
+            "anyOfMember",
             "attachment",
             "conditionObject",
             "effectCount",
@@ -3505,6 +3530,13 @@
             "triggerSource"
           ],
           "sub": {
+            "inAnyOfAt": [
+              "spellSpent"
+            ],
+            "inAnyOfStat": [
+              "power",
+              "toughness"
+            ],
             "stat": [
               "manaValue",
               "power",
@@ -3517,6 +3549,7 @@
             ]
           },
           "positionsSince": {
+            "anyOfMember": "0.47",
             "attachment": "0.21",
             "triggerSource": "0.26"
           }
@@ -4593,6 +4626,14 @@
           "supported": true,
           "since": "0.28"
         },
+        "noMonarch": {
+          "params": {},
+          "positions": [
+            "interveningIf"
+          ],
+          "supported": true,
+          "since": "0.47"
+        },
         "step": {
           "params": {
             "step": {
@@ -5482,6 +5523,7 @@
               "cantCast",
               "castAsThoughFlash",
               "castForManaValue",
+              "castFromGraveyard",
               "castFromTop",
               "changeColors",
               "changeTypes",
@@ -5527,7 +5569,8 @@
               "loyaltyAtInstantSpeed",
               "extraDice",
               "seeTopCard",
-              "castFromTop"
+              "castFromTop",
+              "castFromGraveyard"
             ],
             "nonEmpty": false,
             "valuesSince": {
@@ -5546,7 +5589,8 @@
               "loyaltyAtInstantSpeed": "0.46",
               "extraDice": "0.46",
               "seeTopCard": "0.46",
-              "castFromTop": "0.46"
+              "castFromTop": "0.46",
+              "castFromGraveyard": "0.47"
             }
           },
           "players": {
@@ -5574,6 +5618,24 @@
             "required": false,
             "nonEmpty": false,
             "since": "0.28"
+          },
+          "during": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "yourTurn"
+            ],
+            "nonEmpty": false,
+            "since": "0.47"
+          },
+          "withCounter": {
+            "type": "enum",
+            "required": false,
+            "values": [
+              "finality"
+            ],
+            "nonEmpty": false,
+            "since": "0.47"
           },
           "extra": {
             "type": "int",
@@ -5862,6 +5924,39 @@
             "position": "enchant",
             "nonEmpty": false,
             "since": "0.43"
+          },
+          "costModifier": {
+            "type": "object",
+            "required": false,
+            "nonEmpty": false,
+            "fields": {
+              "amount": {
+                "type": "object",
+                "required": true,
+                "nonEmpty": false,
+                "fields": {
+                  "mana": {
+                    "type": "mana",
+                    "required": true,
+                    "nonEmpty": false
+                  }
+                }
+              },
+              "direction": {
+                "type": "enum",
+                "required": true,
+                "values": [
+                  "reduce"
+                ],
+                "nonEmpty": false
+              },
+              "ifMonarch": {
+                "type": "bool",
+                "required": true,
+                "nonEmpty": false
+              }
+            },
+            "since": "0.47"
           }
         },
         "effects": [],
@@ -10898,6 +10993,21 @@
         ],
         "anyOf": false
       },
+      "castFromGraveyard": {
+        "allowed": [
+          "during",
+          "players",
+          "spells",
+          "withCounter"
+        ],
+        "required": [
+          "during",
+          "players",
+          "spells",
+          "withCounter"
+        ],
+        "anyOf": false
+      },
       "extraDice": {
         "allowed": [
           "extra",
@@ -11203,6 +11313,34 @@
           }
         ],
         "then": []
+      },
+      {
+        "id": "keywordCostModifierIsEquipIfMonarch",
+        "scope": "ability",
+        "kind": "implies",
+        "if": [
+          {
+            "path": "kind",
+            "op": "eq",
+            "value": "keyword"
+          },
+          {
+            "path": "costModifier",
+            "op": "present"
+          }
+        ],
+        "then": [
+          {
+            "path": "keyword",
+            "op": "eq",
+            "value": "equip"
+          },
+          {
+            "path": "costModifier.ifMonarch",
+            "op": "eq",
+            "value": true
+          }
+        ]
       },
       {
         "id": "equipNeedsEquipmentSubtype",
@@ -14612,6 +14750,20 @@
                 },
                 "op": "atLeast",
                 "right": "$n"
+              }
+            }
+          ]
+        },
+        {
+          "name": "becomeMonarch",
+          "kind": "triggered",
+          "since": "0.47",
+          "effects": [
+            {
+              "node": "becomeMonarch",
+              "target": {
+                "controller": "you",
+                "of": "player"
               }
             }
           ]

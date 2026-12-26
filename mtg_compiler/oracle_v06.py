@@ -596,6 +596,14 @@ class ManifestOracle:
             elif len(alt) != 2 or _str(alt, "mana") != _str(alts, "mana") or _prop(alt, "if") is _MISSING \
                     or _fields_text(alt["if"]) != _fields_text(_get(alts, "if")):
                 self._bad("Unimplemented")
+        snk, sneak = _prop(self.V, "sneak"), _prop(c, "sneak")   # D114 (manifest v06.sneak)
+        if snk is not _MISSING and self._in_version(snk) and sneak is not _MISSING:
+            if _kind(sneak) != "String":
+                self._bad("Structure")
+            elif not re.search(_get(snk, "manaPattern"), sneak) \
+                    or any(_prop(c, f) is not _MISSING for f in _get(snk, "notBeside")) \
+                    or not (_kind(types) == "Array" and _has(types, _str(snk, "type"))):
+                self._bad("Unimplemented")
         # 0.3.21: the card's self cost modifier (manifest `v06.selfCostModifier`), from its `since`.
         scs = _prop(self.V, "selfCostModifier")
         scm = _prop(c, "costModifier")
@@ -1060,6 +1068,11 @@ class ManifestOracle:
         if kind == "activated" and _kind(own) == "Object":
             spec = _prop(self.V, "costModifier")
             since = _prop(spec, "abilitySelfSince") if spec is not _MISSING else _MISSING
+            if since is not _MISSING and dsl_at_least(self.dsl, str(since)):
+                self._cost_modifier_rules(own)
+        if kind == "keyword" and _kind(own) == "Object":   # D112 (manifest `v06.costModifier.keywordSelfSince`)
+            spec = _prop(self.V, "costModifier")
+            since = _prop(spec, "keywordSelfSince") if spec is not _MISSING else _MISSING
             if since is not _MISSING and dsl_at_least(self.dsl, str(since)):
                 self._cost_modifier_rules(own)
 
@@ -1673,6 +1686,9 @@ class ManifestOracle:
                     if not (_kind(gst) == "Array" and _get(gka, "equipNeedsAffectedSubtype") in gst):
                         self._bad("Unimplemented")
                         return
+                if gkw and _prop(v, "costModifier") is not _MISSING:   # D112: not on a granted equip
+                    self._bad("Unimplemented")
+                    return
                 # 0.3.42 (manifest v06.grantedManaAbility): a granted activated ability whose every effect adds mana
                 # (605.1a) from `since`. The compiler stays stricter than the reference otherwise: an activated ability
                 # that mixes mana and other effects is still Unimplemented (C4).
@@ -2540,6 +2556,13 @@ class ManifestOracle:
                     for m in (e if _kind(e) == "Object" else ()):
                         at = _prop(_prop(_prop(fields, m), "sub"), "inAnyOfAt")
                         if at is not _MISSING and not _has(at, position):
+                            self._bad("Unimplemented")
+                ist = _prop(_prop(_prop(fields, "stats"), "sub"), "inAnyOfStat")   # D113: no mana value of spells
+                if ist is not _MISSING:
+                    for e in val:
+                        st = _prop(e, "stats") if _kind(e) == "Object" else _MISSING
+                        if _kind(st) == "Array" and any(_str(x, "stat") == "manaValue" and not _has(ist, "manaValue")
+                                                        for x in st):
                             self._bad("Unimplemented")
             elif t == "enumlist":
                 if _kind(val) != "Array":
