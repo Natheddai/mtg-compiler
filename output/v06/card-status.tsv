@@ -1081,7 +1081,7 @@ Aradesh, the Founder	residue	0	enlist.;if that creature's power is N or greater,
 Aragorn and Arwen, Wed	residue	0	you gain N life for each other creature you control.		
 Aragorn, Company Leader	residue	0	whenever the ring tempts you, if you chose a creature other than ~ as your ring-bearer, put your choice of a counter from among first strike, vigilance, deathtouch, and lifelink on ~.;whenever you put one or more counters on ~, put one of each of those kinds of counters on up to one other target creature.		
 Aragorn, Hornburg Hero	residue	0	attacking creatures you control have first strike and renown N.;whenever a renowned creature you control deals combat damage to a player, double the number of +N/+N counters on it.		
-Aragorn, King of Gondor	residue	0	if you're the monarch, creatures can't block this turn.;when ~ enters, you become the monarch.;whenever ~ attacks, up to one target creature can't block this turn.		
+Aragorn, King of Gondor	residue	0	if you're the monarch, creatures can't block this turn.;whenever ~ attacks, up to one target creature can't block this turn.		
 Aragorn, the Uniter	residue	0	whenever you cast a blue spell, scry N.;whenever you cast a green spell, target creature gets +N/+N until end of turn.;whenever you cast a red spell, ~ deals N damage to target opponent.;whenever you cast a white spell, create a N/N white human soldier creature token.		
 Arahbo, Roar of the World	residue	0	eminence — at the beginning of combat on your turn, if ~ is in the command zone or on the battlefield, another target cat you control gets +N/+N until end of turn.;if you do, it gains trample and gets +x/+x until end of turn, where x is its power.;whenever another cat you control attacks, you may pay {M}.		
 Arahbo, the First Fang	fully-supported	1			
@@ -1222,7 +1222,7 @@ Archmage's Charm	residue	0	choose one — ...;choose one —.;gain control of ta
 Archmage's Newt	residue	0	saddle N.;that card gains flashback {M} until end of turn instead if ~ is saddled.;the flashback cost is equal to its mana cost.;whenever ~ deals combat damage to a player, target instant or sorcery card in your graveyard gains flashback until end of turn.		
 Archnemesis	residue	0	enchant opponent.;whenever a player attacks you, you may attach ~ to that player.;whenever you attack enchanted player, that player loses N life.;you draw a card and gain N life.		
 Archon of Absolution	fully-supported	1			
-Archon of Coronation	residue	0	as long as you're the monarch, damage doesn't cause you to lose life.;when ~ enters, you become the monarch.		
+Archon of Coronation	residue	0	as long as you're the monarch, damage doesn't cause you to lose life.		
 Archon of Cruelty	residue	0	whenever ~ enters or attacks, target opponent sacrifices a creature or planeswalker of their choice, discards a card, and loses N life.;you draw a card and gain N life.		
 Archon of Emeria	residue	0	nonbasic lands your opponents control enter tapped.		
 Archon of Falling Stars	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
@@ -1870,7 +1870,7 @@ Azula, On the Hunt	residue	0	firebending N.;whenever ~ attacks, you lose N life 
 Azula, Ruthless Firebender	residue	0	firebending N.;then you get an experience counter for each player who discarded a card this turn.;{M}: until end of turn, ~ gets +N/+N for each experience counter you have and gains menace.		
 Azure Beastbinder	residue	0	if it's a creature, it also has base power and toughness N/N until your next turn.;whenever ~ attacks, up to one target artifact, creature, or planeswalker an opponent controls loses all abilities until your next turn.;~ can't be blocked by creatures with power N or greater.		
 Azure Drake	fully-supported	1			
-Azure Fleet Admiral	residue	0	when ~ enters, you become the monarch.;~ can't be blocked by creatures the monarch controls.		
+Azure Fleet Admiral	residue	0	~ can't be blocked by creatures the monarch controls.		
 Azure Mage	fully-supported	1			
 Azusa's Many Journeys // Likeness of the Seeker	residue	0	i — you may play an additional land this turn.;ii — you gain N life.;iii — exile this saga, then return it to the battlefield transformed under your control.;whenever ~ becomes blocked, untap up to N lands you control.		
 Azusa, Lost but Seeking	residue	0	you may play N additional lands on each of your turns.		
@@ -3874,7 +3874,7 @@ Campus Crier	residue	0	{M}, exile this card from your graveyard: empower jace N.
 Campus Guide	fully-supported	1			
 Campus Renovation	residue	0	exile the top N cards of your library.;return up to one target artifact or enchantment card from your graveyard to the battlefield.;until the end of your next turn, you may play those cards.		
 Can't Stay Away	residue	0	flashback {M}.;it gains "if ~ would die, exile it instead.".;return target creature card with mana value N or less from your graveyard to the battlefield.		
-Canal Courier	residue	0	when ~ enters, you become the monarch.;whenever ~ and another creature attack different players, ~ can't be blocked this combat.		
+Canal Courier	residue	0	whenever ~ and another creature attack different players, ~ can't be blocked this combat.		
 Canal Dredger	residue	0	draft this card face up.;each player passes the last card from each booster pack to a player who drafted a card named ~.;{T}: put target card from your graveyard on the bottom of your library.		
 Canal Monitor	fully-supported	1			
 Cancel	fully-supported	1			
@@ -4371,7 +4371,7 @@ Champion's Drake	residue	0	~ gets +N/+N as long as you control a creature with N
 Champion's Helm	fully-supported	1			frodo
 Champion's Victory	residue	0	cast this spell only during the declare attackers step and only if you've been attacked this step.;return target attacking creature to its owner's hand.		
 Champions from Beyond	residue	0	full party — whenever you attack with N or more creatures, those creatures get +N/+N until end of turn.;light party — whenever you attack with N or more creatures, scry N, then draw a card.;when ~ enters, create x N/N colorless hero creature tokens.		
-Champions of Minas Tirith	residue	0	at the beginning of combat on each opponent's turn, if you're the monarch, that opponent may pay {M}, where x is the number of cards in their hand.;if they don't, they can't attack you this combat.;when ~ enters, you become the monarch.		
+Champions of Minas Tirith	residue	0	at the beginning of combat on each opponent's turn, if you're the monarch, that opponent may pay {M}, where x is the number of cards in their hand.;if they don't, they can't attack you this combat.		
 Champions of the Perfect	residue	0	as an additional cost to cast this spell, behold an elf and exile it.;when ~ leaves the battlefield, return the exiled card to its owner's hand.		
 Champions of the Shoal	residue	0	as an additional cost to cast this spell, behold a merfolk and exile it.;when ~ leaves the battlefield, return the exiled card to its owner's hand.;whenever ~ enters or becomes tapped, tap up to one target creature and put a stun counter on it.		
 Chance Encounter	residue	0	at the beginning of your upkeep, if ~ has N or more luck counters on it, you win the game.;whenever you win a coin flip, put a luck counter on ~.		
@@ -4541,7 +4541,7 @@ Cherished Hatchling	residue	0	when ~ dies, you may cast dinosaur spells this tur
 Chevill, Bane of Monsters	residue	0	at the beginning of your upkeep, if your opponents control no permanents with bounty counters on them, put a bounty counter on target creature or planeswalker an opponent controls.;whenever a permanent an opponent controls with a bounty counter on it dies, you gain N life and draw a card.		
 Chief Engineer	residue	0	artifact spells you cast have convoke.		
 Chief Kyle, Transporter Tech	residue	0	return that card to the battlefield under its owner's control at the beginning of the next end step.;whenever a land you control enters, exile up to one other target creature you control.		
-Chief Magistrate of Mercadia	residue	0	then if you're the monarch, for each creature token you control, create a token that's a copy of it.;when ~ enters, you become the monarch.		
+Chief Magistrate of Mercadia	residue	0	then if you're the monarch, for each creature token you control, create a token that's a copy of it.		
 Chief Miles O'Brien	residue	0	seek out — whenever you draw your second card each turn, double the number of each kind of counter on target artifact or creature you control.		
 Chief Montgomery Scott	residue	0	it enters with x additional +N/+N counters on it if it's a creature and x additional charge counters on it if it's a spacecraft, where x is the number of differently named lands you control.;strange new worlds — {M}, {T}: you may put a creature or spacecraft card from your hand onto the battlefield.		
 Chief Warg's Company	residue	0	~ can't attack unless you control N or more other wolves.		
@@ -5490,16 +5490,16 @@ Court Cleric	residue	0	~ gets +N/+N as long as you control an ajani planeswalker
 Court Homunculus	residue	0	~ gets +N/+N as long as you control another artifact.		
 Court Hussar	residue	0	when ~ enters, look at the top N cards of your library, then put one of them into your hand and the rest on the bottom of your library in any order.;when ~ enters, sacrifice it unless {M} was spent to cast it.		
 Court Street Denizen	residue	0	whenever another white creature you control enters, tap target creature an opponent controls.		
-Court of Ambition	residue	0	at the beginning of your upkeep, each opponent loses N life unless they discard a card.;if you're the monarch, instead each opponent loses N life unless they discard N cards.;when ~ enters, you become the monarch.		
-Court of Ardenvale	residue	0	at the beginning of your upkeep, return target permanent card with mana value N or less from your graveyard to your hand.;if you're the monarch, return that permanent card to the battlefield instead.;when ~ enters, you become the monarch.		
-Court of Bounty	residue	0	at the beginning of your upkeep, you may put a land card from your hand onto the battlefield.;if you're the monarch, instead you may put a creature or land card from your hand onto the battlefield.;when ~ enters, you become the monarch.		
-Court of Cunning	residue	0	at the beginning of your upkeep, any number of target players each mill N cards.;if you're the monarch, each of those players mills N cards instead.;when ~ enters, you become the monarch.		
-Court of Embereth	residue	0	then if you're the monarch, ~ deals x damage to each opponent, where x is the number of creatures you control.;when ~ enters, you become the monarch.		
-Court of Garenbrig	residue	0	at the beginning of your upkeep, distribute N +N/+N counters among up to N target creatures.;then if you're the monarch, double the number of +N/+N counters on each creature you control.;when ~ enters, you become the monarch.		
-Court of Grace	residue	0	if you're the monarch, create a N/N white angel creature token with flying instead.;when ~ enters, you become the monarch.		
-Court of Ire	residue	0	if you're the monarch, it deals N damage instead.;when ~ enters, you become the monarch.		
-Court of Locthwain	residue	0	at the beginning of your upkeep, exile the top card of target opponent's library.;if you're the monarch, until end of turn, you may cast a spell from among cards exiled with ~ without paying its mana cost.;when ~ enters, you become the monarch.;you may play that card for as long as it remains exiled, and mana of any type can be spent to cast it.		
-Court of Vantress	residue	0	at the beginning of your upkeep, choose up to one other target enchantment or artifact.;if you're not the monarch, you may have ~ become a copy of it, except it has this ability.;if you're the monarch, you may create a token that's a copy of it.;when ~ enters, you become the monarch.		
+Court of Ambition	residue	0	at the beginning of your upkeep, each opponent loses N life unless they discard a card.;if you're the monarch, instead each opponent loses N life unless they discard N cards.		
+Court of Ardenvale	residue	0	at the beginning of your upkeep, return target permanent card with mana value N or less from your graveyard to your hand.;if you're the monarch, return that permanent card to the battlefield instead.		
+Court of Bounty	residue	0	at the beginning of your upkeep, you may put a land card from your hand onto the battlefield.;if you're the monarch, instead you may put a creature or land card from your hand onto the battlefield.		
+Court of Cunning	residue	0	at the beginning of your upkeep, any number of target players each mill N cards.;if you're the monarch, each of those players mills N cards instead.		
+Court of Embereth	residue	0	then if you're the monarch, ~ deals x damage to each opponent, where x is the number of creatures you control.		
+Court of Garenbrig	residue	0	at the beginning of your upkeep, distribute N +N/+N counters among up to N target creatures.;then if you're the monarch, double the number of +N/+N counters on each creature you control.		
+Court of Grace	residue	0	if you're the monarch, create a N/N white angel creature token with flying instead.		
+Court of Ire	residue	0	if you're the monarch, it deals N damage instead.		
+Court of Locthwain	residue	0	at the beginning of your upkeep, exile the top card of target opponent's library.;if you're the monarch, until end of turn, you may cast a spell from among cards exiled with ~ without paying its mana cost.;you may play that card for as long as it remains exiled, and mana of any type can be spent to cast it.		
+Court of Vantress	residue	0	at the beginning of your upkeep, choose up to one other target enchantment or artifact.;if you're not the monarch, you may have ~ become a copy of it, except it has this ability.;if you're the monarch, you may create a token that's a copy of it.		
 Courtly Provocateur	residue	0	{T}: target creature attacks this turn if able.;{T}: target creature blocks this turn if able.		
 Covenant of Blood	residue	0	~ deals N damage to any target and you gain N life.		
 Covenant of Minds	residue	0	if they don't, put those cards into your graveyard and draw N cards.;reveal the top N cards of your library.;target opponent may choose to put those cards into your hand.		
@@ -5641,7 +5641,7 @@ Criminal Past	residue	0	commander creatures you own have menace and "~ gets +x/+
 Crimson Acolyte	residue	0	{M}: target creature gains protection from red until end of turn.		
 Crimson Caravaneer	residue	0	whenever ~ deals combat damage to a player, create a junk token.		
 Crimson Cowl, Master of Evil	residue	0	whenever one or more nontoken villains you control attack a player, you create a N/N black villain creature token with menace.		
-Crimson Fleet Commodore	residue	0	when ~ enters, you become the monarch.		
+Crimson Fleet Commodore	fully-supported	1			
 Crimson Hellkite	residue	0	spend only red mana on x.;{M}, {T}: ~ deals x damage to target creature.		
 Crimson Honor Guard	residue	0	at the beginning of each player's end step, ~ deals N damage to that player unless they control a commander.		
 Crimson Kobolds	fully-supported	1			
@@ -5701,12 +5701,12 @@ Crown of Doom	residue	0	activate only during your turn.;whenever a creature atta
 Crown of Empires	residue	0	gain control of that creature instead if you control artifacts named scepter of empires and throne of empires.		
 Crown of Flames	residue	0	{M}: enchanted creature gets +N/+N until end of turn.;{M}: return ~ to its owner's hand.		
 Crown of Fury	residue	0	enchanted creature gets +N/+N and has first strike.;sacrifice ~: enchanted creature and other creatures that share a creature type with it get +N/+N and gain first strike until end of turn.		
-Crown of Gondor	residue	0	this ability costs {M} less to activate if you're the monarch.;when a legendary creature you control enters, if there is no monarch, you become the monarch.		slow_samurai
+Crown of Gondor	fully-supported	1			slow_samurai
 Crown of Skemfar	residue	0	enchanted creature gets +N/+N for each elf you control and has reach.		
 Crown of Suspicion	residue	0	enchanted creature gets +N/-N.;sacrifice ~: enchanted creature and other creatures that share a creature type with it get +N/-N until end of turn.		
 Crown of Vigor	residue	0	enchanted creature gets +N/+N.;sacrifice ~: enchanted creature and other creatures that share a creature type with it get +N/+N until end of turn.		
 Crown of the Ages	residue	0	{M}, {T}: attach target aura attached to a creature to another creature.		
-Crown-Hunter Hireling	residue	0	when ~ enters, you become the monarch.;~ can't attack unless defending player is the monarch.		
+Crown-Hunter Hireling	residue	0	~ can't attack unless defending player is the monarch.		
 Crowned Ceratok	residue	0	each creature you control with a +N/+N counter on it has trample.		
 Crucible of Fire	fully-supported	1			
 Crucible of Worlds	residue	0	you may play lands from your graveyard.		
@@ -5953,7 +5953,7 @@ Cursed Wombat	residue	0	permanents you control have "whenever one or more +N/+N 
 Curtain of Light	residue	0	cast this spell only during combat after blockers are declared.;target unblocked attacking creature becomes blocked.		
 Curtains' Call	residue	0	destroy N target creatures.;undaunted.		
 Curzon Dax, Bound by Blood	residue	0	when ~ dies, you may put a creature card with mana value N or less from your hand onto the battlefield.		
-Custodi Lich	residue	0	when ~ enters, you become the monarch.;whenever you become the monarch, target player sacrifices a creature of their choice.		
+Custodi Lich	residue	0	whenever you become the monarch, target player sacrifices a creature of their choice.		
 Custodi Peacekeeper	residue	0	reveal this card as you draft it and note how many cards you've drafted this draft round, including this card.;{M}, {T}: tap target creature with power less than or equal to the highest number you noted for cards named ~.		
 Custodi Soulbinders	residue	0	{M}, remove a +N/+N counter from ~: create a N/N white spirit creature token with flying.;~ enters with x +N/+N counters on it, where x is the number of other creatures on the battlefield.		
 Custodi Soulcaller	residue	0	melee.;whenever ~ attacks, return target creature card with mana value x or less from your graveyard to the battlefield, where x is the number of players you attacked this combat.		
@@ -6145,7 +6145,7 @@ Dark Impostor	residue	0	{M}: exile target creature and put a +N/+N counter on ~.
 Dark Inquiry	residue	0	target opponent reveals their hand.;that player discards that card.;you choose a nonland card from it.		
 Dark Intimations	residue	0	each opponent sacrifices a creature or planeswalker of their choice, then discards a card.;that planeswalker enters with an additional loyalty counter on it.;when you cast a bolas planeswalker spell, exile this card from your graveyard.;you return a creature or planeswalker card from your graveyard to your hand, then draw a card.		
 Dark Knight's Greatsword	residue	0	activate only once each turn.;chaosbringer — equip—pay N life.;job select.		
-Dark Leo & Shredder	residue	0	attacking ninjas you control have deathtouch.;sneak {M}.;then if you control N or more ninjas, that player loses half their life, rounded up.;whenever ~ deal combat damage to a player, create a N/N black ninja creature token.		
+Dark Leo & Shredder	residue	0	attacking ninjas you control have deathtouch.;then if you control N or more ninjas, that player loses half their life, rounded up.;whenever ~ deal combat damage to a player, create a N/N black ninja creature token.		
 Dark Matter Manipulator	residue	0	when ~ enters, mill N cards.;~ gets +N/+N for every N cards in your graveyard.		
 Dark Maze	residue	0	exile it at the beginning of the next end step.;{M}: ~ can attack this turn as though it didn't have defender.		
 Dark Nourishment	fully-supported	1			
@@ -6270,7 +6270,7 @@ Dawnbringer Charioteers	residue	0	whenever you cast a spell that targets ~, put 
 Dawnbringer Cleric	residue	0	cure wounds — you gain N life.;dispel magic — destroy target enchantment.;gentle repose — exile target card from a graveyard.;when ~ enters, choose one —.		
 Dawnfeather Eagle	residue	0	when ~ enters, creatures you control get +N/+N and gain vigilance until end of turn.		
 Dawnfluke	residue	0	evoke {M}.;when ~ enters, prevent the next N damage that would be dealt to any target this turn.		
-Dawnglade Regent	residue	0	as long as you're the monarch, permanents you control have hexproof.;when ~ enters, you become the monarch.		
+Dawnglade Regent	residue	0	as long as you're the monarch, permanents you control have hexproof.		
 Dawnglare Invoker	residue	0	{M}: tap all creatures target player controls.		
 Dawnglow Infusion	residue	0	you gain x life if {M} was spent to cast this spell and x life if {M} was spent to cast this spell.		
 Dawnhand Dissident	residue	0	during your turn, you may cast creature spells from among cards you own exiled with ~ by removing N counters from among creatures you control in addition to paying their other costs.;{T}, blight N: exile target card from a graveyard.;{T}, blight N: surveil N.		
@@ -7233,8 +7233,8 @@ Donal, Herald of Wings	residue	0	do this only once each turn.;whenever you cast 
 Donald Blake, Guise of Thor	residue	0	he becomes a god warrior hero.;power-up — {M}: put N +N/+N counters and a flying counter on ~.		
 Donate	residue	0	target player gains control of target permanent you control.		
 Donatello's Science Lesson	residue	0	tap up to N target creatures.;up to N target players each draw a card.		
-Donatello's Technique	residue	0	sneak {M}.		
-Donatello, Gadget Master	residue	0	sneak {M}.;whenever ~ deals combat damage to a player, create a token that's a copy of target artifact you control.		
+Donatello's Technique	residue	0	sneak on a card that is not a creature		
+Donatello, Gadget Master	residue	0	whenever ~ deals combat damage to a player, create a token that's a copy of target artifact you control.		
 Donatello, Mutant Mechanic	residue	0	activate only as a sorcery.;if it isn't a creature, it becomes a N/N robot creature in addition to its other types.;whenever an artifact you control is put into a graveyard from the battlefield, if it had counters on it, put those counters on up to one target artifact or creature you control.;{T}: put N +N/+N counters on target artifact you control.		
 Donatello, Rad Scientist	residue	0	put a stun counter on each of them.;when ~ enters, tap up to N target creatures your opponents control.		
 Donatello, Turtle Techie	fully-supported	1			
@@ -8107,7 +8107,7 @@ Elegant Edgecrafters	residue	0	fabricate N.;~ can't be blocked by creatures with
 Elegant Entourage	residue	0	whenever another creature you control enters, target creature other than ~ gets +N/+N and gains trample until end of turn.		
 Elegant Parlor	residue	0	when ~ enters, surveil N.		
 Elegy Acolyte	residue	0	at the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, create a N/N colorless robot artifact creature token.;whenever one or more creatures you control deal combat damage to a player, you draw a card and lose N life.		
-Elektra, Daughter of the Hand	residue	0	sneak {M}.;when ~ enters, destroy target creature an opponent controls with power N or less.		
+Elektra, Daughter of the Hand	residue	0	when ~ enters, destroy target creature an opponent controls with power N or less.		
 Elektra, Femme Fatale	residue	0	when you do, she deals N damage to target creature.;when ~ enters, you may have her deal N damage to you.		
 Elemental Appeal	residue	0	exile it at the beginning of the next end step.;if this spell was kicked, that creature gets +N/+N until end of turn.;kicker {M}.		
 Elemental Augury	residue	0	{M}: look at the top N cards of target player's library, then put them back in any order.		
@@ -8296,7 +8296,7 @@ Embersmith	fully-supported	1
 Emberstrike Duo	residue	0	whenever you cast a black spell, ~ gets +N/+N until end of turn.;whenever you cast a red spell, ~ gains first strike until end of turn.		
 Emberwilde Augur	residue	0	activate only during your upkeep.;sacrifice ~: it deals N damage to target player or planeswalker.		
 Emberwilde Caliph	residue	0	whenever ~ deals damage, you lose that much life.;~ attacks each combat if able.		
-Emberwilde Captain	residue	0	when ~ enters, you become the monarch.;whenever an opponent attacks you while you're the monarch, ~ deals damage to that player equal to the number of cards in their hand.		
+Emberwilde Captain	residue	0	whenever an opponent attacks you while you're the monarch, ~ deals damage to that player equal to the number of cards in their hand.		
 Emberwilde Djinn	residue	0	at the beginning of each player's upkeep, that player may pay {M} or N life.;if the player does, they gain control of ~.		
 Embiggen	residue	0	until end of turn, target non-brushwagg creature gets +N/+N for each supertype, card type, and subtype it has.		
 Emblazoned Golem	residue	0	if ~ was kicked, it enters with x +N/+N counters on it.;kicker {M}.;no more than one mana of each color may be spent this way.;spend only colored mana on x.		
@@ -8531,7 +8531,7 @@ Entish Restoration	residue	0	if you control a creature with power N or greater, 
 Entity Tracker	residue	0	whenever an enchantment you control enters and whenever you fully unlock a room, draw a card.		
 Entomb	fully-supported	1			
 Entomber Exarch	residue	0	return target creature card from your graveyard to your hand.;target opponent reveals their hand.;that player discards that card.;when ~ enters, choose one —.;you choose a noncreature card from it.		
-Entourage of Trest	residue	0	when ~ enters, you become the monarch.;~ can block an additional creature each combat as long as you're the monarch.		
+Entourage of Trest	residue	0	~ can block an additional creature each combat as long as you're the monarch.		
 Entrails Feaster	residue	0	at the beginning of your upkeep, you may exile a creature card from a graveyard.;if you do, put a +N/+N counter on ~.;if you don't, tap ~.		
 Entrancing Lyre	residue	0	it doesn't untap during its controller's untap step for as long as ~ remains tapped.;you may choose not to untap ~ during your untap step.;{M}, {T}: tap target creature with power x or less.		
 Entrancing Melody	residue	0	gain control of target creature with mana value x.		
@@ -9203,7 +9203,7 @@ Far Traveler	residue	0	commander creatures you own have "at the beginning of you
 Far Wanderings	residue	0	threshold — if there are N or more cards in your graveyard, instead search your library for up to N basic land cards, put them onto the battlefield tapped, then shuffle.		
 Faramir, Field Commander	residue	0	at the beginning of your end step, if a creature died under your control this turn, draw a card.;whenever the ring tempts you, if you chose a creature other than ~ as your ring-bearer, create a N/N white human soldier creature token.		
 Faramir, Prince of Ithilien	residue	0	at the beginning of that player's next end step, you draw a card if they didn't attack you that turn.;at the beginning of your end step, choose an opponent.;otherwise, create N N/N white human soldier creature tokens.		
-Faramir, Steward of Gondor	residue	0	at the beginning of your end step, if you're the monarch, create N N/N white human soldier creature tokens.;whenever a legendary creature you control with mana value N or greater enters, you become the monarch.		
+Faramir, Steward of Gondor	residue	0	at the beginning of your end step, if you're the monarch, create N N/N white human soldier creature tokens.		
 Farbog Boneflinger	fully-supported	1			
 Farbog Explorer	fully-supported	1			
 Farbog Revenant	residue	0	skulk.		
@@ -9289,7 +9289,7 @@ Fblthp, Impossibly Lost	residue	0	if your library has no cards in it, you win th
 Fblthp, Knows the Way	residue	0	domain — ~'s power is equal to the number of basic land types among lands you control.;when ~ enters, search your library for up to x basic land cards with different names, reveal them, put them into your hand, then shuffle.		
 Fblthp, Lost on the Range	residue	0	the plot cost is equal to its mana cost.;the top card of your library has plot.;you may plot nonland cards from the top of your library.		
 Fblthp, the Lost	residue	0	if it entered from your library or was cast from your library, draw N cards instead.;when ~ becomes the target of a spell, shuffle ~ into its owner's library.		
-Fealty to the Realm	residue	0	enchanted creature attacks each combat if able and can't attack you.;the monarch controls enchanted creature.;when ~ enters, you become the monarch.		
+Fealty to the Realm	residue	0	enchanted creature attacks each combat if able and can't attack you.;the monarch controls enchanted creature.		
 Fear	residue	0	enchanted creature has ~.		
 Fear of Abduction	residue	0	as an additional cost to cast this spell, exile a creature you control.;when ~ enters, exile target creature an opponent controls.;when ~ leaves the battlefield, put each card exiled with it into its owner's hand.		
 Fear of Being Hunted	residue	0	~ must be blocked if able.		
@@ -11030,7 +11030,7 @@ Gimli's Reckless Might	residue	0	whenever you attack, if creatures you control h
 Gimli, Counter of Kills	fully-supported	1			dain
 Gimli, Mournful Avenger	residue	0	when this ability resolves for the third time this turn, ~ fights up to one target creature you don't control.;~ has indestructible as long as N or more creatures died under your control this turn.		
 Gin'tak Charge	fully-supported	1			
-Ginger, Queen of Sweets	residue	0	at the beginning of each upkeep, if you're the monarch, create a gingerbrute token.;when ~ enters, you become the monarch.;{M}, {T}, sacrifice ~: you gain N life.		
+Ginger, Queen of Sweets	residue	0	at the beginning of each upkeep, if you're the monarch, create a gingerbrute token.;{M}, {T}, sacrifice ~: you gain N life.		
 Gingerbread Cabin	residue	0	when ~ enters untapped, create a food token.		
 Gingerbread Hunter // Puny Snack	residue	0	when ~ enters, create a food token.		
 Gingerbrute	residue	0	{M}, {T}, sacrifice ~: you gain N life.;{M}: ~ can't be blocked this turn except by creatures with haste.		
@@ -11712,7 +11712,7 @@ Grave Sifter	residue	0	when ~ enters, each player chooses a creature type and re
 Grave Strength	residue	0	choose target creature.;mill N cards, then put a +N/+N counter on that creature for each creature card in your graveyard.		
 Grave Titan	fully-supported	1			
 Grave Upheaval	residue	0	basic landcycling {M}.;it gains haste.;put target creature card from a graveyard onto the battlefield under your control.		
-Grave Venerations	residue	0	at the beginning of your end step, if you're the monarch, return up to one target creature card from your graveyard to your hand.;when ~ enters, you become the monarch.;whenever a creature you control dies, each opponent loses N life and you gain N life.		
+Grave Venerations	residue	0	at the beginning of your end step, if you're the monarch, return up to one target creature card from your graveyard to your hand.;whenever a creature you control dies, each opponent loses N life and you gain N life.		
 Grave-Shell Scarab	residue	0	dredge N.		
 Gravebane Zombie	residue	0	if ~ would die, put it on top of its owner's library instead.		
 Gravebind	residue	0	draw a card at the beginning of the next turn's upkeep.;target creature can't be regenerated this turn.		
@@ -14327,7 +14327,7 @@ Jeleva, Nephalia's Scourge	residue	0	when ~ enters, each player exiles the top x
 Jem Lightfoote, Sky Explorer	residue	0	at the beginning of your end step, if you haven't cast a spell from your hand this turn, draw a card.		
 Jenara, Asura of War	residue	0	{M}: put a +N/+N counter on ~.		
 Jennifer Walters // The Sensational She-Hulk	residue	0	layout 'modal_dfc' not implemented (multi-face card)		
-Jennika's Technique	residue	0	sneak {M}.;~ deals N damage to each creature.		
+Jennika's Technique	residue	0	~ deals N damage to each creature.		
 Jennika, Bad Apple Big Sister	residue	0	plainscycling {M}.		
 Jenny Flint	residue	0	partner with madame vastra.;training.;whenever you sacrifice a clue or food, put a +N/+N counter on another target creature you control.		
 Jenny, Generated Anomaly	residue	0	whenever ~ deals combat damage to a player, it explores.		
@@ -14661,8 +14661,8 @@ Kappa Cannoneer	residue	0	it can't be blocked this turn.
 Kappa Tech-Wrecker	residue	0	ninjutsu {M}.;when you do, exile target artifact or enchantment that player controls.;whenever ~ deals combat damage to a player, you may remove a deathtouch counter from it.;~ enters with a deathtouch counter on it.		
 Kapsho Kitefins	residue	0	whenever ~ or another creature you control enters, tap target creature an opponent controls.		
 Karador, Ghost Chieftain	residue	0	once during each of your turns, you may cast a creature spell from your graveyard.		
-Karai's Technique	residue	0	choose one or both —.;sneak {M}.;target creature gets +N/+N until end of turn. target creature gets -N/-N until end of turn.		
-Karai, Future of the Foot	residue	0	if her sneak cost was paid this turn, instead return that card to the battlefield.;sneak {M}.		
+Karai's Technique	residue	0	choose one or both —.;target creature gets +N/+N until end of turn. target creature gets -N/-N until end of turn.		
+Karai, Future of the Foot	residue	0	if her sneak cost was paid this turn, instead return that card to the battlefield.		
 Karakyk Guardian	residue	0	~ has hexproof as long as it hasn't dealt damage yet.		
 Karametra's Acolyte	residue	0	{T}: add an amount of {M} equal to your devotion to green.		
 Karametra's Blessing	residue	0	if it's an enchanted creature or enchantment creature, it also gains hexproof and indestructible until end of turn.		
@@ -14813,7 +14813,7 @@ Keep Out	residue	0	choose one — ...;choose one —.;~ deals N damage to target
 Keep Safe	residue	0	counter target spell that targets a permanent you control.		
 Keep Watch	fully-supported	1			
 Keeper of Fables	residue	0	whenever one or more non-human creatures you control deal combat damage to a player, draw a card.		
-Keeper of Keys	residue	0	at the beginning of your upkeep, if you're the monarch, creatures you control can't be blocked this turn.;when ~ enters, you become the monarch.		
+Keeper of Keys	residue	0	at the beginning of your upkeep, if you're the monarch, creatures you control can't be blocked this turn.		
 Keeper of Kookus	residue	0	{M}: ~ gains protection from red until end of turn.		
 Keeper of Progenitus	residue	0	whenever a player taps a mountain, forest, or plains for mana, that player adds one mana of any type that land produced.		
 Keeper of Secrets	residue	0	symphony of pain — whenever you cast a spell from anywhere other than your hand, ~ deals damage equal to that spell's mana value to target opponent.		
@@ -15082,7 +15082,7 @@ Kitsune Loreweaver	residue	0	{M}: ~ gets +N/+x until end of turn, where x is the
 Kitsune Mystic // Autumn-Tail, Kitsune Sage	residue	0	layout 'flip' not implemented (multi-face card)		
 Kitsune Palliator	residue	0	{T}: prevent the next N damage that would be dealt to each creature and each player this turn.		
 Kitsune Riftwalker	residue	0	protection from spirits and from arcane.		
-Kitsune's Technique	residue	0	sneak {M}.;target opponent mills half their library, rounded up.		
+Kitsune's Technique	residue	0	target opponent mills half their library, rounded up.		
 Kitsune, Dragon's Daughter	residue	0	whenever ~ enters or deals combat damage to a player, you may exchange control of N other target creatures controlled by different players.		
 Kitt Kanto, Mayhem Diva	residue	0	at the beginning of combat on each player's turn, you may tap N untapped creatures you control.;goad that creature.;when you do, target creature that player controls gets +N/+N and gains trample until end of turn.		
 Kiyomaro, First to Stand	residue	0	as long as you have N or more cards in hand, ~ has vigilance.;whenever ~ deals damage, if you have N or more cards in hand, you gain N life.;~'s power and toughness are each equal to the number of cards in your hand.		
@@ -15162,7 +15162,7 @@ Knighthood	fully-supported	1
 Knightly Valor	residue	0	enchanted creature gets +N/+N and has vigilance.		
 Knights of Dol Amroth	residue	0	whenever you draw your second card each turn, put a +N/+N counter on ~.		
 Knights of Thorn	residue	0	protection from red, banding.		
-Knights of the Black Rose	residue	0	when ~ enters, you become the monarch.;whenever an opponent becomes the monarch, if you were the monarch as the turn began, that player loses N life and you gain N life.		
+Knights of the Black Rose	residue	0	whenever an opponent becomes the monarch, if you were the monarch as the turn began, that player loses N life and you gain N life.		
 Knights' Charge	residue	0	whenever a knight you control attacks, each opponent loses N life and you gain N life.;{M}, sacrifice ~: return all knight creature cards from your graveyard to the battlefield.		
 Knockout Blow	residue	0	this spell costs {M} less to cast if it targets a red creature.;~ deals N damage to target attacking or blocking creature and you gain N life.		
 Knockout Maneuver	residue	0	put a +N/+N counter on target creature you control, then it deals damage equal to its power to target creature an opponent controls.		
@@ -15723,11 +15723,11 @@ Lens Flare	residue	0	~ deals N damage to target attacking or blocking creature.
 Lens of Clarity	residue	0	you may look at the top card of your library and at face-down creatures you don't control any time.		
 Leo's Guidance	residue	0	put a +N/+N counter on each of up to N target creatures.;untap them.		
 Leonardo da Vinci	residue	0	if the discarded card was an artifact card, exile it from your graveyard.;if you do, create a token that's a copy of it, except it's a N/N thopter artifact creature with flying in addition to its other types.;{M}, {T}: draw a card, then discard a card.;{M}: until end of turn, thopters you control have base power and toughness x/x, where x is the number of cards in your hand.		
-Leonardo's Technique	residue	0	return one or N target creature cards each with mana value N or less from your graveyard to the battlefield.;sneak {M}.		
-Leonardo, Big Brother	residue	0	sneak {M}.		
-Leonardo, Cutting Edge	residue	0	sneak {M}.		
-Leonardo, Leader in Blue	residue	0	sneak {M}.;when ~ enters, if his sneak cost was paid, creatures you control get +N/+N until end of turn.		
-Leonardo, Sewer Samurai	residue	0	during your turn, you may cast creature spells with power or toughness N or less from your graveyard.;if you cast a spell this way, that creature enters with a finality counter on it.;sneak {M}.		slow_samurai
+Leonardo's Technique	residue	0	return one or N target creature cards each with mana value N or less from your graveyard to the battlefield.		
+Leonardo, Big Brother	fully-supported	1			
+Leonardo, Cutting Edge	fully-supported	1			
+Leonardo, Leader in Blue	residue	0	when ~ enters, if his sneak cost was paid, creatures you control get +N/+N until end of turn.		
+Leonardo, Sewer Samurai	fully-supported	1			slow_samurai
 Leonardo, Worldly Warrior	fully-supported	1			
 Leonardo, the Balance	residue	0	do this only once each turn.;partner—character select.;whenever a token you control enters, you may put a +N/+N counter on each creature you control.		
 Leonin Abunas	residue	0	artifacts you control have hexproof.		
@@ -16814,7 +16814,7 @@ March of the Machines	residue	0	each noncreature artifact is an artifact creatur
 March of the Multitudes	residue	0	create x N/N white soldier creature tokens with lifelink.		
 March of the Returned	residue	0	return up to N target creature cards from your graveyard to your hand.		
 March of the World Ooze	residue	0	creatures you control have base power and toughness N/N and are oozes in addition to their other types.;whenever an opponent casts a spell, if it's not their turn, you create a N/N green elephant creature token.		
-Marchesa's Decree	residue	0	when ~ enters, you become the monarch.;whenever a creature attacks you or a planeswalker you control, that creature's controller loses N life.		
+Marchesa's Decree	residue	0	whenever a creature attacks you or a planeswalker you control, that creature's controller loses N life.		
 Marchesa's Emissary	residue	0	dethrone.		
 Marchesa's Infiltrator	residue	0	dethrone.		
 Marchesa's Smuggler	residue	0	dethrone.;{M}: target creature you control gains haste until end of turn and can't be blocked this turn.		
@@ -17334,9 +17334,9 @@ Miara, Thorn of the Glade	residue	0	if you do, draw a card.;partner.;whenever ~ 
 Miasma Demon	residue	0	when you do, up to that many target creatures each get -N/-N until end of turn.;when ~ enters, you may discard any number of cards.		
 Miasmic Mummy	residue	0	when ~ enters, each player discards a card.		
 Mica, Reader of Ruins	residue	0	if you do, copy that spell and you may choose new targets for the copy.;ward—pay N life.;whenever you cast an instant or sorcery spell, you may sacrifice an artifact.		
-Michelangelo's Technique	residue	0	look at the top N cards of your library.;put up to N creature cards with total mana value N or less from among them onto the battlefield and the rest on the bottom of your library in a random order.;sneak {M}.		
+Michelangelo's Technique	residue	0	look at the top N cards of your library.;put up to N creature cards with total mana value N or less from among them onto the battlefield and the rest on the bottom of your library in a random order.		
 Michelangelo, Game Master	residue	0	disappear — at the beginning of your end step, if a permanent left the battlefield under your control this turn, put a +N/+N counter on ~.		
-Michelangelo, Improviser	residue	0	sneak {M}.;whenever ~ deals combat damage to a player, you may put a creature card and/or a land card from your hand onto the battlefield.		
+Michelangelo, Improviser	residue	0	whenever ~ deals combat damage to a player, you may put a creature card and/or a land card from your hand onto the battlefield.		
 Michelangelo, Mutant BFF	residue	0	each creature you control with a counter on it can't be blocked by more than one creature.;whenever ~ enters or attacks, create a mutagen token.		
 Michelangelo, On the Scene	residue	0	when ~ dies, return this card to your hand.;~ enters with a +N/+N counter on him for each land you control.		
 Michelangelo, Weirdness to 11	residue	0	if one or more +N/+N counters would be put on a creature you control, that many plus one +N/+N counters are put on it instead.;when ~ enters, create a mutagen token.		
@@ -18659,7 +18659,7 @@ Nevinyrral, Urborg Tyrant	residue	0	hexproof from artifacts, creatures, and ench
 New Benalia	fully-supported	1			
 New Blood	residue	0	as an additional cost to cast this spell, tap an untapped vampire you control.;change the text of that creature by replacing all instances of one creature type with vampire.;gain control of target creature.		
 New Frontiers	residue	0	each player may search their library for up to x basic land cards and put them onto the battlefield tapped.;then each player who searched their library this way shuffles.		
-New Generation's Technique	residue	0	sneak {M}.		
+New Generation's Technique	residue	0	sneak on a card that is not a creature		
 New Horizons	residue	0	enchanted land has "{T}: add N mana of any one color.".		
 New Perspectives	residue	0	as long as you have N or more cards in hand, you may pay {M} rather than pay cycling costs.		
 New Prahv Guildmage	residue	0	{M}: detain target nonland permanent an opponent controls.		
@@ -19255,7 +19255,7 @@ Oko, Thief of Crowns	residue	0	+N: create a food token.;+N: target artifact or c
 Oko, the Ringleader	residue	0	+N: draw N cards.;at the beginning of combat on your turn, ~ becomes a copy of up to one target creature you control until end of turn, except he has hexproof.;if you've committed a crime this turn, discard a card.;otherwise, discard N cards.;−N: for each other nonland permanent you control, create a token that's a copy of that permanent.		
 Oko, the Trickster	residue	0	+N: put N +N/+N counters on up to one target creature you control.;N: until end of turn, ~ becomes a copy of target creature you control.;prevent all damage that would be dealt to him this turn.;−N: until end of turn, each creature you control has base power and toughness N/N and gains trample.		
 Okoye, Dora Milaje Leader	residue	0	attacking creature tokens you control have first strike.		
-Okoye, Mighty and Adored	residue	0	at the beginning of combat on your turn, put a +N/+N counter on target creature.;when ~ enters, you become the monarch.;whenever that creature attacks the monarch this turn, it gains double strike and trample until end of turn.		
+Okoye, Mighty and Adored	residue	0	at the beginning of combat on your turn, put a +N/+N counter on target creature.;whenever that creature attacks the monarch this turn, it gains double strike and trample until end of turn.		
 Olag and Miau, New Friends	residue	0	at the beginning of your end step, each opponent loses life equal to the number of tapped cats and/or zombies you control.		
 Old Fat Spider	residue	0	~ can't be blocked by creatures with power N or less.		
 Old Fat Spider Can't See Me	residue	0	i — target creature you control gains hexproof for as long as this saga remains on the battlefield.;ii — prevent all damage that would be dealt by up to one target creature for as long as this saga remains on the battlefield.;iii, iv — draw a card.		
@@ -19557,7 +19557,7 @@ Orochi Merge-Keeper	residue	0	as long as ~ is modified, it has "{T}: add {M}.".
 Orochi Ranger	residue	0	whenever ~ deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step.		
 Orochi Soul-Reaver	residue	0	ninjutsu {M}.;whenever one or more creatures you control deal combat damage to a player, create a treasure token and manifest the top card of that player's library.		
 Orochi Sustainer	fully-supported	1			
-Oroku Saki, Shredder Rising	residue	0	sneak {M}.		
+Oroku Saki, Shredder Rising	fully-supported	1			
 Oros, the Avenger	residue	0	if you do, ~ deals N damage to each nonwhite creature.;whenever ~ deals combat damage to a player, you may pay {M}.		
 Orphans of the Wheat	residue	0	whenever ~ attacks, tap any number of untapped creatures you control.;~ gets +N/+N until end of turn for each creature tapped this way.		
 Orthion, Hero of Lavabrink	residue	0	activate only as a sorcery.;it gains haste.;sacrifice it at the beginning of the next end step.;sacrifice them at the beginning of the next end step.;they gain haste.;{M}, {T}: create N tokens that are copies of another target creature you control.;{M}, {T}: create a token that's a copy of another target creature you control.		
@@ -19769,8 +19769,8 @@ Paired Tactician	residue	0	whenever ~ and at least one other warrior attack, put
 Pako, Arcane Retriever	residue	0	partner with haldan, avid arcanist.;put a +N/+N counter on ~ for each noncreature card exiled this way.;whenever ~ attacks, exile the top card of each player's library and put a fetch counter on each of them.		
 Palace Familiar	fully-supported	1			
 Palace Guard	residue	0	~ can block any number of creatures.		
-Palace Jailer	residue	0	when ~ enters, exile target creature an opponent controls until an opponent becomes the monarch.;when ~ enters, you become the monarch.		
-Palace Sentinels	residue	0	when ~ enters, you become the monarch.		
+Palace Jailer	residue	0	when ~ enters, exile target creature an opponent controls until an opponent becomes the monarch.		
+Palace Sentinels	fully-supported	1			
 Palace Siege	residue	0	at the beginning of your upkeep, each opponent loses N life and you gain N life.		
 Paladin Class	residue	0	spells your opponents cast during your turn cost {M} more to cast.		
 Paladin Danse, Steel Maverick	residue	0	exile ~: each creature you control that's an artifact or human gains indestructible until end of turn.		
@@ -20939,7 +20939,7 @@ Protective Parents	residue	0	when ~ dies, create a young hero role token attache
 Protective Response	residue	0	destroy target attacking or blocking creature.		
 Protective Sphere	residue	0	{M}, pay N life: prevent all damage that would be dealt to you this turn by a source of your choice that shares a color with the mana spent on this activation cost.		
 Protector of Gondor	fully-supported	1			
-Protector of the Crown	residue	0	all damage that would be dealt to you is dealt to ~ instead.;when ~ enters, you become the monarch.		
+Protector of the Crown	residue	0	all damage that would be dealt to you is dealt to ~ instead.		
 Protector of the Wastes	residue	0	when ~ enters or becomes monstrous, exile up to N target artifacts and/or enchantments controlled by different players.;{M}: monstrosity N.		
 Protege's Awakening	residue	0	empower jace N.		
 Proteus Machine	residue	0	morph {M}.;when ~ is turned face up, it becomes the creature type of your choice.		
@@ -21225,8 +21225,8 @@ Quasiduplicate	residue	0	create a token that's a copy of target creature you con
 Queen Allenal of Ruadach	residue	0	if one or more creature tokens would be created under your control, those tokens plus a N/N white soldier creature token are created instead.;~'s power and toughness are each equal to the number of creatures you control.		
 Queen Brahne	residue	0	prowess.		
 Queen Kayla bin-Kroog	residue	0	activate only as a sorcery.;return those cards to the battlefield.;you may choose an artifact or creature card with mana value N you discarded this way, then do the same for artifact or creature cards with mana values N and N.;{M}, {T}: discard all the cards in your hand, then draw that many cards.		
-Queen Marchesa	residue	0	at the beginning of your upkeep, if an opponent is the monarch, create a N/N black assassin creature token with deathtouch and haste.;when ~ enters, you become the monarch.		
-Queen Mother Ramonda	residue	0	as long as you're the monarch, creatures with power N or less can't attack you.;when ~ enters, you become the monarch.		
+Queen Marchesa	residue	0	at the beginning of your upkeep, if an opponent is the monarch, create a N/N black assassin creature token with deathtouch and haste.		
+Queen Mother Ramonda	residue	0	as long as you're the monarch, creatures with power N or less can't attack you.		
 Queen of Ice // Rage of Winter	residue	0	it doesn't untap during its controller's next untap step.;tap target creature.;whenever ~ deals combat damage to a creature, tap that creature.		
 Queen's Agent	residue	0	when ~ enters, it explores.		
 Queen's Bay Paladin	residue	0	whenever ~ enters or attacks, return up to one target vampire card from your graveyard to the battlefield with a finality counter on it.;you lose life equal to its mana value.		
@@ -21608,14 +21608,14 @@ Rapacious One	residue	0	they have "sacrifice this token: add {M}.".;whenever ~ d
 Raph & Leo, Sibling Rivals	residue	0	after this phase, there is an additional combat phase.;whenever ~ attack, if it's the first combat phase of the turn, untap one or N target attacking creatures.		
 Raph & Mikey, Troublemakers	residue	0	put that card onto the battlefield tapped and attacking and the rest on the bottom of your library in a random order.;whenever ~ attack, reveal cards from the top of your library until you reveal a creature card.		
 Raph's Bravado	residue	0	during your turn, attacking creatures get +N/+N.		
-Raphael's Technique	residue	0	each player may discard their hand and draw N cards.;sneak {M}.		
+Raphael's Technique	residue	0	each player may discard their hand and draw N cards.		
 Raphael, Fiendish Savior	residue	0	at the beginning of each end step, if a creature card was put into your graveyard from anywhere this turn, create a N/N red devil creature token with "when this token dies, it deals N damage to any target.".;other demons, devils, imps, and tieflings you control get +N/+N and have lifelink.		
 Raphael, Most Attitude	residue	0	whenever another creature you control enters, you may exile the top card of your library.;whenever ~ attacks, until end of turn, you may play a card exiled with ~.		
 Raphael, Ninja Destroyer	residue	0	enrage — whenever ~ is dealt damage, add that much {M}.;until end of turn, you don't lose this mana as steps and phases end.;~ must be blocked if able.		
 Raphael, Tag Team Tough	residue	0	after this combat phase, there is an additional combat phase.;whenever ~ deals combat damage to a player for the first time each turn, untap all attacking creatures.		
 Raphael, Tough Turtle	residue	0	whenever another creature you control enters, ~ deals N damage to target opponent.		
 Raphael, the Muscle	residue	0	double all damage that creatures you control with counters on them would deal.;partner—character select.;when ~ enters, create a mutagen token.		
-Raphael, the Nightwatcher	residue	0	attacking creatures you control have double strike.;sneak {M}.		
+Raphael, the Nightwatcher	residue	0	attacking creatures you control have double strike.		
 Rapid Augmenter	residue	0	whenever another creature you control enters, if it wasn't cast, put a +N/+N counter on ~ and ~ can't be blocked this turn.;whenever another creature you control with base power N enters, it gains haste until end of turn.		
 Rapid Decay	residue	0	cycling {M}.;exile up to N target cards from a single graveyard.		
 Rapid Fire	residue	0	cast this spell only before blockers are declared.;if it doesn't have rampage, that creature gains rampage N until end of turn.		
@@ -21979,7 +21979,7 @@ Refuse to Yield	residue	0	untap it.
 Refute	residue	0	draw a card, then discard a card.		
 Refute Destiny	residue	0	exile target creature or planeswalker that's green or blue.;surveil N.		
 Reg Barclay, Fidgety Fantasist	residue	0	exile that token at the beginning of the next end step.;seek out — whenever you draw your second card each turn, create a token that's a copy of another target creature you control, except it isn't legendary, it's an illusion artifact in addition to its other types, and it has haste.		
-Regal Behemoth	residue	0	when ~ enters, you become the monarch.;whenever you tap a land for mana while you're the monarch, add an additional one mana of any color.		
+Regal Behemoth	residue	0	whenever you tap a land for mana while you're the monarch, add an additional one mana of any color.		
 Regal Bloodlord	residue	0	at the beginning of each end step, if you gained life this turn, create a N/N black bat creature token with flying.		
 Regal Bunnicorn	residue	0	~'s power and toughness are each equal to the number of nonland permanents you control.		
 Regal Caracal	fully-supported	1			
@@ -24375,7 +24375,7 @@ Shared Roots	fully-supported	1
 Shared Summons	residue	0	search your library for up to N creature cards with different names, reveal them, put them into your hand, then shuffle.		
 Shared Trauma	residue	0	each player mills x cards, where x is the total amount of mana paid this way.;join forces — starting with you, each player may pay any amount of mana.		
 Shared Triumph	residue	0	creatures of the chosen type get +N/+N.		
-Shark Shredder, Killer Clone	residue	0	it enters tapped and attacking that player.;sneak {M}.;whenever ~ deals combat damage to a player, put up to one target creature card from that player's graveyard onto the battlefield under your control.		
+Shark Shredder, Killer Clone	residue	0	it enters tapped and attacking that player.;whenever ~ deals combat damage to a player, put up to one target creature card from that player's graveyard onto the battlefield under your control.		
 Shark Typhoon	residue	0	cycling {M}.;when you cycle this card, create an x/x blue shark creature token with flying.;whenever you cast a noncreature spell, create an x/x blue shark creature token with flying, where x is that spell's mana value.		
 Sharkey, Tyrant of the Shire	residue	0	activated abilities of lands your opponents control can't be activated unless they're mana abilities.;mana of any type can be spent to activate ~'s abilities.;~ has all activated abilities of lands your opponents control except mana abilities.		
 Sharktocrab	residue	0	that creature doesn't untap during its controller's next untap step.;whenever one or more +N/+N counters are put on ~, tap target creature an opponent controls.;{M}: adapt N.		
@@ -24617,9 +24617,9 @@ Shred Memory	residue	0	exile up to N target cards from a single graveyard.;trans
 Shredded Sails	residue	0	choose one — ...;choose one —.;cycling {M}.;~ deals N damage to target creature with flying.		
 Shredder's Armor	residue	0	activate only once each turn.;equip—sacrifice another nonland permanent.		
 Shredder's Revenge	residue	0	choose one — ...;choose one —.;target player discards N cards.;target player draws N cards and loses N life.		
-Shredder's Technique	residue	0	destroy target creature or enchantment.;if an enchantment was destroyed this way, you lose N life.;sneak {M}.		
+Shredder's Technique	residue	0	destroy target creature or enchantment.;if an enchantment was destroyed this way, you lose N life.		
 Shredder, Shadow Master	residue	0	sacrifice those tokens at end of combat.;whenever ~ attacks a player, for each other opponent, create a token that's a copy of ~ tapped and attacking that player, except it isn't legendary.;whenever ~ deals combat damage to a player, that player loses half their life, rounded up.		
-Shredder, Unrelenting	residue	0	sneak {M}.;whenever ~ enters or attacks, another target creature you control gains deathtouch until end of turn.		
+Shredder, Unrelenting	residue	0	whenever ~ enters or attacks, another target creature you control gains deathtouch until end of turn.		
 Shredding Winds	residue	0	~ deals N damage to target creature with flying.		
 Shreds of Sanity	residue	0	exile ~.;return up to one target instant card and up to one target sorcery card from your graveyard to your hand, then discard a card.		
 Shrewd Hatchling	residue	0	whenever you cast a blue spell, remove a -N/-N counter from ~.;whenever you cast a red spell, remove a -N/-N counter from ~.;{H}: target creature can't block ~ this turn.;~ enters with N -N/-N counters on it.		
@@ -25153,7 +25153,7 @@ Skyknight Squire	residue	0	as long as ~ has N or more +N/+N counters on it, it h
 Skyknight Vanguard	residue	0	whenever ~ attacks, create a N/N white soldier creature token that's tapped and attacking.		
 Skylasher	residue	0	reach, protection from blue.;this spell can't be countered.		
 Skyline Cascade	residue	0	when ~ enters, target creature an opponent controls doesn't untap during its controller's next untap step.		
-Skyline Despot	residue	0	at the beginning of your upkeep, if you're the monarch, create a N/N red dragon creature token with flying.;when ~ enters, you become the monarch.		
+Skyline Despot	residue	0	at the beginning of your upkeep, if you're the monarch, create a N/N red dragon creature token with flying.		
 Skyline Predator	fully-supported	1			
 Skyline Scout	residue	0	if you do, it gains flying until end of turn.;whenever ~ attacks, you may pay {M}.		
 Skymarch Bloodletter	residue	0	when ~ enters, target opponent loses N life and you gain N life.		
@@ -26143,9 +26143,9 @@ Splicer's Skill	residue	0	create a N/N colorless phyrexian golem artifact creatu
 Splinter	residue	0	search its controller's graveyard, hand, and library for all cards with the same name as that artifact and exile them.;then that player shuffles.		
 Splinter & Leo, Father & Son	residue	0	each mode must target a different player.;put a +N/+N counter on each other creature target player controls.;target player creates a N/N red mutant creature token.;when ~ enter, choose one or both.		
 Splinter Twin	residue	0	enchanted creature has "{T}: create a token that's a copy of ~, except it has haste.;exile that token at the beginning of the next end step.".		
-Splinter's Technique	residue	0	sneak {M}.		
+Splinter's Technique	residue	0	sneak on a card that is not a creature		
 Splinter, Aging Champion	residue	0	when ~ enters, destroy up to one target tapped creature.;when ~ leaves the battlefield, you and another target player each draw a card.		
-Splinter, Hamato Yoshi	residue	0	sneak {M}.		
+Splinter, Hamato Yoshi	fully-supported	1			
 Splinter, Radical Rat	residue	0	if a triggered ability of a ninja creature you control triggers, that ability triggers an additional time.;{M}: target ninja can't be blocked this turn.		
 Splinter, the Mentor	residue	0	partner—character select.;whenever ~ or another nontoken creature you control leaves the battlefield, create a mutagen token.		
 Splinterfright	residue	0	at the beginning of your upkeep, mill N cards.;~'s power and toughness are each equal to the number of creature cards in your graveyard.		
@@ -26428,7 +26428,7 @@ Statute of Denial	residue	0	if you control a blue creature, draw a card, then di
 Staunch Crewmate	residue	0	put the rest on the bottom of your library in a random order.;when ~ enters, look at the top N cards of your library.;you may reveal an artifact or pirate card from among them and put it into your hand.		
 Staunch Defenders	fully-supported	1			
 Staunch Shieldmate	fully-supported	1			
-Staunch Throneguard	residue	0	when ~ enters, you become the monarch.		
+Staunch Throneguard	fully-supported	1			
 Staunch-Hearted Warrior	residue	0	whenever you cast a spell that targets ~, put N +N/+N counters on ~.		
 Stave Off	residue	0	target creature gains protection from the color of your choice until end of turn.		
 Stay Hidden, Stay Silent	residue	0	activate only as a sorcery.;enchanted creature doesn't untap during its controller's untap step.;when ~ enters, tap enchanted creature.;{M}: shuffle enchanted creature into its owner's library, then manifest dread.		
@@ -27578,7 +27578,7 @@ Tamiyo, Collector of Tales	residue	0	+N: choose a nonland card name, then reveal
 Tamiyo, Compleated Sage	residue	0	+N: tap up to one target artifact or creature.;compleated.;create a token that's a copy of that card.;it doesn't untap during its controller's next untap step.;−N: create ~'s notebook, a legendary colorless book artifact token with "spells you cast cost {M} less to cast" and "{T}: draw a card.".;−x: exile target nonland permanent card with mana value x from your graveyard.		
 Tamiyo, Field Researcher	residue	0	+N: choose up to N target creatures.;they don't untap during their controller's next untap step.;until your next turn, whenever either of those creatures deals combat damage, you draw a card.;you get an emblem with "you may cast spells from your hand without paying their mana costs.".;−N: draw N cards.;−N: tap up to N target nonland permanents.		
 Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar	residue	0	+N: until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -N/-N until end of turn.;if it's a green card, add one mana of any color.;when you draw your third card in a turn, exile ~, then return her to the battlefield transformed under her owner's control.;whenever ~ attacks, investigate.;you get an emblem with "you have no maximum hand size.".;−N: draw cards equal to half the number of cards in your library, rounded up.;−N: return target instant or sorcery card from your graveyard to your hand.		
-Tamiyo, Upriser Crowned	residue	0	when ~ enters, you become the monarch.;whenever one or more creatures deal combat damage to you while you're the monarch, tap those creatures and put a stun counter on each of them.		
+Tamiyo, Upriser Crowned	residue	0	whenever one or more creatures deal combat damage to you while you're the monarch, tap those creatures and put a stun counter on each of them.		
 Tamiyo, the Moon Sage	residue	0	+N: tap target permanent.;it doesn't untap during its controller's next untap step.;−N: draw a card for each tapped creature target player controls.;−N: you get an emblem with "you have no maximum hand size" and "whenever a card is put into your graveyard from anywhere, you may return it to your hand.".		
 Tana, the Bloodsower	residue	0	partner.;whenever ~ deals combat damage to a player, create that many N/N green saproling creature tokens.		
 Tanazir Quandrix	residue	0	when ~ enters, double the number of +N/+N counters on target creature you control.;whenever ~ attacks, you may have the base power and toughness of other creatures you control become equal to ~'s power and toughness until end of turn.		
@@ -28233,7 +28233,7 @@ The Lady of the Mountain	fully-supported	1
 The Last Agni Kai	residue	0	if the creature the opponent controls is dealt excess damage this way, add that much {M}.;target creature you control fights target creature an opponent controls.;until end of turn, you don't lose unspent red mana as steps and phases end.		
 The Last Ride	residue	0	crew N.;~ gets -x/-x, where x is your life total.		
 The Last Ronin	residue	0	i — destroy all creatures.;ii — mill N cards.;iii — whenever a creature you control attacks alone this turn, put N +N/+N counters on it.;it gains trample, lifelink, and indestructible until end of turn.;when you do, return target creature card from your graveyard to your hand.		
-The Last Ronin's Technique	residue	0	if this spell's sneak cost was paid, they enter tapped and attacking.;sneak {M}.		
+The Last Ronin's Technique	residue	0	if this spell's sneak cost was paid, they enter tapped and attacking.		
 The Legend of Kuruk // Avatar Kuruk	residue	0	exhaust — waterbend {M}: take an extra turn after this one.;i, ii — scry N, then draw a card.;iii — exile this saga, then return it to the battlefield transformed under your control.;whenever you cast a spell, create a N/N colorless spirit creature token with "this token can't block or be blocked by non-spirit creatures.".		
 The Legend of Kyoshi // Avatar Kyoshi	residue	0	i — draw cards equal to the greatest power among creatures you control.;ii — earthbend x, where x is the number of cards in your hand.;iii — exile this saga, then return it to the battlefield transformed under your control.;lands you control have trample and hexproof.;that land becomes an island in addition to its other types.;{T}: add x mana of any one color, where x is the greatest power among creatures you control.		
 The Legend of Roku // Avatar Roku	residue	0	firebending N.;i — exile the top N cards of your library.;ii — add one mana of any color.;iii — exile this saga, then return it to the battlefield transformed under your control.;until the end of your next turn, you may play those cards.;{M}: create a N/N red dragon creature token with flying and firebending N.		
@@ -28340,7 +28340,7 @@ The Skullspore Nexus	residue	0	this spell costs {M} less to cast, where x is the
 The Soul Stone	residue	0	{M}, {T}, exile a creature you control: harness ~.;∞ — at the beginning of your upkeep, return target creature card from your graveyard to the battlefield.		
 The Sound of Drums	residue	0	enchanted creature is goaded.;if enchanted creature would deal combat damage to a permanent or player, it deals double that damage instead.		
 The Space Family Goblinson	residue	0	whenever you roll a die, put a +N/+N counter on ~.;~ has trample as long as you've rolled N or more dice this turn.		
-The Spear of Bashenga	residue	0	when ~ enters, if there is no monarch, you become the monarch.;whenever equipped creature attacks the monarch, destroy target tapped nonland permanent that player controls.		
+The Spear of Bashenga	residue	0	whenever equipped creature attacks the monarch, destroy target tapped nonland permanent that player controls.		
 The Spear of Leonidas	residue	0	bull rush — it gains double strike until end of turn.;revelation — discard N cards, then draw N cards.;summon — create phobos, a legendary N/N red horse creature token.;whenever equipped creature attacks, choose one —.		
 The Speed Demon	residue	0	at the beginning of your end step, you draw x cards and lose x life, where x is your speed.;start your engines!.		
 The Spirit Oasis	fully-supported	1			
@@ -28508,7 +28508,7 @@ Thorn Lieutenant	fully-supported	1
 Thorn Mammoth	residue	0	whenever ~ or another creature you control enters, ~ fights up to one target creature you don't control.		
 Thorn Thallid	residue	0	remove N spore counters from ~: it deals N damage to any target.		
 Thorn of Amethyst	fully-supported	1			
-Thorn of the Black Rose	residue	0	when ~ enters, you become the monarch.		
+Thorn of the Black Rose	fully-supported	1			
 Thorn-Thrash Viashino	residue	0	devour N.		
 Thornado	residue	0	cycling {M}.;destroy target creature with flying.		
 Thornbite Staff	residue	0	equipped creature has "{M}, {T}: ~ deals N damage to any target" and "whenever a creature dies, untap ~.".;whenever a shaman creature enters, you may attach ~ to it.		
@@ -29550,7 +29550,7 @@ Turn to Frog	residue	0	until end of turn, target creature loses all abilities an
 Turn to Mist	residue	0	return that card to the battlefield under its owner's control at the beginning of the next end step.		
 Turn to Slag	residue	0	destroy all equipment attached to that creature.		
 Turnabout	residue	0	choose artifact, creature, or land.;tap all untapped permanents of the chosen type target player controls, or untap all tapped permanents of that type that player controls.		
-Turncoat Kunoichi	residue	0	exile that creature until ~ leaves the battlefield.;if ~'s sneak cost was paid, instead exile the chosen creature.;sneak {M}.;when ~ enters, choose target creature an opponent controls.		
+Turncoat Kunoichi	residue	0	exile that creature until ~ leaves the battlefield.;if ~'s sneak cost was paid, instead exile the chosen creature.;when ~ enters, choose target creature an opponent controls.		
 Turntimber Ascetic	fully-supported	1			
 Turntimber Basilisk	residue	0	whenever a land you control enters, you may have target creature block ~ this turn if able.		
 Turntimber Grove	residue	0	when ~ enters, target creature gets +N/+N until end of turn.		

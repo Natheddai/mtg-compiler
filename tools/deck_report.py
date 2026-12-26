@@ -135,6 +135,8 @@ def compile_card(scry: dict, dsl: str, manifest: dict | None = None) -> tuple[di
         return None, stray
     keywords, _ward_abilities, _remaining, _kw_missing = extract_keywords(split_sentences(oracle_text), dsl)
     card = build_card_dsl(norm, abilities, spell, modes, keywords)
+    if "sneak" in card and "Creature" not in card["types"]:          # manifest v06.sneak.type (C4)
+        return None, ["sneak on a card that is not a creature"]
     _printed_colors(card, scry, dsl, manifest)
     _expand_targets(card, manifest)
     if x_costs.amounts_without_cost(card):

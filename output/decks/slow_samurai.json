@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.76",
-  "dsl": "0.46",
+  "engine": "0.3.78",
+  "dsl": "0.47",
   "deck": "slow_samurai",
   "commander": "Konda, Lord of Eiganjo",
   "colorIdentity": [
@@ -115,9 +115,7 @@
     {
       "name": "Crown of Gondor",
       "count": 1,
-      "status": "residue",
-      "blocker": "When a legendary creature you control enters, if there is no monarch, you become the monarch.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Dawn of Hope",
@@ -312,9 +310,7 @@
     {
       "name": "Leonardo, Sewer Samurai",
       "count": 1,
-      "status": "residue",
-      "blocker": "Sneak {2}{W}{W}.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Norika Yamazaki, the Poet",
@@ -1508,6 +1504,98 @@
               "count": 1
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "crown_of_gondor",
+      "oracleId": "f95021cf-14c4-4792-8746-432bf9e7c1a9",
+      "name": "Crown of Gondor",
+      "manaCost": "{3}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "text": "Equipped creature gets +1/+1 for each creature you control.\nWhen a legendary creature you control enters, if there is no monarch, you become the monarch.\nEquip {4}. This ability costs {3} less to activate if you're the monarch.",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "modifyPT",
+          "affected": {
+            "of": "permanent",
+            "relation": "host"
+          },
+          "duration": "indefinite",
+          "power": {
+            "kind": "count",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "toughness": {
+            "kind": "count",
+            "of": {
+              "of": "permanent",
+              "controller": "you",
+              "types": [
+                "Creature"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "entersBattlefield",
+            "source": {
+              "of": "permanent",
+              "controller": "you",
+              "supertypes": [
+                "Legendary"
+              ],
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "effects": [
+            {
+              "node": "becomeMonarch",
+              "target": {
+                "controller": "you",
+                "of": "player"
+              }
+            }
+          ],
+          "interveningIf": {
+            "condition": "noMonarch"
+          }
+        },
+        {
+          "kind": "keyword",
+          "keyword": "equip",
+          "costs": [
+            {
+              "cost": "mana",
+              "amount": "{4}"
+            }
+          ],
+          "costModifier": {
+            "direction": "reduce",
+            "amount": {
+              "mana": "{3}"
+            },
+            "ifMonarch": true
+          }
         }
       ]
     },
@@ -3751,6 +3839,73 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "leonardo_sewer_samurai",
+      "oracleId": "74e3243b-6707-4769-8767-7cf2ef71009a",
+      "name": "Leonardo, Sewer Samurai",
+      "manaCost": "{3}{W}",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Mutant",
+        "Ninja",
+        "Turtle",
+        "Samurai"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "power": 3,
+      "toughness": 3,
+      "text": "Sneak {2}{W}{W}\nDouble strike\nDuring your turn, you may cast creature spells with power or toughness 1 or less from your graveyard. If you cast a spell this way, that creature enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)",
+      "keywords": [
+        "double_strike"
+      ],
+      "sneak": "{2}{W}{W}",
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "castFromGraveyard",
+          "players": "you",
+          "spells": {
+            "of": "spell",
+            "anyOf": [
+              {
+                "types": [
+                  "Creature"
+                ],
+                "stats": [
+                  {
+                    "stat": "power",
+                    "op": "<=",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "types": [
+                  "Creature"
+                ],
+                "stats": [
+                  {
+                    "stat": "toughness",
+                    "op": "<=",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "during": "yourTurn",
+          "withCounter": "finality",
+          "duration": "whileSourceRemains"
         }
       ]
     },

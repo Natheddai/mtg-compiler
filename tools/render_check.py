@@ -325,6 +325,8 @@ def amt_phrase(before, after, n, ctx, one=None, unit=None):
 # ------------------------------------------------------------------ conditions
 def cond(c, ctx, neg=False):
     k = c["condition"]
+    if k == "noMonarch" and not neg:   # 0.47
+        need(c, "condition", k); return "there is no monarch"
     if k == "controls":
         need(c, "condition selector atLeast", "controls"); s = c["selector"]; n = c.get("atLeast", 1)
         if s.get("controller") not in (None, "you", "opponent"): raise Unread("controls")
@@ -746,6 +748,10 @@ def effect(e, ctx):
         return "that player sacrifices " + article(noun({k: v for k, v in t.items() if k not in ("mode", "controller")})) + " of their choice"
     if n in ("pump", "grantKeyword"):
         need(e, "node target power toughness duration keyword keywords optional ifYouDid if", n); return pump_group([e], ctx)
+    if n == "becomeMonarch":   # 0.47
+        need(e, "node target", n)
+        if e["target"] != {"of": "player", "controller": "you"}: raise Unread("monarch whose")
+        return "you become the monarch"
     if n == "draw":
         need(e, "node target count ifYouDid optional if unless", n); v = player_verb(e["target"], ctx, "draws")
         c = e["count"]
@@ -1231,6 +1237,19 @@ def ability(a, ctx0):
     if k == "static":
         s = a["static"]
         if s in ("modifyPT", "grantKeyword", "grantAbility", "changeTypes"): return [static_group([a], ctx)]
+        if s == "castFromGraveyard":   # 0.47
+            need(a, "kind static players spells during withCounter duration", s)
+            if a["players"] != "you" or a["during"] != "yourTurn" or a["duration"] != "whileSourceRemains": raise Unread("castFromGraveyard whose or when")
+            sp = a["spells"]; need(sp, "of anyOf", s)
+            stats = []
+            for alt_ in sp["anyOf"]:
+                need(alt_, "types stats", s)
+                if alt_["types"] != ["Creature"] or len(alt_["stats"]) != 1: raise Unread("castFromGraveyard spells")
+                stats.append(alt_["stats"][0])
+            if sp["of"] != "spell" or [(x["stat"], x["op"]) for x in stats] != [("power", "<="), ("toughness", "<=")] \
+                    or stats[0]["value"] != stats[1]["value"]: raise Unread("castFromGraveyard spells")
+            return [f"during your turn, you may cast creature spells with power or toughness {stats[0]['value']} or less "
+                    rf"from your graveyard\. if you cast a spell this way, that creature enters with a {E(a['withCounter'])} counter on it"]
         if s == "noLegendRule":   # 0.45
             need(a, "kind static affected duration", s)
             if a["duration"] != "whileSourceRemains" or a["affected"].get("mode") != "each": raise Unread(s)
@@ -1309,12 +1328,18 @@ def ability(a, ctx0):
             need(a, "kind keyword selector", w); s = a["selector"]
             return ["enchant " + noun({x: y for x, y in s.items()})]
         if w == "equip":
-            need(a, "kind keyword costs target", w)
+            need(a, "kind keyword costs target costModifier", w)
             if len(a["costs"]) != 1: raise Unread("equip cost")
             c = a["costs"][0]; c = cost(c, ctx)
             if a.get("target"):
+                if a.get("costModifier"): raise Unread("discount on a targeted equip")
                 tq = {k: v for k, v in a["target"].items() if k not in ("controller", "mode")}
                 return [f"equip {alt(noun(tq), noun({**tq, 'types': ['Creature']}))}(?: |—){c}"]
+            off = a.get("costModifier")   # 0.47: a discount while you are the monarch
+            if off:
+                need(off, "direction amount ifMonarch", "equip discount"); need(off["amount"], "mana", "equip discount")
+                if off["direction"] != "reduce" or off["ifMonarch"] is not True: raise Unread("equip discount")
+                c += rf"\. this ability costs {E(off['amount']['mana'].lower())} less to activate if you're the monarch"
             return [f"equip(?: |—){c}"]
         if w == "bushido": return [f"bushido {a['n']}"]
         if w == "protection": return [prot(a["from"], ctx)]
@@ -1457,6 +1482,10 @@ def check_face(d, printed, name, typeline):
         x = [l for l in rest if re.fullmatch(only, l)]
         if x: rest.remove(x[0])
         else: probs.append(("extra", "attachOnlyTo " + only))
+    if d.get("sneak"):   # 0.47
+        x = [l for l in rest if l == "sneak " + d["sneak"].lower()]
+        if x: rest.remove(x[0])
+        else: probs.append(("extra", "sneak " + d["sneak"]))
     if d.get("entersTapped"):
         x = [l for l in rest if l == "~ enters tapped"]
         if x: rest.remove(x[0])
@@ -1527,7 +1556,7 @@ def check_face(d, printed, name, typeline):
             if re.fullmatch(p, txt): left = []
             else: probs.append(("extra", "spell " + json.dumps(sp, ensure_ascii=False)[:600] + " => " + p[:900]))
         except (Unread, KeyError, TypeError, AttributeError) as ex: unread.append(f"spell {type(ex).__name__}: {ex}")
-    known = set("id oracleId name text manaCost supertypes types subtypes colorIdentity power toughness colors loyalty keywords abilities spell cast layout adventure faces costModifier entersTapped alternativeCost attachOnlyTo".split())
+    known = set("id oracleId name text manaCost supertypes types subtypes colorIdentity power toughness colors loyalty keywords abilities spell cast layout adventure faces costModifier entersTapped alternativeCost attachOnlyTo sneak".split())
     if set(d) - known: unread.append(f"card fields {sorted(set(d)-known)}")
     for l in left: probs.append(("missing", l))
     return probs, unread

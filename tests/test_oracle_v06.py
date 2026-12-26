@@ -614,6 +614,8 @@ SUPPORTED += json.loads((ROOT / "tests" / "fixtures" / "oracle_v06_witnesses.jso
 
 # Engine 0.3.60: the regenerated random corpus no longer draws this keyword.
 SUPPORTED += [{**creature(), "keywords": ["cant_be_blocked"]}]
+# Engine 0.3.78: nor these two.
+SUPPORTED += [{**creature(), "keywords": [k]} for k in ("changeling", "lifelink")]
 
 
 # Engine 0.3.76 (0.46): entries the regenerated random corpus does not draw, and the planeswalker card rules.
@@ -636,6 +638,31 @@ SUPPORTED += [{"id": "w28", "oracleId": "o-w28", "name": "W28", "types": ["Sorce
 PW_WITH_SPELL = {"id": "pws", "oracleId": "o-pws", "name": "PWS", "types": ["Planeswalker"], "loyalty": 3,
                  "spell": {"targets": "none", "effects": [{"node": "gainLife", "amount": 1,
                                                            "target": {"controller": "you", "of": "player"}}]}}
+
+
+# Engine 0.3.78 (D112-D114): an equip ability's own discount, a granted one, mana values of spells, and sneak.
+_OFF = {"direction": "reduce", "amount": {"mana": "{3}"}, "ifMonarch": True}
+_EQUIP_OFF = {**EQUIPMENT, "abilities": [{"kind": "keyword", "keyword": "equip", "costs": [_cost_object("mana")],
+                                          "costModifier": _OFF}]}
+_BY_MANA_VALUE = creature({"kind": "static", "static": "castFromGraveyard", "players": "you", "during": "yourTurn",
+                           "withCounter": "finality", "duration": "whileSourceRemains",
+                           "spells": {"of": "spell", "anyOf": [{"stats": [{"stat": s, "op": "<=", "value": 1}]}
+                                                              for s in ("power", "manaValue")]}})
+E378_WITNESSES = [
+    (_EQUIP_OFF, True),
+    ({**EQUIPMENT, "abilities": [{**_EQUIP_OFF["abilities"][0], "costModifier": {**_OFF, "direction": "sideways"}}]},
+     False),
+    ({**creature(), "sneak": "{2}{W}"}, True),
+    ({**creature(), "sneak": "{X}{W}"}, False),
+    ({**creature(), "types": ["Artifact"], "sneak": "{2}{W}"}, False),
+    (_BY_MANA_VALUE, False),
+]
+
+
+@pytest.mark.parametrize("card,supported", E378_WITNESSES,
+                         ids=["equipOff", "equipOffBadDirection", "sneak", "sneakX", "sneakArtifact", "manaValue"])
+def test_engine_0378_witness(card, supported):
+    assert ORACLE.check(card, LATEST).supported is supported, ORACLE.check(card, LATEST).cause
 
 
 def test_removing_any_permissive_entry_flips_a_supported_card():
@@ -698,7 +725,10 @@ E9B_WITNESSES = [_ab({"on": "dealsDamage", "source": {"self": True}}, _SAC),
                  _ab(_HURT, {**_SAC, "optional": True}),
                  # selfExcludes_attackedThisTurn (the random corpus regenerated at 0.3.60 no longer draws it)
                  _ab({"on": "attacks", "source": {"self": True}},
-                     {"node": "destroy", "target": {"self": True, "attackedThisTurn": True}})]
+                     {"node": "destroy", "target": {"self": True, "attackedThisTurn": True}}),
+                 # selfExcludes_sharesWithHost (the corpus regenerated at 0.3.78 no longer draws it)
+                 creature({"kind": "static", "static": "modifyPT", "power": 1, "toughness": 1, "duration": "whileSourceRemains",
+                           "affected": {"self": True, "of": "permanent", "sharesWithHost": "color"}})]
 
 
 def test_removing_any_reachable_constraint_changes_a_verdict():
@@ -912,7 +942,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.46"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.47"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 

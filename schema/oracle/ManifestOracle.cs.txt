@@ -457,6 +457,12 @@ public sealed class ManifestOracle
             if (alt.ValueKind != JsonValueKind.Object) Bad("Structure");
             else if (alt.EnumerateObject().Count() != 2 || Str(alt, "mana") != Str(alts, "mana") || !Prop(alt, "if", out var aif) || E9aO(aif) != E9aO(alts.GetProperty("if"))) Bad("Unimplemented");
         }
+        if (V.TryGetProperty("sneak", out var snk) && InVersion(snk) && Prop(c, "sneak", out var sneak)) // D114 (manifest v06.sneak)
+        {
+            if (sneak.ValueKind != JsonValueKind.String) Bad("Structure");
+            else if (!System.Text.RegularExpressions.Regex.IsMatch(sneak.GetString()!, Str(snk, "manaPattern")!) || snk.GetProperty("notBeside").EnumerateArray().Any(f => Prop(c, f.GetString()!, out _))
+                || !(Prop(c, "types", out var sty) && sty.ValueKind == JsonValueKind.Array && Has(sty, Str(snk, "type")!))) Bad("Unimplemented");
+        }
         if (V.TryGetProperty("selfCostModifier", out var scs) && InVersion(scs) && Prop(c, "costModifier", out var scm))
         {
             if (scm.ValueKind != JsonValueKind.Object) Bad("Structure");
@@ -673,6 +679,9 @@ public sealed class ManifestOracle
         if (kind == "activated" && Prop(obj, "costModifier", out var acm) && acm.ValueKind == JsonValueKind.Object
             && V.TryGetProperty("costModifier", out var cms) && Prop(cms, "abilitySelfSince", out var asn) && int.Parse(asn.GetString()!.Split('.')[1]) <= minor)
             CostModifierRules(acm);
+        if (kind == "keyword" && Prop(obj, "costModifier", out var kcm) && kcm.ValueKind == JsonValueKind.Object // D112 (manifest `v06.costModifier.keywordSelfSince`)
+            && V.TryGetProperty("costModifier", out var kms) && Prop(kms, "keywordSelfSince", out var ksn) && int.Parse(ksn.GetString()!.Split('.')[1]) <= minor)
+            CostModifierRules(kcm);
     }
 
     /// <summary>E9a: a condition as text: its fields in name order, "k=v" joined by ",".</summary>
@@ -1094,6 +1103,7 @@ public sealed class ManifestOracle
                            && (!gka.TryGetProperty("keywordsSince", out var gks) || !gks.TryGetProperty(Str(v, "keyword")!, out var gksv) || int.Parse(gksv.GetString()!.Split('.')[1]) <= minor);
                 if (gkw && Str(v, "keyword") == "equip" && !(Prop(owner, "affected", out var gaf) && Prop(gaf, "subtypes", out var gst) && gst.ValueKind == JsonValueKind.Array
                     && gst.EnumerateArray().Any(x => x.ValueKind == JsonValueKind.String && x.GetString() == V.GetProperty("grantedKeywordAbility").GetProperty("equipNeedsAffectedSubtype").GetString()))) { Bad("Unimplemented"); break; } // E9a
+                if (gkw && Prop(v, "costModifier", out _)) { Bad("Unimplemented"); break; } // D112
                 if (!gkw && Str(v, "kind") is not ("activated" or "triggered")) { Bad("Unimplemented"); break; }
                 // 0.3.42 (manifest v06.grantedManaAbility): a granted activated ability whose every effect adds mana (605.1a) from `since`.
                 if (Str(v, "kind") == "activated" && Prop(v, "effects", out var gme) && gme.ValueKind == JsonValueKind.Array && gme.GetArrayLength() > 0
@@ -1176,6 +1186,8 @@ public sealed class ManifestOracle
                     if (val.ValueKind != JsonValueKind.Array || val.GetArrayLength() < 2) { Bad("Structure"); break; }
                     foreach (var e in val.EnumerateArray()) NestedSel(e, f.GetProperty("sub").GetProperty("position")[0].GetString()!);
                     foreach (var e in val.EnumerateArray()) if (e.ValueKind == JsonValueKind.Object && e.EnumerateObject().Any(m => V.GetProperty("selector").GetProperty("fields").TryGetProperty(m.Name, out var mf) && mf.TryGetProperty("sub", out var ms) && ms.ValueKind == JsonValueKind.Object && ms.TryGetProperty("inAnyOfAt", out var at) && !Has(at, position))) Bad("Unimplemented"); // D110: `colorless`, over spells only
+                    if (f.ValueKind == JsonValueKind.Object && V.GetProperty("selector").GetProperty("fields").GetProperty("stats").GetProperty("sub").TryGetProperty("inAnyOfStat", out var ist)) // D113
+                        foreach (var e in val.EnumerateArray()) if (e.ValueKind == JsonValueKind.Object && Prop(e, "stats", out var est) && est.ValueKind == JsonValueKind.Array && est.EnumerateArray().Any(x => Str(x, "stat") is { } sn && sn == "manaValue" && !Has(ist, sn))) Bad("Unimplemented");
                     break;
                 case "enumlist":
                     if (val.ValueKind != JsonValueKind.Array) { Bad("Structure"); break; }

@@ -66,6 +66,13 @@ def build_card_dsl(
         raise ValueError("more than one self cost modifier: parse_sentences keeps at most one")
     if own:
         card["costModifier"] = own[0]
+    # P219's marker is the card field `sneak` (0.47).
+    sneak = [a["_sneak"] for a in abilities if "_sneak" in a]
+    abilities = [a for a in abilities if "_sneak" not in a]
+    if len(sneak) > 1:
+        raise ValueError("more than one sneak cost")
+    if sneak:
+        card["sneak"] = sneak[0]
     # P141's marker is the card field `alternativeCost` (0.40).
     alt = [a["_alternativeCost"] for a in abilities if "_alternativeCost" in a]
     abilities = [a for a in abilities if "_alternativeCost" not in a]

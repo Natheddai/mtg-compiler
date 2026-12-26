@@ -24,9 +24,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from deck_report import compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.46.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.47.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
-DSL = "0.46"
+DSL = "0.47"
 
 
 def _card(text, type_line="Sorcery", name="Search Probe"):

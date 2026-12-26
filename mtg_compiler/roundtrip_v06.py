@@ -318,6 +318,7 @@ CONDITIONS = {
     "firstCombatPhase": lambda c: "it's the first combat phase of the turn",                 # 0.28
     "step": lambda c: f"during the {'end of combat' if c.get('step') == 'endOfCombat' else c.get('step')} step",  # 0.28
     "enduringStory": lambda c: "you have an enduring story",                                # 0.38
+    "noMonarch": lambda c: "there is no monarch",                                           # 0.47
     "enteredThisTurn": lambda c: "~ entered this turn",                                     # 0.46
     "not": lambda c: f"not ({render_condition(c.get('of', {}))})",
     "all": lambda c: " and ".join(render_condition(x) for x in c.get("of", [])),
@@ -407,6 +408,7 @@ EFFECTS = {
     "additionalCombatPhase": lambda e: "after this phase, there is an additional combat phase",
     "mustBlock": lambda e: f"{render_selector(e['target'])} blocks {render_selector(e['attacker'])} this turn if able",
     "castFromGraveyard": lambda e: f"you may cast {render_selector(e['target'])} this turn",
+    "becomeMonarch": lambda e: f"{render_selector(e['target'])} becomes the monarch",       # 0.47
     "chooseSource": lambda e: "the next time a source of your choice would deal damage this turn, that damage is "
                               f"dealt to {render_selector(e['target'])} instead",
     "cantCast": lambda e: f"{e.get('players')} can't cast spells this turn",
@@ -539,6 +541,9 @@ STATICS = {
     # since 0.38 (engine 0.3.55)
     "castAsThoughFlash": lambda a: f"{a.get('players')} may cast {render_selector(a.get('spells', {}))} as though they had flash",
     "extraTrigger": lambda a: "has triggered abilities that trigger an additional time",
+    # since 0.47 (engine 0.3.78)
+    "castFromGraveyard": lambda a: f"{a.get('players')} may cast {render_selector(a.get('spells', {}))} from the graveyard "
+                                   f"({a.get('during')}), with a {a.get('withCounter')} counter",
     # since 0.46 (engine 0.3.76)
     "attackLimit": lambda a: f"no more than {a.get('moreThan')} creature can attack each combat",
     "cantBeCountered": lambda a: f"{a.get('players')}: {render_selector(a.get('spells', {}))} can't be countered",
