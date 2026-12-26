@@ -71,7 +71,7 @@ def test_casting_from_the_graveyard_takes_its_number_from_the_text():
 
 
 def test_sneak_is_a_card_field_and_only_on_a_creature():
-    card = {"oracle_id": "probe", "name": "Probe", "mana_cost": "{4}{B}", "type_line": "Creature — Ninja",
+    card = {"oracle_id": "testbench-nightblade", "name": "Testbench Nightblade", "mana_cost": "{4}{B}", "type_line": "Creature — Ninja",
             "oracle_text": "Sneak {1}{B}{B}", "color_identity": ["B"], "layout": "normal", "set": "tst",
             "set_type": "expansion", "games": ["paper"], "power": "2", "toughness": "3",
             "legalities": {"commander": "legal"}}
