@@ -276,10 +276,13 @@ def test_a_mana_line_is_never_read_without_what_follows_it(name, text, type_line
 
 
 # ------------------------------------------------------------------------------------------------- triage, I13
-def test_the_wandering_emperors_life_line_is_labelled_planeswalker():
+def test_the_wandering_emperors_life_line_is_no_longer_a_blocker():
     triage = json.loads((ROOT / "data" / "blocker_triage.json").read_text(encoding="utf-8"))
-    assert triage["phrases"]["you gain N life."] == ["planeswalker"]
-    # the binding the label used to promise is built: the same line on an activated ability compiles
+    # loyalty abilities compile, so the planeswalker label is gone with the card's last missing line
+    assert "you gain N life." not in triage["phrases"]
+    status = (ROOT / "output" / "v06" / "card-status.tsv").read_text(encoding="utf-8")
+    assert "\nThe Wandering Emperor\tfully-supported\t" in status
+    # the same line on an activated ability compiles
     assert [e["node"] for e in _read("{1}, {T}: Draw a card. You gain 2 life.")["effects"]] == ["draw", "gainLife"]
 
 
