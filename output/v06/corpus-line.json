@@ -1,10 +1,10 @@
 {
   "byStatus": {
-    "checker-fail": 7,
+    "checker-fail": 8,
     "checker-unsupported": 0,
-    "compiler-unsupported": 219,
-    "fully-supported": 4501,
-    "residue": 27775
+    "compiler-unsupported": 220,
+    "fully-supported": 4522,
+    "residue": 27752
   },
   "checkerRejections": [
     {
@@ -33,40 +33,44 @@
     },
     {
       "cards": 1,
+      "reason": "creature has a blocks trigger but cannot block"
+    },
+    {
+      "cards": 1,
       "reason": "watcher trigger (EntersBattlefield) never placed on the stack (probe grizzly)"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "998c5da0c7c6b2449161a5884365e0413121a3aed36effcc2b2737ad0582ac95"
+      "sha256": "86adf76f47f8bbb574707c1a63a9a4c127353c1aa8d25d8df75b1003466889e3"
     },
-    "dsl": "0.48",
-    "engineVersion": "0.3.79",
+    "dsl": "0.49",
+    "engineVersion": "0.3.80",
     "manifest": {
-      "file": "capabilities-0.3.79.json",
-      "sha256": "a8044ac1a74109b527ff670a9dcb28a84e7264f120bb52b6279a0cf48787934d"
+      "file": "capabilities-0.3.80.json",
+      "sha256": "5cb6159b594122b6810831f5363aabb19159c18f0f418388cad6ab6e9f86a814"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.48.json",
-      "sha256": "ed873136340fd8ba1b9f09429362281dbb7f560adfd4607306e6c5066764706d"
+      "file": "schema/card-dsl.v0.49.json",
+      "sha256": "a5c5f807bfbc961f5943fac7d68a655c3692d1741a4094347875d3e6d62614bd"
     }
   },
   "line": {
     "all": [
-      4501,
+      4522,
       32502
     ],
     "own": [
-      275,
+      276,
       280
     ],
     "precon": [
-      174,
+      175,
       652
     ]
   },

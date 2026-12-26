@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.79",
-  "dsl": "0.48",
+  "engine": "0.3.80",
+  "dsl": "0.49",
   "deck": "vrondiss",
   "commander": "Vrondiss, Rage of Ancients",
   "colorIdentity": [
@@ -56,9 +56,7 @@
     {
       "name": "Chaos Dragon",
       "count": 1,
-      "status": "residue",
-      "blocker": "This creature attacks each combat if able.",
-      "refusal": null
+      "status": "supported"
     },
     {
       "name": "Cinder Glade",
@@ -846,6 +844,66 @@
           }
         ]
       }
+    },
+    {
+      "id": "chaos_dragon",
+      "oracleId": "a04f46b4-b0b0-4aef-907f-1df1a2e261de",
+      "name": "Chaos Dragon",
+      "manaCost": "{1}{R}{R}",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "power": 4,
+      "toughness": 4,
+      "text": "Flying, haste\nThis creature attacks each combat if able.\nAt the beginning of combat on your turn, each player rolls a d20. If one or more opponents had the highest result, this creature can't attack those players or planeswalkers they control this combat.",
+      "keywords": [
+        "flying",
+        "haste"
+      ],
+      "abilities": [
+        {
+          "kind": "static",
+          "static": "attacksIfAble",
+          "affected": {
+            "self": true
+          },
+          "duration": "whileSourceRemains"
+        },
+        {
+          "kind": "triggered",
+          "trigger": {
+            "on": "beginningOfCombat",
+            "source": {
+              "controller": "you",
+              "of": "any"
+            }
+          },
+          "effects": [
+            {
+              "node": "rollDice",
+              "sides": 20,
+              "target": {
+                "mode": "each",
+                "of": "player"
+              }
+            },
+            {
+              "node": "cantAttack",
+              "players": "highestRollingOpponents",
+              "target": {
+                "self": true
+              },
+              "duration": "thisCombat"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "cinder_glade",

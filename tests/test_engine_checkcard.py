@@ -67,7 +67,7 @@ def test_sha256sums_covers_every_file_except_its_own_metadata():
 def test_source_names_the_engine_commit_and_pin():
     source = (CHECKER_DIR / "SOURCE.txt").read_text(encoding="utf-8")
     assert "engine-checkcard-0.3.80" in source
-    assert "f484e0a" in source  # the engine commit this re-pin names (merge of engine PR 56)
+    assert "f1d1ecc" in source  # the engine commit this re-pin names (merge of engine PR 57)
 
 
 def test_checker_runs_and_exits_cleanly_on_an_empty_card_list():

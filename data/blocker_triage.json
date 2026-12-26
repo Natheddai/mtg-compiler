@@ -28,15 +28,6 @@
    },
    "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
   },
-  "dice": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "node": "rollDie",
-    "results": [],
-    "sides": 20
-   },
-   "title": "die rolls and result tables"
-  },
   "granted-abilities": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -89,16 +80,6 @@
    },
    "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
   },
-  "trigger-events": {
-   "class": "engine-gap",
-   "proposedNodeShape": {
-    "trigger": {
-     "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
-     "source": "<selector>"
-    }
-   },
-   "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
-  },
   "trigger-targets": {
    "class": "engine-gap",
    "proposedNodeShape": {
@@ -126,18 +107,10 @@
   }
  },
  "phrases": {
-  "at the beginning of combat on your turn, each player rolls a d20.": [
-   "dice",
-   "trigger-events"
-  ],
   "i — exile target artifact, enchantment, or tapped creature an opponent controls.": [
    "destroy-nonCreature",
    "saga",
    "trigger-targets"
-  ],
-  "if one or more opponents had the highest result, ~ can't attack those players or planeswalkers they control this combat.": [
-   "attack-restrictions",
-   "dice"
   ],
   "ii, iii — until your next turn, creatures can't attack you unless their controller pays {M} for each of those creatures.": [
    "attack-restrictions",
@@ -157,9 +130,6 @@
   "white legendary creatures you control have \"bands with other legendary creatures.\".": [
    "granted-abilities",
    "static-subtype-or-filter"
-  ],
-  "~ attacks each combat if able.": [
-   "attack-restrictions"
   ]
  }
 }

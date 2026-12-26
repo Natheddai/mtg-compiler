@@ -177,7 +177,7 @@ def zone(sel):
     if z != "graveyard": raise Unread(f"zone {z}")
     return {"you": " (?:from|in) your graveyard", "opponent": " (?:from|in) an opponent's graveyard", None: " (?:from|in) a graveyard"}[sel.get("controller")]
 def of_card_permanent(sel):
-    return sel.get("of") == "card" and sel.get("anyOf") == [{"types": [t]} for t in ("Artifact", "Creature", "Enchantment", "Land")]
+    return sel.get("of") == "card" and sel.get("anyOf") == [{"types": [t]} for t in ("Artifact", "Creature", "Enchantment", "Land", "Planeswalker")]
 def noun(sel, pl=False, lead=None):
     """noun phrase without determiner"""
     need(sel, SELKEYS, "selector")
@@ -186,7 +186,7 @@ def noun(sel, pl=False, lead=None):
         if sel.get(k): raise Unread(f"unrendered {k}")
     ab = None
     if sel.get("anyOf"):
-        if of_card_permanent(sel):      # 110.4a: the four permanent types a card can have here
+        if of_card_permanent(sel):      # 110.4a: every permanent type a card can have
             return noun({k: v for k, v in sel.items() if k != "anyOf"}, pl).replace("card", "permanent card")
         if [x for x in sel["anyOf"]] == [{"state": ["attacking"]}, {"state": ["blocking"]}]: ab = "attacking or blocking"; sel = {k: v for k, v in sel.items() if k != "anyOf"}
         else:
@@ -862,6 +862,13 @@ def effect(e, ctx):
             span = f"{row['min']}—{row['max']}" if "max" in row else rf"{row['min']}\+"
             r += (r"\. " if i else " ") + span + r" \| " + text
         return r
+    if n == "rollDice" and e.get("target") == {"mode": "each", "of": "player"}:   # 0.49: Chaos Dragon's roll
+        need(e, "node sides target", n)
+        return f"each player rolls a d{e['sides']}"
+    if n == "cantAttack":
+        need(e, "node players target duration", n)
+        if (e["players"], e["target"], e["duration"]) != ("highestRollingOpponents", {"self": True}, "thisCombat"): raise Unread(n)
+        return "if one or more opponents had the highest result, ~ can't attack those players or planeswalkers they control this combat"
     if n == "rollDice":
         r = "roll a six-sided die" if e["sides"] == 6 else f"roll a d{e['sides']}"
         for row in e.get("results", []):
@@ -1316,6 +1323,10 @@ def ability(a, ctx0):
                 if a["cost"] != "{1}" or a.get("while"): raise Unread("attack cost per")
                 return [f"creatures can't attack {who} unless their controller pays " + E("{x}") + " for each of those creatures, where x is the number of " + count_of({"kind": "count", "of": a["per"]}, ctx)]
             return [(f"as long as {cond(a['while'], ctx)}, " if a.get("while") else "") + f"creatures can't attack {who} unless their controller pays {E(a['cost'].lower())} for each (?:of those creatures|creature they control that's attacking you)"]
+        if s == "attacksIfAble":
+            need(a, "kind static affected duration", s)
+            if a["affected"] != {"self": True} or a["duration"] != "whileSourceRemains": raise Unread(s)
+            return ["~ attacks each combat if able"]
         if s == "seeTopCard":
             need(a, "kind static players duration", s)
             if a["players"] != "you" or a["duration"] != "whileSourceRemains": raise Unread(s)

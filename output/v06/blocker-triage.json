@@ -1,6 +1,6 @@
 {
   "allBlockersCompilerOnly": [],
-  "cardsNotFullySupported": 5,
+  "cardsNotFullySupported": 4,
   "engineGaps": [
     {
       "cardsBlocked": [
@@ -17,19 +17,6 @@
         ]
       },
       "title": "multi-face layouts"
-    },
-    {
-      "cardsBlocked": [
-        "Chaos Dragon",
-        "Summon: Yojimbo"
-      ],
-      "cardsUnblocked": [],
-      "id": "attack-restrictions",
-      "proposedNodeShape": {
-        "amount": "{2}",
-        "static": "attackTax|mustAttack|mustBlock"
-      },
-      "title": "attack taxes, must-attack, blocking restrictions"
     },
     {
       "cardsBlocked": [
@@ -67,6 +54,18 @@
         "Summon: Yojimbo"
       ],
       "cardsUnblocked": [],
+      "id": "attack-restrictions",
+      "proposedNodeShape": {
+        "amount": "{2}",
+        "static": "attackTax|mustAttack|mustBlock"
+      },
+      "title": "attack taxes, must-attack, blocking restrictions"
+    },
+    {
+      "cardsBlocked": [
+        "Summon: Yojimbo"
+      ],
+      "cardsUnblocked": [],
       "id": "destroy-nonCreature",
       "proposedNodeShape": {
         "node": "destroy",
@@ -79,19 +78,6 @@
         }
       },
       "title": "destroy or exile a target that is not any creature (permanent, artifact, enchantment, your creature, filtered)"
-    },
-    {
-      "cardsBlocked": [
-        "Chaos Dragon"
-      ],
-      "cardsUnblocked": [],
-      "id": "dice",
-      "proposedNodeShape": {
-        "node": "rollDie",
-        "results": [],
-        "sides": 20
-      },
-      "title": "die rolls and result tables"
     },
     {
       "cardsBlocked": [
@@ -117,20 +103,6 @@
         ]
       },
       "title": "Saga chapters (lore counters, chapter abilities, sacrifice after the last chapter)"
-    },
-    {
-      "cardsBlocked": [
-        "Chaos Dragon"
-      ],
-      "cardsUnblocked": [],
-      "id": "trigger-events",
-      "proposedNodeShape": {
-        "trigger": {
-          "on": "cast|becomesTapped|becomesTarget|isDealtDamage|rollsDice|beginCombat",
-          "source": "<selector>"
-        }
-      },
-      "title": "new trigger events: cast, becomes tapped, becomes target, dealt damage, dice roll, untapped entry, combat step, card to graveyard, becomes attached"
     },
     {
       "cardsBlocked": [
@@ -166,20 +138,8 @@
       "title": "X and counted amounts"
     }
   ],
-  "engineVersion": "0.3.79",
+  "engineVersion": "0.3.80",
   "groups": [
-    {
-      "capabilities": [
-        "dice",
-        "trigger-events"
-      ],
-      "cards": [
-        "Chaos Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "at the beginning of combat on your turn, each player rolls a d20."
-    },
     {
       "capabilities": [
         "destroy-nonCreature",
@@ -192,18 +152,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "i — exile target artifact, enchantment, or tapped creature an opponent controls."
-    },
-    {
-      "capabilities": [
-        "attack-restrictions",
-        "dice"
-      ],
-      "cards": [
-        "Chaos Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "if one or more opponents had the highest result, ~ can't attack those players or planeswalkers they control this combat."
     },
     {
       "capabilities": [
@@ -263,17 +211,6 @@
       "class": "engine-gap",
       "count": 1,
       "phrase": "white legendary creatures you control have \"bands with other legendary creatures.\"."
-    },
-    {
-      "capabilities": [
-        "attack-restrictions"
-      ],
-      "cards": [
-        "Chaos Dragon"
-      ],
-      "class": "engine-gap",
-      "count": 1,
-      "phrase": "~ attacks each combat if able."
     }
   ],
   "oneCompilerOnlyGroupAway": [],
