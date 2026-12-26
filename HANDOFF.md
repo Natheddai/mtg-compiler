@@ -4,20 +4,20 @@
 Replaced each slice, not appended. Finished items move to `reports/` (this repo's report history is its CHANGELOG).
 
 ## Version and head <!-- budget 600 -->
-- Engine pin `0.3.76` (`capabilities-0.3.76.json`); DSL stamp `0.46`, schema `schema/card-dsl.v0.46.json` (C6). One compile path.
-- Checker: `tools/engine-checkcard/` (0.3.76 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS`: none.
+- Engine pin `0.3.78` (`capabilities-0.3.78.json`); DSL stamp `0.47`, schema `schema/card-dsl.v0.47.json` (C6). One compile path.
+- Checker: `tools/engine-checkcard/` (0.3.78 pack), pinned by `tests/test_engine_checkcard.py`; `KNOWN_ENGINE_DISAGREEMENTS`: none.
 - Branch protection: ruleset on `main` (PR required, no force-push, no deletion).
 - Full text of older heads: archive block "2026-12-17, from 25ce404 — Version and head".
 
 ## Current ruling <!-- budget 900 -->
-C14 (`rulings/compiler/COMPILER-2026-12-25-sixteen-cards.md` + `CHECKLIST.md` in `mtg-reviewer`) is built whole: reports `reports/2026-12-25-c14a.md` and `-c14b.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
+C15 (`rulings/compiler/COMPILER-2026-12-26-crown-leonardo.md` + `CHECKLIST.md` in `mtg-reviewer`) is built: report `reports/2026-12-26-c15.md`. Long-tail order: `rulings/COMPILER-2026-12-19-long-tail-ordering.md`; card-status list `rulings/COMPILER-2026-12-18-card-status-list.md`; credit rules `rulings/COMPILER-2026-12-17-credit-rules.md` stand. `corpus_line.py` also writes `output/v06/card-status.tsv` (+ `.header.md`). After merge the reviewer copies it and the decks to `relay/`; never write to mtg-reviewer.
 
-Corpus (compiler + engine checker): **all Commander-legal 4488/32502, precon 174/652, own 271/280**.
-Decks (basics excluded): **Dain 76/79, Frodo 75/76, Slow Samurai 70/73, Vrondiss 75/77**.
+Corpus (compiler + engine checker): **all Commander-legal 4498/32502, precon 174/652, own 273/280**.
+Decks (basics excluded): **Dain 76/79, Frodo 75/76, Slow Samurai 72/73, Vrondiss 75/77**.
 Standing rules, triage, published decks and pre-push: archive block "2026-12-17, from 25ce404 — Current ruling".
 
 ## This slice touches <!-- budget 1200 -->
-C14b, branch `claude/project-thread-g5ya2n`, PR open for review. New: `mtg_compiler/planeswalkers.py` (P200-P204), `chosen_destroy.py` (P205-P206), `library_top.py` (P207-P211), `class_levels.py` (P212-P215). `render_check.py` checks a Class section by section under its level bars. Card-play steps added for loyalty, class level, the top card, ignored dice and attacks on a planeswalker. CI limits are 35 min (`corpus-line`) and 40 min (`test`); both jobs grow with every slice.
+C15, branch `claude/project-thread-oz7ona`, PR open for review. New: `mtg_compiler/monarch_sneak.py` (P216-P219: become the monarch, the equip discount, casting from the graveyard, sneak). CI limits are 35 min (`corpus-line`) and 40 min (`test`); both jobs grow with every slice.
 
 ## Open items <!-- budget 5000 -->
 - **O-1 — Engine findings for relay** (report 2026-12-23-c8b): Steel Wrecking Ball fails; Sachi passes at 0.3.69; Seshiro the Anointed and Old Gnawbone pass at 0.3.65; no card is checker-unsupported (`corpus-line.md`).
@@ -40,4 +40,4 @@ C14b, branch `claude/project-thread-g5ya2n`, PR open for review. New: `mtg_compi
 - **O-35 — Checker asks (C12):** the checker fails six non-deck cards with flashback: it casts the spell again with no legal target (Ancient Grudge, Bash to Bits, Ray of Revelation), with too little mana (Fervent Denial), taps a summoning-sick creature for an ability (Omnispell Adept), or offers Orc Sureshot's trigger no opposing creature (603.3d).
 
 ## Next <!-- budget 1500 -->
-1. Reviewer: C14b PR, then relay the decks and card status for play 0.8.0.
+1. Reviewer: C15 PR, then relay the decks and card status.
