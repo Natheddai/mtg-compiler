@@ -9,6 +9,7 @@ Replaced each slice. Full text of each open item: `docs/archive/handoff-archive.
 ## Now <!-- budget 900 -->
 - C18 is merged. Corpus: all 4527/32502, precon 175/652, own 278/280. Decks: Dain 77/79, Frodo 76/76, Slow Samurai 73/73, Vrondiss 77/77.
 - Next: re-pin to engine 0.3.83 (Battle-Mad Ronin, O-36) when a ruling asks.
+- Tests reuse the checker's answer for identical card files (`tests/conftest.py`).
 - CI limits: `corpus-line` 35 min, `test` 40 min; both grow each slice.
 - `spells with a target per sentence` (Agony Warp) stay refused.
 
