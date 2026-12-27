@@ -1,15 +1,11 @@
-# MTG card compiler — Start
+# MTG card compiler (Start)
 
-Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for a separate C# MTG rules engine (a different repo; never read or edit it — write up anything you need from it in your report; the reviewer relays it). Engine files the reviewer places in `Natheddai/mtg-reviewer` `relay/` for you may be read, vendored and run as given, never changed. In mtg-reviewer, read only your own rulings and the relay files addressed to you.
+Offline Python compiler: Scryfall-style oracle text → Card DSL JSON for a separate C# rules engine. No versions, commits or open items here (`docs-lint`): those are in `HANDOFF.md`.
 
-This doc is **Start**: read every session, first, before anything else. It carries no state — no version numbers, no commit hashes, no open items — enforced by the `docs-lint` CI workflow. If a line here would be wrong after the next slice, it doesn't belong here; it belongs in `HANDOFF.md`. The full text of every hard rule below, with its tests, lives in `docs/INVARIANTS.md`.
-
-## Session start
-Attach `Natheddai/mtg-compiler` (push) and `Natheddai/mtg-reviewer` (read) with `add_repo` if they are not attached; refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it. Then, at session start and again after any resume, before reading anything past this doc:
-```bash
-bash tools/session_start.sh    # one line: heads, State fresh or stale, push dry-run, CI
-```
-Exit 0 → start your first reply with that line. Anything else → read the line and the script, and report what failed.
+## Session start (and after a resume)
+1. `add_repo` `Natheddai/mtg-compiler` (push) and `Natheddai/mtg-reviewer` (read). Refused → tell the user which repo, and to check the Claude GitHub App row in claude.ai's GitHub settings. Never work around it.
+2. `bash tools/session_start.sh`; its one line opens your first reply. Exit non-zero: report what failed.
+3. Read `HANDOFF.md`, your ruling and `rulings/compiler/CHECKLIST.md` (both in `mtg-reviewer` on `main`).
 
 ## Hard rules
 Each line below is the exact heading of its entry in `docs/INVARIANTS.md` — read the full text and test names there, not here.
@@ -22,8 +18,29 @@ Each line below is the exact heading of its entry in `docs/INVARIANTS.md` — re
 - C7 — Draft patterns stay isolated.
 - C8 — Each pattern is data with tests.
 
-## Working in this repo
-Before you change, run or push anything here, read `docs/WORKING.md`: commands, where everything else is, and how work is done. These bind from the start:
-- Never push to `main` or merge your own pull request. Before every push, commit, then run `bash tools/prepush.sh && git push -u origin HEAD:<branch>`.
-- Never read or edit the engine repo. Never write to `mtg-reviewer`.
-- `HANDOFF.md` is **State**: read it second, every session.
+## Hard limits
+- One slice per session, then stop for external review: branch from `origin/main`, pull request against `main`. Never push to `main`, merge your own pull request or rewrite pushed history.
+- Before every push: commit, then `bash tools/prepush.sh && git push -u origin HEAD:<branch>`. Never push after it fails. CI is the full gate (both byte-stability checks and the text check).
+- Never read or edit the engine repo. Engine files in `mtg-reviewer` `relay/` may be read, vendored and run as given, never changed. A contract gap goes in your report; the reviewer relays it. Never write to `mtg-reviewer`; read only your rulings, the checklist and relay files meant for you.
+- The ruling names the builder model (Sonnet unless it says Opus); say if yours differs.
+- Skills: only `superpowers:systematic-debugging` and `superpowers:verification-before-completion`, when they apply.
+
+## Commands
+```bash
+apt-get update -qq && apt-get install -y -qq dotnet-sdk-10.0 >/dev/null   # the checker needs it (restore blocked: dotnet restore --source <empty dir>)
+python -m pytest | tail -n 1       # offline; addopts has -q already
+python tools/deck_report.py        # decks -> output/v06/deck-report.*
+python tools/blocker_triage.py
+python tools/corpus_line.py        # all cards -> output/v06/corpus-line.* and card-status.tsv; 20+ min
+python tools/play_cards.py         # plays every scripted card on the pinned engine
+```
+Run tests for what you changed, then run the code before claiming a fix works. Never print full logs.
+
+## Working
+- The engine pin is `ENGINE_VERSION` in `mtg_compiler/version.py`; it names `capabilities-<engine>.json`, whose `dsl` is the stamp. A re-pin vendors only what code or tests read, unchanged, regenerates `output/v06/`, and reports the coverage change per status and every card that changed status, with why.
+- Long-tail order (no ruling naming cards): precon cards first (`data/decks-precon/`), taking the blocker phrases that finish the most of them; then the phrases that finish the most other cards; always ranked from the newest `card-status.tsv`, never an estimate. Only shapes the manifest has; the rest go in the report as engine asks with card counts.
+- Commit messages: `compiler <version>: <change>`. The last commit adds `reports/<date>-<head>.md` (result, ruling link at its commit, deviations, findings, skips) and replaces `HANDOFF.md`. Then tell the user: `PR <link>, CI green at <SHA>, report in reports/`. Ask the user only Magic or direction questions.
+- `HANDOFF.md` keeps its headings' byte budgets (CI `tools/state-budget/`); overflow moves whole to `docs/archive/handoff-archive.md`, never deleted.
+
+## Read when needed
+`docs/INVARIANTS.md` (rule text and tests); `README.md` and `DESIGN_NOTE.md` when the slice touches the pipeline (read "Recogniser rules" before changing a recogniser, ranking or oracle code). Not `rulings/`, `reports/`, `docs/archive/`, `schema/` or `output/v06/corpus-cards.jsonl` unless something names a part.
