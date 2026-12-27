@@ -16,9 +16,11 @@ import argparse
 import copy
 import gzip
 import json
+import os
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,19 +123,26 @@ def play_mutants(only: list[str]) -> list[tuple[str, str, str]]:
     """(card, what was removed, "fails" | "does not load" | "PASSES" | "ERROR ...") for the cards under `mutate`."""
     manifest = ROOT / f"capabilities-{ENGINE_VERSION}.json"
     names = only or json.loads(SCRIPTS.read_text(encoding="utf-8"))["mutate"]
-    out = []
     with tempfile.TemporaryDirectory() as tmp:
         dll = build(Path(tmp))
-        path = Path(tmp) / "scenario.json"
+        runs = []
         for name in names:
             doc = scenario([name], manifest)
             at = next(i for i, c in enumerate(doc["cards"]) if name in (c["name"], f"{c['name']} // {c.get('prepare', {}).get('name')}"))
             for what, card in mutants(doc["cards"][at]):
+                path = Path(tmp) / f"scenario-{len(runs)}.json"
                 path.write_text(json.dumps({**doc, "cards": [*doc["cards"][:at], card, *doc["cards"][at + 1:]]}),
                                 encoding="utf-8")
-                done = subprocess.run(["dotnet", str(dll), str(path)], capture_output=True, text=True, timeout=600)
-                verdict = {0: "PASSES", 1: "fails", 2: "does not load"}.get(done.returncode, "ERROR " + done.stderr[-500:])
-                out.append((name, what, verdict))
+                runs.append((name, what, path))
+
+        def run(job: tuple[str, str, Path]) -> tuple[str, str, str]:
+            name, what, path = job
+            done = subprocess.run(["dotnet", str(dll), str(path)], capture_output=True, text=True, timeout=600)
+            verdict = {0: "PASSES", 1: "fails", 2: "does not load"}.get(done.returncode, "ERROR " + done.stderr[-500:])
+            return name, what, verdict
+
+        with ThreadPoolExecutor(os.cpu_count()) as pool:  # each run is its own process; map keeps the order
+            out = list(pool.map(run, runs))
     return out
 
 
