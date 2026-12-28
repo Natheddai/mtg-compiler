@@ -23,6 +23,7 @@ Each line below is the exact heading of its entry in `docs/INVARIANTS.md` — re
 - Before every push: commit, then `bash tools/prepush.sh && git push -u origin HEAD:<branch>`. Never push after it fails. CI is the full gate (both byte-stability checks and the text check).
 - Never read or edit the engine repo. Engine files in `mtg-reviewer` `relay/` may be read, vendored and run as given, never changed. A contract gap goes in your report; the reviewer relays it. Never write to `mtg-reviewer`; read only your rulings, the checklist and relay files meant for you.
 - The ruling names the builder model (Sonnet unless it says Opus); say if yours differs.
+- The repo is public: no personal details.
 - Skills: only `superpowers:systematic-debugging` and `superpowers:verification-before-completion`, when they apply.
 
 ## Commands
