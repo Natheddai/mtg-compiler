@@ -785,7 +785,9 @@ def test_removing_any_reachable_constraint_changes_a_verdict():
 
 
 def test_constraint_table_is_data_not_code():
-    src = (ROOT / "mtg_compiler" / "oracle_v06.py").read_text(encoding="utf-8")
+    parts = sorted((ROOT / "mtg_compiler").glob("oracle_*.py"))
+    assert len(parts) > 10
+    src = "\n".join(p.read_text(encoding="utf-8") for p in parts)
     ids = [c["id"] for c in MANIFEST["v06"]["constraints"]]
     assert ids and [i for i in ids if i in src] == []
 
