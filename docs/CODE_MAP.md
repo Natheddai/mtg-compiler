@@ -40,10 +40,12 @@ One line per module: what it reads. Open the one you need; find a pattern row wi
 - exile_play: exile, then play
 - grants: granted keywords and abilities
 - group_bonus: bonus to a named group
+- joined_parts: an ability taken apart, known parts joined
 - library_top: top card, hideaway
 - mana_timing: mana and turn wordings
 - mixed_mana: mana in any combination
 - monarch_sneak: monarch, graveyard casts
+- object_phrases: "target nonland permanent"
 - optional: "you may", "if you do"
 - other_casts: other ways to cast
 - pay_reveal: pay X, reveal X

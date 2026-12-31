@@ -212,7 +212,7 @@ def test_an_ability_word_in_front_of_a_trigger_is_dropped_when_the_rest_is_read_
     "Choose one — destroy target creature.",
     "II — Draw a card.",                                                 # a saga chapter is not an ability word
     "Boast — {1}{W}: Draw a card.",                                      # its restriction is reminder text, already removed
-    "Sleight of Hand — {8}: Draw two cards.",                            # any label in front of an activated ability
+    "Quickstep — {8}: Draw two cards.",                                  # a label on no list of ability or flavor words
 ])
 def test_an_ability_word_is_never_dropped_in_front_of_a_sentence_nothing_reads(text):
     card, residue = compiled(text)

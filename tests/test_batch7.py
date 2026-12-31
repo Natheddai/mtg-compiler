@@ -231,7 +231,7 @@ def test_a_painland_reads_the_damage_as_the_second_effect():
 
 
 def test_damage_to_you_alone_or_other_wordings_stay_residue():
-    for text in ("This land deals 1 damage to you.", "{T}: Add {C}. This land deals 1 damage to each opponent."):
+    for text in ("This land deals 1 damage to you.", "{T}: Add {C}. This land deals 1 damage to each player who controls a Forest."):
         card, residue = _compiled(text, "Land")
         assert card is None and residue, text
 

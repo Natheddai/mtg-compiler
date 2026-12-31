@@ -114,13 +114,10 @@ def test_other_multi_face_layouts_stay_rejected():
     "Target creature gains hexproof.",       # "... until end of turn" is read since engine 0.3.35 (P065)
     "Target creature you control gains hexproof for a while.",
     "Target artifact or creature gains hexproof for a while.",
-    "Target artifact, creature, or enchantment you control gains hexproof until end of turn.",
     "Target artifact or creature you control gains hexproof.",
     "Target artifact or creature you control gains protection from red until end of turn.",
     "Target artifact or creature you control gains hexproof and protection from red until end of turn.",
     "Target artifact or creature you control gains hexproof and hexproof until end of turn.",
-    "~ deals 1 damage to each creature.",
-    "~ deals 1 damage to each creature you control.",
     "~ deals 1 damage to each creature and each planeswalker your opponents control.",
     "~ deals 0 damage to each creature your opponents control.",
     "At the beginning of each main phase, add {R}{R}.",

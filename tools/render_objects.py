@@ -149,7 +149,7 @@ def noun(sel, pl=False, lead=None):
         if set(sel) - set("of commander types controller mode other".split()): raise Unread("commander")
         n = alt(plural("commander") if pl else "commander", "commander creatures" if pl else "commander creature")
     if ch: suf = "(?: of the chosen type| of that type)" + suf
-    a = " ".join(adj); body = (a + " " if a else "") + n
+    a = re.sub(r"\b(non\w+) (?=non)", r"\1,? ", " ".join(adj)); body = (a + " " if a else "") + n
     c = ctrl(sel, pl)
     bodies = [body + c + suf + zone(sel)]
     if pre: bodies.append(re.sub("^" + re.escape(pre + " "), "", body) + c + (" that are " if pl else " that's ") + pre + suf)
@@ -189,6 +189,10 @@ def obj(sel, ctx, plural_ok=True):
     if r: raise Unread(f"ref {r}")
     m = sel.get("mode"); other = sel.get("other")
     if sel.get("of") == "any" and m == "target":
+        if [x.get("of") for x in sel.get("anyOf", [])] == ["player", "permanent"]:   # another word than "any target" (115.4)
+            need(sel, "of mode anyOf", "player or planeswalker"); who, pw = sel["anyOf"]
+            if pw != {"of": "permanent", "types": ["Planeswalker"]} or set(who) - {"of", "controller"}: raise Unread("player or planeswalker")
+            return "target " + {None: "player", "opponent": "opponent"}[who.get("controller")] + " or planeswalker"
         need(sel, "of mode other notSubtypes", "any target")
         if sel.get("notSubtypes"): return "any target that isn't " + article(sel["notSubtypes"][0].lower())
         return "any other target" if other else "any target"

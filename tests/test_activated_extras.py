@@ -178,7 +178,6 @@ def test_channel_without_the_ability_word_and_with_other_costs():
     "Channel — {2}, Discard a card: Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
     "Channel — Discard this card: Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
     "Channel — {2}, Discard this card, Discard this card: Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
-    "Channel — {2}, Discard this card: Draw a card, then discard a card.",
     "Boast — {2}, Discard this card: Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
 ])
 def test_from_hand_neighbours_stay_residue(text):
@@ -201,11 +200,10 @@ def test_the_second_effect_is_one_wording_only():
         abilities, residue, _ = parsed(text)
         assert residue == [] and [e["node"] for e in abilities[0]["effects"]] == ["draw", "gainLife"], text
     assert abilities[0]["effects"][1]["amount"] == 3
-    for text in ("{T}: Draw a card. You lose 2 life.", "{T}: Draw a card. You gain life equal to its power.",
-                 "{T}: Draw a card. You gain 2 life. You gain 2 life.",
-                 "{T}: Draw a card. Draw a card. You gain 2 life."):
-        abilities, residue, _ = parsed(text)
-        assert residue, text
+    assert parsed("{T}: Draw a card. You gain life equal to its power.")[1]
+    for text in ("{T}: Draw a card. You gain 2 life. You gain 2 life.", "{T}: Draw a card. Draw a card. You gain 2 life."):
+        abilities, residue, _ = parsed(text)                   # joined since `joined_parts.py`: all three, in order
+        assert residue == [] and len(abilities[0]["effects"]) == 3, text
 
 
 def test_a_second_effect_is_never_added_to_an_ability_that_has_if_you_do_effects():

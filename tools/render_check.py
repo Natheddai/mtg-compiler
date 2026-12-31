@@ -60,7 +60,8 @@ def split_kw(line):
     ps2 = []
     if all(KWLINE.match(p) for p in ps): return ps
     return None
-AW = re.compile(r"^[a-z0-9 .'!\-]+ — ")
+# An ability word or flavor word is dropped (207.2c, 207.2d); a keyword before a dash adds a rule, so it stays and is missed.
+AW = re.compile(r"^(?!(?:boast|exhaust|forecast|max speed|power-up|solved|companion|cumulative upkeep) — )[a-z0-9 .'!\-]+ — ")
 
 def check_face(d, printed, name, typeline):
     """returns list of problems"""

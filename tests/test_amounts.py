@@ -256,7 +256,6 @@ def test_a_sentence_read_in_full_is_refused_by_name(text, why):
     "You gain life equal to the number of creature cards in your graveyard.",    # a zone the count cannot name
     "You gain life equal to the number of opponents you have.",
     "~ deals damage equal to the number of artifacts you control and lands you control to each opponent.",
-    "Draw cards equal to the greatest power among creatures you control, then discard a card.",
     "You gain life equal to the number of creatures you control. You may cast a spell.",
 ])
 def test_an_unread_word_leaves_residue_and_names_nothing(text):

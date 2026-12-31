@@ -1,0 +1,487 @@
+"""An ability or spell no other reader read whole, taken apart: trigger (with its "if"), cost (with its limits) or spell,
+then the effects in printed order (608.2c). Each part goes to the reader that knows it, in whatever place that reader was
+written for, and the parts are joined. It runs only on a card the other readers left unread (`patterns.parse_text`), so it
+changes no card they read. It refuses what is not certain (C4): any word left over, a pronoun that could mean two objects,
+a second target, a keyword before a dash. Whether the engine takes the joined ability is `ManifestOracle`'s question.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+
+from . import batch2, batch3, batch4, dice, events, mana_timing, object_phrases, optional  # noqa: F401  (batch2 first: the batches import each other)
+from .search import Refused
+from .version import dsl_at_least
+
+SINCE = "0.49"
+
+# 207.2c: ability words, which add no rule. 207.2d: flavor words, each printed on its own card. Any other word before a
+# dash may be a keyword that adds a rule (Boast 702.142a, Exhaust 702.177a, Forecast 702.57a) and is refused.
+ABILITY_WORDS = (
+    "Adamant", "Addendum", "Alliance", "Battalion", "Bloodrush", "Celebration", "Channel", "Chroma", "Cohort",
+    "Constellation", "Converge", "Council's dilemma", "Coven", "Delirium", "Descend 4", "Descend 8", "Domain", "Eerie",
+    "Eminence", "Enrage", "Fateful hour", "Fathomless descent", "Ferocious", "Flurry", "Formidable", "Grandeur", "Hellbent",
+    "Heroic", "Imprint", "Inspired", "Join forces", "Kinship", "Landfall", "Lieutenant", "Magecraft", "Metalcraft",
+    "Morbid", "Pack tactics", "Paradox", "Parley", "Radiance", "Raid", "Rally", "Renew", "Revolt", "Secret council",
+    "Spell mastery", "Strive", "Survival", "Sweep", "Tempting offer", "Threshold", "Undergrowth", "Valiant", "Void",
+    "Will of the council")
+FLAVOR_WORDS = ("Stunning Strike", "Sleight of Hand", "Smear Campaign", "Psychic Blades", "Blood Drain", "Chapter Master",
+                "Gathered Swarm", "Seismic Takedown")
+
+_SELF = re.compile(r"(?:\bthis (?:creature|artifact|enchantment|land|Aura|Equipment|Vehicle|token|spell|permanent)\b|~)(?!')")
+_PRONOUN = re.compile(r"\b(?:it|its|itself|that|those|they|them|their|he|she|his|her|him|this way|the token|the card)\b", re.I)
+_PRONOUN_OK = re.compile(r"\b(?:its owner's|their owners?'?s?'?|of their choice)\b")
+_YOU_VERBS = r"(?:gain|lose|draw|discard|scry|create|put|sacrifice)"
+_KW = "|".join(sorted(object_phrases.FILTER_KEYWORDS, key=len, reverse=True))
+_KWS = rf"(?:{_KW})(?:(?:, and |, | and )(?:{_KW}))*"
+_NUM = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+        "nine": 9, "ten": 10}
+_EOT = {"duration": "untilEndOfTurn"}
+_CANT = {"block": "cant_block", "be blocked": "cant_be_blocked", "attack": "cant_attack"}
+
+
+def _number(word: str) -> int | None:
+    return _NUM.get(word.lower()) or (int(word) if word.isdigit() and int(word) else None)
+
+
+class _Reader:
+    def __init__(self, dsl: str, inner):
+        self.dsl, self.inner, self.man = dsl, inner, events._manifest()
+
+    # ---------------------------------------------------------------- parts other readers know
+    def _whole(self, text: str) -> tuple[list[dict], dict | None] | None:
+        """`text` read in full by the other readers -> (abilities, spell)."""
+        abilities, spell, modes, residue, missing = self.inner(text, self.dsl)
+        return None if residue or missing or modes is not None else (abilities, spell)
+
+    def _one(self, text: str, kind: str) -> dict | None:
+        got = self._whole(text)
+        if got is None or got[1] is not None or len(got[0]) != 1 or got[0][0].get("kind") != kind \
+                or "effects" not in got[0][0] or "modes" in got[0][0]:
+            return None
+        return copy.deepcopy(got[0][0])
+
+    def head(self, head: str, condition: str, tail: str) -> dict | None:
+        """"Whenever ..., [if ..., ]" -> the triggered ability without its effects, read with an effect every reader knows.
+        An "if" clause has to change the ability: it is checked twice (603.4) and never dropped."""
+        for known in ("draw a card.", "you gain 3 life.", "put a +1/+1 counter on ~."):
+            if self._one(f"{head}, {known}{tail}", "triggered") is None:
+                head = _SELF.sub("~", head)
+            plain = self._one(f"{head}, {known}{tail}", "triggered")
+            if plain is None or len(plain["effects"]) != 1:
+                continue
+            if tail:
+                without = self._one(f"{head}, {known}", "triggered")
+                if without is None or without == plain:
+                    continue
+            if condition:
+                full = self._one(f"{head}, {condition}, {known}{tail}", "triggered")
+                if full is None or full["effects"] != plain["effects"] or full == plain:
+                    continue
+                plain = full
+            plain.pop("effects")
+            return plain
+        return None
+
+    def cost(self, costs: str) -> dict | None:
+        for known in ("Draw a card.", "You gain 3 life.", "~ gets +1/+1 until end of turn."):
+            got = self._one(f"{costs}: {known}", "activated") or self._one(f"{_SELF.sub('~', costs)}: {known}", "activated")
+            if got is not None and len(got["effects"]) == 1 and got.get("costs"):
+                got.pop("effects")
+                return got
+        return None
+
+    def known_effects(self, text: str) -> list[dict] | None:
+        """An effect some reader knows as a spell, on an entering creature or on "{T}:" -> its effects. A pronoun is only
+        read where it can mean nothing but the one target named before it."""
+        clean = _PRONOUN_OK.sub("", text)
+        pronoun = _PRONOUN.search(clean)
+        capital = text[:1].upper() + text[1:]
+        # "~ deals ..." means the source in every place; any other word for the source means another object in a spell.
+        as_spell = re.sub(rf"^{_SELF.pattern} (?=deals )", "", text)
+        if not _SELF.search(as_spell) and (not pronoun or "target" in clean[: pronoun.start()].lower()):
+            got = self._whole(capital if as_spell == text else "~ " + as_spell)
+            if got is not None and got[1] is not None and not got[0] and set(got[1]) <= {"targets", "effects"}:
+                return copy.deepcopy(got[1]["effects"])
+        if pronoun:
+            return None
+        said = text[:1].lower() + text[1:]
+        got = self._one(f"When ~ enters, {said}", "triggered")
+        if got is not None and got.get("trigger") == {"on": "entersBattlefield", "source": {"self": True}} \
+                and set(got) == {"kind", "trigger", "effects"}:
+            return got["effects"]
+        got = self._one("{T}: " + capital, "activated")
+        if got is not None and set(got) == {"kind", "costs", "effects"} and got["costs"] == [{"cost": "tap"}]:
+            return got["effects"]
+        return None
+
+    # ---------------------------------------------------------------- effects
+    def _subject(self, text: str, ctx: dict, prev: list[dict]) -> dict | None:
+        """The object an effect acts on: the source, the trigger's object, the one target before, or a phrase."""
+        low = text.strip().lower()
+        if _SELF.fullmatch(text.strip()):
+            return None if ctx["place"] == "spell" else {"self": True}
+        if low in ("it", "that creature", "that permanent"):
+            before = _target_of(prev)
+            if before is not None:
+                # The same target again. One described by its power or state may no longer fit after the first effect.
+                return None if set(before) & {"stats", "state", "anyKeywords", "notKeywords", "anyOf"} \
+                    or before.get("of") != "permanent" else before
+            if low != "it" and ctx["it"] == {"self": True}:
+                return None
+            return ctx["it"]
+        got = object_phrases.objects(text, self.man)
+        if got is None or (got.get("other") and not ctx["another"]) or (got["mode"] == "target" and _target_of(prev)):
+            return None
+        return got
+
+    def _grants(self, words: str, target: dict) -> dict | None:
+        keys = [object_phrases.FILTER_KEYWORDS[k] for k in re.split(r", and |, | and ", words)]
+        if len(set(keys)) != len(keys):
+            return None
+        key = {"keyword": keys[0]} if len(keys) == 1 else {"keywords": keys}
+        return {"node": "grantKeyword", **key, "target": copy.deepcopy(target), **_EOT}
+
+    def clause(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
+        """One effect clause without its period."""
+        text = text.strip()
+        may = re.match(r"you may (?=\S)", text, re.I)
+        if may:
+            if ctx["place"] == "spell":
+                return None
+            got = self.clause(text[may.end():], ctx, prev)
+            if got is None or any(e.get("optional") for e in got):
+                return None
+            made = optional.make_optional({"ability": {"kind": ctx["place"], "effects": got}}, self.man, self.dsl)
+            return None if isinstance(made, Refused) else made["ability"]["effects"]
+        return self._own(text, ctx, prev) or self._elsewhere(text, ctx, prev)
+
+    def _elsewhere(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
+        if re.search(r"\bother\b|\banother\b", text) and not ctx["another"]:
+            return None
+        if ctx["place"] == "spell" and _SELF.search(text):
+            return None
+        if "target" in text.lower() and _target_of(prev):
+            return None
+        said = text
+        if ctx["it"] == {"self": True} and not _target_of(prev):
+            said = re.sub(r"^it (?=deals )|(?<= on )it$", lambda m: "~ " if m[0] != "it" else "~", text, flags=re.I)
+        if prev and re.search(_PRONOUN, _PRONOUN_OK.sub("", said)):
+            return None
+        got = self.known_effects(said + ".")
+        if got is None or dice.has_roll([{"effects": got}]):
+            return None
+        return got
+
+    def _own(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
+        """The effect families this module joins with any described object or player."""
+        m = re.fullmatch(rf"(?P<np>.+?) gets? (?P<p>[+-]\d+)/(?P<t>[+-]\d+)(?: and gains? (?P<k>{_KWS}))? until end of turn", text)
+        if m:
+            target = self._subject(m["np"], ctx, prev)
+            if target is None or (m["k"] and _refilters(target)):
+                return None
+            gains = self._grants(m["k"], target) if m["k"] else None
+            if m["k"] and gains is None:
+                return None
+            out = [{"node": "pump", "power": int(m["p"]), "toughness": int(m["t"]), "target": target, **_EOT}]
+            return out + ([gains] if gains else [])
+        m = re.fullmatch(rf"(?P<np>.+?) gains? (?P<k>{_KWS}) until end of turn", text)
+        if m:
+            target = self._subject(m["np"], ctx, prev)
+            gains = target and self._grants(m["k"], target)
+            return gains and [gains]
+        m = re.fullmatch(r"(?P<np>.+?) can't (?P<w>block|be blocked|attack) this turn", text)
+        if m:
+            target = self._subject(m["np"], ctx, prev)
+            return target and [{"node": "grantKeyword", "keyword": _CANT[m["w"]], "target": target, **_EOT}]
+        m = re.fullmatch(r"(?P<who>.+?) deals (?P<n>[1-9]\d*) damage to (?P<to>.+)", text)
+        if m:
+            source = _SELF.fullmatch(m["who"]) or (m["who"].lower() == "it" and ctx["it"] == {"self": True}
+                                                   and not _target_of(prev))
+            if not source:
+                return None
+            if m["to"] in ("it", "that creature"):
+                target = self._subject(m["to"], ctx, prev) if ctx["it"] != {"self": True} else None
+            else:
+                target = object_phrases.damage_recipient(m["to"], self.man)
+                if target and ((target.get("other") and not ctx["another"])
+                               or (target.get("mode") == "target" and _target_of(prev))):
+                    return None
+            return target and [{"node": "damage", "amount": int(m["n"]), "target": target}]
+        m = re.fullmatch(r"(?P<who>.+?) (?P<v>gains?|loses?|draws?|discards?) (?P<n>\w+) (?P<what>life|cards?)", text, re.I)
+        if not m:
+            bare = re.fullmatch(r"(?P<v>gain|lose|draw|discard) (?P<n>\w+) (?P<what>life|cards?)", text, re.I)
+            m = bare if bare and bare["v"].lower() in ("draw", "discard") else None
+        if m:
+            who = object_phrases.player(m.groupdict().get("who") or "you")
+            n, verb = _number(m["n"]), m["v"].lower().rstrip("s")
+            if who is None or n is None or (verb in ("gain", "lose")) != (m["what"] == "life") \
+                    or (who.get("mode") == "target" and _target_of(prev)):
+                return None
+            node = {"gain": "gainLife", "lose": "loseLife"}.get(verb, verb)
+            return [{"node": node, ("amount" if m["what"] == "life" else "count"): n, "target": who}]
+        m = re.fullmatch(r"put (?P<n>\w+) \+1/\+1 counters? on (?P<np>.+)", text, re.I)
+        if m and _number(m["n"]):
+            target = self._subject(m["np"], ctx, prev)
+            return target and [{"node": "addCounters", "kind": "p1p1", "count": _number(m["n"]), "target": target}]
+        m = re.fullmatch(r"(?P<v>tap|untap|destroy) (?P<np>.+)", text, re.I)
+        if m:
+            target = self._subject(m["np"], ctx, prev)
+            if target is None or (m["np"][:4] in ("each",) and m["v"].lower() == "destroy"):
+                return None
+            node = m["v"].lower()
+            if node == "destroy" and target.get("mode") == "each":
+                node = "destroyAll"
+            return [{"node": node, "target": target}]
+        m = re.fullmatch(r"return (?P<np>target .+) from your graveyard to (?P<to>your hand|the battlefield)", text, re.I)
+        if m and not _target_of(prev):
+            target = object_phrases.graveyard_card(m["np"], self.man)
+            return target and [{"node": "moveZone", "destination": "hand" if m["to"] == "your hand" else "battlefield",
+                                "target": target}]
+        m = re.fullmatch(r"attach (?:" + _SELF.pattern + r"|it) to (?P<np>target .+ you control)", text, re.I)
+        if m and ctx["place"] != "spell" and not _target_of(prev) and (_SELF.search(text) or ctx["it"] == {"self": True}):
+            target = object_phrases.objects(m["np"], self.man)
+            return target and [{"node": "attach", "attachment": {"self": True}, "to": target}]
+        if re.fullmatch(r"sacrifice (?:it|" + _SELF.pattern + ")", text, re.I) and ctx["place"] != "spell" \
+                and not _target_of(prev) and (text[-3:] != " it" or ctx["it"] == {"self": True}):
+            return [{"node": "sacrifice", "target": {"self": True}}]
+        return None
+
+    def _joined(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
+        """"A, then B" and "A and B", each part read alone. "You may A and B" and "you may A, then B" are one choice over
+        two effects, and are refused."""
+        got = self.clause(text, ctx, prev)
+        if got is not None:
+            return got
+        if re.match(r"you may\b", text, re.I) or text.count('"'):
+            return None
+        for m in re.finditer(r", then | and ", text):
+            first, second = text[: m.start()], text[m.end():]
+            if re.match(r"you may\b|if\b|when\b|for each\b", second, re.I):
+                continue
+            subject = re.match(r"you (?=\w)", first, re.I)
+            if re.match(rf"{_YOU_VERBS}\b", second) and subject:
+                second = "you " + second if re.match(r"(?:gain|lose|draw|discard)\b", second) else second
+            elif re.match(r"(?:gains?|loses?)\b", second):
+                continue
+            a = self.clause(first, ctx, prev)
+            if a is None or (_split_target(a) and not re.match(r", then", m[0]) and not _own_subject(second)):
+                continue
+            gone = a == [{"node": "sacrifice", "target": {"self": True}}]      # "sacrifice ~ and it deals ...": it is ~
+            b = self._joined(second, {**ctx, "it": {"self": True}} if gone else ctx, prev + a)
+            if b is not None:
+                return a + b
+        return None
+
+    def effects(self, body: str, ctx: dict) -> list[dict] | None:
+        """All the sentences of an ability or spell, in printed order. One target word at most (601.2c: each picks its own)."""
+        if len(re.findall(r"\btargets?\b", body, re.I)) > 1 or '"' in body or "•" in body:
+            return None
+        whole = self._elsewhere(body.rstrip("."), ctx, [])
+        out: list[dict] = []
+        if whole is not None and "you may" not in body.lower():
+            return whole
+        may = False
+        for sentence in re.split(r"(?<=\.)\s+", body.strip()):
+            s = sentence.strip().rstrip(".")
+            if not s or may and re.match(r"(?:if|when) you do\b", s, re.I) or re.match(
+                    r"(?:if|when|whenever|until|then|for each|instead|activate|spend|this ability|otherwise|at)\b", s, re.I):
+                return None
+            got = self._joined(s, ctx, out)
+            if got is None:
+                return None
+            may = may or any(e.get("optional") for e in got)
+            out += got
+        return out or None
+
+    # ---------------------------------------------------------------- one line
+    def line(self, line: str) -> dict | None:
+        """A line that is a triggered or activated ability -> the joined ability."""
+        label = re.match(r"([^—:\"{]{1,40}) — (?=\S)", line)
+        if label:
+            if label[1] not in ABILITY_WORDS + FLAVOR_WORDS:
+                return None
+            line = line[label.end():]
+        if re.match(r"(?:When|Whenever|At)\b", line):
+            return self._triggered(line)
+        return self._activated(line, label[1] if label else "")
+
+    def _triggered(self, line: str) -> dict | None:
+        tail = ""
+        m = re.search(r" This ability triggers only once each turn\.$", line)
+        if m:
+            tail, line = m[0], line[: m.start()]
+        for m in re.finditer(r", ", line):
+            head, rest, condition = line[: m.start()], line[m.end():], ""
+            if rest.startswith("if "):
+                cut = rest.find(", ")
+                if cut < 0:
+                    return None
+                condition, rest = rest[:cut], rest[cut + 2:]
+            ability = self.head(head, condition, tail)
+            if ability is None:
+                continue
+            trigger = ability.get("trigger", {})
+            alone = trigger.get("source") == {"self": True}
+            several = "_selfOrAnother" in trigger or " or another " in head
+            named = trigger.get("on") in self.man["v06"]["eventReferences"]["objectEvents"] and not several \
+                and not alone and trigger.get("source", {}).get("of") == "permanent" and "orOn" not in trigger \
+                and not re.search(r"\b(?:one or more|two or more)\b", head) and trigger["on"] in ("entersBattlefield", "attacks")
+            phase = "source" not in trigger or re.match(r"At the beginning\b", head)
+            ctx = {"place": "triggered", "another": bool(alone or phase),
+                   "it": {"self": True} if alone and not re.search(r" to an? | by an? ", head) else
+                   {"of": "permanent", "ref": "triggerObject"} if named else None}
+            effects = self.effects(rest, ctx)
+            return None if effects is None else {**ability, "effects": effects}
+        return None
+
+    def _activated(self, line: str, label: str) -> dict | None:
+        m = re.match(r"([^:\"]+): (.+)$", line)
+        if not m or not re.search(r"\{|\b(?:Sacrifice|Discard|Pay|Exile|Tap|Untap|Remove|Return)\b", m[1]):
+            return None
+        costs, body = m[1], m[2]
+        host = self.cost(costs)
+        if host is None or label == "Channel" and host.get("zone") != "hand":
+            return None
+        limits = []
+        while True:
+            last = re.search(r"(?:^|(?<=\. ))(Activate only [^.]*\.)\s*$", body)
+            if not last:
+                break
+            limits.insert(0, last[1])
+            body = body[: last.start()].strip()
+        if not body:
+            return None
+        # "It" is the source only when the cost names no other object ("Sacrifice this artifact: It deals ...").
+        others = re.sub(r"\{[^}]*\}|" + _SELF.pattern + r"|\b(?:Sacrifice|Pay|\d+|life|Remove|counters?|from|Discard|Exile|card)\b",
+                        "", costs)
+        only = (_SELF.search(costs) or "Discard this card" in costs) and not re.search(r"\b(?:an?other|creature|artifact|land|permanent)\b", others)
+        effects = self.effects(body, {"place": "activated", "another": True, "it": {"self": True} if only else None})
+        if effects is None:
+            return None
+        ability = {**host, "effects": effects}
+        for limit in [x for y in limits for x in _limits(y)]:
+            more = self._limit(limit, ability)
+            if more is None:
+                return None
+            ability = {**ability, **more}
+        return ability
+
+    def _limit(self, sentence: str, host: dict) -> dict | None:
+        fields = mana_timing.restriction_fields(sentence)
+        if fields is not None:
+            return fields if mana_timing.restriction_refusal(host, fields, self.man, self.dsl) is None else None
+        for reader in (batch3, batch4):
+            got = reader.follow(sentence, host, self.dsl)
+            if got is not None:
+                return None if isinstance(got, Refused) else got
+        return None
+
+    def spell(self, text: str) -> dict | None:
+        effects = self.effects(text, {"place": "spell", "another": False, "it": None})
+        if effects is None:
+            return None
+        return {"targets": self.target_word(effects), "effects": effects}
+
+    def target_word(self, effects: list[dict]) -> str:
+        """The spell's `targets` word: the manifest's word for that selector, else its word for the kind of object."""
+        target = _target_of(effects)
+        if target is None:
+            return "none"
+        words = {w: json.loads(x) for w, x in self.man["v06"]["selector"]["shorthands"]["target"].items()}
+        for size in (len(target), 0):
+            for word, sel in sorted(words.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+                if sel.get("mode") == "target" and (sel == target if size else all(target.get(k) == v for k, v in sel.items())):
+                    return word
+        return "targetCardInGraveyard" if target.get("of") == "card" else "targetAny"
+
+
+def _target_of(effects: list[dict]) -> dict | None:
+    for e in effects:
+        t = e.get("target")
+        if isinstance(t, str) and t.startswith("target") and t != "targetController":
+            words = events._manifest()["v06"]["selector"]["shorthands"]["target"]
+            return json.loads(words[t]) if t in words else {"of": "unknown"}
+        for v in (t, e.get("to")):
+            if isinstance(v, dict) and v.get("mode") == "target":
+                return v
+    return None
+
+
+def _limits(sentence: str) -> list[str]:
+    """"Activate only if ... and only once each turn." is two limits; every other sentence is one."""
+    m = re.fullmatch(r"(Activate only if .+) and only once each turn\.", sentence)
+    return [m[1] + ".", "Activate only once each turn."] if m else [sentence]
+
+
+def _refilters(target: dict) -> bool:
+    """A description the first effect can change, so that the second would ask it of a changed object."""
+    return bool(set(target) & {"stats", "anyKeywords", "notKeywords"})
+
+
+def _split_target(effects: list[dict]) -> bool:
+    return _target_of(effects) is not None
+
+
+def _own_subject(text: str) -> bool:
+    """The part after "and" says who does it, or is an order to you: it does not go on about the target."""
+    return bool(re.match(r"(?:you|each|target|it|~|this|scry|draw|create|put|creatures|sacrifice|tap|untap)\b", text, re.I))
+
+
+def _torn(line: str, got: tuple | None) -> bool:
+    """A triggered or activated ability whose later sentence was read as a spell of its own: "When ~ enters, <A>. You gain
+    1 life." is one ability (603.1, 602.1)."""
+    return got is not None and got[1] is not None and bool(got[0]) \
+        and bool(re.match(r"(?:[^—:\"{]{1,40} — )?(?:(?:When|Whenever|At)\b|[^\"]+: )", line))
+
+
+def torn(text: str, dsl: str, inner) -> bool:
+    """Some line of the text was torn into an ability and a spell."""
+    if not dsl_at_least(dsl, SINCE):
+        return False
+    reader = _Reader(dsl, inner)
+    return any(_torn(x, reader._whole(x)) for x in text.split("\n") if ". " in x)
+
+
+def read(text: str, dsl: str, inner) -> tuple[list[dict], dict | None] | None:
+    """The whole text of a card the other readers left unread -> (abilities, spell), or None. `inner(text, dsl)` is their
+    reading of a text."""
+    if not dsl_at_least(dsl, SINCE) or "•" in text:
+        return None
+    reader = _Reader(dsl, inner)
+    lines = [x.strip() for x in text.split("\n") if x.strip()]
+    alone = [None if _torn(x, got) else got for x in lines for got in [reader._whole(x)]]
+    spells = [i for i, got in enumerate(alone) if got is not None and got[1] is not None]
+    joined: dict[int, dict] = {}
+    unread = []
+    for i, got in enumerate(alone):
+        if got is None:
+            ability = reader.line(lines[i])
+            if ability is not None:
+                joined[i] = ability
+            elif re.match(r"(?:When|Whenever|At)\b", lines[i]) or ":" in lines[i] or " — " in lines[i]:
+                return None
+            else:
+                unread.append(i)
+    spell, taken = None, set()
+    if unread or len(spells) > 1:
+        taken = set(unread) | set(spells)
+        spell = reader.spell(" ".join(lines[i] for i in sorted(taken)))
+        if spell is None:
+            return None
+    if not joined and spell is None:
+        return None
+    rest = [i for i in range(len(lines)) if i not in joined and i not in taken]
+    other = reader._whole("\n".join(lines[i] for i in rest)) if rest else ([], None)
+    if other is None or (spell is not None and other[1] is not None):
+        return None
+    abilities = list(other[0])
+    # Printed order: before a joined line stand the abilities of the lines before it.
+    counts = [len(alone[i][0]) if i in rest else 0 for i in range(len(lines))]
+    if sum(counts) != len(abilities):
+        return None
+    for n, i in enumerate(sorted(joined)):
+        abilities.insert(sum(counts[:i]) + n, joined[i])
+    return abilities, spell if spell is not None else other[1]

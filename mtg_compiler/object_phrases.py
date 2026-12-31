@@ -1,0 +1,189 @@
+"""A phrase that names objects or players ("target nonblack creature you control", "each opponent") -> selector.
+
+Used by `joined_parts.py`. Every word must be read: one word nobody knows makes the whole phrase None (C4). What the
+engine allows in a place is `ManifestOracle`'s question, not this module's."""
+
+from __future__ import annotations
+
+import re
+
+from . import plurals
+
+COLORS = {"white": "W", "blue": "U", "black": "B", "red": "R", "green": "G"}
+TYPES = {"creature": "Creature", "artifact": "Artifact", "enchantment": "Enchantment", "land": "Land",
+         "planeswalker": "Planeswalker"}
+STATES = ("tapped", "untapped", "attacking", "blocking")
+FILTER_KEYWORDS = {k: k.replace(" ", "_") for k in (
+    "flying", "first strike", "double strike", "trample", "haste", "vigilance", "lifelink", "deathtouch",
+    "indestructible", "hexproof", "menace", "reach", "shroud", "defender", "flash")}
+YOU = {"controller": "you", "of": "player"}
+_PLAYERS = {
+    "you": YOU,
+    "target player": {"mode": "target", "of": "player"},
+    "target opponent": {"controller": "opponent", "mode": "target", "of": "player"},
+    "each player": {"mode": "each", "of": "player"},
+    "each opponent": {"controller": "opponent", "mode": "each", "of": "player"},
+}
+_STAT = re.compile(r" with (power|toughness|mana value) (\d+) or (less|greater)$")
+_WITH = re.compile(r" (with|without) ([a-z ]+)$")
+_OWNER = ((" you control", "you"), (" an opponent controls", "opponent"), (" you don't control", "opponent"),
+          (" your opponents control", "opponent"))
+
+
+def player(text: str) -> dict | None:
+    """"you", "target opponent", "each player" ... -> selector. "Your opponents" are every opponent (102.3)."""
+    found = _PLAYERS.get(text.strip().lower())
+    return dict(found) if found else None
+
+
+def damage_recipient(text: str, man: dict) -> dict | None:
+    """Who is dealt damage: any target (115.4), a player, "player or planeswalker" (another word than any target), objects."""
+    low = text.strip().lower()
+    if low == "any target":
+        return {"mode": "target", "of": "any"}
+    m = re.fullmatch(r"target (player|opponent) or planeswalker", low)
+    if m:
+        both = man["v06"].get("playerOrPlaneswalker", {}).get("selector")
+        if not both:
+            return None
+        out = {"mode": "target", "of": both["of"], "anyOf": [dict(x) for x in both["anyOf"]]}
+        if m[1] == "opponent":
+            for x in out["anyOf"]:
+                if x.get("of") == "player":
+                    x["controller"] = "opponent"
+        return out
+    return player(low) or objects(text, man)
+
+
+def _singular(word: str, subtypes: dict[str, str]) -> str:
+    low = word.lower()
+    if low.endswith("s") and low[:-1] in (*TYPES, "permanent", "token", "card"):
+        return low[:-1]
+    return plurals.singular_of(word, subtypes) or word
+
+
+def objects(text: str, man: dict) -> dict | None:
+    """"target creature with power 2 or less", "another target Elf you control", "each other creature", "creatures your
+    opponents control" -> a selector with mode "target" or "each"; None for a phrase with any word not read."""
+    t = " ".join(text.split())
+    sel: dict = {"of": "permanent"}
+    m = re.match(r"(another )?target (?=\S)", t, re.I)
+    group = None
+    if m:
+        sel["mode"] = "target"
+        if m[1]:
+            sel["other"] = True
+        t = t[m.end():]
+    else:
+        m = re.match(r"(each|all) (other )?", t, re.I) or re.match(r"()(other )?", t, re.I)
+        group = (m[1] or "bare").lower()
+        sel["mode"] = "each"
+        if m[2]:
+            sel["other"] = True
+        t = t[m.end():]
+    return describe(t, sel, man, group)
+
+
+def describe(t: str, sel: dict, man: dict, group: str | None = None) -> dict | None:
+    """The words after the determiner, read into `sel`. `group`: None (one object), "each" (singular) or "all"/"bare"
+    (plural)."""
+    plural = group in ("all", "bare")
+    for tail, who in _OWNER:
+        if t.endswith(tail):
+            sel["controller"], t = who, t[: -len(tail)]
+            break
+    m = _STAT.search(t)
+    if m:
+        sel["stats"] = [{"stat": "manaValue" if m[1] == "mana value" else m[1],
+                         "op": "<=" if m[3] == "less" else ">=", "value": int(m[2])}]
+        t = t[: m.start()]
+    m = _WITH.search(t)
+    if m:
+        if m[2] not in FILTER_KEYWORDS:
+            return None
+        sel["anyKeywords" if m[1] == "with" else "notKeywords"] = [FILTER_KEYWORDS[m[2]]]
+        t = t[: m.start()]
+    both = re.fullmatch(r"attacking or blocking (creatures?)", t)
+    if both and (both[1] == "creatures") == plural:
+        return {**sel, "types": ["Creature"], "anyOf": [{"state": ["attacking"]}, {"state": ["blocking"]}]}
+    if re.search(r"\b(?:with|that|which|named|of|if)\b", t):
+        return None
+    subtypes = plurals.build_table(man["v06"]["subtypes"])
+    known = {s.lower(): s for s in man["v06"]["subtypes"]}
+    # A list "A, B, or C <head>": the joiner is "or" for one object or a group, "and" only for a group ("each A and B").
+    items = [x for x in re.split(r", (?:or|and) |, | or | and ", t) if x]
+    if not items or (re.search(r"\band\b", t) and group is None):
+        return None
+    read = []
+    for item in items:
+        got: dict = {}
+        words = item.split()
+        if not words or (plural and _singular(words[-1], subtypes) == words[-1] and len(items) == 1):
+            return None                                           # "all creature": not the plural the phrase needs
+        if group in (None, "each") and words[-1].lower() not in (*TYPES, "permanent", "card", "token") \
+                and words[-1].lower() not in known and not (item is not items[-1] and words[-1].lower()[3:] in TYPES):
+            return None
+        for i, word in enumerate(words):
+            low = _singular(word, subtypes) if plural and i == len(words) - 1 else word
+            low = low.lower()
+            if low in TYPES:
+                got.setdefault("types", []).append(TYPES[low])
+            elif low in ("permanent", "card"):
+                got["head"] = low
+            elif low == "token":
+                got["token"] = True
+            elif low == "nontoken":
+                got["token"] = False
+            elif low.startswith("non") and low[3:] in TYPES:
+                got.setdefault("notTypes", []).append(TYPES[low[3:]])
+            elif low in COLORS:
+                got.setdefault("colors", []).append(COLORS[low])
+            elif low in STATES:
+                got.setdefault("state", []).append(low)
+            elif low in ("legendary", "basic"):
+                got.setdefault("supertypes", []).append(low.title())
+            elif low in known and word[:1].isupper():
+                got.setdefault("subtypes", []).append(known[low])
+            else:
+                return None
+        read.append(got)
+    return _merge(sel, read)
+
+
+def _merge(sel: dict, read: list[dict]) -> dict | None:
+    heads = {r.pop("head", None) for r in read}
+    if len(read) == 1:
+        got = read[0]
+        if len(got.get("colors", [])) > 1 or len(got.get("subtypes", [])) > 1:
+            return None
+        # "noncreature, nonland card" reaches here as one item only when written without a comma
+        return {**sel, **got}
+    if all(set(r) == {"notTypes"} or not r for r in read) and heads - {None}:
+        return {**sel, "notTypes": [x for r in read for x in r.get("notTypes", [])]}       # "noncreature, nonland card"
+    *front, last = read
+    if all(set(r) == {"types"} and len(r["types"]) == 1 for r in read):
+        return {**sel, "anyTypes": [r["types"][0] for r in read]}
+    if all(set(r) == {"subtypes"} and len(r["subtypes"]) == 1 for r in front) and len(last.get("subtypes", [])) == 1 \
+            and set(last) <= {"subtypes", "types"}:
+        # "Elf or Soldier creature": the head noun belongs to every item
+        out = {**sel, "anySubtypes": [r["subtypes"][0] for r in read]}
+        if "types" in last:
+            out["types"] = last["types"]
+        return out
+    if all(set(r) in ({"types"}, {"subtypes"}) and len(next(iter(r.values()))) == 1 for r in read) \
+            and not (set(last) == {"types"} and any("subtypes" in r for r in front)):
+        return {**sel, "anyOf": read}                                                       # "creature or Vehicle"
+    return None
+
+
+def graveyard_card(text: str, man: dict) -> dict | None:
+    """"target artifact or creature card" (from your graveyard) -> selector."""
+    m = re.fullmatch(r"[Tt]arget (.*\bcard|card)", text.strip())
+    if not m or re.search(r"\b(?:permanent|token|tapped|untapped|attacking|blocking|control)\b", m[1]):
+        return None
+    sel = {"of": "card", "mode": "target", "zone": "graveyard", "controller": "you"}
+    words = m[1][:-4].strip()
+    if not words:
+        return sel
+    # The head noun "card" is taken off a list of types or subtypes, and kept for a list of "non..." words.
+    return describe(words + (" card" if words.startswith("non") else ""), sel, man)

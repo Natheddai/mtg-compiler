@@ -127,8 +127,6 @@ def probe(text: str, type_line: str = "Creature — Human", **extra) -> tuple[di
      "Creature — Human"),
     ("This spell costs {X} less to cast, where X is the total mana value of nonhistoric permanents you control.\n"
      "Flying", "Creature — Human"),
-    ("Proliferate.", "Sorcery"),
-    ("When this creature enters, proliferate.", "Creature — Human"),
     ("Destroy all creatures. You gain 1 life for each creature destroyed this way.", "Sorcery"),
     ("When this creature enters, destroy all artifacts. You draw a card for each permanent destroyed this way.",
      "Creature — Human"),
@@ -140,6 +138,13 @@ def probe(text: str, type_line: str = "Creature — Human", **extra) -> tuple[di
 def test_refused(text, type_line):
     card, residue = probe(text, type_line)
     assert card is None and residue
+
+
+@pytest.mark.parametrize("text, type_line", [
+    ("Proliferate.", "Sorcery"), ("When this creature enters, proliferate.", "Creature — Human")])
+def test_proliferate_is_read_in_a_new_place_but_the_manifest_refuses_it(text, type_line):
+    card, residue = probe(text, type_line)
+    assert residue == [] and not ManifestOracle(MAN).check(card, DSL).supported
 
 
 # -- cards that counted as working and were wrong ------------------------------------------------------------------------

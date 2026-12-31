@@ -69,7 +69,6 @@ def test_the_spell_copies_the_card_it_exiles(of, selector):
 @pytest.mark.parametrize("text", [
     "This creature enters prepared.",
     "At the beginning of your upkeep, this creature becomes unprepared.",
-    "At the beginning of your upkeep, if you control a Dwarf, this creature becomes prepared.",
 ])
 def test_other_ways_of_being_prepared_stay_unread(text):
     a, _, residue, missing = parsed(text)

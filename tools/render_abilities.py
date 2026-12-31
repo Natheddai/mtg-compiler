@@ -66,6 +66,7 @@ def effects(es, ctx):
             ctx["dmg2"] = bool(texts) and lastnode == "damage"; ctx["aftergrant"] = prev[-1] if lastnode == "grantAbility" and prev else None
             t = effect(e, ctx)
         lastnode = e["node"]; tg = e.get("target")
+        if e == {"node": "sacrifice", "target": {"self": True}}: ctx["sacself"] = True   # "sacrifice ~ and it deals ..."
         # same object as an earlier unit: printed as a pronoun
         if isinstance(tg, dict) and tg in prev and tg.get("mode") in ("target", "each", None) and not tg.get("self") and tg.get("of") != "player":
             t = alt(t, effect_with(u, {"of": "permanent", "ref": "chosenTarget"}, ctx))
@@ -307,7 +308,7 @@ def ability(a, ctx0):
         need(a, "kind costs effects modes limit zone timing activateIf costModifier", k)
 
         ctx["zone"] = a.get("zone")
-        ctx["sacself"] = any(c["cost"] in ("sacrifice", "discard") and (c.get("selector") or {}).get("self") for c in a["costs"])
+        ctx["sacself"] = any(c["cost"] == "removeCounters" or c["cost"] in ("sacrifice", "discard") and (c.get("selector") or {}).get("self") for c in a["costs"])
         cs = ", ".join(cost(c, ctx) for c in a["costs"])
         e = bullets(a["modes"], ctx, lambda x, c: effects(x["effects"], dict(c))) if "modes" in a else effects(a["effects"], ctx)
         r = f"{cs}: {e}"
