@@ -1,9 +1,9 @@
 {
   "byStatus": {
-    "checker-fail": 8,
+    "checker-fail": 7,
     "checker-unsupported": 0,
     "compiler-unsupported": 220,
-    "fully-supported": 4527,
+    "fully-supported": 4528,
     "residue": 27747
   },
   "checkerRejections": [
@@ -33,23 +33,19 @@
     },
     {
       "cards": 1,
-      "reason": "creature has a blocks trigger but cannot block"
-    },
-    {
-      "cards": 1,
       "reason": "watcher trigger (EntersBattlefield) never placed on the stack (probe grizzly)"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "64ab6b597bb8e370d8a53bb9ae6e8a363c7ddd27779cc39d387ac8c09187f8a1"
+      "sha256": "fb0bdb4ddd45f377ba0ba444e7057c30029764987056beb76360942df0dd1125"
     },
     "dsl": "0.49",
-    "engineVersion": "0.3.82",
+    "engineVersion": "0.3.86",
     "manifest": {
-      "file": "capabilities-0.3.82.json",
-      "sha256": "f9f536bb7586236fe736aed35edb8aa7c9fce28683ec2306d6d7cba85fe70cb8"
+      "file": "capabilities-0.3.86.json",
+      "sha256": "fb18114bd41b427f995bd19e131387ee251788c6c5a699fb64923e58266bfe3c"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
@@ -62,7 +58,7 @@
   },
   "line": {
     "all": [
-      4527,
+      4528,
       32502
     ],
     "own": [

@@ -2208,7 +2208,7 @@ Battle of Frost and Fire	residue	0	i — this saga deals N damage to each non-gi
 Battle of Hoover Dam	residue	0	as ~ enters, choose ncr or legion.;ncr — at the beginning of your end step, return target creature card with mana value N or less from your graveyard to the battlefield with a finality counter on it.		
 Battle of Wits	residue	0	at the beginning of your upkeep, if you have N or more cards in your library, you win the game.		
 Battle of Wolf 359	residue	0	all nonartifact creatures get -x/-x until end of turn, where x is the number of artifact creatures you control.		
-Battle-Mad Ronin	checker-fail	0	no residue: checker fail	creature has a blocks trigger but cannot block	
+Battle-Mad Ronin	fully-supported	1			
 Battle-Rage Blessing	fully-supported	1			
 Battle-Rattle Shaman	residue	0	at the beginning of combat on your turn, you may have target creature get +N/+N until end of turn.		
 Battle-Scarred Goblin	residue	0	whenever ~ becomes blocked, it deals N damage to each creature blocking it.		
