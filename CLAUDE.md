@@ -33,13 +33,15 @@ python -m pytest | tail -n 1       # offline; addopts has -q already
 python tools/deck_report.py        # decks -> output/v06/deck-report.*
 python tools/blocker_triage.py
 python tools/corpus_line.py        # all cards -> output/v06/corpus-line.* and card-status.tsv; 20+ min
+python tools/compare_cards.py <saved run or checkout>   # compiler result of all cards, before and after, under a minute; --save FILE first
 python tools/play_cards.py         # plays every scripted card on the pinned engine
 ```
 Run tests for what you changed, then run the code before claiming a fix works. Never print full logs.
 
 ## Working
+- Code: find the module in `docs/CODE_MAP.md` and open that one.
 - The engine pin is `ENGINE_VERSION` in `mtg_compiler/version.py`; it names `capabilities-<engine>.json`, whose `dsl` is the stamp. A re-pin vendors only what code or tests read, unchanged, regenerates `output/v06/`, and reports the coverage change per status and every card that changed status, with why.
-- Long-tail order (no ruling naming cards): precon cards first (`data/decks-precon/`), taking the blocker phrases that finish the most of them; then the phrases that finish the most other cards; always ranked from the newest `card-status.tsv`, never an estimate. Only shapes the manifest has; the rest go in the report as engine asks with card counts.
+- Long-tail order: the mechanic bucket that finishes the most cards first, whatever deck they are in (user, 2026-12-31). Rank from the newest `card-status.tsv`; the ruling names the bucket. Only shapes the manifest has; the rest go in the report as engine asks with card counts.
 - Commit messages: `compiler <version>: <change>`. The last commit adds `reports/<date>-<head>.md` (result, ruling link at its commit, deviations, findings, skips) and replaces `HANDOFF.md`. Then tell the user: `PR <link>, CI green at <SHA>, report in reports/`. Ask the user only Magic or direction questions.
 - `HANDOFF.md` keeps its headings' byte budgets (CI `tools/state-budget/`); overflow moves whole to `docs/archive/handoff-archive.md`, never deleted.
 

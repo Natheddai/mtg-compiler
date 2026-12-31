@@ -10,8 +10,8 @@ manifest, and never emits partial abilities. Pipeline and rationale:
 ## Layout
 
 ```
-mtg_compiler/   normalize, keywords, patterns, pipeline (card builder), validate,
-                oracle_v06 (the engine's manifest oracle), engine_checkcard (runs the
+mtg_compiler/   normalize, keywords, patterns and pattern_*.py, pipeline (card builder), validate,
+                oracle_v06 and oracle_*.py (the engine's manifest oracle), engine_checkcard (runs the
                 engine's checker), roundtrip_v06 + intake_* (external translations),
                 cli, corpus, decks, plurals, oracle_fields, version;
                 draft_patterns.py is parked (C7)

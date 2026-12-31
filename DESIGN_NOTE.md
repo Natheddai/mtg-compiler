@@ -7,7 +7,7 @@ report, the corpus line and the blocker triage all go through it.
    reminder text (keyword identity retained), split faces.
 2. **Keyword extraction** (`keywords.py`) — keywords, including parameterised
    `ward {2}`, to DSL keyword entries and ward abilities.
-3. **Pattern parser** (`patterns.py`) — sentence-level, data-driven patterns,
+3. **Pattern parser** (`patterns.py`, with its parts in `pattern_*.py`) — sentence-level, data-driven patterns,
    version-gated by DSL minor. An unmatched sentence is residue; a recognised
    construct with no shape is a "missing" record with the oracle phrase and a
    proposed node shape. Either one means no card (C4).
@@ -17,7 +17,7 @@ report, the corpus line and the blocker triage all go through it.
    spell, or if its land mana cannot be expressed.
 5. **Card builder** (`pipeline.build_card_dsl`) — the DSL card object; bare
    target words are then expanded from the manifest's shorthand table.
-6. **Manifest check** (`oracle_v06.py`) — schema first, then the engine's
+6. **Manifest check** (`oracle_v06.py`, with its parts in `oracle_*.py`) — schema first, then the engine's
    manifest oracle, judged at the file's stamp. Support is read from the manifest
    only (C3).
 7. **Engine checker** (`engine_checkcard.py`) — only for a card the compiler

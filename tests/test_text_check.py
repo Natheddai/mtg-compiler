@@ -61,7 +61,7 @@ def test_the_reviewed_list_reads():
     assert text_check.read_reviewed()
 
 
-@pytest.mark.parametrize("name", ["render_check.py", "text_check.py"])
+@pytest.mark.parametrize("name", sorted(p.name for p in (ROOT / "tools").glob("render_*.py")) + ["text_check.py"])
 def test_it_imports_nothing_from_the_compiler(name):
     tree = ast.parse((ROOT / "tools" / name).read_text(encoding="utf-8"))
     names = [a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names] + \
