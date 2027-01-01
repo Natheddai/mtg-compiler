@@ -190,6 +190,8 @@ def _merge(sel: dict, read: list[dict]) -> dict | None:
     *front, last = read
     if all(set(r) == {"types"} and len(r["types"]) == 1 for r in read):
         return {**sel, "anyTypes": [r["types"][0] for r in read]}
+    if all(set(r) == {"types", "notTypes"} and len(r["types"]) == 1 for r in read):
+        return {**sel, "anyOf": read}                                       # "noncreature artifact or noncreature enchantment"
     if all(set(r) == {"subtypes"} and len(r["subtypes"]) == 1 for r in front) and len(last.get("subtypes", [])) == 1 \
             and set(last) <= {"subtypes", "types"}:
         # "Elf or Soldier creature": the head noun belongs to every item

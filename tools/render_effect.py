@@ -56,6 +56,14 @@ def pump_group(es, ctx):
     def fill(d1, d2): return d1 + subj.replace("\x01", join(0)).replace("\x02", join(1)) + d2
     return alt(fill("", " " + d + wherex), fill(d + ", ", wherex))
 
+# 111.10b and 111.10f: what a Food and a Clue token are, written from the rules.
+def _predefined(name, costs, effect):
+    you = {"controller": "you", "of": "player"}
+    return {"types": ["Artifact"], "subtypes": [name], "abilities": [{"kind": "activated", "costs": [
+        {"cost": "mana", "amount": "{2}"}, *costs, {"cost": "sacrifice", "selector": {"self": True}}], "effects": [{**effect, "target": you}]}]}
+PREDEFINED = {"Food": _predefined("Food", [{"cost": "tap"}], {"node": "gainLife", "amount": 3}),
+              "Clue": _predefined("Clue", [], {"node": "draw", "count": 1})}
+
 def tokens(e, ctx):
     need(e, "node name power toughness types subtypes colors keywords target count predefined abilities optional entersTapped attacking supertypes", "token")
     n = e.get("count", 1)
@@ -77,6 +85,9 @@ def tokens(e, ctx):
         post = (" with " + perm(kw + ab, "and")) if kw or ab else ""
         if nm != std: post = " named " + E(nm.lower()) + post
     tap = "tapped " if e.get("entersTapped") else ""
+    told = PREDEFINED.get(e.get("name"))                  # printed as its name alone ("create a Food token")
+    if told and told == {k: v for k, v in e.items() if k not in ("node", "target", "count", "name", "optional", "entersTapped")}:
+        pre, post = (lambda pl: e["name"].lower() + (" tokens" if pl else " token")), ""
     if isinstance(n, int):
         t = f"(?:a|an) {tap}{pre(False)}{post}" if n == 1 else f"{num(n)} {tap}{pre(True)}{post}"
         ts = [t]
@@ -84,7 +95,9 @@ def tokens(e, ctx):
         x = amount_x(n, ctx); ts = [f"x {tap}{pre(True)}{post}, where x is {x}", f"a number of {tap}{pre(True)}{post} equal to {x}"]
         if n["kind"] == "count": ts.append((f"(?:a|an) {tap}{pre(False)}" if n.get("times", 1) == 1 else f"{num(n['times'])} {tap}{pre(True)}") + post + f" for each {count_of(n, ctx, singular=True)}")
         if n["kind"] == "eventAmount": ts.append(f"that many {tap}{pre(True)}{post}")
-    return player_verb(e["target"], ctx, "creates") + " " + alt(*ts)
+    made = player_verb(e["target"], ctx, "creates") + " " + alt(*ts)
+    return alt(made, "investigate") if told and not post and e["name"] == "Clue" and n == 1 and not tap \
+        and e["target"] == {"controller": "you", "of": "player"} else made       # 701.16a
 
 def search(e, ctx):
     need(e, "node filter shuffle destination count upTo reveal optional destinations anyNumber library", "search")

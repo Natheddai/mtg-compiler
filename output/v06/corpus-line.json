@@ -1,12 +1,16 @@
 {
   "byStatus": {
-    "checker-fail": 25,
+    "checker-fail": 37,
     "checker-unsupported": 0,
-    "compiler-unsupported": 891,
-    "fully-supported": 6212,
-    "residue": 25374
+    "compiler-unsupported": 968,
+    "fully-supported": 6400,
+    "residue": 25097
   },
   "checkerRejections": [
+    {
+      "cards": 12,
+      "reason": "Sequence contains no elements"
+    },
     {
       "cards": 2,
       "reason": "live: entry #1 (modifyPT) does not apply to its affected helper"
@@ -126,7 +130,7 @@
   },
   "line": {
     "all": [
-      6212,
+      6400,
       32502
     ],
     "own": [
@@ -134,17 +138,17 @@
       280
     ],
     "precon": [
-      203,
+      206,
       652
     ]
   },
   "topResidue": [
     {
-      "cards": 358,
+      "cards": 354,
       "phrase": "activate only as a sorcery"
     },
     {
-      "cards": 245,
+      "cards": 234,
       "phrase": "choose one —"
     },
     {

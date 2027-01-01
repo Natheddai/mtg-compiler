@@ -311,3 +311,89 @@ FLIER = {"of": "permanent", "types": ["Creature"], "anyKeywords": ["flying"]}
 ])
 def test_a_with_after_a_list_belongs_to_the_creature_at_its_end(phrase, want):
     assert object_phrases.objects(phrase, MAN) == want
+
+
+# ------------------------------------------------ return, exile, Clue, Food, mana (ruling COMPILER-2027-01-01-return-exile-clue)
+PERMANENT = {"mode": "target", "of": "permanent"}
+
+
+@pytest.mark.parametrize("text, destination, target", [
+    ("Return target nonland permanent to its owner's hand.", "hand", {**PERMANENT, "notTypes": ["Land"]}),
+    ("Return target permanent you control to its owner's hand.", "hand", {**PERMANENT, "controller": "you"}),
+    ("Exile target permanent with mana value 4 or greater.", "exile",
+     {**PERMANENT, "stats": [{"stat": "manaValue", "op": ">=", "value": 4}]}),
+    ("Exile target tapped creature.", "exile", {**CREATURE, "state": ["tapped"]}),
+])
+def test_a_described_permanent_is_returned_or_exiled(text, destination, target):
+    (abilities, spell, _) = read(text)
+    assert abilities == [] and [(e["node"], e["destination"], e["target"]) for e in spell["effects"]] == [
+        ("moveZone", destination, target)] and "until" not in spell["effects"][0]
+
+
+def test_exiled_until_the_source_leaves():
+    got = ability("When this enchantment enters, exile target tapped creature an opponent controls until this enchantment leaves "
+                  "the battlefield.")["effects"]
+    assert got == [{"node": "moveZone", "destination": "exile", "until": "sourceLeaves",
+                    "target": {**CREATURE, "state": ["tapped"], "controller": "opponent"}}]
+
+
+def test_a_permanent_returns_itself():
+    for text in ("{2}{U}: Return this creature to its owner's hand.", "{2}{U}: Return ~ to its owner's hand."):
+        assert ability(text)["effects"] == [{"node": "moveZone", "destination": "hand", "target": {"self": True}}]
+
+
+@pytest.mark.parametrize("text", [
+    "Exile target card from a graveyard.", "Return up to two target creatures to their owners' hands.",
+    "{1}: Exile this creature.", "Exile target white or black creature.",
+    "Exile target nonland permanent and target creature.",
+])
+def test_what_stays_unread(text):
+    assert read(text) is None
+
+
+@pytest.mark.parametrize("words, name, count", [
+    ("investigate", "Clue", 1), ("create a Clue token", "Clue", 1), ("create two Clue tokens", "Clue", 2),
+    ("create a Food token", "Food", 1), ("create three Food tokens", "Food", 3)])
+def test_a_clue_and_a_food_are_written_out(words, name, count):
+    """111.10b (Food), 111.10f (Clue), 701.16a (investigate)."""
+    (made,) = ability(f"When this creature dies, {words}.")["effects"]
+    assert (made["node"], made["name"], made["types"], made["subtypes"], made.get("count", 1), made["target"]) == (
+        "createToken", name, ["Artifact"], [name], count, YOU)
+    (own,) = made["abilities"]
+    costs = {"Clue": ["mana", "sacrifice"], "Food": ["mana", "tap", "sacrifice"]}[name]
+    assert own["kind"] == "activated" and [c["cost"] for c in own["costs"]] == costs
+    assert own["costs"][0]["amount"] == "{2}" and own["costs"][-1]["selector"] == {"self": True}
+    assert own["effects"] == [{"Clue": {"node": "draw", "count": 1, "target": YOU},
+                               "Food": {"node": "gainLife", "amount": 3, "target": YOU}}[name]]
+
+
+@pytest.mark.parametrize("words", ["investigate twice", "create a tapped Clue token", "create X Food tokens", "create two Food token",
+                                   "create a Blood token", "create a Map token"])
+def test_another_token_or_number_is_not_guessed(words):
+    assert read(f"When this creature dies, {words}.") is None
+
+
+def test_mana_behind_any_cost():
+    got = ability("{B}, {T}, Discard a card: Add {B}{B}{B}.")
+    assert [c["cost"] for c in got["costs"]] == ["mana", "tap", "discard"]
+    assert got["effects"] == [{"node": "addMana", "color": "B", "amount": 3, "target": YOU}]
+    assert ability("{1}, {T}, Discard a card: Add {R}{R}{G}.")["effects"] == [
+        {"node": "addMana", "color": "R", "amount": 2, "target": YOU}, {"node": "addMana", "color": "G", "target": YOU}]
+    assert read("{1}, {T}, Discard a card: Add {W}{U}{B}.") is None                        # three colours
+    assert read("When this creature dies, add {R}{R}{R}.") is None                         # not behind a cost
+
+
+def test_the_enchanted_creature_gets_a_bonus_this_turn():
+    got = ability("{1}{B}: Enchanted creature gets +2/+1 until end of turn.")["effects"]
+    assert got == [{"node": "pump", "power": 2, "toughness": 1, "target": {"of": "permanent", "relation": "host"}, **EOT}]
+
+
+def test_this_creature_opens_a_sentence():
+    assert ability("{5}{U}: This creature can't be blocked this turn.")["effects"] == [
+        {"node": "grantKeyword", "keyword": "cant_be_blocked", "target": {"self": True}, **EOT}]
+
+
+def test_noncreature_artifact_or_noncreature_enchantment():
+    assert object_phrases.objects("target noncreature artifact or noncreature enchantment", MAN) == {**PERMANENT, "anyOf": [
+        {"types": ["Artifact"], "notTypes": ["Creature"]}, {"types": ["Enchantment"], "notTypes": ["Creature"]}]}
+    assert object_phrases.objects("target white or black creature", MAN) is None

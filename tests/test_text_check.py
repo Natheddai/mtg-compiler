@@ -103,3 +103,25 @@ def test_it_imports_nothing_from_the_compiler(name):
     names = [a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names] + \
         [n.module or "" for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)]
     assert not [n for n in names if n.split(".")[0] in ("mtg_compiler", "deck_report", "corpus_line")]
+
+
+FOOD = {"node": "createToken", "name": "Food", "types": ["Artifact"], "subtypes": ["Food"], "target": {"controller": "you", "of": "player"},
+        "abilities": [{"kind": "activated", "costs": [{"cost": "mana", "amount": "{2}"}, {"cost": "tap"},
+                                                      {"cost": "sacrifice", "selector": {"self": True}}],
+                       "effects": [{"node": "gainLife", "amount": 3, "target": {"controller": "you", "of": "player"}}]}]}
+CLUE = {**FOOD, "name": "Clue", "subtypes": ["Clue"], "abilities": [{
+    "kind": "activated", "costs": [FOOD["abilities"][0]["costs"][0], FOOD["abilities"][0]["costs"][2]],
+    "effects": [{"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}]}]}
+FOUR = copy.deepcopy(FOOD)
+FOUR["abilities"][0]["effects"][0]["amount"] = 4
+
+
+@pytest.mark.parametrize("words, effect, want", [
+    ("create a Food token", FOOD, "match"), ("create two Food tokens", {**FOOD, "count": 2}, "match"),
+    ("investigate", CLUE, "match"), ("create a Clue token", CLUE, "match"),
+    ("create a Food token", CLUE, "flag"), ("investigate", FOOD, "flag"), ("investigate", {**CLUE, "count": 2}, "flag"),
+    ("create a Food token", FOUR, "flag"),                                              # not the Food of 111.10b
+])
+def test_a_food_or_clue_token_is_the_one_of_the_rules(words, effect, want):
+    card = {**CARD, "abilities": [{**CARD["abilities"][0], "effects": [effect]}]}
+    assert result(card, {**SCRY, "oracle_text": f"Flying\nWhen this creature enters, {words}."}) == want

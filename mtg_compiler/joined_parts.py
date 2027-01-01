@@ -39,6 +39,17 @@ _KWS = rf"(?:{_KW})(?:(?:, and |, | and )(?:{_KW}))*"
 _NUM = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
         "nine": 9, "ten": 10}
 _EOT = {"duration": "untilEndOfTurn"}
+# 111.10: a predefined token is the artifact the rules describe; the engine has a name for Treasure alone, so the ability
+# is written out. 701.16a: to investigate is to create a Clue token.
+_YOU = {"controller": "you", "of": "player"}
+_PAY_2, _THIS_TOKEN = {"cost": "mana", "amount": "{2}"}, {"cost": "sacrifice", "selector": {"self": True}}
+_TOKEN_ABILITIES = {
+    "Clue": {"kind": "activated", "costs": [_PAY_2, _THIS_TOKEN], "effects": [{"node": "draw", "count": 1, "target": _YOU}]},
+    "Food": {"kind": "activated", "costs": [_PAY_2, {"cost": "tap"}, _THIS_TOKEN],
+             "effects": [{"node": "gainLife", "amount": 3, "target": _YOU}]}}
+_HOST = {"of": "permanent", "relation": "host"}
+_MOVED = re.compile(rf"return (?P<hand>.+) to its owner's hand|exile (?P<exile>.+?)(?P<until> until {_SELF.pattern} leaves the battlefield)?",
+                    re.I)
 _CANT = {"block": "cant_block", "be blocked": "cant_be_blocked", "attack": "cant_attack"}
 
 
@@ -153,8 +164,9 @@ class _Reader:
     # ---------------------------------------------------------------- effects
     def _subject(self, text: str, ctx: dict, prev: list[dict]) -> dict | None:
         """The object an effect acts on: the source, the trigger's object, the one target before, or a phrase."""
-        low = text.strip().lower()
-        if _SELF.fullmatch(text.strip()):
+        text = text.strip()
+        low = text.lower()
+        if _SELF.fullmatch(text[:1].lower() + text[1:]):                                     # "This creature" opens a sentence
             return None if ctx["place"] == "spell" else {"self": True}
         if low in ("it", "that creature", "that permanent"):
             before = _target_of(prev)
@@ -210,6 +222,10 @@ class _Reader:
 
     def _own(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
         """The effect families this module joins with any described object or player."""
+        m = re.fullmatch(r"enchanted creature gets (?P<p>[+-]\d+)/(?P<t>[+-]\d+) until end of turn", text, re.I)
+        if m:
+            return [{"node": "pump", "power": int(m["p"]), "toughness": int(m["t"]), "target": dict(_HOST), **_EOT}] \
+                if ctx["place"] == "activated" else None
         m = re.fullmatch(rf"(?P<np>.+?) gets? (?P<p>[+-]\d+)/(?P<t>[+-]\d+)(?: and gains? (?P<k>{_KWS}))? until end of turn", text)
         if m:
             target = self._subject(m["np"], ctx, prev)
@@ -268,6 +284,16 @@ class _Reader:
             if node == "destroy" and target.get("mode") == "each":
                 node = "destroyAll"
             return [{"node": node, "target": target}]
+        m = _MOVED.fullmatch(text)
+        if m and not re.search(r"\b(?:graveyard|cards?)\b", text, re.I):
+            target = self._subject(m["hand"] or m["exile"], ctx, prev)
+            if target and (target.get("mode") == "target" or m["hand"] and target == {"self": True}):
+                return [{"node": "moveZone", "destination": "hand" if m["hand"] else "exile", "target": target,
+                         **({"until": "sourceLeaves"} if m["until"] else {})}]
+            return None
+        made = self._token(text) or self._mana(text, ctx)
+        if made:
+            return made
         m = re.fullmatch(r"return (?P<np>target .+) from your graveyard to (?P<to>your hand|the battlefield)", text, re.I)
         if m and not _target_of(prev):
             target = object_phrases.graveyard_card(m["np"], self.man)
@@ -281,6 +307,25 @@ class _Reader:
                 and not _target_of(prev) and (text[-3:] != " it" or ctx["it"] == {"self": True}):
             return [{"node": "sacrifice", "target": {"self": True}}]
         return None
+
+    def _token(self, text: str) -> list[dict] | None:
+        """"Investigate", "create two Food tokens" -> the token with its ability written out."""
+        m = re.fullmatch(r"investigate|create (?:an? (?P<one>Clue|Food) token|(?P<n>two|three) (?P<more>Clue|Food) tokens)", text, re.I)
+        if m is None:
+            return None
+        name = (m["one"] or m["more"] or "Clue").title()
+        return [{"node": "createToken", "name": name, "types": ["Artifact"], "subtypes": [name], "target": dict(_YOU),
+                 **({"count": _number(m["n"])} if m["n"] else {}), "abilities": [copy.deepcopy(_TOKEN_ABILITIES[name])]}]
+
+    def _mana(self, text: str, ctx: dict) -> list[dict] | None:
+        """"Add {C}{C}{C}" behind a cost -> one `addMana` for each colour, two at most, in printed order."""
+        m = re.fullmatch(r"add ((?:\{[WUBRGC]\})+)", text, re.I)
+        symbols = re.findall(r"[WUBRGC]", m[1]) if m and ctx["place"] == "activated" else []
+        colours = list(dict.fromkeys(symbols))
+        if not 1 <= len(colours) <= 2:
+            return None
+        return [{"node": "addMana", "color": c, **({"amount": symbols.count(c)} if symbols.count(c) > 1 else {}),
+                 "target": dict(_YOU)} for c in colours]
 
     def _joined(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
         """"A, then B" and "A and B", each part read alone. "You may A and B" and "you may A, then B" are one choice over

@@ -123,3 +123,13 @@ def test_an_older_rule_that_takes_the_shape_still_takes_it(monkeypatch):
 def test_a_state_the_selector_knows_but_the_table_does_not_name_is_refused(kind, state, taken):
     """"Attached" is a word of the manifest's selector, and not one of `describedTargets.states`."""
     assert verdict(kind, {"node": "destroy", "target": {**NONBLACK, "state": [state]}}).supported is taken
+
+
+def test_one_return_in_a_modes_list_is_refused_and_no_crash():
+    """Alley Evasion: a mode's list with one zone change."""
+    yours, word = {**CREATURE, "controller": "you"}, "targetCreatureYouControl"
+    modes = {"least": 1, "most": 1, "list": [
+        {"targets": word, "effects": [{"node": "pump", "target": yours, "power": 1, "toughness": 2, "duration": "untilEndOfTurn"}]},
+        {"targets": word, "effects": [{"node": "moveZone", "target": yours, "destination": "hand"}]}]}
+    card = {"id": "t", "oracleId": "t", "name": "T", "manaCost": "{W}", "types": ["Instant"], "spell": {"modes": modes}}
+    assert ORACLE.check(card, "0.50").causes == ("Unimplemented",)
