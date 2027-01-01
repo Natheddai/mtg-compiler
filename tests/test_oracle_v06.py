@@ -676,6 +676,11 @@ _PREPARES = {"kind": "triggered", "trigger": {"on": "upkeep", "source": {"contro
 _HALF = {"name": "Half", "manaCost": "{1}", "types": ["Sorcery"], "spell": {"targets": "none", "effects": [DRAW]}}
 _PREPARED = {**creature(_PREPARES), "layout": "prepare", "prepare": _HALF}
 SUPPORTED += [_SAGA, _PREPARED]
+# Engine 0.3.91 (0.50): nor these two, a spell `cantCast` and grantKeywordsNotActivated (lifted at 0.50).
+SUPPORTED += [{"id": "w29", "oracleId": "o-w29", "name": "W29", "types": ["Instant"], "spell": {
+    "targets": "none", "effects": [{"node": "cantCast", "players": "opponents", "duration": "untilEndOfTurn"}]}}]
+_KEYS = creature(activated([{"cost": "tap"}], {"node": "grantKeyword", "keywords": ["flying", "haste"],
+                                               "duration": "untilEndOfTurn", "target": {"self": True}}))
 # The regenerated random corpus no longer draws leavesGraveyardHasNoTriggerObject.
 _LEFT = creature({"kind": "triggered", "trigger": {"on": "leavesGraveyard", "source": {"of": "card", "controller": "you"}},
                   "effects": [{"node": "moveZone", "destination": "exile", "target": {"ref": "triggerObject"}}]})
@@ -696,12 +701,13 @@ def test_engine_0382_witness(card, supported):
 
 
 def test_removing_any_permissive_entry_flips_a_supported_card():
-    unwitnessed = []
+    unwitnessed, before = [], [c for c in SUPPORTED if ORACLE.check(c, "0.49").supported]
     for label, remove in _entries(MANIFEST):
         m = copy.deepcopy(MANIFEST)
         remove(m)
         o = ManifestOracle(m)
-        if not any(o.check(c, LATEST).supported is False for c in SUPPORTED):
+        # At 0.49 too: since 0.50 `describedTargets` takes a card an older entry stops taking (D127).
+        if not any(o.check(c, v).supported is False for v, cards in ((LATEST, SUPPORTED), ("0.49", before)) for c in cards):
             unwitnessed.append(label)
     assert set(unwitnessed) == NOT_READ & {label for label, _ in _entries(MANIFEST)}
 
@@ -766,7 +772,7 @@ def test_removing_any_reachable_constraint_changes_a_verdict():
         + [(card, "0.6") for _, card, _ in README_RULES] + [(c, "0.9") for c in E1_WITNESSES] + [(c, "0.10") for c in E2_WITNESSES] \
         + [(c, v) for c, v, _ in LATE_WITNESSES] \
         + [(c, "0.46") for c in E9B_WITNESSES + [PW_WITH_SPELL]] \
-        + [(_LEFT, LATEST)]
+        + [(_LEFT, LATEST), (_KEYS, "0.49")]
     base = [ORACLE.check(c, v) for c, v in cards]
     dead, unwitnessed = [], []
     for i, c in enumerate(MANIFEST["v06"]["constraints"]):
@@ -975,7 +981,7 @@ def test_schema_first_needs_the_stamps_own_schema():
 
 
 def test_corpus_is_stamped_with_its_schema_version():
-    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.49"}
+    assert {r["file"]["schemaVersion"] for r in ROWS} == {"0.50"}
     assert META["schema"] == oracle_gen.SCHEMA.name
     assert META["schemaSha256"] == hashlib.sha256(oracle_gen.SCHEMA.read_bytes()).hexdigest()
 
@@ -1128,9 +1134,9 @@ def test_the_rows_of_a_retargeting_roll_are_checked():
 # Engine 0.3.80 (0.49): a whole static added after its family (`wholeStatics.laterSince`), and Chaos Dragon's roll.
 def test_a_later_whole_static_waits_for_its_own_version():
     must = {"kind": "static", "static": "attacksIfAble", "affected": {"self": True}, "duration": "whileSourceRemains"}
-    assert ORACLE.check(creature(must), "0.49").supported
+    assert ORACLE.check(creature(must), "0.50").supported
     assert not ORACLE.check(creature(must), "0.48").supported
-    assert not ORACLE.check(creature({**must, "affected": {"of": "permanent", "types": ["Creature"]}}), "0.49").supported
+    assert not ORACLE.check(creature({**must, "affected": {"of": "permanent", "types": ["Creature"]}}), "0.50").supported
 
 
 def test_the_roll_to_bar_attacks_shape_is_checked():
@@ -1142,7 +1148,7 @@ def test_the_roll_to_bar_attacks_shape_is_checked():
         return creature({"kind": "triggered",
                          "trigger": {"on": "beginningOfCombat", "source": {"controller": "you", "of": "any"}},
                          "effects": list(effects)})
-    assert ORACLE.check(dragon(roll, bar), "0.49").supported
+    assert ORACLE.check(dragon(roll, bar), "0.50").supported
     assert not ORACLE.check(dragon(roll, bar), "0.48").supported
     for bad in (dragon(bar), dragon(roll, {**bar, "duration": "untilEndOfTurn"}), dragon(bar, roll)):
-        assert not ORACLE.check(bad, "0.49").supported
+        assert not ORACLE.check(bad, "0.50").supported

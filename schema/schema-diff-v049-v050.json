@@ -1,0 +1,17 @@
+{
+  "oldVersion": "0.49",
+  "newVersion": "0.50",
+  "requiredBump": "minor",
+  "actualBump": "minor",
+  "additions": [
+    "enum #/$defs/selector/properties/notColors/items/enum: \u002BB",
+    "enum #/$defs/selector/properties/notColors/items/enum: \u002BG",
+    "enum #/$defs/selector/properties/notColors/items/enum: \u002BR",
+    "enum #/$defs/selector/properties/notColors/items/enum: \u002BU",
+    "enum #/$defs/selector/properties/notColors/items/enum: \u002BW",
+    "property #/$defs/selector: \u002BnotColors"
+  ],
+  "breaking": [],
+  "compatible": true,
+  "versionOk": true
+}

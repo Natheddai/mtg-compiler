@@ -22,6 +22,9 @@ class EffectRules:
         if count == 0:
             self._bad("Structure")
             return
+        if self._described(v, kind, owner):       # D127 (manifest describedTargets)
+            self._described_effect(v[0], kind, owner)
+            return
         if self._ability_shape(v, kind, owner):   # E10 (manifest abilityShapes): judged whole
             return
         tam = _prop(V, "triggerAddManaNot")
@@ -100,6 +103,9 @@ class EffectRules:
                 self._bad("Slot")
                 continue
             if self._put_back(e, node, kind):   # 0.3.56 (E8b)
+                continue
+            if self._described_only(e, kind, node):   # D127
+                self._bad("Unimplemented")
                 continue
             before = len(self.bad)
             self.last_word = None

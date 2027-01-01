@@ -16,7 +16,7 @@ import text_check  # noqa: E402
 from deck_report import judge_card  # noqa: E402
 from mtg_compiler.patterns import parse_text  # noqa: E402
 
-DSL = "0.49"
+DSL = "0.50"
 TAP = {"cost": "tap"}
 SELF = {"self": True}
 
@@ -98,7 +98,7 @@ def test_it_is_the_source_only_when_nothing_else_is_sacrificed():
     assert read("Sacrifice a creature: You gain life equal to its toughness.") is None
 
 
-@pytest.mark.parametrize("name", ["Phyrexian Altar", "Skirk Prospector", "Krark-Clan Engineers", "Carrion Feeder", "Arcane Spyglass"])
+@pytest.mark.parametrize("name", ["Phyrexian Altar", "Skirk Prospector", "Krark-Clan Engineers", "Arcane Spyglass"])
 def test_what_only_the_engine_lacks_is_read_and_unsupported(judged, name):
     rec = judged(name)
     assert rec["residue"] == [] and rec["compilerVerdict"] == "unsupported"

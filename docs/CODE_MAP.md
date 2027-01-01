@@ -83,6 +83,7 @@ One line per module: what it reads. Open the one you need; find a pattern row wi
 - oracle_targets: selectors, targets
 - oracle_effects: single effects
 - oracle_effect_lists: effect lists, dice
+- oracle_described: one effect on a described permanent
 - oracle_zone_returns: zone returns
 
 ## Data and translations

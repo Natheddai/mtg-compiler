@@ -57,6 +57,7 @@ from .oracle_abilities import AbilityRules
 from .oracle_amounts import AmountRules
 from .oracle_card import CardRules
 from .oracle_costs import CostRules
+from .oracle_described import DescribedRules
 from .oracle_effect_lists import EffectListRules
 from .oracle_effects import EffectRules
 from .oracle_json import OracleScopeError, Result, _MISSING, _canon, _get, _holds, _prop, _str, type_set_refusal
@@ -78,7 +79,7 @@ ORACLE_DSL = "0.6"
 class ManifestOracle(
         CardRules, AbilityRules, TriggerRules, ReplacementRules, StaticRules,
         AmountRules, CostRules, FieldRules, TargetRules, EffectListRules,
-        EffectRules, ZoneReturnRules):
+        EffectRules, DescribedRules, ZoneReturnRules):
     """``ManifestOracle(manifest).check(card)`` -> Result. Reads only ``manifest``."""
 
     def __init__(self, manifest: dict):

@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.90",
-  "dsl": "0.49",
+  "engine": "0.3.91",
+  "dsl": "0.50",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -50,7 +50,8 @@
     "0.46",
     "0.47",
     "0.48",
-    "0.49"
+    "0.49",
+    "0.50"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -2328,10 +2329,14 @@
           "valuesFrom": null,
           "positions": [
             "target",
-            "triggerSource"
+            "triggerSource",
+            "anyOfMember"
           ],
           "sub": null,
           "since": "0.27",
+          "positionsSince": {
+            "anyOfMember": "0.50"
+          },
           "valuesSince": {
             "cant_be_blocked": "0.25",
             "changeling": "0.46",
@@ -3272,6 +3277,22 @@
           "sub": null,
           "since": "0.15"
         },
+        "notColors": {
+          "type": "enumlist",
+          "values": [
+            "B",
+            "G",
+            "R",
+            "U",
+            "W"
+          ],
+          "valuesFrom": null,
+          "positions": [
+            "target"
+          ],
+          "sub": null,
+          "since": "0.50"
+        },
         "notKeywords": {
           "type": "enumlist",
           "values": [
@@ -3299,10 +3320,14 @@
           "valuesFrom": null,
           "positions": [
             "target",
-            "triggerSource"
+            "triggerSource",
+            "anyOfMember"
           ],
           "sub": null,
           "since": "0.27",
+          "positionsSince": {
+            "anyOfMember": "0.50"
+          },
           "valuesSince": {
             "cant_be_blocked": "0.25",
             "changeling": "0.46",
@@ -3748,13 +3773,15 @@
             "triggerSource",
             "effectCount",
             "staticAffected",
-            "entryAffected"
+            "entryAffected",
+            "target"
           ],
           "sub": null,
           "since": "0.9",
           "positionsSince": {
             "entryAffected": "0.27",
-            "staticAffected": "0.38"
+            "staticAffected": "0.38",
+            "target": "0.50"
           }
         },
         "types": {
@@ -12531,7 +12558,15 @@
             "op": "present"
           }
         ],
-        "then": []
+        "then": [],
+        "exceptSince": "0.50",
+        "except": [
+          {
+            "path": "kind",
+            "op": "eq",
+            "value": "activated"
+          }
+        ]
       },
       {
         "id": "triggeredAddManaOneColor",
@@ -12806,6 +12841,22 @@
           },
           {
             "path": "historic",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
+        "id": "selfExcludes_notColors",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "notColors",
             "op": "present"
           }
         ],
@@ -15476,6 +15527,202 @@
       "with": {
         "attachment": "to is a chosen target permanent (triggerTargetAny)",
         "to": "attachment is self"
+      }
+    },
+    "describedTargets": {
+      "anyOfMemberFields": [
+        "anyKeywords",
+        "notKeywords"
+      ],
+      "counterKinds": [
+        "p1p1"
+      ],
+      "destinations": [
+        "exile",
+        "hand"
+      ],
+      "durations": [
+        "untilEndOfTurn"
+      ],
+      "effects": {
+        "addCounters": {
+          "self": [
+            "activated",
+            "triggered"
+          ],
+          "slots": [
+            "count",
+            "kind"
+          ],
+          "target": [
+            "activated",
+            "spell",
+            "triggered"
+          ]
+        },
+        "damage": {
+          "self": [
+            "activated",
+            "triggered"
+          ],
+          "slots": [
+            "amount"
+          ],
+          "target": [
+            "activated",
+            "spell",
+            "triggered"
+          ]
+        },
+        "destroy": {
+          "self": [
+            "activated",
+            "triggered"
+          ],
+          "slots": [],
+          "target": [
+            "activated",
+            "spell",
+            "triggered"
+          ]
+        },
+        "grantKeyword": {
+          "self": [
+            "activated",
+            "triggered"
+          ],
+          "slots": [
+            "duration",
+            "keyword",
+            "keywords"
+          ],
+          "target": [
+            "activated",
+            "spell",
+            "triggered"
+          ]
+        },
+        "moveZone": {
+          "self": [
+            "activated"
+          ],
+          "slots": [
+            "destination",
+            "until"
+          ],
+          "target": [
+            "activated",
+            "spell",
+            "triggered"
+          ]
+        },
+        "pump": {
+          "self": [
+            "activated",
+            "triggered"
+          ],
+          "slots": [
+            "duration",
+            "power",
+            "toughness"
+          ],
+          "target": [
+            "activated",
+            "spell",
+            "triggered"
+          ]
+        },
+        "tap": {
+          "self": [
+            "activated",
+            "triggered"
+          ],
+          "slots": [],
+          "target": [
+            "activated",
+            "spell",
+            "triggered"
+          ]
+        },
+        "untap": {
+          "self": [
+            "activated",
+            "triggered"
+          ],
+          "slots": [],
+          "target": [
+            "activated",
+            "spell",
+            "triggered"
+          ]
+        }
+      },
+      "fields": [
+        "anyKeywords",
+        "anyOf",
+        "anySubtypes",
+        "anyTypes",
+        "attachedBy",
+        "attackedThisTurn",
+        "colors",
+        "commander",
+        "controller",
+        "mode",
+        "notColors",
+        "notKeywords",
+        "notSubtypes",
+        "notSupertypes",
+        "notTypes",
+        "of",
+        "other",
+        "state",
+        "stats",
+        "subtypes",
+        "supertypes",
+        "token",
+        "types"
+      ],
+      "maxEffects": 1,
+      "mode": "target",
+      "notAmounts": [
+        "eventAmount"
+      ],
+      "notKeywords": [
+        "protection"
+      ],
+      "of": "permanent",
+      "onlyHere": {
+        "activated.grantKeyword": [
+          "keywords"
+        ]
+      },
+      "optional": [
+        "triggered"
+      ],
+      "since": "0.50",
+      "states": [
+        "attacking",
+        "blocking",
+        "tapped",
+        "untapped"
+      ],
+      "until": {
+        "destination": "exile",
+        "kinds": [
+          "triggered"
+        ],
+        "values": [
+          "sourceLeaves"
+        ]
+      },
+      "zones": {
+        "self": [
+          "battlefield"
+        ],
+        "target": [
+          "battlefield",
+          "hand"
+        ]
       }
     },
     "qualifiedTarget": {

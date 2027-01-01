@@ -91,7 +91,7 @@ def test_a_prepare_card_keeps_both_halves():
     assert got["layout"] == "prepare" and got["manaCost"] == "{1}{W}" and (got["power"], got["toughness"]) == (2, 1)
     assert got["prepare"]["name"] == "Back" and got["prepare"]["manaCost"] == "{2}{W}"
     assert got["prepare"]["types"] == ["Sorcery"] and got["prepare"]["spell"]["effects"]
-    assert ManifestOracle(MANIFEST).check(got, "0.49").supported
+    assert ManifestOracle(MANIFEST).check(got, "0.50").supported
 
 
 @pytest.mark.parametrize("args,said", [

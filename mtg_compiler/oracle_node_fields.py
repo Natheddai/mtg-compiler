@@ -251,6 +251,9 @@ class FieldRules:
                 self._bad("Unimplemented")
         elif typ == "selector":
             pos = _str(spec, "position")
+            if self.described and pos == "target":   # D127
+                self._selector(v, pos)
+                return
             # 0.3.49 (manifest v06.zoneReturns): "this creature or a commander you control", and a zone return's target, ride whole.
             zr = self._zr_on()
             other = self._self_or_another(v, pos, owner)
