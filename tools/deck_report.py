@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from mtg_compiler import sagas  # noqa: E402
+from mtg_compiler import activated_extras, sagas  # noqa: E402
 from mtg_compiler import x_costs  # noqa: E402
 from mtg_compiler import batch5, batch12  # noqa: E402
 from mtg_compiler.corpus import is_basic  # noqa: E402
@@ -363,6 +363,10 @@ def judge_card(name: str, scry: dict | None, oracle: ManifestOracle, schema: dic
     ok = schema_valid and v.supported
     rec["compilerVerdict"] = "supported" if ok else "unsupported"
     rec["compilerReason"] = None if ok else v.cause
+    unoffered = activated_extras.unoffered_target(card) if ok else None
+    if unoffered is not None:
+        rec["compilerVerdict"], rec["compilerReason"] = "unsupported", f"{unoffered.construct}: {unoffered.reason}"
+        return rec
     if not ok:
         return rec
     if not use_checker:

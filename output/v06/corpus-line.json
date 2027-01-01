@@ -1,9 +1,9 @@
 {
   "byStatus": {
-    "checker-fail": 20,
+    "checker-fail": 18,
     "checker-unsupported": 2,
-    "compiler-unsupported": 1108,
-    "fully-supported": 5033,
+    "compiler-unsupported": 1131,
+    "fully-supported": 5012,
     "residue": 26339
   },
   "checkerRejections": [
@@ -42,14 +42,6 @@
     {
       "cards": 1,
       "reason": "activation: Sword of the Chosen: no legal target; cannot activate (602.2, 601.2c)."
-    },
-    {
-      "cards": 1,
-      "reason": "activation: Tawnos's Wand: no legal target; cannot activate (602.2, 601.2c)."
-    },
-    {
-      "cards": 1,
-      "reason": "activation: Whalebone Glider: no legal target; cannot activate (602.2, 601.2c)."
     },
     {
       "cards": 1,
@@ -94,7 +86,7 @@
   },
   "line": {
     "all": [
-      5033,
+      5012,
       32502
     ],
     "own": [
@@ -102,7 +94,7 @@
       280
     ],
     "precon": [
-      181,
+      180,
       652
     ]
   },
