@@ -47,6 +47,7 @@ def pump_group(es, ctx):
         block = [k for k in kk if k.startswith("can't")]; plain = [k for k in kk if not k.startswith("can't")]
         if plain: parts.append(("gains", "gain", perm(plain, "and")))
         for b in block: parts.append((b, b, None))
+    if es[0].get("duration") not in DUR: raise Unread("an effect without its end")
     d = DUR[es[0]["duration"]] if not {"cant_be_blocked", "cant_block", "cant_attack"} & set(kws) else alt("this turn", "until end of turn")
     def join(i):
         ps = [f"{x[i]} {x[2]}" if x[2] else x[i] for x in parts]

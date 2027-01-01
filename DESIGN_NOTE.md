@@ -92,3 +92,14 @@ Working rules a future slice must obey when touching any recogniser, ranking or 
 **A free win is checked on the whole card (ruling b9fede7 item 3).** A `compiler-only` claim of the form "would unblock card X" is judged on the whole card, not only its witness phrase. Every sentence of the card is already a classified blocker (`build_triage`); `blocker_triage.check_free_wins` adds the type line: every card the triage lists under "all blockers compiler-only" must load as a card with only its type line (front face; a creature gets a 1/1 body) through the manifest oracle, or the tool fails by name. A card without an oracle entry is refused, not assumed (C4). It would have caught Sky-Blessed and Sunblade Samurai (two types, the engine's `multi-type`).
 
 **Type sets (engine 0.3.33, ruling 5875a72-repin-0.3.33; CR 300.2).** Which sets of card types load is read only from the manifest's `v06.cardTypeSets` (C3), in one function, `oracle_v06.type_set_refusal`, used by the oracle, `tools/perchance_batch.types_ok` and the ranking helper: a set loads when it is one type from `cardTypes`, or every type in it is `combinable` (a type written twice counts once). An `alone` type with any other, or a type outside `combinable`, is `Unimplemented` with that type named in the details; a type outside `cardTypes` (Kindred, Planeswalker, Battle) stays `Vocabulary`, also named. This is never looser than the engine's own `ManifestOracle.cs.txt`, which checks only the `alone` rule. A manifest without the key keeps the single-type rule (tested).
+
+**Keywords written out (ruling COMPILER-2026-12-31-auras-cycling-groups).** Cycling, landcycling, prowess and exalted are
+compiled as the ability the rules say they are (`written_out.py`; 702.29a, 702.29e, 702.108a, 702.83a), so the compiled card
+doesn't say that it has the keyword. That is right only while no supported card asks. **Condition:** the first card that asks
+("whenever you cycle a card", "creatures with exalted", a card or token that is given prowess) needs the real keyword in the
+engine, with the event for cycling, before it or any of these can be read that way. Until then such a card is refused by name
+(`keyword_written_out`), and `tests/test_written_out.py` fails when a supported card asks.
+
+**An Aura's host.** "Enchanted creature gets/has/can't ..." is the same `relation: host` as an Equipment's. The compiler holds the
+"Enchant" line against the noun (`auras.wrong_host`): an Aura that may sit on a Vehicle and speaks of "enchanted creature" is
+refused, because the static would reach it while it is no creature.

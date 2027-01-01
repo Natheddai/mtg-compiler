@@ -147,7 +147,7 @@ def trig(t, ctx):
         need(s, "of controller", "damage source")
         sub = "a source " + {"opponent": "an opponent controls", "you": "you control"}[s["controller"]]
     elif selfsrc: sub = "~"
-    elif host: sub = alt("equipped creature", "enchanted creature", "enchanted land", "enchanted permanent")
+    elif host: sub = alt("equipped creature", "enchanted creature", "enchanted land", "enchanted permanent", "enchanted artifact")
     elif s.get("anyOf"):
         need(s, "anyOf", "source anyOf")
         if s["anyOf"][0] != {"self": True} or len(s["anyOf"]) != 2 or not (s["anyOf"][1].get("other") or s["anyOf"][1].get("commander")): raise Unread("source anyOf")
@@ -211,7 +211,7 @@ def static(a, ctx):
         return ("gets " + alt(*out), "get " + alt(*out))
     if k == "grantKeyword":
         need(a, "kind static affected duration keyword while from zone cost walk", k); kw = a["keyword"]
-        if kw in ("cant_be_blocked", "cant_block"): return (kwtext(kw),) * 2
+        if kw in ("cant_be_blocked", "cant_block", "cant_attack"): return (kwtext(kw),) * 2
         if kw == "ward": w = "ward " + E(a["cost"].lower())
         elif kw == "protection": w = prot(a["from"], ctx)
         elif kw == "landwalk": w = walk(a["walk"])
@@ -258,9 +258,11 @@ def static_group(as_, ctx):
             elif w.startswith(have): ps.append([True, [w[len(have):]]])
             else: ps.append([False, [w]])
         flat = [(have + perm(x[1], "and")) if x[0] else x[1][0] for x in ps]
+        for z in range(len(flat) - 1):   # both restrictions are printed as one
+            if flat[z:z + 2] == ["can't attack", "can't block"]: flat[z:z + 2] = ["can't attack or block"]; break
         # also allow one flat list: 'has ward, is a Bird, and can't be blocked'
         v = [lst(flat, "and")]
-        if len(ps) > 1:
+        if len(ps) > 1 and len(flat) == len(ps):
             fl = []
             for x in ps: fl += [have + x[1][0]] + x[1][1:] if x[0] else x[1]
             v.append(lst(fl, "and"))
@@ -287,8 +289,9 @@ def static_group(as_, ctx):
 def bullets(m, ctx, render):
     """"choose one" with its bulleted modes, a named mode after its name"""
     need(m, "least most list mostIf", "modes")
-    if (m["least"], m["most"]) != (1, 1): raise Unread("how many modes")
-    head = "choose one —"
+    either = (m["least"], m["most"]) == (1, 2)
+    if (m["least"], m["most"]) != (1, 1) and not either or either and (len(m["list"]) != 2 or m.get("mostIf")): raise Unread("how many modes")
+    head = "choose one or both —" if either else "choose one —"
     if m.get("mostIf"):
         if m["mostIf"] != {"most": 2, "if": {"condition": "controlsCommander"}}: raise Unread("mostIf")
         head = r"choose one\. if you control a commander as you cast ~, you may choose both instead"
@@ -298,8 +301,33 @@ def bullets(m, ctx, render):
         out += " • " + (E(x["name"].lower() + " — ") if x.get("name") else "") + render(x, ctx)
     return out
 
+_ONE_ONE = {"node": "pump", "power": 1, "toughness": 1, "duration": "untilEndOfTurn"}
+WRITTEN_OUT = {   # keywords compiled as the ability they stand for
+    "prowess": {"kind": "triggered", "trigger": {"on": "castSpell", "source": {"of": "spell", "controller": "you", "notTypes": ["Creature"]}},   # 702.108a
+                "effects": [{**_ONE_ONE, "target": {"self": True}}]},
+    "exalted": {"kind": "triggered", "trigger": {"on": "attacks", "alone": True, "source": {"of": "permanent", "controller": "you", "types": ["Creature"]}},   # 702.83a
+                "effects": [{**_ONE_ONE, "target": {"of": "permanent", "ref": "triggerObject"}}]},
+}
+
+def cycling(a):
+    """702.29a, 702.29e: the keyword this ability from the hand is printed as, or None"""
+    c, e = a["costs"], a.get("effects", [])
+    if set(a) != {"kind", "zone", "costs", "effects"} or a["zone"] != "hand" or len(c) != 2 or len(e) != 1 or c[0]["cost"] != "mana" \
+            or c[1] != {"cost": "discard", "selector": {"self": True}}: return None
+    cost_ = E(c[0]["amount"].lower())
+    if e[0] == {"node": "draw", "count": 1, "target": {"controller": "you", "of": "player"}}: return "cycling " + cost_
+    f = e[0].get("filter", {})
+    if e[0] != {"node": "search", "filter": f, "reveal": True, "shuffle": "after", "destination": "hand"}: return None
+    if f == {"of": "card", "types": ["Land"], "supertypes": ["Basic"]}: return "basic landcycling " + cost_
+    if set(f) == {"of", "subtypes"} and len(f["subtypes"]) == 1: return E(f["subtypes"][0].lower()) + "cycling " + cost_
+    return None
+
 def ability(a, ctx0):
     """list of alternative full-ability patterns"""
+    short = next((w for w, x in WRITTEN_OUT.items() if a == x), None) or (cycling(a) if a.get("kind") == "activated" else None)
+    return ([short] if short else []) + written_ability(a, ctx0)
+
+def written_ability(a, ctx0):
     ctx = dict(ctx0); k = a.get("kind")
     if k == "chapter":   # 0.49: a Saga's chapters, numbered as printed
         need(a, "kind chapters effects", k)
@@ -325,7 +353,7 @@ def ability(a, ctx0):
         if riders: r += r"\.? activate " + perm(riders, "and")
         z = a.get("zone")
         if z == "graveyard" and not any(e["node"] == "moveZone" and e["target"].get("self") for e in a.get("effects", [])): raise Unread("graveyard ability")
-        if z == "hand" and not any(c["cost"] == "discard" and (c.get("selector") or {}).get("self") for c in a["costs"]): raise Unread("hand ability")
+        if (z == "hand") != any(c["cost"] == "discard" and (c.get("selector") or {}).get("self") for c in a["costs"]): raise Unread("hand ability")
         return [r]
     if k == "triggered":
         need(a, "kind trigger effects interveningIf limit ifChosen", k)

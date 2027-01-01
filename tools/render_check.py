@@ -54,7 +54,7 @@ def norm(text, name, types):
         l = l.replace('."', '"').replace(" ~'s ", " ~'s ")
         if l: out.append(l)
     return out
-KWLINE = re.compile(r"^(flying|trample|vigilance|reach|defender|haste|flash|lifelink|deathtouch|menace|hexproof|indestructible|storied|shroud|fear|intimidate|prowess|wither|infect|skulk|shadow|horsemanship|first strike|double strike|myriad|bushido \d+|ward (?:\{.*?\})+|ward—.*|protection from .*|\S*(?: \S+)?walk|affinity for .*)$")
+KWLINE = re.compile(r"^(flying|trample|vigilance|reach|defender|haste|flash|lifelink|deathtouch|menace|hexproof|indestructible|storied|shroud|fear|intimidate|prowess|wither|infect|skulk|shadow|horsemanship|first strike|double strike|myriad|exalted|(?:basic land|[a-z]+)?cycling (?:\{[^}]*\})+|bushido \d+|ward (?:\{.*?\})+|ward—.*|protection from .*|\S*(?: \S+)?walk|affinity for .*)$")
 def split_kw(line):
     ps = [p.strip() for p in re.split(r"[,;] ", line)]
     ps2 = []

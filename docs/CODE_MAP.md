@@ -16,7 +16,7 @@ One line per module: what it reads. Open the one you need; find a pattern row wi
 - amounts: computed amounts
 - attack_duty: must attack, Chaos Dragon
 - attack_goad: unblocked, goad, historic
-- auras: Auras
+- auras: Auras, the bonus of a host
 - batch2: triggers, counters
 - batch3: lands, entering
 - batch4: damage, combat, casting rules
@@ -33,11 +33,13 @@ One line per module: what it reads. Open the one you need; find a pattern row wi
 - choices: bulleted modes, gift
 - chosen_destroy: destroy the chosen
 - class_levels: Classes
+- bonus_body: "gets ... and has ..."
 - cost_modifiers: costs more or less
 - creature_grants: riot, uncounterable
 - dice: dice
 - events: combat and damage triggers
 - exile_play: exile, then play
+- finished_card: refusals asked of a whole card
 - grants: granted keywords and abilities
 - group_bonus: bonus to a named group
 - joined_parts: an ability taken apart, known parts joined
@@ -61,6 +63,7 @@ One line per module: what it reads. Open the one you need; find a pattern row wi
 - tokens: tokens
 - trigger_targets: attach targets
 - watchers: others entering
+- written_out: cycling, prowess, exalted as abilities
 - x_costs: X spells
 - draft_patterns: parked (C7)
 

@@ -23,7 +23,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from .activated_extras import unoffered_target
+from .finished_card import refusal
 from .oracle_v06 import ManifestOracle, ORACLE_DSL
 from .version import dsl_at_least, schema_version_for
 from .roundtrip_v06 import Vocabulary, oracle_clean, roundtrip
@@ -182,9 +182,9 @@ class Judge:
         row["cause"], row["causes"] = v.cause, list(v.causes)
         if not v.supported:
             return fail("oracle", f"unsupported ({v.cause}): causes {list(v.causes)}", status="unsupported")
-        unoffered = unoffered_target(card)
-        if unoffered is not None:
-            return fail("oracle", f"unsupported ({unoffered.construct}): {unoffered.reason}", status="unsupported")
+        refused = refusal(card)
+        if refused is not None:
+            return fail("oracle", f"unsupported ({refused.construct}): {refused.reason}", status="unsupported")
         # 4. round-trip
         rt = roundtrip(card, ref["oracleText"], self.vocab, ref["typeLine"])
         row["rendered"], row["perCardFallback"] = rt["rendered"], rt["perCardFallback"]

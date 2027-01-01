@@ -65,7 +65,10 @@ class _Reader:
 
     def head(self, head: str, condition: str, tail: str) -> dict | None:
         """"Whenever ..., [if ..., ]" -> the triggered ability without its effects, read with an effect every reader knows.
-        An "if" clause has to change the ability: it is checked twice (603.4) and never dropped."""
+        An "if" clause has to change the ability: it is checked twice (603.4) and never dropped. An Aura's host is the same
+        relation as an Equipment's, whose triggers the readers know (`auras.wrong_host` checks the Aura)."""
+        if re.search(r"\benchanted creature\b", head):
+            return None if "equipped" in head else self.head(head.replace("enchanted creature", "equipped creature"), condition, tail)
         for known in ("draw a card.", "you gain 3 life.", "put a +1/+1 counter on ~."):
             if self._one(f"{head}, {known}{tail}", "triggered") is None:
                 head = _SELF.sub("~", head)

@@ -8,7 +8,7 @@ import itertools
 NUM = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()
 COLOR = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green", "C": "colorless"}
 KW = "flying trample vigilance reach defender haste flash lifelink deathtouch menace hexproof indestructible storied shroud fear intimidate prowess wither infect skulk shadow horsemanship convoke improvise changeling".split()
-KWN = {k: k for k in KW}; KWN.update(first_strike="first strike", double_strike="double strike", cant_be_blocked="can't be blocked", cant_block="can't block")
+KWN = {k: k for k in KW}; KWN.update(first_strike="first strike", double_strike="double strike", cant_be_blocked="can't be blocked", cant_block="can't block", cant_attack="can't attack")
 IRREG = {"plains": "plains", "elf": "elves", "dwarf": "dwarves", "wolf": "wolves", "werewolf": "werewolves", "mercenary": "mercenaries", "ally": "allies", "faerie": "faeries",
          "equipment": "equipment", "sorcery": "sorceries", "enchantment": "enchantments", "merfolk": "merfolk", "samurai": "samurai", "treefolk": "treefolk", "phyrexian": "phyrexians",
          "kithkin": "kithkin", "eldrazi": "eldrazi", "fungus": "funguses", "octopus": "octopuses", "ninja": "ninjas", "shaman": "shamans", "kor": "kor", "myr": "myr", "human": "humans",
