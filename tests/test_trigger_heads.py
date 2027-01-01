@@ -83,8 +83,7 @@ def test_the_neighbours_of_older_whole_sentences_are_read_as_printed():
     treasure = read("Whenever you cast a historic spell, create a Treasure token.")[0]
     assert "limit" not in treasure and [e["node"] for e in treasure["effects"]] == ["createToken"]
     counter = read("Whenever an opponent casts a spell, put a +1/+1 counter on target creature.")[0]
-    assert counter["effects"] == [{"node": "addCounters", "kind": "p1p1", "count": 1,
-                                   "target": {"of": "permanent", "mode": "target", "types": ["Creature"]}}]
+    assert counter["effects"] == [{"node": "addCounters", "kind": "p1p1", "count": 1, "target": "targetCreature"}]
 
 
 @pytest.mark.parametrize("head", [
