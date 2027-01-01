@@ -84,3 +84,9 @@ From "Now", moved 2027-01-01:
 
 Closed 2027-01-01 (engine 0.3.94, mended in 0.3.92; the refusal is deleted, a script plays the card):
 - **O-40** Infernal Scarring is refused by name (`finished_card.granted_farewell`): the engine misses a given "when this creature dies" when its bearer leaves alone (to 0.3.91). Delete the refusal when the pin has the repair.
+
+From "Open items", replaced 2027-01-01 (engine 0.3.96):
+- **O-39** 32 right cards stop at the checker: 12 Auras that return to hand or pump their host ("Sequence contains no elements"; names in the newest report), 13 because its board has nothing else to sacrifice, 3 Auras with an ability in the graveyard, 4 group bonuses; names in `reports/2027-01-01-be7b2ae.md`.
+
+From "Now", moved 2027-01-01:
+- Clue and Food tokens carry their ability written out (`joined_parts.py`).

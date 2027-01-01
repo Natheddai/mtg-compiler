@@ -8,7 +8,7 @@
                                                       castSpell; "a player" includes you (601.2i)
   Whenever ~ deals damage to an opponent | a player   dealsDamage of any kind, not only combat damage (120)
   Whenever ~ attacks and isn't blocked                attacksUnblocked (509.3g)
-  Whenever a | another <subtype> creature [you control | an opponent controls] enters | dies
+  Whenever a | another <subtype> | nontoken creature [you control | an opponent controls] enters | dies
 
 Every word is read or nothing is (C4): "that player", "during your turn", "or a planeswalker" stay unread. Whether the engine
 has the event or the field is `ManifestOracle`'s question."""
@@ -32,7 +32,7 @@ _CAST = re.compile(r"Whenever (?P<who>you cast|a player casts|an opponent casts)
 _CASTER = {"you cast": {"controller": "you"}, "a player casts": {}, "an opponent casts": {"controller": "opponent"}}
 _DAMAGE = re.compile(rf"Whenever {_SELF} deals damage to (?P<to>an opponent|a player)")
 _UNBLOCKED = re.compile(rf"Whenever {_SELF} attacks and isn't blocked")
-_GROUP = re.compile(r"Whenever (?P<head>another|an?) (?P<sub>[A-Z][A-Za-z'-]+) creature(?P<who> you control| an opponent controls)?"
+_GROUP = re.compile(r"Whenever (?P<head>another|an?) (?P<sub>[A-Z][A-Za-z'-]+|nontoken) creature(?P<who> you control| an opponent controls)?"
                     r" (?P<event>enters|dies)")
 
 
@@ -56,8 +56,9 @@ def read(head: str, man: dict) -> dict | None:
     if _UNBLOCKED.fullmatch(head):
         return {"on": "attacksUnblocked", "source": {"self": True}}
     m = _GROUP.fullmatch(head)
-    if m and m["sub"] in man["v06"]["subtypes"]:
-        source = {"of": "permanent", "types": ["Creature"], "subtypes": [m["sub"]]}
+    if m and (m["sub"] == "nontoken" or m["sub"] in man["v06"]["subtypes"]):
+        source = {"of": "permanent", "types": ["Creature"],
+                  **({"token": False} if m["sub"] == "nontoken" else {"subtypes": [m["sub"]]})}
         if m["head"] == "another":
             source["other"] = True
         if m["who"]:

@@ -178,11 +178,11 @@ def test_a_chosen_target_named_by_a_word_needs_that_word_in_the_trigger_shapes(t
         assert _missing(text) == ["trigger_target"]
 
 
-def test_it_of_a_self_trigger_is_the_card_and_of_a_watched_one_is_unread_in_the_older_clauses():
+def test_it_of_a_self_trigger_is_the_card_and_of_a_watched_one_is_that_creature():
     assert _read("Whenever this creature attacks, it deals 1 damage to each opponent.")["effects"] == [
         {"node": "damage", "amount": 1, "target": "eachOpponent"}]
-    _a, _s, _m, residue, _miss = parse_text("Whenever a Goblin you control attacks, it deals 1 damage to each opponent.", DSL)
-    assert residue
+    watched = _read("Whenever a Goblin you control attacks, it deals 1 damage to each opponent.")["effects"]   # joined_parts
+    assert [e["source"] for e in watched] == [{"of": "permanent", "ref": "triggerObject"}]
 
 
 # ------------------------------------------------------------------------------------------------- P075
@@ -229,14 +229,14 @@ def test_an_unbuilt_shape_is_refused_by_name(text, name):
 @pytest.mark.parametrize("ablate,name", [
     (lambda m: m["v06"]["counterKindsImplemented"]["hone"].update(kinds=["activated"]), "trigger_counter_kind"),
     (lambda m: m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["on"]["valuesSince"].update(
-        becomesTapped="0.51"), "trigger_event"),
-    (lambda m: m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["by"].update(since="0.51"),
+        becomesTapped="0.52"), "trigger_event"),
+    (lambda m: m["v06"]["abilityKinds"]["triggered"]["fields"]["trigger"]["fields"]["by"].update(since="0.52"),
      "trigger_event"),
-    (lambda m: m["v06"]["conditions"]["kinds"]["is"].update(since="0.51"), "trigger_condition"),
+    (lambda m: m["v06"]["conditions"]["kinds"]["is"].update(since="0.52"), "trigger_condition"),
     (lambda m: m["v06"]["conditions"]["kinds"]["controls"]["atLeastSince"].pop("interveningIf"), "trigger_condition"),
     (lambda m: m["v06"]["triggerTargetAny"]["nodes"].remove("addCounters"), "trigger_target"),
     (lambda m: m["v06"]["triggerGroups"]["nodes"].pop("addCounters"), "trigger_target"),
-    (lambda m: m["v06"]["amount"]["kinds"]["eventAmount"].update(since="0.51"), "trigger_amount"),
+    (lambda m: m["v06"]["amount"]["kinds"]["eventAmount"].update(since="0.52"), "trigger_amount"),
     (lambda m: m["v06"]["effectSlotKinds"]["damage"]["source"].remove("triggered"), "trigger_target"),
     (lambda m: m["cardTypes"].append("Battle"), "trigger_recipient_battle"),
 ])

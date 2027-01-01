@@ -1,10 +1,10 @@
 {
   "byStatus": {
-    "checker-fail": 37,
-    "checker-unsupported": 0,
-    "compiler-unsupported": 968,
-    "fully-supported": 6400,
-    "residue": 25097
+    "checker-fail": 33,
+    "checker-unsupported": 2,
+    "compiler-unsupported": 667,
+    "fully-supported": 6754,
+    "residue": 25046
   },
   "checkerRejections": [
     {
@@ -14,6 +14,10 @@
     {
       "cards": 2,
       "reason": "live: entry #1 (modifyPT) does not apply to its affected helper"
+    },
+    {
+      "cards": 2,
+      "reason": "watcher trigger (BecomesTarget) never placed on the stack (probe grizzly)"
     },
     {
       "cards": 1,
@@ -49,19 +53,7 @@
     },
     {
       "cards": 1,
-      "reason": "activation: Bloodsoaked Altar #88: you control nothing to sacrifice for its cost (118.3, 701.21a)."
-    },
-    {
-      "cards": 1,
-      "reason": "activation: Carnage Altar #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
-    },
-    {
-      "cards": 1,
       "reason": "activation: Deadapult #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
-    },
-    {
-      "cards": 1,
-      "reason": "activation: Malevolent Awakening #83: you control nothing to sacrifice for its cost (118.3, 701.21a)."
     },
     {
       "cards": 1,
@@ -69,15 +61,7 @@
     },
     {
       "cards": 1,
-      "reason": "activation: Phyrexian Vault #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
-    },
-    {
-      "cards": 1,
       "reason": "activation: Talons of Wildwood #89 is not in your graveyard."
-    },
-    {
-      "cards": 1,
-      "reason": "activation: Vampiric Rites #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
     },
     {
       "cards": 1,
@@ -89,7 +73,7 @@
     },
     {
       "cards": 1,
-      "reason": "activation: Witch's Cauldron #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
+      "reason": "an effect on the trigger object needs a watcher of 'attacks' or a 'partner'"
     },
     {
       "cards": 1,
@@ -105,32 +89,36 @@
     },
     {
       "cards": 1,
-      "reason": "watcher trigger (BecomesTarget) never placed on the stack (probe grizzly)"
+      "reason": "overseer_of_the_damned did not enter."
+    },
+    {
+      "cards": 1,
+      "reason": "trigger damage to 'eachOpponent' with a source or an event amount not implemented"
     }
   ],
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "87e84f3bdccd1ce6a33e2a54a851f5486abb09e2de77b2e9909a79b7748a068f"
+      "sha256": "96826c0e6985bdcb675e53af6d05f40a14994fb7a1924134378888df6ed21915"
     },
-    "dsl": "0.50",
-    "engineVersion": "0.3.94",
+    "dsl": "0.51",
+    "engineVersion": "0.3.96",
     "manifest": {
-      "file": "capabilities-0.3.94.json",
-      "sha256": "8042bed9186237f175b40f73b5715dd9440dbf1221abe492d4bf5386d3bb643e"
+      "file": "capabilities-0.3.96.json",
+      "sha256": "2dd59ac174426180a86e06437a106faa46017d0725f303ab5686d9a94039ea4b"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.50.json",
-      "sha256": "fbbd7bc7d99b293312a825e9df165058ba55c5bd6fa42edeab3d86f8deeb88e4"
+      "file": "schema/card-dsl.v0.51.json",
+      "sha256": "d4cbc5513662fd6b0d131bb4607ed448f2efcaad0198d8fe470da1036439dcd2"
     }
   },
   "line": {
     "all": [
-      6400,
+      6754,
       32502
     ],
     "own": [
@@ -138,17 +126,17 @@
       280
     ],
     "precon": [
-      206,
+      212,
       652
     ]
   },
   "topResidue": [
     {
-      "cards": 354,
+      "cards": 352,
       "phrase": "activate only as a sorcery"
     },
     {
-      "cards": 234,
+      "cards": 233,
       "phrase": "choose one —"
     },
     {

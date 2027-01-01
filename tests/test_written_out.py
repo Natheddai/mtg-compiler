@@ -17,7 +17,7 @@ from mtg_compiler.keywords import extract_keywords  # noqa: E402
 from mtg_compiler.patterns import parse_text  # noqa: E402
 from mtg_compiler.written_out import asked  # noqa: E402
 
-DSL = "0.50"
+DSL = "0.51"
 YOU = {"controller": "you", "of": "player"}
 DISCARD_THIS = {"cost": "discard", "selector": {"self": True}}
 PUMP = {"node": "pump", "power": 1, "toughness": 1, "duration": "untilEndOfTurn"}
@@ -79,7 +79,7 @@ def test_the_other_keywords_of_its_line_stay_keywords():
 
 
 @pytest.mark.parametrize("text", [
-    "Cycling—Pay 2 life.", "Cycling {X}", "Cycling {W/U}", "Cycling", "Gizmocycling {2}", "Artifact landcycling {2}",
+    "Cycling—Pay 2 life.", "Cycling {X}", "Cycling {W/P}", "Cycling", "Gizmocycling {2}", "Artifact landcycling {2}",
     "When you cycle this card, draw a card.", "Cycling {2}\nWhen you cycle this card, you gain 2 life.",
     "Equipped creature has prowess.", "Other creatures you control have exalted.", "Enchanted creature has prowess.",
     "{1}: This creature gains prowess until end of turn.", "Create a 1/1 white Monk creature token with prowess."])

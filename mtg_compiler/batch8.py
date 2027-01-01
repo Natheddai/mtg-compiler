@@ -48,6 +48,8 @@ def _group(np: str, man: dict) -> dict | Refused | None:
     words = np.split(" ")
     if len(words) == 2 and words[1].lower() == "creatures" and words[0] in subs:
         return {"types": ["Creature"], "subtypes": [words[0]]}
+    if len(words) == 3 and words[2].lower() == "creatures" and words[0] in subs and words[1] in subs:
+        return {"types": ["Creature"], "subtypes": words[:2]}                     # "Eldrazi Spawn creatures": both
     if len(words) == 1:
         noun = cost_modifiers._noun(np, types, subs, True)
         if noun and noun[0] == "subtypes":

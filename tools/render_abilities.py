@@ -70,6 +70,10 @@ def effects(es, ctx):
         # same object as an earlier unit: printed as a pronoun
         if isinstance(tg, dict) and tg in prev and tg.get("mode") in ("target", "each", None) and not tg.get("self") and tg.get("of") != "player":
             t = alt(t, effect_with(u, {"of": "permanent", "ref": "chosenTarget"}, ctx))
+        # After an effect on the source "it" is the source ("put a counter on ~. it gains flying"), and nothing else.
+        if tg == {"self": True} and tg in prev: t = alt(t, effect_with(u, {"of": "permanent", "ref": "createdByPreviousEffect"}, ctx))
+        if isinstance(tg, dict) and tg.get("ref") == "triggerObject" and {"self": True} in prev: raise Unread("the trigger's object after the source")
+        if e["node"] == "attach" and isinstance(e.get("to"), dict) and e["to"].get("mode") == "target": prev.append(e["to"])
         if isinstance(tg, dict): prev.append(tg)
         if o and e["node"] == "search" and e.get("library"): o = None
         elif e["node"] == "search" and e.get("library"): raise Unread("mandatory search of another library")

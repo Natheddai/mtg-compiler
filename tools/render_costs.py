@@ -137,8 +137,8 @@ def cmod(m, ctx, own):
         except Unread: pass
     if a.get("totalManaValue"): r = f"{sub} {E('{x}')} {dirw} to {act}, where x is the total mana value of {noun(a['totalManaValue'], True)}"
     if m.get("turn"):
-        if m["turn"] != "notCasterTurn": raise Unread("turn")
-        r = alt("during turns other than yours, " + r, r + " except during its controller's turn")
+        if m["turn"] not in ("casterTurn", "notCasterTurn"): raise Unread("turn")
+        r = r + " during your turn" if m["turn"] == "casterTurn" else alt("during turns other than yours, " + r, r + " except during its controller's turn")
     if m.get("while") or m.get("if"): r += " if " + cond(m.get("while") or m.get("if"), ctx)
     return alt(r, affinity) if affinity else r
 

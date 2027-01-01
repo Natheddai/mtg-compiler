@@ -34,7 +34,7 @@
       "title": "anthems on filtered groups (subtype, color, legendary, tokens, chosen type, noncreature types)"
     }
   ],
-  "engineVersion": "0.3.94",
+  "engineVersion": "0.3.96",
   "groups": [
     {
       "capabilities": [
