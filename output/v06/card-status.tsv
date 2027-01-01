@@ -136,7 +136,7 @@ Accelerated Evolution	residue	0	when ~ enters, enchanted creature gains hexproof
 Accelerated Mutation	residue	0	target creature gets +x/+x until end of turn, where x is the greatest mana value among permanents you control.		
 Acceptable Losses	residue	0	as an additional cost to cast this spell, discard a card at random.		
 Access Denied	residue	0	create x N/N colorless thopter artifact creature tokens with flying, where x is that spell's mana value.		
-Access Tunnel	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Access Tunnel	fully-supported	1			
 Acclaimed Contender	residue	0	put the rest on the bottom of your library in a random order.;when ~ enters, if you control another knight, look at the top N cards of your library.;you may reveal a knight, aura, equipment, or legendary artifact card from among them and put it into your hand.		
 Accomplished Alchemist	residue	0	{T}: add x mana of any one color, where x is the amount of life you gained this turn.		
 Accomplished Automaton	residue	0	fabricate N.		
@@ -1831,7 +1831,7 @@ Ayesha Tanaka	residue	0	banding.;{T}: counter target activated ability from an a
 Ayesha Tanaka, Armorer	residue	0	put the rest on the bottom of your library in a random order.;whenever ~ attacks, look at the top N cards of your library.;you may put any number of artifact cards with mana value less than or equal to ~'s power from among them onto the battlefield tapped.;~ can't be blocked as long as defending player controls N or more artifacts.		
 Ayli, Eternal Pilgrim	residue	0	activate only if you have at least N life more than your starting life total.;{M}, sacrifice another creature: exile target nonland permanent.;{M}, sacrifice another creature: you gain life equal to the sacrificed creature's toughness.		
 Aysen Abbey	fully-supported	1			
-Aysen Bureaucrats	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Aysen Bureaucrats	fully-supported	1			
 Aysen Crusader	residue	0	~'s power and toughness are each equal to N plus the number of soldiers and warriors you control.		
 Aysen Highway	residue	0	white creatures have plainswalk.		
 Ayula's Influence	residue	0	discard a land card: create a N/N green bear creature token.		
@@ -2254,7 +2254,7 @@ Bazaar Trader	residue	0	{T}: target player gains control of target artifact, cre
 Bazaar of Baghdad	compiler-unsupported	0	no residue: compiler unsupported (Slot)		
 Bazaar of Wonders	residue	0	when ~ enters, exile all graveyards.;whenever a player casts a spell, counter it if a card with the same name is in a graveyard or a nontoken permanent with the same name is on the battlefield.		
 Be'lakor, the Dark Master	residue	0	prince of chaos — when ~ enters, you draw x cards and you lose x life, where x is the number of demons you control.		
-Beacon Behemoth	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Beacon Behemoth	fully-supported	1			
 Beacon Bolt	residue	0	jump-start.;~ deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.		
 Beacon Hawk	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Beacon of Creation	residue	0	shuffle ~ into its owner's library.		
@@ -2932,7 +2932,7 @@ Bloodthirsty Blade	residue	0	activate only as a sorcery.;equipped creature gets 
 Bloodthirsty Conqueror	residue	0	whenever an opponent loses life, you gain that much life.		
 Bloodthirsty Ogre	residue	0	activate only if you control a demon.;{T}: target creature gets -x/-x until end of turn, where x is the number of devotion counters on ~.		
 Bloodthorn Flail	residue	0	equip—pay {M} or discard a card.		
-Bloodthorn Taunter	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Bloodthorn Taunter	fully-supported	1			
 Bloodthrone Vampire	residue	0	sacrifice a creature: ~ gets +N/+N until end of turn.		
 Bloodtithe Collector	residue	0	when ~ enters, if an opponent lost life this turn, each opponent discards a card.		
 Bloodtithe Harvester	residue	0	activate only as a sorcery.;when ~ enters, create a blood token.;{T}, sacrifice ~: target creature gets -x/-x until end of turn, where x is twice the number of blood tokens you control.		
@@ -5550,7 +5550,7 @@ Cradle of the Accursed	fully-supported	1
 Cradle to Grave	residue	0	destroy target nonblack creature that entered this turn.		
 Craftwork Crusher	residue	0	create a N/N colorless wizard soldier creature token named cadet.;when ~ enters, choose N —.;~ deals N damage to target creature or planeswalker.		
 Crafty Cutpurse	residue	0	when ~ enters, each token that would be created under an opponent's control this turn is created under your control instead.		
-Crafty Pathmage	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Crafty Pathmage	fully-supported	1			
 Crag Puca	residue	0	{H}: switch ~'s power and toughness until end of turn.		
 Crag Saurian	residue	0	whenever a source deals damage to ~, that source's controller gains control of ~.		
 Cragcrown Pathway // Timbercrown Pathway	residue	0	layout 'modal_dfc' not implemented (multi-face card)		
@@ -7816,7 +7816,7 @@ Dwarven Mattock	fully-supported	1
 Dwarven Mauler	fully-supported	1			dain
 Dwarven Mine	fully-supported	1			dain
 Dwarven Miner	residue	0	{M}, {T}: destroy target nonbasic land.		
-Dwarven Nomad	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Dwarven Nomad	fully-supported	1			
 Dwarven Patrol	residue	0	whenever you cast a nonred spell, untap ~.;~ doesn't untap during your untap step.		
 Dwarven Pony	residue	0	{M}, {T}: target dwarf creature gains mountainwalk until end of turn.		
 Dwarven Priest	fully-supported	1			
@@ -7834,7 +7834,7 @@ Dwarven Strike Force	residue	0	discard a card at random: ~ gains first strike an
 Dwarven Thaumaturgist	residue	0	{T}: switch target creature's power and toughness until end of turn.		
 Dwarven Trader	fully-supported	1			
 Dwarven Vigilantes	fully-supported	1			dain
-Dwarven Warriors	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Dwarven Warriors	fully-supported	1			
 Dwarven Weaponsmith	residue	0	activate only during your upkeep.;{T}, sacrifice an artifact: put a +N/+N counter on target creature.		
 Dwell on the Past	residue	0	target player shuffles up to N target cards from their graveyard into their library.		
 Dwindle	residue	0	when enchanted creature blocks, destroy it.		
@@ -8552,7 +8552,7 @@ Eon Hub	residue	0	players skip their upkeep steps.
 Ephara's Dispersal	residue	0	surveil N.;this spell costs {M} less to cast if it targets an attacking creature.		
 Ephara's Enlightenment	residue	0	when ~ enters, put a +N/+N counter on enchanted creature.;whenever a creature you control enters, you may return ~ to its owner's hand.		
 Ephara's Radiance	fully-supported	1			
-Ephara's Warden	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Ephara's Warden	fully-supported	1			
 Ephara, God of the Polis	residue	0	as long as your devotion to white and blue is less than N, ~ isn't a creature.;at the beginning of each upkeep, if you had another creature enter the battlefield under your control last turn, draw a card.		
 Ephemeral Shields	fully-supported	1			
 Ephemerate	residue	0	exile target creature you control, then return it to the battlefield under its owner's control.;rebound.		
@@ -8608,7 +8608,7 @@ Eron the Relentless	residue	0	{M}: regenerate ~.
 Erosion	residue	0	at the beginning of the upkeep of enchanted land's controller, destroy that land unless that player pays {M} or N life.		
 Errand of Duty	residue	0	create a N/N white knight creature token with banding.		
 Errand-Rider of Gondor	residue	0	then if you don't control a legendary creature, put a card from your hand on the bottom of your library.		
-Errant Doomsayers	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Errant Doomsayers	fully-supported	1			
 Errant Ephemeron	residue	0	suspend N—{M}.		
 Errant Minion	residue	0	at the beginning of the upkeep of enchanted creature's controller, that player may pay any amount of mana.;prevent x of that damage, where x is the amount of mana that player paid this way.;~ deals N damage to that player.		
 Errant and Giada	residue	0	you may cast spells with flash or flying from the top of your library.		
@@ -8636,7 +8636,7 @@ Escape Artist	residue	0	{M}, discard a card: return ~ to its owner's hand.
 Escape Detection	residue	0	draw a card.;freerunning—return a blue creature you control to its owner's hand.		
 Escape Protocol	residue	0	when you do, exile target artifact or creature you control, then return it to the battlefield under its owner's control.;whenever you cycle a card, you may pay {M}.		
 Escape Routes	residue	0	{M}: return target white or black creature you control to its owner's hand.		
-Escape Tunnel	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Escape Tunnel	fully-supported	1			
 Escape Velocity	residue	0	escape—{M}, exile N other cards from your graveyard.		
 Escape from Orthanc	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Escape to the Wilds	residue	0	exile the top N cards of your library.;you may play cards exiled this way until the end of your next turn.		
@@ -11425,7 +11425,7 @@ Goblin Ski Patrol	residue	0	activate only once and only if you control a snow mo
 Goblin Sky Raider	fully-supported	1			
 Goblin Skycutter	residue	0	sacrifice ~: it deals N damage to target creature with flying.;that creature loses flying until end of turn.		
 Goblin Sledder	residue	0	sacrifice a goblin: target creature gets +N/+N until end of turn.		
-Goblin Smuggler	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Goblin Smuggler	fully-supported	1			
 Goblin Snowman	residue	0	whenever ~ blocks, prevent all combat damage that would be dealt to and dealt by it this turn.;{T}: ~ deals N damage to target creature it's blocking.		
 Goblin Soothsayer	residue	0	{M}, {T}, sacrifice a goblin: red creatures get +N/+N until end of turn.		
 Goblin Spelunkers	fully-supported	1			
@@ -11443,7 +11443,7 @@ Goblin Trailblazer	fully-supported	1
 Goblin Traprunner	residue	0	for each flip you win, create a N/N red goblin creature token that's tapped and attacking.;whenever ~ attacks, flip N coins.		
 Goblin Trashmaster	residue	0	sacrifice a goblin: destroy target artifact.		
 Goblin Trenches	residue	0	{M}, sacrifice a land: create N N/N red and white goblin soldier creature tokens.		
-Goblin Tunneler	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Goblin Tunneler	fully-supported	1			
 Goblin Turncoat	residue	0	sacrifice a goblin: regenerate ~.		
 Goblin Vandal	residue	0	if you do, destroy target artifact defending player controls and ~ assigns no combat damage this turn.;whenever ~ attacks and isn't blocked, you may pay {M}.		
 Goblin War Buggy	residue	0	echo {M}.		
@@ -13701,7 +13701,7 @@ Infernal Phantom	residue	0	when ~ dies, it deals damage equal to its power to an
 Infernal Plunge	residue	0	add {M}.;as an additional cost to cast this spell, sacrifice a creature.		
 Infernal Rebirth	residue	0	return one or N target creature cards from your graveyard to your hand.		
 Infernal Reckoning	residue	0	exile target colorless creature.;you gain life equal to its power.		
-Infernal Scarring	fully-supported	1			
+Infernal Scarring	compiler-unsupported	0	no residue: compiler unsupported (granted_leaves_trigger: the engine misses a given ability that triggers when its own bearer dies or leaves alone, review COMPILER-2027-01-01-e03ab32)		
 Infernal Sovereign	residue	0	skip your draw step.;whenever you play a land or cast a spell, you draw a card and you lose N life.		
 Infernal Tribute	residue	0	{M}, sacrifice a nontoken permanent: draw a card.		
 Infernal Tutor	residue	0	hellbent — if you have no cards in hand, instead search your library for a card, put it into your hand, then shuffle.;reveal a card from your hand.;search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle.		
@@ -13917,7 +13917,7 @@ Into the Void	residue	0	return up to N target creatures to their owners' hands.
 Into the Wilds	residue	0	at the beginning of your upkeep, look at the top card of your library.;if it's a land card, you may put it onto the battlefield.		
 Intrepid Ace	residue	0	~ gets +N/+N as long as it isn't attacking or blocking.		
 Intrepid Adversary	residue	0	creatures you control get +N/+N for each valor counter on ~.;when you pay this cost one or more times, put that many valor counters on ~.;when ~ enters, you may pay {M} any number of times.		
-Intrepid Hero	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Intrepid Hero	fully-supported	1			
 Intrepid Outlander	residue	0	whenever ~ attacks, if you attacked with creatures with total power N or greater this combat, venture into the dungeon.		
 Intrepid Paleontologist	residue	0	if you cast a spell this way, that creature enters with a finality counter on it.;you may cast dinosaur creature spells from among cards you own exiled with ~.;{M}: exile target card from a graveyard.		
 Intrepid Provisioner	fully-supported	1			
@@ -15239,7 +15239,7 @@ Kor Firewalker	residue	0	whenever a player casts a red spell, you may gain N lif
 Kor Halberd	fully-supported	1			
 Kor Haven	residue	0	{M}, {T}: prevent all combat damage that would be dealt by target attacking creature this turn.		
 Kor Hookmaster	residue	0	that creature doesn't untap during its controller's next untap step.;when ~ enters, tap target creature an opponent controls.		
-Kor Line-Slinger	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Kor Line-Slinger	fully-supported	1			
 Kor Outfitter	residue	0	when ~ enters, you may attach target equipment you control to target creature you control.		
 Kor Sanctifiers	residue	0	kicker {M}.;when ~ enters, if it was kicked, destroy target artifact or enchantment.		
 Kor Scythemaster	residue	0	~ has first strike as long as it's attacking.		
@@ -15614,7 +15614,7 @@ Lavastep Raider	fully-supported	1
 Lavinia of the Tenth	residue	0	when ~ enters, detain each nonland permanent your opponents control with mana value N or less.		
 Lavinia, Azorius Renegade	residue	0	each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls.;whenever an opponent casts a spell, if no mana was spent to cast it, counter that spell.		
 Lavinia, Foil to Conspiracy	residue	0	activate only during an opponent's turn.;whenever you cast your second spell each turn, investigate.		
-Law-Rune Enforcer	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Law-Rune Enforcer	fully-supported	1			
 Lawbringer	residue	0	{T}, sacrifice ~: exile target red creature.		
 Lawless Broker	fully-supported	1			
 Lawmage's Binding	residue	0	enchanted creature can't attack or block, and its activated abilities can't be activated.		
@@ -18063,7 +18063,7 @@ Mosscoat Goriak	fully-supported	1
 Mossdog	fully-supported	1			
 Mossfire Egg	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Mossfire Valley	fully-supported	1			vrondiss
-Mosstodon	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Mosstodon	fully-supported	1			
 Mosswood Dreadknight // Dread Whispers	residue	0	when ~ dies, you may cast it from your graveyard as an adventure until the end of your next turn.		
 Mosswort Bridge	fully-supported	1			vrondiss
 Most Decrepit Old Bird // Speak Secrets	residue	0	mill N cards, then put an instant or sorcery card from among them into your hand.;threshold — ~ gets +N/+N as long as there are N or more cards in your graveyard.		
@@ -19929,7 +19929,7 @@ Path to the World Tree	residue	0	target opponent loses N life.;you create a N/N 
 Pathbreaker Ibex	residue	0	whenever ~ attacks, creatures you control gain trample and get +x/+x until end of turn, where x is the greatest power among creatures you control.		
 Pathbreaker Wurm	residue	0	as long as ~ is paired with another creature, both creatures have trample.;soulbond.		
 Pathfinding Axejaw	residue	0	when ~ enters, it explores.		
-Pathmaker Initiate	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Pathmaker Initiate	fully-supported	1			
 Pathrazer of Ulamog	residue	0	annihilator N.;~ can't be blocked except by N or more creatures.		
 Pathway Arrows	residue	0	equipped creature has "{M}, {T}: ~ deals N damage to target creature.;if a colorless creature is dealt damage this way, tap it.".		
 Patient Instructor	residue	0	when ~ enters, recruit.		
@@ -21393,7 +21393,7 @@ Ragefire Hellkite	residue	0	if you do, ~ gains double strike until end of turn.;
 Rageform	residue	0	manifest the top card of your library and attach ~ to it.;when ~ enters, it becomes an aura with enchant creature.		
 Ragemonger	residue	0	minotaur spells you cast cost {M} less to cast.;this effect reduces only the amount of colored mana you pay.		
 Raggadragga, Goreguts Boss	residue	0	each creature you control with a mana ability gets +N/+N.;it gets +N/+N and gains trample until end of turn.;whenever a creature you control with a mana ability attacks, untap it.;whenever you cast a spell, if at least N mana was spent to cast it, untap target creature.		
-Ragged Playmate	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Ragged Playmate	fully-supported	1			
 Ragged Recluse // Odious Witch	residue	0	at the beginning of your end step, if you discarded a card this turn, transform ~.;whenever ~ attacks, defending player loses N life and you gain N life.		
 Ragged Short Spear	residue	0	if you do, draw N cards.		
 Ragged Veins	residue	0	whenever enchanted creature is dealt damage, its controller loses that much life.		
@@ -21481,7 +21481,7 @@ Rakdos, Lord of Riots	residue	0	creature spells you cast cost {M} less to cast f
 Rakdos, Patron of Chaos	residue	0	at the beginning of your end step, target opponent may sacrifice N nonland, nontoken permanents of their choice.;if they don't, you draw N cards.		
 Rakdos, the Muscle	residue	0	activate only once each turn.;sacrifice another creature: ~ gains indestructible until end of turn.;tap it.;until your next end step, you may play those cards, and mana of any type can be spent to cast those spells.;whenever you sacrifice another creature, exile cards equal to its mana value from the top of target player's library.		
 Rakdos, the Showstopper	residue	0	destroy each creature whose coin comes up tails.;when ~ enters, flip a coin for each creature that isn't a demon, devil, or imp.		
-Rakeclaw Gargantuan	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Rakeclaw Gargantuan	fully-supported	1			
 Raking Canopy	residue	0	whenever a creature with flying attacks you, ~ deals N damage to it.		
 Raking Claws	fully-supported	1			
 Rakish Crew	residue	0	activate only as a sorcery.".;when ~ enters, create a N/N red mercenary creature token with "{T}: target creature you control gets +N/+N until end of turn.;whenever an outlaw you control dies, each opponent loses N life and you gain N life.		
@@ -25430,7 +25430,7 @@ Snarling Undorak	residue	0	morph {M}.;{M}: target beast creature gets +N/+N unti
 Snarling Warg	residue	0	as long as you control a goblin or orc, ~ gets +N/+N.		
 Snarling Wolf	fully-supported	1			
 Sneak Attack	residue	0	sacrifice the creature at the beginning of the next end step.;that creature gains haste.;{M}: you may put a creature card from your hand onto the battlefield.		
-Sneaking Guide	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Sneaking Guide	fully-supported	1			
 Sneaky Homunculus	residue	0	~ can't block or be blocked by creatures with power N or greater.		
 Sneaky Snacker	residue	0	when you draw your third card in a turn, return this card from your graveyard to the battlefield tapped.		
 Sneering Shadewriter	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
@@ -25811,7 +25811,7 @@ Speakeasy Server	fully-supported	1
 Speaker of the Heavens	residue	0	activate only if you have at least N life more than your starting life total and only as a sorcery.		
 Spear Spewer	fully-supported	1			
 Spear of Heliod	residue	0	{M}, {T}: destroy target creature that dealt damage to you this turn.		
-Spearbreaker Behemoth	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Spearbreaker Behemoth	fully-supported	1			
 Spearpoint Oread	residue	0	bestow {M}.		
 Special Move	residue	0	choose N —.;dash attack — put N +N/+N counters on target attacking or blocking creature you control.;foot toss — target creature you control deals damage equal to its power to any other target.;jump kick — destroy target artifact.;then sacrifice it.		
 Species 8472	residue	0	strange new worlds — when ~ enters, you gain life equal to the number of differently named lands you control.;~ can't be blocked by artifact creatures.;~ can't be the target of abilities from artifact sources your opponents control.		
@@ -27682,7 +27682,7 @@ Tavern Scoundrel	residue	0	whenever you win a coin flip, create N treasure token
 Tavern Swindler	residue	0	if you win the flip, you gain N life.;{T}, pay N life: flip a coin.		
 Tawnos's Coffin	residue	0	if you do, return the other exiled cards to the battlefield under their owner's control attached to that permanent.;note the number and kind of counters that were on that creature.;when ~ leaves the battlefield or becomes untapped, return that exiled card to the battlefield under its owner's control tapped with the noted number and kind of counters on it.;you may choose not to untap ~ during your untap step.;{M}, {T}: exile target creature and all auras attached to it.		
 Tawnos's Tinkering	residue	0	if it isn't a creature, it becomes a N/N creature in addition to its other types.;put N +N/+N counters on target artifact, creature, or land you control.;untap that permanent.		
-Tawnos's Wand	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Tawnos's Wand	fully-supported	1			
 Tawnos's Weaponry	residue	0	you may choose not to untap ~ during your untap step.;{M}, {T}: target creature gets +N/+N for as long as ~ remains tapped.		
 Tawnos, Solemn Survivor	residue	0	activate only as a sorcery.;mill N cards.;{M}, {T}, sacrifice N artifact tokens, exile an artifact or creature card from your graveyard: create a token that's a copy of the exiled card, except it's an artifact in addition to its other types.;{M}, {T}: create a token that's a copy of up to one target artifact token you control.		
 Tawnos, Urza's Apprentice	residue	0	you may choose new targets for the copy.;{M}, {T}: copy target activated or triggered ability you control from an artifact source.		
@@ -31496,7 +31496,7 @@ Westgate Regent	residue	0	ward—discard a card.;whenever ~ deals combat damage 
 Westvale Abbey // Ormendahl, Profane Prince	residue	0	{M}, {T}, sacrifice N creatures: transform ~, then untap it.		
 Wetland Sambar	fully-supported	1			
 Whack	residue	0	this spell costs {M} less to cast if it targets a white creature.		
-Whalebone Glider	compiler-unsupported	0	no residue: compiler unsupported (activated_target_stats: the engine never offers an activated ability that targets by power, toughness or mana value, review COMPILER-2026-12-31-3a82d78)		
+Whalebone Glider	fully-supported	1			
 Wharf Infiltrator	residue	0	if you do, create a N/N colorless eldrazi horror creature token.;skulk.;whenever you discard a creature card, you may pay {M}.		
 What Must Be Done	residue	0	choose one — ...;choose one —.;it enters with N additional +N/+N counters on it if it's a creature.;let the world burn — destroy all artifacts and creatures.;release juno — return target historic permanent card from your graveyard to the battlefield.		
 Wheel and Deal	residue	0	any number of target opponents each discard their hands, then draw N cards.		

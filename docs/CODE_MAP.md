@@ -12,7 +12,7 @@ One line per module: what it reads. Open the one you need; find a pattern row wi
 - pattern_words: number and type words
 - pattern_missing: what the schema lacks
 - pipeline: assembles the card
-- activated_extras: activation limits, targets never offered
+- activated_extras: activation limits
 - amounts: computed amounts
 - attack_duty: must attack, Chaos Dragon
 - attack_goad: unblocked, goad, historic
