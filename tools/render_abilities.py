@@ -128,7 +128,7 @@ def trig(t, ctx):
         need(t, "on source", f"trigger {on}"); c = s.get("controller")
         whose = {"you": "your", "opponent": "each opponent's", None: "each player's"}.get(c)
         if on == "upkeep": return "at the beginning of " + (whose if c else alt("each player's", "each")) + " upkeep"
-        if on == "endStep": return "at the beginning of " + (whose if c else alt("each player's", "each")) + " end step"
+        if on == "endStep": return "at the beginning of " + (whose if c else alt("each player's", "each", "the")) + " end step"
         if on == "firstMainPhase": return "at the beginning of " + whose + " first main phase"
         if on == "draw": return {"you": "whenever you draw a card", "opponent": "whenever an opponent draws a card"}[c]
         if on == "rollsDice": ctx["rolls"] = True; return "whenever you roll one or more dice"

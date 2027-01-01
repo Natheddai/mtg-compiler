@@ -1227,10 +1227,52 @@
       "residue": []
     },
     "sac-001": {
-      "card": null,
-      "residue": [
-        "Sacrifice a creature: You gain 1 life."
-      ]
+      "card": {
+        "abilities": [
+          {
+            "costs": [
+              {
+                "cost": "sacrifice",
+                "selector": {
+                  "controller": "you",
+                  "of": "permanent",
+                  "types": [
+                    "Creature"
+                  ]
+                }
+              }
+            ],
+            "effects": [
+              {
+                "amount": 1,
+                "node": "gainLife",
+                "target": {
+                  "controller": "you",
+                  "of": "player"
+                }
+              }
+            ],
+            "kind": "activated"
+          }
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "id": "sac_outlet",
+        "manaCost": "{B}",
+        "name": "Sac Outlet",
+        "oracleId": "sac-001",
+        "power": 1,
+        "subtypes": [
+          "Imp"
+        ],
+        "text": "Sacrifice a creature: You gain 1 life.",
+        "toughness": 1,
+        "types": [
+          "Creature"
+        ]
+      },
+      "residue": []
     },
     "sage-owl-test-001": {
       "card": {
@@ -2966,5 +3008,5 @@
     }
   },
   "dsl": "0.49",
-  "engine": "0.3.86"
+  "engine": "0.3.90"
 }

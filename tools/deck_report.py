@@ -40,7 +40,7 @@ from mtg_compiler import x_costs  # noqa: E402
 from mtg_compiler import batch5, batch12  # noqa: E402
 from mtg_compiler.corpus import is_basic  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
-from mtg_compiler.engine_checkcard import EXIT_PASS, checker_available, run_checker  # noqa: E402
+from mtg_compiler.engine_checkcard import EXIT_PASS, CheckerResult, checker_available, run_checker  # noqa: E402
 from mtg_compiler.keywords import extract_keywords  # noqa: E402
 from mtg_compiler.normalize import (  # noqa: E402
     land_mana_blocker, normalize_card, split_sentences, stripped_cost_text)
@@ -372,17 +372,22 @@ def judge_card(name: str, scry: dict | None, oracle: ManifestOracle, schema: dic
     if not use_checker:
         rec["checkerVerdict"] = "skipped (dotnet unavailable)"
         return rec
-    fd, path = tempfile.mkstemp(suffix=".json")
-    try:
-        with open(fd, "w", encoding="utf-8") as f:
-            json.dump(doc, f)
-        result = run_checker(path)
-    finally:
-        Path(path).unlink(missing_ok=True)
+    result = check_cards([card], dsl)
     rec["checkerVerdict"] = result.status
     rec["checkerReport"] = result.report if result.report is not None else result.stdout.strip()
     rec["fullySupported"] = (result.exit_code == EXIT_PASS)
     return rec
+
+
+def check_cards(cards: list[dict], dsl: str, timeout: float = 30.0) -> CheckerResult:
+    """One run of the engine checker on one file that holds `cards`."""
+    fd, path = tempfile.mkstemp(suffix=".json")
+    try:
+        with open(fd, "w", encoding="utf-8") as f:
+            json.dump({"schemaVersion": dsl, "cards": cards}, f)
+        return run_checker(path, timeout=timeout)
+    finally:
+        Path(path).unlink(missing_ok=True)
 
 
 def build_report(decks_dir: Path, oracle_paths: list[Path], manifest: dict, schema: dict,

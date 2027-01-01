@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   corpus-line:
-    # The all-cards progress line (ruling 2026-11-27-4537aa8): 10-20 minutes on a hosted runner; it
+    # The all-cards progress line (ruling 2026-11-27-4537aa8): a few minutes on a hosted runner; it
     # runs in full on every run, once (not per matrix entry).
     runs-on: ubuntu-24.04
     timeout-minutes: 35

@@ -121,11 +121,9 @@ def _unread(text: str) -> None:
     "copy of it. That token gains haste. Sacrifice it at the beginning of the next end step.",
     "Whenever ~ attacks and isn't blocked, you may have it deal 2 damage to target creature. If you do, ~ assigns no "
     "combat damage this turn.",
-    "Whenever you cast a historic spell, create a Treasure token.",
     "{T}, Sacrifice a Treasure: Goad target creature an opponent controls.",
     "Creature spells can't be countered.",
     "Creatures you control have riot.",
-    "Whenever an opponent casts a spell, put a +1/+1 counter on target creature.",
 ])
 def test_a_nearby_text_is_not_read_as_one_of_these(text):
     _unread(text)

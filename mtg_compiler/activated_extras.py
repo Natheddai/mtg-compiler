@@ -1,4 +1,4 @@
-"""Two readers around activated abilities, and one refusal (ruling COMPILER-2026-12-04-03b91df item 1; engine 0.3.31, DSL 0.17+).
+"""Two readers around activated abilities (ruling COMPILER-2026-12-04-03b91df item 1; engine 0.3.31, DSL 0.17+).
 
 Neither is a pattern of its own: the ability underneath is always read by the patterns that already exist (C8), and
 the manifest decides what is emitted (C3).
@@ -14,8 +14,6 @@ the manifest decides what is emitted (C3).
   second effect: "<costs>: <A>. You gain N life." -> the second sentence on an activated ability's own line is a second
                 effect of that ability (`implementedEffectsMax`), a `gainLife` on `you` (`activatedTargets.gainLife`).
                 Only that one wording is read; any other second sentence stays residue (C4).
-  never offered: an activated ability whose target on the battlefield is described by power, toughness or mana value
-                (`unoffered_target`), asked of the finished card, whichever reader read it.
 """
 
 from __future__ import annotations
@@ -105,38 +103,3 @@ def gain_life_effect(sentence: str) -> dict | None:
         return None
     n = m.group("n").lower()
     return {"node": "gainLife", "target": "you", "amount": int(n) if n.isdigit() else _NUMBER[n]}
-
-
-_OTHER_ABILITIES = ("triggered", "static", "replacement", "keyword")
-
-
-def _activated(node):
-    """Every activated ability in `node`: the card's own, a face's, a granted one's or a token's."""
-    if isinstance(node, dict):
-        if node.get("kind") == "activated":
-            yield node
-        node = list(node.values())
-    for v in node if isinstance(node, list) else ():
-        yield from _activated(v)
-
-
-def _targets_by_stats(node) -> bool:
-    """A target on the battlefield with `stats`, its own or an alternative's, outside any ability inside this one."""
-    if isinstance(node, list):
-        return any(_targets_by_stats(v) for v in node)
-    if not isinstance(node, dict) or node.get("kind") in _OTHER_ABILITIES:
-        return False
-    if node.get("mode") == "target" and node.get("of") in ("permanent", "any") \
-            and any("stats" in s for s in (node, *node.get("anyOf", []))):
-        return True
-    return any(_targets_by_stats(v) for v in node.values())
-
-
-def unoffered_target(card: dict) -> Refused | None:
-    """The named refusal `activated_target_stats`, for a card the manifest takes and the engine never lets anyone use: up to
-    0.3.88 it checks such a target without its power, toughness and mana value, so nothing fits. A trigger or a spell takes
-    another path and works. Delete this, its line in `finished_card.py` and O-38 when the pin has the repair."""
-    if not any(_targets_by_stats([v for k, v in a.items() if k != "costs"]) for a in _activated(card)):
-        return None
-    return Refused("activated_target_stats", "the engine never offers an activated ability that targets by power, toughness "
-                                             "or mana value, review COMPILER-2026-12-31-3a82d78")

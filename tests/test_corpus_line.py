@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import corpus_line as cl  # noqa: E402
 from conftest import require_checker_or_skip  # noqa: E402
+from mtg_compiler.engine_checkcard import CheckerResult  # noqa: E402
 
 ORACLE = ROOT / "data" / "oracle" / "oracle-cards-20261127.jsonl.gz"
 SUMMARY = ROOT / "output" / "v06" / "corpus-line.json"
@@ -107,21 +108,64 @@ def test_real_cards_end_to_end(entries):
     assert cl.status_of("Mutagenic Growth", records["Mutagenic Growth"]) == "fully-supported"
 
 
-def test_each_worker_thread_judges_with_its_own_oracle(entries, monkeypatch):
-    # ManifestOracle.check keeps its findings on the instance: a shared one lets two threads mix verdicts (C5).
-    import threading
-    seen: dict[int, set[int]] = {}
+def _asked(*ids):
+    return {i: {"compilerVerdict": "supported", "card": {"id": i}} for i in ids}
 
-    def fake(name, card, oracle, *_args):
-        seen.setdefault(id(oracle), set()).add(threading.get_ident())
-        return {"name": name}
 
-    monkeypatch.setattr(cl, "judge_card", fake)
-    cards = cl.universe_of(entries)[:200]
+def _result(outcomes: dict[str, str]):
+    rows = [{"card": i, "outcome": o, "reason": f"{i} {len(outcomes)}"} for i, o in outcomes.items()]
+    code = 1 if "fail" in outcomes.values() else 2 if "unsupported" in outcomes.values() else 0
+    return CheckerResult(code, "", "", {"engine": "e", "results": rows})
+
+
+def test_a_card_that_does_not_pass_among_others_is_run_again_alone(monkeypatch):
+    runs = []
+
+    def fake(cards, dsl, timeout=30.0):
+        ids = [c["id"] for c in cards]
+        runs.append(ids)
+        spoiled = {"spoiled": "fail" if len(ids) > 1 else "pass", "bad": "fail", "never": "unsupported"}
+        return _result({i: spoiled.get(i, "pass") for i in ids})
+    monkeypatch.setattr(cl, "check_cards", fake)
+    records = {**_asked("good", "spoiled", "bad", "never"), "other": {"compilerVerdict": "unsupported", "card": {"id": "other"}}}
+    cl.check_all(records, jobs=2)
+    assert runs[0] == ["good", "spoiled", "bad", "never"] and sorted(r[0] for r in runs[1:]) == ["bad", "never", "spoiled"]
+    assert {n: (r["checkerVerdict"], r["fullySupported"]) for n, r in records.items() if n != "other"} == {
+        "good": ("pass", True), "spoiled": ("pass", True), "bad": ("fail", False), "never": ("unsupported", False)}
+    assert records["bad"]["checkerReport"]["results"] == [{"card": "bad", "outcome": "fail", "reason": "bad 1"}]
+    assert "checkerVerdict" not in records["other"]
+
+
+def test_a_card_passes_among_others_only_when_its_tokens_do(monkeypatch):
+    def fake(cards, dsl, timeout=30.0):
+        if len(cards) == 1:
+            return _result({"maker": "fail"})
+        return _result({"maker": "pass", "fine": "pass", "maker::token::0": "pass", "maker::token::1": "fail",
+                        "fine::token::0": "pass"})
+    monkeypatch.setattr(cl, "check_cards", fake)
+    records = _asked("maker", "fine")
+    cl.check_all(records, jobs=1)
+    assert [r["checkerVerdict"] for r in records.values()] == ["fail", "pass"]
+
+
+@pytest.mark.parametrize("report", [None, {"results": []}, {"results": [{"card": "b", "outcome": "pass"},
+                                                                       {"card": "a", "outcome": "pass"}]}])
+def test_a_run_that_does_not_name_its_cards_in_order_decides_nothing(monkeypatch, report):
+    def fake(cards, dsl, timeout=30.0):
+        return CheckerResult(0, "", "", report) if len(cards) > 1 else _result({cards[0]["id"]: "fail"})
+    monkeypatch.setattr(cl, "check_cards", fake)
+    records = _asked("a", "b")
+    cl.check_all(records, jobs=1)
+    assert [r["checkerVerdict"] for r in records.values()] == ["fail", "fail"]
+
+
+def test_each_worker_judges_with_its_own_oracle(entries):
+    # ManifestOracle.check keeps its findings on the instance: a shared one could mix verdicts (C5).
+    cards = [c for c in cl.universe_of(entries)[:400]]
     ctx = cl.load_context()
-    cl.judge_all(cards, ctx, jobs=4)
-    assert id(ctx["oracle"]) not in seen
-    assert all(len(threads) == 1 for threads in seen.values())
+    ctx["oracle"] = None
+    four, one = ({n: r["compilerVerdict"] for n, r in cl.judge_all(cards, ctx, jobs=j).items()} for j in (4, 1))
+    assert four == one and {"supported", "unsupported", None} <= set(four.values())
 
 
 def test_committed_summary_was_built_from_the_committed_inputs():

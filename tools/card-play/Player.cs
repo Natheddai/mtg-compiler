@@ -47,6 +47,7 @@ sealed class Game(CardDatabase db, JsonElement script)
     private GameEngine engine = null!;
     private readonly Queue<JsonElement> answers = new();
     private readonly List<string> asked = [];
+    private List<string> costOffered = [];
     private List<JsonElement> targets = [];
     private int step;
 
@@ -75,6 +76,7 @@ sealed class Game(CardDatabase db, JsonElement script)
             if (engine.Status.ActivePlayer != 0) continue;
             answers.Clear();
             asked.Clear();
+            costOffered = [];
             step = 0;
             try
             {
@@ -529,7 +531,16 @@ sealed class Game(CardDatabase db, JsonElement script)
                     Send(new AbilityCostChoiceResponse(id, p, pick));
                     break;
                 }
-            case AbilityCostChoiceRequest: Send(new AbilityCostChoiceResponse(id, p, 0)); break;
+            case AbilityCostChoiceRequest c:   // "cost": what is paid, by name (one of the sets offered); the sets offered are kept
+                {
+                    var named = engine.ViewFor(p).Battlefield.Select(x => (x.ObjectId, x.DefinitionId))
+                        .Concat(engine.ViewFor(p).Self.Hand.Select(x => (x.ObjectId, x.DefinitionId))).ToDictionary(x => x.ObjectId, x => x.DefinitionId);
+                    costOffered = [.. c.Options.Select(o => string.Join("+", o.Select(x => named[x]).Order()))];
+                    int pick = Answer("cost") is { } paid ? costOffered.IndexOf(string.Join("+", Strings(paid).Order())) : 0;
+                    Expect(pick >= 0, $"the cost cannot be paid so; offered: {string.Join(", ", costOffered)}");
+                    Send(new AbilityCostChoiceResponse(id, p, pick));
+                    break;
+                }
             case ManaPaymentRequest m: Send(new ManaPaymentResponse(id, p, Generic(m.Cost, m.Available))); break;
             case ManaChoiceRequest m:
                 {
@@ -721,6 +732,10 @@ sealed class Game(CardDatabase db, JsonElement script)
                     var dice = engine.Log.OfType<DiceRolledEvent>().ToList();
                     Same(dice.Sum(e => e.Ignored?.Length ?? 0), f.Value, "dice ignored");
                     Expect(dice.All(e => e.Ignored is not { Length: > 0 } low || low.Max() <= e.Results.Min()), "a higher die was ignored");
+                    break;
+                case "costOffered":   // what the last question about a cost offered, each kind of set once
+                    var sets = costOffered.Distinct().Order().ToList();
+                    Expect(sets.SequenceEqual(Strings(f.Value).Order()), $"offered as a cost [{string.Join("; ", sets)}]");
                     break;
                 case "asked":   // the questions asked since the last such check, exactly
                     var list = Strings(f.Value);

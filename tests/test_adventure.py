@@ -124,8 +124,6 @@ def test_other_multi_face_layouts_stay_rejected():
     "At the beginning of your precombat main phase, add {R}{R}.",
     "At the beginning of your second main phase, add {R}{R}.",
     "At the beginning of each player's first main phase, add {R}{R}.",
-    "At the beginning of your first main phase, add {R}{G}.",
-    "At the beginning of your first main phase, add {R} or {G}.",
 ])
 def test_slice_g_shapes_do_not_over_match(text):
     abilities, spell, _modes, residue, _missing = parse_text(text, ORACLE_STAMP)

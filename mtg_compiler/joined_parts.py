@@ -11,7 +11,7 @@ import copy
 import json
 import re
 
-from . import batch2, batch3, batch4, dice, events, mana_timing, object_phrases, optional  # noqa: F401  (batch2 first: the batches import each other)
+from . import batch2, batch3, batch4, chosen_costs, dice, events, mana_timing, object_phrases, optional, trigger_heads  # noqa: F401  (batch2 first: the batches import each other)
 from .search import Refused
 from .version import dsl_at_least
 
@@ -28,7 +28,7 @@ ABILITY_WORDS = (
     "Spell mastery", "Strive", "Survival", "Sweep", "Tempting offer", "Threshold", "Undergrowth", "Valiant", "Void",
     "Will of the council")
 FLAVOR_WORDS = ("Stunning Strike", "Sleight of Hand", "Smear Campaign", "Psychic Blades", "Blood Drain", "Chapter Master",
-                "Gathered Swarm", "Seismic Takedown")
+                "Gathered Swarm", "Seismic Takedown", "Combat Inspiration", "Lord of Chaos")
 
 _SELF = re.compile(r"(?:\bthis (?:creature|artifact|enchantment|land|Aura|Equipment|Vehicle|token|spell|permanent)\b|~)(?!')")
 _PRONOUN = re.compile(r"\b(?:it|its|itself|that|those|they|them|their|he|she|his|her|him|this way|the token|the card)\b", re.I)
@@ -86,9 +86,39 @@ class _Reader:
                 plain = full
             plain.pop("effects")
             return plain
-        return None
+        return self._new_head(head, condition, tail)
+
+    def _new_head(self, head: str, condition: str, tail: str) -> dict | None:
+        """A phrase of `trigger_heads`. Its "if" clause is the one the readers know at the beginning of an upkeep, and may
+        not speak of the trigger's own object."""
+        trigger = None if tail else trigger_heads.read(head, self.man)
+        if trigger is None:
+            return None
+        ability = {"kind": "triggered", "trigger": trigger}
+        if condition:
+            known = None if _PRONOUN.search(condition) else self.head("At the beginning of your upkeep", condition, "")
+            if known is None or set(known) != {"kind", "trigger", "interveningIf"}:
+                return None
+            ability["interveningIf"] = known["interveningIf"]
+        return ability
 
     def cost(self, costs: str) -> dict | None:
+        """The cost list -> the activated ability without its effects: the costs the readers know, and those of
+        `chosen_costs` put back in their places."""
+        known = self._known_cost(costs)
+        if known is not None:
+            return known
+        mine, rest = chosen_costs.split(costs, self.man)
+        if not mine:
+            return None
+        host = self._known_cost(", ".join(rest)) if rest else {"kind": "activated", "costs": []}
+        if host is None or set(host) != {"kind", "costs"} or len(host["costs"]) != len(rest):
+            return None
+        for i, c in mine:
+            host["costs"].insert(i, c)
+        return host if len({c["cost"] for c in host["costs"]}) == len(host["costs"]) else None      # no cost kind twice
+
+    def _known_cost(self, costs: str) -> dict | None:
         for known in ("Draw a card.", "You gain 3 life.", "~ gets +1/+1 until end of turn."):
             got = self._one(f"{costs}: {known}", "activated") or self._one(f"{_SELF.sub('~', costs)}: {known}", "activated")
             if got is not None and len(got["effects"]) == 1 and got.get("costs"):
@@ -361,6 +391,7 @@ class _Reader:
         others = re.sub(r"\{[^}]*\}|" + _SELF.pattern + r"|\b(?:Sacrifice|Pay|\d+|life|Remove|counters?|from|Discard|Exile|card)\b",
                         "", costs)
         only = (_SELF.search(costs) or "Discard this card" in costs) and not re.search(r"\b(?:an?other|creature|artifact|land|permanent)\b", others)
+        only = only and not chosen_costs.takes_an_object(host["costs"])
         effects = self.effects(body, {"place": "activated", "another": True, "it": {"self": True} if only else None})
         if effects is None:
             return None

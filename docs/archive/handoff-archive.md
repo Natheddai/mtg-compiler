@@ -73,6 +73,8 @@ C18, branch `claude/project-thread-p0yfsa`, PR open for review. New: `mtg_compil
 - **O-34 — Engine ask (C11):** `destroy` and exile on the word `targetArtifactOrEnchantment` are built only for "destroy up to X" (28 cards, compiler-unsupported; Disenchant, Naturalize).
 - **O-35 — Checker asks (C12):** the checker fails six non-deck cards with flashback: it casts the spell again with no legal target (Ancient Grudge, Bash to Bits, Ray of Revelation), with too little mana (Fervent Denial), taps a summoning-sick creature for an ability (Omnispell Adept), or offers Orc Sureshot's trigger no opposing creature (603.3d).
 - **O-36 — Checker ask (C17):** Battle-Mad Ronin fails 0.3.80, "creature has a blocks trigger but cannot block" (bushido alone passes).
+- **O-38** 23 right cards are refused by name (`activated_extras.unoffered_target`), 21 the checker passed and Tawnos's Wand and Whalebone Glider: the engine never offers an activated ability that targets by power, toughness or mana value (`QualityMatches` without `full: true`, up to 0.3.88). When the pin has the repair, delete the refusal and its tests. Closed 2027-01-01: the pin has the repair.
+- **O-39** 24 right cards stop at the checker: it casts a noncreature permanent, then looks for its hand ability in the hand (16), can't find what an opponents' group reaches (4), runs out of mana or has no target (4). `reports/2027-01-01-7231faa.md`.
 
 #### Next <!-- budget 1500 -->
 1. Reviewer: C18 PR, then relay the decks and card status.

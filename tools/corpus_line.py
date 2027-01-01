@@ -7,8 +7,8 @@ COMPILER-2026-12-10-unset-ban: every ``set_type == "funny"`` card except 33 name
 printing Scryfall chose for the entry, so a paper card whose chosen printing is digital-only (Plateau,
 Sylvan Tutor) would be dropped. Every card is judged by
 ``deck_report.judge_card``: compiled, judged by ``ManifestOracle`` and, only when the compiler calls it
-supported, run through the vendored engine checker, one card per file. A card is fully supported only
-when the checker passes it.
+supported, run through the vendored engine checker (``check_all``: many cards per file, and a card that fails
+there once more alone). A card is fully supported only when the checker passes it.
 
 The two deck numbers are over the distinct cards of ``data/decks-precon`` and ``data/decks`` (basics
 included), judged from the same file. A deck card is looked up in the whole file, so a deck card the
@@ -26,9 +26,9 @@ import argparse
 import gzip
 import hashlib
 import json
+import multiprocessing
 import os
 import sys
-import threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -38,11 +38,11 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from blocker_triage import blockers, normalize_phrase  # noqa: E402
-from deck_report import ORACLE_STAMP, compile_card, judge_card  # noqa: E402
+from deck_report import ORACLE_STAMP, check_cards, compile_card, judge_card  # noqa: E402
 from mtg_compiler.card_pool import in_card_pool  # noqa: E402
 from mtg_compiler.corpus import nfc, template_of  # noqa: E402
 from mtg_compiler.decks import load_decks  # noqa: E402
-from mtg_compiler.engine_checkcard import checker_available  # noqa: E402
+from mtg_compiler.engine_checkcard import EXIT_PASS, checker_available  # noqa: E402
 from mtg_compiler.oracle_v06 import ManifestOracle  # noqa: E402
 from mtg_compiler.version import ENGINE_VERSION  # noqa: E402
 
@@ -87,22 +87,62 @@ def load_context() -> dict:
     return {"manifest": manifest, "schema": schema, "oracle": ManifestOracle(manifest)}
 
 
+# Cards in one checker file. A run of the checker costs most of a second to start and little per card.
+BATCH = 140
+_worker: dict = {}
+
+
+def _start_worker(manifest: dict, schema: dict) -> None:
+    """`ManifestOracle.check` keeps its findings on the instance, so every process has its own (C5)."""
+    _worker.update(manifest=manifest, schema=schema, oracle=ManifestOracle(manifest))
+
+
+def _compile_one(c: dict) -> dict:
+    return judge_card(c["name"], c, _worker["oracle"], _worker["schema"], ORACLE_STAMP, False, _worker["manifest"])
+
+
+def _passed_together(cards: list[dict]) -> list[dict | None]:
+    """The report of each card that passes in one checker run of them all, None for every other card. A card passes when
+    its own row and the row of every token it makes ("<id>::token::0") pass."""
+    result = check_cards(cards, ORACLE_STAMP, timeout=600.0)
+    rows = result.report.get("results", []) if isinstance(result.report, dict) else []
+    by_id: dict[str, list[dict]] = {}
+    for r in rows:
+        by_id.setdefault(r["card"].split("::")[0], []).append(r)
+    if [r["card"] for r in rows if "::" not in r["card"]] != [c["id"] for c in cards] or len(by_id) != len(cards):
+        return [None] * len(cards)
+    return [{**result.report, "results": own} if all(r["outcome"] == "pass" for r in own) else None
+            for own in (by_id[c["id"]] for c in cards)]
+
+
+def check_all(records: dict[str, dict], jobs: int) -> None:
+    """The engine checker's verdict on every record the compiler calls supported, set in place. Many cards share a run;
+    one that doesn't pass there is run again alone, and that verdict and reason count: the checker takes its helper cards
+    from the file, so a neighbour can spoil a card's turn (ruling COMPILER-2027-01-01-costs-and-triggers)."""
+    asked = [n for n in records if records[n]["compilerVerdict"] == "supported"]
+    batches = [asked[i:i + BATCH] for i in range(0, len(asked), BATCH)]
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        together = pool.map(lambda names: _passed_together([records[n]["card"] for n in names]), batches)
+        reports = {n: r for names, rows in zip(batches, together) for n, r in zip(names, rows)}
+        alone = [n for n in asked if reports[n] is None]
+        for n, result in zip(alone, pool.map(lambda n: check_cards([records[n]["card"]], ORACLE_STAMP), alone)):
+            records[n].update(checkerVerdict=result.status, fullySupported=result.exit_code == EXIT_PASS,
+                              checkerReport=result.stdout.strip() if result.report is None else result.report)
+    for n, report in reports.items():
+        if report is not None:
+            records[n].update(checkerVerdict="pass", fullySupported=True, checkerReport=report)
+
+
 def judge_all(cards: list[dict], ctx: dict, jobs: int) -> dict[str, dict]:
-    """name -> deck_report record. Any exception ends the run: a compiler crash is never a count (C4).
-
-    `ManifestOracle.check` keeps its findings on the instance, so one oracle shared by the worker threads can
-    give a card another card's verdict (C5). Each thread builds its own from the manifest."""
-    local = threading.local()
-
-    def one(c: dict) -> dict:
-        if not hasattr(local, "oracle"):
-            local.oracle = ManifestOracle(ctx["manifest"])
-        return judge_card(c["name"], c, local.oracle, ctx["schema"], ORACLE_STAMP, True, ctx["manifest"])
+    """name -> deck_report record. Any exception ends the run: a compiler crash is never a count (C4)."""
     names = [nfc(c["name"]) for c in cards]
     if len(set(names)) != len(names):
         raise ValueError("two cards share a name: records would overwrite each other")
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        return dict(zip(names, pool.map(one, cards)))
+    method = "fork" if "fork" in multiprocessing.get_all_start_methods() else "spawn"
+    with multiprocessing.get_context(method).Pool(jobs, _start_worker, (ctx["manifest"], ctx["schema"])) as pool:
+        records = dict(zip(names, pool.map(_compile_one, cards, chunksize=50)))
+    check_all(records, jobs)
+    return records
 
 
 def duplicate_ids(ids_by_name: dict[str, str]) -> dict[str, list[str]]:

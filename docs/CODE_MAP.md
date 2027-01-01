@@ -12,7 +12,7 @@ One line per module: what it reads. Open the one you need; find a pattern row wi
 - pattern_words: number and type words
 - pattern_missing: what the schema lacks
 - pipeline: assembles the card
-- activated_extras: activation limits, targets never offered
+- activated_extras: activation limits
 - amounts: computed amounts
 - attack_duty: must attack, Chaos Dragon
 - attack_goad: unblocked, goad, historic
@@ -31,6 +31,7 @@ One line per module: what it reads. Open the one you need; find a pattern row wi
 - batch13: equip and cast costs, mass effects
 - batch14: kept and counted mana
 - choices: bulleted modes, gift
+- chosen_costs: sacrifice, discard, exile as costs
 - chosen_destroy: destroy the chosen
 - class_levels: Classes
 - bonus_body: "gets ... and has ..."
@@ -61,6 +62,7 @@ One line per module: what it reads. Open the one you need; find a pattern row wi
 - stack_copies: copies on the stack
 - token_copy: copy tokens
 - tokens: tokens
+- trigger_heads: combat, end step, cast, damage triggers
 - trigger_targets: attach targets
 - watchers: others entering
 - written_out: cycling, prowess, exalted as abilities

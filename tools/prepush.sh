@@ -11,7 +11,7 @@ export CI=1  # a missing checker fails the run instead of skipping it
 python tools/deck_report.py >/dev/null
 python tools/publish_decks.py
 python tools/blocker_triage.py >/dev/null
-python tools/corpus_line.py  # all Commander-legal cards, 20 minutes or more
+python tools/corpus_line.py  # all Commander-legal cards, about 3 minutes
 python tools/text_check.py
 
 # Nothing may differ from what is committed: stale output (C5) or an uncommitted edit.
