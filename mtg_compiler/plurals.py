@@ -24,7 +24,7 @@ IRREGULAR: dict[str, str] = {
     "Caribou": "Caribou", "Bison": "Bison", "Equipment": "Equipment",
     # regular, but the ending is one the "+s" rule does not trust
     "Nymph": "Nymphs", "Wraith": "Wraiths", "Slith": "Sliths", "Serf": "Serfs",
-    "Lhurgoyf": "Lhurgoyfs", "Hippo": "Hippos", "Armadillo": "Armadillos", "Kangaroo": "Kangaroos",
+    "Lhurgoyf": "Lhurgoyfs", "Hippo": "Hippos", "Rhino": "Rhinos", "Armadillo": "Armadillos", "Kangaroo": "Kangaroos",
     "Hippogriff": "Hippogriffs",
 }
 

@@ -323,7 +323,7 @@ def _parse_text(
     from .keywords import extract_keywords
     from .normalize import mark_after_activated
 
-    chosen = choices.read_text(oracle_text, events._manifest(), dsl, _parse_text)   # P160-P163: bullets and gift (0.43)
+    chosen = choices.read_text(oracle_text, events._manifest(), dsl, _parse_text, parse_text)   # P160-P163: bullets and gift (0.43)
     if chosen is not None:
         return chosen
     classed = class_levels.read_text(oracle_text, events._manifest(), dsl, _parse_text)   # P212 (0.46)

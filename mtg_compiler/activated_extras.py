@@ -135,7 +135,7 @@ def _targets_by_stats(node) -> bool:
 def unoffered_target(card: dict) -> Refused | None:
     """The named refusal `activated_target_stats`, for a card the manifest takes and the engine never lets anyone use: up to
     0.3.88 it checks such a target without its power, toughness and mana value, so nothing fits. A trigger or a spell takes
-    another path and works. Delete this, its two callers and O-38 when the pin has the repair."""
+    another path and works. Delete this, its line in `finished_card.py` and O-38 when the pin has the repair."""
     if not any(_targets_by_stats([v for k, v in a.items() if k != "costs"]) for a in _activated(card)):
         return None
     return Refused("activated_target_stats", "the engine never offers an activated ability that targets by power, toughness "

@@ -1,6 +1,7 @@
 """Choices a card prints: bulleted modes, a bulleted word chosen as it enters, and "Gift a card" (DSL 0.43).
 
 P160  Choose one — <bullets>  (a spell, or "<costs>: Choose one —") -> `modes`, each bullet read on its own
+P160  Choose one or both — <two bullets>  (a spell) -> `least` 1, `most` 2 (700.2d)
 P161  "... If you control a commander as you cast this spell, you may choose both instead." -> `mostIf`
 P162  As ~ enters, choose <word> or <word>. <bullets "Word — ability"> -> entry `choose word` + `ifChosen`
 P163  Gift a card. <spell> -> `spell.gift`
@@ -19,7 +20,7 @@ from .version import dsl_at_least
 
 SINCE = "0.43"
 _HEADER = re.compile(r"(?:(?P<costs>[^:\n]+): )?Choose one(?P<both>\. If you control a commander as you cast this spell, "
-                     r"you may choose both instead\.| —)\s*")
+                     r"you may choose both instead\.| or both —| —)\s*")
 _WORD = re.compile(r"As (?:~|this (?:artifact|creature|enchantment)) enters, choose (?P<a>[A-Z][a-z]+) or "
                    r"(?P<b>[A-Z][a-z]+)\.\s*")
 _BULLET = re.compile(r"• (?:(?P<name>[A-Z][A-Za-z' ]+?) — )?(?P<text>.+)")
@@ -83,6 +84,9 @@ def _modes(header: re.Match, bullets: list[re.Match], man: dict, dsl: str, parse
     if spec is None:
         return Refused("modal_modes", "the pinned manifest has no modes at this stamp")
     activated = header.group("costs") is not None
+    either = header.group("both") == " or both —"
+    if either and (activated or len(bullets) != 2):
+        return None
     listed = []
     for b in bullets:
         mode = _mode(b.group("text"), man, dsl, parse)
@@ -93,8 +97,8 @@ def _modes(header: re.Match, bullets: list[re.Match], man: dict, dsl: str, parse
         if b.group("name"):
             mode = {"name": b.group("name"), **mode}
         listed.append(mode)
-    modes = {"least": 1, "most": 1, "list": listed}
-    if header.group("both") != " —":
+    modes = {"least": 1, "most": 2 if either else 1, "list": listed}
+    if header.group("both") not in (" —", " or both —"):
         if "controlsCommander" not in spec.get("mostIfConditions", []) or len(listed) != 2:
             return Refused("modal_modes", "the pinned manifest has no mostIf for this condition")
         modes["mostIf"] = {"most": 2, "if": {"condition": "controlsCommander"}}
@@ -114,8 +118,9 @@ def _merge(parts: list[tuple]) -> tuple:
     return abilities, spell, None, residue, missing
 
 
-def read_text(oracle_text: str, man: dict, dsl: str, parse) -> tuple | None:
-    """`parse_text`'s result for a text holding one of these choices, or None for any other text."""
+def read_text(oracle_text: str, man: dict, dsl: str, parse, parse_mode=None) -> tuple | None:
+    """`parse_text`'s result for a text holding one of these choices, or None for any other text. `parse_mode` reads one
+    mode: a mode may be a joined text (`joined_parts.py`)."""
     if not dsl_at_least(dsl, SINCE):
         return None
     lines = _lines(oracle_text)
@@ -136,7 +141,7 @@ def read_text(oracle_text: str, man: dict, dsl: str, parse) -> tuple | None:
         bullets = [_BULLET.fullmatch(ln) for ln in lines[i + 1:j]]
         if len(bullets) < 2 or not all(bullets):
             return None
-        block = (_modal_block(header, bullets, lines[i:j], man, dsl, parse) if header
+        block = (_modal_block(header, bullets, lines[i:j], man, dsl, parse_mode or parse) if header
                  else _word_block(word, bullets, lines[i:j], man, dsl, parse))
         if block is None:
             return None

@@ -5,17 +5,22 @@ P183  Each <Subtype> you control gets +N/+M as long as it's a creature.
 P184  Creatures that share a color | creature type with equipped creature get +N/+M.
 P185  <self> can be attached only to a legendary creature.              -> the card field `attachOnlyTo`
 P186  <self> enters with a <kind> counter on it for each creature you control of the chosen type.
+P232  [All | Each | Other] <description> [you control | your opponents control] get +N/+M [and have <keywords>], or have
+      <keywords>, for every group the manifest can describe (type, subtype, token, untapped, other). "All" and no owner reach
+      every player's; a type name without "creature" is a permanent of that type (`read_group`, 0.49).
 """
 
 from __future__ import annotations
 
 import re
 
-from . import batch10, cost_modifiers
+from . import batch10, bonus_body, cost_modifiers, object_phrases
 from .search import Refused
 from .version import dsl_at_least
 
 SINCE = "0.45"
+GROUP_SINCE = "0.49"
+_GROUP = re.compile(r"(?P<np>[A-Z][A-Za-z -]*?) (?P<body>(?P<one>gets|has|get|have) .+)\.")
 _SELF = r"(?:~|[Tt]his (?:artifact|creature|enchantment|equipment|permanent))"
 _AS_CREATURE = re.compile(r"Each (?P<sub>[A-Z][a-z]+) you control gets \+(?P<p>\d+)/\+(?P<t>\d+) as long as it's a "
                           r"creature\.")
@@ -77,6 +82,26 @@ def _enters(m: re.Match, man: dict, dsl: str) -> dict | Refused:
                         "instead": {"node": spec["node"], "kind": kind,
                                     "amount": {"kind": spec["amountKind"], "of": of}},
                         "duration": "indefinite"}}
+
+
+def read_group(s: str, man: dict, dsl: str) -> dict | Refused | None:
+    """P232, asked only of a sentence no other reader read."""
+    m = _GROUP.fullmatch(s) if dsl_at_least(dsl, GROUP_SINCE) else None
+    if m is None or (m["one"][-1] == "s") != bool(re.match(r"Each\b", m["np"])):
+        return None
+    sel = object_phrases.objects(m["np"], man)
+    if sel is None or sel.get("mode") != "each":
+        return None
+    built = bonus_body.read(m["body"], sel, man, dsl, cant=False, quoted=False)
+    if not isinstance(built, list):
+        return built
+    fa = man["v06"]["filteredAffected"]
+    since = {**{f: fa["since"] for f in fa["fields"]}, **fa["fieldsSince"]}
+    bad = [f for f in sel if f not in since or not dsl_at_least(dsl, since[f])]
+    bad += [x for x in sel.get("state", []) if x not in fa["states"]]
+    if bad or not set(sel) & set(fa["requiredOneOf"]):
+        return _refused(f"the pinned manifest's filtered group cannot say this description ({', '.join(bad) or 'no type'})")
+    return {"abilities": built}
 
 
 _READERS = ((_AS_CREATURE, _as_creature), (_SHARES, _shares), (_ONLY, _only), (_ENTERS, _enters))

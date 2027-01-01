@@ -69,6 +69,23 @@ def _read_043(s: str, dsl: str) -> tuple[str | None, dict] | None:
 
 
 def _read_sentence(s: str, dsl: str) -> tuple[str | None, dict]:
+    """One sentence: the older readers first, then the bonuses of an Aura's host and of a described group (P231, P232),
+    which so change no sentence read before."""
+    got = _read_older(s, dsl)
+    if got[1] and "missing_only" not in got[1] and "missing" not in got[1]:
+        return got
+    text = " ".join(s.split())
+    for reader in (auras.read_bonus, group_bonus.read_group):
+        built = reader(text, events._manifest(), dsl)
+        if isinstance(built, dict):
+            return "P231_bonus", built
+        if built is not None and not got[1]:
+            return None, {"missing_only": {"construct": built.construct, "oraclePhrase": s.strip(),
+                                           "proposedNodeShape": {"note": built.reason}}}
+    return got
+
+
+def _read_older(s: str, dsl: str) -> tuple[str | None, dict]:
     """One sentence through the missing-construct detectors and the patterns -> (pattern id, fragment).
     {} is "no pattern read it"; {"missing_only": record} is a missing-construct hit."""
     joined = batch4.read_joined(s, dsl, parse_activation_costs)

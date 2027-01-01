@@ -1,5 +1,6 @@
 """Keyword extraction: map keyword phrases to DSL keyword entries.
 
+Cycling, prowess and exalted become the ability they stand for (`written_out.py`).
 Parameterised abilities (ward) produce both a keyword entry and an ability
 node. Constructs the schema cannot represent (protection, etc.) are
 returned as missing-node records, never guessed.
@@ -112,6 +113,7 @@ def extract_keywords(
     `missing` entries are {construct, oraclePhrase, proposedNodeShape}.
     Matching is case-insensitive on already-tilde-substituted text.
     """
+    from . import written_out
     from .version import dsl_at_least
     lines = {**BATCH7_LINES, **SELF_RESTRICTIONS} if dsl and dsl_at_least(dsl, BATCH7_SINCE) else {}
     if dsl and dsl_at_least(dsl, BATCH11_SINCE):
@@ -144,6 +146,12 @@ def extract_keywords(
         parts = [p.strip().lower() for p in low.split(",")]
         if parts and all(p in KEYWORD_PHRASES for p in parts):
             keywords.extend(KEYWORD_PHRASES[p] for p in parts)
+            continue
+        # A keyword line with cycling, prowess or exalted in it: those are written out, each instance on its own.
+        written = [None if p in KEYWORD_PHRASES else written_out.ability(p, dsl) for p in parts]
+        if any(written) and all(w is not None or p in KEYWORD_PHRASES for p, w in zip(parts, written)):
+            keywords.extend(KEYWORD_PHRASES[p] for p in parts if p in KEYWORD_PHRASES)
+            ward_abilities.extend(w for w in written if w is not None)
             continue
         if low in KEYWORD_PHRASES:
             keywords.append(KEYWORD_PHRASES[low])

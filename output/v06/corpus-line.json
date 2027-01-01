@@ -1,15 +1,19 @@
 {
   "byStatus": {
-    "checker-fail": 18,
+    "checker-fail": 42,
     "checker-unsupported": 2,
-    "compiler-unsupported": 1131,
-    "fully-supported": 5012,
-    "residue": 26339
+    "compiler-unsupported": 1246,
+    "fully-supported": 5485,
+    "residue": 25727
   },
   "checkerRejections": [
     {
       "cards": 6,
       "reason": "watcher trigger placed 0 times on entry 1 of a matching permanent, expected 1"
+    },
+    {
+      "cards": 2,
+      "reason": "live: entry #1 (modifyPT) does not apply to its affected helper"
     },
     {
       "cards": 2,
@@ -33,7 +37,71 @@
     },
     {
       "cards": 1,
+      "reason": "Cast announce failed: Betrayal needs a legal target but none exist; cannot cast (601.2)."
+    },
+    {
+      "cards": 1,
+      "reason": "Cast announce failed: Can't cast Dismissive Denial: it costs {2}{U}{U}, your pool has {U}{U}{U}, and you have no untapped mana source the engine can use. If you have another way to make mana, make it first."
+    },
+    {
+      "cards": 1,
       "reason": "Cast announce failed: Can't cast Fervent Denial: it costs {3}{U}{U}, your pool has {U}{U}{U}, and you have no untapped mana source the engine can use. If you have another way to make mana, make it first."
+    },
+    {
+      "cards": 1,
+      "reason": "Cast announce failed: Can't cast Traumatic Visions: it costs {3}{U}{U}, your pool has {U}{U}{U}, and you have no untapped mana source the engine can use. If you have another way to make mana, make it first."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Bestial Bloodline #89 is not in your graveyard."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Cast Out #80 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Crystal Carapace #89 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Flame Blitz #80 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Improvised Armor #89 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Indatha Crystal #80 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Ketria Crystal #80 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Raugrin Crystal #80 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Reconnaissance Mission #80 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Runaway Boulder #88 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Savage Hunger #89 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Savai Crystal #80 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Sicken #89 is not in your hand."
     },
     {
       "cards": 1,
@@ -45,11 +113,35 @@
     },
     {
       "cards": 1,
+      "reason": "activation: Talons of Wildwood #89 is not in your graveyard."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Vineweft #89 is not in your graveyard."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Zagoth Crystal #80 is not in your hand."
+    },
+    {
+      "cards": 1,
       "reason": "equip ability 1: activation: Neurok Stealthsuit: no legal target; cannot activate (602.2, 601.2c)."
     },
     {
       "cards": 1,
+      "reason": "live: entry #1 (grantKeyword) does not apply to its affected helper"
+    },
+    {
+      "cards": 1,
+      "reason": "live: entry #2 (modifyPT) does not apply to its affected helper"
+    },
+    {
+      "cards": 1,
       "reason": "mana ability resolved without adding mana"
+    },
+    {
+      "cards": 1,
+      "reason": "mode 2: resolved and changed nothing"
     },
     {
       "cards": 1,
@@ -86,7 +178,7 @@
   },
   "line": {
     "all": [
-      5012,
+      5485,
       32502
     ],
     "own": [
@@ -94,7 +186,7 @@
       280
     ],
     "precon": [
-      180,
+      195,
       652
     ]
   },
@@ -104,12 +196,8 @@
       "phrase": "activate only as a sorcery"
     },
     {
-      "cards": 319,
+      "cards": 245,
       "phrase": "choose one —"
-    },
-    {
-      "cards": 220,
-      "phrase": "cycling {M}"
     },
     {
       "cards": 180,
@@ -122,10 +210,6 @@
     {
       "cards": 131,
       "phrase": "devoid"
-    },
-    {
-      "cards": 130,
-      "phrase": "enchanted creature gets +N/+N"
     },
     {
       "cards": 123,
@@ -164,10 +248,6 @@
       "phrase": "this spell can't be countered"
     },
     {
-      "cards": 84,
-      "phrase": "prowess"
-    },
-    {
       "cards": 80,
       "phrase": "it can't be regenerated"
     },
@@ -198,6 +278,18 @@
     {
       "cards": 64,
       "phrase": "that player discards that card"
+    },
+    {
+      "cards": 62,
+      "phrase": "if you search your library this way, shuffle"
+    },
+    {
+      "cards": 61,
+      "phrase": "target opponent reveals their hand"
+    },
+    {
+      "cards": 61,
+      "phrase": "{M}: regenerate this creature"
     }
   ]
 }
