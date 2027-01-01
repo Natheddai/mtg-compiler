@@ -41,7 +41,7 @@ def test_both_effects_name_the_same_target():
 def test_a_group_takes_cant_block_in_a_list():
     """The engine keeps 611.2c itself from 0.3.97 on (`describedGroups.readLive`)."""
     for target in (GROUP, CREATURE):
-        assert fits("triggered", {"node": "grantKeyword", "keyword": "cant_block", "target": target, **EOT}, LIFE, dsl="0.52")
+        assert fits("triggered", {"node": "grantKeyword", "keyword": "cant_block", "target": target, **EOT}, LIFE, dsl="0.53")
     assert fits("triggered", {"node": "pump", "power": -1, "toughness": -1, "target": GROUP, **EOT}, LIFE)
 
 

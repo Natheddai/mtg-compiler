@@ -6,7 +6,7 @@ import pytest
 from mtg_compiler import batch12, events
 from mtg_compiler.search import Refused
 
-DSL, MAN = "0.52", events._manifest()
+DSL, MAN = "0.53", events._manifest()
 
 
 def look(what: str, rest: str = "on the bottom of your library in a random order"):

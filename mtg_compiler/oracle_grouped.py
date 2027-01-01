@@ -13,7 +13,7 @@ class GroupedRules:
     def _grouped(self, v, kind, owner) -> bool:
         """C# Grouped: the manifest has a row for this one effect in this kind of ability, and no older rule takes it."""
         dg = self._on("describedGroups")
-        if self.older or self.as_mode or dg is None or len(v) > _get(dg, "maxEffects") or _kind(v[0]) != "Object":
+        if self.older or self._not_in_mode("describedGroups", kind) or dg is None or len(v) > _get(dg, "maxEffects") or _kind(v[0]) != "Object":
             return False
         e = v[0]
         node, t = _str(e, "node"), _prop(e, "target")
@@ -33,7 +33,8 @@ class GroupedRules:
         elif t is _MISSING or _canon(t) != '{"controller":"you","of":"player"}':
             return False
         return self._grouped_fields(e, _get(row, "slots"), dg) and self._grouped_owner(kind, owner, dg) \
-            and self._refused_before(v, kind, owner, _get(_get(self.V, "describedTargets"), "since"))
+            and self._refused_before(
+                v, kind, owner, self._version_before("describedGroups", _get(_get(self.V, "describedTargets"), "since")))
 
     def _grouped_fields(self, e, slots, dg) -> bool:
         """The effect says nothing beside what its row lists, in the table's words."""

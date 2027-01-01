@@ -17,7 +17,7 @@ from mtg_compiler.keywords import extract_keywords  # noqa: E402
 from mtg_compiler.patterns import parse_text  # noqa: E402
 from mtg_compiler.written_out import asked  # noqa: E402
 
-DSL = "0.52"
+DSL = "0.53"
 YOU = {"controller": "you", "of": "player"}
 DISCARD_THIS = {"cost": "discard", "selector": {"self": True}}
 PUMP = {"node": "pump", "power": 1, "toughness": 1, "duration": "untilEndOfTurn"}

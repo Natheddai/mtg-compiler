@@ -14,6 +14,21 @@ class DescribedRules:
     older = False        # C#: judging by the older rules alone
     described = False    # C#: inside such an effect
 
+    def _mode_since(self, name):
+        """C# ModeSince: the version from which the table `name` is asked in a mode (manifest `v06.modes.effectsSince`)."""
+        return _prop(_prop(_prop(self.V, "modes"), "effectsSince"), name)
+
+    def _not_in_mode(self, name, kind) -> bool:
+        """C# NotInMode (D134): this spell is one mode of another, and the table isn't asked there."""
+        if not self.as_mode:
+            return False
+        since = self._mode_since(name)
+        return since is _MISSING or not self._since(since) or not _has(_get(_get(self.V, "modes"), "effectsKinds"), kind)
+
+    def _version_before(self, name, since) -> str:
+        """C# Older: the words of the older rules, `since`; in a mode the version before it took the table `name`."""
+        return f"0.{int(str(self._mode_since(name)).split('.')[1]) - 1}" if self.as_mode else str(since)
+
     def _described_member_early(self, members) -> bool:
         """C# `selectors`: a keyword inside an `anyOf` member is read by a described effect only."""
         dt = self._on("describedTargets")
@@ -29,7 +44,7 @@ class DescribedRules:
     def _described(self, v, kind, owner) -> bool:
         """C# Described: the manifest has a row for this one effect, and no older rule takes it."""
         dt = self._on("describedTargets")
-        if self.older or self.as_mode or dt is None or len(v) > _get(dt, "maxEffects") or _kind(v[0]) != "Object":
+        if self.older or self._not_in_mode("describedTargets", kind) or dt is None or len(v) > _get(dt, "maxEffects") or _kind(v[0]) != "Object":
             return False
         e = v[0]
         row, t = _prop(_get(dt, "effects"), _str(e, "node")), _prop(e, "target")
@@ -68,7 +83,7 @@ class DescribedRules:
         if kind == "triggered" and (_prop(owner, "delayUntil") is not _MISSING
                                     or _prop(_prop(owner, "trigger"), "partner") is not _MISSING):
             return False
-        return self._refused_before(v, kind, owner, _get(dt, "since"))
+        return self._refused_before(v, kind, owner, self._version_before("describedTargets", _get(dt, "since")))
 
     def _plain(self, s, states) -> bool:
         """Every list holds words alone, `anyOf` plain members, `state` the states the table names."""

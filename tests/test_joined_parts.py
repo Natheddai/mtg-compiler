@@ -14,7 +14,7 @@ import render_check  # noqa: E402
 from mtg_compiler import events, object_phrases  # noqa: E402
 from mtg_compiler.patterns import _parse_text, parse_text  # noqa: E402
 
-DSL = "0.52"
+DSL = "0.53"
 MAN = events._manifest()
 YOU = {"controller": "you", "of": "player"}
 CREATURE = {"mode": "target", "of": "permanent", "types": ["Creature"]}

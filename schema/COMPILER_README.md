@@ -84,6 +84,10 @@ Needs `schemaVersion` 0.51; 0.50 is frozen as engine 0.3.95 shipped it. One rule
 
 The shape files `composed-*` are 16 whole cards to copy from.
 
+## Engine 0.3.98: a mode takes what a spell takes (ruling ENGINE-2027-01-01-modes-players, first part, schema v0.53)
+- From v0.53 on each mode of a spell (`spell.modes.list`) is judged as the spell it would be alone: one effect on a described permanent or group, or two or three effects together (`v06.modes.effectsSince`). Spells only (`effectsKinds`). No new word in the data: the cards compile as they do today.
+- A list may hold a `search` of your own library in a spell (`composedEffects.effects.search`, `since`), and a `createToken` with `abilities` (`slotsSince`): a Clue or a Food beside an effect with a described target.
+
 ## Engine 0.3.97: effects on a described group, proliferate and scry everywhere (ruling ENGINE-2027-01-01-groups-proliferate-modes, schema v0.52)
 
 Needs `schemaVersion` 0.52; 0.51 is frozen as engine 0.3.96 shipped it. One table, `v06.describedGroups`, in a spell, a triggered or an activated ability:
