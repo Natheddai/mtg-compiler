@@ -84,14 +84,7 @@ class DescribedRules:
         return True
 
     def _refused_before(self, v, kind, owner, since) -> bool:
-        kept = self.bad, self.details, self.last_word, self.dsl
-        self.bad, self.details, self.last_word, self.dsl, self.older = [], [], None, str(since), True
-        try:
-            self._effects(v, kind, owner)
-            return bool(self.bad)
-        finally:
-            self.bad, self.details, self.last_word, self.dsl = kept
-            self.older = False
+        return not self._trial(str(since), True, lambda: self._effects(v, kind, owner))
 
     def _described_effect(self, e, kind, owner) -> None:
         self.described = True

@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.94",
-  "dsl": "0.50",
+  "engine": "0.3.96",
+  "dsl": "0.51",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -51,7 +51,8 @@
     "0.47",
     "0.48",
     "0.49",
-    "0.50"
+    "0.50",
+    "0.51"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -15724,6 +15725,313 @@
           "hand"
         ]
       }
+    },
+    "composedEffects": {
+      "activatedManaNeeds": "draw",
+      "chosen": [
+        "any",
+        "permanent",
+        "player",
+        "spell"
+      ],
+      "destinations": [
+        "exile",
+        "hand"
+      ],
+      "durations": [
+        "untilEndOfTurn"
+      ],
+      "eachAlone": true,
+      "effects": {
+        "addCounters": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "permanent",
+            "self",
+            "triggerObject",
+            "group"
+          ],
+          "slots": [
+            "count",
+            "kind"
+          ],
+          "targetSlot": "target"
+        },
+        "addMana": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "you"
+          ],
+          "slots": [
+            "amount",
+            "color"
+          ],
+          "targetSlot": "target"
+        },
+        "attach": {
+          "kinds": [
+            "triggered"
+          ],
+          "on": [
+            "permanent"
+          ],
+          "slots": [
+            "attachment"
+          ],
+          "targetSlot": "to"
+        },
+        "counter": {
+          "kinds": [
+            "spell"
+          ],
+          "on": [
+            "spell"
+          ],
+          "slots": [],
+          "targetSlot": "target"
+        },
+        "createToken": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "you"
+          ],
+          "slots": [
+            "colors",
+            "count",
+            "keywords",
+            "name",
+            "power",
+            "predefined",
+            "subtypes",
+            "tapped",
+            "toughness",
+            "types"
+          ],
+          "targetSlot": "target"
+        },
+        "damage": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "any",
+            "permanent",
+            "player",
+            "self",
+            "you",
+            "eachOpponent",
+            "eachPlayer",
+            "group"
+          ],
+          "slots": [
+            "amount"
+          ],
+          "targetSlot": "target"
+        },
+        "destroy": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "permanent"
+          ],
+          "slots": [],
+          "targetSlot": "target"
+        },
+        "discard": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "you"
+          ],
+          "slots": [
+            "count"
+          ],
+          "targetSlot": "target"
+        },
+        "draw": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "you"
+          ],
+          "slots": [
+            "count"
+          ],
+          "targetSlot": "target"
+        },
+        "gainLife": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "you"
+          ],
+          "slots": [
+            "amount"
+          ],
+          "targetSlot": "target"
+        },
+        "grantKeyword": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "permanent",
+            "self",
+            "triggerObject",
+            "group"
+          ],
+          "slots": [
+            "duration",
+            "keyword",
+            "keywords"
+          ],
+          "targetSlot": "target"
+        },
+        "loseLife": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "player",
+            "you",
+            "eachOpponent",
+            "eachPlayer"
+          ],
+          "slots": [
+            "amount"
+          ],
+          "targetSlot": "target"
+        },
+        "moveZone": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "permanent"
+          ],
+          "slots": [
+            "destination",
+            "until"
+          ],
+          "targetSlot": "target"
+        },
+        "pump": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "permanent",
+            "self",
+            "triggerObject",
+            "group"
+          ],
+          "slots": [
+            "duration",
+            "power",
+            "toughness"
+          ],
+          "targetSlot": "target"
+        },
+        "scry": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "you"
+          ],
+          "slots": [
+            "count"
+          ],
+          "targetSlot": "target"
+        },
+        "tap": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "permanent",
+            "self"
+          ],
+          "slots": [],
+          "targetSlot": "target"
+        },
+        "untap": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "permanent",
+            "self",
+            "triggerObject"
+          ],
+          "slots": [],
+          "targetSlot": "target"
+        }
+      },
+      "maxEffects": 3,
+      "minEffects": 2,
+      "notAmounts": [
+        "eventAmount"
+      ],
+      "notOnGroup": [
+        "cant_attack",
+        "cant_be_blocked",
+        "cant_block"
+      ],
+      "onlyInList": {
+        "activated": [
+          "discard"
+        ]
+      },
+      "sameTarget": true,
+      "since": "0.51",
+      "triggerWithout": [
+        "delayUntil",
+        "partner"
+      ]
+    },
+    "cardSupertypesSince": {
+      "Snow": "0.51"
     },
     "qualifiedTarget": {
       "since": "0.36",

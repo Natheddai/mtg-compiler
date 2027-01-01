@@ -16,7 +16,7 @@ from deck_report import judge_card  # noqa: E402
 from mtg_compiler.auras import wrong_host  # noqa: E402
 from mtg_compiler.patterns import parse_text  # noqa: E402
 
-DSL = "0.50"
+DSL = "0.51"
 HOST = {"of": "permanent", "relation": "host"}
 
 

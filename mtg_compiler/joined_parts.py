@@ -28,7 +28,9 @@ ABILITY_WORDS = (
     "Spell mastery", "Strive", "Survival", "Sweep", "Tempting offer", "Threshold", "Undergrowth", "Valiant", "Void",
     "Will of the council")
 FLAVOR_WORDS = ("Stunning Strike", "Sleight of Hand", "Smear Campaign", "Psychic Blades", "Blood Drain", "Chapter Master",
-                "Gathered Swarm", "Seismic Takedown", "Combat Inspiration", "Lord of Chaos")
+                "Gathered Swarm", "Seismic Takedown", "Combat Inspiration", "Lord of Chaos", "Leap of Faith", "Web Support",
+                "Unquestionable Wisdom", "Hunt for Heresy", "Devastating Charge", "Protector")
+_FLAVOR = re.compile(rf"(?:{'|'.join(map(re.escape, FLAVOR_WORDS))}) — (?=\S)")
 
 _SELF = re.compile(r"(?:\bthis (?:creature|artifact|enchantment|land|Aura|Equipment|Vehicle|token|spell|permanent)\b|~)(?!')")
 _PRONOUN = re.compile(r"\b(?:it|its|itself|that|those|they|them|their|he|she|his|her|him|this way|the token|the card)\b", re.I)
@@ -48,6 +50,10 @@ _TOKEN_ABILITIES = {
     "Food": {"kind": "activated", "costs": [_PAY_2, {"cost": "tap"}, _THIS_TOKEN],
              "effects": [{"node": "gainLife", "amount": 3, "target": _YOU}]}}
 _HOST = {"of": "permanent", "relation": "host"}
+_TRIGGER_OBJECT = {"of": "permanent", "ref": "triggerObject"}
+_HOST_ACTS = re.compile(r"Whenever (?:enchanted|equipped) creature (?:attacks|blocks|becomes blocked|blocks or becomes blocked|becomes tapped)")
+# 605.1b: mana from one of these triggers uses the stack; a trigger on tapping for mana would be a mana ability.
+_MANA_EVENTS = ("entersBattlefield", "dies", "attacks", "beginningOfCombat", "upkeep", "firstMainPhase")
 _MOVED = re.compile(rf"return (?P<hand>.+) to its owner's hand|exile (?P<exile>.+?)(?P<until> until {_SELF.pattern} leaves the battlefield)?",
                     re.I)
 _CANT = {"block": "cant_block", "be blocked": "cant_be_blocked", "attack": "cant_attack"}
@@ -60,6 +66,7 @@ def _number(word: str) -> int | None:
 class _Reader:
     def __init__(self, dsl: str, inner):
         self.dsl, self.inner, self.man = dsl, inner, events._manifest()
+        self.asks_once = dsl_at_least(dsl, "0.51") and bool(self.man["v06"].get("composedEffects", {}).get("sameTarget"))
 
     # ---------------------------------------------------------------- parts other readers know
     def _whole(self, text: str) -> tuple[list[dict], dict | None] | None:
@@ -171,9 +178,14 @@ class _Reader:
         if low in ("it", "that creature", "that permanent"):
             before = _target_of(prev)
             if before is not None:
-                # The same target again. One described by its power or state may no longer fit after the first effect.
-                return None if set(before) & {"stats", "state", "anyKeywords", "notKeywords", "anyOf"} \
-                    or before.get("of") != "permanent" else before
+                # The same target again. One described by its power or state may no longer fit after the first effect; from
+                # 0.51 the engine doesn't ask again (608.2c, `composedEffects.sameTarget`).
+                changed = set(before) & {"stats", "state", "anyKeywords", "notKeywords", "anyOf"} and not self.asks_once
+                return None if changed or before.get("of") != "permanent" else before
+            named = [t for e in prev for t in [e.get("target")] if t in ({"self": True}, _TRIGGER_OBJECT)]
+            if low == "it" and {"self": True} in named:
+                # "Put a +1/+1 counter on this creature. It gains flying": the source, not the land that entered.
+                return None if _TRIGGER_OBJECT in named else {"self": True}
             if low != "it" and ctx["it"] == {"self": True}:
                 return None
             return ctx["it"]
@@ -192,6 +204,8 @@ class _Reader:
     def clause(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
         """One effect clause without its period."""
         text = text.strip()
+        if any(e["node"] == "createToken" for e in prev) and _PRONOUN.search(_PRONOUN_OK.sub("", text)):
+            return None           # "Create a Fractal token. Put three +1/+1 counters on it": the token, which no target names
         may = re.match(r"you may (?=\S)", text, re.I)
         if may:
             if ctx["place"] == "spell":
@@ -201,7 +215,18 @@ class _Reader:
                 return None
             made = optional.make_optional({"ability": {"kind": ctx["place"], "effects": got}}, self.man, self.dsl)
             return None if isinstance(made, Refused) else made["ability"]["effects"]
-        return self._own(text, ctx, prev) or self._elsewhere(text, ctx, prev)
+        return self._own(text, ctx, prev) or self._it_deals(text, ctx, prev) or self._elsewhere(text, ctx, prev)
+
+    def _it_deals(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
+        """"Whenever enchanted creature attacks, it deals 2 damage to any target": the creature deals it, not the Aura
+        (119.3a), so the effect of "~ deals ..." names the trigger's object as its source."""
+        if prev or not ctx.get("doer") or not re.match(r"it deals ", text, re.I) or _PRONOUN.search(text[3:]):
+            return None
+        said = "~ " + text[3:]
+        got = self._own(said, {**ctx, "it": None}, prev) or self.known_effects(said + ".")
+        if got is None or len(got) != 1 or got[0]["node"] != "damage" or "source" in got[0]:
+            return None
+        return [{**got[0], "source": dict(_TRIGGER_OBJECT)}]
 
     def _elsewhere(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
         if re.search(r"\bother\b|\banother\b", text) and not ctx["another"]:
@@ -229,7 +254,7 @@ class _Reader:
         m = re.fullmatch(rf"(?P<np>.+?) gets? (?P<p>[+-]\d+)/(?P<t>[+-]\d+)(?: and gains? (?P<k>{_KWS}))? until end of turn", text)
         if m:
             target = self._subject(m["np"], ctx, prev)
-            if target is None or (m["k"] and _refilters(target)):
+            if target is None or (m["k"] and not self.asks_once and _refilters(target)):
                 return None
             gains = self._grants(m["k"], target) if m["k"] else None
             if m["k"] and gains is None:
@@ -285,7 +310,7 @@ class _Reader:
                 node = "destroyAll"
             return [{"node": node, "target": target}]
         m = _MOVED.fullmatch(text)
-        if m and not re.search(r"\b(?:graveyard|cards?)\b", text, re.I):
+        if m and not re.search(r"\bcards?\b", text, re.I):       # a card is in no battlefield; "graveyard" no phrase reads
             target = self._subject(m["hand"] or m["exile"], ctx, prev)
             if target and (target.get("mode") == "target" or m["hand"] and target == {"self": True}):
                 return [{"node": "moveZone", "destination": "hand" if m["hand"] else "exile", "target": target,
@@ -299,6 +324,9 @@ class _Reader:
             target = object_phrases.graveyard_card(m["np"], self.man)
             return target and [{"node": "moveZone", "destination": "hand" if m["to"] == "your hand" else "battlefield",
                                 "target": target}]
+        # Only an Equipment: engine 0.3.96 takes "attach this Aura to that creature" and leaves the Aura where it is.
+        if re.fullmatch(r"attach this Equipment to (?:it|that creature)", text, re.I) and ctx["it"] == _TRIGGER_OBJECT and not prev:
+            return [{"node": "attach", "attachment": {"self": True}, "to": dict(_TRIGGER_OBJECT)}]
         m = re.fullmatch(r"attach (?:" + _SELF.pattern + r"|it) to (?P<np>target .+ you control)", text, re.I)
         if m and ctx["place"] != "spell" and not _target_of(prev) and (_SELF.search(text) or ctx["it"] == {"self": True}):
             target = object_phrases.objects(m["np"], self.man)
@@ -309,7 +337,13 @@ class _Reader:
         return None
 
     def _token(self, text: str) -> list[dict] | None:
-        """"Investigate", "create two Food tokens" -> the token with its ability written out."""
+        """"Investigate", "create two Food tokens" -> the token with its ability written out. "Create a tapped <token>": the
+        token the readers know, entering tapped."""
+        m = re.fullmatch(r"create (a|an|two|three) tapped ([^\"]+ creature tokens?)", text, re.I)
+        if m:
+            got = self.known_effects(f"create {m[1]} {m[2]}.")
+            return [{**got[0], "tapped": True}] if got and len(got) == 1 and got[0]["node"] == "createToken" \
+                and "tapped" not in got[0] else None
         m = re.fullmatch(r"investigate|create (?:an? (?P<one>Clue|Food) token|(?P<n>two|three) (?P<more>Clue|Food) tokens)", text, re.I)
         if m is None:
             return None
@@ -318,11 +352,12 @@ class _Reader:
                  **({"count": _number(m["n"])} if m["n"] else {}), "abilities": [copy.deepcopy(_TOKEN_ABILITIES[name])]}]
 
     def _mana(self, text: str, ctx: dict) -> list[dict] | None:
-        """"Add {C}{C}{C}" behind a cost -> one `addMana` for each colour, two at most, in printed order."""
+        """"Add {C}{C}{C}" behind a cost -> one `addMana` for each colour, two at most, in printed order. In a trigger that
+        uses the stack (`_MANA_EVENTS`), one colour."""
         m = re.fullmatch(r"add ((?:\{[WUBRGC]\})+)", text, re.I)
-        symbols = re.findall(r"[WUBRGC]", m[1]) if m and ctx["place"] == "activated" else []
+        symbols = re.findall(r"[WUBRGC]", m[1]) if m and (ctx["place"] == "activated" or ctx.get("mana")) else []
         colours = list(dict.fromkeys(symbols))
-        if not 1 <= len(colours) <= 2:
+        if not 1 <= len(colours) <= (2 if ctx["place"] == "activated" else 1):
             return None
         return [{"node": "addMana", "color": c, **({"amount": symbols.count(c)} if symbols.count(c) > 1 else {}),
                  "target": dict(_YOU)} for c in colours]
@@ -407,10 +442,14 @@ class _Reader:
             named = trigger.get("on") in self.man["v06"]["eventReferences"]["objectEvents"] and not several \
                 and not alone and trigger.get("source", {}).get("of") == "permanent" and "orOn" not in trigger \
                 and not re.search(r"\b(?:one or more|two or more)\b", head) and trigger["on"] in ("entersBattlefield", "attacks")
+            named = named or _HOST_ACTS.fullmatch(head) and trigger.get("source") == _HOST
             phase = "source" not in trigger or re.match(r"At the beginning\b", head)
             ctx = {"place": "triggered", "another": bool(alone or phase),
                    "it": {"self": True} if alone and not re.search(r" to an? | by an? ", head) else
-                   {"of": "permanent", "ref": "triggerObject"} if named else None}
+                   dict(_TRIGGER_OBJECT) if named else None,
+                   # "~ or another Hero enters, it deals ...": the one that entered
+                   "doer": bool(named) or several and trigger.get("on") == "entersBattlefield" and "orOn" not in trigger,
+                   "mana": trigger.get("on") in _MANA_EVENTS and "orOn" not in trigger}
             effects = self.effects(rest, ctx)
             return None if effects is None else {**ability, "effects": effects}
         return None
@@ -530,7 +569,8 @@ def read(text: str, dsl: str, inner) -> tuple[list[dict], dict | None] | None:
     if not dsl_at_least(dsl, SINCE) or "•" in text:
         return None
     reader = _Reader(dsl, inner)
-    lines = [x.strip() for x in text.split("\n") if x.strip()]
+    printed = [x.strip() for x in text.split("\n") if x.strip()]
+    lines = [x[m.end():] if (m := _FLAVOR.match(x)) else x for x in printed]
     alone = [None if _torn(x, got) else got for x in lines for got in [reader._whole(x)]]
     spells = [i for i, got in enumerate(alone) if got is not None and got[1] is not None]
     joined: dict[int, dict] = {}
@@ -550,7 +590,7 @@ def read(text: str, dsl: str, inner) -> tuple[list[dict], dict | None] | None:
         spell = reader.spell(" ".join(lines[i] for i in sorted(taken)))
         if spell is None:
             return None
-    if not joined and spell is None:
+    if not joined and spell is None and lines == printed:
         return None
     rest = [i for i in range(len(lines)) if i not in joined and i not in taken]
     other = reader._whole("\n".join(lines[i] for i in rest)) if rest else ([], None)

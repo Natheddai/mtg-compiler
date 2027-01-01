@@ -14,7 +14,7 @@ import render_check  # noqa: E402
 from mtg_compiler import events, object_phrases  # noqa: E402
 from mtg_compiler.patterns import _parse_text, parse_text  # noqa: E402
 
-DSL = "0.50"
+DSL = "0.51"
 MAN = events._manifest()
 YOU = {"controller": "you", "of": "player"}
 CREATURE = {"mode": "target", "of": "permanent", "types": ["Creature"]}
@@ -157,11 +157,9 @@ def test_it_is_the_source_the_target_before_or_the_trigger_object():
 
 
 @pytest.mark.parametrize("text", [
-    "Whenever enchanted creature attacks, it deals 2 damage to any target.",       # the damage is the creature's, not ~'s
     "Whenever this creature or another creature you control enters, put a +1/+1 counter on it.",
     "Sacrifice a creature: It deals 2 damage to any target.",
     "Whenever another creature you control enters, another target creature gains flying until end of turn.",
-    "Tap target creature with power 2 or less. It gains flying until end of turn.",       # its power may have changed
     "Tap target creature. It deals 2 damage to any target.",
 ])
 def test_a_pronoun_or_another_that_could_mean_two_objects_is_refused(text):
@@ -380,7 +378,7 @@ def test_mana_behind_any_cost():
     assert ability("{1}, {T}, Discard a card: Add {R}{R}{G}.")["effects"] == [
         {"node": "addMana", "color": "R", "amount": 2, "target": YOU}, {"node": "addMana", "color": "G", "target": YOU}]
     assert read("{1}, {T}, Discard a card: Add {W}{U}{B}.") is None                        # three colours
-    assert read("When this creature dies, add {R}{R}{R}.") is None                         # not behind a cost
+    assert read("When this creature dies, add {R}{R}{G}.") is None                         # two colours from a trigger
 
 
 def test_the_enchanted_creature_gets_a_bonus_this_turn():
@@ -397,3 +395,149 @@ def test_noncreature_artifact_or_noncreature_enchantment():
     assert object_phrases.objects("target noncreature artifact or noncreature enchantment", MAN) == {**PERMANENT, "anyOf": [
         {"types": ["Artifact"], "notTypes": ["Creature"]}, {"types": ["Enchantment"], "notTypes": ["Creature"]}]}
     assert object_phrases.objects("target white or black creature", MAN) is None
+
+
+# ---------------------------------------------------------------- COMPILER-2027-01-01-effect-lists
+SELF, ENTERED = {"self": True}, {"of": "permanent", "ref": "triggerObject"}
+HOST = {"of": "permanent", "relation": "host"}
+
+
+def targets(text: str) -> list:
+    return [target_of(e) for e in ability(text)["effects"]]
+
+
+def test_after_an_effect_on_the_source_it_is_the_source():
+    """Fearless Fledgling: the land that entered doesn't fly."""
+    lands = "Whenever a land you control enters, "
+    assert targets(lands + "put a +1/+1 counter on this creature. It gains flying until end of turn.") == [SELF, SELF]
+    assert targets(lands + "this creature gets +2/+0 until end of turn. Untap it.") == [SELF, SELF]
+    creatures = "Whenever another creature you control enters, "
+    assert targets(creatures + "put a +1/+1 counter on it. It gains haste until end of turn.") == [ENTERED, ENTERED]
+    assert targets(creatures + "it gains haste until end of turn.") == [ENTERED]
+    assert targets(creatures + "put a +1/+1 counter on this creature. That creature gains haste until end of turn.") == [SELF, ENTERED]
+    assert read(creatures + "put a +1/+1 counter on it and put a +1/+1 counter on this creature. It gains haste until end of turn.") is None
+
+
+def test_the_text_check_refuses_the_land_that_flies():
+    text = "Whenever a land you control enters, put a +1/+1 counter on this creature. It gains flying until end of turn."
+    card = {"id": "t", "name": "T", "types": ["Creature"], "text": text, "abilities": [ability(text)]}
+    scry = {"name": "T", "type_line": "Creature", "oracle_text": text, "mana_cost": "", "color_identity": []}
+    assert render_check.check({"name": "T", "decks": [], "dsl": card, "scry": scry}) == ([], [])
+    card["abilities"][0]["effects"][1]["target"] = ENTERED
+    assert render_check.check({"name": "T", "decks": [], "dsl": card, "scry": scry}) != ([], [])
+
+
+@pytest.mark.parametrize("text", [
+    "When this enchantment enters, create a 0/0 green Fractal creature token. Put three +1/+1 counters on it.",
+    "When this creature enters, create a 1/1 green Saproling creature token. It gains haste until end of turn.",
+])
+def test_it_after_a_created_token_is_the_token_and_stays_unread(text):
+    """Additive Evolution: the counters are not for the enchantment."""
+    assert read(text) is None
+
+
+@pytest.mark.parametrize("name, ok", [
+    ("Leap of Faith", True), ("Web Support", True), ("Hunt for Heresy", True),
+    ("Boast", False), ("Exhaust", False), ("Power-up", False), ("Forecast", False), ("Some New Name", False)])
+def test_a_listed_name_before_an_ability_is_dropped_and_a_keyword_is_not(name, ok):
+    """207.2c, 207.2d: no rules meaning. 702.142a, 702.177a, 702.57a: a rule."""
+    line = "{3}: Target creature gains flying until end of turn."
+    assert (read(f"{name} — {line}") == read(line)) is ok
+    assert ok or read(f"{name} — {line}") is None
+
+
+def test_a_listed_name_before_a_static_ability_too():
+    assert read("Protector — Other artifact creatures you control have hexproof.") == read(
+        "Other artifact creatures you control have hexproof.") != None  # noqa: E711
+    assert read("Boast — Other artifact creatures you control have hexproof.") is None
+
+
+@pytest.mark.parametrize("head, trigger", [
+    ("Whenever enchanted creature attacks, ", {"on": "attacks", "source": HOST}),
+    ("Whenever equipped creature becomes tapped, ", {"on": "becomesTapped", "source": HOST}),
+    ("Whenever a creature you control enters, ", None)])
+def test_the_creature_deals_the_damage_not_the_aura(head, trigger):
+    got = ability(head + "it deals 2 damage to any target.")
+    assert got["effects"] == [{"node": "damage", "amount": 2, "target": {"mode": "target", "of": "any"}, "source": ENTERED}]
+    assert trigger is None or got["trigger"] == trigger
+    own = ability("Whenever this creature attacks, it deals 2 damage to any target.")
+    assert "source" not in own["effects"][0]
+
+
+def test_mana_from_a_trigger_that_uses_the_stack():
+    """605.1b: not from tapping for mana. One colour; "until end of turn, you don't lose this mana" adds a rule."""
+    assert ability("When this creature dies, add {C}{C}{C}{C}.")["effects"] == [
+        {"node": "addMana", "color": "C", "amount": 4, "target": YOU}]
+    for text in ("Whenever you tap a land for mana, add {G}{G}.",
+                 "When this creature enters, add {R}{R}{R}. Until end of turn, you don't lose this mana as steps and phases end."):
+        assert read(text) is None
+
+
+def test_an_equipment_attaches_itself_to_what_entered():
+    rogue = ability("Whenever a Rogue creature enters, you may attach this Equipment to it.")
+    assert rogue["trigger"]["source"] == {"of": "permanent", "types": ["Creature"], "subtypes": ["Rogue"]}
+    assert rogue["effects"] == [{"node": "attach", "attachment": SELF, "to": ENTERED, "optional": True}]
+    must = ability("Whenever a creature you control enters, attach this Equipment to that creature.")
+    assert must["effects"] == [{"node": "attach", "attachment": SELF, "to": ENTERED}]
+
+
+def test_an_aura_that_attaches_itself_stays_unread():
+    """Shielded by Faith: engine 0.3.96 takes it and leaves the Aura where it is (played)."""
+    assert read("Enchant creature\nWhenever a creature enters, you may attach this Aura to that creature.") is None
+
+
+def test_a_hybrid_cycling_cost_and_no_phyrexian_one():
+    assert read("Cycling {B/R}")[0][0]["costs"][0] == {"cost": "mana", "amount": "{B/R}"}
+    assert read("Cycling {B/P}") is None
+
+
+@pytest.mark.parametrize("phrase, want", [
+    ("target Spirit or enchantment", {"anyOf": [{"subtypes": ["Spirit"]}, {"types": ["Enchantment"]}]}),
+    ("target attacking Wolf or Werewolf", {"state": ["attacking"], "anySubtypes": ["Wolf", "Werewolf"]}),
+    ("target creature you control with power 2 or less", {**{"types": ["Creature"], "controller": "you"}, "stats": [
+        {"stat": "power", "op": "<=", "value": 2}]}),
+    ("target creature you control without flying", {"types": ["Creature"], "controller": "you", "notKeywords": ["flying"]}),
+    ("target Goblin or creature", None), ("target tapped Wolf or Werewolf", None), ("target attacking Wolf or artifact", None),
+])
+def test_two_kinds_and_an_owner_in_the_middle(phrase, want):
+    got = object_phrases.objects(phrase, MAN)
+    assert got == (want and {"mode": "target", "of": "permanent", **want})
+
+
+def test_eldrazi_spawn_are_both():
+    got = ability("Eldrazi Spawn creatures you control get +2/+1.")
+    assert got["affected"]["subtypes"] == ["Eldrazi", "Spawn"] and (got["power"], got["toughness"]) == (2, 1)
+
+
+def test_a_tapped_creature_token_and_a_nontoken_creature():
+    got = ability("Whenever a nontoken creature an opponent controls dies, create a tapped 2/1 black Zombie creature token.")
+    assert got["trigger"] == {"on": "dies", "source": {
+        "of": "permanent", "types": ["Creature"], "token": False, "controller": "opponent"}}
+    token = got["effects"][0]
+    assert (token["tapped"], token["power"], token["toughness"], token["subtypes"]) == (True, 2, 1, ["Zombie"])
+    assert read("When this creature enters, create a tapped and attacking 2/1 black Zombie creature token.") is None
+
+
+def test_the_second_effect_does_not_ask_the_power_again():
+    """608.2c, and the manifest's `sameTarget`: from 0.51 only."""
+    text = "{G}: Target creature with power 2 or less gets +2/+2 and gains flying until end of turn."
+    weak = {**CREATURE, "stats": [{"stat": "power", "op": "<=", "value": 2}]}
+    assert targets(text) == [weak, weak]
+    assert parse_text(text, "0.50")[3]
+
+
+def test_two_guards_of_returned_exiled_and_host():
+    """A card is no permanent; the host's bonus is taken behind a cost only (the engine has it nowhere else)."""
+    assert read("When this creature enters, exile target creature card.") is None
+    bonus = "nchanted creature gets +2/+1 until end of turn."
+    assert read("Enchant creature\n{G}: E" + bonus) is not None
+    assert read("Enchant creature\nWhenever you gain life, e" + bonus) is None
+
+
+def test_you_may_then_if_you_do_and_then_a_second_target():
+    did = ability("When this creature enters, you may draw a card. If you do, discard a card.")["effects"]
+    assert (did[0].get("optional"), did[1].get("ifYouDid")) == (True, True)
+    for text in ("When this creature enters, you may draw a card and you gain 2 life.",
+                 "{1}: Tap target creature, then untap another target creature.",
+                 "{1}: Target creature gets +1/+1 until end of turn, then destroy target artifact."):
+        assert read(text) is None

@@ -22,7 +22,7 @@ from .search import Refused
 from .version import dsl_at_least
 
 SINCE = "0.49"
-_MANA = r"(?:\{(?:[0-9]+|[WUBRGC])\})+"                     # mana costs only: "Cycling—Pay 2 life" is not read
+_MANA = r"(?:\{(?:[0-9]+|[WUBRGC]|[WUBRG]/[WUBRG])\})+"     # mana costs only: "Cycling—Pay 2 life" is not read
 _CYCLING = re.compile(rf"(?P<kind>basic land|[a-z]+)?cycling (?P<cost>{_MANA})", re.IGNORECASE)
 _SENTENCES = {
     "prowess": "Whenever you cast a noncreature spell, ~ gets +1/+1 until end of turn.",

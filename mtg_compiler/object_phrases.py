@@ -84,14 +84,20 @@ def objects(text: str, man: dict) -> dict | None:
     return describe(t, sel, man, group)
 
 
+def _owner(t: str, sel: dict) -> str:
+    """"... you control" at the end, taken off and written into `sel`."""
+    for tail, who in _OWNER:
+        if t.endswith(tail):
+            sel["controller"] = who
+            return t[: -len(tail)]
+    return t
+
+
 def describe(t: str, sel: dict, man: dict, group: str | None = None) -> dict | None:
     """The words after the determiner, read into `sel`. `group`: None (one object), "each" (singular) or "all"/"bare"
     (plural)."""
     plural = group in ("all", "bare")
-    for tail, who in _OWNER:
-        if t.endswith(tail):
-            sel["controller"], t = who, t[: -len(tail)]
-            break
+    t = _owner(t, sel)
     m = _STAT.search(t)
     if m:
         sel["stats"] = [{"stat": "manaValue" if m[1] == "mana value" else m[1],
@@ -103,6 +109,8 @@ def describe(t: str, sel: dict, man: dict, group: str | None = None) -> dict | N
             return None
         sel["anyKeywords" if m[1] == "with" else "notKeywords"] = [FILTER_KEYWORDS[m[2]]]
         t = t[: m.start()]
+    if "controller" not in sel:
+        t = _owner(t, sel)                                      # "target creature you control with power 2 or less"
     both = re.fullmatch(r"attacking or blocking (creatures?)", t)
     if both and (both[1] == "creatures") == plural:
         return {**sel, "types": ["Creature"], "anyOf": [{"state": ["attacking"]}, {"state": ["blocking"]}]}
@@ -199,8 +207,12 @@ def _merge(sel: dict, read: list[dict]) -> dict | None:
         if "types" in last:
             out["types"] = last["types"]
         return out
+    if front[0].get("state") in (["attacking"], ["blocking"]) and all("subtypes" in r for r in read):
+        # "attacking Wolf or Werewolf": both attack
+        rest = _merge({**sel, "state": front[0]["state"]}, [{k: v for k, v in front[0].items() if k != "state"}, *read[1:]])
+        return rest if rest and "anySubtypes" in rest else None
     if all(set(r) in ({"types"}, {"subtypes"}) and len(next(iter(r.values()))) == 1 for r in read) \
-            and not (set(last) == {"types"} and any("subtypes" in r for r in front)):
+            and not (last.get("types") in (["Creature"], ["Land"]) and any("subtypes" in r for r in front)):
         return {**sel, "anyOf": read}                                                       # "creature or Vehicle"
     return None
 

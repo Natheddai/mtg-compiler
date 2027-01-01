@@ -30,6 +30,32 @@ jobs:
       - name: Text check (every fully supported card against its official text)
         run: python tools/text_check.py
   test:
+    # Every test file, dealt out over four jobs (`parts_of` in tests/conftest.py; `tests/test_ci_parts.py` checks that
+    # none is left out). One job took 38 of its 40 minutes on Python 3.10.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - name: Install
+        shell: bash
+        run: pip install -r requirements.txt
+      - name: Tests
+        shell: bash
+        env:
+          TEST_PART: ${{ matrix.part }}/4
+        run: python -m pytest
+  outputs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
@@ -47,9 +73,6 @@ jobs:
       - name: Install
         shell: bash
         run: pip install -r requirements.txt
-      - name: Tests
-        shell: bash
-        run: python -m pytest
       - name: Byte-stable deck report (R-5)
         shell: bash
         run: |
