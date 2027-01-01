@@ -2,6 +2,7 @@
 
 P130  look at the top N cards of your library. You may reveal a <filter> card from among them and put it into your hand.
       Put the rest on the bottom of your library in a random order.            -> `lookTop` rest `bottomRandom`
+      The filter is card types or subtypes, listed too ("an Elf, Swamp, or Forest card"), or "permanent" (110.4a).
 P131  look at the top card of your library. If it's a [creature] card of the chosen type, you may reveal it and put it
       into your hand[. If you don't put the card into your hand, you may put it into your graveyard].
                                                                               -> `lookTop` rest `top`|`topOrGraveyard`
@@ -32,7 +33,7 @@ _NUM = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7}
 
 _LOOK_MANY = re.compile(
     r"look at the top (?P<n>two|three|four|five|six|seven) cards of your library\. "
-    r"you may reveal (?P<take>an?|up to [a-z]+) (?P<what>[a-z ]+?) cards? from among them and put (?:it|them) into your hand\. "
+    r"you may reveal (?P<take>an?|up to [a-z]+) (?P<what>[a-z ,-]+?) cards? from among them and put (?:it|them) into your hand\. "
     r"put the rest on the bottom of your library in a random order", re.I)
 _LOOK_ONE = re.compile(
     r"look at the top card of your library\. if it's an? (?:(?P<what>[a-z ]+?) )?card(?P<chosen> of the chosen type)?, "
@@ -66,15 +67,27 @@ def _filter(words: str) -> dict | None:
     return parse_filter(words)
 
 
+def _listed(words: str, man: dict) -> dict | Refused:
+    """The words before "card", or a list of them: all types or all subtypes, which is what the manifest's `looked` asks."""
+    if words.lower() == "permanent":
+        from .batch6 import _permanent_types
+        return {"of": "card", "anyTypes": _permanent_types(man)}
+    flt = _filter(re.sub(r",? or |, ", " or ", words)) if re.search(r"^[^,]+(?:, [^,]+)+, or [^,]+$|^[^,]+$", words) else None
+    fields = man["v06"]["selector"]["fields"]
+    if flt is None or any("looked" not in fields[f].get("positions", []) for f in flt):
+        return Refused("look_top_filter", "lookTop's filter asks for card types or for subtypes, not both, and no color or \"non\"")
+    return flt
+
+
 def _look_many(m: re.Match, man: dict, dsl: str) -> list[dict] | Refused | None:
     if m.group("take").lower() not in ("a", "an"):
         return Refused("look_top_take_many", "a look that takes more than one card is past lookTop's maxTake")
     spec = _spec(man, dsl)
     if isinstance(spec, Refused):
         return spec
-    flt = _filter(m.group("what"))
-    if flt is None:
-        return None
+    flt = _listed(m.group("what"), man)
+    if isinstance(flt, Refused):
+        return flt
     return [{"node": "lookTop", "count": _NUM[m.group("n").lower()], "take": {"filter": flt, "upTo": 1},
              "rest": "bottomRandom"}]
 

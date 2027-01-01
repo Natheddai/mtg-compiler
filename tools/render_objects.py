@@ -128,7 +128,8 @@ def zone(sel):
     if z != "graveyard": raise Unread(f"zone {z}")
     return {"you": " (?:from|in) your graveyard", "opponent": " (?:from|in) an opponent's graveyard", None: " (?:from|in) a graveyard"}[sel.get("controller")]
 def of_card_permanent(sel):
-    return sel.get("of") == "card" and sel.get("anyOf") == [{"types": [t]} for t in ("Artifact", "Creature", "Enchantment", "Land", "Planeswalker")]
+    every = ("Artifact", "Creature", "Enchantment", "Land", "Planeswalker")
+    return sel.get("of") == "card" and (sel.get("anyOf") == [{"types": [t]} for t in every] or sel.get("anyTypes") == [*every])
 def noun(sel, pl=False, lead=None):
     """noun phrase without determiner"""
     need(sel, SELKEYS, "selector")
@@ -136,9 +137,9 @@ def noun(sel, pl=False, lead=None):
     for k in ("other", "quantity", "ref", "relation", "self", "mode"):
         if sel.get(k): raise Unread(f"unrendered {k}")
     ab = None
+    if of_card_permanent(sel):          # 110.4a: every permanent type a card can have
+        return noun({k: v for k, v in sel.items() if k not in ("anyOf", "anyTypes")}, pl).replace("card", "permanent card")
     if sel.get("anyOf"):
-        if of_card_permanent(sel):      # 110.4a: every permanent type a card can have
-            return noun({k: v for k, v in sel.items() if k != "anyOf"}, pl).replace("card", "permanent card")
         if [x for x in sel["anyOf"]] == [{"state": ["attacking"]}, {"state": ["blocking"]}]: ab = "attacking or blocking"; sel = {k: v for k, v in sel.items() if k != "anyOf"}
         else:
             base = {k: v for k, v in sel.items() if k not in ("anyOf", "zone", "controller")}
@@ -160,6 +161,8 @@ def noun(sel, pl=False, lead=None):
     c = ctrl(sel, pl)
     bodies = [body + c + suf + zone(sel)]
     if pre: bodies.append(re.sub("^" + re.escape(pre + " "), "", body) + c + (" that are " if pl else " that's ") + pre + suf)
+    if adj and adj[0] == "attacking" and sel.get("colors") and not pre:     # "red attacking creatures"
+        bodies.append(" ".join([*adj[1:], adj[0], n]) + c + suf + zone(sel))
     if suf and c: bodies.append(body + suf + c + zone(sel))
     return alt(*bodies)
 def article(np): return "(?:a|an) " + np

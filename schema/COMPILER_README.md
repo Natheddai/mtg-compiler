@@ -18,7 +18,7 @@ tables, `DslVocabulary`; never hand-edited — invariant I12).
   unsupported. Since 0.2.18 the manifest also carries the loader's version,
   layout, instead-pairing, instead-target and copy-target tables (see
   "Manifest keys added in 0.2.18"): read them instead of hard-coding.
-- `card-dsl.v0.1.json` … `card-dsl.v0.51.json` — every schema version. Older
+- `card-dsl.v0.1.json` … `card-dsl.v0.52.json` — every schema version. Older
   files keep loading (see rule 1).
 - `schema-diff-v01-v02.json`, `-v02-v03`, `-v03-v04`, `-v04-v05`, `-v05-v06`, `-v06-v07`, `-v07-v08`, `-v08-v09`, `-v09-v010`, `-v010-v011`, `-v011-v012`, `-v012-v013`, `-v013-v014`, `-v014-v015`, `-v015-v016`, `-v016-v017`, `-v017-v018`, `-v018-v019`, `-v019-v020`, `-v020-v021`, `-v021-v022`, `-v022-v023`, … `-v026-v027`, `-v027-v028`, `-v028-v029`, `-v029-v030`, `-v030-v031`, `-v031-v032`, `-v032-v033`, `-v033-v034`, `-v034-v035`, `-v035-v036`, `-v036-v037`, `-v037-v038`, `-v038-v039`, `-v039-v040`, `-v040-v041`, `-v041-v042`, `-v042-v043`, `-v043-v044` — the engine's
   machine `schema-diff` output for each step (all `versionOk: true`, all MINOR,
@@ -77,12 +77,26 @@ Needs `schemaVersion` 0.51; 0.50 is frozen as engine 0.3.95 shipped it. One rule
 
 - **Only in a list** (`onlyInList`): `discard` by you in an activated ability ("Draw a card, then discard a card").
 - **An activated list that adds mana** needs a `draw` too (`activatedManaNeeds`), so that it is no mana ability (605.1a).
-- **Not on a group** (`notOnGroup`): `grantKeyword` with `cant_attack`, `cant_block` or `cant_be_blocked` on `{"of": "permanent", "mode": "each", ...}`. Those hold for creatures that arrive later that turn too (611.2c), and the engine gives the word only to the creatures there. Three cards wait for it: Cosmotronic Wave, Hazardous Blast, Pyrophobia. On `self`, `triggerObject` or a target they are taken. (An older table that takes such a list still does; no supported card uses one, and the next version changes it: don't write new ones.)
+- **On a group**, `cant_attack`, `cant_block` and `cant_be_blocked` are taken from engine 0.3.97 on (see there); 0.3.96 refused them in a list.
 - **Not here:** `optional`, `ifYouDid`, `if`, `unless`, amounts from the trigger's event, delayed triggers, triggers with a `partner`, a modal spell's modes, a fourth effect.
 - **A list an older table takes is still that table's**, so a card needs no rewriting when its version goes up.
 - **The supertype `Snow`** on a card (`v06.cardSupertypesSince`); no selector asks for it, and there is no {S} cost.
 
 The shape files `composed-*` are 16 whole cards to copy from.
+
+## Engine 0.3.97: effects on a described group, proliferate and scry everywhere (ruling ENGINE-2027-01-01-groups-proliferate-modes, schema v0.52)
+
+Needs `schemaVersion` 0.52; 0.51 is frozen as engine 0.3.96 shipped it. One table, `v06.describedGroups`, in a spell, a triggered or an activated ability:
+
+- **A group** (`effects[node]`: `kinds`, `slots`): `addCounters` (p1p1), `damage`, `destroy`, `destroyAll` (the same thing), `grantKeyword`, `pump`, `tap`, `untap` on `{"of": "permanent", "mode": "each", ...}` with any of `fields`: the words of a described target, and `attacking: true`, which means `state: ["attacking"]`. A spell about a group has `targets` `none`.
+- **Places** (`places`): `proliferate` (no target) in a spell and a triggered ability, `scry` by you in an activated one.
+- **In lists** (`v06.composedEffects`): the same, with `on` `group`, and `proliferate` (`targetSlot` `""`, `on` `you`). `onSince` says what a list takes from which version. Effects side by side on the same group, word for word, are about the same permanents ("get +2/+2 and gain flying"); the same group again after another effect is refused (`sameGroupApart`).
+- **`cant_attack`, `cant_block`, `cant_be_blocked` on a group** (`readLive`) hold for creatures that arrive later that turn too (611.2c), in files of every version. Write them as `grantKeyword`, as before. Cosmotronic Wave, Hazardous Blast and Pyrophobia load again.
+- **`other`** means other than the permanent whose ability it is (`otherIn`: activated, triggered). "Put two +1/+1 counters on target creature you control. **Other** creatures you control get +1/+1" and "Zombies you control get +2/+1. **Other** creatures ..." mean other than those just named: don't write `other` for them. A spell with it is refused, and so is a list that also has a permanent as its target (`otherBesideTarget`). Exhilarating Elocution and In Oketra's Name are written that way today.
+- **Not here:** `optional`, other kinds of counters, amounts from the trigger's event, delayed triggers, a modal spell's modes, exiling or returning a group.
+- A mode that only returns a creature you control to your hand (Alley Evasion, You're Ambushed on the Road) is now refused with a reason; before, it stopped its whole file.
+
+The shape files `group-*` are 18 whole cards to copy from.
 
 ## Engine 0.3.91: one effect on any permanent a card can describe (ruling ENGINE-2027-01-01-one-effect-any-permanent, schema v0.50)
 

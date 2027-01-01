@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import json
+
 from .oracle_json import _MISSING, _canon, _get, _has, _kind, _prop, _str
 
 _PLAYERS = {'{"controller":"you","of":"player"}': "you", '{"mode":"each","of":"player"}': "eachPlayer",
@@ -30,8 +32,7 @@ class ComposedRules:
 
     def _composed(self, v, kind, owner) -> bool | None:
         """C# Composed. True: no older rule takes the list, the table takes each effect here and each is taken alone, about
-        one target. False: all that, but two targets that differ, or a word a group doesn't take (`notOnGroup`).
-        None: not a list for this rule."""
+        one target. False: all that, but two targets that differ. None: not a list for this rule."""
         ce = self._on("composedEffects")
         if self.older or self.as_mode or ce is None or not _get(ce, "minEffects") <= len(v) <= _get(ce, "maxEffects"):
             return None
@@ -39,40 +40,54 @@ class ComposedRules:
         if kind == "triggered" and any(_prop(owner, f) is not _MISSING or _prop(trigger, f) is not _MISSING
                                        for f in _get(ce, "triggerWithout")):
             return None
-        said, chosen, nodes, rule = set(), [], [], False
+        said, chosen, nodes, groups, others, aimed = set(), [], [], [], False, False
         for e in v:
             node = _str(e, "node")
             row = _prop(_get(ce, "effects"), node) if node is not None else _MISSING
             if row is _MISSING or not _has(_get(row, "kinds"), kind):
                 return None
             slot, slots = _str(row, "targetSlot"), _get(row, "slots")
-            on = self._about(_prop(e, slot), ce)
+            if slot == "":      # the effect has no target and is yours
+                on = "you" if _prop(e, "target") is _MISSING else None
+            else:
+                on = self._about(_prop(e, slot), ce)
             if on is None or not _has(_get(row, "on"), on) or not self._composed_fields(e, slot, slots, ce):
                 return None
-            keys = [_prop(e, "keyword"), *(e["keywords"] if _kind(_prop(e, "keywords")) == "Array" else [])]
-            rule = rule or on == "group" and any(isinstance(k, str) and _has(_get(ce, "notOnGroup"), k) for k in keys)
+            since = _prop(_get(row, "onSince"), on)
+            if since is not _MISSING and not self._since(since):
+                return None
+            group = json.dumps(e[slot]) if on == "group" else ""    # the same group side by side, word for word
+            if group and group in groups and groups[-1] != group and not _get(ce, "sameGroupApart"):
+                return None
+            groups.append(group)
+            others = others or on == "group" and _prop(e[slot], "other") is not _MISSING
+            aimed = aimed or on == "permanent"
             nodes.append(node)
             chosen.append(_has(_get(ce, "chosen"), on))
             if chosen[-1]:
                 said.add(_canon(e[slot]))
+        if others and aimed and not _get(ce, "otherBesideTarget"):
+            return None
         # 605.1a: mana without a draw would be a mana ability, which keeps its older shapes
         if "addMana" in nodes and _str(ce, "activatedManaNeeds") not in nodes and kind == "activated" \
                 or kind == "spell" and not said and _str(owner, "targets") not in (None, "none"):
             return None
-        was = str(_get(_get(self.V, "describedTargets"), "since"))    # older rules, and each effect alone: the words before
+        was = str(_get(_get(self.V, "describedTargets"), "since"))    # older rules: the words before
+        dg = self._on("describedGroups")
+        now = was if dg is None else str(_get(dg, "since"))           # each effect alone: those, or the group rule's
         if self._trial(was, True, lambda: self._effects(v, kind, owner)):
             return None
         only = _prop(_get(ce, "onlyInList"), kind)
         for e, picks in zip(v, chosen):
             if only is not _MISSING and _has(only, _str(e, "node")):
                 fields = _get(_get(_get(self.V, "effects"), _str(e, "node")), "slots")
-                if not self._trial(was, False, lambda: self._fields(e, fields, kind, None, e, "node")):
+                if not self._trial(now, False, lambda: self._fields(e, fields, kind, None, e, "node")):
                     return None
                 continue
             alone = {**owner, "effects": [e], **({"targets": "none"} if kind == "spell" and not picks else {})}
-            if not self._trial(was, False, lambda: self._effects(alone["effects"], kind, alone)):
+            if not self._trial(now, False, lambda: self._effects(alone["effects"], kind, alone)):
                 return None
-        return len(said) <= 1 and not rule
+        return len(said) <= 1
 
     def _composed_fields(self, e, slot, slots, ce) -> bool:
         """The effect says nothing beside what its row lists, in the table's words."""

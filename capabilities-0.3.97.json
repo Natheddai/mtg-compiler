@@ -1,6 +1,6 @@
 {
-  "engine": "0.3.96",
-  "dsl": "0.51",
+  "engine": "0.3.97",
+  "dsl": "0.52",
   "dslAccepted": [
     "0.1",
     "0.2",
@@ -52,7 +52,8 @@
     "0.48",
     "0.49",
     "0.50",
-    "0.51"
+    "0.51",
+    "0.52"
   ],
   "comprehensiveRules": "2026-11-06",
   "effectNodes": [
@@ -3089,10 +3090,14 @@
           "values": null,
           "valuesFrom": null,
           "positions": [
-            "effectCount"
+            "effectCount",
+            "target"
           ],
           "sub": null,
-          "since": "0.17"
+          "since": "0.17",
+          "positionsSince": {
+            "target": "0.52"
+          }
         },
         "colorless": {
           "type": "bool",
@@ -12784,6 +12789,22 @@
         "then": []
       },
       {
+        "id": "selfExcludes_attacking",
+        "scope": "selector",
+        "kind": "forbids",
+        "if": [
+          {
+            "path": "self",
+            "op": "present"
+          },
+          {
+            "path": "attacking",
+            "op": "present"
+          }
+        ],
+        "then": []
+      },
+      {
         "id": "selfExcludes_colors",
         "scope": "selector",
         "kind": "forbids",
@@ -15755,6 +15776,7 @@
             "triggerObject",
             "group"
           ],
+          "onSince": {},
           "slots": [
             "count",
             "kind"
@@ -15770,6 +15792,7 @@
           "on": [
             "you"
           ],
+          "onSince": {},
           "slots": [
             "amount",
             "color"
@@ -15783,6 +15806,7 @@
           "on": [
             "permanent"
           ],
+          "onSince": {},
           "slots": [
             "attachment"
           ],
@@ -15795,6 +15819,7 @@
           "on": [
             "spell"
           ],
+          "onSince": {},
           "slots": [],
           "targetSlot": "target"
         },
@@ -15807,6 +15832,7 @@
           "on": [
             "you"
           ],
+          "onSince": {},
           "slots": [
             "colors",
             "count",
@@ -15837,6 +15863,7 @@
             "eachPlayer",
             "group"
           ],
+          "onSince": {},
           "slots": [
             "amount"
           ],
@@ -15849,8 +15876,27 @@
             "triggered"
           ],
           "on": [
-            "permanent"
+            "permanent",
+            "group"
           ],
+          "onSince": {
+            "group": "0.52"
+          },
+          "slots": [],
+          "targetSlot": "target"
+        },
+        "destroyAll": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "group"
+          ],
+          "onSince": {
+            "group": "0.52"
+          },
           "slots": [],
           "targetSlot": "target"
         },
@@ -15863,6 +15909,7 @@
           "on": [
             "you"
           ],
+          "onSince": {},
           "slots": [
             "count"
           ],
@@ -15877,6 +15924,7 @@
           "on": [
             "you"
           ],
+          "onSince": {},
           "slots": [
             "count"
           ],
@@ -15891,6 +15939,7 @@
           "on": [
             "you"
           ],
+          "onSince": {},
           "slots": [
             "amount"
           ],
@@ -15908,6 +15957,7 @@
             "triggerObject",
             "group"
           ],
+          "onSince": {},
           "slots": [
             "duration",
             "keyword",
@@ -15927,6 +15977,7 @@
             "eachOpponent",
             "eachPlayer"
           ],
+          "onSince": {},
           "slots": [
             "amount"
           ],
@@ -15941,11 +15992,27 @@
           "on": [
             "permanent"
           ],
+          "onSince": {},
           "slots": [
             "destination",
             "until"
           ],
           "targetSlot": "target"
+        },
+        "proliferate": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "on": [
+            "you"
+          ],
+          "onSince": {
+            "you": "0.52"
+          },
+          "slots": [],
+          "targetSlot": ""
         },
         "pump": {
           "kinds": [
@@ -15959,6 +16026,7 @@
             "triggerObject",
             "group"
           ],
+          "onSince": {},
           "slots": [
             "duration",
             "power",
@@ -15975,6 +16043,7 @@
           "on": [
             "you"
           ],
+          "onSince": {},
           "slots": [
             "count"
           ],
@@ -15988,8 +16057,12 @@
           ],
           "on": [
             "permanent",
-            "self"
+            "self",
+            "group"
           ],
+          "onSince": {
+            "group": "0.52"
+          },
           "slots": [],
           "targetSlot": "target"
         },
@@ -16002,8 +16075,12 @@
           "on": [
             "permanent",
             "self",
-            "triggerObject"
+            "triggerObject",
+            "group"
           ],
+          "onSince": {
+            "group": "0.52"
+          },
           "slots": [],
           "targetSlot": "target"
         }
@@ -16013,21 +16090,186 @@
       "notAmounts": [
         "eventAmount"
       ],
-      "notOnGroup": [
-        "cant_attack",
-        "cant_be_blocked",
-        "cant_block"
-      ],
       "onlyInList": {
         "activated": [
           "discard"
         ]
       },
+      "otherBesideTarget": false,
+      "sameGroupApart": false,
       "sameTarget": true,
       "since": "0.51",
       "triggerWithout": [
         "delayUntil",
         "partner"
+      ]
+    },
+    "describedGroups": {
+      "anyOfMemberFields": [
+        "anyKeywords",
+        "notKeywords"
+      ],
+      "controllers": [
+        "any",
+        "opponent",
+        "you"
+      ],
+      "counterKinds": [
+        "p1p1"
+      ],
+      "durations": [
+        "untilEndOfTurn"
+      ],
+      "effects": {
+        "addCounters": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "slots": [
+            "count",
+            "kind"
+          ]
+        },
+        "damage": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "slots": [
+            "amount"
+          ]
+        },
+        "destroy": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "slots": []
+        },
+        "destroyAll": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "slots": []
+        },
+        "grantKeyword": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "slots": [
+            "duration",
+            "keyword",
+            "keywords"
+          ]
+        },
+        "pump": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "slots": [
+            "duration",
+            "power",
+            "toughness"
+          ]
+        },
+        "tap": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "slots": []
+        },
+        "untap": {
+          "kinds": [
+            "activated",
+            "spell",
+            "triggered"
+          ],
+          "slots": []
+        }
+      },
+      "fields": [
+        "anyKeywords",
+        "anyOf",
+        "anySubtypes",
+        "anyTypes",
+        "attachedBy",
+        "attackedThisTurn",
+        "attacking",
+        "colors",
+        "commander",
+        "controller",
+        "mode",
+        "notColors",
+        "notKeywords",
+        "notSubtypes",
+        "notSupertypes",
+        "notTypes",
+        "of",
+        "other",
+        "state",
+        "stats",
+        "subtypes",
+        "supertypes",
+        "token",
+        "types"
+      ],
+      "maxEffects": 1,
+      "mode": "each",
+      "notAmounts": [
+        "eventAmount"
+      ],
+      "notKeywords": [
+        "protection"
+      ],
+      "of": "permanent",
+      "otherIn": [
+        "activated",
+        "triggered"
+      ],
+      "places": {
+        "proliferate": {
+          "kinds": [
+            "spell",
+            "triggered"
+          ],
+          "slots": []
+        },
+        "scry": {
+          "kinds": [
+            "activated"
+          ],
+          "slots": [
+            "count"
+          ]
+        }
+      },
+      "readLive": [
+        "cant_attack",
+        "cant_be_blocked",
+        "cant_block"
+      ],
+      "since": "0.52",
+      "states": [
+        "attacking",
+        "blocking",
+        "tapped",
+        "untapped"
+      ],
+      "zones": [
+        "battlefield",
+        "hand"
       ]
     },
     "cardSupertypesSince": {

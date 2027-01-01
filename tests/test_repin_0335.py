@@ -23,7 +23,7 @@ from deck_report import compile_card, judge_card, parse_text  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 DSL = manifest_dsl()
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.51.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.52.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
 EQUIPMENT = "Artifact — Equipment"
 YOURS = {"of": "permanent", "controller": "you", "mode": "target", "types": ["Creature"]}
@@ -141,7 +141,7 @@ def test_a_group_pump_is_supported_from_the_spell_groups_entry():
     card = _compile("Creatures you control get +1/+1 until end of turn.", "Instant")
     assert _supported(card).supported
     m = copy.deepcopy(MANIFEST)
-    del m["v06"]["spellGroups"]
+    del m["v06"]["spellGroups"], m["v06"]["describedGroups"]     # from 0.52 the second table takes it too
     v = _supported(card, ManifestOracle(m))
     assert not v.supported and v.cause == "Constraint"
 

@@ -69,6 +69,9 @@ LIST = ["Artifact", "Enchantment", "Creature"]
     ("nonblack creature", {"types": ["Creature"]}, "flag"),
     ("nonartifact, nonblack creature", {"types": ["Creature"], "notTypes": ["Artifact"], "notColors": ["B"]}, "match"),
     ("nonwhite attacking creature", {"types": ["Creature"], "notColors": ["W"], "state": ["attacking"]}, "match"),
+    ("red attacking creature", {"types": ["Creature"], "colors": ["R"], "state": ["attacking"]}, "match"),
+    ("red attacking creature", {"types": ["Creature"], "colors": ["R"]}, "flag"),
+    ("red attacking creature", {"types": ["Creature"], "colors": ["W"], "state": ["attacking"]}, "flag"),
     # a mana value is every kind's own
     ("artifact, enchantment, or creature with mana value 3 or less", {
         "anyTypes": LIST, "stats": [{"stat": "manaValue", "op": "<=", "value": 3}]}, "match"),

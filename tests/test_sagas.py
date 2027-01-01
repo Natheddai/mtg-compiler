@@ -145,7 +145,7 @@ def test_yojimbo_compiles_whole_and_the_oracle_supports_it():
     assert phrases == []
     assert card["keywords"] == ["vigilance"]
     assert [a["chapters"] for a in card["abilities"]] == [[1], [2, 3], [4]]
-    assert ManifestOracle(MANIFEST).check(card, "0.51").supported
+    assert ManifestOracle(MANIFEST).check(card, "0.52").supported
 
 
 def test_the_text_check_reads_chapters_and_flags_a_wrong_one():

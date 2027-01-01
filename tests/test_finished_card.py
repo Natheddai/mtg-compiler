@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import corpus_line as cl  # noqa: E402
 from deck_report import judge_card  # noqa: E402
+from mtg_compiler import finished_card  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -35,3 +36,24 @@ def test_an_activated_ability_may_target_by_power_again(judged, name):
     targets = [e["target"] for a in rec["card"]["abilities"] if a["kind"] == "activated" for e in a["effects"]
                if isinstance(e.get("target"), dict)]
     assert any("stats" in t for t in targets)
+
+
+@pytest.mark.parametrize("name,named", [("Exhilarating Elocution", "the target"), ("In Oketra's Name", "the Zombies")])
+def test_other_after_a_named_permanent_is_never_read_as_other_than_the_source(judged, name, named):
+    """"Zombies you control get +2/+1. Other creatures you control get +1/+1" means other than the Zombies."""
+    rec = judged(name)
+    assert rec["residue"] or rec["compilerVerdict"] == "unsupported", named
+
+
+def test_other_than_named_is_refused_by_name_and_other_than_the_source_is_read(judged):
+    group = {"of": "permanent", "mode": "each", "types": ["Creature"], "controller": "you"}
+    bonus = {"node": "pump", "power": 2, "toughness": 1, "duration": "untilEndOfTurn"}
+
+    def asked(*targets):
+        found = finished_card.refusal({"name": "T", "abilities": [{"kind": "triggered", "effects": [{**bonus, "target": t} for t in targets]}]})
+        return found and found.construct
+    others, chosen = {**group, "other": True}, {**group, "mode": "target"}
+    assert asked(chosen, others) == asked({**group, "subtypes": ["Zombie"]}, others) == "other_than_named"
+    assert asked(others) is asked({"self": True}, others) is asked(others, others) is asked(group, group) is None
+    for name in ("Rumbleweed", "Tori D'Avenant, Fury Rider"):
+        assert judged(name)["compilerVerdict"] == "supported"

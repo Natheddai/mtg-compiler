@@ -511,9 +511,22 @@ sealed class Game(CardDatabase db, JsonElement script)
                     Send(new ScryResponse(id, p, y.Cards, []));
                     break;
                 }
+            case ProliferateRequest y:   // {"proliferate": [names]}: whose counters grow, of any seat; no answer: none
+                {
+                    asked.Add($"proliferate seat={p}");
+                    var grow = Answer("proliferate") is { } on
+                        ? Strings(on).Select(n => engine.ViewFor(p).Battlefield.First(x => x.DefinitionId == n).ObjectId) : [];
+                    Send(new ProliferateResponse(id, p, [.. grow], []));
+                    break;
+                }
             case LibraryLookRequest l:
                 {
                     asked.Add($"look seat={p} n={l.Cards.Length}");
+                    if (Answer("noTake")?.GetString() is { } not)   // that card is among those looked at and can't be taken
+                    {
+                        if (!l.CardDefinitions.Contains(not)) throw new Retry();
+                        Expect(!l.Cards.Zip(l.CardDefinitions).Any(c => c.Second == not && l.Eligible.Contains(c.First)), $"{not} may be taken");
+                    }
                     var want = Answer("take") is { } w ? Strings(w) : [];
                     var left = l.Cards.Zip(l.CardDefinitions).Where(c => l.Eligible.Contains(c.First)).ToList();
                     var take = new List<int>();
