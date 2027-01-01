@@ -9,8 +9,7 @@ Replaced each slice. Full text of each open item: `docs/archive/handoff-archive.
 ## Now <!-- budget 900 -->
 - `auras-cycling-groups` (ruling of 2026-12-31) is built. Corpus: all 5485/32502, precon 195/652, own 278/280. Decks: Dain 77/79, Frodo 76/76, Slow Samurai 73/73, Vrondiss 77/77.
 - Next: the re-pin to engine 0.3.90 (the 23 of O-38), whose contract and checker are now in `relay/`.
-- Cycling, prowess and exalted are written out (`written_out.py`); a card that asks about them is refused until the engine has the keyword (`DESIGN_NOTE.md`).
-- `joined_parts.py` runs last, on texts nothing else reads.
+- Cycling, prowess and exalted are written out (`written_out.py`); a card that asks about them is refused (`DESIGN_NOTE.md`).
 - Before a change: `tools/compare_cards.py --save FILE`; after it, compare. No file over 60 KB (`tests/test_code_map.py`); `pattern_table.py` is at 55 KB, so new rows need a second table soon.
 - Tests reuse the checker's answer for identical card files (`tests/conftest.py`).
 - CI limits: `corpus-line` 35 min, `test` 40 min; both grow each slice.
