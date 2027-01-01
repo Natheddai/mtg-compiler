@@ -121,7 +121,7 @@ def describe(t: str, sel: dict, man: dict, group: str | None = None) -> dict | N
         if not words or (plural and _singular(words[-1], subtypes) == words[-1] and len(items) == 1):
             return None                                           # "all creature": not the plural the phrase needs
         if group in (None, "each") and words[-1].lower() not in (*TYPES, "permanent", "card", "token") \
-                and words[-1].lower() not in known and not (item is not items[-1] and words[-1].lower()[3:] in TYPES):
+                and words[-1].lower() not in known and not (item is not items[-1] and words[-1].lower()[3:] in (*TYPES, *COLORS)):
             return None
         for i, word in enumerate(words):
             low = _singular(word, subtypes) if plural and i == len(words) - 1 else word
@@ -136,6 +136,8 @@ def describe(t: str, sel: dict, man: dict, group: str | None = None) -> dict | N
                 got["token"] = False
             elif low.startswith("non") and low[3:] in TYPES:
                 got.setdefault("notTypes", []).append(TYPES[low[3:]])
+            elif low.startswith("non") and low[3:] in COLORS:                # 0.50: a colorless one is nonblack (105.2c)
+                got.setdefault("notColors", []).append(COLORS[low[3:]])
             elif low in COLORS:
                 got.setdefault("colors", []).append(COLORS[low])
             elif low in STATES:
@@ -147,6 +149,12 @@ def describe(t: str, sel: dict, man: dict, group: str | None = None) -> dict | N
             else:
                 return None
         read.append(got)
+    *front, last = read
+    if front and not re.search(r"\b(?:or|and)\b", t) and all(set(r) <= {"notTypes", "notColors"} for r in front) \
+            and set(last) & {"notTypes", "notColors"} and "types" in last:
+        # "nonartifact, nonblack creature": one thing that is none of these
+        nots = {f: [x for r in read for x in r.get(f, [])] for f in ("notTypes", "notColors")}
+        return {**sel, **last, **{f: v for f, v in nots.items() if v}}
     return _merge(sel, read) if len(read) == 1 else _of_the_last(_merge(sel, read), read)
 
 

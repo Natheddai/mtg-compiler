@@ -232,6 +232,15 @@ sealed class Game(CardDatabase db, JsonElement script)
                 break;
             case "resolve": Resolve(); break;
             case "resolveOne": ResolveOne(); break;
+            case "resolveTop":   // one item resolves; an ability it puts on the stack stays there, to be answered
+                {
+                    var before = engine.ViewFor(0).Stack.Select(x => x.StackId).ToList();
+                    bool All() => before.All(b => engine.ViewFor(0).Stack.Any(x => x.StackId == b));
+                    for (int i = 0; i < 50 && All(); i++) Default();
+                    Expect(!All(), "nothing resolved");
+                    Settle();
+                    break;
+                }
             case "to": To(s[1].GetInt32(), Enum.Parse<TurnStep>(s[2].GetString()!)); break;
             case "attack":   // ["attack", seat, [cards], defender, "refused"?]; a defender is a seat or {"card": planeswalker}
                 {

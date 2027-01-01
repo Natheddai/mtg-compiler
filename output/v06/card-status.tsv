@@ -1597,7 +1597,7 @@ Attended Socialite	fully-supported	1
 Attentive Skywarden	residue	0	whenever ~ deals combat damage to a player or battle, transform up to one target incubator token you control.		
 Attentive Sunscribe	fully-supported	1			
 Attercop	fully-supported	1			
-Attrition	residue	0	{M}, sacrifice a creature: destroy target nonblack creature.		
+Attrition	fully-supported	1			
 Attuma, Atlantean Warlord	residue	0	whenever one or more merfolk you control attack a player, draw a card.		
 Attune with Aether	residue	0	you get {E}{E}.		
 Attuned Hunter	residue	0	whenever one or more cards leave your graveyard during your turn, put a +N/+N counter on ~.		
@@ -2189,7 +2189,7 @@ Battle Angels of Tyr	residue	0	flying, myriad.;then you create a treasure token 
 Battle Brawler	residue	0	as long as you control a red or white permanent, ~ gets +N/+N and has first strike.		
 Battle Cry	residue	0	whenever a creature blocks this turn, it gets +N/+N until end of turn.		
 Battle Cry Goblin	residue	0	whenever ~ attacks, if you attacked with creatures with total power N or greater this combat, create a N/N red goblin creature token that's tapped and attacking.;{M}: goblins you control get +N/+N and gain haste until end of turn.		
-Battle Frenzy	residue	0	nongreen creatures you control get +N/+N until end of turn.		
+Battle Frenzy	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Battle Hurda	fully-supported	1			
 Battle Hymn	residue	0	add {M} for each creature you control.		
 Battle Mammoth	residue	0	foretell {M}.		
@@ -2753,7 +2753,7 @@ Blinding Beam	residue	0	choose one — ...;choose one —.;creatures don't untap
 Blinding Drone	residue	0	devoid.		
 Blinding Flare	residue	0	any number of target creatures can't block this turn.;strive — this spell costs {M} more to cast for each target beyond the first.		
 Blinding Fog	residue	0	prevent all damage that would be dealt to creatures this turn.		
-Blinding Light	residue	0	tap all nonwhite creatures.		
+Blinding Light	compiler-unsupported	0	no residue: compiler unsupported (Slot)		
 Blinding Mage	fully-supported	1			
 Blinding Powder	residue	0	equipped creature has "unattach ~: prevent all combat damage that would be dealt to ~ this turn.".		
 Blinding Souleater	residue	0	{H}, {T}: tap target creature.		
@@ -4569,7 +4569,7 @@ Chilling Apparition	residue	0	whenever ~ deals combat damage to a player, that p
 Chilling Grasp	residue	0	madness {M}.;tap up to N target creatures.;those creatures don't untap during their controller's next untap step.		
 Chilling Shade	residue	0	{S}: ~ gets +N/+N until end of turn.		
 Chilling Trap	residue	0	if you control a wizard, draw a card.		
-Chime of Night	residue	0	when ~ is put into a graveyard from the battlefield, destroy target nonblack creature.		
+Chime of Night	fully-supported	1			
 Chimeric Coils	residue	0	sacrifice it at the beginning of the next end step.;{M}: ~ becomes an x/x construct artifact creature.		
 Chimeric Egg	residue	0	remove N charge counters from ~: ~ becomes a N/N construct artifact creature with trample until end of turn.		
 Chimeric Idol	residue	0	{M}: tap all lands you control.;~ becomes a N/N turtle artifact creature until end of turn.		
@@ -6046,7 +6046,7 @@ Dakkon Blackblade	residue	0	~'s power and toughness are each equal to the number
 Dakkon, Shadow Slayer	residue	0	+N: surveil N.;~ enters with a number of loyalty counters on him equal to the number of lands you control.;−N: exile target creature.;−N: you may put an artifact card from your hand or graveyard onto the battlefield.		
 Dakmor Bat	fully-supported	1			
 Dakmor Ghoul	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
-Dakmor Lancer	residue	0	when ~ enters, destroy target nonblack creature.		
+Dakmor Lancer	fully-supported	1			
 Dakmor Plague	residue	0	~ deals N damage to each creature and each player.		
 Dakmor Salvage	residue	0	dredge N.		
 Dakmor Scorpion	fully-supported	1			
@@ -6149,7 +6149,7 @@ Dark Leo & Shredder	residue	0	attacking ninjas you control have deathtouch.;then
 Dark Matter Manipulator	residue	0	when ~ enters, mill N cards.;~ gets +N/+N for every N cards in your graveyard.		
 Dark Maze	residue	0	exile it at the beginning of the next end step.;{M}: ~ can attack this turn as though it didn't have defender.		
 Dark Nourishment	fully-supported	1			
-Dark Offering	residue	0	destroy target nonblack creature.		
+Dark Offering	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Dark Petition	residue	0	spell mastery — if there are N or more instant and/or sorcery cards in your graveyard, add {M}.		
 Dark Privilege	residue	0	sacrifice a creature: regenerate enchanted creature.		
 Dark Prophecy	fully-supported	1			
@@ -7243,7 +7243,7 @@ Donatello, the Brains	residue	0	if one or more tokens would be created under you
 Dong Zhou, the Tyrant	residue	0	when ~ enters, target creature an opponent controls deals damage equal to its power to that player.		
 Donna Noble	residue	0	doctor's companion.;soulbond.;whenever ~ or a creature it's paired with is dealt damage, ~ deals that much damage to target opponent.		
 Donnie & April, Adorkable Duo	residue	0	each mode must target a different player.;target player draws N cards.;target player returns an artifact, instant, or sorcery card from their graveyard to their hand.;when ~ enter, choose one or both.		
-Doom Blade	residue	0	destroy target nonblack creature.		
+Doom Blade	fully-supported	1			
 Doom Cannon	residue	0	{M}, {T}, sacrifice a creature of the chosen type: ~ deals N damage to any target.		
 Doom Foretold	residue	0	at the beginning of each player's upkeep, that player sacrifices a nonland, nontoken permanent of their choice.;if that player can't, they discard a card, they lose N life, you draw a card, you gain N life, you create a N/N white knight creature token with vigilance, then you sacrifice ~.		
 Doom Reigns Supreme	residue	0	put a plan counter on ~.;when the fifth plan counter is put on ~, sacrifice it.;when you do, target opponent exiles the top N cards of their library.;whenever a villain you control enters, each opponent loses N life and you gain N life.;you may cast up to N spells from among the exiled cards without paying their mana costs.		
@@ -8845,7 +8845,7 @@ Excoriate	residue	0	exile target tapped creature.
 Excruciator	residue	0	damage that would be dealt by ~ can't be prevented.		
 Exdeath, Void Warlock // Neo Exdeath, Dimension's End	residue	0	at the beginning of your end step, if there are N or more permanent cards in your graveyard, transform ~.;~'s power is equal to the number of permanent cards in your graveyard.		
 Execute	residue	0	destroy target white creature.;it can't be regenerated.		
-Executioner's Capsule	residue	0	{M}, {T}, sacrifice ~: destroy target nonblack creature.		
+Executioner's Capsule	fully-supported	1			
 Executioner's Hood	residue	0	equipped creature has intimidate.		
 Executioner's Swing	residue	0	target creature that dealt damage this turn gets -N/-N until end of turn.		
 Exemplar of Light	residue	0	this ability triggers only once each turn.;whenever you put one or more +N/+N counters on ~, draw a card.		
@@ -9456,7 +9456,7 @@ Fervent Paincaster	residue	0	{T}, exert ~: it deals N damage to target creature.
 Fervent Strike	fully-supported	1			
 Fervor	fully-supported	1			
 Festercreep	residue	0	{M}, remove a +N/+N counter from ~: all other creatures get -N/-N until end of turn.;~ enters with a +N/+N counter on it.		
-Festergloom	residue	0	nonblack creatures get -N/-N until end of turn.		
+Festergloom	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
 Festerhide Boar	residue	0	morbid — ~ enters with N +N/+N counters on it if a creature died this turn.		
 Festering Evil	residue	0	at the beginning of your upkeep, ~ deals N damage to each creature and each player.;{M}, sacrifice ~: it deals N damage to each creature and each player.		
 Festering Goblin	fully-supported	1			
@@ -10877,7 +10877,7 @@ Ghostly Possession	residue	0	prevent all combat damage that would be dealt to an
 Ghostly Prison	fully-supported	1			frodo
 Ghostly Sentinel	fully-supported	1			
 Ghostly Touch	residue	0	enchanted creature has "whenever ~ attacks, you may tap or untap target permanent.".		
-Ghostly Visit	residue	0	destroy target nonblack creature.		
+Ghostly Visit	fully-supported	1			
 Ghostly Wings	residue	0	discard a card: return enchanted creature to its owner's hand.		
 Ghosts of the Damned	fully-supported	1			
 Ghosts of the Innocent	residue	0	if a source would deal damage to a permanent or player, it deals half that damage, rounded down, to that permanent or player instead.		
@@ -12277,7 +12277,7 @@ Hanabi Blast	residue	0	return ~ to its owner's hand, then discard a card at rand
 Hancock, Ghoulish Mayor	residue	0	each other creature you control that's a zombie or mutant gets +x/+x, where x is the number of counters on ~.;undying.		
 Hand That Feeds	residue	0	whenever ~ attacks while there are N or more card types among cards in your graveyard, it gets +N/+N and gains menace until end of turn.		
 Hand of Cruelty	fully-supported	1			
-Hand of Death	residue	0	destroy target nonblack creature.		
+Hand of Death	fully-supported	1			
 Hand of Emrakul	residue	0	annihilator N.;you may sacrifice N eldrazi spawn rather than pay this spell's mana cost.		
 Hand of Honor	fully-supported	1			slow_samurai
 Hand of Justice	residue	0	{T}, tap N untapped white creatures you control: destroy target creature.		
@@ -12976,7 +12976,7 @@ Holy Avenger	residue	0	whenever equipped creature deals combat damage, you may p
 Holy Cow	fully-supported	1			
 Holy Day	residue	0	prevent all combat damage that would be dealt this turn.		
 Holy Justiciar	residue	0	if that creature is a zombie, exile it.		
-Holy Light	residue	0	nonwhite creatures get -N/-N until end of turn.		
+Holy Light	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
 Holy Mantle	residue	0	enchanted creature gets +N/+N and has protection from creatures.		
 Holy Strength	fully-supported	1			
 Homarid	residue	0	as long as there are exactly N tide counters on ~, it gets +N/+N.;as long as there is exactly one tide counter on ~, it gets -N/-N.;whenever there are N or more tide counters on ~, remove all tide counters from it.;~ enters with a tide counter on it.		
@@ -16956,7 +16956,7 @@ Masked Meower	fully-supported	1
 Masked Vandal	residue	0	if you do, exile target artifact or enchantment an opponent controls.;when ~ enters, you may exile a creature card from your graveyard.		
 Maskwood Nexus	residue	0	creatures you control are every creature type.;the same is true for creature spells you control and creature cards you own that aren't on the battlefield.;{M}, {T}: create a N/N blue shapeshifter creature token with changeling.		
 Mass Appeal	fully-supported	1			
-Mass Calcify	residue	0	destroy all nonwhite creatures.		
+Mass Calcify	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
 Mass Diminish	residue	0	flashback {M}.;until your next turn, creatures target player controls have base power and toughness N/N.		
 Mass Hysteria	fully-supported	1			
 Mass Manipulation	residue	0	gain control of x target creatures and/or planeswalkers.		
@@ -19558,7 +19558,7 @@ Orochi Ranger	residue	0	whenever ~ deals combat damage to a creature, tap that c
 Orochi Soul-Reaver	residue	0	ninjutsu {M}.;whenever one or more creatures you control deal combat damage to a player, create a treasure token and manifest the top card of that player's library.		
 Orochi Sustainer	fully-supported	1			
 Oroku Saki, Shredder Rising	fully-supported	1			
-Oros, the Avenger	residue	0	if you do, ~ deals N damage to each nonwhite creature.;whenever ~ deals combat damage to a player, you may pay {M}.		
+Oros, the Avenger	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
 Orphans of the Wheat	residue	0	whenever ~ attacks, tap any number of untapped creatures you control.;~ gets +N/+N until end of turn for each creature tapped this way.		
 Orthion, Hero of Lavabrink	residue	0	activate only as a sorcery.;it gains haste.;sacrifice it at the beginning of the next end step.;sacrifice them at the beginning of the next end step.;they gain haste.;{M}, {T}: create N tokens that are copies of another target creature you control.;{M}, {T}: create a token that's a copy of another target creature you control.		
 Orthodoxy Enforcer	residue	0	~ gets +N/+N as long as you control N or more artifacts.		
@@ -20522,7 +20522,7 @@ Poetic Ingenuity	residue	0	this ability triggers only once each turn.;whenever o
 Point the Way	residue	0	put those cards onto the battlefield tapped, then shuffle.;start your engines!.;{M}, sacrifice ~: search your library for up to x basic land cards, where x is your speed.		
 Pointed Discussion	residue	0	you draw N cards, lose N life, then create a blood token.		
 Poised Practitioner	residue	0	flurry — whenever you cast your second spell each turn, put a +N/+N counter on ~.		
-Poison Arrow	residue	0	destroy target nonblack creature.		
+Poison Arrow	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Poison Dart Frog	fully-supported	1			
 Poison the Blade	fully-supported	1			
 Poison the Cup	residue	0	foretell {M}.;if this spell was foretold, scry N.		
@@ -23237,7 +23237,7 @@ Salt Road Patrol	residue	0	outlast {M}.
 Salt Road Quartermasters	residue	0	{M}, remove a +N/+N counter from ~: put a +N/+N counter on target creature.;~ enters with N +N/+N counters on it.		
 Salt Road Skirmish	residue	0	sacrifice them at the beginning of the next end step.;they gain haste until end of turn.		
 Salt Vampire	residue	0	if you do, that player exiles that card, then draws a card.;when ~ enters, look at target opponent's hand.;you may choose a nonland card from it.		
-Saltblast	residue	0	destroy target nonwhite permanent.		
+Saltblast	fully-supported	1			
 Saltcrusted Steppe	residue	0	{M}, remove x storage counters from ~: add x mana in any combination of {M} and/or {M}.		
 Saltfield Recluse	fully-supported	1			
 Saltskitter	residue	0	return ~ to the battlefield under its owner's control at the beginning of the next end step.;whenever another creature enters, exile ~.		
@@ -24147,7 +24147,7 @@ Serene Sunset	residue	0	prevent all combat damage x target creatures would deal 
 Serenity	residue	0	at the beginning of your upkeep, destroy all artifacts and enchantments.;they can't be regenerated.		
 Sergeant John Benton	residue	0	share intelligence — whenever ~ deals combat damage to a player, you and that player each draw that many cards.		
 Sergeant-at-Arms	residue	0	kicker {M}.;when ~ enters, if it was kicked, create N N/N white soldier creature tokens.		
-Serpent Assassin	residue	0	when ~ enters, you may destroy target nonblack creature.		
+Serpent Assassin	fully-supported	1			
 Serpent Generator	residue	0	it has "whenever ~ deals damage to a player, that player gets a poison counter.".;{M}, {T}: create a N/N colorless snake artifact creature token.		
 Serpent Skin	residue	0	{M}: regenerate enchanted creature.		
 Serpent Specialist	residue	0	power-up — {M}: put N +N/+N counters on ~.		
@@ -25665,7 +25665,7 @@ Soul Seizer // Ghastly Haunting	residue	0	if you do, attach it to target creatur
 Soul Separator	residue	0	create a black zombie creature token with power equal to that card's power and toughness equal to that card's toughness.;create a token that's a copy of that card, except it's N/N, it's a spirit in addition to its other types, and it has flying.;{M}, {T}, sacrifice ~: exile target creature card from your graveyard.		
 Soul Shatter	residue	0	each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control.		
 Soul Shepherd	residue	0	{M}, exile a creature card from your graveyard: you gain N life.		
-Soul Shred	residue	0	~ deals N damage to target nonblack creature.		
+Soul Shred	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
 Soul Snare	residue	0	{M}, sacrifice ~: exile target creature that's attacking you or a planeswalker you control.		
 Soul Snuffers	residue	0	when ~ enters, put a -N/-N counter on each creature.		
 Soul Spike	residue	0	you may exile N black cards from your hand rather than pay this spell's mana cost.;~ deals N damage to any target and you gain N life.		
@@ -26742,7 +26742,7 @@ Story Circle	residue	0	{M}: the next time a source of your choice of the chosen 
 Story Seeker	fully-supported	1			
 Storyteller Pixie	fully-supported	1			
 Storyweave	residue	0	choose one — ...;choose one —.;put N +N/+N counters on target creature you control.;put N lore counters on target saga you control.;the next time one or more enchantment creatures you control enter this turn, each enters with N additional +N/+N counters on it.		
-Strafe	residue	0	~ deals N damage to target nonred creature.		
+Strafe	fully-supported	1			
 Strago and Relm	residue	0	if you cast a creature spell this way, it gains haste and "at the beginning of the end step, sacrifice ~." activate only as a sorcery.;sketch and lore — {M}, {T}: target opponent exiles cards from the top of their library until they exile an instant, sorcery, or creature card.;you may cast that card without paying its mana cost.		
 Strands of Night	fully-supported	1			
 Strands of Undeath	residue	0	when ~ enters, target player discards N cards.;{M}: regenerate enchanted creature.		
@@ -26840,7 +26840,7 @@ Strongarm Tactics	residue	0	each player discards a card.;then each player who di
 Strongarm Thug	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
 Strongbox Raider	residue	0	choose one of them.;until the end of your next turn, you may play that card.;when ~ enters, if you attacked this turn, exile the top N cards of your library.		
 Stronghold Arena	residue	0	if you do, you lose life equal to its mana value.;kicker {M} and/or {M}.;when ~ enters, you gain N life for each time it was kicked.;whenever one or more creatures you control deal combat damage to a player, you may reveal the top card of your library and put it into your hand.		
-Stronghold Assassin	residue	0	{T}, sacrifice a creature: destroy target nonblack creature.		
+Stronghold Assassin	fully-supported	1			
 Stronghold Biologist	residue	0	{M}, {T}, discard a card: counter target creature spell.		
 Stronghold Confessor	residue	0	if ~ was kicked, it enters with N +N/+N counters on it.;kicker {M}.		
 Stronghold Discipline	residue	0	each player loses N life for each creature they control.		
@@ -27075,7 +27075,7 @@ Sunken Hollow	fully-supported	1
 Sunken Hope	residue	0	at the beginning of each player's upkeep, that player returns a creature they control to its owner's hand.		
 Sunken Palace	residue	0	when you spend this mana to cast a spell or activate an ability, copy that spell or ability.;you may choose new targets for the copy.;{M}, {T}, exile N cards from your graveyard: add {M}.		
 Sunken Ruins	fully-supported	1			
-Sunlance	residue	0	~ deals N damage to target nonwhite creature.		
+Sunlance	fully-supported	1			
 Sunlit Hoplite	residue	0	~ gets +N/+N as long as you control an elspeth planeswalker.		
 Sunlit Marsh	fully-supported	1			
 Sunmane Pegasus	fully-supported	1			
@@ -30655,7 +30655,7 @@ Violent Impact	fully-supported	1
 Violent Outburst	residue	0	cascade.		
 Violent Ultimatum	residue	0	destroy N target permanents.		
 Violent Urge	residue	0	delirium — if there are N or more card types among cards in your graveyard, that creature gains double strike until end of turn.		
-Violet Pall	residue	0	destroy target nonblack creature.		
+Violet Pall	compiler-unsupported	0	no residue: compiler unsupported (Vocabulary)		
 Viper's Kiss	residue	0	enchanted creature gets -N/-N, and its activated abilities can't be activated.		
 Viper, Cruel Conspirator	residue	0	{M}: target creature that's attacking alone gains your choice of deathtouch or lifelink until end of turn.;{M}: target creature that's attacking alone gets +N/+N until end of turn.		
 Viral Drake	residue	0	infect.		

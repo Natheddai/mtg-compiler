@@ -272,6 +272,18 @@ def test_one_unread_line_keeps_the_whole_card_out():
     assert read("{1}: Tap target creature.\nWhenever the moon is full, you win.") is None
 
 
+@pytest.mark.parametrize("phrase, want", [
+    ("target nonblack creature", {**CREATURE, "notColors": ["B"]}),
+    ("target nonwhite attacking creature", {**CREATURE, "notColors": ["W"], "state": ["attacking"]}),
+    ("target nonartifact, nonblack creature", {**CREATURE, "notTypes": ["Artifact"], "notColors": ["B"]}),
+    ("target nonwhite, nonblack creature", {**CREATURE, "notColors": ["W", "B"]}),
+    ("target nonblack or nonartifact creature", None),
+    ("target nonpurple creature", None),
+])
+def test_a_colour_the_object_must_not_have(phrase, want):
+    assert object_phrases.objects(phrase, MAN) == want
+
+
 FLIER = {"of": "permanent", "types": ["Creature"], "anyKeywords": ["flying"]}
 
 
