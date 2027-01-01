@@ -78,3 +78,6 @@ C18, branch `claude/project-thread-p0yfsa`, PR open for review. New: `mtg_compil
 
 #### Next <!-- budget 1500 -->
 1. Reviewer: C18 PR, then relay the decks and card status.
+
+From "Now", moved 2027-01-01:
+- `spells with a target per sentence` (Agony Warp) stay refused.

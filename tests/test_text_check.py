@@ -46,6 +46,42 @@ def test_a_wording_it_has_no_words_for_is_unread_never_passed():
     assert result(card) == "unread"
 
 
+LIST = ["Artifact", "Enchantment", "Creature"]
+
+
+@pytest.mark.parametrize("words, target, want", [
+    ("artifact, enchantment, or creature with flying", {"anyOf": [
+        {"of": "permanent", "types": ["Artifact"]}, {"of": "permanent", "types": ["Enchantment"]},
+        {"of": "permanent", "types": ["Creature"], "anyKeywords": ["flying"]}]}, "match"),
+    ("artifact, enchantment, or creature", {"anyTypes": LIST}, "match"),
+    # flying, or power, asked of all three kinds; and not asked at all
+    ("artifact, enchantment, or creature with flying", {"anyTypes": LIST, "anyKeywords": ["flying"]}, "flag"),
+    ("artifact, enchantment, or creature without flying", {"anyTypes": LIST, "notKeywords": ["flying"]}, "flag"),
+    ("artifact, enchantment, or creature with power 4 or greater", {
+        "anyTypes": LIST, "stats": [{"stat": "power", "op": ">=", "value": 4}]}, "flag"),
+    ("artifact, enchantment, or creature with flying", {"anyTypes": LIST}, "flag"),
+    ("artifact, enchantment, or creature", {"anyOf": [
+        {"of": "permanent", "types": ["Artifact"]}, {"of": "permanent", "types": ["Enchantment"]},
+        {"of": "permanent", "types": ["Creature"], "anyKeywords": ["flying"]}]}, "flag"),
+    ("nonblack creature", {"types": ["Creature"], "notColors": ["B"]}, "match"),
+    ("nonblack creature", {"types": ["Creature"], "colors": ["B"]}, "flag"),
+    ("nonblack creature", {"types": ["Creature"], "notColors": ["W"]}, "flag"),
+    ("nonblack creature", {"types": ["Creature"]}, "flag"),
+    ("nonartifact, nonblack creature", {"types": ["Creature"], "notTypes": ["Artifact"], "notColors": ["B"]}, "match"),
+    ("nonwhite attacking creature", {"types": ["Creature"], "notColors": ["W"], "state": ["attacking"]}, "match"),
+    # a mana value is every kind's own
+    ("artifact, enchantment, or creature with mana value 3 or less", {
+        "anyTypes": LIST, "stats": [{"stat": "manaValue", "op": "<=", "value": 3}]}, "match"),
+])
+def test_a_with_after_a_list_is_the_last_kinds_own(words, target, want):
+    card = {"name": "Test Swat", "types": ["Sorcery"], "manaCost": "{2}{G}", "colorIdentity": ["G"], "spell": {
+        "targets": "targetPermanent",
+        "effects": [{"node": "destroy", "target": {"mode": "target", "of": "permanent", **target}}]}}
+    scry = {"name": "Test Swat", "type_line": "Sorcery", "mana_cost": "{2}{G}", "color_identity": ["G"],
+            "layout": "normal", "oracle_text": f"Destroy target {words}."}
+    assert text_check.judge(card, scry)[0] == want
+
+
 def test_a_reviewed_entry_lapses_when_the_card_or_its_text_changes():
     card = copy.deepcopy(CARD)
     card.pop("keywords")

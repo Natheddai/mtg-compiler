@@ -14,7 +14,7 @@ import render_check  # noqa: E402
 from mtg_compiler import events, object_phrases  # noqa: E402
 from mtg_compiler.patterns import _parse_text, parse_text  # noqa: E402
 
-DSL = "0.49"
+DSL = "0.50"
 MAN = events._manifest()
 YOU = {"controller": "you", "of": "player"}
 CREATURE = {"mode": "target", "of": "permanent", "types": ["Creature"]}
@@ -270,3 +270,44 @@ def test_a_text_read_before_keeps_its_reading():
 
 def test_one_unread_line_keeps_the_whole_card_out():
     assert read("{1}: Tap target creature.\nWhenever the moon is full, you win.") is None
+
+
+@pytest.mark.parametrize("phrase, want", [
+    ("target nonblack creature", {**CREATURE, "notColors": ["B"]}),
+    ("target nonwhite attacking creature", {**CREATURE, "notColors": ["W"], "state": ["attacking"]}),
+    ("target nonartifact, nonblack creature", {**CREATURE, "notTypes": ["Artifact"], "notColors": ["B"]}),
+    ("target nonwhite, nonblack creature", {**CREATURE, "notColors": ["W", "B"]}),
+    ("target nonblack or nonartifact creature", None),
+    ("target nonpurple creature", None),
+])
+def test_a_colour_the_object_must_not_have(phrase, want):
+    assert object_phrases.objects(phrase, MAN) == want
+
+
+FLIER = {"of": "permanent", "types": ["Creature"], "anyKeywords": ["flying"]}
+
+
+@pytest.mark.parametrize("phrase, want", [
+    ("target artifact, enchantment, or creature with flying", {
+        "mode": "target", "of": "permanent",
+        "anyOf": [{"of": "permanent", "types": ["Artifact"]}, {"of": "permanent", "types": ["Enchantment"]}, FLIER]}),
+    ("target artifact or creature without flying an opponent controls", {
+        "mode": "target", "of": "permanent", "controller": "opponent",
+        "anyOf": [{"of": "permanent", "types": ["Artifact"]},
+                  {"of": "permanent", "types": ["Creature"], "notKeywords": ["flying"]}]}),
+    ("target creature or planeswalker with mana value 3 or less", {
+        "mode": "target", "of": "permanent", "anyTypes": ["Creature", "Planeswalker"],
+        "stats": [{"stat": "manaValue", "op": "<=", "value": 3}]}),
+    ("target Elf or Soldier creature with flying", {
+        "mode": "target", "of": "permanent", "types": ["Creature"], "anySubtypes": ["Elf", "Soldier"],
+        "anyKeywords": ["flying"]}),
+    ("target creature or Vehicle with power 4 or greater", {
+        "mode": "target", "of": "permanent", "anyOf": [{"types": ["Creature"]}, {"subtypes": ["Vehicle"]}],
+        "stats": [{"stat": "power", "op": ">=", "value": 4}]}),
+    # The engine takes no power inside a member (Make Your Move, Exorcise); the next two say it of no kind for certain.
+    ("target artifact, enchantment, or creature with power 4 or greater", None),
+    ("target creature or planeswalker with flying", None),
+    ("target creature or Vehicle with flying", None),
+])
+def test_a_with_after_a_list_belongs_to_the_creature_at_its_end(phrase, want):
+    assert object_phrases.objects(phrase, MAN) == want

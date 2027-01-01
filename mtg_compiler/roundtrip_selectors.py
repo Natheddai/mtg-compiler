@@ -35,6 +35,7 @@ SELECTOR_FIELDS = ("self", "ref", "relation", "definition", "of", "mode", "quant
                    "sharesTypeWith",                                      # 0.43 (engine 0.3.65)
                    "sharesWithHost",                                      # 0.45 (engine 0.3.69)
                    "kind", "withTargets",                                 # 0.48 (engine 0.3.79)
+                   "notColors",                                           # 0.50 (engine 0.3.91)
                    "colorless")                                           # 0.46 (engine 0.3.76)
 
 _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
@@ -140,6 +141,7 @@ def render_selector(s: dict, plural: bool = False) -> str:
         words.append("colorless")
     words += [f"non{x.lower()}" for x in s.get("notTypes", [])]
     words += [f"non-{x}" for x in s.get("notSubtypes", [])]
+    words += [f"non{_COLOR_WORD[x]}" for x in s.get("notColors", [])]  # 0.50: "nonblack"
     if s.get("colors") or s.get("anyColors"):                        # 0.16, costAffected position: "white spells"
         if s.get("colors") and s.get("anyColors"):
             raise Unrenderable("colors with anyColors")

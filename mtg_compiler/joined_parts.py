@@ -452,7 +452,7 @@ def _limits(sentence: str) -> list[str]:
 
 def _refilters(target: dict) -> bool:
     """A description the first effect can change, so that the second would ask it of a changed object."""
-    return bool(set(target) & {"stats", "anyKeywords", "notKeywords"})
+    return any(set(t) & {"stats", "anyKeywords", "notKeywords"} for t in (target, *target.get("anyOf", [])))
 
 
 def _split_target(effects: list[dict]) -> bool:

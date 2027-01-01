@@ -201,6 +201,8 @@ class TargetRules:
                     continue
                 for e in val:
                     self._nested_sel(e, _get(_get(f, "sub"), "position")[0])
+                if self._described_member_early(val):   # D127
+                    self._bad("Unimplemented")
                 for e in val:     # D110: `colorless`, over spells only
                     for m in (e if _kind(e) == "Object" else ()):
                         at = _prop(_prop(_prop(fields, m), "sub"), "inAnyOfAt")

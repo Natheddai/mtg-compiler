@@ -162,11 +162,21 @@ def test_the_since_of_a_selector_field_is_read_from_the_manifest():
 
 
 def test_token_is_a_triggerSource_and_effectCount_field():
-    assert V["selector"]["fields"]["token"]["positions"] == ["triggerSource", "effectCount", "staticAffected", "entryAffected"]  # 0.3.55: staticAffected
+    assert V["selector"]["fields"]["token"]["positions"] == [
+        "triggerSource", "effectCount", "staticAffected", "entryAffected", "target"]  # 0.3.55: staticAffected; 0.3.91: target
     target = {"of": "permanent", "token": False}
     c = {"id": "t", "oracleId": "o-t", "name": "T", "types": ["Sorcery"],
          "spell": {"effects": [{"node": "destroy", "target": target}]}}
-    assert verdict(c)[0] is False                                     # Position (or earlier): never a target field
+    assert verdict(c) == (False, "Position")                          # no target field before 0.50
+    assert verdict(c, dsl="0.50")[0] is False                         # nor after it, without a `mode`
+
+    def hunter(**target):                                             # Dogged Hunter: destroy target creature token
+        return {"id": "h", "oracleId": "o-h", "name": "H", "types": ["Creature"], "power": 1, "toughness": 1,
+                "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}], "effects": [{"node": "destroy", "target": {
+                    "of": "permanent", "types": ["Creature"], "token": True, **target}}]}]}
+    assert verdict(hunter(mode="target"), dsl="0.50") == (True, None)
+    assert verdict(hunter(mode="target"), dsl="0.49") == (False, "Position")
+    assert verdict(hunter(), dsl="0.50")[0] is False
 
 
 def test_token_cannot_be_combined_with_self():

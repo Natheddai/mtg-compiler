@@ -13,6 +13,8 @@ def types_sub(sel, pl, card):
     adj, noun = [], None
     f = plural if pl else (lambda w: w.lower())
     st = sel.get("supertypes", [])
+    noncolors = ["non" + COLOR[c] for c in sel.get("notColors", [])]   # 0.50; "nonblack attacking", "nonartifact, nonblack"
+    if sel.get("state") or sel.get("attacking"): adj += noncolors
     if sel.get("attacking") or sel.get("state") == ["attacking"]: adj.append("attacking")
     if sel.get("state") == ["blocking"]: adj.append("blocking")
     if sel.get("state") in (["tapped"], ["untapped"]): adj.append(sel["state"][0])
@@ -25,6 +27,7 @@ def types_sub(sel, pl, card):
     if sel.get("anyColors"): adj.append(perm([COLOR[c] for c in sel["anyColors"]], "or"))
     for s in sel.get("notSubtypes", []): adj.append("non-" + E(s.lower()))
     for s in sel.get("notTypes", []): adj.append("non" + s.lower())
+    if not (sel.get("state") or sel.get("attacking")): adj += noncolors
     subs, ch = [], False
     for s in sel.get("subtypes", []):
         if isinstance(s, dict):
@@ -73,7 +76,7 @@ def types_sub(sel, pl, card):
     return adj, alt(*forms), ch
 
 SELF_FIELDS = "self"
-SELKEYS = "of mode controller types subtypes supertypes notTypes notSubtypes notSupertypes anyTypes anySubtypes token other colors anyColors stats zone keywords anyKeywords notKeywords state attacking commander attachedBy quantity attackedThisTurn relation ref anyOf self historic sharesWithHost"
+SELKEYS = "of notColors mode controller types subtypes supertypes notTypes notSubtypes notSupertypes anyTypes anySubtypes token other colors anyColors stats zone keywords anyKeywords notKeywords state attacking commander attachedBy quantity attackedThisTurn relation ref anyOf self historic sharesWithHost"
 def suffix(sel, pl):
     out = ""
     ks = []
@@ -144,6 +147,10 @@ def noun(sel, pl=False, lead=None):
     adj, n, ch = types_sub(sel, pl, None)
     if ab: adj = [ab] + adj
     suf = suffix(sel, pl); pre = ""
+    mixed = sel.get("anyTypes", [])
+    if "Creature" in mixed and len(mixed) > 1 and (any(sel.get(k) for k in ("keywords", "anyKeywords", "notKeywords"))
+                                                   or any(s["stat"] != "manaValue" for s in sel.get("stats") or [])):
+        suf = " that are each" + suf     # the text's "artifact or creature with flying" asks it of the creature alone
     if "\x00" in suf: suf, pre = suf.split("\x00"); adj = [pre] + adj
     if sel.get("commander"): 
         if set(sel) - set("of commander types controller mode other".split()): raise Unread("commander")

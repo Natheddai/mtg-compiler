@@ -18,7 +18,7 @@ from deck_report import judge_card  # noqa: E402
 from mtg_compiler.keywords import extract_keywords  # noqa: E402
 from mtg_compiler.patterns import parse_text  # noqa: E402
 
-DSL = "0.49"
+DSL = "0.50"
 YOURS = {"controller": "you", "of": "any"}
 ANY = {"of": "any"}
 SELF = {"self": True}
