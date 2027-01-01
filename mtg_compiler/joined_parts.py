@@ -229,7 +229,7 @@ class _Reader:
         return [{**got[0], "source": dict(_TRIGGER_OBJECT)}]
 
     def _elsewhere(self, text: str, ctx: dict, prev: list[dict]) -> list[dict] | None:
-        if re.search(r"\bother\b|\banother\b", text) and not ctx["another"]:
+        if re.search(r"\bother\b|\banother\b", text, re.I) and not ctx["another"]:
             return None
         if ctx["place"] == "spell" and _SELF.search(text):
             return None

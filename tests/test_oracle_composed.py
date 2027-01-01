@@ -38,14 +38,10 @@ def test_both_effects_name_the_same_target():
     assert verdict("triggered", None, "0.51", [bonus, {"node": "untap", "target": NONBLACK}]).causes == ("Unimplemented",)
 
 
-@pytest.mark.parametrize("word", ["cant_block", "cant_attack", "cant_be_blocked"])
-def test_a_group_never_takes_these_words_and_one_creature_does(word):
-    """611.2c: a creature that arrives later is meant too, which a grant to the creatures there now misses."""
-    def can_t(target):
-        return {"node": "grantKeyword", "keyword": word, "target": target, **EOT}
-    assert not fits("triggered", can_t(GROUP), LIFE)
-    assert not fits("triggered", {**can_t(GROUP), "keywords": [word, "menace"]}, LIFE)
-    assert fits("triggered", can_t(CREATURE), LIFE)
+def test_a_group_takes_cant_block_in_a_list():
+    """The engine keeps 611.2c itself from 0.3.97 on (`describedGroups.readLive`)."""
+    for target in (GROUP, CREATURE):
+        assert fits("triggered", {"node": "grantKeyword", "keyword": "cant_block", "target": target, **EOT}, LIFE, dsl="0.52")
     assert fits("triggered", {"node": "pump", "power": -1, "toughness": -1, "target": GROUP, **EOT}, LIFE)
 
 

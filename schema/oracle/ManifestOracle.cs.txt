@@ -1622,8 +1622,29 @@ public sealed class ManifestOracle
         was.Effects(v, kind, owner);
         return was.bad.Count > 0;
     }
+    // ---------------------------------------------------------------- D133: one effect on a described group, proliferate and scry in more places (manifest v06.describedGroups)
+    private bool Grouped(JsonElement v, string kind, JsonElement owner)
+    {
+        if (older || asMode || !V.TryGetProperty("describedGroups", out var dg) || !InVersion(dg) || v.GetArrayLength() > dg.GetProperty("maxEffects").GetInt32() || v[0].ValueKind != JsonValueKind.Object) return false;
+        var e = v[0]; bool aimed = Prop(e, "target", out var t);
+        if (Str(e, "node") is not { } node) return false;
+        bool group = aimed && t.ValueKind == JsonValueKind.Object && Str(t, "of") == Str(dg, "of") && Str(t, "mode") == Str(dg, "mode");
+        if (!Prop(dg.GetProperty(group ? "effects" : "places"), node, out var row) || !Has(row.GetProperty("kinds"), kind)) return false;
+        bool Plain(JsonElement s) => s.EnumerateObject().All(f => f.Name == "stats" || f.Value.ValueKind != JsonValueKind.Array || f.Value.EnumerateArray().All(x => f.Name == "anyOf" ? x.ValueKind == JsonValueKind.Object && Plain(x)
+            : x.ValueKind == JsonValueKind.String && (f.Name != "state" || Has(dg.GetProperty("states"), x.GetString()!))));
+        if (group) { if (t.EnumerateObject().Any(f => !Has(dg.GetProperty("fields"), f.Name)) || !Plain(t) || Str(t, "controller") is { } c && !Has(dg.GetProperty("controllers"), c) || Prop(t, "other", out _) && !Has(dg.GetProperty("otherIn"), kind)) return false; }
+        else if (V.GetProperty("effects").GetProperty(node).GetProperty("slots").TryGetProperty("target", out _) ? !aimed || Canon(t) != "{\"controller\":\"you\",\"of\":\"player\"}" : aimed) return false;
+        var slots = row.GetProperty("slots");
+        if (e.EnumerateObject().Any(p => p.Name is not ("node" or "target") && !Has(slots, p.Name) || Str(p.Value, "kind") is { } ak && Has(dg.GetProperty("notAmounts"), ak))) return false;
+        if (Has(slots, "kind") && !(Str(e, "kind") is { } ck && Has(dg.GetProperty("counterKinds"), ck)) || Prop(e, "duration", out _) && !(Str(e, "duration") is { } du && Has(dg.GetProperty("durations"), du)) || Str(e, "keyword") is { } kw && Has(dg.GetProperty("notKeywords"), kw)) return false;
+        if (kind == "activated" && Prop(owner, "zone", out _) && !(Str(owner, "zone") is { } z && Has(dg.GetProperty("zones"), z))) return false;
+        if (kind == "triggered" && (Prop(owner, "delayUntil", out _) || Prop(owner, "trigger", out var tr) && Prop(tr, "partner", out _))) return false;
+        var was = new ManifestOracle(this) { minor = int.Parse(Str(V.GetProperty("describedTargets"), "since")!.Split('.')[1]), older = true };
+        was.BuildWords(); was.Effects(v, kind, owner);
+        return was.bad.Count > 0;
+    }
     // ---------------------------------------------------------------- D132: effects that each work alone, together (manifest v06.composedEffects)
-    /// <summary>True: no older rule takes the list, the table takes each effect here and each is taken alone, about one target. False: all that, but two targets that differ or a word a group doesn't take (`notOnGroup`). Null: not a list for this rule.</summary>
+    /// <summary>True: no older rule takes the list, the table takes each effect here and each is taken alone, about one target. False: all that, but two targets that differ. Null: not a list for this rule.</summary>
     private bool? Composed(JsonElement v, string kind, JsonElement owner)
     {
         if (older || asMode || !V.TryGetProperty("composedEffects", out var ce) || !InVersion(ce) || v.GetArrayLength() < ce.GetProperty("minEffects").GetInt32() || v.GetArrayLength() > ce.GetProperty("maxEffects").GetInt32()) return null;
@@ -1638,34 +1659,35 @@ public sealed class ManifestOracle
             if (of == "permanent") return mode == "each" ? "group" : Str(t, "ref") == "triggerObject" && t.EnumerateObject().Count() == 2 ? "triggerObject" : null;
             return c switch { "{\"controller\":\"you\",\"of\":\"player\"}" => "you", "{\"mode\":\"each\",\"of\":\"player\"}" => "eachPlayer", "{\"controller\":\"opponent\",\"mode\":\"each\",\"of\":\"player\"}" => "eachOpponent", _ => null };
         }
-        var said = new HashSet<string>(StringComparer.Ordinal); var chosen = new List<bool>(); bool mana = false, library = false, rule = false;
+        var said = new HashSet<string>(StringComparer.Ordinal); var chosen = new List<bool>(); bool mana = false, library = false, others = false, aimed = false; var groups = new List<string>();
         foreach (var e in v.EnumerateArray())
         {
             if (Str(e, "node") is not { } node || !Prop(ce.GetProperty("effects"), node, out var row) || !Has(row.GetProperty("kinds"), kind)) return null;
-            string slot = Str(row, "targetSlot")!;
-            if (!Prop(e, slot, out var t) || About(t) is not { } on || !Has(row.GetProperty("on"), on)) return null;
+            string slot = Str(row, "targetSlot")!; JsonElement t = default; // "": the effect has none, and is yours
+            if ((slot == "" ? Prop(e, "target", out _) ? null : "you" : Prop(e, slot, out t) ? About(t) : null) is not { } on || !Has(row.GetProperty("on"), on) || Prop(row.GetProperty("onSince"), on, out var os) && minor < int.Parse(os.GetString()!.Split('.')[1])) return null;
             if (e.EnumerateObject().Any(p => p.Name != "node" && p.Name != slot && !Has(row.GetProperty("slots"), p.Name) || Str(p.Value, "kind") is { } ak && Has(ce.GetProperty("notAmounts"), ak))) return null;
             if (Prop(e, "duration", out var du) && !(du.ValueKind == JsonValueKind.String && Has(ce.GetProperty("durations"), du.GetString()!)) || Str(e, "keyword") == "protection"
                 || Has(row.GetProperty("slots"), "destination") && !(Str(e, "destination") is { } de && Has(ce.GetProperty("destinations"), de)) || Has(row.GetProperty("slots"), "attachment") && !(Prop(e, "attachment", out var at) && About(at) == "self")) return null;
             mana |= node == "addMana"; library |= node == Str(ce, "activatedManaNeeds");
-            rule |= on == "group" && (Str(e, "keyword") is { } kw && Has(ce.GetProperty("notOnGroup"), kw) || Prop(e, "keywords", out var ks) && ks.ValueKind == JsonValueKind.Array && ks.EnumerateArray().Any(k => k.ValueKind == JsonValueKind.String && Has(ce.GetProperty("notOnGroup"), k.GetString()!)));
+            string g = on == "group" ? t.GetRawText() : ""; if (g != "" && groups.Contains(g) && groups[^1] != g && !ce.GetProperty("sameGroupApart").GetBoolean()) return null; groups.Add(g); others |= g != "" && Prop(t, "other", out _); aimed |= on == "permanent";
             chosen.Add(Has(ce.GetProperty("chosen"), on)); if (chosen[^1]) said.Add(Canon(t));
         }
+        if (others && aimed && !ce.GetProperty("otherBesideTarget").GetBoolean()) return null;
         if (mana && !library && kind == "activated" || kind == "spell" && said.Count == 0 && Str(owner, "targets") is not (null or "none")) return null;
-        int was = int.Parse(Str(V.GetProperty("describedTargets"), "since")!.Split('.')[1]); // older rules and each effect alone: the words of the MINOR before
-        bool Taken(bool old, JsonElement effects, JsonElement of) { var o = new ManifestOracle(this) { minor = was, older = old }; o.BuildWords(); o.Effects(effects, kind, of); return o.bad.Count == 0; }
+        int was = int.Parse(Str(V.GetProperty("describedTargets"), "since")!.Split('.')[1]), now = V.TryGetProperty("describedGroups", out var dg) && InVersion(dg) ? int.Parse(Str(dg, "since")!.Split('.')[1]) : was; // older rules: the words of v0.50; each effect alone: those, or v0.52's
+        bool Taken(bool old, JsonElement effects, JsonElement of) { var o = new ManifestOracle(this) { minor = old ? was : now, older = old }; o.BuildWords(); o.Effects(effects, kind, of); return o.bad.Count == 0; }
         if (Taken(true, v, owner)) return null;
         int i = 0;
         foreach (var e in v.EnumerateArray())
         {
             bool picks = chosen[i++];
             if (Prop(ce.GetProperty("onlyInList"), kind, out var only) && Has(only, Str(e, "node")!))
-            { var f = new ManifestOracle(this) { minor = was }; f.BuildWords(); f.Fields(e, V.GetProperty("effects").GetProperty(Str(e, "node")!).GetProperty("slots"), kind, null, e, "node"); if (f.bad.Count > 0) return null; continue; }
+            { var f = new ManifestOracle(this) { minor = now }; f.BuildWords(); f.Fields(e, V.GetProperty("effects").GetProperty(Str(e, "node")!).GetProperty("slots"), kind, null, e, "node"); if (f.bad.Count > 0) return null; continue; }
             var alone = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(owner.GetRawText())!;
             alone["effects"] = JsonSerializer.SerializeToElement(new[] { e }); if (kind == "spell" && !picks) alone["targets"] = JsonSerializer.SerializeToElement("none");
             if (!Taken(false, alone["effects"], JsonSerializer.SerializeToElement(alone))) return null;
         }
-        return said.Count <= 1 && !rule;
+        return said.Count <= 1;
     }
     private void DescribedEffect(JsonElement e, string kind, JsonElement owner)
     {
@@ -1687,7 +1709,13 @@ public sealed class ManifestOracle
         var ak = V.GetProperty("abilityKinds").GetProperty(kind);
         int count = v.GetArrayLength();
         if (count == 0) { Bad("Structure"); return; }
-        switch (Composed(v, kind, owner)) { case true: return; case false: Bad("Unimplemented"); return; } // D132 (manifest composedEffects); false: two different targets, or `notOnGroup`
+        switch (Composed(v, kind, owner)) { case true: return; case false: Bad("Unimplemented"); return; } // D132 (manifest composedEffects); false: two different targets
+        if (Grouped(v, kind, owner)) // D133 (manifest describedGroups)
+        {
+            described = true; Fields(v[0], V.GetProperty("effects").GetProperty(Str(v[0], "node")!).GetProperty("slots"), kind, null, v[0], "node"); described = false;
+            ComputedAmounts(kind, v, false); if (kind == "spell" && Prop(owner, "targets", out var tw) && tw.ToString() != "none") Bad("Constraint");
+            return;
+        }
         if (Described(v, kind, owner)) { DescribedEffect(v[0], kind, owner); return; } // D127 (manifest describedTargets)
         if (AbilityShape(v, kind, owner)) return; // E10 (manifest abilityShapes): judged whole
         if (kind == "triggered" && V.TryGetProperty("triggerAddManaNot", out var tam)

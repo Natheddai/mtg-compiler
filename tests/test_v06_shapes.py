@@ -18,7 +18,7 @@ from deck_report import _expand_targets, compile_card, judge_card  # noqa: E402
 
 MANIFEST = json.loads((ROOT / f"capabilities-{ENGINE_VERSION}.json").read_text(encoding="utf-8"))
 DSL = manifest_dsl()
-SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.51.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schema" / "card-dsl.v0.52.json").read_text(encoding="utf-8"))
 ORACLE = ManifestOracle(MANIFEST)
 
 
@@ -60,7 +60,7 @@ def test_a_one_turn_team_pump_is_a_spell_effect_not_a_static():
     verdict = schema_first_verdicts(ORACLE, {"schemaVersion": DSL, "cards": [card]}, SCHEMA)[1][0]
     assert verdict.supported
     m = copy.deepcopy(MANIFEST)
-    del m["v06"]["spellGroups"]
+    del m["v06"]["spellGroups"], m["v06"]["describedGroups"]     # from 0.52 the second table takes it too
     verdict = schema_first_verdicts(ManifestOracle(m), {"schemaVersion": DSL, "cards": [card]}, SCHEMA)[1][0]
     assert not verdict.supported and verdict.cause == "Constraint"
 

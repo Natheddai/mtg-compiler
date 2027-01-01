@@ -142,9 +142,12 @@ def test_refused(text, type_line):
 
 @pytest.mark.parametrize("text, type_line", [
     ("Proliferate.", "Sorcery"), ("When this creature enters, proliferate.", "Creature — Human")])
-def test_proliferate_is_read_in_a_new_place_but_the_manifest_refuses_it(text, type_line):
+def test_proliferate_in_a_spell_and_a_trigger_waits_for_the_manifests_groups_entry(text, type_line):
     card, residue = probe(text, type_line)
-    assert residue == [] and not ManifestOracle(MAN).check(card, DSL).supported
+    assert residue == [] and ManifestOracle(MAN).check(card, DSL).supported
+    older = copy.deepcopy(MAN)
+    del older["v06"]["describedGroups"]
+    assert not ManifestOracle(older).check(card, DSL).supported
 
 
 # -- cards that counted as working and were wrong ------------------------------------------------------------------------

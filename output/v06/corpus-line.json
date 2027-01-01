@@ -1,10 +1,10 @@
 {
   "byStatus": {
-    "checker-fail": 33,
+    "checker-fail": 28,
     "checker-unsupported": 2,
-    "compiler-unsupported": 667,
-    "fully-supported": 6754,
-    "residue": 25046
+    "compiler-unsupported": 426,
+    "fully-supported": 6999,
+    "residue": 25047
   },
   "checkerRejections": [
     {
@@ -26,26 +26,6 @@
     {
       "cards": 1,
       "reason": "PassToDeclare: game over before declarations."
-    },
-    {
-      "cards": 1,
-      "reason": "activated AddCounters: Mire Shade #83: you control nothing to sacrifice for its cost (118.3, 701.21a)."
-    },
-    {
-      "cards": 1,
-      "reason": "activated DestroyTargetCreature: Earthblighter #87: you control nothing to sacrifice for its cost (118.3, 701.21a)."
-    },
-    {
-      "cards": 1,
-      "reason": "activated GrantKeyword: Slobad, Goblin Tinkerer #87: you control nothing to sacrifice for its cost (118.3, 701.21a)."
-    },
-    {
-      "cards": 1,
-      "reason": "activated GrantKeyword: Vitaspore Thallid #87: you control nothing to sacrifice for its cost (118.3, 701.21a)."
-    },
-    {
-      "cards": 1,
-      "reason": "activated Pump: Elven Palisade #87: you control nothing to sacrifice for its cost (118.3, 701.21a)."
     },
     {
       "cards": 1,
@@ -99,26 +79,26 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "96826c0e6985bdcb675e53af6d05f40a14994fb7a1924134378888df6ed21915"
+      "sha256": "1af663dc02685f26f121f062eccd2ccfe42a64f5a88328239de849f613dead69"
     },
-    "dsl": "0.51",
-    "engineVersion": "0.3.96",
+    "dsl": "0.52",
+    "engineVersion": "0.3.97",
     "manifest": {
-      "file": "capabilities-0.3.96.json",
-      "sha256": "2dd59ac174426180a86e06437a106faa46017d0725f303ab5686d9a94039ea4b"
+      "file": "capabilities-0.3.97.json",
+      "sha256": "c28a6ecc8398e2bac9e923ca234591c4cc9c1f17b59ef834e88a0a630d8ba310"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.51.json",
-      "sha256": "d4cbc5513662fd6b0d131bb4607ed448f2efcaad0198d8fe470da1036439dcd2"
+      "file": "schema/card-dsl.v0.52.json",
+      "sha256": "696e1fc92964fdb164c13fc26e1958514e06151580841c16f1ea8ce8d58df7ed"
     }
   },
   "line": {
     "all": [
-      6754,
+      6999,
       32502
     ],
     "own": [
@@ -126,7 +106,7 @@
       280
     ],
     "precon": [
-      212,
+      216,
       652
     ]
   },
