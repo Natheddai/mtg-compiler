@@ -92,6 +92,8 @@ def read_group(s: str, man: dict, dsl: str) -> dict | Refused | None:
     sel = object_phrases.objects(m["np"], man)
     if sel is None or sel.get("mode") != "each":
         return None
+    if "anySubtypes" in sel and re.fullmatch(r"have [a-z ]+", m["body"]):
+        return _each_subtype(s, m, sel, man, dsl)
     built = bonus_body.read(m["body"], sel, man, dsl, cant=False, quoted=False)
     if not isinstance(built, list):
         return built
@@ -102,6 +104,22 @@ def read_group(s: str, man: dict, dsl: str) -> dict | Refused | None:
     if bad or not set(sel) & set(fa["requiredOneOf"]):
         return _refused(f"the pinned manifest's filtered group cannot say this description ({', '.join(bad) or 'no type'})")
     return {"abilities": built}
+
+
+def _each_subtype(s: str, m: re.Match, sel: dict, man: dict, dsl: str) -> dict | Refused:
+    """"Other Treefolk and Forests you control have indestructible": a group of one subtype is all the engine's statics take,
+    so one static for each. Only for one keyword, which a permanent of both kinds has twice to no effect; "get
+    +1/+1" would count twice."""
+    out: list[dict] = []
+    for sub in sel["anySubtypes"]:
+        one = {**{f: v for f, v in sel.items() if f != "anySubtypes"}, "subtypes": [sub]}
+        built = bonus_body.read(m["body"], one, man, dsl, cant=False, quoted=False)
+        if not isinstance(built, list):
+            return built
+        out += built
+    if len(out) != len(sel["anySubtypes"]) or any(a.get("static") != "grantKeyword" or a.get("keyword") != "indestructible" for a in out):
+        return _refused("one static for each of two subtypes says only \"have indestructible\"")
+    return {"abilities": out}
 
 
 _READERS = ((_AS_CREATURE, _as_creature), (_SHARES, _shares), (_ONLY, _only), (_ENTERS, _enters))

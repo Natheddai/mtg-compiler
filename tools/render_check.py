@@ -37,6 +37,7 @@ def norm(text, name, types):
     t = unicodedata.normalize("NFC", text or "")
     t = t.replace("−", "-").replace("’", "'").replace("“", '"').replace("”", '"')
     t = re.sub(r"\([^()]*\)", "", t)
+    t = re.sub(r"\b(?:he|she) (?=gains? |gets? )", "it ", t)   # a person's card speaks of itself so
     names = {name}
     if "," in name: names.add(name.split(",")[0])
     else: 
@@ -61,7 +62,7 @@ def split_kw(line):
     if all(KWLINE.match(p) for p in ps): return ps
     return None
 # An ability word or flavor word is dropped (207.2c, 207.2d); a keyword before a dash adds a rule, so it stays and is missed.
-AW = re.compile(r"^(?!(?:boast|exhaust|forecast|max speed|power-up|solved|companion|cumulative upkeep) — )[a-z0-9 .'!\-]+ — ")
+AW = re.compile(r"^(?!(?:boast|exhaust|forecast|max speed|power-up|solved|visit|companion|cumulative upkeep) — )[a-z0-9 .'!~\-]+ — ")
 
 def check_face(d, printed, name, typeline):
     """returns list of problems"""

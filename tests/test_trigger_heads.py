@@ -18,7 +18,7 @@ from deck_report import judge_card  # noqa: E402
 from mtg_compiler.keywords import extract_keywords  # noqa: E402
 from mtg_compiler.patterns import parse_text  # noqa: E402
 
-DSL = "0.52"
+DSL = "0.53"
 YOURS = {"controller": "you", "of": "any"}
 ANY = {"of": "any"}
 SELF = {"self": True}
@@ -93,7 +93,7 @@ def test_the_neighbours_of_older_whole_sentences_are_read_as_printed():
     "Whenever you cast a multicolored spell", "Whenever you cast a kicked spell", "Whenever you cast a spell from exile",
     "Whenever this creature deals noncombat damage to a player", "Whenever this creature deals damage to a player or planeswalker",
     "Whenever a source you control deals damage to an opponent", "Whenever a Gizmo creature enters",
-    "Whenever another nontoken Elf or Berserker you control dies", "Whenever one or more Goblin creatures enter",
+    "Whenever another nontoken Elf, Goblin, or Berserker you control dies", "Whenever one or more Goblin creatures enter",
 ])
 def test_what_it_refuses(head):
     assert read(f"{head}, you gain 5 life.") is None

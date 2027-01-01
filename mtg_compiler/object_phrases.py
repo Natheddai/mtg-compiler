@@ -211,6 +211,9 @@ def _merge(sel: dict, read: list[dict]) -> dict | None:
         # "attacking Wolf or Werewolf": both attack
         rest = _merge({**sel, "state": front[0]["state"]}, [{k: v for k, v in front[0].items() if k != "state"}, *read[1:]])
         return rest if rest and "anySubtypes" in rest else None
+    if all(set(r) == {"types"} and len(r["types"]) == 1 for r in front) and set(last) == {"types", "state"} \
+            and len(last["types"]) == 1:
+        return {**sel, "anyOf": read}           # "artifact or tapped creature": the state is the last kind's alone
     if all(set(r) in ({"types"}, {"subtypes"}) and len(next(iter(r.values()))) == 1 for r in read) \
             and not (last.get("types") in (["Creature"], ["Land"]) and any("subtypes" in r for r in front)):
         return {**sel, "anyOf": read}                                                       # "creature or Vehicle"

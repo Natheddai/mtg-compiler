@@ -9,6 +9,7 @@
   Whenever ~ deals damage to an opponent | a player   dealsDamage of any kind, not only combat damage (120)
   Whenever ~ attacks and isn't blocked                attacksUnblocked (509.3g)
   Whenever a | another <subtype> | nontoken creature [you control | an opponent controls] enters | dies
+  Whenever a | another [nontoken] <subtype> or <subtype> [creature] [you control | an opponent controls] enters | dies
 
 Every word is read or nothing is (C4): "that player", "during your turn", "or a planeswalker" stay unread. Whether the engine
 has the event or the field is `ManifestOracle`'s question."""
@@ -34,6 +35,11 @@ _DAMAGE = re.compile(rf"Whenever {_SELF} deals damage to (?P<to>an opponent|a pl
 _UNBLOCKED = re.compile(rf"Whenever {_SELF} attacks and isn't blocked")
 _GROUP = re.compile(r"Whenever (?P<head>another|an?) (?P<sub>[A-Z][A-Za-z'-]+|nontoken) creature(?P<who> you control| an opponent controls)?"
                     r" (?P<event>enters|dies)")
+
+
+_EVENTS = {"enters": "entersBattlefield", "dies": "dies"}
+_KINDS = re.compile(r"Whenever (?P<head>another|an?) (?P<nontoken>nontoken )?(?P<a>[A-Z][A-Za-z'-]+) or (?P<b>[A-Z][A-Za-z'-]+)"
+                    r"(?P<what> creature)?(?P<who> you control| an opponent controls)? (?P<event>enters|dies)")
 
 
 def read(head: str, man: dict) -> dict | None:
@@ -63,5 +69,11 @@ def read(head: str, man: dict) -> dict | None:
             source["other"] = True
         if m["who"]:
             source["controller"] = "you" if m["who"] == " you control" else "opponent"
-        return {"on": {"enters": "entersBattlefield", "dies": "dies"}[m["event"]], "source": source}
+        return {"on": _EVENTS[m["event"]], "source": source}
+    m = _KINDS.fullmatch(head)
+    if m and m["a"] != m["b"] and {m["a"], m["b"]} <= set(man["v06"]["subtypes"]):
+        return {"on": _EVENTS[m["event"]], "source": {
+            "of": "permanent", "anySubtypes": [m["a"], m["b"]], **({"types": ["Creature"]} if m["what"] else {}),
+            **({"token": False} if m["nontoken"] else {}), **({"other": True} if m["head"] == "another" else {}),
+            **({"controller": "you" if m["who"] == " you control" else "opponent"} if m["who"] else {})}}
     return None

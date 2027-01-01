@@ -2,9 +2,9 @@
   "byStatus": {
     "checker-fail": 28,
     "checker-unsupported": 2,
-    "compiler-unsupported": 427,
-    "fully-supported": 7009,
-    "residue": 25036
+    "compiler-unsupported": 348,
+    "fully-supported": 7103,
+    "residue": 25021
   },
   "checkerRejections": [
     {
@@ -22,6 +22,10 @@
     {
       "cards": 1,
       "reason": "Cast announce failed: Betrayal needs a legal target but none exist; cannot cast (601.2)."
+    },
+    {
+      "cards": 1,
+      "reason": "Cast: fixed target 105 not among options [99,109]."
     },
     {
       "cards": 1,
@@ -65,10 +69,6 @@
     },
     {
       "cards": 1,
-      "reason": "mode 2: resolved and changed nothing"
-    },
-    {
-      "cards": 1,
       "reason": "overseer_of_the_damned did not enter."
     },
     {
@@ -79,26 +79,26 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "1af663dc02685f26f121f062eccd2ccfe42a64f5a88328239de849f613dead69"
+      "sha256": "7b3c93825c0beabac1a9606e4a2ae593abc75fc20889b94ea8a3d7748917ff1c"
     },
-    "dsl": "0.52",
-    "engineVersion": "0.3.97",
+    "dsl": "0.53",
+    "engineVersion": "0.3.98",
     "manifest": {
-      "file": "capabilities-0.3.97.json",
-      "sha256": "c28a6ecc8398e2bac9e923ca234591c4cc9c1f17b59ef834e88a0a630d8ba310"
+      "file": "capabilities-0.3.98.json",
+      "sha256": "4d38a7d7cb928d36e474b7439820574dd90485a2797d20214bca262c11f5e9f8"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
       "sha256": "f641b253b3cdfd294af4fbeb9b2bc1218cf70b32521127d61f5cf56a7c254139"
     },
     "schema": {
-      "file": "schema/card-dsl.v0.52.json",
-      "sha256": "696e1fc92964fdb164c13fc26e1958514e06151580841c16f1ea8ce8d58df7ed"
+      "file": "schema/card-dsl.v0.53.json",
+      "sha256": "ef21de8f98c24564ba5d6ec8b08ba4721176bc2cdfdd87c4c5d3c2bf2c94c255"
     }
   },
   "line": {
     "all": [
-      7009,
+      7103,
       32502
     ],
     "own": [
@@ -106,7 +106,7 @@
       280
     ],
     "precon": [
-      216,
+      218,
       652
     ]
   },

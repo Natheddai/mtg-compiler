@@ -32,6 +32,12 @@ FLAVOR_WORDS = ("Stunning Strike", "Sleight of Hand", "Smear Campaign", "Psychic
                 "Unquestionable Wisdom", "Hunt for Heresy", "Devastating Charge", "Protector")
 _FLAVOR = re.compile(rf"(?:{'|'.join(map(re.escape, FLAVOR_WORDS))}) — (?=\S)")
 
+# Any other name in front of "When", "Whenever" or "At" is a flavor word or a newer ability word: a word that adds a rule stands
+# before a cost ("Exhaust — {3}:"), or is one of these, each a condition the sentence after it doesn't repeat.
+# A chapter number, an anchor word after a bullet and "∞" are no names.
+RULE_WORDS = ("Max speed", "Solved", "Boast", "Exhaust", "Power-up", "Forecast", "Visit")
+_NAMED = re.compile(r"(?P<name>[A-Z][^\W\d_]*[a-z][^—:•|+∞\"{\d]{0,38}?) — (?=(?:When|Whenever|At)\b)")
+
 _SELF = re.compile(r"(?:\bthis (?:creature|artifact|enchantment|land|Aura|Equipment|Vehicle|token|spell|permanent)\b|~)(?!')")
 _PRONOUN = re.compile(r"\b(?:it|its|itself|that|those|they|them|their|he|she|his|her|him|this way|the token|the card)\b", re.I)
 _PRONOUN_OK = re.compile(r"\b(?:its owner's|their owners?'?s?'?|of their choice)\b")
@@ -57,6 +63,12 @@ _MANA_EVENTS = ("entersBattlefield", "dies", "attacks", "beginningOfCombat", "up
 _MOVED = re.compile(rf"return (?P<hand>.+) to its owner's hand|exile (?P<exile>.+?)(?P<until> until {_SELF.pattern} leaves the battlefield)?",
                     re.I)
 _CANT = {"block": "cant_block", "be blocked": "cant_be_blocked", "attack": "cant_attack"}
+
+
+def unlabelled(line: str) -> str:
+    """The line without the flavor word, or the ability word this module has no list entry for, in front of it."""
+    m = _FLAVOR.match(line) or _NAMED.match(line)
+    return line if m is None or m.groupdict().get("name") in ABILITY_WORDS + RULE_WORDS else line[m.end():]
 
 
 def _number(word: str) -> int | None:
@@ -189,8 +201,11 @@ class _Reader:
             if low != "it" and ctx["it"] == {"self": True}:
                 return None
             return ctx["it"]
+        if low in ("he", "she"):                # only a card's own name is spoken of so, and no target may stand before it
+            own = ctx["it"] == {"self": True} or any(e.get("target") == {"self": True} for e in prev)
+            return {"self": True} if own and _target_of(prev) is None and ctx["place"] != "spell" else None
         got = object_phrases.objects(text, self.man)
-        if got is None or (got.get("other") and not ctx["another"]) or (got["mode"] == "target" and _target_of(prev)):
+        if got is None or (got.get("other") and not _other_is_source(got, ctx)) or (got["mode"] == "target" and _target_of(prev)):
             return None
         return got
 
@@ -303,7 +318,7 @@ class _Reader:
         m = re.fullmatch(r"(?P<v>tap|untap|destroy) (?P<np>.+)", text, re.I)
         if m:
             target = self._subject(m["np"], ctx, prev)
-            if target is None or (m["np"][:4] in ("each",) and m["v"].lower() == "destroy"):
+            if target is None:
                 return None
             node = m["v"].lower()
             if node == "destroy" and target.get("mode") == "each":
@@ -375,12 +390,15 @@ class _Reader:
             if re.match(r"you may\b|if\b|when\b|for each\b", second, re.I):
                 continue
             subject = re.match(r"you (?=\w)", first, re.I)
-            if re.match(rf"{_YOU_VERBS}\b", second) and subject:
+            dealt = re.match(rf"({_SELF.pattern} deals) [1-9]\d* damage to ", first, re.I)
+            if dealt and re.match(r"[1-9]\d* damage to ", second):          # "4 damage to any target and 2 damage to you"
+                second = f"{dealt[1]} {second}"
+            elif re.match(rf"{_YOU_VERBS}\b", second) and subject:
                 second = "you " + second if re.match(r"(?:gain|lose|draw|discard)\b", second) else second
             elif re.match(r"(?:gains?|loses?)\b", second):
                 continue
             a = self.clause(first, ctx, prev)
-            if a is None or (_split_target(a) and not re.match(r", then", m[0]) and not _own_subject(second)):
+            if a is None or (_split_target(a) and not re.match(r", then", m[0]) and not dealt and not _own_subject(second)):
                 continue
             gone = a == [{"node": "sacrifice", "target": {"self": True}}]      # "sacrifice ~ and it deals ...": it is ~
             b = self._joined(second, {**ctx, "it": {"self": True}} if gone else ctx, prev + a)
@@ -444,7 +462,9 @@ class _Reader:
                 and not re.search(r"\b(?:one or more|two or more)\b", head) and trigger["on"] in ("entersBattlefield", "attacks")
             named = named or _HOST_ACTS.fullmatch(head) and trigger.get("source") == _HOST
             phase = "source" not in trigger or re.match(r"At the beginning\b", head)
-            ctx = {"place": "triggered", "another": bool(alone or phase),
+            lands = trigger.get("on") == "entersBattlefield" and trigger.get("source", {}).get("types") == ["Land"]
+            ctx = {"place": "triggered", "another": bool(alone or phase or trigger.get("on") == "castSpell"),
+                   "land": lands and "orOn" not in trigger,
                    "it": {"self": True} if alone and not re.search(r" to an? | by an? ", head) else
                    dict(_TRIGGER_OBJECT) if named else None,
                    # "~ or another Hero enters, it deals ...": the one that entered
@@ -543,6 +563,12 @@ def _split_target(effects: list[dict]) -> bool:
     return _target_of(effects) is not None
 
 
+def _other_is_source(sel: dict, ctx: dict) -> bool:
+    """"Another" and "other" mean other than the source. Where the trigger names an object too, it could mean that one, unless
+    a land entered and the phrase is about creatures ("Landfall — ... another target creature you control")."""
+    return ctx["another"] or bool(ctx.get("land")) and sel.get("types") == ["Creature"]
+
+
 def _own_subject(text: str) -> bool:
     """The part after "and" says who does it, or is an order to you: it does not go on about the target."""
     return bool(re.match(r"(?:you|each|target|it|~|this|scry|draw|create|put|creatures|sacrifice|tap|untap)\b", text, re.I))
@@ -570,7 +596,7 @@ def read(text: str, dsl: str, inner) -> tuple[list[dict], dict | None] | None:
         return None
     reader = _Reader(dsl, inner)
     printed = [x.strip() for x in text.split("\n") if x.strip()]
-    lines = [x[m.end():] if (m := _FLAVOR.match(x)) else x for x in printed]
+    lines = [unlabelled(x) for x in printed]
     alone = [None if _torn(x, got) else got for x in lines for got in [reader._whole(x)]]
     spells = [i for i, got in enumerate(alone) if got is not None and got[1] is not None]
     joined: dict[int, dict] = {}

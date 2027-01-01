@@ -447,7 +447,9 @@ sealed class Game(CardDatabase db, JsonElement script)
                     break;
                 }
             case CommanderZoneChoiceRequest: Send(new CommanderZoneChoiceResponse(id, p, false)); break;
-            case TargetSelectionRequest t: Send(new TargetSelectionResponse(id, p, Targets(t.Options))); break;
+            case TargetSelectionRequest t:   // {"targets": [...]}: one answer for each mode that has a target, in printed order
+                Send(new TargetSelectionResponse(id, p, Answer("targets") is { } aims ? [.. aims.EnumerateArray().Select(Aim)] : Targets(t.Options)));
+                break;
             case AbilityTargetsRequest t: Send(new AbilityTargetsResponse(id, p, Targets(t.Options))); break;
             case OrderBlockersRequest o: Send(new OrderBlockersResponse(id, p, o.BlockerIds)); break;
             case TriggerOrderRequest t: Send(new TriggerOrderResponse(id, p, t.TriggerIds)); break;

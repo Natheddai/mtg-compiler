@@ -16,7 +16,7 @@ from deck_report import judge_card  # noqa: E402
 from mtg_compiler.auras import wrong_host  # noqa: E402
 from mtg_compiler.patterns import parse_text  # noqa: E402
 
-DSL = "0.52"
+DSL = "0.53"
 HOST = {"of": "permanent", "relation": "host"}
 
 
@@ -124,7 +124,7 @@ def test_a_bonus_for_a_group(text, want):
 @pytest.mark.parametrize("text", [
     "White creatures get +1/+1.", "Creatures you control with flying get +1/+1.", "Attacking creatures you control have double strike.",
     "Legendary creatures you control have vigilance.", "Other permanents you control have indestructible.",
-    "Other Treefolk and Forests you control have indestructible.", "All Slivers have \"{T}: Add one mana of any color.\"",
+    "Other Treefolk and Forests you control have flying.", "All Slivers have \"{T}: Add one mana of any color.\"",
     "Each Sliver get +1/+1.", "All Slivers gets +1/+1.",
     "Creatures you control get +1/+1 and have prowess.", "Creatures of the chosen type get +1/+1."])
 def test_a_group_or_a_bonus_beyond_the_form_is_refused(text):

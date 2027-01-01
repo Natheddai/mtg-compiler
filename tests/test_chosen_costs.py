@@ -16,7 +16,7 @@ import text_check  # noqa: E402
 from deck_report import judge_card  # noqa: E402
 from mtg_compiler.patterns import parse_text  # noqa: E402
 
-DSL = "0.52"
+DSL = "0.53"
 TAP = {"cost": "tap"}
 SELF = {"self": True}
 

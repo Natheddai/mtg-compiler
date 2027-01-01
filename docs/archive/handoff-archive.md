@@ -95,3 +95,8 @@ From "Open items", replaced 2027-01-01 (engine 0.3.97):
 - **O-39** 33 right cards stop at the checker: 12 Auras ("Sequence contains no elements"), 12 for want of something to sacrifice or a card in the graveyard, 9 others; names in the newest report.
 - **O-43** (0.3.97) "Zombies you control get +2/+1. Other creatures you control get +1/+1" means other than the Zombies; the engine's `other` is other than the source. `finished_card._others` refuses a group with `other` after an effect on other permanents, whichever reader read it. Exhilarating Elocution, In Oketra's Name.
 - **O-44** (0.3.97) `lookTop`'s filter (`looked`) takes types, subtypes and supertypes, no `anyOf`, color or `notTypes`: Boromir, Definitely Not a Turtle, Dragonologist, Frontier Seeker, Skalla Wolf, Staunch Crewmate, Tezzeret's Gatebreaker, Wandering Mind wait. In a spell or an activated ability `lookTop` isn't taken at all (about 12).
+
+From "Open items", replaced 2027-01-01 (engine 0.3.98):
+- **O-18** unread: most modal spells,
+- **O-37** the checker has no target or event for 5 right cards (Betrayal, Fey Steed, Frostbite Pyromental, Hurly-Burly, Nahiri's Machinations).
+- **O-45** (0.3.98) Canoptek Spyder: `anyOf` in a trigger's source. Powerstone Minefield: damage to the trigger's object. Security Detail: `not` in `activateIf`. Gate to Phyrexia: "during your upkeep" in `activateIf`.

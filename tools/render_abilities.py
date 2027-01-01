@@ -250,6 +250,10 @@ def walk(w):
 def static_group(as_, ctx):
     """several statics on one subject under one condition, one sentence"""
     a0 = as_[0]
+    bare = [({f: v for f, v in a.items() if f != "affected"}, {f: v for f, v in a["affected"].items() if f != "subtypes"}) for a in as_]
+    if len(as_) == 2 and a0.get("keyword") == "indestructible" and bare[0] == bare[1] and as_[1]["affected"] != a0["affected"] \
+            and all(len(a["affected"].get("subtypes", [])) == 1 for a in as_):   # one static for each subtype, printed as one
+        return static_group([{**a0, "affected": {**bare[0][1], "anySubtypes": [a["affected"]["subtypes"][0] for a in as_]}}], ctx)
     if any(a["affected"] != a0["affected"] or a.get("while") != a0.get("while") or a.get("zone") != a0.get("zone") for a in as_): raise Unread("not one sentence")
     aff = a0["affected"]; kws = [a for a in as_ if a["static"] == "grantKeyword" and a["keyword"] not in ("cant_be_blocked", "cant_block")]
     preds = [static(a, ctx) for a in as_]

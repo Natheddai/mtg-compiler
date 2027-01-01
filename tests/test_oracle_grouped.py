@@ -16,7 +16,7 @@ DRAW = {"node": "draw", "count": 1, "target": YOU}
 KINDS = ["activated", "triggered", "spell"]
 
 
-def fits(kind, *effects, dsl="0.52", **more):
+def fits(kind, *effects, dsl="0.53", **more):
     if kind == "spell":
         more = {"targets": "none", **more}
     return verdict(kind, None, dsl, list(effects), **more).supported

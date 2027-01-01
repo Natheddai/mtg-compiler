@@ -304,7 +304,7 @@ def test_an_activated_damage_to_any_target(text):
 @pytest.mark.parametrize("text", [
     "{T}: This creature deals X damage to any target.",
     "{T}: This creature deals 1 damage to any target and 1 damage to any target of an opponent's choice.",
-    "{T}: This creature deals 1 damage to target creature and 1 damage to you.",
+    "{T}: This creature deals 1 damage to target creature and 1 damage to its controller.",
 ])
 def test_pinger_neighbours_stay_residue(text):
     _a, _s, residue, missing = _parse(text)
