@@ -106,3 +106,20 @@ def test_the_verdict_leaves_nothing_behind():
     assert not verdict("triggered", {"node": "destroy", "target": {**NONBLACK, "state": ["unblocked"]}}).supported
     assert verdict("triggered", {"node": "destroy", "target": NONBLACK}).supported
     assert not ORACLE.older and not ORACLE.described
+
+
+def test_an_older_rule_that_takes_the_shape_still_takes_it(monkeypatch):
+    """C# judges by the older rules first; the table is asked only for what they refuse."""
+    asked = []
+    table = ORACLE._described_effect
+    monkeypatch.setattr(ORACLE, "_described_effect", lambda e, kind, owner: (asked.append(e), table(e, kind, owner)))
+    plain = {"node": "tap", "target": CREATURE}
+    assert verdict("triggered", plain).supported and verdict("triggered", plain, "0.49").supported and asked == []
+    assert verdict("triggered", {"node": "destroy", "target": NONBLACK}).supported and len(asked) == 1
+
+
+@pytest.mark.parametrize("kind", ["activated", "triggered", "spell"])
+@pytest.mark.parametrize("state, taken", [("tapped", True), ("attached", False), ("unattached", False)])
+def test_a_state_the_selector_knows_but_the_table_does_not_name_is_refused(kind, state, taken):
+    """"Attached" is a word of the manifest's selector, and not one of `describedTargets.states`."""
+    assert verdict(kind, {"node": "destroy", "target": {**NONBLACK, "state": [state]}}).supported is taken

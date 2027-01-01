@@ -81,3 +81,6 @@ C18, branch `claude/project-thread-p0yfsa`, PR open for review. New: `mtg_compil
 
 From "Now", moved 2027-01-01:
 - `spells with a target per sentence` (Agony Warp) stay refused.
+
+Closed 2027-01-01 (engine 0.3.94, mended in 0.3.92; the refusal is deleted, a script plays the card):
+- **O-40** Infernal Scarring is refused by name (`finished_card.granted_farewell`): the engine misses a given "when this creature dies" when its bearer leaves alone (to 0.3.91). Delete the refusal when the pin has the repair.

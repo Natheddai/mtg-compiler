@@ -59,6 +59,7 @@ import re
 
 from . import batch2, batch3, events
 from .oracle_v06 import _holds
+from .pattern_words import NUMBER
 from .search import Refused
 from .version import dsl_at_least
 
@@ -77,7 +78,7 @@ TARGETED_BY_SPELL_ID = "P097_attacks_or_targeted_by_spell"
 IDS = (DAMAGE_REPLACEMENT_ID, AMOUNT_TRIGGER_ID, ATTACK_COST_ID, CANT_CAST_ID, HAND_SIZE_ID, COMBAT_TARGET_ID,
        CHOOSE_SOURCE_ID, COMBAT_TRIGGER_ID, REFLEXIVE_ID, GRANTS_ID, TARGETED_BY_SPELL_ID)
 
-_N = batch3._N
+_N = NUMBER
 _COSTS = r"(?P<costs>[^:\"]+)"
 _SELF = r"(?:~|[Tt]his [a-z]+|It)"
 _YOU = {"controller": "you", "of": "player"}

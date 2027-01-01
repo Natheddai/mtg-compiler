@@ -36,6 +36,7 @@ import json
 import re
 
 from . import batch2, batch3, cost_modifiers, events, tokens
+from .pattern_words import NUMBER
 from .search import Refused
 from .version import dsl_at_least
 
@@ -45,7 +46,7 @@ ACTIVATED_ID = "P103_activated_effect_clauses"
 TRIGGER_ID = "P104_trigger_effect_clauses"
 IDS = (SPELL_ID, ACTIVATED_ID, TRIGGER_ID)
 
-_N = batch3._N
+_N = NUMBER
 _NUMBER = tokens.COUNT_WORDS
 YOU = {"controller": "you", "of": "player"}
 CONTROLLER = {"of": "player", "ref": "targetController"}

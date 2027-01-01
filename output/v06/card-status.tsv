@@ -13701,7 +13701,7 @@ Infernal Phantom	residue	0	when ~ dies, it deals damage equal to its power to an
 Infernal Plunge	residue	0	add {M}.;as an additional cost to cast this spell, sacrifice a creature.		
 Infernal Rebirth	residue	0	return one or N target creature cards from your graveyard to your hand.		
 Infernal Reckoning	residue	0	exile target colorless creature.;you gain life equal to its power.		
-Infernal Scarring	compiler-unsupported	0	no residue: compiler unsupported (granted_leaves_trigger: the engine misses a given ability that triggers when its own bearer dies or leaves alone, review COMPILER-2027-01-01-e03ab32)		
+Infernal Scarring	fully-supported	1			
 Infernal Sovereign	residue	0	skip your draw step.;whenever you play a land or cast a spell, you draw a card and you lose N life.		
 Infernal Tribute	residue	0	{M}, sacrifice a nontoken permanent: draw a card.		
 Infernal Tutor	residue	0	hellbent — if you have no cards in hand, instead search your library for a card, put it into your hand, then shuffle.;reveal a card from your hand.;search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle.		

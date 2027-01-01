@@ -39,6 +39,7 @@ import json
 import re
 
 from . import amounts, batch2, batch3, batch4, grants
+from .pattern_words import NUMBER
 from .search import Refused
 from .version import dsl_at_least
 
@@ -51,7 +52,7 @@ KEYWORD_FILTER_EVENTS = frozenset({"attacks", "entersBattlefield"})
 
 SELF_OR_ANOTHER = "_selfOrAnother"   # a private marker on a trigger, resolved against the card's own types (see below)
 
-_N = batch3._N
+_N = NUMBER
 FOR_EACH_REGEX = (rf"^Equipped creature gets \+(?P<p>\d+)/\+(?P<t>\d+) for each (?P<np>[A-Za-z' ]+? you control)\.?$")
 KEYWORD_VALUE_REGEX = (rf"^Each (?P<other>other )?(?P<sub>[A-Z][a-z]+) creature you control gets \+(?P<p>\d+)/\+(?P<t>\d+)"
                        r" for each point of (?P<kw>[a-z]+) it has\.?$")
