@@ -75,6 +75,18 @@ def test_each_trigger_with_two_effects(head, want):
         assert [e["node"] for e in got[0]["effects"]] == [node]
 
 
+def test_the_neighbours_of_older_whole_sentences_are_read_as_printed():
+    """Four texts that the readers of one whole sentence rightly leave, and that are read from their parts since this slice."""
+    both, either = (read(f"At the beginning of your first main phase, add {x}.")[0] for x in ("{R}{G}", "{R} or {G}"))
+    assert [(e["color"], e.get("orColors")) for e in both["effects"]] == [("R", None), ("G", None)]
+    assert [(e["color"], e.get("orColors")) for e in either["effects"]] == [("R", ["G"])]
+    treasure = read("Whenever you cast a historic spell, create a Treasure token.")[0]
+    assert "limit" not in treasure and [e["node"] for e in treasure["effects"]] == ["createToken"]
+    counter = read("Whenever an opponent casts a spell, put a +1/+1 counter on target creature.")[0]
+    assert counter["effects"] == [{"node": "addCounters", "kind": "p1p1", "count": 1,
+                                   "target": {"of": "permanent", "mode": "target", "types": ["Creature"]}}]
+
+
 @pytest.mark.parametrize("head", [
     "At the beginning of combat on each player's turn", "At the beginning of the next end step", "At the beginning of each opponent's upkeep",
     "At the beginning of enchanted player's upkeep", "At the beginning of each other player's upkeep",
