@@ -92,7 +92,7 @@
   "Golgari Findbroker"
  ,
   "Bloodcrazed Neonate", "Hulk, Brutal Brawler", "Ruric Thar, the Unbowed", "History of Benalia", "Founding of Omashu", "Deflecting Swat", "Lightning Helix", "Pyroclasm", "Whipflare", "Infernal Grasp", "Read the Bones", "Tidy Conclusion", "Contract Killing", "Ancestral Reminiscence", "Stealth Mission", "Vampiric Fury", "Take Up the Shield", "Honden of Cleansing Fire", "Honden of Seeing Winds", "Thorn Thallid", "Mirrodin's Core", "Mogg Bombers", "Warden of the Eye", "Twinshot Sniper", "Boltwing Marauder", "Oath of the Ancient Wood", "Niv-Mizzet, the Firemind", "Fire Dragon", "Acolyte of Xathrid", "Haazda Snare Squad", "Myrkul's Invoker", "Cranial Plating", "Thoughtweft Lieutenant",
-  "Cast into Darkness", "Recumbent Bliss", "Elephant Guide", "Pillory of the Sleepless", "Hermetic Study", "Squirrel Nest", "Setessan Training", "Robe of Mirrors", "Barkhide Mauler", "Ash Barrens", "Valley Rannet", "Muscle Sliver", "Field Marshal", "Intangible Virtue", "Castle", "Cumber Stone", "Jeskai Brushmaster", "Thor Odinson", "Aven Squire", "Engineered Might", "Subtle Strike", "Balthor the Stout", "Lord of the Undead"],
+  "Cast into Darkness", "Recumbent Bliss", "Elephant Guide", "Pillory of the Sleepless", "Hermetic Study", "Squirrel Nest", "Setessan Training", "Robe of Mirrors", "Barkhide Mauler", "Ash Barrens", "Valley Rannet", "Muscle Sliver", "Field Marshal", "Intangible Virtue", "Castle", "Cumber Stone", "Jeskai Brushmaster", "Thor Odinson", "Aven Squire", "Engineered Might", "Subtle Strike", "Balthor the Stout", "Lord of the Undead", "Dawnray Archer", "Akroma's Blessing"],
  "cards": {
   "Arena of Glory": [
    {"name": "with a Mountain: untapped; two creatures cast with the exerted mana both get haste (ruling 2024-06-07)",
@@ -713,6 +713,18 @@
   "Lord of the Undead": [
    {"name": "returns a Zombie card only; other Zombies get +1/+1, not itself",
     "seats": [{"hand": ["font_bg", "lord_of_the_undead", "bear", "ghoul", "slay", "slay"]}, {"hand": []}],
-    "steps": [["play", 0, "font_bg"], ["cast", 0, "bear"], ["resolve"], ["cast", 0, "ghoul"], ["resolve"], ["ability", 0, "font_bg", 0], ["cast", 0, "lord_of_the_undead"], ["resolve"], ["check", {"perm": "ghoul", "power": 3, "toughness": 2}], ["check", {"perm": "lord_of_the_undead", "power": 2, "toughness": 2}], ["cast", 0, "slay", [{"card": "bear"}]], ["resolve"], ["to", 1, "Main1"], ["to", 0, "Main1"], ["ability", 0, "font_bg", 0], ["offered", 0, "lord_of_the_undead", 0, false], ["cast", 0, "slay", [{"card": "ghoul"}]], ["resolve"], ["ability", 0, "lord_of_the_undead", 0, [{"grave": "ghoul"}]], ["resolve"], ["check", {"inHand": ["ghoul", 1], "graveyard": ["bear", 1]}], ["check", {"perm": "lord_of_the_undead", "tapped": true}]]}]
+    "steps": [["play", 0, "font_bg"], ["cast", 0, "bear"], ["resolve"], ["cast", 0, "ghoul"], ["resolve"], ["ability", 0, "font_bg", 0], ["cast", 0, "lord_of_the_undead"], ["resolve"], ["check", {"perm": "ghoul", "power": 3, "toughness": 2}], ["check", {"perm": "lord_of_the_undead", "power": 2, "toughness": 2}], ["cast", 0, "slay", [{"card": "bear"}]], ["resolve"], ["to", 1, "Main1"], ["to", 0, "Main1"], ["ability", 0, "font_bg", 0], ["offered", 0, "lord_of_the_undead", 0, false], ["cast", 0, "slay", [{"card": "ghoul"}]], ["resolve"], ["ability", 0, "lord_of_the_undead", 0, [{"grave": "ghoul"}]], ["resolve"], ["check", {"inHand": ["ghoul", 1], "graveyard": ["bear", 1]}], ["check", {"perm": "lord_of_the_undead", "tapped": true}]]}],
+  "Dawnray Archer": [
+   {"name": "only an attacking or blocking creature: the attacker, not the one that stayed home; exalted for your lone attacker",
+    "seats": [{"hand": ["font_wu", "font_w", "dawnray_archer", "bear"]}, {"hand": ["ox", "rhino"]}],
+    "steps": [["play", 0, "font_wu"], ["to", 1, "Main1"], ["cast", 1, "ox"], ["resolve"], ["cast", 1, "rhino"], ["resolve"], ["to", 0, "Main1"], ["play", 0, "font_w"], ["ability", 0, "font_wu", 0], ["cast", 0, "dawnray_archer"], ["resolve"], ["cast", 0, "bear"], ["resolve"], ["to", 1, "Main1"], ["to", 0, "Main1"], ["offered", 0, "dawnray_archer", 0, false], ["to", 1, "Main1"], ["attack", 1, ["ox"], 0], ["ability", 0, "font_w", 0], ["ability", 0, "dawnray_archer", 0, [{"card": "ox"}]], ["resolve"], ["check", {"perm": "ox", "damage": 1, "power": 3}], ["check", {"perm": "rhino", "damage": 0}], ["to", 0, "Main1"], ["attack", 0, ["bear"], 1], ["resolve"], ["check", {"perm": "bear", "power": 3}], ["check", {"perm": "dawnray_archer", "power": 1}]]}],
+  "Akroma's Blessing": [
+   {"name": "protection from the chosen colour (white) for all your creatures, until end of turn",
+    "seats": [{"hand": ["font_w", "akroma_s_blessing", "bear", "ogre"]}, {"hand": ["ox", "bolt"]}],
+    "steps": [["play", 0, "font_w"], ["cast", 0, "bear"], ["resolve"], ["cast", 0, "ogre"], ["resolve"], ["to", 1, "Main1"], ["cast", 1, "ox"], ["resolve"], ["to", 0, "Main1"], ["ability", 0, "font_w", 0], ["cast", 0, "akroma_s_blessing"], ["resolve"], ["check", {"perm": "bear", "keyword": "protection:W"}], ["check", {"perm": "ogre", "keyword": "protection:W"}], ["check", {"perm": "ox", "noKeyword": "protection:W"}], ["to", 1, "Main1"], ["check", {"perm": "bear", "noKeyword": "protection:W"}]]},
+
+   {"name": "cycled: a card for {W}, nothing gains protection",
+    "seats": [{"hand": ["font_w", "akroma_s_blessing", "bear"]}, {"hand": []}],
+    "steps": [["play", 0, "font_w"], ["cast", 0, "bear"], ["resolve"], ["ability", 0, "font_w", 0], ["check", {"library": 8}], ["ability", 0, "akroma_s_blessing", 0], ["resolve"], ["check", {"library": 7, "pool": {"White": 8}}], ["check", {"perm": "bear", "noKeyword": "protection:W"}]]}]
  }
 }
