@@ -129,8 +129,15 @@ def test_the_older_mana_patterns_keep_their_sentences(text, pid):
 
 @pytest.mark.parametrize("text", ["{T}: Add {R}{R}{R}.", "{T}: Add {W}{U}{B}.", "{T}: Add {C}{C}{C}{C}."])
 def test_three_or_more_symbols_are_refused_by_name(text):
-    abilities, residue, missing = _out(text)
-    assert not abilities and residue == [text] and missing == ["mana_symbols"]
+    """By this reader. One colour, however often, is then read by `joined_parts.py`; three colours stay refused."""
+    abilities, _, _, residue, missing = patterns._parse_text(text, DSL)
+    assert not abilities and residue == [text] and [m["construct"] for m in missing] == ["mana_symbols"]
+    symbols = re.findall(r"[WUBRGC](?=})", text.split("Add")[1])
+    if len(set(symbols)) == 1:
+        (got,) = _out(text)[0]
+        assert [(e["color"], e["amount"]) for e in got["effects"]] == [(symbols[0], len(symbols))]
+    else:
+        assert _out(text) == ([], [text], ["mana_symbols"])
 
 
 # ------------------------------------------------------------------------------------------------- gates (C3)

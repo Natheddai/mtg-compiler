@@ -1,12 +1,16 @@
 {
   "byStatus": {
-    "checker-fail": 25,
+    "checker-fail": 37,
     "checker-unsupported": 0,
-    "compiler-unsupported": 892,
-    "fully-supported": 6211,
-    "residue": 25374
+    "compiler-unsupported": 968,
+    "fully-supported": 6400,
+    "residue": 25097
   },
   "checkerRejections": [
+    {
+      "cards": 12,
+      "reason": "Sequence contains no elements"
+    },
     {
       "cards": 2,
       "reason": "live: entry #1 (modifyPT) does not apply to its affected helper"
@@ -107,13 +111,13 @@
   "inputs": {
     "checker": {
       "file": "tools/engine-checkcard/MtgEngine.dll",
-      "sha256": "0e1325eb0105d972516af1e021a25d4223e1106d88dbd1dfef4a364e9917b125"
+      "sha256": "87e84f3bdccd1ce6a33e2a54a851f5486abb09e2de77b2e9909a79b7748a068f"
     },
     "dsl": "0.50",
-    "engineVersion": "0.3.91",
+    "engineVersion": "0.3.94",
     "manifest": {
-      "file": "capabilities-0.3.91.json",
-      "sha256": "56d006164e4cd8aff2e8572fd71a83661cf6d33d87a1fc9ec17bd88ba855c04d"
+      "file": "capabilities-0.3.94.json",
+      "sha256": "8042bed9186237f175b40f73b5715dd9440dbf1221abe492d4bf5386d3bb643e"
     },
     "oracle": {
       "file": "data/oracle/oracle-cards-20261127.jsonl.gz",
@@ -126,7 +130,7 @@
   },
   "line": {
     "all": [
-      6211,
+      6400,
       32502
     ],
     "own": [
@@ -134,17 +138,17 @@
       280
     ],
     "precon": [
-      203,
+      206,
       652
     ]
   },
   "topResidue": [
     {
-      "cards": 358,
+      "cards": 354,
       "phrase": "activate only as a sorcery"
     },
     {
-      "cards": 245,
+      "cards": 234,
       "phrase": "choose one —"
     },
     {

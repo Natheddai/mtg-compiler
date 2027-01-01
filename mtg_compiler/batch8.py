@@ -20,6 +20,7 @@ from __future__ import annotations
 import re
 
 from . import amounts, batch3, batch5, cost_modifiers, events, grants
+from .pattern_words import NUMBER
 from .search import CLAUSE as SEARCH_CLAUSE, Refused, build_search
 from .version import dsl_at_least
 
@@ -161,7 +162,7 @@ def append_spell_tail(spell: dict | None, sentences: list[str], residue: list[st
 # ------------------------------------------------------------------------------------------------- trigger pieces
 _SELF_PUMP = re.compile(rf"it gets {_PT} until end of turn")
 _LOOT = re.compile(r"you may discard a card\. if you do, draw a card", re.IGNORECASE)
-_DRAW_LOSE = re.compile(rf"(?:you )?draw (?P<n>{batch3._N}) cards? and (?:you )?lose (?P<k>\d+) life")
+_DRAW_LOSE = re.compile(rf"(?:you )?draw (?P<n>{NUMBER}) cards? and (?:you )?lose (?P<k>\d+) life")
 _SEARCH = re.compile(rf"(?P<may>[Yy]ou may )?[Ss]earch your library for {SEARCH_CLAUSE}")
 _TWO_ENTERS = re.compile(r"Whenever (?:~|this creature) or another (?P<a>[A-Z][a-z-]+) you control enters and whenever an? "
                          r"(?P<b>[A-Z][a-z-]+) you control enters")

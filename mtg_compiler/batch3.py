@@ -56,6 +56,7 @@ from __future__ import annotations
 import re
 
 from . import batch2, cost_modifiers, events
+from .pattern_words import NUMBER
 from .search import Refused
 from .version import dsl_at_least
 
@@ -71,7 +72,7 @@ COMBOS_ID = "P085_mana_combinations"
 EACH_ID = "P086_each_random_transform"
 IDS = (OPPONENTS_ID, REVEAL_ID, OTHER_ID, COPY_ID, CHOOSE_ID, CHOSEN_ID, COULD_ID, COMBOS_ID, EACH_ID)
 
-_N = r"(?:\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten)"
+_N = NUMBER
 _SELF = r"(?:~|[Tt]his [a-z]+|[Tt]his Equipment)"
 _COST_PART = (r'(?:(?:\{(?:[0-9]+|[WUBRGCT]|[WUBRG]/[WUBRG]|2/[WUBRG])\})+|Sacrifice [^,:"]+|Pay [1-9][0-9]* life)')
 COSTS = rf"({_COST_PART}(?:, {_COST_PART})*)"

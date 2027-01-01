@@ -30,10 +30,16 @@ def _compiled(text, **kw):
 
 # Deeper, compile-level tests for the two patterns that had them before this
 # slice (kept: they exercise the full pipeline, not just the regex).
-@pytest.mark.parametrize("text", [MV, "Return target creature with mana value 3 or less.",
+@pytest.mark.parametrize("text", ["Return target creature with mana value 3 or less.",
                                   "Exile target creature to its owner's hand."])
 def test_p021_rejects_clauses_it_cannot_carry(text):
     assert _compiled(text) is None
+
+
+def test_p021_never_drops_the_condition_joined_parts_reads():
+    """P021 can't carry "with mana value 3 or less"; `joined_parts.py` reads the clause in full (`test_joined_parts.py`)."""
+    target = _compiled(MV)["spell"]["effects"][0]["target"]
+    assert target["stats"] == [{"stat": "manaValue", "op": "<=", "value": 3}]
 
 
 def test_p021_still_matches_bounce():

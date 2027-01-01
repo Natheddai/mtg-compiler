@@ -190,7 +190,7 @@ class ZoneReturnRules:
                 return no()
             return True
         rm = _get(zr, "returnMoved")
-        if kind != "spell" or not is_list:
+        if kind != "spell" or not is_list or len(lst) < 2:
             return no()
         first, second = lst[0], lst[1]
         ft, st2 = _prop(first, "target"), _prop(second, "target")
