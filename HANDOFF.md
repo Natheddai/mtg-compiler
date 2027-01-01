@@ -10,10 +10,10 @@ Replaced each slice. Full text of each open item: `docs/archive/handoff-archive.
 - `engine-0.3.91` (ruling of 2027-01-01) is built. Corpus: all 6211/32502, precon 203/652, own 278/280. Decks: Dain 77/79, Frodo 76/76, Slow Samurai 73/73, Vrondiss 77/77.
 - Next: a re-pin to 0.3.92 when its contract and checker are in `relay/` (Infernal Scarring comes back, O-40).
 - One effect on a described permanent is judged by `oracle_described.py`; in a list of two effects it stays refused.
+- Review repair: three old-pin tests. After a re-pin run every test file once.
 - The check of all cards runs 140 cards in one checker file; one that fails there runs again alone (`corpus_line.check_all`).
 - Cycling, prowess and exalted are written out (`written_out.py`); a card that asks about them is refused.
 - Before a change: `tools/compare_cards.py --save FILE`; after it, compare. No file over 60 KB (`tests/test_code_map.py`); `pattern_table.py` is at 55 KB.
-- `spells with a target per sentence` (Agony Warp) stay refused.
 
 ## Open items <!-- budget 2800 -->
 - **O-1** Steel Wrecking Ball fails the checker (engine finding).

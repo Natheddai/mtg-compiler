@@ -281,9 +281,15 @@ def test_the_attach_table_is_read_from_the_manifest():
 
 
 def test_a_target_named_field_is_still_checked():
-    # damage names its chosen target `target` (targetArtifact: not a damage target, and not a 0.3.53 qualified creature)
-    ok = _attach_to("targetCreatureYouControl")
-    dmg = {"id": "d", "oracleId": "o-d", "name": "D", "types": ["Creature"], "power": 1, "toughness": 1,
-           "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}],
-                          "effects": [{"node": "damage", "amount": 1, "target": sel("target", "targetArtifact")}]}]}
-    assert verdict(ok) == (True, None) and verdict(dmg) == (False, "Constraint")
+    # damage names its chosen target `target` (targetArtifact: not a damage target before D127 takes it from 0.50 on)
+    def damage(dsl, **more):
+        card = {"id": "d", "oracleId": "o-d", "name": "D", "types": ["Creature"], "power": 1, "toughness": 1,
+                "abilities": [{"kind": "activated", "costs": [{"cost": "tap"}], "effects": [
+                    {"node": "damage", "amount": 1, "target": {**sel("target", "targetArtifact"), **more}}]}]}
+        r = ManifestOracle(MANIFEST).check(card, dsl)
+        return (r.supported, r.cause)
+
+    assert verdict(_attach_to("targetCreatureYouControl")) == (True, None)
+    assert damage("0.49") == (False, "Constraint") and damage("0.50") == (True, None)
+    assert damage("0.50", supertypes=["Snow"]) == (False, "Vocabulary")     # a word the engine doesn't have
+    assert damage("0.50", zone="graveyard") == (False, "Unimplemented")     # a field the table doesn't take
