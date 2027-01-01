@@ -32,7 +32,7 @@ apt-get update -qq && apt-get install -y -qq dotnet-sdk-10.0 >/dev/null   # the 
 python -m pytest | tail -n 1       # offline; addopts has -q already
 python tools/deck_report.py        # decks -> output/v06/deck-report.*
 python tools/blocker_triage.py
-python tools/corpus_line.py        # all cards -> output/v06/corpus-line.* and card-status.tsv; 20+ min
+python tools/corpus_line.py        # all cards -> output/v06/corpus-line.* and card-status.tsv; about 3 min
 python tools/compare_cards.py <saved run or checkout>   # compiler result of all cards, before and after, under a minute; --save FILE first
 python tools/play_cards.py         # plays every scripted card on the pinned engine
 ```
