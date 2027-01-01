@@ -455,7 +455,7 @@ Airborne Aid	fully-supported	1
 Airdrop Aeronauts	residue	0	when ~ enters, if a permanent left the battlefield under your control this turn, you gain N life.		
 Airdrop Condor	residue	0	{M}, sacrifice a goblin creature: ~ deals damage equal to the sacrificed creature's power to any target.		
 Airlift Chaplain	residue	0	if you don't, put a +N/+N counter on ~.;when ~ enters, mill N cards.;you may put a plains card or a creature card with mana value N or less from among the cards milled this way into your hand.		
-Airship Crash	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
+Airship Crash	compiler-unsupported	0	no residue: compiler unsupported (Position)		
 Airship Engine Room	fully-supported	1			
 Airtight Alibi	residue	0	enchanted creature gets +N/+N and can't become suspected.;if it's suspected, it's no longer suspected.;it gains hexproof until end of turn.;when ~ enters, untap enchanted creature.		
 Aisha of Sparks and Smoke	residue	0	whenever ~ deals combat damage, you may cast a sorcery spell from your hand with mana value less than or equal to that damage without paying its mana cost.		
@@ -3514,7 +3514,7 @@ Broken Concentration	residue	0	madness {M}.
 Broken Dam	residue	0	tap one or N target creatures without horsemanship.		
 Broken Fall	residue	0	return ~ to its owner's hand: regenerate target creature.		
 Broken Visage	residue	0	create a black spirit creature token.;destroy target nonartifact attacking creature.;it can't be regenerated.;its power is equal to that creature's power and its toughness is equal to that creature's toughness.;sacrifice the token at the beginning of the next end step.		
-Broken Wings	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
+Broken Wings	compiler-unsupported	0	no residue: compiler unsupported (Position)		
 Brokers Ascendancy	residue	0	at the beginning of your end step, put a +N/+N counter on each creature you control and a loyalty counter on each planeswalker you control.		
 Brokers Charm	residue	0	choose one — ...;choose one —.;destroy target enchantment. draw N cards.;it deals damage equal to its power to target creature or planeswalker an opponent controls.;target creature you control gets +N/+N until end of turn.		
 Brokers Confluence	residue	0	choose N.;counter target activated or triggered ability.;proliferate.;target creature phases out.;you may choose the same mode more than once.		
@@ -16623,7 +16623,7 @@ Make It So	residue	0	choose one — ...;choose one —.;target player draws N ca
 Make Mischief	residue	0	create a N/N red devil creature token.;it has "when this token dies, it deals N damage to any target.".		
 Make Obsolete	fully-supported	1			
 Make Your Mark	residue	0	when that creature dies this turn, create a N/N red and white spirit creature token.		
-Make Your Move	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
+Make Your Move	residue	0	destroy target artifact, enchantment, or creature with power N or greater.		
 Make Your Own Luck	residue	0	if you do, it becomes plotted.;look at the top N cards of your library.;put the rest into your hand.;you may exile a nonland card from among them.		
 Make a Stand	fully-supported	1			
 Make a Wish	residue	0	return N cards at random from your graveyard to your hand.		
@@ -22299,7 +22299,7 @@ Return to Action	residue	0	until end of turn, target creature gets +N/+N and gai
 Return to Battle	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
 Return to Dust	residue	0	exile target artifact or enchantment.;if you cast this spell during your main phase, you may exile up to one other target artifact or enchantment.		
 Return to Nature	fully-supported	1			vrondiss
-Return to the Earth	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
+Return to the Earth	compiler-unsupported	0	no residue: compiler unsupported (Position)		
 Return to the Light Realms	residue	0	return all nonland permanent cards from your graveyard to the battlefield.		
 Return to the Ranks	residue	0	return x target creature cards with mana value N or less from your graveyard to the battlefield.		
 Return to the Sewers	residue	0	target creature's owner puts it on their choice of the top or bottom of their library.;you create a mutagen token.		
@@ -24606,7 +24606,7 @@ Show and Tell	residue	0	each player may put an artifact, creature, enchantment, 
 Show of Confidence	residue	0	it gains vigilance until end of turn.;when you cast this spell, copy it for each other instant and sorcery spell you've cast this turn.;you may choose new targets for the copies.		
 Show of Valor	fully-supported	1			
 Showdown of the Skalds	residue	0	i — exile the top N cards of your library. until the end of your next turn, you may play those cards.;ii, iii — whenever you cast a spell this turn, put a +N/+N counter on target creature you control.		
-Shower of Arrows	compiler-unsupported	0	no residue: compiler unsupported (Constraint)		
+Shower of Arrows	compiler-unsupported	0	no residue: compiler unsupported (Position)		
 Shower of Coals	residue	0	threshold — ~ deals N damage to each of those permanents and/or players instead if there are N or more cards in your graveyard.;~ deals N damage to each of up to N targets.		
 Shower of Sparks	residue	0	~ deals N damage to target creature and N damage to target player or planeswalker.		
 Showstopper	residue	0	until end of turn, creatures you control gain "when ~ dies, it deals N damage to target creature an opponent controls.".		

@@ -10,8 +10,8 @@ Oracle `data/oracle/oracle-cards-20261127.jsonl.gz` sha256 `f641b253b3cdfd294af4
 
 | status | cards |
 |---|---:|
-| residue | 25395 |
-| compiler-unsupported | 1314 |
+| residue | 25396 |
+| compiler-unsupported | 1313 |
 | checker-unsupported | 2 |
 | checker-fail | 53 |
 | fully-supported | 5738 |

@@ -144,6 +144,10 @@ def noun(sel, pl=False, lead=None):
     adj, n, ch = types_sub(sel, pl, None)
     if ab: adj = [ab] + adj
     suf = suffix(sel, pl); pre = ""
+    mixed = sel.get("anyTypes", [])
+    if "Creature" in mixed and len(mixed) > 1 and (any(sel.get(k) for k in ("keywords", "anyKeywords", "notKeywords"))
+                                                   or any(s["stat"] != "manaValue" for s in sel.get("stats") or [])):
+        suf = " that are each" + suf     # the text's "artifact or creature with flying" asks it of the creature alone
     if "\x00" in suf: suf, pre = suf.split("\x00"); adj = [pre] + adj
     if sel.get("commander"): 
         if set(sel) - set("of commander types controller mode other".split()): raise Unread("commander")

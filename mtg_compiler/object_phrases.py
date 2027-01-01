@@ -147,7 +147,26 @@ def describe(t: str, sel: dict, man: dict, group: str | None = None) -> dict | N
             else:
                 return None
         read.append(got)
-    return _merge(sel, read)
+    return _merge(sel, read) if len(read) == 1 else _of_the_last(_merge(sel, read), read)
+
+
+def _of_the_last(sel: dict | None, read: list[dict]) -> dict | None:
+    """"Artifact, enchantment, or creature with flying": a "with ..." that only creatures have (a keyword, power,
+    toughness) after a list that ends in "creature" belongs to that last kind alone. "Creature or planeswalker with mana
+    value 3 or less" stays one description: both have a mana value. A power or toughness there is refused: the engine
+    takes none inside a member (`anyOf`)."""
+    if sel is None:
+        return None
+    own = {f: sel[f] for f in ("anyKeywords", "notKeywords") if f in sel}
+    size = any(s["stat"] in ("power", "toughness") for s in sel.get("stats", []))
+    if not (own or size) or not own and read == [{"types": ["Creature"]}, {"subtypes": ["Vehicle"]}]:
+        return sel                                              # "creature or Vehicle with power 4 or greater": both have one
+    if all("subtypes" in r for r in read):
+        return sel                                                                # "Elf or Soldier creature with flying"
+    if size or read[-1] != {"types": ["Creature"]} or any(len(r) != 1 for r in read):
+        return None
+    rest = {f: v for f, v in sel.items() if f not in (*own, "anyTypes", "anyOf")}
+    return {**rest, "anyOf": [{"of": "permanent", **r} for r in read[:-1]] + [{"of": "permanent", **read[-1], **own}]}
 
 
 def _merge(sel: dict, read: list[dict]) -> dict | None:
