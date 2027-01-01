@@ -22,6 +22,11 @@ class EffectRules:
         if count == 0:
             self._bad("Structure")
             return
+        together = self._composed(v, kind, owner)   # D132 (manifest composedEffects)
+        if together is not None:
+            if not together:                      # two different targets, or a word a group doesn't take
+                self._bad("Unimplemented")
+            return
         if self._described(v, kind, owner):       # D127 (manifest describedTargets)
             self._described_effect(v[0], kind, owner)
             return

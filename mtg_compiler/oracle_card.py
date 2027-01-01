@@ -245,7 +245,8 @@ class CardRules:
                                                             and self._since(_prop(since, self._norm_sub(s)))):
                     self._bad("Unimplemented")
         for s in self._strings(c, "supertypes", False) or []:
-            if not _has(_get(M, "supertypes"), s):
+            since = _prop(_prop(self.V, "cardSupertypesSince"), s)
+            if not _has(_get(M, "supertypes"), s) and (since is _MISSING or not self._since(since)):
                 self._bad("Vocabulary")
         for s in self._strings(c, "subtypes", False) or []:
             if not _has(self._subtypes, self._norm_sub(s)):

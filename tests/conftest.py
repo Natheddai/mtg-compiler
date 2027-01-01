@@ -1,5 +1,6 @@
 """Shared pytest path bootstrap (namespace package, no __init__.py), and one checker run per card file."""
 
+import json
 import os
 import subprocess
 import sys
@@ -32,6 +33,30 @@ def _check_once(cmd, **kwargs):
 
 
 engine_checkcard.subprocess = SimpleNamespace(run=_check_once)
+
+
+# ---------------------------------------------------------------- the suite in parts (CI runs them side by side)
+def parts_of(files: list[str], count: int) -> list[list[str]]:
+    """The test files dealt out over `count` parts, the slowest first, each to the lightest part so far. Every file is in
+    exactly one part; one that `tests/durations.json` doesn't know yet counts as 20 seconds."""
+    seconds = json.loads((COMPILER_ROOT / "tests" / "durations.json").read_text(encoding="utf-8"))
+    parts: list[list[str]] = [[] for _ in range(count)]
+    load = [0.0] * count
+    for name in sorted(files, key=lambda f: (-seconds.get(f, 20), f)):
+        lightest = load.index(min(load))
+        parts[lightest].append(name)
+        load[lightest] += seconds.get(name, 20)
+    return parts
+
+
+def pytest_ignore_collect(collection_path, config):
+    """TEST_PART="2/4" runs the second of four parts; without it every file runs."""
+    part = os.environ.get("TEST_PART")
+    if not part or not (collection_path.name.startswith("test_") and collection_path.suffix == ".py"):
+        return None
+    at, count = (int(x) for x in part.split("/"))
+    mine = parts_of(sorted(p.name for p in collection_path.parent.glob("test_*.py")), count)[at - 1]
+    return True if collection_path.name not in mine else None
 
 
 def require_checker_or_skip() -> None:
