@@ -109,7 +109,7 @@
   "Nantuko Husk", "Siege-Gang Commander", "Zuran Orb", "Reclamation Specialist", "Ruthless Knave", "Claws of Gix", "Skirge Familiar", "Zombie Infestation", "Insolent Neonate", "Inquisitive Puppet", "Strands of Night", "Ramunap Ruins", "Prophetic Ravings", "Ball Lightning", "Luminarch Aspirant", "Nasty Little Rabbit", "Scathing Shadelock // Venomous Words", "Jhoira, Weatherlight Captain", "Contemplation", "Managorger Hydra", "Mogg Sentry", "Niv-Mizzet, Dracogenius", "Thieving Otter", "Village Cannibals", "Voice of Law", "Akroma, Angel of Wrath", "Goblin Smuggler", "Intrepid Hero", "Blood Mist", "Eastern Paladin", "Doom Blade", "Royal Assassin", "Kill Shot", "Dogged Hunter", "Roast", "Arbor Elf", "Broken Wings", "Separatist Voidmage", "Reclamation Sage", "Glass Casket", "Chronomaton", "Silverchase Fox",
   "Solemn Offering", "High Stride", "Imperial Aerosaur", "Slayers' Stronghold", "Slimy Dualleech", "Siege Rhino", "Bazaar of Baghdad", "Ronin Warclub",
   "Su-Chi", "Extra Arms", "Fearless Fledgling", "Hawkeye, Trick Shot", "Ferocity", "Urgent Exorcism", "Ulrich's Kindred", "Broodwarden",
-  "Monstrous Carabid", "Cryptothrall", "Iron-Shield Elf", "Virtue's Ruin", "Trumpet Blast", "Supply Runners", "Veteran Beastrider", "Falter", "Blinding Light", "Copperhorn Scout", "Thoughtweft Gambit", "Squall", "Leonin Bladetrap", "Sight of the Scalelords", "Courage in Crisis", "Evolution Sage", "Crystal Ball"],
+  "Monstrous Carabid", "Cryptothrall", "Iron-Shield Elf", "Virtue's Ruin", "Trumpet Blast", "Supply Runners", "Veteran Beastrider", "Falter", "Blinding Light", "Copperhorn Scout", "Thoughtweft Gambit", "Squall", "Leonin Bladetrap", "Sight of the Scalelords", "Courage in Crisis", "Evolution Sage", "Crystal Ball", "Harald, King of Skemfar", "Boughside Wanderers"],
  "cards": {
   "Arena of Glory": [
    {"name": "with a Mountain: untapped; two creatures cast with the exerted mana both get haste (ruling 2024-06-07)",
@@ -1107,6 +1107,18 @@
     "steps": [["play", 0, "font_g"], ["ability", 0, "font_g", 0], ["cast", 0, "bear"], ["resolve"], ["cast", 0, "evolution_sage"], ["resolve"], ["cast", 0, "boon", [{"card": "bear"}]], ["resolve"], ["check", {"perm": "bear", "counters": 1}], ["to", 1, "Main1"], ["play", 1, "mountain"], ["resolve"], ["check", {"perm": "bear", "counters": 1}], ["check", {"asked": []}], ["to", 0, "Main1"], ["answer", {"proliferate": ["bear"]}], ["play", 0, "forest"], ["resolve"], ["check", {"perm": "bear", "counters": 2}], ["check", {"perm": "evolution_sage", "counters": 0}]]}],
   "Crystal Ball": [{"name": "scry 2 from its ability, by you, for {1} and its tap",
     "seats": [{"hand": ["font_c", "crystal_ball"]}, {"hand": []}],
-    "steps": [["play", 0, "font_c"], ["ability", 0, "font_c", 0], ["cast", 0, "crystal_ball"], ["resolve"], ["check", {"asked": []}], ["ability", 0, "crystal_ball", 0], ["check", {"perm": "crystal_ball", "tapped": true}], ["check", {"pool": {"Colorless": 5}}], ["resolve"], ["check", {"asked": ["scry seat=0 n=2"]}]]}]
+    "steps": [["play", 0, "font_c"], ["ability", 0, "font_c", 0], ["cast", 0, "crystal_ball"], ["resolve"], ["check", {"asked": []}], ["ability", 0, "crystal_ball", 0], ["check", {"perm": "crystal_ball", "tapped": true}], ["check", {"pool": {"Colorless": 5}}], ["resolve"], ["check", {"asked": ["scry seat=0 n=2"]}]]}],
+  "Harald, King of Skemfar": [{"name": "an Elf of the top five goes to the hand, a Bear can't",
+    "seats": [{"hand": ["font_bg", "harald_king_of_skemfar"], "library": ["elf", "elf", "elf", "bear", "bear", "bear", "bear", "bear", "bear", "bear", "bear", "bear"]}, {"hand": []}],
+    "steps": [["play", 0, "font_bg"], ["ability", 0, "font_bg", 0], ["answer", {"noTake": "bear", "take": ["elf"]}], ["cast", 0, "harald_king_of_skemfar"], ["resolve"], ["check", {"asked": ["look seat=0 n=5", "may go: -"]}], ["check", {"hand": 6}], ["check", {"perm": "harald_king_of_skemfar", "keyword": "menace"}]]},
+   {"name": "none fits: nothing is taken",
+    "seats": [{"hand": ["font_bg", "harald_king_of_skemfar"], "library": ["bear", "bear", "bear", "bear", "bear", "bear", "bear", "bear", "bear", "bear", "bear", "bear"]}, {"hand": []}],
+    "steps": [["play", 0, "font_bg"], ["ability", 0, "font_bg", 0], ["answer", {"noTake": "bear"}], ["cast", 0, "harald_king_of_skemfar"], ["resolve"], ["check", {"hand": 5}]]},
+   {"name": "you may leave the Elf",
+    "seats": [{"hand": ["font_bg", "harald_king_of_skemfar"], "library": ["elf", "elf", "elf", "bear", "bear", "bear", "bear", "bear", "bear", "bear", "bear", "bear"]}, {"hand": []}],
+    "steps": [["play", 0, "font_bg"], ["ability", 0, "font_bg", 0], ["answer", {"noTake": "bear", "take": []}], ["cast", 0, "harald_king_of_skemfar"], ["resolve"], ["check", {"hand": 5}]]}],
+  "Boughside Wanderers": [{"name": "a permanent card, a land too; not an instant",
+    "seats": [{"hand": ["font_g", "boughside_wanderers", "forest"], "library": ["slay", "slay", "slay", "slay", "slay", "slay", "plains", "plains", "plains", "plains", "plains", "plains"]}, {"hand": ["mountain"]}],
+    "steps": [["play", 0, "font_g"], ["ability", 0, "font_g", 0], ["answer", {"noTake": "slay", "take": ["plains"]}], ["cast", 0, "boughside_wanderers"], ["resolve"], ["check", {"asked": ["look seat=0 n=4", "may go: -"]}], ["check", {"hand": 6}], ["to", 1, "Main1"], ["play", 1, "mountain"], ["resolve"], ["check", {"perm": "boughside_wanderers", "power": 4}], ["to", 0, "Main1"], ["play", 0, "forest"], ["resolve"], ["check", {"perm": "boughside_wanderers", "power": 6, "toughness": 6}], ["to", 1, "Main1"], ["check", {"perm": "boughside_wanderers", "power": 4}]]}]
  }
 }

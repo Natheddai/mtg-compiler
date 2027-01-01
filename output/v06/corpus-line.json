@@ -2,9 +2,9 @@
   "byStatus": {
     "checker-fail": 28,
     "checker-unsupported": 2,
-    "compiler-unsupported": 426,
-    "fully-supported": 6999,
-    "residue": 25047
+    "compiler-unsupported": 427,
+    "fully-supported": 7009,
+    "residue": 25036
   },
   "checkerRejections": [
     {
@@ -98,7 +98,7 @@
   },
   "line": {
     "all": [
-      6999,
+      7009,
       32502
     ],
     "own": [
@@ -124,12 +124,12 @@
       "phrase": "crew N"
     },
     {
-      "cards": 142,
-      "phrase": "put the rest on the bottom of your library in a random order"
+      "cards": 131,
+      "phrase": "devoid"
     },
     {
       "cards": 131,
-      "phrase": "devoid"
+      "phrase": "put the rest on the bottom of your library in a random order"
     },
     {
       "cards": 123,

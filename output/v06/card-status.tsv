@@ -3243,7 +3243,7 @@ Bottled Cloister	residue	0	at the beginning of each opponent's upkeep, exile all
 Bottomless Pit	residue	0	at the beginning of each player's upkeep, that player discards a card at random.		
 Bottomless Pool // Locker Room	residue	0	layout 'split' not implemented (multi-face card)		
 Bottomless Vault	residue	0	at the beginning of your upkeep, if ~ is tapped, put a storage counter on it.;you may choose not to untap ~ during your untap step.;{T}, remove any number of storage counters from ~: add {M} for each storage counter removed this way.		
-Boughside Wanderers	residue	0	put the rest on the bottom of your library in a random order.;when ~ enters, look at the top N cards of your library.;you may reveal a permanent card from among them and put it into your hand.		
+Boughside Wanderers	fully-supported	1			
 Boulder Dash	residue	0	~ deals N damage to any target and N damage to any other target.		
 Boulder Salvo	residue	0	surge {M}.		
 Boulderborn Dragon	residue	0	whenever ~ attacks, surveil N.		
@@ -3602,7 +3602,7 @@ Bubbling Cauldron	residue	0	you gain life equal to the life lost this way.;{M}, 
 Bubbling Muck	residue	0	until end of turn, whenever a player taps a swamp for mana, that player adds an additional {M}.		
 Buccaneer's Bravado	compiler-unsupported	0	no residue: compiler unsupported (Unimplemented)		
 Bucknard's Everfull Purse	residue	0	the player to your right gains control of ~.;{M}, {T}: roll a d4 and create a number of treasure tokens equal to the result.		
-Bucky Barnes, Eager Ally	residue	0	put the rest on the bottom of your library in a random order.;when ~ dies, look at the top N cards of your library.;you may reveal an equipment, hero, or soldier card from among them and put it into your hand.		
+Bucky Barnes, Eager Ally	fully-supported	1			
 Bucolic Ranch	residue	0	if it's a mount card, you may reveal it and put it into your hand.;if you don't put it into your hand, you may put it on the bottom of your library.;{M}, {T}: look at the top card of your library.		
 Budding Insurgent	residue	0	if that permanent was a legendary enchantment, draw a card.		
 Budoka Gardener // Dokai, Weaver of Life	residue	0	layout 'flip' not implemented (multi-face card)		
@@ -7964,11 +7964,11 @@ Echoing Deeps	residue	0	you may have ~ enter tapped as a copy of any land card i
 Echoing Return	residue	0	return target creature card and all other cards with the same name as that card from your graveyard to your hand.		
 Echoing Ruin	residue	0	destroy target artifact and all other artifacts with the same name as that artifact.		
 Echoing Truth	residue	0	return target nonland permanent and all other permanents with the same name as that permanent to their owners' hands.		
-Eclipsed Boggart	residue	0	put the rest on the bottom of your library in a random order.;when ~ enters, look at the top N cards of your library.;you may reveal a goblin, swamp, or mountain card from among them and put it into your hand.		
-Eclipsed Elf	residue	0	put the rest on the bottom of your library in a random order.;when ~ enters, look at the top N cards of your library.;you may reveal an elf, swamp, or forest card from among them and put it into your hand.		
-Eclipsed Flamekin	residue	0	put the rest on the bottom of your library in a random order.;when ~ enters, look at the top N cards of your library.;you may reveal an elemental, island, or mountain card from among them and put it into your hand.		
-Eclipsed Kithkin	residue	0	put the rest on the bottom of your library in a random order.;when ~ enters, look at the top N cards of your library.;you may reveal a kithkin, forest, or plains card from among them and put it into your hand.		
-Eclipsed Merrow	residue	0	put the rest on the bottom of your library in a random order.;when ~ enters, look at the top N cards of your library.;you may reveal a merfolk, plains, or island card from among them and put it into your hand.		
+Eclipsed Boggart	fully-supported	1			
+Eclipsed Elf	fully-supported	1			
+Eclipsed Flamekin	fully-supported	1			
+Eclipsed Kithkin	fully-supported	1			
+Eclipsed Merrow	fully-supported	1			
 Eclipsed Realms	residue	0	as ~ enters, choose elemental, elf, faerie, giant, goblin, kithkin, merfolk, or treefolk.;spend this mana only to cast a spell of the chosen type or activate an ability of a source of the chosen type.		
 Eclipsed Steppe	fully-supported	1			
 Ecological Appreciation	residue	0	an opponent chooses N of those cards.;exile ~.;search your library and graveyard for up to N creature cards with different names that each have mana value x or less and reveal them.;shuffle the chosen cards into your library and put the rest onto the battlefield.		
@@ -12117,7 +12117,7 @@ Gurmag Drowner	residue	0	exploit.;put one of them into your hand and the rest in
 Gurmag Nightwatch	residue	0	put the rest into your graveyard.;when ~ enters, look at the top N cards of your library.;you may put one of those cards back on top of your library.		
 Gurmag Rakshasa	residue	0	when ~ enters, target creature an opponent controls gets -N/-N until end of turn and target creature you control gets +N/+N until end of turn.		
 Gurmag Swiftwing	fully-supported	1			
-Guru Pathik	residue	0	put the rest on the bottom of your library in a random order.;when ~ enters, look at the top N cards of your library.;you may reveal a lesson, saga, or shrine card from among them and put it into your hand.		
+Guru Pathik	fully-supported	1			
 Gurzigost	residue	0	at the beginning of your upkeep, sacrifice ~ unless you put N cards from your graveyard on the bottom of your library.;{M}, discard a card: you may have ~ assign its combat damage this turn as though it weren't blocked.		
 Gush	residue	0	you may return N islands you control to their owner's hand rather than pay this spell's mana cost.		
 Gust Walker	residue	0	when you do, it gets +N/+N and gains flying until end of turn.;you may exert ~ as it attacks.		
@@ -12312,7 +12312,7 @@ Happy Hogan, Dauntless Driver	fully-supported	1
 Harabaz Druid	residue	0	{T}: add x mana of any one color, where x is the number of allies you control.		
 Haradrim Spearmaster	fully-supported	1			
 Harald Unites the Elves	residue	0	i — mill N cards. you may put an elf or tyvar card from your graveyard onto the battlefield.;iii — whenever an elf you control attacks this turn, target creature an opponent controls gets -N/-N until end of turn.		
-Harald, King of Skemfar	residue	0	put the rest on the bottom of your library in a random order.;when ~ enters, look at the top N cards of your library.;you may reveal an elf, warrior, or tyvar card from among them and put it into your hand.		
+Harald, King of Skemfar	fully-supported	1			
 Harbin, Vanguard Aviator	residue	0	whenever you attack with N or more soldiers, creatures you control get +N/+N and gain flying until end of turn.		
 Harbinger of Night	residue	0	at the beginning of your upkeep, put a -N/-N counter on each creature.		
 Harbinger of Spring	residue	0	protection from non-spirit creatures.;soulshift N.		
@@ -13952,7 +13952,7 @@ Invasion of Fiora // Marchesa, Resolute Monarch	residue	0	at the beginning of yo
 Invasion of Gobakhan // Lightshield Array	residue	0	a spell cast this way costs {M} more to cast.;at the beginning of your end step, put a +N/+N counter on each creature that attacked this turn.;for as long as that card remains exiled, its owner may play it.;when this siege enters, look at target opponent's hand.;you may exile a nonland card from it.		
 Invasion of Ikoria // Zilortha, Apex of Ikoria	residue	0	for each non-human creature you control, you may have that creature assign its combat damage as though it weren't blocked.;if you search your library this way, shuffle.;when this siege enters, search your library and/or graveyard for a non-human creature card with mana value x or less and put it onto the battlefield.		
 Invasion of Innistrad // Deluge of the Dead	residue	0	if it was a creature card, create a N/N black zombie creature token.;{M}: exile target card from a graveyard.		
-Invasion of Ixalan // Belligerent Regisaur	residue	0	put the rest on the bottom of your library in a random order.;when this siege enters, look at the top N cards of your library.;you may reveal a permanent card from among them and put it into your hand.		
+Invasion of Ixalan // Belligerent Regisaur	compiler-unsupported	0	no residue: compiler unsupported (Vocabulary)		
 Invasion of Kaladesh // Aetherwing, Golden-Scale Flagship	residue	0	crew N.;when this siege enters, create a N/N colorless thopter artifact creature token with flying.;~'s power is equal to the number of artifacts you control.		
 Invasion of Kaldheim // Pyre of the World Tree	residue	0	discard a land card: ~ deals N damage to any target.;until the end of your next turn, you may play cards exiled this way.;when this siege enters, exile all cards from your hand, then draw that many cards.;whenever you discard a land card, exile the top card of your library.;you may play that card this turn.		
 Invasion of Kamigawa // Rooftop Saboteurs	residue	0	when this siege enters, tap target artifact or creature an opponent controls and put a stun counter on it.		
@@ -16979,7 +16979,7 @@ Master Chef	residue	0	commander creatures you own have "~ enters with an additio
 Master Decoy	fully-supported	1			
 Master Healer	residue	0	{T}: prevent the next N damage that would be dealt to any target this turn.		
 Master Pakku	residue	0	whenever ~ becomes tapped, target player mills x cards, where x is the number of lesson cards in your graveyard.		
-Master Piandao	residue	0	put the rest on the bottom of your library in a random order.;whenever ~ attacks, look at the top N cards of your library.;you may reveal an ally, equipment, or lesson card from among them and put it into your hand.		
+Master Piandao	fully-supported	1			
 Master Skald	residue	0	if you do, return target artifact or enchantment card from your graveyard to your hand.;when ~ enters, you may exile a creature card from your graveyard.		
 Master Splicer	residue	0	when ~ enters, create a N/N colorless phyrexian golem artifact creature token.		
 Master Symmetrist	residue	0	whenever a creature you control with power equal to its toughness attacks, it gains trample until end of turn.		
