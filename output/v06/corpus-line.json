@@ -1,12 +1,20 @@
 {
   "byStatus": {
-    "checker-fail": 7,
-    "checker-unsupported": 0,
-    "compiler-unsupported": 220,
-    "fully-supported": 4528,
-    "residue": 27747
+    "checker-fail": 18,
+    "checker-unsupported": 2,
+    "compiler-unsupported": 1131,
+    "fully-supported": 5012,
+    "residue": 26339
   },
   "checkerRejections": [
+    {
+      "cards": 6,
+      "reason": "watcher trigger placed 0 times on entry 1 of a matching permanent, expected 1"
+    },
+    {
+      "cards": 2,
+      "reason": "watcher trigger (EntersBattlefield) never placed on the stack (probe grizzly)"
+    },
     {
       "cards": 1,
       "reason": "Assert.True failed: answer: Ancient Grudge needs a legal target but none exist; cannot cast (601.2)."
@@ -33,7 +41,27 @@
     },
     {
       "cards": 1,
-      "reason": "watcher trigger (EntersBattlefield) never placed on the stack (probe grizzly)"
+      "reason": "activation: Sword of the Chosen: no legal target; cannot activate (602.2, 601.2c)."
+    },
+    {
+      "cards": 1,
+      "reason": "equip ability 1: activation: Neurok Stealthsuit: no legal target; cannot activate (602.2, 601.2c)."
+    },
+    {
+      "cards": 1,
+      "reason": "mana ability resolved without adding mana"
+    },
+    {
+      "cards": 1,
+      "reason": "selector 'target' has no engine shape yet"
+    },
+    {
+      "cards": 1,
+      "reason": "spell effect node 'discard' unknown"
+    },
+    {
+      "cards": 1,
+      "reason": "trigger (BecomesTapped) never placed on the stack"
     }
   ],
   "inputs": {
@@ -58,7 +86,7 @@
   },
   "line": {
     "all": [
-      4528,
+      5012,
       32502
     ],
     "own": [
@@ -66,13 +94,13 @@
       280
     ],
     "precon": [
-      175,
+      180,
       652
     ]
   },
   "topResidue": [
     {
-      "cards": 398,
+      "cards": 368,
       "phrase": "activate only as a sorcery"
     },
     {
@@ -152,7 +180,7 @@
       "phrase": "flashback {M}{M}"
     },
     {
-      "cards": 76,
+      "cards": 75,
       "phrase": "it gains haste until end of turn"
     },
     {

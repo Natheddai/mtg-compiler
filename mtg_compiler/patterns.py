@@ -16,7 +16,7 @@ from .search import Refused
 from . import (
     activated_extras, attack_duty, attack_goad, auras, batch12, batch13, batch14, batch2, batch3, batch4, batch5,
     batch6, batch7, batch8, choices, chosen_destroy, class_levels, creature_grants, dice, events, exile_play, grants,
-    mana_timing, mixed_mana, monarch_sneak, optional, other_casts, pay_reveal, planeswalkers, prepared, sagas,
+    joined_parts, mana_timing, mixed_mana, monarch_sneak, optional, other_casts, pay_reveal, planeswalkers, prepared, sagas,
     stack_copies, token_copy, x_costs)
 from .version import dsl_at_least
 from .pattern_build import build_from_match
@@ -299,7 +299,18 @@ def _refuse_shared_target(spell: dict | None, sentences: list[str], residue: lis
     return None, residue + [s for s in bad if s not in residue]
 
 
-def parse_text(
+def parse_text(oracle_text: str, dsl: str = "0.1") -> tuple[list[dict], dict | None, dict | None, list[str], list[dict]]:
+    """The text read by the readers of whole sentences; what they leave unread is taken apart and joined
+    (`joined_parts.py`), all of the card or nothing."""
+    read = _parse_text(oracle_text, dsl)
+    if read[3] or read[4] or (read[0] and read[1] is not None and joined_parts.torn(oracle_text, dsl, _parse_text)):
+        joined = joined_parts.read(oracle_text, dsl, _parse_text)
+        if joined is not None:
+            return joined[0], joined[1], None, [], []
+    return read
+
+
+def _parse_text(
     oracle_text: str,
     dsl: str = "0.1",
 ) -> tuple[list[dict], dict | None, dict | None, list[str], list[dict]]:
@@ -312,13 +323,13 @@ def parse_text(
     from .keywords import extract_keywords
     from .normalize import mark_after_activated
 
-    chosen = choices.read_text(oracle_text, events._manifest(), dsl, parse_text)   # P160-P163: bullets and gift (0.43)
+    chosen = choices.read_text(oracle_text, events._manifest(), dsl, _parse_text)   # P160-P163: bullets and gift (0.43)
     if chosen is not None:
         return chosen
-    classed = class_levels.read_text(oracle_text, events._manifest(), dsl, parse_text)   # P212 (0.46)
+    classed = class_levels.read_text(oracle_text, events._manifest(), dsl, _parse_text)   # P212 (0.46)
     if classed is not None:
         return classed
-    saga = sagas.read_text(oracle_text, events._manifest(), dsl, parse_text)   # P225 (0.49)
+    saga = sagas.read_text(oracle_text, events._manifest(), dsl, _parse_text)   # P225 (0.49)
     if saga is not None:
         return saga
     lines, ways = other_casts.split_ways(mark_after_activated(oracle_text), dsl)     # P176: overload, flashback (0.44)

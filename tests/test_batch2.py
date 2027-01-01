@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 from conftest import require_checker_or_skip
-from mtg_compiler import batch2
+from mtg_compiler import batch2, joined_parts
 from mtg_compiler.oracle_v06 import ManifestOracle, schema_first_verdicts
 from mtg_compiler.patterns import match_pattern, parse_text
 from mtg_compiler.search import Refused
@@ -166,7 +166,8 @@ def test_that_much_damage_is_the_event_amount_from_the_trigger_object_or_the_car
     ("Whenever this creature is dealt damage, it deals that much damage to any target.", True),
     ("Whenever this creature attacks, it deals 1 damage to target player.", False),
 ])
-def test_a_chosen_target_named_by_a_word_needs_that_word_in_the_trigger_shapes(text, read_from_0_27):
+def test_a_chosen_target_named_by_a_word_needs_that_word_in_the_trigger_shapes(text, read_from_0_27, monkeypatch):
+    monkeypatch.setattr(joined_parts, "read", lambda *a: None)       # this reader alone
     # triggerTargetAny covers a chosen target only when no shorthand word names it; the engine reads
     # {"mode":"target","of":"any"} as targetAny. Engine 0.3.38 adds triggerShapes.damage targetAny and targetCreature
     # (triggerShapesSince 0.27), so those two lines read from 0.27 and stay refused at 0.26.

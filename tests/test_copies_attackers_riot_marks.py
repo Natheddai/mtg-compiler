@@ -121,7 +121,6 @@ def _unread(text: str) -> None:
     "copy of it. That token gains haste. Sacrifice it at the beginning of the next end step.",
     "Whenever ~ attacks and isn't blocked, you may have it deal 2 damage to target creature. If you do, ~ assigns no "
     "combat damage this turn.",
-    "Whenever ~ attacks, each attacking creature gains double strike until end of turn.",
     "Whenever you cast a historic spell, create a Treasure token.",
     "{T}, Sacrifice a Treasure: Goad target creature an opponent controls.",
     "Creature spells can't be countered.",

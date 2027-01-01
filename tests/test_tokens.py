@@ -192,7 +192,8 @@ def test_ablation_the_count_slot_gates_a_computed_token_count():
     assert isinstance(refused, Refused), refused
 
 
-def test_ablation_the_trigger_patterns_removed_leave_the_sentences_as_residue():
+def test_ablation_the_trigger_patterns_removed_leave_the_sentences_as_residue(monkeypatch):
+    monkeypatch.setattr(patterns.joined_parts, "read", lambda *a: None)       # it joins the parts by another way
     for sentence in (CREATE, SACRIFICE):
         _, residue = compiled(sentence)
         assert residue == []

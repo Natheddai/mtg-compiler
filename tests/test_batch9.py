@@ -79,7 +79,10 @@ def test_nothing_is_read_before_dsl_0_36():
     assert batch9.read("When this creature enters, you may tap target creature.", man, "0.35") is None
 
 
-def test_two_effects_on_one_chosen_target_in_a_trigger_are_refused_by_name():
+def test_two_effects_on_one_chosen_target_in_a_trigger_name_that_target_twice():
+    """Read since `joined_parts.py`; played as Thoughtweft Lieutenant in tools/card-play/scripts.json."""
     from test_batch7 import _compiled
     _card, residue = _compiled("When this creature enters, target creature gets +2/+2 and gains flying until end of turn.")
-    assert residue
+    one = {"mode": "target", "of": "permanent", "types": ["Creature"]}
+    assert residue == [] and [(e["node"], e["target"]) for e in _card["abilities"][0]["effects"]] == [
+        ("pump", one), ("grantKeyword", one)]
