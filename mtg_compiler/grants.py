@@ -464,6 +464,16 @@ def reads(sentence: str, dsl: str) -> bool:
     return False
 
 
+def protection_part(part: str, dsl: str | None) -> list[dict] | None:
+    """"protection from black" in a keyword line with other keywords ("Flying, protection from black") -> what P067 reads
+    on a line of its own. Since 0.49, like the other parts of such a line."""
+    if not dsl or not dsl_at_least(dsl, "0.49") or not part.startswith("protection from "):
+        return None
+    m = re.match(KEYWORD_LINE_REGEX, part, re.IGNORECASE)
+    built = m and build_keyword_line(m, events._manifest(), dsl)
+    return built if isinstance(built, list) else None
+
+
 def join_attach_then_grant(marked: list[tuple[str, bool]]) -> list[tuple[str, bool]]:
     """"When this Equipment enters, attach it to target creature you control." + "That creature gains ... until end of
     turn." (the next sentence, neither bound) -> one sentence for P071."""

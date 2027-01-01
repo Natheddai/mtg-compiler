@@ -19,7 +19,7 @@ def cost(c, ctx, verb=True):
         need(c, "cost selector count", "sacrifice"); s = c["selector"]
         if s.get("self"): return "sacrifice ~"
         n = c.get("count", 1); s2 = {x: y for x, y in s.items() if x not in ("controller", "other")}
-        if s.get("controller") not in (None, "you"): raise Unread("sacrifice whose")
+        if s.get("controller") != "you": raise Unread("sacrifice whose")   # 701.21a
         if n > 1: return f"sacrifice {num(n)} {'other ' if s.get('other') else ''}{noun(s2, True)}"
         return "sacrifice " + ("another " + noun(s2) if s.get("other") else article(noun(s2)))
     if k == "discard":

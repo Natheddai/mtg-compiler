@@ -1,10 +1,10 @@
 {
   "byStatus": {
-    "checker-fail": 42,
+    "checker-fail": 53,
     "checker-unsupported": 2,
-    "compiler-unsupported": 1224,
-    "fully-supported": 5507,
-    "residue": 25727
+    "compiler-unsupported": 1314,
+    "fully-supported": 5738,
+    "residue": 25395
   },
   "checkerRejections": [
     {
@@ -53,7 +53,23 @@
     },
     {
       "cards": 1,
+      "reason": "PassToDeclare: game over before declarations."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Battle Plan #80 is not in your hand."
+    },
+    {
+      "cards": 1,
       "reason": "activation: Bestial Bloodline #89 is not in your graveyard."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Bloodsoaked Altar #88: you control nothing to sacrifice for its cost (118.3, 701.21a)."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Carnage Altar #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
     },
     {
       "cards": 1,
@@ -62,6 +78,10 @@
     {
       "cards": 1,
       "reason": "activation: Crystal Carapace #89 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Deadapult #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
     },
     {
       "cards": 1,
@@ -78,6 +98,18 @@
     {
       "cards": 1,
       "reason": "activation: Ketria Crystal #80 is not in your hand."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Malevolent Awakening #83: you control nothing to sacrifice for its cost (118.3, 701.21a)."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Nahiri's Machinations: no legal target; cannot activate (602.2, 601.2c)."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Phyrexian Vault #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
     },
     {
       "cards": 1,
@@ -117,7 +149,19 @@
     },
     {
       "cards": 1,
+      "reason": "activation: Vampiric Rites #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
+    },
+    {
+      "cards": 1,
       "reason": "activation: Vineweft #89 is not in your graveyard."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Wand of the Elements #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
+    },
+    {
+      "cards": 1,
+      "reason": "activation: Witch's Cauldron #80: you control nothing to sacrifice for its cost (118.3, 701.21a)."
     },
     {
       "cards": 1,
@@ -178,7 +222,7 @@
   },
   "line": {
     "all": [
-      5507,
+      5738,
       32502
     ],
     "own": [
@@ -186,13 +230,13 @@
       280
     ],
     "precon": [
-      196,
+      198,
       652
     ]
   },
   "topResidue": [
     {
-      "cards": 368,
+      "cards": 358,
       "phrase": "activate only as a sorcery"
     },
     {

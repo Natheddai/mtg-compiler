@@ -103,6 +103,13 @@ MISSING_KEYWORD_PATTERNS: list[tuple[str, str, dict]] = [
 ]
 
 
+def _line_part(part: str, dsl: str | None, alone: bool) -> list[dict] | None:
+    """One part of a keyword line that is not a plain keyword -> its abilities. Protection on a line of its own is P067's."""
+    from . import grants, written_out
+    one = written_out.ability(part, dsl)
+    return [one] if one is not None else None if alone else grants.protection_part(part, dsl)
+
+
 def extract_keywords(
     sentences: list[str],
     dsl: str | None = None,
@@ -113,7 +120,6 @@ def extract_keywords(
     `missing` entries are {construct, oraclePhrase, proposedNodeShape}.
     Matching is case-insensitive on already-tilde-substituted text.
     """
-    from . import written_out
     from .version import dsl_at_least
     lines = {**BATCH7_LINES, **SELF_RESTRICTIONS} if dsl and dsl_at_least(dsl, BATCH7_SINCE) else {}
     if dsl and dsl_at_least(dsl, BATCH11_SINCE):
@@ -148,10 +154,11 @@ def extract_keywords(
             keywords.extend(KEYWORD_PHRASES[p] for p in parts)
             continue
         # A keyword line with cycling, prowess or exalted in it: those are written out, each instance on its own.
-        written = [None if p in KEYWORD_PHRASES else written_out.ability(p, dsl) for p in parts]
+        # So is "protection from <colour>", which the engine has with the colours as a field (702.16a).
+        written = [None if p in KEYWORD_PHRASES else _line_part(p, dsl, len(parts) == 1) for p in parts]
         if any(written) and all(w is not None or p in KEYWORD_PHRASES for p, w in zip(parts, written)):
             keywords.extend(KEYWORD_PHRASES[p] for p in parts if p in KEYWORD_PHRASES)
-            ward_abilities.extend(w for w in written if w is not None)
+            ward_abilities.extend(a for w in written if w is not None for a in w)
             continue
         if low in KEYWORD_PHRASES:
             keywords.append(KEYWORD_PHRASES[low])
